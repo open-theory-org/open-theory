@@ -81,7 +81,6 @@ import Theory.Training.Singular.NormalCrossing
 import Theory.Training.Singular.MonomialBox
 import Theory.Training.Singular.Resolution
 import Theory.Training.Singular.AnalyticRLCT
-import Foundations.Hironaka
 import Theory.Training.Singular.RRRLearningCoefficient
 import Foundations.LinearAlgebra.RankTruncation
 import Foundations.LinearAlgebra.HilbertSchmidt

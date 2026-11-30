@@ -26,7 +26,7 @@ The existing OpenTheory library builds on this pair after replacing the removed
 | TensorLib | `90be53e35b6e0d6c6c6147761c035af36d71f09c` | 4.33.0 | Source inspected; alternative tensor representation |
 | Tyr | `ee7f080dda906475ba2c888814b2771f2793bc92` | 4.29.0 | Source inspected; LibTorch/runtime integration separate |
 | lean4-mlir | `3336f4a78663ac9a4ce5914309a2b739af1dc6e9` | 4.34.0 | Source inspected; compiler integration pending |
-| hironaka (Resolution) | `a0d237580a68818b5142b6d404a2670b3fcee697` (tag `v4.34.0`) | 4.34.0 | Pinned; whole library imported (`formal/core/Foundations/Hironaka.lean`); `exists_proper_analytic_monomialization` used in `Bayes/Resolution.lean` and `Bayes/AnalyticRLCT.lean` |
+| hironaka (Resolution) | `a0d237580a68818b5142b6d404a2670b3fcee697` (tag `v4.34.0`) | 4.34.0 | Pinned; only `Hironaka.Resolution.Standard.Analytic` imported; `exists_proper_analytic_monomialization` used in `Theory/Training/Singular/Resolution.lean` and `AnalyticRLCT.lean` |
 
 Local discovery clones are under ignored `.lake/upstream/`; they are not
 dependencies and are not required to reproduce the root build. The survey's
@@ -89,14 +89,13 @@ provenance and resolve this inconsistency before distributing a modified port.
 `resolutionorg/hironaka` (Apache-2.0) formalizes Hironaka's resolution of
 singularities in characteristic zero. Its tag `v4.34.0` pins the same Mathlib
 commit as this repository, so it is a plain Lake dependency with no patches.
-`formal/core/Foundations/Hironaka.lean` imports the whole library (1637 modules); a cold
-build of it takes about 30 minutes on a 10-core machine. `tests/HironakaSmoke.lean`
-prints the axioms of its 18 main theorems: each uses only `propext`,
-`Classical.choice` and `Quot.sound`. Upstream also checks every statement against
-its challenge files with `leanprover/comparator`.
+Upstream checks every statement against its challenge files with
+`leanprover/comparator`.
 
-The singular learning theory files (`Bayes/Resolution.lean`,
-`Bayes/AnalyticRLCT.lean`) import only `Hironaka.Resolution.Standard.Analytic`:
+The singular learning theory files (`Theory/Training/Singular/Resolution.lean`,
+`Theory/Training/Singular/AnalyticRLCT.lean`) use only
+`Hironaka.Resolution.Standard.Analytic` (914 of the library's 1638 modules; the rest is never
+built here):
 Atiyah's local monomialization of a real-analytic function, with the
 Bierstone–Milman Jacobian clause, stated in Mathlib's vocabulary only (upstream
 `Challenge/Standard.lean`). The root axiom audit traverses its proof. The theorem
