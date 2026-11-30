@@ -162,7 +162,6 @@ theorem completeness (hm : 0 < m) (hs : 0 ≤ s) (hmargin : 2 * s ≤ τ)
   have he := gap_le (h t hmem).1 (h t hmem).2
   linarith
 
-omit [IsProbabilityMeasure P] [IsProbabilityMeasure Q] in
 /-- The risk of a parameter whose pointwise loss is a test transfers at IPM price. -/
 theorem risk_gap_le (ht : ∀ t ∈ tests, Measurable t) (hb : ∀ t ∈ tests, ∀ z, t z ∈ Set.Icc 0 1)
     {Θ : Type*} {loss : Θ → Z → ℝ} {θ : Θ} (hθ : loss θ ∈ tests) :

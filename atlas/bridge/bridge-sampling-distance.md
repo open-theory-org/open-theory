@@ -12,6 +12,7 @@ references = []
 # Distance between training and deployment laws
 
 The distance is the largest absolute difference in test expectations under the two laws,
-with empty maximum zero. The battery is a bounded measurable test class (`Sampling.battery`),
-so every expectation is a genuine integral. It defines IPM neighbourhoods of the deployment law and bounds
+with empty maximum zero. The battery is a measurable test class with uniform bound 1
+(`Sampling.battery`), and all statements, including `risk_gap_le`, take probability laws, so every
+expectation is a genuine integral. It defines IPM neighbourhoods of the deployment law and bounds
 the absolute risk gap for every parameter whose pointwise loss belongs to the test class.

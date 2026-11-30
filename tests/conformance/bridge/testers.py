@@ -554,7 +554,7 @@ def make_generator_vote_tester(p: int, axis: int) -> LocalCheckTester:
         domain=lambda: points.copy(),
         exact_dist_fn=distance,
         local_to_global_c=None,
-        lean_alignment="OpenTheory.Bridge.Demo.generatorCheck / OpenTheory.Bridge.Demo.locate_groupLaw",
+        lean_alignment="OpenTheory.Bridge.Demo.generatorCheck / OpenTheory.Bridge.Demo.generator_accept_le (one vote; the joint event of locate_groupLaw is not exercised)",
     )
 
 

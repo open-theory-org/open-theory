@@ -12,10 +12,12 @@ not of the function it computes: the architecture axis pairs a term with a model
 
 * `HasResidual`: a live `residual f` (`x ↦ x + f x`) or `residualCtx f` (`(x, m) ↦ x + f(x, m)`).
 * `UsesAttention`: a live self- or cross-attention atom.
-* `WeightTied`: a live reparameterization that reads some parameter tensor with at least one
-  scalar at least twice (`tie` and `iterate` with nonempty parameters, a selection with a repeat).
+* `WeightTied`: a live reparameterization that reads one parameter tensor (with at least one
+  scalar) in two slots that live outputs both need (`Arch.TiedAt`, `ParamMap.SharesAt`): a
+  duplicate whose second use is discarded does not count.
 * `IsRecurrent`: a live scan over `T > 0` steps whose state carries at least one scalar (a scan
-  with an empty state is a map over the sequence).
+  with an empty state is a map over the sequence). The cell of a zero-step scan never runs and is
+  never live.
 
 The lemmas compute the features, depth and width of named models of the zoo, including the
 negative facts that the MLP uses no attention and that a stateless scan is not recurrent. -/
@@ -35,11 +37,6 @@ def IsResidualNode {ps ins outs : List Shape} (v : Arch ps ins outs) : Prop :=
 def IsAttentionNode {ps ins outs : List Shape} (v : Arch ps ins outs) : Prop :=
   v.head = .atom .selfAttention ∨ v.head = .atom .crossAttention
 
-/-- The node reads some parameter tensor with at least one scalar at least twice. -/
-def SharesParams : {ps ins outs : List Shape} → Arch ps ins outs → Prop
-  | _, _, _, .reparam r _ => r.Shares
-  | _, _, _, _ => False
-
 /-- The node is a scan over `T > 0` steps whose state carries at least one scalar. -/
 def IsStatefulScan : {ps ins outs : List Shape} → Arch ps ins outs → Prop
   | _, _, _, .scan (S := S) T _ => 0 < wireSize S ∧ 0 < T
@@ -52,8 +49,9 @@ def HasResidual {ps ins outs : List Shape} (t : Arch ps ins outs) : Prop := t.Li
 def UsesAttention {ps ins outs : List Shape} (t : Arch ps ins outs) : Prop :=
   t.Live IsAttentionNode
 
-/-- The term has a live weight-sharing reparameterization. -/
-def WeightTied {ps ins outs : List Shape} (t : Arch ps ins outs) : Prop := t.Live SharesParams
+/-- The term reads one parameter tensor in two places that live outputs both need. -/
+def WeightTied {ps ins outs : List Shape} (t : Arch ps ins outs) : Prop :=
+  t.TiedAt (List.replicate outs.length true)
 
 /-- The term has a live recurrence. -/
 def IsRecurrent {ps ins outs : List Shape} (t : Arch ps ins outs) : Prop :=
@@ -71,26 +69,22 @@ theorem hasResidual_residualCtx {ps c : List Shape} {s : Shape} (f : Arch ps (s 
     (residualCtx f).HasResidual :=
   liveAny_self _ _ _ any_single (Or.inr ⟨ps, c, s, f, rfl⟩)
 
-/-- A tied block with nonempty parameters and outputs is weight-tied. -/
-theorem weightTied_tie {ps a b : List Shape} (f : Arch (ps ++ ps) a b)
-    (hps : 0 < numParams ps) (hb : b ≠ []) : (tie f).WeightTied := by
-  apply liveAny_self _ _ _ _ hps
-  cases b with
-  | nil => exact absurd rfl hb
-  | cons _ _ => simp [List.replicate_succ]
-
-/-- Weight-shared depth `k ≥ 2` with nonempty parameters and wires is weight-tied. -/
-theorem weightTied_iterate {ps a : List Shape} (f : Arch ps a a) {k : ℕ} (hk : 2 ≤ k)
-    (hps : 0 < numParams ps) (ha : a ≠ []) : (iterate f k).WeightTied := by
-  apply liveAny_self _ _ _ _ ⟨hk, hps⟩
-  cases a with
-  | nil => exact absurd rfl ha
-  | cons _ _ => simp [List.replicate_succ]
-
 /-- Tying with no parameters is not weight tying. -/
-theorem not_sharesParams_tie_nil {a b : List Shape} (f : Arch ([] ++ []) a b) :
-    ¬ (tie (ps := []) f).SharesParams := by
-  simp [SharesParams, tie, dupParams, ParamMap.Shares, ParamMap.numParams]
+theorem not_weightTied_tie_nil {a b : List Shape} (f : Arch ([] ++ []) a b)
+    (hf : ¬ f.WeightTied) : ¬ (tie (ps := []) f).WeightTied := by
+  intro h
+  simp only [WeightTied, tie, TiedAt] at h
+  rcases h with ⟨s, v, -, -⟩ | h
+  · cases v
+  · exact hf h
+
+/-- A zero-step scan uses no attention: its cell never runs. -/
+theorem not_usesAttention_scan_zero {ps S : List Shape} {x y : Shape}
+    (cell : Arch ps (S ++ [x]) (S ++ [y])) (N : List Bool) :
+    ¬ (scan 0 cell).LiveAny IsAttentionNode N := by
+  rintro ⟨-, h | ⟨h0, -⟩⟩
+  · rcases h with h | h <;> cases h
+  · exact h0 rfl
 
 end OpenTheory.Grammar.Arch
 
@@ -148,8 +142,45 @@ theorem not_isRecurrent_map (T h v : ℕ) :
     ¬ (scan (S := []) (x := [h]) (y := [v]) T (linear h v)).IsRecurrent := by
   simp [IsRecurrent, Live, LiveAny, IsStatefulScan, wireSize, linear]
 
-/-- A stateless scan has the depth of its cell: a time-distributed linear head has depth 1. -/
-theorem depth_map_linear (T h v : ℕ) :
-    (scan (S := []) (x := [h]) (y := [v]) T (linear h v)).depth = 1 := rfl
+/-- A stateless scan over `T > 0` steps has the depth of its cell: a time-distributed linear head
+has depth 1. -/
+theorem depth_map_linear {T : ℕ} (hT : 0 < T) (h v : ℕ) :
+    (scan (S := []) (x := [h]) (y := [v]) T (linear h v)).depth = 1 := by
+  rw [depth_scan_stateless hT]
+  rfl
+
+/-- Depth is per wire: two linear layers on separate wires, even when written in sequence,
+have depth 1. -/
+theorem depth_parallel_linear (i o : ℕ) :
+    (seq (par (linear i o) (id [[i]])) (par (id [[o]]) (linear i o))).depth = 1 := rfl
+
+/-- Depth does not depend on where parameters are loaded: two successive scalings have depth 2
+whether each weight is loaded next to its product or both are loaded first. -/
+theorem depth_scaleBy_twice (s : ℕ) :
+    (seq (scaleBy s) (scaleBy s)).depth = 2 ∧
+    (seq (par (param [s]) (seq (par (param [s]) (id [[s]])) (mul [s]))) (mul [s])).depth = 2 :=
+  ⟨rfl, rfl⟩
+
+/-- Weight-shared depth: two applications of the same linear layer are weight-tied. -/
+theorem iterate_linear_weightTied {d : ℕ} (hd : 0 < d) :
+    (iterate (linear d d) 2).WeightTied := by
+  refine Or.inl ⟨[d, d], .head, by simpa [Shape.size] using Nat.mul_pos hd hd, ?_⟩
+  simp [ParamMap.sources, Arch.replicate, needParam, needIn, stack, linear, varIndex, repPs]
+  decide
+
+/-- A parameter duplicated onto two wires whose second copy is discarded. -/
+def deadDuplicate (s : Shape) : Arch [s] [] [s] :=
+  tie (seq (ps₁ := [s, s]) (ps₂ := []) (par (param s) (param s)) (par (id [s]) (drop [s])))
+
+/-- A duplicate whose second use is discarded is not weight tying. -/
+theorem deadDuplicate_not_weightTied (s : Shape) : ¬ (deadDuplicate s).WeightTied := by
+  intro h
+  simp only [WeightTied, deadDuplicate, tie, dupParams, TiedAt] at h
+  rcases h with ⟨s', v, -, h⟩ | h
+  · cases v with
+    | head =>
+      simp [ParamMap.sources, needParam, needIn, varIndex, param] at h
+    | tail v => cases v
+  · simp [TiedAt, param, needIn] at h
 
 end OpenTheory.Grammar.Zoo

@@ -560,17 +560,20 @@ Unfolding, with \texttt{TensorPack.split\_append}; induction on $k$ for stacks a
 
 \begin{lemma}[Parameter count, depth and width]
 \label{lem:grammar-size}
-\lean{OpenTheory.Grammar.Arch.numParams_append, OpenTheory.Grammar.Arch.numParams_repPs, OpenTheory.Grammar.Arch.depth_seq, OpenTheory.Grammar.Arch.depth_stack, OpenTheory.Grammar.Arch.depth_scan_stateless, OpenTheory.Grammar.Arch.width_seq}
+\lean{OpenTheory.Grammar.Arch.numParams_append, OpenTheory.Grammar.Arch.numParams_repPs, OpenTheory.Grammar.Arch.depthOut, OpenTheory.Grammar.Arch.depth, OpenTheory.Grammar.Arch.depth_scan_stateless, OpenTheory.Grammar.Arch.depth_scan_zero, OpenTheory.Grammar.Arch.width_scan_zero, OpenTheory.Grammar.Arch.width_seq}
 \leanok
 \uses{def:grammar-arch}
-Composition adds parameter counts and depths; $k$ untied copies have $k$ times the parameters
-and the depth of the block; a stateless scan has the depth of its cell; composition does not add
-width. Depth counts parametrized atoms on the longest path, so it depends on atom granularity:
+Composition adds parameter counts; $k$ untied copies have $k$ times the parameters of the
+block; composition does not add width. Depth is computed per wire: each wire carries the largest
+number of parametrized operations on a path reaching it, an atom with parameters or consuming a
+parameter placed on a wire adds one, and wiring adds nothing; so depth does not depend on where
+weights are loaded. A stateless scan over $T>0$ steps has the depth of its cell; a zero-step scan
+runs no cell and has depth zero, and its cell adds no width. Depth depends on atom granularity:
 attention, layer normalization and the selective-SSM update and readout count one each.
 \end{lemma}
 \begin{proof}
 \leanok
-\texttt{List.sum\_append} and induction on $k$.
+\texttt{List.sum\_append}, induction on $k$, and unfolding of the per-wire depth.
 \end{proof}
 
 \begin{theorem}[Feed-forward models are grammar terms]
@@ -631,28 +634,31 @@ representation that commutes with one step (\texttt{mapAccum\_map}); TorchLean's
 
 \begin{definition}[Syntactic features of a term]
 \label{def:grammar-features}
-\lean{OpenTheory.Grammar.Arch.needIn, OpenTheory.Grammar.Arch.Live, OpenTheory.Grammar.Arch.Contains, OpenTheory.Grammar.Arch.HasResidual, OpenTheory.Grammar.Arch.UsesAttention, OpenTheory.Grammar.Arch.WeightTied, OpenTheory.Grammar.Arch.IsRecurrent, OpenTheory.Grammar.ParamMap.Shares}
+\lean{OpenTheory.Grammar.Arch.needIn, OpenTheory.Grammar.Arch.needParam, OpenTheory.Grammar.Arch.Live, OpenTheory.Grammar.Arch.Contains, OpenTheory.Grammar.Arch.TiedAt, OpenTheory.Grammar.ParamMap.SharesAt, OpenTheory.Grammar.Arch.HasResidual, OpenTheory.Grammar.Arch.UsesAttention, OpenTheory.Grammar.Arch.WeightTied, OpenTheory.Grammar.Arch.IsRecurrent}
 \leanok
 \uses{def:grammar-arch}
 A subterm is live when some output of the term depends on it through the wiring; a branch whose
-outputs are all discarded is not live. A term has a residual connection, uses attention, is
-weight-tied or is recurrent when it has a live residual block, a live self- or cross-attention
-atom, a live reparameterization reading some parameter tensor with a positive number of scalars
-at least twice, or a live scan over $T>0$ steps with a state of positive size. Occurrence of a
+outputs are all discarded is not live, and the cell of a zero-step scan, which never runs, is
+never live. A term has a residual connection, uses attention or is recurrent when it has a live
+residual block, a live self- or cross-attention atom, or a live scan over $T>0$ steps with a state
+of positive size. It is weight-tied when a live reparameterization reads one parameter tensor
+(with a positive number of scalars) in two slots that live outputs both need. Occurrence of a
 subterm compares terms together with their shape indices. Liveness is syntactic: semantic
 cancellations such as $x-x$ are not detected.
 \end{definition}
 
 \begin{lemma}[Features of the zoo]
 \label{lem:grammar-features-zoo}
-\lean{OpenTheory.Grammar.Zoo.mlp_depth, OpenTheory.Grammar.Zoo.mlp_width, OpenTheory.Grammar.Zoo.mlp_not_usesAttention, OpenTheory.Grammar.Zoo.mlp_not_contains_selfAttention, OpenTheory.Grammar.Zoo.residualMlp_hasResidual, OpenTheory.Grammar.Zoo.encoderLayer_hasResidual, OpenTheory.Grammar.Zoo.encoderLayer_usesAttention, OpenTheory.Grammar.Zoo.rnn_isRecurrent, OpenTheory.Grammar.Zoo.not_isRecurrent_map, OpenTheory.Grammar.Zoo.depth_map_linear, OpenTheory.Grammar.Arch.weightTied_tie, OpenTheory.Grammar.Arch.weightTied_iterate, OpenTheory.Grammar.Arch.not_sharesParams_tie_nil}
+\lean{OpenTheory.Grammar.Zoo.mlp_depth, OpenTheory.Grammar.Zoo.mlp_width, OpenTheory.Grammar.Zoo.mlp_not_usesAttention, OpenTheory.Grammar.Zoo.mlp_not_contains_selfAttention, OpenTheory.Grammar.Zoo.residualMlp_hasResidual, OpenTheory.Grammar.Zoo.encoderLayer_hasResidual, OpenTheory.Grammar.Zoo.encoderLayer_usesAttention, OpenTheory.Grammar.Zoo.rnn_isRecurrent, OpenTheory.Grammar.Zoo.not_isRecurrent_map, OpenTheory.Grammar.Arch.not_usesAttention_scan_zero, OpenTheory.Grammar.Zoo.depth_map_linear, OpenTheory.Grammar.Zoo.depth_parallel_linear, OpenTheory.Grammar.Zoo.depth_scaleBy_twice, OpenTheory.Grammar.Zoo.iterate_linear_weightTied, OpenTheory.Grammar.Zoo.deadDuplicate_not_weightTied, OpenTheory.Grammar.Arch.not_weightTied_tie_nil}
 \leanok
 \uses{def:grammar-features}
 The MLP has depth $2$, width $\max(d,m,o)$ and no attention; the residual MLP and the encoder
 layer have a residual connection and the encoder layer uses attention; the RNN over $T>0$ steps
 with a positive hidden size is recurrent, while a map over a sequence is not and has the depth of
-its cell; tying or iterating ($k\ge 2$) a block with parameters is weight tying, and tying with
-no parameters is not.
+its cell, and a zero-step scan uses no attention whatever its cell; two linear layers on separate
+wires have depth $1$, and two successive scalings have depth $2$ wherever their weights are
+loaded; two applications of the same linear layer are weight-tied, while a duplicated parameter
+whose second use is discarded, or a tie with no parameters, is not.
 \end{lemma}
 \begin{proof}
 \leanok
@@ -667,9 +673,12 @@ By computing the liveness flags and the feature predicates on the terms.
 Every network of a model $\theta\mapsto f_\theta$ is the term $t$ if
 $f_\theta=\llbracket t\rrbracket_{d(\theta)}$ for a parameter decoding $d$; this is an inclusion
 and holds, for instance, for an empty parameter set. The model is exactly the family of $t$ if
-moreover $d$ is onto the parameters of $t$. Statements about the whole family (approximation,
-training, lower bounds) use the exact version; the named families of the zoo are exact. Depth,
-width and the features are properties of the given term $t$, never of some term.
+moreover $d$ is onto the parameters of $t$. Statements about the whole family of predictors
+(approximation, lower bounds) use the exact version; the named families of the zoo are exact. A
+surjective decoding preserves the predictors but not the gradients or the effect of an update in
+the parameter space, so a training statement proved in the grammar's parameters transfers only
+under conditions on the decoding and the update rule. Depth, width and the features are
+properties of the given term $t$, never of some term.
 \end{definition}
 
 \begin{lemma}[Relations on the architecture axis]
@@ -681,7 +690,8 @@ An exact family is an inclusion, and a term read with its own parameters is exac
 Every network being a two-layer TorchLean MLP is inclusion in the grammar's MLP, and the exact MLP
 family is input-Lipschitz, of depth $2$ and width $\max(d,m,o)$, without attention, and
 continuous piecewise affine; the residual MLP has a residual connection and is continuous
-piecewise affine; the encoder layer uses attention; the RNN is recurrent; an equivariant
+piecewise affine; the encoder layer uses attention; the RNN over $T>0$ steps with a positive
+hidden size is recurrent; an equivariant
 architecture is a family of Mathlib equivariant maps; invariance under a group is respecting its
 orbit relation; a linear architecture is positively homogeneous.
 \end{lemma}
@@ -889,20 +899,24 @@ between kernels.
 
 \begin{definition}[Population distance]
 \label{def:bridge-near-population}
-\lean{OpenTheory.Assumptions.TestClass, OpenTheory.Assumptions.TestClass.integrable, OpenTheory.Assumptions.ipmDist, OpenTheory.Assumptions.ipmDist_le_of_bound, OpenTheory.Assumptions.NearPopulation}
+\lean{OpenTheory.Assumptions.TestClass, OpenTheory.Assumptions.TestClass.integrable, OpenTheory.Assumptions.ipmDist, OpenTheory.Assumptions.ipmDist_le_of_bound, OpenTheory.Assumptions.ipmDist_le, OpenTheory.Assumptions.ipmDist_ne_top, OpenTheory.Assumptions.ipmDist_eq_zero_iff, OpenTheory.Assumptions.abs_real_univ_sub_le_ipmDist, OpenTheory.Assumptions.NearPopulation}
 \leanok
-A test class $\mathcal T$ is a set of bounded measurable functions $X\to\mathbb R$;
-each test is then integrable against every finite measure. For finite measures
-$P,Q$ let
+A test class $\mathcal T$ is a set of measurable functions $X\to\mathbb R$ with a
+uniform bound $|t|\le C$ for all $t\in\mathcal T$; each test is then integrable
+against every finite measure. For finite measures $P,Q$ (the Lean definition
+requires finiteness in its signature) let
 $d_{\mathcal T}(P,Q)=\sup_{t\in\mathcal T}\bigl|\int t\,dP-\int t\,dQ\bigr|$. It is
-a pseudometric, monotone in $\mathcal T$, and at most
-$C\,(P(X)+Q(X))$ when every test is bounded by $C$. The region
+a pseudometric, monotone in $\mathcal T$, at most $C\,(P(X)+Q(X))$, hence finite,
+and it vanishes exactly when every test has equal integrals. If the constant test
+$1$ belongs to $\mathcal T$, then $d_{\mathcal T}(P,Q)\ge|P(X)-Q(X)|$. The region
 $\mathrm{NearPopulation}_{\mathcal T,\varepsilon}(\mathfrak P)$ contains the
 settings with a finite population within $\varepsilon$ of some finite law of
-$\mathfrak P$. Boundedness, measurability and finiteness exclude integrals of
-non-integrable functions, which Lean evaluates to $0$. With the indicators of
-measurable sets the definition reads $\sup_A|P(A)-Q(A)|$, the total-variation
-distance between finite measures; this reading is not formalized further.
+$\mathfrak P$. Requiring finite measures and bounded measurable tests rules out
+integrals of non-integrable functions, which Lean evaluates to $0$. For
+probability measures and the indicators of measurable sets, the definition
+reads $\sup_A|P(A)-Q(A)|$, the total-variation distance. For finite measures of
+unequal mass this supremum differs from $\tfrac12\|P-Q\|$. This reading is not
+formalized further.
 \end{definition}
 
 \begin{definition}[Local check, violation rate, tester]
@@ -1074,9 +1088,10 @@ $P\otimes\delta_{f}$ is the image of $P$ under $x\mapsto(x,f(x))$ (Mathlib).
 \lean{OpenTheory.Bridge.abs_risk_sub_le, OpenTheory.Bridge.retask, OpenTheory.Bridge.RetaskBound, OpenTheory.Bridge.RetaskCompare, OpenTheory.Bridge.exists_retask_near, OpenTheory.Bridge.risk_le_of_near, OpenTheory.Bridge.risk_le_compare_of_near, OpenTheory.Bridge.Holds.near, OpenTheory.Bridge.Holds.near_compare, OpenTheory.Bridge.mem_retaskBound_of_holds}
 \leanok
 \uses{lem:bridge-risk-integral, def:bridge-near}
-Let two settings share population, model and loss, with a loss valued in
-$[0,B]$. Suppose their noiseless targets are $f$ and $g$. Then their risks
-differ by at most $B\,d_P(f,g)$.
+Let two settings share a finite population, model and loss, with a loss valued
+in $[0,B]$ and a measurable point loss $(x,y)\mapsto\ell(f_\theta(x),y)$. Suppose
+their noiseless targets are $f$ and $g$. Then their risks at $\theta$ differ by
+at most $B\,d_P(f,g)$.
 
 The transfer is stated setting by setting. For a setting $s$ and a measurable
 target $g$, the retasking $s_g$ is $s$ with its task replaced by the noiseless
@@ -4095,10 +4110,10 @@ most one. Reuses: Mathlib: Countable.
 
 \begin{definition}[Depth at most k]\label{atlas:architecture:depth-le}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "capacity", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/depth-le.md", "specializes": "architecture-is"}
-\lean{OpenTheory.Assumptions.Architecture.DepthLE, OpenTheory.Assumptions.Architecture.DepthLEPack, OpenTheory.Grammar.Arch.depth}
+\lean{OpenTheory.Assumptions.Architecture.DepthLE, OpenTheory.Assumptions.Architecture.DepthLEPack, OpenTheory.Grammar.Arch.depth, OpenTheory.Grammar.Arch.depthOut}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is}
-The architecture is the given term \texttt{t}, which has at most \texttt{k} parametrized atoms on its longest path; a scan with a state counts its \texttt{T} unrolled steps, a stateless scan (a map over the sequence) counts its cell once. Depth is a property of the term and of the atom granularity: layer-level atoms (self- and cross-attention, layer norm, the selective-SSM update and readout) count one each, while GRU, LSTM, GCN and S4 cells are wired from linear maps, products and activations. \texttt{DepthLEPack} is the multi-wire version.
+The architecture is the given term \texttt{t}, whose depth is at most \texttt{k}. Depth is computed per wire (\texttt{Arch.depthOut}): each wire carries the largest number of parametrized operations on a path reaching it; an atom with parameters, or consuming a parameter put on a wire by \texttt{param}, adds one; activations, sums and wiring add zero. So depth does not depend on where weights are loaded, and two layers on separate wires do not add up (\texttt{depth\_parallel\_linear}, \texttt{depth\_scaleBy\_twice}). A scan over \texttt{T > 0} steps adds \texttt{T} times the depth of its cell (once if it has no state: a map over the sequence); a zero-step scan runs no cell and adds nothing. Depth also depends on atom granularity: layer-level atoms (self- and cross-attention, layer norm, the selective-SSM update and readout) count one each, while GRU, LSTM, GCN and S4 cells are wired from linear maps, products and activations. \texttt{DepthLEPack} is the multi-wire version.
 \end{definition}
 
 \begin{definition}[Finite class]\label{atlas:architecture:finite-class}
@@ -4123,7 +4138,7 @@ Some parameter computes the target exactly.
 \lean{OpenTheory.Assumptions.Architecture.WidthLE, OpenTheory.Assumptions.Architecture.WidthLEPack, OpenTheory.Grammar.Arch.width}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is}
-The architecture is the given term \texttt{t}, no stage of which carries more than \texttt{w} scalars on its wires. Intermediate tensors inside a layer-level atom (for example the attention scores) are not wires and are not counted. \texttt{WidthLEPack} is the multi-wire version.
+The architecture is the given term \texttt{t}, no stage of which carries more than \texttt{w} scalars on its wires. Intermediate tensors inside a layer-level atom (for example the attention scores) are not wires and are not counted, and neither is the cell of a zero-step scan, which never runs. \texttt{WidthLEPack} is the multi-wire version.
 \end{definition}
 
 \begin{definition}[Autoencoder]\label{atlas:architecture:autoencoder}
@@ -4202,7 +4217,7 @@ Exactly the family \texttt{x $\mapsto$ x + MLP(x)}; equal to \texttt{x + mlpForw
 \lean{OpenTheory.Assumptions.Architecture.RNN, OpenTheory.Grammar.Zoo.rnn, OpenTheory.Grammar.Zoo.rnn_spec_eq}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-exactly-pack}
-Exactly the family of the cell \texttt{concat $\to$ linear $\to$ tanh} scanned over \texttt{T} steps; equal to TorchLean's \texttt{rnnSequenceSpec} for every initial state (\texttt{rnn\_spec\_eq}). Recurrent when \texttt{T > 0} and the hidden size is positive. Reuses: TorchLean: rnnSequenceSpec.
+Exactly the family of the cell \texttt{concat $\to$ linear $\to$ tanh} scanned over \texttt{T} steps; equal to TorchLean's \texttt{rnnSequenceSpec} for every initial state (\texttt{rnn\_spec\_eq}). It is recurrent only when \texttt{T > 0} and the hidden size \texttt{h > 0} (\texttt{RNN.recurrent} takes both as hypotheses); the implication to \texttt{recurrent} holds under these two conditions. Reuses: TorchLean: rnnSequenceSpec.
 \end{definition}
 
 \begin{definition}[Diagonal S4]\label{atlas:architecture:s4}
@@ -4282,7 +4297,7 @@ The architecture is the given term \texttt{t}, which has a live residual block \
 \lean{OpenTheory.Assumptions.Architecture.Recurrent, OpenTheory.Grammar.Arch.IsRecurrent, OpenTheory.Grammar.Arch.eval_scan}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is-pack}
-The architecture is the given multi-wire term \texttt{t}, which has a live scan over \texttt{T > 0} steps whose state carries at least one scalar. A scan with an empty state is a map over the sequence and is not recurrent (\texttt{not\_isRecurrent\_map}). Reuses: TorchLean: Sequence.mapAccum.
+The architecture is the given multi-wire term \texttt{t}, which has a live scan over \texttt{T > 0} steps whose state carries at least one scalar. A scan with an empty state is a map over the sequence and is not recurrent (\texttt{not\_isRecurrent\_map}), and a zero-step scan runs no cell. Reuses: TorchLean: Sequence.mapAccum.
 \end{definition}
 
 \begin{definition}[Uses attention]\label{atlas:architecture:uses-attention}
@@ -4290,15 +4305,15 @@ The architecture is the given multi-wire term \texttt{t}, which has a live scan 
 \lean{OpenTheory.Assumptions.Architecture.UsesAttention, OpenTheory.Assumptions.Architecture.UsesAttentionPack, OpenTheory.Grammar.Arch.UsesAttention, OpenTheory.Grammar.Ops.selfAttention, OpenTheory.Grammar.Ops.crossAttention}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is}
-The architecture is the given term \texttt{t}, which has a live self- or cross-attention atom. The MLP provably has none (\texttt{mlp\_not\_usesAttention}). Reuses: TorchLean: MultiHeadAttention.forward, multiHeadCrossAttention.
+The architecture is the given term \texttt{t}, which has a live self- or cross-attention atom. The MLP provably has none (\texttt{mlp\_not\_usesAttention}), and the cell of a zero-step scan is never live (\texttt{not\_usesAttention\_scan\_zero}). Reuses: TorchLean: MultiHeadAttention.forward, multiHeadCrossAttention.
 \end{definition}
 
 \begin{definition}[Weight tying]\label{atlas:architecture:weight-tied}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/weight-tied.md", "specializes": "architecture-is"}
-\lean{OpenTheory.Assumptions.Architecture.WeightTied, OpenTheory.Assumptions.Architecture.WeightTiedPack, OpenTheory.Grammar.Arch.WeightTied, OpenTheory.Grammar.ParamMap.Shares, OpenTheory.Grammar.Arch.tie, OpenTheory.Grammar.Arch.iterate}
+\lean{OpenTheory.Assumptions.Architecture.WeightTied, OpenTheory.Assumptions.Architecture.WeightTiedPack, OpenTheory.Grammar.Arch.WeightTied, OpenTheory.Grammar.Arch.TiedAt, OpenTheory.Grammar.ParamMap.SharesAt, OpenTheory.Grammar.Arch.needParam, OpenTheory.Grammar.Arch.tie, OpenTheory.Grammar.Arch.iterate}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is}
-The architecture is the given term \texttt{t}, which has a live reparameterization reading some parameter tensor with at least one scalar at least twice: \texttt{tie} and \texttt{iterate} (at least two repetitions) with nonempty parameters, or a selection with a repeated tensor. A tie with no parameters does not count.
+The architecture is the given term \texttt{t}, which has a live reparameterization reading one parameter tensor (with at least one scalar) in two slots that live outputs both need (\texttt{Arch.TiedAt}, \texttt{ParamMap.SharesAt}): \texttt{iterate} of a layer (\texttt{iterate\_linear\_weightTied}), \texttt{tie}, or a selection with a repeated tensor, provided both uses reach an output. A duplicate whose second use is discarded does not count (\texttt{deadDuplicate\_not\_weightTied}), and neither does a tie with no parameters.
 \end{definition}
 
 \begin{definition}[Architecture is exactly a grammar term]\label{atlas:architecture:architecture-exactly}
@@ -4306,7 +4321,7 @@ The architecture is the given term \texttt{t}, which has a live reparameterizati
 \lean{OpenTheory.Assumptions.Architecture.ArchitectureExactly, OpenTheory.Assumptions.Architecture.architectureExactly_self}
 \leanok
 \uses{atlas:axis:architecture}
-\texttt{f\_$\theta$ = t.apply (decode $\theta$)} with \texttt{decode} onto the parameters of \texttt{t}: \texttt{$\theta$ $\mapsto$ f\_$\theta$} is the whole family of the term \texttt{t}. The named families of the zoo are exact.
+\texttt{f\_$\theta$ = t.apply (decode $\theta$)} with \texttt{decode} onto the parameters of \texttt{t}: \texttt{$\theta$ $\mapsto$ f\_$\theta$} is the whole family of predictors of the term \texttt{t}. The named families of the zoo are exact. It does not transfer training guarantees (T3) by itself: an arbitrary surjective decoding can change smoothness, gradients and optimizer updates in \texttt{$\Theta$}, so a training theorem stated in the grammar's parameters needs conditions on the decoding (for example a smooth bijection) and on the update rule.
 \end{definition}
 
 \begin{definition}[Architecture is exactly a multi-wire grammar term]\label{atlas:architecture:architecture-exactly-pack}
@@ -4322,7 +4337,7 @@ The exact parameterization \texttt{architecture-exactly} for multi-wire terms.
 \lean{OpenTheory.Assumptions.Architecture.ArchitectureIs, OpenTheory.Grammar.Arch, OpenTheory.Grammar.Atom, OpenTheory.Grammar.Arch.eval, OpenTheory.Grammar.Arch.apply}
 \leanok
 \uses{atlas:axis:architecture}
-\texttt{f\_$\theta$ = t.apply (decode $\theta$)} for a term \texttt{t} of the model grammar \texttt{Grammar.Arch}: atoms from a closed set (\texttt{Grammar.Atom}: GraphSpec primitives, GraphSpec DAG primitives and named TorchLean \texttt{Spec} functions, each with exactly that function as meaning) composed with \texttt{seq}, \texttt{par}, \texttt{copy}, \texttt{drop}, \texttt{swap}, a closed set of parameter reindexings and \texttt{scan}. This is an inclusion: every network is an instance of \texttt{t}, but not every instance need be reached, so it also holds for \texttt{$\Theta$ = Empty} or a constant model. Statements about the whole family (T2 approximation, T3 training, T5 lower bounds) use \texttt{architecture-exactly}. Reuses: TorchLean: GraphSpec Primitive and DAG.PrimOp semantics, TensorPack, Spec layers.
+\texttt{f\_$\theta$ = t.apply (decode $\theta$)} for a term \texttt{t} of the model grammar \texttt{Grammar.Arch}: atoms from a closed set (\texttt{Grammar.Atom}: GraphSpec primitives, GraphSpec DAG primitives and named TorchLean \texttt{Spec} functions, each with exactly that function as meaning) composed with \texttt{seq}, \texttt{par}, \texttt{copy}, \texttt{drop}, \texttt{swap}, a closed set of parameter reindexings and \texttt{scan}. This is an inclusion: every network is an instance of \texttt{t}, but not every instance need be reached, so it also holds for \texttt{$\Theta$ = Empty} or a constant model. Statements about the whole family of predictors (T2 approximation, T5 lower bounds) use \texttt{architecture-exactly}. Training statements (T3) need more: a surjective decoding preserves the predictors, not the gradients or the effect of an update in \texttt{$\Theta$}, so transferring a training theorem needs conditions on the decoding and the update rule. Reuses: TorchLean: GraphSpec Primitive and DAG.PrimOp semantics, TensorPack, Spec layers.
 \end{definition}
 
 \begin{definition}[Every network is a multi-wire grammar term]\label{atlas:architecture:architecture-is-pack}
@@ -4806,15 +4821,18 @@ Sparse parity with \texttt{d = 2} and \texttt{J} both bits.
 
 \section{Bridge}
 
-\begin{definition}[integral probability metric of a bounded measurable test class]\label{atlas:bridge:bridge-population-distance}
+\begin{definition}[integral probability metric of a uniformly bounded measurable test class]\label{atlas:bridge:bridge-population-distance}
 % atlas: {"part": "bridge", "role": "bridge", "kind": "distance", "axis": "population", "status": "proved", "primitives": [], "card": "atlas/bridge/bridge-population-distance.md"}
-\lean{OpenTheory.Assumptions.TestClass, OpenTheory.Assumptions.TestClass.integrable, OpenTheory.Assumptions.ipmDist, OpenTheory.Assumptions.NearPopulation, OpenTheory.Assumptions.ipmDist_triangle, OpenTheory.Assumptions.ipmDist_le_of_bound, OpenTheory.Assumptions.subset_nearPopulation}
+\lean{OpenTheory.Assumptions.TestClass, OpenTheory.Assumptions.TestClass.integrable, OpenTheory.Assumptions.ipmDist, OpenTheory.Assumptions.NearPopulation, OpenTheory.Assumptions.ipmDist_triangle, OpenTheory.Assumptions.ipmDist_le_of_bound, OpenTheory.Assumptions.ipmDist_le, OpenTheory.Assumptions.ipmDist_ne_top, OpenTheory.Assumptions.ipmDist_eq_zero_iff, OpenTheory.Assumptions.abs_real_univ_sub_le_ipmDist, OpenTheory.Assumptions.subset_nearPopulation}
 \leanok
 \uses{def:bridge-near-population}
-\texttt{ipmDist $\mathcal{T}$ P Q = $\bigsqcup$ t $\in$ $\mathcal{T}$, |$\int$ t dP - $\int$ t dQ|} for bounded measurable tests and finite measures, so
-every integral is genuine. With the indicators of measurable sets it reads \texttt{sup\_A |P A - Q A|}
-(total variation; not formalized further); with a finite class it is what a finite battery of
-statistics can see. Neighbourhoods: \texttt{NearPopulation $\mathcal{T}$ $\varepsilon$ $\mathfrak{P}$}.
+\texttt{ipmDist $\mathcal{T}$ P Q = $\bigsqcup$ t $\in$ $\mathcal{T}$, |$\int$ t dP - $\int$ t dQ|}, defined only for finite measures \texttt{P} and \texttt{Q} and
+for measurable tests with a uniform bound \texttt{C}. Every integral is therefore genuine, and the
+distance is at most \texttt{C (P univ + Q univ)}. For probability measures and the indicators of the
+measurable sets it reads \texttt{sup\_A |P A - Q A|}, the total-variation distance (for finite measures of
+unequal mass this differs from half the total variation norm \texttt{$\|$P - Q$\|$ / 2}; this reading is not formalized further). With a
+finite class it is what a finite battery of statistics can see. Neighbourhoods:
+\texttt{NearPopulation $\mathcal{T}$ $\varepsilon$ $\mathfrak{P}$}.
 \end{definition}
 
 \begin{definition}[Distance between training and deployment laws]\label{atlas:bridge:bridge-sampling-distance}
@@ -4823,8 +4841,9 @@ statistics can see. Neighbourhoods: \texttt{NearPopulation $\mathcal{T}$ $\varep
 \leanok
 \uses{atlas:sampling:shifted, def:w16-sampling-distance}
 The distance is the largest absolute difference in test expectations under the two laws,
-with empty maximum zero. The battery is a bounded measurable test class (\texttt{Sampling.battery}),
-so every expectation is a genuine integral. It defines IPM neighbourhoods of the deployment law and bounds
+with empty maximum zero. The battery is a measurable test class with uniform bound 1
+(\texttt{Sampling.battery}), and all statements, including \texttt{risk\_gap\_le}, take probability laws, so every
+expectation is a genuine integral. It defines IPM neighbourhoods of the deployment law and bounds
 the absolute risk gap for every parameter whose pointwise loss belongs to the test class.
 \end{definition}
 

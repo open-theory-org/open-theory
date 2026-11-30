@@ -10,4 +10,4 @@ references = []
 +++
 # Architecture: Uses attention
 
-The architecture is the given term `t`, which has a live self- or cross-attention atom. The MLP provably has none (`mlp_not_usesAttention`).
+The architecture is the given term `t`, which has a live self- or cross-attention atom. The MLP provably has none (`mlp_not_usesAttention`), and the cell of a zero-step scan is never live (`not_usesAttention_scan_zero`).

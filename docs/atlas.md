@@ -200,9 +200,11 @@ an upper confidence bound on the error, valid under the explicit assumption that
 is an IID sample from the deployment law (the split itself is drawn without replacement from a
 fixed corpus). The
 runnable demo is [examples/bridge_chain/](../examples/bridge_chain/); the conformance harness
-[tests/conformance/bridge/](../tests/conformance/bridge/) runs every tester on planted structure
-and checks the local-to-global statements exhaustively on small cases (e.g. BLR on all 65,536
-functions `F₂⁴ → F₂`).
+[tests/conformance/bridge/](../tests/conformance/bridge/) runs the testers on planted structure and
+checks the local-to-global statements on small cases, exhaustively where feasible (e.g. BLR on
+all 65,536 functions `F₂⁴ → F₂`) and on planted pools otherwise (`Z₅²` additivity, Lipschitz); the
+generator votes are checked one at a time (`generator_accept_le`), not as the joint event of
+`locate_groupLaw`.
 
 **Limits of the bridge today.** Task distance is for noiseless tasks (the pinned Mathlib has no
 total-variation distance between measures). Transfer covers the risk of fixed parameters, not of
