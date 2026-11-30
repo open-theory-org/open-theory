@@ -4,6 +4,7 @@ import Assumptions.Generated.Hom.Logic
 import Assumptions.Generated.Hom.RingTheory
 import Mathlib.Algebra.Group.Opposite
 import Mathlib.Algebra.Group.Semigroup
+import Mathlib.Algebra.GroupWithZero.Equiv
 import Mathlib.Algebra.GroupWithZero.Opposite
 import Mathlib.Algebra.Ring.Opposite
 import Mathlib.RingTheory.Bialgebra.Equiv
@@ -98,6 +99,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isLine
 /-- A map of type `BialgEquiv` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isMonoidHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [CoalgebraStruct R A] [CoalgebraStruct R B] {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `BialgEquiv` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isMonoidWithZeroHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [CoalgebraStruct R A] [CoalgebraStruct R B] {f : A → B}
+    (h : OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `BialgEquiv` is a map of type `MulEquiv` (same function). -/
@@ -215,6 +221,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMonoid
     (h : OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `BialgEquiv` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMonoidWithZeroHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [CoalgebraStruct R A] [CoalgebraStruct R B] {f : A → B}
+    (h : OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `BialgEquiv` is a map of type `MulEquiv` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMulEquiv {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [CoalgebraStruct R A] [CoalgebraStruct R B] {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike R f) : OpenTheory.Assumptions.Generated.Task.IsMulEquiv f :=
@@ -288,6 +299,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsBialgHom.isLinearMap {R : Type u
 /-- A map of type `BialgHom` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsBialgHom.isMonoidHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [CoalgebraStruct R A] [CoalgebraStruct R B] {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsBialgHom R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `BialgHom` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsBialgHom.isMonoidWithZeroHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [CoalgebraStruct R A] [CoalgebraStruct R B] {f : A → B}
+    (h : OpenTheory.Assumptions.Generated.Task.IsBialgHom R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `BialgHom` is a map of type `MulHom` (same function). -/
@@ -465,6 +481,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isMonoid
     (h : OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism I J hI hJ f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `DividedPowers.DPMorphism` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isMonoidWithZeroHom {A : Type u_1} {B : Type u_2} [CommSemiring A] [CommSemiring B] {I : Ideal A} {J : Ideal B} {hI : DividedPowers I} {hJ : DividedPowers J} {f : A → B}
+    (h : OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism I J hI hJ f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `DividedPowers.DPMorphism` is a map of type `MulHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isMulHom {A : Type u_1} {B : Type u_2} [CommSemiring A] [CommSemiring B] {I : Ideal A} {J : Ideal B} {hI : DividedPowers I} {hJ : DividedPowers J} {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism I J hI hJ f) : OpenTheory.Assumptions.Generated.Task.IsMulHom f :=
@@ -515,6 +536,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isMonoidHom {R : Ty
     (h : OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom R ι 𝒜 ℬ f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `GradedAlgHom` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isMonoidWithZeroHom {R : Type u_1} {A : Type u_2} {B : Type u_3} {ι : Type u_4} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [DecidableEq ι] [AddMonoid ι] {𝒜 : ι → Submodule R A} {ℬ : ι → Submodule R B} [GradedAlgebra 𝒜] [GradedAlgebra ℬ] {f : A → B}
+    (h : OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom R ι 𝒜 ℬ f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `GradedAlgHom` is a map of type `MulHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isMulHom {R : Type u_1} {A : Type u_2} {B : Type u_3} {ι : Type u_4} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] [DecidableEq ι] [AddMonoid ι] {𝒜 : ι → Submodule R A} {ℬ : ι → Submodule R B} [GradedAlgebra 𝒜] [GradedAlgebra ℬ] {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom R ι 𝒜 ℬ f) : OpenTheory.Assumptions.Generated.Task.IsMulHom f :=
@@ -558,6 +584,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isAddMonoidHom {ι
 /-- A map of type `GradedRingHom` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isMonoidHom {ι : Type u_1} {A : Type u_2} {B : Type u_3} {σ : Type u_4} {τ : Type u_5} [Semiring A] [Semiring B] [SetLike σ A] [SetLike τ B] {𝒜 : ι → σ} {ℬ : ι → τ} {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsGradedRingHom ι σ τ 𝒜 ℬ f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `GradedRingHom` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isMonoidWithZeroHom {ι : Type u_1} {A : Type u_2} {B : Type u_3} {σ : Type u_4} {τ : Type u_5} [Semiring A] [Semiring B] [SetLike σ A] [SetLike τ B] {𝒜 : ι → σ} {ℬ : ι → τ} {f : A → B}
+    (h : OpenTheory.Assumptions.Generated.Task.IsGradedRingHom ι σ τ 𝒜 ℬ f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `GradedRingHom` is a map of type `MulHom` (same function). -/
@@ -610,6 +641,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMonoidHom {R : Type u
     (h : OpenTheory.Assumptions.Generated.Task.IsRingInvo f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `RingInvo` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMonoidWithZeroHom {R : Type u_1} [Semiring R] {f : R → Rᵐᵒᵖ}
+    (h : OpenTheory.Assumptions.Generated.Task.IsRingInvo f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `RingInvo` is a map of type `MulEquiv` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMulEquiv {R : Type u_1} [Semiring R] {f : R → Rᵐᵒᵖ}
     (h : OpenTheory.Assumptions.Generated.Task.IsRingInvo f) : OpenTheory.Assumptions.Generated.Task.IsMulEquiv f :=
@@ -643,6 +679,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsRingInvo.isZeroHom {R : Type u_1
 /-- A map of type `Valuation` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsValuation.isMonoidHom {R : Type u_1} {Γ₀ : Type u_2} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀] {f : R → Γ₀}
     (h : OpenTheory.Assumptions.Generated.Task.IsValuation f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `Valuation` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsValuation.isMonoidWithZeroHom {R : Type u_1} {Γ₀ : Type u_2} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀] {f : R → Γ₀}
+    (h : OpenTheory.Assumptions.Generated.Task.IsValuation f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `Valuation` is a map of type `MulHom` (same function). -/

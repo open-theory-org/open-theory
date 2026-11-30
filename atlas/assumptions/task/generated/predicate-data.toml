@@ -184,6 +184,20 @@ implies = []
 title = "`p` satisfies `_root_.List.Forall p a`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
 
 [[card]]
+id = "gen-predicate-sat-list-interleaves"
+axis = "task"
+family = "predicate-data"
+status = "defined"
+generated = true
+source = "predicate"
+key = "List.Interleaves"
+lean = ["OpenTheory.Assumptions.Generated.Task.SatListInterleaves"]
+reuses = ["Mathlib: List.Interleaves"]
+references = []
+implies = []
+title = "`r` satisfies `_root_.List.Interleaves r a a_1`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
+
+[[card]]
 id = "gen-predicate-sat-list-shortlex"
 axis = "task"
 family = "predicate-data"
@@ -532,20 +546,6 @@ implies = [
   { id = "gen-predicate-sat-set-bij-on", lean = "OpenTheory.Assumptions.Generated.Task.SatSetSurjOn.satSetBijOn", cover = true },
 ]
 title = "`f` satisfies `_root_.Set.SurjOn f s t`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
-
-[[card]]
-id = "gen-predicate-sat-sigma-lex"
-axis = "task"
-family = "predicate-data"
-status = "defined"
-generated = true
-source = "predicate"
-key = "Sigma.Lex"
-lean = ["OpenTheory.Assumptions.Generated.Task.SatSigmaLex"]
-reuses = ["Mathlib: Sigma.Lex"]
-references = []
-implies = []
-title = "`r` satisfies `_root_.Sigma.Lex r s x x_1`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
 
 [[card]]
 id = "gen-predicate-sat-stream-all"

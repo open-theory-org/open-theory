@@ -12,7 +12,7 @@
  "cell_states": ["covered", "covered-informal", "touched", "open"],
  "summary": {
   "primitives": 163,
-  "generated_primitives": 1446,
+  "generated_primitives": 1454,
   "instances": 4,
   "theorems": 20,
   "bridge_cards": 13,

@@ -18,7 +18,7 @@ import Mathlib.Algebra.Order.Module.PositiveLinearMap
 import Mathlib.Algebra.Ring.Periodic
 import Mathlib.Algebra.Star.MonoidHom
 import Mathlib.Algebra.Vertex.HVertexOperator
-import Mathlib.Data.FunLike.Embedding
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.Data.Nat.Init
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.SummationFilter

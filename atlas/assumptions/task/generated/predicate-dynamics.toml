@@ -183,8 +183,8 @@ lean = ["OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic"]
 reuses = ["Mathlib: QuasiErgodic"]
 references = []
 implies = [
-  { id = "gen-predicate-sat-measure-quasi-measure-preserving", lean = "OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic.satMeasureQuasiMeasurePreserving", cover = true },
   { id = "gen-predicate-sat-pre-ergodic", lean = "OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic.satPreErgodic", cover = true },
+  { id = "gen-predicate-sat-quasi-measure-preserving", lean = "OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic.satQuasiMeasurePreserving", cover = true },
 ]
 title = "`f` satisfies `_root_.QuasiErgodic f μ`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
 

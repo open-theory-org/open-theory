@@ -4,9 +4,9 @@ import Assumptions.Generated.Predicate.Dynamics
 import Assumptions.Generated.Predicate.Init
 import Assumptions.Generated.Predicate.Logic
 import Assumptions.Generated.Predicate.Order
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.Data.Finset.Dedup
 import Mathlib.Data.Finset.Pairwise
-import Mathlib.Data.FunLike.Embedding
 import Mathlib.Data.Set.Function
 import Mathlib.Dynamics.FixedPoints.Basic
 import Mathlib.Dynamics.FixedPoints.Defs

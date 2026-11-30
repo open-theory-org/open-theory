@@ -2,7 +2,7 @@ import Lake
 open Lake DSL
 
 package «open_theory» where
-  -- Lean / Mathlib 4.34.0. Blueprint lives in blueprint/ (leanblueprint).
+  -- Lean / Mathlib 4.35.0. Blueprint lives in blueprint/ (leanblueprint).
 
 -- formal/: the mathematics, the claim templates and the soundness of every check.
 -- `OpenTheory` is the root module (formal/OpenTheory.lean); `Core` owns formal/core/<Layer>/:
@@ -23,16 +23,16 @@ lean_lib «CertifiedDigits» where
   srcDir := "formal/certificates"
 
 require TorchLean from git
-  "https://github.com/lean-dojo/TorchLean.git" @ "2d148d85839d97b02b06e8e02be61e3d57be3ad7"
+  "https://github.com/lean-dojo/TorchLean.git" @ "1c08e752b722e3fd331bb487253ec5880ca0703c"
 
--- Resolution's Hironaka formalization, tag `v4.34.0` (same Mathlib commit as ours).
+-- Resolution's Hironaka formalization, tag `v4.35.0` (same Mathlib commit as ours).
 -- The whole library is imported by `formal/core/Foundations/Hironaka.lean`.
 require hironaka from git
-  "https://github.com/resolutionorg/hironaka.git" @ "a0d237580a68818b5142b6d404a2670b3fcee697"
+  "https://github.com/resolutionorg/hironaka.git" @ "044d89c9455859446fc5e986667319f910e15f4b"
 
 -- Keep Mathlib last: its support-package revisions take precedence.
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "5ed2965256430c3649e86755f9576b54eca72435"
+  "https://github.com/leanprover-community/mathlib4.git" @ "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 lean_exe audit_axioms where
   root := `verifier.backends.formal.audit_axioms

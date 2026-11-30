@@ -1,6 +1,8 @@
 import Assumptions.Task
+import Mathlib.Order.CompletePartialOrder
 import Mathlib.Order.DirectedInverseSystem
 import Mathlib.Order.Lattice.Congruence
+import Mathlib.Order.Setoid.Partition
 import Mathlib.Order.Types.Defs
 
 /-! # Generated: setoids (`Setoid`-valued definitions), Order
@@ -31,6 +33,10 @@ def OpenTheory.Assumptions.Generated.Task.RespectsFilterGermSetoid {α : Type u_
 def OpenTheory.Assumptions.Generated.Task.RespectsFilterProductSetoid {α : Type u_1} (l : Filter α) {ε : α → Type u_2} {Y : Type u_3} (f : ((a : α) → ε a) → Y) : Prop :=
   OpenTheory.Assumptions.Task.Respects (l.productSetoid ε) f
 
+/-- `f` is constant on the classes of `hs.setoid` (generated from `IndexedPartition.setoid`). -/
+def OpenTheory.Assumptions.Generated.Task.RespectsIndexedPartitionSetoid (ι : Type u_1) {α : Type u_2} (s : ι → Set α) (hs : IndexedPartition s) {Y : Type u_3} (f : α → Y) : Prop :=
+  OpenTheory.Assumptions.Task.Respects (hs.setoid) f
+
 /-- `f` is constant on the classes of `self.toSetoid` (generated from `LatticeCon.toSetoid`). -/
 def OpenTheory.Assumptions.Generated.Task.RespectsLatticeConToSetoid {α : Type u_1} [Lattice α] (self : LatticeCon α) {Y : Type u_2} (f : α → Y) : Prop :=
   OpenTheory.Assumptions.Task.Respects (self.toSetoid) f
@@ -38,3 +44,31 @@ def OpenTheory.Assumptions.Generated.Task.RespectsLatticeConToSetoid {α : Type 
 /-- `f` is constant on the classes of `OrderType.instSetoid.{u_1}` (generated from `OrderType.instSetoid`). -/
 def OpenTheory.Assumptions.Generated.Task.RespectsOrderTypeInstSetoid {Y : Type u_2} (f : (LinOrd.{u_1}) → Y) : Prop :=
   OpenTheory.Assumptions.Task.Respects (OrderType.instSetoid.{u_1}) f
+
+/-- `f` is constant on the classes of `Setoid.comap f_1 r` (generated from `Setoid.comap`). -/
+def OpenTheory.Assumptions.Generated.Task.RespectsSetoidComap {α : Type u_1} (β : Type u_2) (f_1 : α → β) (r : Setoid β) {Y : Type u_3} (f : α → Y) : Prop :=
+  OpenTheory.Assumptions.Task.Respects (Setoid.comap f_1 r) f
+
+/-- `f` is constant on the classes of `Setoid.ker f_1` (generated from `Setoid.ker`). -/
+def OpenTheory.Assumptions.Generated.Task.RespectsSetoidKer {α : Type u_1} (β : Type u_2) (f_1 : α → β) {Y : Type u_3} (f : α → Y) : Prop :=
+  OpenTheory.Assumptions.Task.Respects (Setoid.ker f_1) f
+
+/-- `f` is constant on the classes of `r.map f_1` (generated from `Setoid.map`). -/
+def OpenTheory.Assumptions.Generated.Task.RespectsSetoidMap (α : Type u_1) {β : Type u_2} (r : Setoid α) (f_1 : α → β) {Y : Type u_3} (f : β → Y) : Prop :=
+  OpenTheory.Assumptions.Task.Respects (r.map f_1) f
+
+/-- `f` is constant on the classes of `r.mapOfSurjective f_1 h hf` (generated from `Setoid.mapOfSurjective`). -/
+def OpenTheory.Assumptions.Generated.Task.RespectsSetoidMapOfSurjective (α : Type u_1) {β : Type u_2} (r : Setoid α) (f_1 : α → β) (h : Setoid.ker f_1 ≤ r) (hf : Function.Surjective f_1) {Y : Type u_3} (f : β → Y) : Prop :=
+  OpenTheory.Assumptions.Task.Respects (r.mapOfSurjective f_1 h hf) f
+
+/-- `f` is constant on the classes of `Setoid.mkClasses c H` (generated from `Setoid.mkClasses`). -/
+def OpenTheory.Assumptions.Generated.Task.RespectsSetoidMkClasses {α : Type u_1} (c : Set (Set α)) (H : ∀ (a : α), ∃! b : Set α, b ∈ c ∧ a ∈ b) {Y : Type u_2} (f : α → Y) : Prop :=
+  OpenTheory.Assumptions.Task.Respects (Setoid.mkClasses c H) f
+
+/-- `f` is constant on the classes of `r.prod s` (generated from `Setoid.prod`). -/
+def OpenTheory.Assumptions.Generated.Task.RespectsSetoidProd {α : Type u_1} {β : Type u_2} (r : Setoid α) (s : Setoid β) {Y : Type u_3} (f : (α × β) → Y) : Prop :=
+  OpenTheory.Assumptions.Task.Respects (r.prod s) f
+
+/-- `f` is constant on the classes of `Setoid.setoidOfDisjointUnion hu H` (generated from `Setoid.setoidOfDisjointUnion`). -/
+def OpenTheory.Assumptions.Generated.Task.RespectsSetoidSetoidOfDisjointUnion {α : Type u_1} (c : Set (Set α)) (hu : ⋃₀ c = Set.univ) (H : c.PairwiseDisjoint id) {Y : Type u_2} (f : α → Y) : Prop :=
+  OpenTheory.Assumptions.Task.Respects (Setoid.setoidOfDisjointUnion hu H) f

@@ -50,9 +50,17 @@ def OpenTheory.Assumptions.Generated.Population.IsMeasureInfinitePi {ι : Type u
 def OpenTheory.Assumptions.Generated.Population.IsMeasureInfinitePiNat {X : ℕ → Type u_1} {mX : (n : ℕ) → MeasurableSpace (X n)} (μ : (n : ℕ) → MeasureTheory.Measure (X n)) [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (μ n)] (P : MeasureTheory.Measure ((n : ℕ) → X n)) : Prop :=
   P = MeasureTheory.Measure.infinitePiNat μ
 
+/-- The input law is `MeasureTheory.Measure.ofMultiset s` (generated from `MeasureTheory.Measure.ofMultiset`). -/
+def OpenTheory.Assumptions.Generated.Population.IsMeasureOfMultiset {α : Type u_1} [MeasurableSpace α] (s : Multiset α) (P : MeasureTheory.Measure α) : Prop :=
+  P = MeasureTheory.Measure.ofMultiset s
+
 /-- The input law is the law of the mass function `μ.toPMF` (generated from `MeasureTheory.Measure.toPMF`). -/
 def OpenTheory.Assumptions.Generated.Population.IsMeasureToPMF {α : Type u_1} [Countable α] [MeasurableSpace α] [MeasurableSingletonClass α] (μ : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure μ] (P : MeasureTheory.Measure α) : Prop :=
   P = (μ.toPMF).toMeasure
+
+/-- The input law is `MeasureTheory.Measure.uniformOfFinset s` (generated from `MeasureTheory.Measure.uniformOfFinset`). -/
+def OpenTheory.Assumptions.Generated.Population.IsMeasureUniformOfFinset {α : Type u_1} [MeasurableSpace α] (s : Finset α) (P : MeasureTheory.Measure α) : Prop :=
+  P = MeasureTheory.Measure.uniformOfFinset s
 
 /-- The input law is the law of the mass function `p.bind f_1` (generated from `PMF.bind`). -/
 def OpenTheory.Assumptions.Generated.Population.IsPMFBind (α : Type u_1) {β : Type u_2} (p : PMF α) (f_1 : α → PMF β) [MeasurableSpace β] (P : MeasureTheory.Measure β) : Prop :=
@@ -82,10 +90,6 @@ def OpenTheory.Assumptions.Generated.Population.IsPMFOfFinset {α : Type u_1} (f
 def OpenTheory.Assumptions.Generated.Population.IsPMFOfFintype {α : Type u_1} [Fintype α] (f_1 : α → ENNReal) (h : ∑ a : α, f_1 a = 1) [MeasurableSpace α] (P : MeasureTheory.Measure α) : Prop :=
   P = (PMF.ofFintype f_1 h).toMeasure
 
-/-- The input law is the law of the mass function `PMF.ofMultiset s hs` (generated from `PMF.ofMultiset`). -/
-def OpenTheory.Assumptions.Generated.Population.IsPMFOfMultiset {α : Type u_1} (s : Multiset α) (hs : s ≠ 0) [MeasurableSpace α] (P : MeasureTheory.Measure α) : Prop :=
-  P = (PMF.ofMultiset s hs).toMeasure
-
 /-- The input law is the law of the mass function `PMF.pure a` (generated from `PMF.pure`). -/
 def OpenTheory.Assumptions.Generated.Population.IsPMFPure {α : Type u_1} (a : α) [MeasurableSpace α] (P : MeasureTheory.Measure α) : Prop :=
   P = (PMF.pure a).toMeasure
@@ -93,11 +97,3 @@ def OpenTheory.Assumptions.Generated.Population.IsPMFPure {α : Type u_1} (a : �
 /-- The input law is the law of the mass function `q.seq p` (generated from `PMF.seq`). -/
 def OpenTheory.Assumptions.Generated.Population.IsPMFSeq (α : Type u_1) {β : Type u_2} (q : PMF (α → β)) (p : PMF α) [MeasurableSpace β] (P : MeasureTheory.Measure β) : Prop :=
   P = (q.seq p).toMeasure
-
-/-- The input law is the law of the mass function `PMF.uniformOfFinset s hs` (generated from `PMF.uniformOfFinset`). -/
-def OpenTheory.Assumptions.Generated.Population.IsPMFUniformOfFinset {α : Type u_1} (s : Finset α) (hs : s.Nonempty) [MeasurableSpace α] (P : MeasureTheory.Measure α) : Prop :=
-  P = (PMF.uniformOfFinset s hs).toMeasure
-
-/-- The input law is the law of the mass function `PMF.uniformOfFintype α` (generated from `PMF.uniformOfFintype`). -/
-def OpenTheory.Assumptions.Generated.Population.IsPMFUniformOfFintype {α : Type u_1} [Fintype α] [Nonempty α] [MeasurableSpace α] (P : MeasureTheory.Measure α) : Prop :=
-  P = (PMF.uniformOfFintype α).toMeasure

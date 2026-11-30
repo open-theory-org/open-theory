@@ -1,5 +1,6 @@
 import Mathlib.Data.Finsupp.MonomialOrder.DegLex
 import Mathlib.Data.List.Cycle
+import Mathlib.Data.List.Interleave
 import Mathlib.Data.List.Shortlex
 import Mathlib.Data.List.Triplewise
 import Mathlib.Data.Matrix.Reflection
@@ -74,6 +75,10 @@ def OpenTheory.Assumptions.Generated.Task.SatIsDvdSequence {α : Type u_1} {β :
 /-- `p` satisfies `_root_.List.Forall p a` (generated from `List.Forall`). -/
 def OpenTheory.Assumptions.Generated.Task.SatListForall {α : Type u_1} (a : List α) (p : α → Prop) : Prop :=
   _root_.List.Forall p a
+
+/-- `r` satisfies `_root_.List.Interleaves r a a_1` (generated from `List.Interleaves`). -/
+def OpenTheory.Assumptions.Generated.Task.SatListInterleaves {α : Type u_1} (a : List α) (a_1 : List α) (r : α → α → Prop) : Prop :=
+  _root_.List.Interleaves r a a_1
 
 /-- `r` satisfies `_root_.List.Shortlex r a a_1` (generated from `List.Shortlex`). -/
 def OpenTheory.Assumptions.Generated.Task.SatListShortlex {α : Type u_1} (a : List α) (a_1 : List α) (r : α → α → Prop) : Prop :=
@@ -166,10 +171,6 @@ def OpenTheory.Assumptions.Generated.Task.SatSetRightInvOn {α : Type u_1} {β :
 /-- `f` satisfies `_root_.Set.SurjOn f s t` (generated from `Set.SurjOn`). -/
 def OpenTheory.Assumptions.Generated.Task.SatSetSurjOn {α : Type u_1} {β : Type u_2} (s : Set α) (t : Set β) (f : α → β) : Prop :=
   _root_.Set.SurjOn f s t
-
-/-- `r` satisfies `_root_.Sigma.Lex r s x x_1` (generated from `Sigma.Lex`). -/
-def OpenTheory.Assumptions.Generated.Task.SatSigmaLex {ι : Type u_1} (α : ι → Type u_2) (s : (i : ι) → α i → α i → Prop) (x : (i : ι) × α i) (x_1 : (i : ι) × α i) (r : ι → ι → Prop) : Prop :=
-  _root_.Sigma.Lex r s x x_1
 
 /-- `p` satisfies `_root_.Stream'.All p s` (generated from `Stream'.All`). -/
 def OpenTheory.Assumptions.Generated.Task.SatStreamAll {α : Type u_1} (s : Stream' α) (p : α → Prop) : Prop :=

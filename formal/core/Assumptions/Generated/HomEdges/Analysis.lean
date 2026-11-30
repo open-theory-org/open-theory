@@ -4,10 +4,12 @@ import Assumptions.Generated.Hom.Logic
 import Assumptions.Generated.Hom.Order
 import Assumptions.Generated.Hom.Topology
 import Mathlib.Algebra.Group.Semigroup
-import Mathlib.Algebra.Order.Hom.Basic
+import Mathlib.Algebra.Order.Hom.GroupNorm
+import Mathlib.Algebra.Order.Hom.RingNorm
 import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.Analysis.Distribution.TestFunction
 import Mathlib.Analysis.LocallyConvex.WeakOperatorTopology
 import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
 
@@ -83,6 +85,16 @@ theorem OpenTheory.Assumptions.Generated.Task.IsCompletelyPositiveMap.isZeroHom 
     (h : OpenTheory.Assumptions.Generated.Task.IsCompletelyPositiveMap f) : OpenTheory.Assumptions.Generated.Task.IsZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `ContDiffMapSupportedIn` is a map of type `BoundedContinuousFunction` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.isBoundedContinuousFunction {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {K : TopologicalSpace.Compacts E} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn n K f) : OpenTheory.Assumptions.Generated.Task.IsBoundedContinuousFunction f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `ContDiffMapSupportedIn` is a map of type `ContinuousMap` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.isContinuousMap {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {K : TopologicalSpace.Compacts E} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn n K f) : OpenTheory.Assumptions.Generated.Task.IsContinuousMap f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `ContinuousLinearMapWOT` is a map of type `AddHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsContinuousLinearMapWOT.isAddHom {𝕜₁ : Type u_1} {𝕜₂ : Type u_2} [NormedField 𝕜₁] [NormedField 𝕜₂] {σ : 𝕜₁ →+* 𝕜₂} {E : Type u_3} {F : Type u_4} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜₁ E] [AddCommGroup F] [TopologicalSpace F] [Module 𝕜₂ F] {f : E → F}
     (h : OpenTheory.Assumptions.Generated.Task.IsContinuousLinearMapWOT 𝕜₁ 𝕜₂ σ f) : OpenTheory.Assumptions.Generated.Task.IsAddHom f :=
@@ -146,11 +158,6 @@ theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.isAddHom {R 
 /-- A map of type `LinearIsometryEquiv` is a map of type `AddMonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.isAddMonoidHom {R : Type u_1} {R₂ : Type u_2} {E : Type u_3} {E₂ : Type u_4} [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] {f : E → E₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv R R₂ σ₁₂ σ₂₁ f) : OpenTheory.Assumptions.Generated.Task.IsAddMonoidHom f :=
-  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
-
-/-- A map of type `LinearIsometryEquiv` is a map of type `ContinuousAddMonoidHom` (same function). -/
-theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.isContinuousAddMonoidHom {R : Type u_1} {R₂ : Type u_2} {E : Type u_3} {E₂ : Type u_4} [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] {f : E → E₂}
-    (h : OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv R R₂ σ₁₂ σ₂₁ f) : OpenTheory.Assumptions.Generated.Task.IsContinuousAddMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `LinearIsometryEquiv` is a map of type `ContinuousMap` (same function). -/
@@ -306,4 +313,14 @@ theorem OpenTheory.Assumptions.Generated.Task.IsSchwartzMap.isContinuousMap {E :
 /-- A map of type `Seminorm` is a map of type `ZeroHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsSeminorm.isZeroHom {𝕜 : Type u_1} {E : Type u_2} [SeminormedRing 𝕜] [AddGroup E] [SMul 𝕜 E] {f : E → ℝ}
     (h : OpenTheory.Assumptions.Generated.Task.IsSeminorm 𝕜 f) : OpenTheory.Assumptions.Generated.Task.IsZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `TestFunction` is a map of type `BoundedContinuousFunction` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsTestFunction.isBoundedContinuousFunction {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : TopologicalSpace.Opens E} {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsTestFunction Ω n f) : OpenTheory.Assumptions.Generated.Task.IsBoundedContinuousFunction f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `TestFunction` is a map of type `ContinuousMap` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsTestFunction.isContinuousMap {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : TopologicalSpace.Opens E} {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsTestFunction Ω n f) : OpenTheory.Assumptions.Generated.Task.IsContinuousMap f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩

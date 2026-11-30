@@ -15,7 +15,7 @@ class BlueprintTests(unittest.TestCase):
     def test_export_uses_repository_toolchain(self):
         with tempfile.TemporaryDirectory() as directory:
             result = exporter.parse_blueprint(Path(directory) / "blueprint.json")
-            self.assertEqual(result["toolchain"], "leanprover/lean4:v4.34.0")
+            self.assertEqual(result["toolchain"], (ROOT / "lean-toolchain").read_text().strip())
 
     def test_freshness_rejects_changed_node_without_overwriting(self):
         with tempfile.TemporaryDirectory() as directory:

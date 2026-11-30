@@ -62,19 +62,17 @@ theorem heldOut_sound {H Z : Type*} [MeasurableSpace Z] {ℓ : H → Z → ℝ} 
 
 /-- The uniform law of the beacon seeds. -/
 noncomputable def seedLaw (n b : ℕ) : Measure (Fin n → Fin (2 ^ b)) :=
-  (PMF.uniformOfFintype (Fin n → Fin (2 ^ b))).toMeasure
+  Measure.uniformOfFinset Finset.univ
 
 /-- The seed law of a set is its fraction of seeds. -/
 theorem seedLaw_apply {n b : ℕ} (S : Set (Fin n → Fin (2 ^ b))) :
     seedLaw n b S = ENNReal.ofReal (DesignSampling.seedFrac S) := by
   classical
-  rw [seedLaw, PMF.toMeasure_uniformOfFintype_apply _ (Set.toFinite S).measurableSet,
-    DesignSampling.seedFrac, Fintype.card_fun, Fintype.card_fin, Fintype.card_fin,
+  rw [seedLaw, Measure.uniformOfFinset_apply, DesignSampling.seedFrac, Finset.card_univ,
+    Fintype.card_fun, Fintype.card_fin, Fintype.card_fin,
     ENNReal.ofReal_div_of_pos (by positivity)]
   congr 1
   · rw [ENNReal.ofReal_natCast]
-    congr 1
-    exact Fintype.card_subtype _
   · rw [← ENNReal.ofReal_natCast]; push_cast; rfl
 
 open Classical in

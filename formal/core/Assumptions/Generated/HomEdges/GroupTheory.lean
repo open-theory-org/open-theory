@@ -182,6 +182,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isMonoidHom
     (h : OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom M N φ f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `MulSemiringActionHom` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isMonoidWithZeroHom {M : Type u_1} [Monoid M] {N : Type u_2} [Monoid N] {φ : M →* N} {R : Type u_3} [Semiring R] [MulSemiringAction M R] {S : Type u_4} [Semiring S] [MulSemiringAction N S] {f : R → S}
+    (h : OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom M N φ f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `MulSemiringActionHom` is a map of type `MulHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isMulHom {M : Type u_1} [Monoid M] {N : Type u_2} [Monoid N] {φ : M →* N} {R : Type u_3} [Semiring R] [MulSemiringAction M R] {S : Type u_4} [Semiring S] [MulSemiringAction N S] {f : R → S}
     (h : OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom M N φ f) : OpenTheory.Assumptions.Generated.Task.IsMulHom f :=

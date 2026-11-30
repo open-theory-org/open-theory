@@ -1,6 +1,7 @@
 import Assumptions.Task
 import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.Analysis.Distribution.TestFunction
 import Mathlib.Analysis.InnerProductSpace.Reproducing
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.LocallyConvex.WeakOperatorTopology
@@ -45,6 +46,10 @@ def OpenTheory.Assumptions.Generated.Task.IsBoxIntegralBoxAdditiveMap {ι : Type
 /-- `f` is a map of the Mathlib type `CompletelyPositiveMap A₁ A₂` (generated from `CompletelyPositiveMap`). -/
 def OpenTheory.Assumptions.Generated.Task.IsCompletelyPositiveMap {A₁ : Type u_1} {A₂ : Type u_2} [NonUnitalCStarAlgebra A₁] [NonUnitalCStarAlgebra A₂] [PartialOrder A₁] [PartialOrder A₂] [StarOrderedRing A₁] [StarOrderedRing A₂] (f : A₁ → A₂) : Prop :=
   OpenTheory.Assumptions.Task.IsHom (CompletelyPositiveMap A₁ A₂) f
+
+/-- `f` is a map of the Mathlib type `ContDiffMapSupportedIn E F n K` (generated from `ContDiffMapSupportedIn`). -/
+def OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (n : ℕ∞) (K : TopologicalSpace.Compacts E) (f : E → F) : Prop :=
+  OpenTheory.Assumptions.Task.IsHom (ContDiffMapSupportedIn E F n K) f
 
 /-- `f` is a map of the Mathlib type `E →SWOT[σ] F` (generated from `ContinuousLinearMapWOT`). -/
 def OpenTheory.Assumptions.Generated.Task.IsContinuousLinearMapWOT (𝕜₁ : Type u_1) (𝕜₂ : Type u_2) [NormedField 𝕜₁] [NormedField 𝕜₂] (σ : 𝕜₁ →+* 𝕜₂) {E : Type u_3} {F : Type u_4} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜₁ E] [AddCommGroup F] [TopologicalSpace F] [Module 𝕜₂ F] (f : E → F) : Prop :=
@@ -117,3 +122,7 @@ def OpenTheory.Assumptions.Generated.Task.IsSchwartzMap {E : Type u_1} {F : Type
 /-- `f` is a map of the Mathlib type `Seminorm 𝕜 E` (generated from `Seminorm`). -/
 def OpenTheory.Assumptions.Generated.Task.IsSeminorm (𝕜 : Type u_1) {E : Type u_2} [SeminormedRing 𝕜] [AddGroup E] [SMul 𝕜 E] (f : E → ℝ) : Prop :=
   OpenTheory.Assumptions.Task.IsHom (Seminorm 𝕜 E) f
+
+/-- `f` is a map of the Mathlib type `TestFunction Ω F n` (generated from `TestFunction`). -/
+def OpenTheory.Assumptions.Generated.Task.IsTestFunction {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (Ω : TopologicalSpace.Opens E) {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] (n : ℕ∞) (f : E → F) : Prop :=
+  OpenTheory.Assumptions.Task.IsHom (TestFunction Ω F n) f

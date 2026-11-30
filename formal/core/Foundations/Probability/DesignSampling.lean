@@ -100,16 +100,19 @@ theorem card_derive_preimage_le [NeZero N] (A : Finset (Fin n → Fin N)) :
 
 /-- The uniform law on the pool. -/
 def uniformPool (N : ℕ) [NeZero N] : MeasureTheory.Measure (Fin N) :=
-  (PMF.uniformOfFintype (Fin N)).toMeasure
+  MeasureTheory.Measure.uniformOfFinset Finset.univ
 
 instance [NeZero N] : MeasureTheory.IsProbabilityMeasure (uniformPool N) := by
-  unfold uniformPool; infer_instance
+  classical
+  constructor
+  rw [uniformPool, MeasureTheory.Measure.uniformOfFinset_apply]
+  simp [ENNReal.div_self, NeZero.ne]
 
 theorem uniformPool_real [NeZero N] (e : Fin N → Prop) :
     (uniformPool N).real {j | e j} = poolRate e := by
-  rw [MeasureTheory.measureReal_def, uniformPool,
-    PMF.toMeasure_uniformOfFintype_apply _ (MeasurableSet.of_discrete), Fintype.card_fin,
-    Fintype.card_ofFinset, ENNReal.toReal_div]
+  classical
+  rw [MeasureTheory.measureReal_def, uniformPool, MeasureTheory.Measure.uniformOfFinset_apply,
+    ENNReal.toReal_div]
   simp [poolRate]
 
 /-- `n` uniform indices give each tuple probability `1/Nⁿ`. -/
@@ -117,7 +120,7 @@ theorem sampleLaw_uniformPool [NeZero N] (A : Finset (Fin n → Fin N)) :
     StatLean.StatisticalLearning.sampleLaw (uniformPool N) n ↑A = A.card / (N : ENNReal) ^ n := by
   rw [← MeasureTheory.sum_measure_singleton]
   have hone : ∀ j : Fin N, uniformPool N {j} = (N : ENNReal)⁻¹ := fun j => by
-    rw [uniformPool, PMF.toMeasure_uniformOfFintype_apply _ (MeasurableSet.of_discrete)]
+    rw [uniformPool, MeasureTheory.Measure.uniformOfFinset_apply_singleton_of_mem (mem_univ j)]
     simp
   simp only [StatLean.StatisticalLearning.sampleLaw, MeasureTheory.Measure.pi_singleton, hone,
     prod_const, card_univ, Fintype.card_fin, sum_const, nsmul_eq_mul, ENNReal.inv_pow,

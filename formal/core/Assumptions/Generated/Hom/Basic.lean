@@ -1,4 +1,5 @@
 import Assumptions.Task
+import Mathlib.Basic.PEquiv
 
 /-! # Generated: bundled maps (`FunLike`/`EquivLike` types), Basic
 
@@ -11,6 +12,10 @@ set_option linter.unusedVariables false
 set_option linter.checkUnivs false
 
 universe u_1 u_2
+
+/-- `f` is a map of the Mathlib type `α ≃. β` (generated from `PEquiv`). -/
+def OpenTheory.Assumptions.Generated.Task.IsPEquiv {α : Type u_1} {β : Type u_2} (f : α → Option β) : Prop :=
+  OpenTheory.Assumptions.Task.IsHom (α ≃. β) f
 
 /-- `f` is a map of the Mathlib type `R.Hom S` (generated from `SetRel.Hom`). -/
 def OpenTheory.Assumptions.Generated.Task.IsSetRelHom {α : Type u_1} {β : Type u_2} (R : SetRel α α) (S : SetRel β β) (f : α → β) : Prop :=

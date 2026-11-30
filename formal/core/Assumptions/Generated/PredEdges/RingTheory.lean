@@ -5,8 +5,8 @@ import Assumptions.Generated.Predicate.LinearAlgebra
 import Assumptions.Generated.Predicate.Logic
 import Assumptions.Generated.Predicate.Order
 import Assumptions.Generated.Predicate.RingTheory
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.Basic.Nontrivial.Defs
-import Mathlib.Data.FunLike.Embedding
 import Mathlib.Order.Filter.Cofinite
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis

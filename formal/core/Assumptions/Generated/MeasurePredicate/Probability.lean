@@ -2,6 +2,7 @@ import Mathlib.Probability.Distributions.Gaussian.Basic
 import Mathlib.Probability.Kernel.Disintegration.Basic
 import Mathlib.Probability.Kernel.Irreducible
 import Mathlib.Probability.Process.Filtration
+import Mathlib.Probability.Process.Indistinguishable
 
 /-! # Generated: predicates on measures (`Measure α → Prop`), Probability
 
@@ -13,7 +14,11 @@ set_option linter.unusedVariables false
 -- a universe structure inherited from the Mathlib declaration (as in Mathlib itself)
 set_option linter.checkUnivs false
 
-universe u_1 u_2
+universe u_1 u_2 u_3
+
+/-- `P` satisfies `X ≡ᵐ[P] Y` (generated from `ProbabilityTheory.Indistinguishable`). -/
+def OpenTheory.Assumptions.Generated.Population.SatIndistinguishable (ι : Type u_1) {Ω : Type u_2} (E : Type u_3) {mΩ : MeasurableSpace Ω} (X : ι → Ω → E) (Y : ι → Ω → E) (P : MeasureTheory.Measure Ω) : Prop :=
+  X ≡ᵐ[P] Y
 
 /-- `μ` satisfies `_root_.ProbabilityTheory.IsGaussian μ` (generated from `ProbabilityTheory.IsGaussian`). -/
 def OpenTheory.Assumptions.Generated.Population.SatIsGaussian {E : Type u_1} [TopologicalSpace E] [AddCommMonoid E] [Module ℝ E] {mE : MeasurableSpace E} (μ : MeasureTheory.Measure E) : Prop :=

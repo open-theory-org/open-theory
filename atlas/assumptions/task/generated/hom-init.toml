@@ -221,7 +221,8 @@ references = []
 implies = [
   { id = "gen-hom-add-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isAddHom" },
   { id = "gen-hom-add-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isAddMonoidHom" },
-  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isMonoidHom", cover = true },
+  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isMonoidHom" },
+  { id = "gen-hom-monoid-with-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isMonoidWithZeroHom", cover = true },
   { id = "gen-hom-mul-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isMulHom" },
   { id = "gen-hom-non-unital-ring-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isNonUnitalRingHom", cover = true },
   { id = "gen-hom-one-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isOneHom" },

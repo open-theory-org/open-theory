@@ -23,8 +23,8 @@ import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.Distribution.TemperateGrowth
 import Mathlib.Analysis.Normed.Field.Lemmas
 import Mathlib.Analysis.Normed.Group.Continuity
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.FunLike.Embedding
 import Mathlib.Dynamics.Ergodic.Ergodic
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.GroupTheory.QuotientGroup.Defs
@@ -265,11 +265,11 @@ theorem OpenTheory.Assumptions.Generated.Population.SatMeasureAbsolutelyContinuo
     OpenTheory.Assumptions.Generated.Population.SatMeasureMutuallySingular ν₂ μ₂ :=
   @_root_.MeasureTheory.Measure.MutuallySingular.mono_ac _ _ _ _ _ _ h_1 h hν
 
-/-- `MeasureTheory.Measure.AbsolutelyContinuous` implies `MeasureTheory.SFinite` (Mathlib `MeasureTheory.sFinite_of_absolutelyContinuous`). -/
+/-- `MeasureTheory.Measure.AbsolutelyContinuous` implies `MeasureTheory.SFinite` (Mathlib `MeasureTheory.sfinite_of_absolutelyContinuous`). -/
 theorem OpenTheory.Assumptions.Generated.Population.SatMeasureAbsolutelyContinuous.satSFinite {α : Type u_1} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {ν : MeasureTheory.Measure α} [MeasureTheory.SFinite ν]
     (h : OpenTheory.Assumptions.Generated.Population.SatMeasureAbsolutelyContinuous ν μ) :
     OpenTheory.Assumptions.Generated.Population.SatSFinite μ :=
-  @_root_.MeasureTheory.sFinite_of_absolutelyContinuous _ _ _ _ _ h
+  @_root_.MeasureTheory.sfinite_of_absolutelyContinuous _ _ _ _ _ h
 
 /-- `MeasureTheory.Measure.InnerRegular` implies `MeasureTheory.Measure.InnerRegularCompactLTTop` (Mathlib `MeasureTheory.Measure.InnerRegular.instInnerRegularCompactLTTop`). -/
 theorem OpenTheory.Assumptions.Generated.Population.SatMeasureInnerRegular.satMeasureInnerRegularCompactLTTop {α : Type u_1} [MeasurableSpace α] {μ : MeasureTheory.Measure α} [TopologicalSpace α]
@@ -433,11 +433,11 @@ theorem OpenTheory.Assumptions.Generated.Population.SatMeasureRegular.satMeasure
     OpenTheory.Assumptions.Generated.Population.SatMeasureWeaklyRegular μ :=
   @_root_.MeasureTheory.Measure.Regular.weaklyRegular _ _ _ _ _ h
 
-/-- `MeasureTheory.Measure.WeaklyRegular` implies `MeasureTheory.Measure.InnerRegularWRT` (Mathlib `MeasureTheory.Measure.WeaklyRegular.innerRegular`). -/
-theorem OpenTheory.Assumptions.Generated.Population.SatMeasureWeaklyRegular.satMeasureInnerRegularWRT {α : Type u_1} {inst : MeasurableSpace α} {inst_1 : TopologicalSpace α} {μ : MeasureTheory.Measure α}
+/-- `MeasureTheory.Measure.WeaklyRegular` implies `MeasureTheory.Measure.InnerRegularWRT` (Mathlib `MeasureTheory.Measure.WeaklyRegular.innerRegular_measurable`). -/
+theorem OpenTheory.Assumptions.Generated.Population.SatMeasureWeaklyRegular.satMeasureInnerRegularWRT {α : Type u_1} [MeasurableSpace α] {μ : MeasureTheory.Measure α} [TopologicalSpace α]
     (h : OpenTheory.Assumptions.Generated.Population.SatMeasureWeaklyRegular μ) :
-    OpenTheory.Assumptions.Generated.Population.SatMeasureInnerRegularWRT IsClosed IsOpen μ :=
-  @_root_.MeasureTheory.Measure.WeaklyRegular.innerRegular _ _ _ _ h
+    OpenTheory.Assumptions.Generated.Population.SatMeasureInnerRegularWRT IsClosed (fun (s : Set α) ↦ MeasurableSet s ∧ μ s ≠ ⊤) μ :=
+  @_root_.MeasureTheory.Measure.WeaklyRegular.innerRegular_measurable _ _ _ _ h
 
 /-- `MeasureTheory.Measure.WeaklyRegular` implies `MeasureTheory.Measure.OuterRegular` (Mathlib `MeasureTheory.Measure.WeaklyRegular.toOuterRegular`). -/
 theorem OpenTheory.Assumptions.Generated.Population.SatMeasureWeaklyRegular.satMeasureOuterRegular {α : Type u_1} {inst : MeasurableSpace α} {inst_1 : TopologicalSpace α} {μ : MeasureTheory.Measure α}
@@ -769,12 +769,6 @@ theorem OpenTheory.Assumptions.Generated.Task.SatMeasurable.satMeasurePreserving
     OpenTheory.Assumptions.Generated.Task.SatMeasurePreserving μa (MeasureTheory.Measure.map f μa) f :=
   @_root_.Measurable.measurePreserving _ _ _ _ _ h _
 
-/-- `Measurable` implies `MeasureTheory.Measure.QuasiMeasurePreserving` (Mathlib `Measurable.quasiMeasurePreserving`). -/
-theorem OpenTheory.Assumptions.Generated.Task.SatMeasurable.satMeasureQuasiMeasurePreserving {α : Type u_1} {β : Type u_2} {mβ : MeasurableSpace β} {f : α → β} {x : MeasurableSpace α} {μ : MeasureTheory.Measure α}
-    (h : OpenTheory.Assumptions.Generated.Task.SatMeasurable f) :
-    OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving mβ x μ (MeasureTheory.Measure.map f μ) f :=
-  @_root_.Measurable.quasiMeasurePreserving _ _ _ _ _ h _
-
 /-- `Measurable` implies `MeasureTheory.NullMeasurable` (Mathlib `Measurable.nullMeasurable`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatMeasurable.satNullMeasurable {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β] {f : α → β} {μ : MeasureTheory.Measure α}
     (h : OpenTheory.Assumptions.Generated.Task.SatMeasurable f) :
@@ -786,6 +780,12 @@ theorem OpenTheory.Assumptions.Generated.Task.SatMeasurable.satQuasiErgodic {α 
     (h : OpenTheory.Assumptions.Generated.Task.SatMeasurable f) :
     OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic m 0 f :=
   @_root_.QuasiErgodic.zero_measure _ _ _ h
+
+/-- `Measurable` implies `MeasureTheory.QuasiMeasurePreserving` (Mathlib `Measurable.quasiMeasurePreserving`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatMeasurable.satQuasiMeasurePreserving {α : Type u_1} {β : Type u_2} {mβ : MeasurableSpace β} {f : α → β} {x : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+    (h : OpenTheory.Assumptions.Generated.Task.SatMeasurable f) :
+    OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving mβ x μ (MeasureTheory.Measure.map f μ) f :=
+  @_root_.Measurable.quasiMeasurePreserving _ _ _ _ _ h _
 
 /-- `Measurable` implies `MeasureTheory.StronglyMeasurable` (Mathlib `Measurable.stronglyMeasurable`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatMeasurable.satStronglyMeasurable {α : Type u_1} {β : Type u_2} {f : α → β} {mα : MeasurableSpace α} [MeasurableSpace β] [TopologicalSpace β] [TopologicalSpace.PseudoMetrizableSpace β] [SecondCountableTopology β] [OpensMeasurableSpace β]
@@ -804,24 +804,6 @@ theorem OpenTheory.Assumptions.Generated.Task.SatMeasurableEmbedding.satMeasurab
     (h : OpenTheory.Assumptions.Generated.Task.SatMeasurableEmbedding f) :
     OpenTheory.Assumptions.Generated.Task.SatMeasurable f :=
   @_root_.MeasurableEmbedding.measurable _ _ _ _ _ h
-
-/-- `MeasureTheory.Measure.QuasiMeasurePreserving` implies `AEMeasurable` (Mathlib `MeasureTheory.Measure.QuasiMeasurePreserving.aemeasurable`). -/
-theorem OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving.satAEMeasurable {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μa : MeasureTheory.Measure α} {μb : MeasureTheory.Measure β} {f : α → β}
-    (h : OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving mβ mα μa μb f) :
-    OpenTheory.Assumptions.Generated.Task.SatAEMeasurable mα μa f :=
-  @_root_.MeasureTheory.Measure.QuasiMeasurePreserving.aemeasurable _ _ _ _ _ _ _ h
-
-/-- `MeasureTheory.Measure.QuasiMeasurePreserving` implies `Filter.Tendsto` (Mathlib `MeasureTheory.Measure.QuasiMeasurePreserving.tendsto_ae`). -/
-theorem OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving.satFilterTendsto {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μa : MeasureTheory.Measure α} {μb : MeasureTheory.Measure β} {f : α → β}
-    (h : OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving mβ mα μa μb f) :
-    OpenTheory.Assumptions.Generated.Task.SatFilterTendsto (MeasureTheory.ae μa) (MeasureTheory.ae μb) f :=
-  @_root_.MeasureTheory.Measure.QuasiMeasurePreserving.tendsto_ae _ _ _ _ _ _ _ h
-
-/-- `MeasureTheory.Measure.QuasiMeasurePreserving` implies `Measurable` (Mathlib `MeasureTheory.Measure.QuasiMeasurePreserving.measurable`). -/
-theorem OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving.satMeasurable {α : Type u_1} {β : Type u_2} {mβ : MeasurableSpace β} {m0 : MeasurableSpace α} {f : α → β} {μa : MeasureTheory.Measure α} {μb : MeasureTheory.Measure β}
-    (h : OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving mβ m0 μa μb f) :
-    OpenTheory.Assumptions.Generated.Task.SatMeasurable f :=
-  @_root_.MeasureTheory.Measure.QuasiMeasurePreserving.measurable _ _ _ _ _ _ _ h
 
 /-- `MeasureTheory.MemLp` implies `MeasureTheory.AEFinStronglyMeasurable`, when `p ≠ 0`, `p ≠ ⊤` (Mathlib `MeasureTheory.MemLp.aefinStronglyMeasurable`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatMemLp.satAEFinStronglyMeasurable {α : Type u_1} {G : Type u_2} {p : ENNReal} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [NormedAddCommGroup G] {f : α → G} (hp_ne_zero : p ≠ 0) (hp_ne_top : p ≠ ⊤)
@@ -858,6 +840,24 @@ theorem OpenTheory.Assumptions.Generated.Task.SatNullMeasurable.satMeasurable {�
     (h : OpenTheory.Assumptions.Generated.Task.SatNullMeasurable μ f) :
     OpenTheory.Assumptions.Generated.Task.SatMeasurable f :=
   @_root_.MeasureTheory.NullMeasurable.measurable_of_complete _ _ _ _ _ _ _ h
+
+/-- `MeasureTheory.QuasiMeasurePreserving` implies `AEMeasurable` (Mathlib `MeasureTheory.QuasiMeasurePreserving.aemeasurable`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving.satAEMeasurable {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μa : MeasureTheory.Measure α} {μb : MeasureTheory.Measure β} {f : α → β}
+    (h : OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving mβ mα μa μb f) :
+    OpenTheory.Assumptions.Generated.Task.SatAEMeasurable mα μa f :=
+  @_root_.MeasureTheory.QuasiMeasurePreserving.aemeasurable _ _ _ _ _ _ _ h
+
+/-- `MeasureTheory.QuasiMeasurePreserving` implies `Filter.Tendsto` (Mathlib `MeasureTheory.QuasiMeasurePreserving.tendsto_ae`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving.satFilterTendsto {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μa : MeasureTheory.Measure α} {μb : MeasureTheory.Measure β} {f : α → β}
+    (h : OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving mβ mα μa μb f) :
+    OpenTheory.Assumptions.Generated.Task.SatFilterTendsto (MeasureTheory.ae μa) (MeasureTheory.ae μb) f :=
+  @_root_.MeasureTheory.QuasiMeasurePreserving.tendsto_ae _ _ _ _ _ _ _ h
+
+/-- `MeasureTheory.QuasiMeasurePreserving` implies `Measurable` (Mathlib `MeasureTheory.QuasiMeasurePreserving.measurable`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving.satMeasurable {α : Type u_1} {β : Type u_2} {mβ : MeasurableSpace β} {m0 : MeasurableSpace α} {f : α → β} {μa : MeasureTheory.Measure α} {μb : MeasureTheory.Measure β}
+    (h : OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving mβ m0 μa μb f) :
+    OpenTheory.Assumptions.Generated.Task.SatMeasurable f :=
+  @_root_.MeasureTheory.QuasiMeasurePreserving.measurable _ _ _ _ _ _ _ h
 
 /-- `MeasureTheory.StronglyMeasurable` implies `AEMeasurable` (Mathlib `MeasureTheory.StronglyMeasurable.aemeasurable`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatStronglyMeasurable.satAEMeasurable {α : Type u_1} {β : Type u_2} {f : α → β} {x : MeasurableSpace α} [TopologicalSpace β] [TopologicalSpace.PseudoMetrizableSpace β] [MeasurableSpace β] [BorelSpace β] {μ : MeasureTheory.Measure α}

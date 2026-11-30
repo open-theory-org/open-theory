@@ -1,7 +1,7 @@
 import Assumptions.Generated.Hom.FieldTheory
 import Assumptions.Generated.Predicate.Init
 import Assumptions.Generated.Predicate.Logic
-import Mathlib.Data.FunLike.Embedding
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.FieldTheory.PolynomialGaloisGroup
 
 /-! # Generated: implications between predicates, FieldTheory

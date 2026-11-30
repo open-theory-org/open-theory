@@ -31,6 +31,7 @@ reuses = ["Mathlib: BoundedVariationOn"]
 references = []
 implies = [
   { id = "gen-predicate-sat-filter-tendsto", lean = "OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satFilterTendsto" },
+  { id = "gen-predicate-sat-interval-integrable", lean = "OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satIntervalIntegrable", condition = ["Set.uIcc a b ⊆ s"] },
   { id = "gen-predicate-sat-locally-bounded-variation-on", lean = "OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satLocallyBoundedVariationOn", cover = true },
   { id = "gen-predicate-sat-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satMeasurable", cover = true },
   { id = "gen-predicate-sat-strongly-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satStronglyMeasurable", cover = true },
@@ -785,6 +786,7 @@ reuses = ["Mathlib: IsAddQuotientCoveringMap"]
 references = []
 implies = [
   { id = "gen-predicate-sat-is-covering-map", lean = "OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsCoveringMap", cover = true },
+  { id = "gen-predicate-sat-is-local-homeomorph", lean = "OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsLocalHomeomorph" },
   { id = "gen-predicate-sat-is-open-quotient-map", lean = "OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsOpenQuotientMap", cover = true },
   { id = "gen-predicate-sat-is-quotient-covering-map", lean = "OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsQuotientCoveringMap", cover = true },
   { id = "gen-predicate-sat-topology-is-quotient-map", lean = "OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satTopologyIsQuotientMap" },
@@ -1137,6 +1139,7 @@ reuses = ["Mathlib: IsLocallyConstant"]
 references = []
 implies = [
   { id = "gen-predicate-sat-continuous", lean = "OpenTheory.Assumptions.Generated.Task.SatIsLocallyConstant.satContinuous", cover = true },
+  { id = "gen-predicate-sat-filter-eventually-const", lean = "OpenTheory.Assumptions.Generated.Task.SatIsLocallyConstant.satFilterEventuallyConst" },
 ]
 title = "`f` satisfies `_root_.IsLocallyConstant f`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
 
@@ -1221,6 +1224,7 @@ references = []
 implies = [
   { id = "gen-predicate-sat-is-add-quotient-covering-map", lean = "OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsAddQuotientCoveringMap", cover = true },
   { id = "gen-predicate-sat-is-covering-map", lean = "OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsCoveringMap", cover = true },
+  { id = "gen-predicate-sat-is-local-homeomorph", lean = "OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsLocalHomeomorph" },
   { id = "gen-predicate-sat-is-open-quotient-map", lean = "OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsOpenQuotientMap", cover = true },
   { id = "gen-predicate-sat-topology-is-quotient-map", lean = "OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satTopologyIsQuotientMap" },
 ]

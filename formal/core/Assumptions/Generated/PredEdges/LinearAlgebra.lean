@@ -5,12 +5,12 @@ import Assumptions.Generated.Predicate.Init
 import Assumptions.Generated.Predicate.LinearAlgebra
 import Assumptions.Generated.Predicate.Logic
 import Assumptions.Generated.Predicate.Order
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.Basic.Nontrivial.Defs
-import Mathlib.Data.FunLike.Embedding
 import Mathlib.LinearAlgebra.AffineSpace.Basis
 import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
-import Mathlib.LinearAlgebra.Matrix.Echelon.Pivot
+import Mathlib.LinearAlgebra.Matrix.Echelon.Decomposition
 import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 import Mathlib.Order.WithBot
 
@@ -104,11 +104,35 @@ theorem OpenTheory.Assumptions.Generated.Task.IsQuadraticMapIsometryEquiv.satFun
     OpenTheory.Assumptions.Generated.Task.SatFunctionSurjective f :=
   by obtain ⟨φ, rfl⟩ := h; exact @_root_.EquivLike.surjective _ _ _ _ φ
 
+/-- `AffineIndepOn` implies `Set.InjOn` (Mathlib `AffineIndepOn.injOn`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatAffineIndepOn.satSetInjOn {k : Type u_1} {V : Type u_2} {P : Type u_3} [Ring k] [AddCommGroup V] [Module k V] [AddTorsor V P] {ι : Type u_4} [Nontrivial k] {p : ι → P} {s : Set ι}
+    (h : OpenTheory.Assumptions.Generated.Task.SatAffineIndepOn k V s p) :
+    OpenTheory.Assumptions.Generated.Task.SatSetInjOn s p :=
+  @_root_.AffineIndepOn.injOn _ _ _ _ _ _ _ _ _ _ _ h
+
+/-- `AffineIndependent` implies `AffineIndepOn` (Mathlib `AffineIndependent.affineIndepOn`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatAffineIndependent.satAffineIndepOn {k : Type u_1} {V : Type u_2} {P : Type u_3} [Ring k] [AddCommGroup V] [Module k V] [AddTorsor V P] {ι : Type u_4} {p : ι → P} {s : Set ι}
+    (h : OpenTheory.Assumptions.Generated.Task.SatAffineIndependent k V p) :
+    OpenTheory.Assumptions.Generated.Task.SatAffineIndepOn k V s p :=
+  @_root_.AffineIndependent.affineIndepOn _ _ _ _ _ _ _ _ _ h _
+
 /-- `AffineIndependent` implies `Function.Injective` (Mathlib `AffineIndependent.injective`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatAffineIndependent.satFunctionInjective {k : Type u_1} {V : Type u_2} {P : Type u_3} [Ring k] [AddCommGroup V] [Module k V] [AddTorsor V P] {ι : Type u_4} [Nontrivial k] {p : ι → P}
     (h : OpenTheory.Assumptions.Generated.Task.SatAffineIndependent k V p) :
     OpenTheory.Assumptions.Generated.Task.SatFunctionInjective p :=
   @_root_.AffineIndependent.injective _ _ _ _ _ _ _ _ _ _ h
+
+/-- `Echelon.Decomposition` implies `Matrix.IsPivotedBy` (Mathlib `Echelon.Decomposition.isPivotedBy`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatEchelonDecomposition.satMatrixIsPivotedBy {m : Type u_1} [Fintype m] [LinearOrder m] {n : Type u_2} [LinearOrder n] {R : Type u_3} [CommRing R] {A : Matrix m n R} {L : Matrix m m R} {σ : Equiv.Perm m} {pivot : m → WithTop n}
+    (h : OpenTheory.Assumptions.Generated.Task.SatEchelonDecomposition R A L σ pivot) :
+    OpenTheory.Assumptions.Generated.Task.SatMatrixIsPivotedBy R (L * A.submatrix (⇑σ) id) pivot :=
+  @_root_.Echelon.Decomposition.isPivotedBy _ _ _ _ _ _ _ _ _ _ _ h
+
+/-- `LinearIndepOn` implies `AffineIndepOn` (Mathlib `LinearIndepOn.affineIndepOn`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatLinearIndepOn.satAffineIndepOn {k : Type u_1} {V : Type u_2} [Ring k] [AddCommGroup V] [Module k V] {ι : Type u_3} {v : ι → V} {s : Set ι}
+    (h : OpenTheory.Assumptions.Generated.Task.SatLinearIndepOn k s v) :
+    OpenTheory.Assumptions.Generated.Task.SatAffineIndepOn k V s v :=
+  @_root_.LinearIndepOn.affineIndepOn _ _ _ _ _ _ _ _ h
 
 /-- `LinearIndepOn` implies `Set.InjOn` (Mathlib `LinearIndepOn.injOn`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatLinearIndepOn.satSetInjOn {ι : Type u_1} {R : Type u_2} {s : Set ι} {M : Type u_3} {v : ι → M} [Semiring R] [AddCommMonoid M] [Module R M] [Nontrivial R]

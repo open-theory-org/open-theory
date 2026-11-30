@@ -398,6 +398,10 @@ def OpenTheory.Assumptions.Generated.Task.SatSetUnbounded {α : Type u_1} (s : S
 def OpenTheory.Assumptions.Generated.Task.SatSetWellFoundedOn {α : Type u_1} (s : Set α) (r : α → α → Prop) : Prop :=
   s.WellFoundedOn r
 
+/-- `r` satisfies `_root_.Sigma.Lex r s x x_1` (generated from `Sigma.Lex`). -/
+def OpenTheory.Assumptions.Generated.Task.SatSigmaLex {ι : Type u_1} (α : ι → Type u_2) (s : (i : ι) → α i → α i → Prop) (x : (i : ι) × α i) (x_1 : (i : ι) × α i) (r : ι → ι → Prop) : Prop :=
+  _root_.Sigma.Lex r s x x_1
+
 /-- `f` satisfies `_root_.StrictAnti f` (generated from `StrictAnti`). -/
 def OpenTheory.Assumptions.Generated.Task.SatStrictAnti {α : Type u_1} {β : Type u_2} [Preorder α] [Preorder β] (f : α → β) : Prop :=
   _root_.StrictAnti f

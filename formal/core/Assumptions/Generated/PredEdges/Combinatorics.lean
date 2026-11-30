@@ -4,11 +4,11 @@ import Assumptions.Generated.Predicate.Data
 import Assumptions.Generated.Predicate.Init
 import Assumptions.Generated.Predicate.Logic
 import Assumptions.Generated.Predicate.Order
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.Combinatorics.Additive.FreimanHom
 import Mathlib.Combinatorics.HalesJewett
 import Mathlib.Combinatorics.KatonaCircle
 import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.Data.FunLike.Embedding
 import Mathlib.Order.Filter.TendstoCofinite
 
 /-! # Generated: implications between predicates, Combinatorics
