@@ -23,9 +23,9 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Group.Continuity
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.FunLike.Embedding
 import Mathlib.Data.Set.Countable
 import Mathlib.Geometry.Euclidean.PerpBisector
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
@@ -560,11 +560,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsHomeomorph.satTopologyIsQuotient
     OpenTheory.Assumptions.Generated.Task.SatTopologyIsQuotientMap f :=
   by obtain ⟨φ, rfl⟩ := h; exact @_root_.Homeomorph.isQuotientMap _ _ _ _ φ
 
-/-- A map of type `IsometryEquiv` satisfies `AntilipschitzWith` (Mathlib `IsometryClass.antilipschitz`). -/
+/-- A map of type `IsometryEquiv` satisfies `AntilipschitzWith` (Mathlib `IsometryClass.antilipschitzWith`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsIsometryEquiv.satAntilipschitzWith {α : Type u_1} {β : Type u_2} [PseudoEMetricSpace α] [PseudoEMetricSpace β] {f : α → β}
     (h : OpenTheory.Assumptions.Generated.Task.IsIsometryEquiv f) :
     OpenTheory.Assumptions.Generated.Task.SatAntilipschitzWith 1 f :=
-  by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryClass.antilipschitz _ _ _ _ _ _ _ φ
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryClass.antilipschitzWith _ _ _ _ _ _ _ φ
 
 /-- A map of type `IsometryEquiv` satisfies `Continuous` (Mathlib `HomeomorphClass.map_continuous`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsIsometryEquiv.satContinuous {α : Type u_1} {β : Type u_2} [PseudoEMetricSpace α] [PseudoEMetricSpace β] {f : α → β}
@@ -596,11 +596,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsIsometryEquiv.satIsometry {α : 
     OpenTheory.Assumptions.Generated.Task.SatIsometry f :=
   by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryEquiv.isometry _ _ _ _ φ
 
-/-- A map of type `IsometryEquiv` satisfies `LipschitzWith` (Mathlib `IsometryClass.lipschitz`). -/
+/-- A map of type `IsometryEquiv` satisfies `LipschitzWith` (Mathlib `IsometryClass.lipschitzWith`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsIsometryEquiv.satLipschitzWith {α : Type u_1} {β : Type u_2} [PseudoEMetricSpace α] [PseudoEMetricSpace β] {f : α → β}
     (h : OpenTheory.Assumptions.Generated.Task.IsIsometryEquiv f) :
     OpenTheory.Assumptions.Generated.Task.SatLipschitzWith 1 f :=
-  by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryClass.lipschitz _ _ _ _ _ _ _ φ
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryClass.lipschitzWith _ _ _ _ _ _ _ φ
 
 /-- A map of type `Locale.PT` satisfies `Monotone` (Mathlib `OrderHomClass.mono`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsLocalePT.satMonotone {L : Type u_1} [CompleteLattice L] {f : L → Prop}
@@ -757,6 +757,12 @@ theorem OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satFilterTen
     (h : OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn Set.univ f) :
     OpenTheory.Assumptions.Generated.Task.SatFilterTendsto Filter.atTop (nhds (Filter.atTop.limUnder f)) f :=
   @_root_.BoundedVariationOn.tendsto_atTop_limUnder _ _ _ _ _ _ _ h
+
+/-- `BoundedVariationOn` implies `IntervalIntegrable`, when `Set.uIcc a b ⊆ s` (Mathlib `BoundedVariationOn.intervalIntegrable`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satIntervalIntegrable {E : Type u_1} [NormedAddCommGroup E] {f : ℝ → E} {a : ℝ} {b : ℝ} {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsLocallyFiniteMeasure μ] {s : Set ℝ} (hs : Set.uIcc a b ⊆ s)
+    (h : OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn s f) :
+    OpenTheory.Assumptions.Generated.Task.SatIntervalIntegrable μ a b f :=
+  @_root_.BoundedVariationOn.intervalIntegrable _ _ _ _ _ _ _ _ h hs
 
 /-- `BoundedVariationOn` implies `LocallyBoundedVariationOn` (Mathlib `BoundedVariationOn.locallyBoundedVariationOn`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satLocallyBoundedVariationOn {α : Type u_1} [LinearOrder α] {E : Type u_2} [TopologicalSpace E] [WeakPseudoEMetricSpace E] {f : α → E} {s : Set α}
@@ -933,7 +939,7 @@ theorem OpenTheory.Assumptions.Generated.Task.SatContinuous.satUpperSemicontinuo
   @_root_.Continuous.upperSemicontinuous _ _ _ _ _ _ _ h
 
 /-- `ContinuousAt` implies `Asymptotics.IsBigO` (Mathlib `ContinuousAt.isBigO`). -/
-theorem OpenTheory.Assumptions.Generated.Task.SatContinuousAt.satAsymptoticsIsBigO {F : Type u_1} [Norm F] {α : Type u_2} {E : Type u_3} [NormedRing E] [One F] [NormOneClass F] [TopologicalSpace α] {f : α → E} {x : α}
+theorem OpenTheory.Assumptions.Generated.Task.SatContinuousAt.satAsymptoticsIsBigO {F : Type u_1} [Norm F] {α : Type u_2} {E : Type u_3} [NormedAddCommGroup E] [One F] [NormOneClass F] [TopologicalSpace α] {f : α → E} {x : α}
     (h : OpenTheory.Assumptions.Generated.Task.SatContinuousAt x f) :
     OpenTheory.Assumptions.Generated.Task.SatAsymptoticsIsBigO F (nhds x) (fun (x : α) ↦ 1) f :=
   @_root_.ContinuousAt.isBigO _ _ _ _ _ _ _ _ _ _ h
@@ -1070,11 +1076,11 @@ theorem OpenTheory.Assumptions.Generated.Task.SatContinuousOn.satSetMapsTo {α :
     OpenTheory.Assumptions.Generated.Task.SatSetMapsTo (connectedComponentIn s a) (connectedComponentIn (f '' s) (f a)) f :=
   @_root_.ContinuousOn.mapsTo_connectedComponentIn _ _ _ _ _ _ h _ hx
 
-/-- `ContinuousOn` implies `Set.SurjOn`, when `a ∈ s`, `b ∈ s` (Mathlib `ContinuousOn.surjOn_Icc`). -/
+/-- `ContinuousOn` implies `Set.SurjOn`, when `a ∈ s`, `b ∈ s` (Mathlib `ContinuousOn.surjOn_uIcc`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatContinuousOn.satSetSurjOn {α : Type u_1} [TopologicalSpace α] [ConditionallyCompleteLinearOrder α] [OrderTopology α] [DenselyOrdered α] {δ : Type u_2} [LinearOrder δ] [TopologicalSpace δ] [OrderClosedTopology δ] {s : Set α} [s.OrdConnected] {f : α → δ} {a : α} {b : α} (ha : a ∈ s) (hb : b ∈ s)
     (h : OpenTheory.Assumptions.Generated.Task.SatContinuousOn s f) :
-    OpenTheory.Assumptions.Generated.Task.SatSetSurjOn s (Set.Icc (f a) (f b)) f :=
-  @_root_.ContinuousOn.surjOn_Icc _ _ _ _ _ _ _ _ _ _ _ _ h _ _ ha hb
+    OpenTheory.Assumptions.Generated.Task.SatSetSurjOn s (Set.uIcc (f a) (f b)) f :=
+  @_root_.ContinuousOn.surjOn_uIcc _ _ _ _ _ _ _ _ _ _ _ _ h _ _ ha hb
 
 /-- `ContinuousOn` implies `MeasureTheory.StronglyMeasurable`, when `sᶜ.Countable` (Mathlib `ContinuousOn.stronglyMeasurable_of_countable_compl`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatContinuousOn.satStronglyMeasurable {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [TopologicalSpace α] [OpensMeasurableSpace α] [MeasurableSingletonClass α] [TopologicalSpace β] [TopologicalSpace.PseudoMetrizableSpace β] [SecondCountableTopologyEither α β] {f : α → β} {s : Set α} (hs : sᶜ.Countable)
@@ -1333,6 +1339,12 @@ theorem OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsC
     (h : OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap G f) :
     OpenTheory.Assumptions.Generated.Task.SatIsCoveringMap f :=
   @_root_.IsAddQuotientCoveringMap.isCoveringMap _ _ _ _ _ _ _ _ h
+
+/-- `IsAddQuotientCoveringMap` implies `IsLocalHomeomorph` (Mathlib `IsAddQuotientCoveringMap.isLocalHomeomorph`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsLocalHomeomorph {E : Type u_1} {X : Type u_2} [TopologicalSpace E] [TopologicalSpace X] {f : E → X} {G : Type u_3} [AddGroup G] [AddAction G E]
+    (h : OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap G f) :
+    OpenTheory.Assumptions.Generated.Task.SatIsLocalHomeomorph f :=
+  @_root_.IsAddQuotientCoveringMap.isLocalHomeomorph _ _ _ _ _ _ _ _ h
 
 /-- `IsAddQuotientCoveringMap` implies `IsOpenQuotientMap` (Mathlib `IsAddQuotientCoveringMap.isOpenQuotientMap`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsOpenQuotientMap {E : Type u_1} {X : Type u_2} [TopologicalSpace E] [TopologicalSpace X] {f : E → X} {G : Type u_3} [AddGroup G] [AddAction G E]
@@ -1652,6 +1664,12 @@ theorem OpenTheory.Assumptions.Generated.Task.SatIsLocallyConstant.satContinuous
     OpenTheory.Assumptions.Generated.Task.SatContinuous f :=
   @_root_.IsLocallyConstant.continuous _ _ _ _ _ h
 
+/-- `IsLocallyConstant` implies `Filter.EventuallyConst` (Mathlib `IsLocallyConstant.eventuallyConst`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatIsLocallyConstant.satFilterEventuallyConst {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] {f : X → Y} {x : X}
+    (h : OpenTheory.Assumptions.Generated.Task.SatIsLocallyConstant f) :
+    OpenTheory.Assumptions.Generated.Task.SatFilterEventuallyConst (nhds x) f :=
+  @_root_.IsLocallyConstant.eventuallyConst _ _ _ _ h _
+
 /-- `IsOpenMap` implies `DenseRange` (Mathlib `IsOpenMap.denseRange_of_isPreirreducibleSpace`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatIsOpenMap.satDenseRange {U : Type u_1} {X : Type u_2} [TopologicalSpace U] [Nonempty U] [TopologicalSpace X] {f : U → X} [PreirreducibleSpace X]
     (h : OpenTheory.Assumptions.Generated.Task.SatIsOpenMap f) :
@@ -1711,6 +1729,12 @@ theorem OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsCove
     (h : OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap G f) :
     OpenTheory.Assumptions.Generated.Task.SatIsCoveringMap f :=
   @_root_.IsQuotientCoveringMap.isCoveringMap _ _ _ _ _ _ _ _ h
+
+/-- `IsQuotientCoveringMap` implies `IsLocalHomeomorph` (Mathlib `IsQuotientCoveringMap.isLocalHomeomorph`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsLocalHomeomorph {E : Type u_1} {X : Type u_2} [TopologicalSpace E] [TopologicalSpace X] {f : E → X} {G : Type u_3} [Group G] [MulAction G E]
+    (h : OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap G f) :
+    OpenTheory.Assumptions.Generated.Task.SatIsLocalHomeomorph f :=
+  @_root_.IsQuotientCoveringMap.isLocalHomeomorph _ _ _ _ _ _ _ _ h
 
 /-- `IsQuotientCoveringMap` implies `IsOpenQuotientMap` (Mathlib `IsQuotientCoveringMap.isOpenQuotientMap`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsOpenQuotientMap {E : Type u_1} {X : Type u_2} [TopologicalSpace E] [TopologicalSpace X] {f : E → X} {G : Type u_3} [Group G] [MulAction G E]
@@ -2240,11 +2264,11 @@ theorem OpenTheory.Assumptions.Generated.Task.SatTopologyIsClosedEmbedding.satMe
     OpenTheory.Assumptions.Generated.Task.SatMeasurableEmbedding f :=
   @_root_.Topology.IsClosedEmbedding.measurableEmbedding _ _ _ _ _ _ _ _ _ h
 
-/-- `Topology.IsClosedEmbedding` implies `Topology.IsEmbedding` (Mathlib `Topology.IsClosedEmbedding.toIsEmbedding`). -/
-theorem OpenTheory.Assumptions.Generated.Task.SatTopologyIsClosedEmbedding.satTopologyIsEmbedding {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+/-- `Topology.IsClosedEmbedding` implies `Topology.IsEmbedding` (Mathlib `Topology.IsClosedEmbedding.isEmbedding`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatTopologyIsClosedEmbedding.satTopologyIsEmbedding {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X] [TopologicalSpace Y]
     (h : OpenTheory.Assumptions.Generated.Task.SatTopologyIsClosedEmbedding f) :
     OpenTheory.Assumptions.Generated.Task.SatTopologyIsEmbedding f :=
-  @_root_.Topology.IsClosedEmbedding.toIsEmbedding _ _ _ _ _ h
+  @_root_.Topology.IsClosedEmbedding.isEmbedding _ _ _ _ _ h
 
 /-- `Topology.IsClosedEmbedding` implies `Topology.IsInducing` (Mathlib `Topology.IsClosedEmbedding.isInducing`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatTopologyIsClosedEmbedding.satTopologyIsInducing {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X] [TopologicalSpace Y]

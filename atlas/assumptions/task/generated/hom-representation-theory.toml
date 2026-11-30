@@ -64,7 +64,6 @@ implies = [
   { id = "gen-hom-equiv", lean = "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isEquiv" },
   { id = "gen-hom-function-embedding", lean = "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isFunctionEmbedding" },
   { id = "gen-hom-homeomorph", lean = "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isHomeomorph", cover = true },
-  { id = "gen-hom-linear-map", lean = "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isLinearMap", cover = true },
   { id = "gen-hom-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isZeroHom" },
   { id = "gen-predicate-sat-continuous", lean = "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.satContinuous" },
   { id = "gen-predicate-sat-function-bijective", lean = "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.satFunctionBijective" },

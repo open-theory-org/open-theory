@@ -24,6 +24,10 @@ universe u_1 u_2 u_3 u_4
 def OpenTheory.Assumptions.Generated.Task.SatCondIndepFun {Ω : Type u_1} (m' : MeasurableSpace Ω) (mΩ : MeasurableSpace Ω) [StandardBorelSpace Ω] (hm' : m' ≤ mΩ) {β : Type u_2} (γ : Type u_3) [MeasurableSpace β] [MeasurableSpace γ] (g : Ω → γ) (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsFiniteMeasure μ] (f : Ω → β) : Prop :=
   _root_.ProbabilityTheory.CondIndepFun m' hm' f g μ
 
+/-- `X` satisfies `_root_.MeasureTheory.Filtration.HasLimitProcess X 𝓕 P` (generated from `MeasureTheory.Filtration.HasLimitProcess`). -/
+def OpenTheory.Assumptions.Generated.Task.SatFiltrationHasLimitProcess {ι : Type u_1} {Ω : Type u_2} {E : Type u_3} [Preorder ι] (mΩ : MeasurableSpace Ω) [TopologicalSpace E] (𝓕 : MeasureTheory.Filtration ι mΩ) (P : MeasureTheory.Measure Ω) (X : ι → Ω → E) : Prop :=
+  _root_.MeasureTheory.Filtration.HasLimitProcess X 𝓕 P
+
 /-- `ℓ` satisfies `_root_.ProbabilityTheory.HasArgminEstimator ℓ P π` (generated from `ProbabilityTheory.HasArgminEstimator`). -/
 def OpenTheory.Assumptions.Generated.Task.SatHasArgminEstimator {Θ : Type u_1} (𝓧 : Type u_2) (mΘ : MeasurableSpace Θ) (m𝓧 : MeasurableSpace 𝓧) [StandardBorelSpace Θ] [Nonempty Θ] {𝓨 : Type u_3} [MeasurableSpace 𝓨] (P : ProbabilityTheory.Kernel Θ 𝓧) [ProbabilityTheory.IsFiniteKernel P] (π : MeasureTheory.Measure Θ) [MeasureTheory.IsFiniteMeasure π] (ℓ : Θ → 𝓨 → ENNReal) : Prop :=
   _root_.ProbabilityTheory.HasArgminEstimator ℓ P π

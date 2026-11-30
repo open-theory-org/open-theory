@@ -5,6 +5,7 @@ import Assumptions.Generated.Hom.Logic
 import Assumptions.Generated.Hom.Order
 import Assumptions.Generated.Hom.Topology
 import Mathlib.Algebra.Group.Semigroup
+import Mathlib.Algebra.GroupWithZero.Equiv
 import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib.Order.BooleanAlgebra.Defs
 import Mathlib.Order.CompletePartialOrder
@@ -221,11 +222,6 @@ theorem OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isAlgEquivOfI
     (h : OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv R f) : OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike R f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
-/-- A map of type `ContinuousAlgEquiv` is a map of type `AlgEquiv` (same function). -/
-theorem OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isAlgEquivOfInstFunLike {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [TopologicalSpace A] [Semiring B] [TopologicalSpace B] [Algebra R A] [Algebra R B] {f : A → B}
-    (h : OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv R f) : OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike R f :=
-  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
-
 /-- A map of type `ContinuousAlgEquiv` is a map of type `AlgHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isAlgHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [TopologicalSpace A] [Semiring B] [TopologicalSpace B] [Algebra R A] [Algebra R B] {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv R f) : OpenTheory.Assumptions.Generated.Task.IsAlgHom R f :=
@@ -289,6 +285,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isLinearMap {
 /-- A map of type `ContinuousAlgEquiv` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isMonoidHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [TopologicalSpace A] [Semiring B] [TopologicalSpace B] [Algebra R A] [Algebra R B] {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `ContinuousAlgEquiv` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isMonoidWithZeroHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [TopologicalSpace A] [Semiring B] [TopologicalSpace B] [Algebra R A] [Algebra R B] {f : A → B}
+    (h : OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `ContinuousAlgEquiv` is a map of type `MulEquiv` (same function). -/
@@ -374,6 +375,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom.isLinearMap {R 
 /-- A map of type `ContinuousAlgHom` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom.isMonoidHom {R : Type u_1} [CommSemiring R] {A : Type u_2} [Semiring A] [TopologicalSpace A] {B : Type u_3} [Semiring B] [TopologicalSpace B] [Algebra R A] [Algebra R B] {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `ContinuousAlgHom` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom.isMonoidWithZeroHom {R : Type u_1} [CommSemiring R] {A : Type u_2} [Semiring A] [TopologicalSpace A] {B : Type u_3} [Semiring B] [TopologicalSpace B] [Algebra R A] [Algebra R B] {f : A → B}
+    (h : OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `ContinuousAlgHom` is a map of type `MulHom` (same function). -/

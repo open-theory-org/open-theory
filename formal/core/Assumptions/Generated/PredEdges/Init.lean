@@ -13,13 +13,13 @@ import Mathlib.Data.List.Shortlex
 import Mathlib.Data.Prod.Basic
 import Mathlib.Data.Set.Function
 import Mathlib.Data.Set.Monotone
-import Mathlib.Data.Sum.Order
 import Mathlib.Dynamics.FixedPoints.Basic
 import Mathlib.Order.Comparable
 import Mathlib.Order.Filter.Cofinite
 import Mathlib.Order.Filter.IsBounded
 import Mathlib.Order.Filter.TendstoCofinite
 import Mathlib.Order.PiLex
+import Mathlib.Order.Sum.Order
 import Mathlib.Order.WellFounded
 import Mathlib.Topology.Continuous
 import Mathlib.Topology.ContinuousOn

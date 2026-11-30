@@ -97,10 +97,6 @@ def OpenTheory.Assumptions.Generated.Task.SatMeasurable {α : Type u_1} {β : Ty
 def OpenTheory.Assumptions.Generated.Task.SatMeasurableEmbedding {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β] (f : α → β) : Prop :=
   _root_.MeasurableEmbedding f
 
-/-- `f` satisfies `_root_.MeasureTheory.Measure.QuasiMeasurePreserving f μa μb` (generated from `MeasureTheory.Measure.QuasiMeasurePreserving`). -/
-def OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving {α : Type u_1} {β : Type u_2} (mβ : MeasurableSpace β) (m0 : MeasurableSpace α) (μa : MeasureTheory.Measure α) (μb : MeasureTheory.Measure β) (f : α → β) : Prop :=
-  _root_.MeasureTheory.Measure.QuasiMeasurePreserving f μa μb
-
 /-- `f` satisfies `_root_.MeasureTheory.MemLp f p μ` (generated from `MeasureTheory.MemLp`). -/
 def OpenTheory.Assumptions.Generated.Task.SatMemLp {α : Type u_1} {ε : Type u_2} (m0 : MeasurableSpace α) [ENorm ε] [TopologicalSpace ε] (p : ENNReal) (μ : MeasureTheory.Measure α) (f : α → ε) : Prop :=
   _root_.MeasureTheory.MemLp f p μ
@@ -108,6 +104,10 @@ def OpenTheory.Assumptions.Generated.Task.SatMemLp {α : Type u_1} {ε : Type u_
 /-- `f` satisfies `_root_.MeasureTheory.NullMeasurable f μ` (generated from `MeasureTheory.NullMeasurable`). -/
 def OpenTheory.Assumptions.Generated.Task.SatNullMeasurable {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β] (μ : MeasureTheory.Measure α) (f : α → β) : Prop :=
   _root_.MeasureTheory.NullMeasurable f μ
+
+/-- `f` satisfies `_root_.MeasureTheory.QuasiMeasurePreserving f μa μb` (generated from `MeasureTheory.QuasiMeasurePreserving`). -/
+def OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving {α : Type u_1} {β : Type u_2} (mβ : MeasurableSpace β) (m0 : MeasurableSpace α) (μa : MeasureTheory.Measure α) (μb : MeasureTheory.Measure β) (f : α → β) : Prop :=
+  _root_.MeasureTheory.QuasiMeasurePreserving f μa μb
 
 /-- `f` satisfies `_root_.MeasureTheory.StronglyMeasurable f` (generated from `MeasureTheory.StronglyMeasurable`). -/
 def OpenTheory.Assumptions.Generated.Task.SatStronglyMeasurable {α : Type u_1} {β : Type u_2} [TopologicalSpace β] [MeasurableSpace α] (f : α → β) : Prop :=

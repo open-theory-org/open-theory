@@ -2,6 +2,7 @@ import Assumptions.Generated.Hom.Algebra
 import Assumptions.Generated.Hom.FieldTheory
 import Assumptions.Generated.Hom.GroupTheory
 import Assumptions.Generated.Hom.Logic
+import Mathlib.Algebra.GroupWithZero.Equiv
 import Mathlib.FieldTheory.PolynomialGaloisGroup
 
 /-! # Generated: inclusions among bundled maps, FieldTheory
@@ -39,6 +40,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isLinearMap {F : Type u
 /-- A map of type `Field.Emb` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isMonoidHom {F : Type u_1} {E : Type u_2} [Field F] [Field E] [Algebra F E] {f : E → AlgebraicClosure E}
     (h : OpenTheory.Assumptions.Generated.Task.IsFieldEmb F f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `Field.Emb` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isMonoidWithZeroHom {F : Type u_1} {E : Type u_2} [Field F] [Field E] [Algebra F E] {f : E → AlgebraicClosure E}
+    (h : OpenTheory.Assumptions.Generated.Task.IsFieldEmb F f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `Field.Emb` is a map of type `MulHom` (same function). -/
@@ -124,6 +130,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsPolynomialGal.isModuleEnd {F : T
 /-- A map of type `Polynomial.Gal` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsPolynomialGal.isMonoidHom {F : Type u_1} [Field F] {p : Polynomial F} {f : p.SplittingField → p.SplittingField}
     (h : OpenTheory.Assumptions.Generated.Task.IsPolynomialGal f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `Polynomial.Gal` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsPolynomialGal.isMonoidWithZeroHom {F : Type u_1} [Field F] {p : Polynomial F} {f : p.SplittingField → p.SplittingField}
+    (h : OpenTheory.Assumptions.Generated.Task.IsPolynomialGal f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `Polynomial.Gal` is a map of type `MulAut` (same function). -/

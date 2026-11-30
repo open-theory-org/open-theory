@@ -1,5 +1,4 @@
 import Assumptions.Task
-import Mathlib.Data.PEquiv
 import Mathlib.Data.Set.FiniteExhaustion
 import Mathlib.Topology.Homotopy.HomotopyGroup
 
@@ -18,10 +17,6 @@ universe u_1 u_2
 /-- `f` is a map of the Mathlib type `α →₀ M` (generated from `Finsupp`). -/
 def OpenTheory.Assumptions.Generated.Task.IsFinsupp {α : Type u_1} {M : Type u_2} [Zero M] (f : α → M) : Prop :=
   OpenTheory.Assumptions.Task.IsHom (α →₀ M) f
-
-/-- `f` is a map of the Mathlib type `α ≃. β` (generated from `PEquiv`). -/
-def OpenTheory.Assumptions.Generated.Task.IsPEquiv {α : Type u_1} {β : Type u_2} (f : α → Option β) : Prop :=
-  OpenTheory.Assumptions.Task.IsHom (α ≃. β) f
 
 /-- `f` is a map of the Mathlib type `↑(GenLoop N X x)` (generated from `Set.Elem`). -/
 def OpenTheory.Assumptions.Generated.Task.IsSetElemOfInstFunLike {N : Type u_1} {X : Type u_2} [TopologicalSpace X] (x : X) (f : (N → ↑unitInterval) → X) : Prop :=

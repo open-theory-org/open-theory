@@ -11,7 +11,7 @@ near a region, and what survives the move to that neighbourhood.
 
 | Part | Organized by | Size | Gaps |
 | --- | --- | --- | --- |
-| [I. Assumptions](#i-assumption-space) | 6 axes | 163 primitives (154 defined), 1446 generated, 4 instances | [I.4](#i4-gaps) |
+| [I. Assumptions](#i-assumption-space) | 6 axes | 163 primitives (154 defined), 1454 generated, 4 instances | [I.4](#i4-gaps) |
 | [II. Theorems](#ii-theorem-space) | 4 quantities × 3 modalities | 20 theorems (13 with the region in the statement), 6 of 12 pairs, covered cells 8 of 1956 | [II.4](#ii4-gaps) |
 | [III. Bridge](#iii-bridge) | 5 kinds | 13 cards (0 open); located or proved untestable: samples 4 of 89, queries 7 of 89 | [III.3](#iii3-gaps) |
 
@@ -86,17 +86,17 @@ diagram).
 
 | Axis | Family | Primitives | Inclusions (cover) | Cards |
 | --- | --- | --- | --- | --- |
-| task | hom-algebra | 60 | 370 (110) | [hom-algebra.toml](assumptions/task/generated/hom-algebra.toml) |
-| task | hom-analysis | 25 | 90 (32) | [hom-analysis.toml](assumptions/task/generated/hom-analysis.toml) |
-| task | hom-basic | 1 | 0 (0) | [hom-basic.toml](assumptions/task/generated/hom-basic.toml) |
+| task | hom-algebra | 60 | 377 (110) | [hom-algebra.toml](assumptions/task/generated/hom-algebra.toml) |
+| task | hom-analysis | 27 | 101 (38) | [hom-analysis.toml](assumptions/task/generated/hom-analysis.toml) |
+| task | hom-basic | 2 | 0 (0) | [hom-basic.toml](assumptions/task/generated/hom-basic.toml) |
 | task | hom-category-theory | 5 | 0 (0) | [hom-category-theory.toml](assumptions/task/generated/hom-category-theory.toml) |
 | task | hom-combinatorics | 10 | 14 (5) | [hom-combinatorics.toml](assumptions/task/generated/hom-combinatorics.toml) |
-| task | hom-data | 5 | 22 (7) | [hom-data.toml](assumptions/task/generated/hom-data.toml) |
+| task | hom-data | 4 | 22 (7) | [hom-data.toml](assumptions/task/generated/hom-data.toml) |
 | task | hom-dynamics | 1 | 6 (1) | [hom-dynamics.toml](assumptions/task/generated/hom-dynamics.toml) |
-| task | hom-field-theory | 2 | 33 (15) | [hom-field-theory.toml](assumptions/task/generated/hom-field-theory.toml) |
+| task | hom-field-theory | 2 | 35 (15) | [hom-field-theory.toml](assumptions/task/generated/hom-field-theory.toml) |
 | task | hom-geometry | 6 | 25 (8) | [hom-geometry.toml](assumptions/task/generated/hom-geometry.toml) |
-| task | hom-group-theory | 20 | 52 (17) | [hom-group-theory.toml](assumptions/task/generated/hom-group-theory.toml) |
-| task | hom-init | 13 | 28 (9) | [hom-init.toml](assumptions/task/generated/hom-init.toml) |
+| task | hom-group-theory | 20 | 53 (17) | [hom-group-theory.toml](assumptions/task/generated/hom-group-theory.toml) |
+| task | hom-init | 13 | 29 (9) | [hom-init.toml](assumptions/task/generated/hom-init.toml) |
 | task | hom-linear-algebra | 14 | 48 (16) | [hom-linear-algebra.toml](assumptions/task/generated/hom-linear-algebra.toml) |
 | task | hom-logic | 3 | 12 (3) | [hom-logic.toml](assumptions/task/generated/hom-logic.toml) |
 | task | hom-measure-theory | 11 | 7 (2) | [hom-measure-theory.toml](assumptions/task/generated/hom-measure-theory.toml) |
@@ -104,15 +104,15 @@ diagram).
 | task | hom-number-theory | 12 | 26 (12) | [hom-number-theory.toml](assumptions/task/generated/hom-number-theory.toml) |
 | task | hom-order | 29 | 126 (41) | [hom-order.toml](assumptions/task/generated/hom-order.toml) |
 | task | hom-probability | 2 | 2 (2) | [hom-probability.toml](assumptions/task/generated/hom-probability.toml) |
-| task | hom-representation-theory | 6 | 40 (12) | [hom-representation-theory.toml](assumptions/task/generated/hom-representation-theory.toml) |
-| task | hom-ring-theory | 16 | 142 (28) | [hom-ring-theory.toml](assumptions/task/generated/hom-ring-theory.toml) |
-| task | hom-topology | 52 | 283 (75) | [hom-topology.toml](assumptions/task/generated/hom-topology.toml) |
+| task | hom-representation-theory | 6 | 39 (11) | [hom-representation-theory.toml](assumptions/task/generated/hom-representation-theory.toml) |
+| task | hom-ring-theory | 16 | 150 (27) | [hom-ring-theory.toml](assumptions/task/generated/hom-ring-theory.toml) |
+| task | hom-topology | 52 | 284 (74) | [hom-topology.toml](assumptions/task/generated/hom-topology.toml) |
 | task | kernel-predicate-probability | 13 | 8 (8) | [kernel-predicate-probability.toml](assumptions/task/generated/kernel-predicate-probability.toml) |
 | task | kernel-probability | 45 | 0 (0) | [kernel-probability.toml](assumptions/task/generated/kernel-probability.toml) |
 | task | predicate-algebra | 31 | 16 (15) | [predicate-algebra.toml](assumptions/task/generated/predicate-algebra.toml) |
 | task | predicate-algebraic-geometry | 4 | 0 (0) | [predicate-algebraic-geometry.toml](assumptions/task/generated/predicate-algebraic-geometry.toml) |
 | task | predicate-algebraic-topology | 1 | 0 (0) | [predicate-algebraic-topology.toml](assumptions/task/generated/predicate-algebraic-topology.toml) |
-| task | predicate-analysis | 103 | 326 (217) | [predicate-analysis.toml](assumptions/task/generated/predicate-analysis.toml) |
+| task | predicate-analysis | 105 | 327 (218) | [predicate-analysis.toml](assumptions/task/generated/predicate-analysis.toml) |
 | task | predicate-basic | 3 | 0 (0) | [predicate-basic.toml](assumptions/task/generated/predicate-basic.toml) |
 | task | predicate-category-theory | 11 | 4 (4) | [predicate-category-theory.toml](assumptions/task/generated/predicate-category-theory.toml) |
 | task | predicate-combinatorics | 14 | 7 (7) | [predicate-combinatorics.toml](assumptions/task/generated/predicate-combinatorics.toml) |
@@ -123,25 +123,25 @@ diagram).
 | task | predicate-geometry | 48 | 85 (59) | [predicate-geometry.toml](assumptions/task/generated/predicate-geometry.toml) |
 | task | predicate-group-theory | 11 | 1 (1) | [predicate-group-theory.toml](assumptions/task/generated/predicate-group-theory.toml) |
 | task | predicate-init | 61 | 87 (79) | [predicate-init.toml](assumptions/task/generated/predicate-init.toml) |
-| task | predicate-linear-algebra | 18 | 7 (6) | [predicate-linear-algebra.toml](assumptions/task/generated/predicate-linear-algebra.toml) |
+| task | predicate-linear-algebra | 20 | 11 (8) | [predicate-linear-algebra.toml](assumptions/task/generated/predicate-linear-algebra.toml) |
 | task | predicate-logic | 35 | 22 (19) | [predicate-logic.toml](assumptions/task/generated/predicate-logic.toml) |
 | task | predicate-measure-theory | 33 | 61 (58) | [predicate-measure-theory.toml](assumptions/task/generated/predicate-measure-theory.toml) |
 | task | predicate-model-theory | 6 | 0 (0) | [predicate-model-theory.toml](assumptions/task/generated/predicate-model-theory.toml) |
 | task | predicate-number-theory | 12 | 4 (4) | [predicate-number-theory.toml](assumptions/task/generated/predicate-number-theory.toml) |
-| task | predicate-order | 101 | 184 (143) | [predicate-order.toml](assumptions/task/generated/predicate-order.toml) |
-| task | predicate-probability | 47 | 38 (34) | [predicate-probability.toml](assumptions/task/generated/predicate-probability.toml) |
+| task | predicate-order | 102 | 184 (143) | [predicate-order.toml](assumptions/task/generated/predicate-order.toml) |
+| task | predicate-probability | 48 | 38 (34) | [predicate-probability.toml](assumptions/task/generated/predicate-probability.toml) |
 | task | predicate-representation-theory | 8 | 1 (1) | [predicate-representation-theory.toml](assumptions/task/generated/predicate-representation-theory.toml) |
 | task | predicate-ring-theory | 20 | 9 (8) | [predicate-ring-theory.toml](assumptions/task/generated/predicate-ring-theory.toml) |
 | task | predicate-set-theory | 3 | 1 (1) | [predicate-set-theory.toml](assumptions/task/generated/predicate-set-theory.toml) |
 | task | predicate-tactic | 5 | 2 (2) | [predicate-tactic.toml](assumptions/task/generated/predicate-tactic.toml) |
-| task | predicate-topology | 145 | 292 (211) | [predicate-topology.toml](assumptions/task/generated/predicate-topology.toml) |
+| task | predicate-topology | 145 | 296 (211) | [predicate-topology.toml](assumptions/task/generated/predicate-topology.toml) |
 | task | quotient-algebra | 7 | 0 (0) | [quotient-algebra.toml](assumptions/task/generated/quotient-algebra.toml) |
 | task | quotient-algebraic-geometry | 2 | 0 (0) | [quotient-algebraic-geometry.toml](assumptions/task/generated/quotient-algebraic-geometry.toml) |
 | task | quotient-batteries | 1 | 0 (0) | [quotient-batteries.toml](assumptions/task/generated/quotient-batteries.toml) |
 | task | quotient-category-theory | 3 | 0 (0) | [quotient-category-theory.toml](assumptions/task/generated/quotient-category-theory.toml) |
 | task | quotient-combinatorics | 5 | 0 (0) | [quotient-combinatorics.toml](assumptions/task/generated/quotient-combinatorics.toml) |
 | task | quotient-computability | 1 | 0 (0) | [quotient-computability.toml](assumptions/task/generated/quotient-computability.toml) |
-| task | quotient-data | 14 | 0 (0) | [quotient-data.toml](assumptions/task/generated/quotient-data.toml) |
+| task | quotient-data | 6 | 0 (0) | [quotient-data.toml](assumptions/task/generated/quotient-data.toml) |
 | task | quotient-field-theory | 1 | 0 (0) | [quotient-field-theory.toml](assumptions/task/generated/quotient-field-theory.toml) |
 | task | quotient-group-theory | 15 | 0 (0) | [quotient-group-theory.toml](assumptions/task/generated/quotient-group-theory.toml) |
 | task | quotient-init | 1 | 0 (0) | [quotient-init.toml](assumptions/task/generated/quotient-init.toml) |
@@ -150,15 +150,15 @@ diagram).
 | task | quotient-measure-theory | 1 | 0 (0) | [quotient-measure-theory.toml](assumptions/task/generated/quotient-measure-theory.toml) |
 | task | quotient-model-theory | 2 | 0 (0) | [quotient-model-theory.toml](assumptions/task/generated/quotient-model-theory.toml) |
 | task | quotient-number-theory | 1 | 0 (0) | [quotient-number-theory.toml](assumptions/task/generated/quotient-number-theory.toml) |
-| task | quotient-order | 6 | 0 (0) | [quotient-order.toml](assumptions/task/generated/quotient-order.toml) |
+| task | quotient-order | 14 | 0 (0) | [quotient-order.toml](assumptions/task/generated/quotient-order.toml) |
 | task | quotient-ring-theory | 1 | 0 (0) | [quotient-ring-theory.toml](assumptions/task/generated/quotient-ring-theory.toml) |
 | task | quotient-std | 2 | 0 (0) | [quotient-std.toml](assumptions/task/generated/quotient-std.toml) |
 | task | quotient-topology | 7 | 0 (0) | [quotient-topology.toml](assumptions/task/generated/quotient-topology.toml) |
-| population | law-probability | 22 | 0 (0) | [law-probability.toml](assumptions/population/generated/law-probability.toml) |
+| population | law-probability | 21 | 0 (0) | [law-probability.toml](assumptions/population/generated/law-probability.toml) |
 | population | measure-predicate-analysis | 1 | 0 (0) | [measure-predicate-analysis.toml](assumptions/population/generated/measure-predicate-analysis.toml) |
 | population | measure-predicate-dynamics | 2 | 2 (2) | [measure-predicate-dynamics.toml](assumptions/population/generated/measure-predicate-dynamics.toml) |
 | population | measure-predicate-measure-theory | 49 | 72 (56) | [measure-predicate-measure-theory.toml](assumptions/population/generated/measure-predicate-measure-theory.toml) |
-| population | measure-predicate-probability | 4 | 1 (1) | [measure-predicate-probability.toml](assumptions/population/generated/measure-predicate-probability.toml) |
+| population | measure-predicate-probability | 5 | 1 (1) | [measure-predicate-probability.toml](assumptions/population/generated/measure-predicate-probability.toml) |
 | architecture | torch-activation-torch-lean | 5 | 0 (0) | [torch-activation-torch-lean.toml](assumptions/architecture/generated/torch-activation-torch-lean.toml) |
 | architecture | torch-layer-torch-lean | 53 | 0 (0) | [torch-layer-torch-lean.toml](assumptions/architecture/generated/torch-layer-torch-lean.toml) |
 | architecture | torch-op-torch-lean | 42 | 0 (0) | [torch-op-torch-lean.toml](assumptions/architecture/generated/torch-op-torch-lean.toml) |
@@ -173,19 +173,19 @@ fails on any other. Per-case statuses: `tools/atlas/coverage.json`.
 
 | Source | Found | Generated | Carded | Skipped | Failed | Covered |
 | --- | --- | --- | --- | --- | --- | --- |
-| hom | 308 | 297 | 0 | 7 | 4 | 96% |
+| hom | 310 | 299 | 0 | 7 | 4 | 96% |
 | kernel | 46 | 45 | 0 | 0 | 1 | 98% |
 | kernel-predicate | 13 | 13 | 0 | 0 | 0 | 100% |
-| law | 43 | 22 | 17 | 4 | 0 | 91% |
-| measure-predicate | 57 | 56 | 0 | 1 | 0 | 98% |
-| predicate | 884 | 817 | 0 | 64 | 3 | 92% |
+| law | 41 | 21 | 17 | 3 | 0 | 93% |
+| measure-predicate | 58 | 57 | 0 | 1 | 0 | 98% |
+| predicate | 887 | 823 | 0 | 61 | 3 | 93% |
 | quotient | 74 | 74 | 0 | 0 | 0 | 100% |
 | torch-activation | 5 | 5 | 0 | 0 | 0 | 100% |
 | torch-layer | 73 | 53 | 0 | 20 | 0 | 73% |
 | torch-loss | 11 | 11 | 0 | 0 | 0 | 100% |
 | torch-op | 42 | 42 | 0 | 0 | 0 | 100% |
 | torch-optimizer | 11 | 11 | 0 | 0 | 0 | 100% |
-| **all** | 1567 | 1446 | 17 | 96 | 8 | 93% |
+| **all** | 1571 | 1454 | 17 | 92 | 8 | 94% |
 
 ### I.4 Gaps
 
@@ -404,20 +404,20 @@ Summary by quantity, modality and axis (`covered / partial / open`, where covere
 | T4 universal | 0 / 0 / 36 | 0 / 1 / 33 | 0 / 6 / 13 | 0 / 0 / 56 | 0 / 0 / 11 | 0 / 3 / 4 | 0 / 10 / 153 |
 | **all** | 1 / 3 / 428 | 1 / 8 / 399 | 2 / 18 / 208 | 1 / 4 / 667 | 0 / 6 / 126 | 3 / 9 / 72 | 8 / 48 / 1900 |
 
-Generated primitives (1446, same rules):
+Generated primitives (1454, same rules):
 
-- T1 Identifiability (upper): 0 covered, 0 touched (1446 open).
-- T1 Identifiability (lower): 0 covered, 0 touched (1446 open).
-- T1 Identifiability (universal): 0 covered, 0 touched (1446 open).
-- T2 Approximation (upper): 0 covered, 0 touched (1446 open).
-- T2 Approximation (lower): 0 covered, 0 touched (1446 open).
-- T2 Approximation (universal): 0 covered, 0 touched (1446 open).
-- T3 Optimization (upper): 0 covered, 0 touched (1446 open).
-- T3 Optimization (lower): 0 covered, 0 touched (1446 open).
-- T3 Optimization (universal): 0 covered, 0 touched (1446 open).
-- T4 Statistics (upper): 0 covered, 0 touched (1446 open).
-- T4 Statistics (lower): 0 covered, 0 touched (1446 open).
-- T4 Statistics (universal): 0 covered, 0 touched (1446 open).
+- T1 Identifiability (upper): 0 covered, 0 touched (1454 open).
+- T1 Identifiability (lower): 0 covered, 0 touched (1454 open).
+- T1 Identifiability (universal): 0 covered, 0 touched (1454 open).
+- T2 Approximation (upper): 0 covered, 0 touched (1454 open).
+- T2 Approximation (lower): 0 covered, 0 touched (1454 open).
+- T2 Approximation (universal): 0 covered, 0 touched (1454 open).
+- T3 Optimization (upper): 0 covered, 0 touched (1454 open).
+- T3 Optimization (lower): 0 covered, 0 touched (1454 open).
+- T3 Optimization (universal): 0 covered, 0 touched (1454 open).
+- T4 Statistics (upper): 0 covered, 0 touched (1454 open).
+- T4 Statistics (lower): 0 covered, 0 touched (1454 open).
+- T4 Statistics (universal): 0 covered, 0 touched (1454 open).
 
 ### II.3 Instances × quantities
 

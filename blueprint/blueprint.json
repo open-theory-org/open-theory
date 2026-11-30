@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-01T09:08:08.167384+00:00",
-  "toolchain": "leanprover/lean4:v4.34.0",
+  "generatedAt": "2026-12-01T11:57:47.852031+00:00",
+  "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
   "nodesCount": 597,
   "nodes": [
@@ -3518,7 +3518,7 @@
     {
       "id": "atlas:task:gen:hom-analysis",
       "kind": "definition",
-      "title": "Generated task primitives: hom-analysis (25)",
+      "title": "Generated task primitives: hom-analysis (27)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.IsAddGroupNorm",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.IsAddGroupNorm",
@@ -3528,6 +3528,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsAlgebraNorm",
         "OpenTheory.Assumptions.Generated.Task.IsBoxIntegralBoxAdditiveMap",
         "OpenTheory.Assumptions.Generated.Task.IsCompletelyPositiveMap",
+        "OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousLinearMapWOT",
         "OpenTheory.Assumptions.Generated.Task.IsGroupNorm",
         "OpenTheory.Assumptions.Generated.Task.IsGroupSeminorm",
@@ -3545,7 +3546,8 @@
         "OpenTheory.Assumptions.Generated.Task.IsRingSeminorm",
         "OpenTheory.Assumptions.Generated.Task.IsRKHSH",
         "OpenTheory.Assumptions.Generated.Task.IsSchwartzMap",
-        "OpenTheory.Assumptions.Generated.Task.IsSeminorm"
+        "OpenTheory.Assumptions.Generated.Task.IsSeminorm",
+        "OpenTheory.Assumptions.Generated.Task.IsTestFunction"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -3564,7 +3566,7 @@
         "status": "defined",
         "generated": true,
         "source": "hom",
-        "count": 25,
+        "count": 27,
         "card": "atlas/assumptions/task/generated/hom-analysis.toml",
         "specializes": "is-hom"
       },
@@ -3573,9 +3575,10 @@
     {
       "id": "atlas:task:gen:hom-basic",
       "kind": "definition",
-      "title": "Generated task primitives: hom-basic (1)",
-      "leanName": "OpenTheory.Assumptions.Generated.Task.IsSetRelHom",
+      "title": "Generated task primitives: hom-basic (2)",
+      "leanName": "OpenTheory.Assumptions.Generated.Task.IsPEquiv",
       "leanNames": [
+        "OpenTheory.Assumptions.Generated.Task.IsPEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsSetRelHom"
       ],
       "statementFormalized": true,
@@ -3595,7 +3598,7 @@
         "status": "defined",
         "generated": true,
         "source": "hom",
-        "count": 1,
+        "count": 2,
         "card": "atlas/assumptions/task/generated/hom-basic.toml",
         "specializes": "is-hom"
       },
@@ -3679,11 +3682,10 @@
     {
       "id": "atlas:task:gen:hom-data",
       "kind": "definition",
-      "title": "Generated task primitives: hom-data (5)",
+      "title": "Generated task primitives: hom-data (4)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.IsFinsupp",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.IsFinsupp",
-        "OpenTheory.Assumptions.Generated.Task.IsPEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsSetElemOfInstFunLike",
         "OpenTheory.Assumptions.Generated.Task.IsSetElemOfInstFunLike_2",
         "OpenTheory.Assumptions.Generated.Task.IsSetFiniteExhaustion"
@@ -3705,7 +3707,7 @@
         "status": "defined",
         "generated": true,
         "source": "hom",
-        "count": 5,
+        "count": 4,
         "card": "atlas/assumptions/task/generated/hom-data.toml",
         "specializes": "is-hom"
       },
@@ -4589,7 +4591,7 @@
     {
       "id": "atlas:task:gen:predicate-analysis",
       "kind": "definition",
-      "title": "Generated task primitives: predicate-analysis (103)",
+      "title": "Generated task primitives: predicate-analysis (105)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.SatAbsolutelyMonotoneOn",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.SatAbsolutelyMonotoneOn",
@@ -4636,6 +4638,7 @@
         "OpenTheory.Assumptions.Generated.Task.SatDifferentiableWithinAt",
         "OpenTheory.Assumptions.Generated.Task.SatDistributionIsVanishingOn",
         "OpenTheory.Assumptions.Generated.Task.SatFunctionHasTemperateGrowth",
+        "OpenTheory.Assumptions.Generated.Task.SatFunctionIsRadial",
         "OpenTheory.Assumptions.Generated.Task.SatHasConstantSpeedOnWith",
         "OpenTheory.Assumptions.Generated.Task.SatHasDerivAt",
         "OpenTheory.Assumptions.Generated.Task.SatHasDerivAtFilter",
@@ -4690,6 +4693,7 @@
         "OpenTheory.Assumptions.Generated.Task.SatStrongConcaveOn",
         "OpenTheory.Assumptions.Generated.Task.SatStrongConvexOn",
         "OpenTheory.Assumptions.Generated.Task.SatSubadditive",
+        "OpenTheory.Assumptions.Generated.Task.SatSubmultiplicative",
         "OpenTheory.Assumptions.Generated.Task.SatSuccDiffBounded",
         "OpenTheory.Assumptions.Generated.Task.SatUniformConcaveOn",
         "OpenTheory.Assumptions.Generated.Task.SatUniformConvexOn",
@@ -4712,7 +4716,7 @@
         "status": "defined",
         "generated": true,
         "source": "predicate",
-        "count": 103,
+        "count": 105,
         "card": "atlas/assumptions/task/generated/predicate-analysis.toml"
       },
       "regionDependencies": []
@@ -4936,6 +4940,7 @@
         "OpenTheory.Assumptions.Generated.Task.SatFinsuppNonTorsionWeight",
         "OpenTheory.Assumptions.Generated.Task.SatIsDvdSequence",
         "OpenTheory.Assumptions.Generated.Task.SatListForall",
+        "OpenTheory.Assumptions.Generated.Task.SatListInterleaves",
         "OpenTheory.Assumptions.Generated.Task.SatListShortlex",
         "OpenTheory.Assumptions.Generated.Task.SatListSublistForall",
         "OpenTheory.Assumptions.Generated.Task.SatListTriplewise",
@@ -4959,7 +4964,6 @@
         "OpenTheory.Assumptions.Generated.Task.SatSetPairwiseDisjoint",
         "OpenTheory.Assumptions.Generated.Task.SatSetRightInvOn",
         "OpenTheory.Assumptions.Generated.Task.SatSetSurjOn",
-        "OpenTheory.Assumptions.Generated.Task.SatSigmaLex",
         "OpenTheory.Assumptions.Generated.Task.SatStreamAll",
         "OpenTheory.Assumptions.Generated.Task.SatStreamAny",
         "OpenTheory.Assumptions.Generated.Task.SatStreamIsBisimulation",
@@ -5245,10 +5249,12 @@
     {
       "id": "atlas:task:gen:predicate-linear-algebra",
       "kind": "definition",
-      "title": "Generated task primitives: predicate-linear-algebra (18)",
-      "leanName": "OpenTheory.Assumptions.Generated.Task.SatAffineIndependent",
+      "title": "Generated task primitives: predicate-linear-algebra (20)",
+      "leanName": "OpenTheory.Assumptions.Generated.Task.SatAffineIndepOn",
       "leanNames": [
+        "OpenTheory.Assumptions.Generated.Task.SatAffineIndepOn",
         "OpenTheory.Assumptions.Generated.Task.SatAffineIndependent",
+        "OpenTheory.Assumptions.Generated.Task.SatEchelonDecomposition",
         "OpenTheory.Assumptions.Generated.Task.SatIsBilinearMap",
         "OpenTheory.Assumptions.Generated.Task.SatLinearIndepOn",
         "OpenTheory.Assumptions.Generated.Task.SatLinearIndependent",
@@ -5283,7 +5289,7 @@
         "status": "defined",
         "generated": true,
         "source": "predicate",
-        "count": 18,
+        "count": 20,
         "card": "atlas/assumptions/task/generated/predicate-linear-algebra.toml"
       },
       "regionDependencies": []
@@ -5377,9 +5383,9 @@
         "OpenTheory.Assumptions.Generated.Task.SatLocallyIntegrableOn",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurableEmbedding",
-        "OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving",
         "OpenTheory.Assumptions.Generated.Task.SatMemLp",
         "OpenTheory.Assumptions.Generated.Task.SatNullMeasurable",
+        "OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving",
         "OpenTheory.Assumptions.Generated.Task.SatStronglyMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatStronglyMeasurableAtFilter",
         "OpenTheory.Assumptions.Generated.Task.SatTendstoInDistribution",
@@ -5489,7 +5495,7 @@
     {
       "id": "atlas:task:gen:predicate-order",
       "kind": "definition",
-      "title": "Generated task primitives: predicate-order (101)",
+      "title": "Generated task primitives: predicate-order (102)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.SatAntisymmRel",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.SatAntisymmRel",
@@ -5585,6 +5591,7 @@
         "OpenTheory.Assumptions.Generated.Task.SatSetPartiallyWellOrderedOnIsMinBadSeq",
         "OpenTheory.Assumptions.Generated.Task.SatSetUnbounded",
         "OpenTheory.Assumptions.Generated.Task.SatSetWellFoundedOn",
+        "OpenTheory.Assumptions.Generated.Task.SatSigmaLex",
         "OpenTheory.Assumptions.Generated.Task.SatStrictAnti",
         "OpenTheory.Assumptions.Generated.Task.SatStrictAntiOn",
         "OpenTheory.Assumptions.Generated.Task.SatStrictMono",
@@ -5610,7 +5617,7 @@
         "status": "defined",
         "generated": true,
         "source": "predicate",
-        "count": 101,
+        "count": 102,
         "card": "atlas/assumptions/task/generated/predicate-order.toml"
       },
       "regionDependencies": []
@@ -5618,10 +5625,11 @@
     {
       "id": "atlas:task:gen:predicate-probability",
       "kind": "definition",
-      "title": "Generated task primitives: predicate-probability (47)",
+      "title": "Generated task primitives: predicate-probability (48)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.SatCondIndepFun",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.SatCondIndepFun",
+        "OpenTheory.Assumptions.Generated.Task.SatFiltrationHasLimitProcess",
         "OpenTheory.Assumptions.Generated.Task.SatHasArgminEstimator",
         "OpenTheory.Assumptions.Generated.Task.SatHasCondDistrib",
         "OpenTheory.Assumptions.Generated.Task.SatHasCondSubgaussianMGF",
@@ -5685,7 +5693,7 @@
         "status": "defined",
         "generated": true,
         "source": "predicate",
-        "count": 47,
+        "count": 48,
         "card": "atlas/assumptions/task/generated/predicate-probability.toml"
       },
       "regionDependencies": []
@@ -6213,21 +6221,13 @@
     {
       "id": "atlas:task:gen:quotient-data",
       "kind": "definition",
-      "title": "Generated task primitives: quotient-data (14)",
-      "leanName": "OpenTheory.Assumptions.Generated.Task.RespectsIndexedPartitionSetoid",
+      "title": "Generated task primitives: quotient-data (6)",
+      "leanName": "OpenTheory.Assumptions.Generated.Task.RespectsListIsRotatedSetoid",
       "leanNames": [
-        "OpenTheory.Assumptions.Generated.Task.RespectsIndexedPartitionSetoid",
         "OpenTheory.Assumptions.Generated.Task.RespectsListIsRotatedSetoid",
         "OpenTheory.Assumptions.Generated.Task.RespectsListVectorPermIsSetoid",
         "OpenTheory.Assumptions.Generated.Task.RespectsMvQPFWSetoid",
         "OpenTheory.Assumptions.Generated.Task.RespectsQPFWsetoid",
-        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidComap",
-        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidKer",
-        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidMap",
-        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidMapOfSurjective",
-        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidMkClasses",
-        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidProd",
-        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidSetoidOfDisjointUnion",
         "OpenTheory.Assumptions.Generated.Task.RespectsSym2RelSetoid",
         "OpenTheory.Assumptions.Generated.Task.RespectsTrueSetoid"
       ],
@@ -6248,7 +6248,7 @@
         "status": "defined",
         "generated": true,
         "source": "quotient",
-        "count": 14,
+        "count": 6,
         "card": "atlas/assumptions/task/generated/quotient-data.toml",
         "specializes": "respects"
       },
@@ -6522,15 +6522,23 @@
     {
       "id": "atlas:task:gen:quotient-order",
       "kind": "definition",
-      "title": "Generated task primitives: quotient-order (6)",
+      "title": "Generated task primitives: quotient-order (14)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.RespectsAntisymmRelSetoid",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.RespectsAntisymmRelSetoid",
         "OpenTheory.Assumptions.Generated.Task.RespectsDirectLimitSetoid",
         "OpenTheory.Assumptions.Generated.Task.RespectsFilterGermSetoid",
         "OpenTheory.Assumptions.Generated.Task.RespectsFilterProductSetoid",
+        "OpenTheory.Assumptions.Generated.Task.RespectsIndexedPartitionSetoid",
         "OpenTheory.Assumptions.Generated.Task.RespectsLatticeConToSetoid",
-        "OpenTheory.Assumptions.Generated.Task.RespectsOrderTypeInstSetoid"
+        "OpenTheory.Assumptions.Generated.Task.RespectsOrderTypeInstSetoid",
+        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidComap",
+        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidKer",
+        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidMap",
+        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidMapOfSurjective",
+        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidMkClasses",
+        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidProd",
+        "OpenTheory.Assumptions.Generated.Task.RespectsSetoidSetoidOfDisjointUnion"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -6549,7 +6557,7 @@
         "status": "defined",
         "generated": true,
         "source": "quotient",
-        "count": 6,
+        "count": 14,
         "card": "atlas/assumptions/task/generated/quotient-order.toml",
         "specializes": "respects"
       },
@@ -6658,7 +6666,7 @@
     {
       "id": "atlas:implies:task:gen:hom-algebra",
       "kind": "lemma",
-      "title": "Generated inclusions from hom-algebra (370)",
+      "title": "Generated inclusions from hom-algebra (377)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.IsAbsoluteValue.isMulHom",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.IsAbsoluteValue.isMulHom",
@@ -6696,6 +6704,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike.isLinearEquivOfInstEquivLikeLinearEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike.isMulEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike.isNonUnitalAlgHomOfInstFunLike",
@@ -6717,6 +6726,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike.isLinearEquivOfInstEquivLikeLinearEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike.isMulEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike.isNonUnitalAlgHomOfInstFunLike",
@@ -6733,6 +6743,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsAlgHom.isDistribMulActionHom",
         "OpenTheory.Assumptions.Generated.Task.IsAlgHom.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsAlgHom.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsAlgHom.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsAlgHom.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsAlgHom.isNonUnitalAlgHomOfInstFunLike",
         "OpenTheory.Assumptions.Generated.Task.IsAlgHom.isNonUnitalAlgHomOfInstFunLike_1",
@@ -6906,6 +6917,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsOrderMonoidIso.satMonotone",
         "OpenTheory.Assumptions.Generated.Task.IsOrderMonoidIso.satStrictMono",
         "OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom.isOneHom",
         "OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom.isOrderHom",
@@ -6915,6 +6927,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsOrderRingHom.isAddHom",
         "OpenTheory.Assumptions.Generated.Task.IsOrderRingHom.isAddMonoidHom",
         "OpenTheory.Assumptions.Generated.Task.IsOrderRingHom.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsOrderRingHom.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsOrderRingHom.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsOrderRingHom.isNonUnitalRingHom",
         "OpenTheory.Assumptions.Generated.Task.IsOrderRingHom.isOneHom",
@@ -6967,6 +6980,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsRingHom.isAddHom",
         "OpenTheory.Assumptions.Generated.Task.IsRingHom.isAddMonoidHom",
         "OpenTheory.Assumptions.Generated.Task.IsRingHom.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsRingHom.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsRingHom.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsRingHom.isNonUnitalRingHom",
         "OpenTheory.Assumptions.Generated.Task.IsRingHom.isOneHom",
@@ -6995,6 +7009,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsStarAlgHom.isDistribMulActionHom",
         "OpenTheory.Assumptions.Generated.Task.IsStarAlgHom.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsStarAlgHom.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsStarAlgHom.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsStarAlgHom.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsStarAlgHom.isNonUnitalAlgHomOfInstFunLike",
         "OpenTheory.Assumptions.Generated.Task.IsStarAlgHom.isNonUnitalAlgHomOfInstFunLike_1",
@@ -7052,7 +7067,7 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "hom-algebra",
-        "count": 370,
+        "count": 377,
         "cover": 110,
         "from": [
           "atlas:task:gen:hom-algebra"
@@ -7072,7 +7087,7 @@
     {
       "id": "atlas:implies:task:gen:hom-analysis",
       "kind": "lemma",
-      "title": "Generated inclusions from hom-analysis (90)",
+      "title": "Generated inclusions from hom-analysis (101)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.IsAddGroupNorm.isZeroHom",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.IsAddGroupNorm.isZeroHom",
@@ -7100,6 +7115,12 @@
         "OpenTheory.Assumptions.Generated.Task.IsCompletelyPositiveMap.isZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsCompletelyPositiveMap.satContinuous",
         "OpenTheory.Assumptions.Generated.Task.IsCompletelyPositiveMap.satMonotone",
+        "OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.isBoundedContinuousFunction",
+        "OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.isContinuousMap",
+        "OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.satContDiff",
+        "OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.satContinuous",
+        "OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.satHasCompactSupport",
+        "OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.satSetEqOn",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousLinearMapWOT.isAddHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousLinearMapWOT.isAddMonoidHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousLinearMapWOT.isContinuousAddMonoidHom",
@@ -7119,7 +7140,6 @@
         "OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.isAddEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.isAddHom",
         "OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.isAddMonoidHom",
-        "OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.isContinuousAddMonoidHom",
         "OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.isContinuousMap",
         "OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.isEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.isFunctionEmbedding",
@@ -7164,7 +7184,13 @@
         "OpenTheory.Assumptions.Generated.Task.IsSchwartzMap.satContinuous",
         "OpenTheory.Assumptions.Generated.Task.IsSchwartzMap.satDifferentiable",
         "OpenTheory.Assumptions.Generated.Task.IsSchwartzMap.satFunctionHasTemperateGrowth",
-        "OpenTheory.Assumptions.Generated.Task.IsSeminorm.isZeroHom"
+        "OpenTheory.Assumptions.Generated.Task.IsSeminorm.isZeroHom",
+        "OpenTheory.Assumptions.Generated.Task.IsTestFunction.isBoundedContinuousFunction",
+        "OpenTheory.Assumptions.Generated.Task.IsTestFunction.isContinuousMap",
+        "OpenTheory.Assumptions.Generated.Task.IsTestFunction.satContDiff",
+        "OpenTheory.Assumptions.Generated.Task.IsTestFunction.satContinuous",
+        "OpenTheory.Assumptions.Generated.Task.IsTestFunction.satHasCompactSupport",
+        "OpenTheory.Assumptions.Generated.Task.IsTestFunction.satSetEqOn"
       ],
       "statementFormalized": true,
       "proofFormalized": true,
@@ -7185,8 +7211,8 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "hom-analysis",
-        "count": 90,
-        "cover": 32,
+        "count": 101,
+        "cover": 38,
         "from": [
           "atlas:task:gen:hom-analysis"
         ],
@@ -7352,7 +7378,7 @@
     {
       "id": "atlas:implies:task:gen:hom-field-theory",
       "kind": "lemma",
-      "title": "Generated inclusions from hom-field-theory (33)",
+      "title": "Generated inclusions from hom-field-theory (35)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isAddHom",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isAddHom",
@@ -7360,6 +7386,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isDistribMulActionHom",
         "OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isNonUnitalAlgHomOfInstFunLike",
         "OpenTheory.Assumptions.Generated.Task.IsFieldEmb.isNonUnitalAlgHomOfInstFunLike_1",
@@ -7377,6 +7404,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsPolynomialGal.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsPolynomialGal.isModuleEnd",
         "OpenTheory.Assumptions.Generated.Task.IsPolynomialGal.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsPolynomialGal.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsPolynomialGal.isMulAut",
         "OpenTheory.Assumptions.Generated.Task.IsPolynomialGal.isMulEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsPolynomialGal.isMulHom",
@@ -7404,7 +7432,7 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "hom-field-theory",
-        "count": 33,
+        "count": 35,
         "cover": 15,
         "from": [
           "atlas:task:gen:hom-field-theory"
@@ -7480,7 +7508,7 @@
     {
       "id": "atlas:implies:task:gen:hom-group-theory",
       "kind": "lemma",
-      "title": "Generated inclusions from hom-group-theory (52)",
+      "title": "Generated inclusions from hom-group-theory (53)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.IsAddGroupExtensionEquiv.isAddEquiv",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.IsAddGroupExtensionEquiv.isAddEquiv",
@@ -7525,6 +7553,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isAddHom",
         "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isAddMonoidHom",
         "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isNonUnitalRingHom",
         "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isOneHom",
@@ -7551,7 +7580,7 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "hom-group-theory",
-        "count": 52,
+        "count": 53,
         "cover": 17,
         "from": [
           "atlas:task:gen:hom-group-theory"
@@ -7566,7 +7595,7 @@
     {
       "id": "atlas:implies:task:gen:hom-init",
       "kind": "lemma",
-      "title": "Generated inclusions from hom-init (28)",
+      "title": "Generated inclusions from hom-init (29)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLike_2.isAddHom",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLike_2.isAddHom",
@@ -7593,6 +7622,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isAddHom",
         "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isAddMonoidHom",
         "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isNonUnitalRingHom",
         "OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isOneHom",
@@ -7614,7 +7644,7 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "hom-init",
-        "count": 28,
+        "count": 29,
         "cover": 9,
         "from": [
           "atlas:task:gen:hom-init"
@@ -8104,7 +8134,7 @@
     {
       "id": "atlas:implies:task:gen:hom-representation-theory",
       "kind": "lemma",
-      "title": "Generated inclusions from hom-representation-theory (40)",
+      "title": "Generated inclusions from hom-representation-theory (39)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.IsContIntertwiningMap.isAddHom",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.IsContIntertwiningMap.isAddHom",
@@ -8125,7 +8155,6 @@
         "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isFunctionEmbedding",
         "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isHomeomorph",
-        "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.satContinuous",
         "OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.satFunctionBijective",
@@ -8163,8 +8192,8 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "hom-representation-theory",
-        "count": 40,
-        "cover": 12,
+        "count": 39,
+        "cover": 11,
         "from": [
           "atlas:task:gen:hom-representation-theory"
         ],
@@ -8178,7 +8207,7 @@
     {
       "id": "atlas:implies:task:gen:hom-ring-theory",
       "kind": "lemma",
-      "title": "Generated inclusions from hom-ring-theory (142)",
+      "title": "Generated inclusions from hom-ring-theory (150)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isAddEquiv",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isAddEquiv",
@@ -8196,6 +8225,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isLinearEquivOfInstEquivLikeLinearEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isMulEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isNonUnitalAlgHomOfInstFunLike",
@@ -8222,6 +8252,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isLinearEquivOfInstEquivLikeLinearEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMulEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isNonUnitalAlgHomOfInstFunLike",
@@ -8240,6 +8271,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isDistribMulActionHom",
         "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isNonUnitalAlgHomOfInstFunLike",
         "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isNonUnitalAlgHomOfInstFunLike_1",
@@ -8281,6 +8313,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isAddHom",
         "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isAddMonoidHom",
         "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isNonUnitalRingHom",
         "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isOneHom",
@@ -8291,6 +8324,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isDistribMulActionHom",
         "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isNonUnitalAlgHomOfInstFunLike",
         "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isNonUnitalAlgHomOfInstFunLike_1",
@@ -8300,6 +8334,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isAddHom",
         "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isAddMonoidHom",
         "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isNonUnitalRingHom",
         "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isOneHom",
@@ -8310,6 +8345,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isFunctionEmbedding",
         "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMulEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isNonUnitalRingHom",
@@ -8320,6 +8356,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsRingInvo.satFunctionInjective",
         "OpenTheory.Assumptions.Generated.Task.IsRingInvo.satFunctionSurjective",
         "OpenTheory.Assumptions.Generated.Task.IsValuation.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsValuation.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsValuation.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsValuation.isOneHom",
         "OpenTheory.Assumptions.Generated.Task.IsValuation.isZeroHom"
@@ -8338,8 +8375,8 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "hom-ring-theory",
-        "count": 142,
-        "cover": 28,
+        "count": 150,
+        "cover": 27,
         "from": [
           "atlas:task:gen:hom-ring-theory"
         ],
@@ -8352,7 +8389,7 @@
     {
       "id": "atlas:implies:task:gen:hom-topology",
       "kind": "lemma",
-      "title": "Generated inclusions from hom-topology (283)",
+      "title": "Generated inclusions from hom-topology (284)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.IsBoundedContinuousFunction.isContinuousMap",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.IsBoundedContinuousFunction.isContinuousMap",
@@ -8413,7 +8450,6 @@
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isAddHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isAddMonoidHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isAlgEquivOfInstEquivLike",
-        "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isAlgEquivOfInstFunLike",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isAlgHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isContinuousAddMonoidHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isContinuousAlgHom",
@@ -8427,6 +8463,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isLinearEquivOfInstEquivLikeLinearEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isMulEquiv",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgEquiv.isNonUnitalAlgHomOfInstFunLike",
@@ -8449,6 +8486,7 @@
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom.isDistribMulActionHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom.isLinearMap",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom.isMonoidHom",
+        "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom.isMonoidWithZeroHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom.isMulHom",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom.isNonUnitalAlgHomOfInstFunLike",
         "OpenTheory.Assumptions.Generated.Task.IsContinuousAlgHom.isNonUnitalAlgHomOfInstFunLike_1",
@@ -8657,8 +8695,8 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "hom-topology",
-        "count": 283,
-        "cover": 75,
+        "count": 284,
+        "cover": 74,
         "from": [
           "atlas:task:gen:hom-topology"
         ],
@@ -8766,7 +8804,7 @@
     {
       "id": "atlas:implies:task:gen:predicate-analysis",
       "kind": "lemma",
-      "title": "Generated inclusions from predicate-analysis (326)",
+      "title": "Generated inclusions from predicate-analysis (327)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.SatAnalyticAt.satAnalyticWithinAt",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.SatAnalyticAt.satAnalyticWithinAt",
@@ -8939,6 +8977,7 @@
         "OpenTheory.Assumptions.Generated.Task.SatDifferentiableWithinAt.satHasGradientWithinAt",
         "OpenTheory.Assumptions.Generated.Task.SatDifferentiableWithinAt.satLineDifferentiableWithinAt",
         "OpenTheory.Assumptions.Generated.Task.SatDifferentiableWithinAt.satMDifferentiableWithinAt",
+        "OpenTheory.Assumptions.Generated.Task.SatFunctionIsRadial.satFunctionEven",
         "OpenTheory.Assumptions.Generated.Task.SatHasConstantSpeedOnWith.satLocallyBoundedVariationOn",
         "OpenTheory.Assumptions.Generated.Task.SatHasDerivAt.satContinuousAt",
         "OpenTheory.Assumptions.Generated.Task.SatHasDerivAt.satDifferentiableAt",
@@ -9119,8 +9158,8 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "predicate-analysis",
-        "count": 326,
-        "cover": 217,
+        "count": 327,
+        "cover": 218,
         "from": [
           "atlas:task:gen:predicate-analysis"
         ],
@@ -9331,8 +9370,8 @@
         "OpenTheory.Assumptions.Generated.Task.SatMeasurePreserving.satConservative",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurePreserving.satHasLaw",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurePreserving.satMeasurable",
-        "OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic.satMeasureQuasiMeasurePreserving",
-        "OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic.satPreErgodic"
+        "OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic.satPreErgodic",
+        "OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic.satQuasiMeasurePreserving"
       ],
       "statementFormalized": true,
       "proofFormalized": true,
@@ -9647,10 +9686,14 @@
     {
       "id": "atlas:implies:task:gen:predicate-linear-algebra",
       "kind": "lemma",
-      "title": "Generated inclusions from predicate-linear-algebra (7)",
-      "leanName": "OpenTheory.Assumptions.Generated.Task.SatAffineIndependent.satFunctionInjective",
+      "title": "Generated inclusions from predicate-linear-algebra (11)",
+      "leanName": "OpenTheory.Assumptions.Generated.Task.SatAffineIndepOn.satSetInjOn",
       "leanNames": [
+        "OpenTheory.Assumptions.Generated.Task.SatAffineIndepOn.satSetInjOn",
+        "OpenTheory.Assumptions.Generated.Task.SatAffineIndependent.satAffineIndepOn",
         "OpenTheory.Assumptions.Generated.Task.SatAffineIndependent.satFunctionInjective",
+        "OpenTheory.Assumptions.Generated.Task.SatEchelonDecomposition.satMatrixIsPivotedBy",
+        "OpenTheory.Assumptions.Generated.Task.SatLinearIndepOn.satAffineIndepOn",
         "OpenTheory.Assumptions.Generated.Task.SatLinearIndepOn.satSetInjOn",
         "OpenTheory.Assumptions.Generated.Task.SatLinearIndependent.satAffineIndependent",
         "OpenTheory.Assumptions.Generated.Task.SatLinearIndependent.satFunctionInjective",
@@ -9664,7 +9707,6 @@
       "dependencies": [
         "atlas:task:gen:predicate-linear-algebra",
         "atlas:task:gen:predicate-data",
-        "atlas:task:gen:predicate-init",
         "atlas:task:gen:predicate-order"
       ],
       "bountyUsd": null,
@@ -9674,14 +9716,13 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "predicate-linear-algebra",
-        "count": 7,
-        "cover": 6,
+        "count": 11,
+        "cover": 8,
         "from": [
           "atlas:task:gen:predicate-linear-algebra"
         ],
         "to": [
           "atlas:task:gen:predicate-data",
-          "atlas:task:gen:predicate-init",
           "atlas:task:gen:predicate-order"
         ]
       },
@@ -9789,21 +9830,21 @@
         "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satFilterEventuallyEq",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satFinStronglyMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satMeasurePreserving",
-        "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satMeasureQuasiMeasurePreserving",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satNullMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satQuasiErgodic",
+        "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satQuasiMeasurePreserving",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satStronglyMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurableEmbedding.satFunctionInjective",
         "OpenTheory.Assumptions.Generated.Task.SatMeasurableEmbedding.satMeasurable",
-        "OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving.satAEMeasurable",
-        "OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving.satFilterTendsto",
-        "OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving.satMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatMemLp.satAEFinStronglyMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatMemLp.satAEMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatMemLp.satAEStronglyMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatMemLp.satIntegrable",
         "OpenTheory.Assumptions.Generated.Task.SatNullMeasurable.satAEMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatNullMeasurable.satMeasurable",
+        "OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving.satAEMeasurable",
+        "OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving.satFilterTendsto",
+        "OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving.satMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatStronglyMeasurable.satAEMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatStronglyMeasurable.satAEStronglyMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatStronglyMeasurable.satFinStronglyMeasurable",
@@ -10335,12 +10376,13 @@
     {
       "id": "atlas:implies:task:gen:predicate-topology",
       "kind": "lemma",
-      "title": "Generated inclusions from predicate-topology (292)",
+      "title": "Generated inclusions from predicate-topology (296)",
       "leanName": "OpenTheory.Assumptions.Generated.Task.SatAntilipschitzWith.satFilterTendsto",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Task.SatAntilipschitzWith.satFilterTendsto",
         "OpenTheory.Assumptions.Generated.Task.SatAntilipschitzWith.satFunctionInjective",
         "OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satFilterTendsto",
+        "OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satIntervalIntegrable",
         "OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satLocallyBoundedVariationOn",
         "OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satMeasurable",
         "OpenTheory.Assumptions.Generated.Task.SatBoundedVariationOn.satStronglyMeasurable",
@@ -10437,6 +10479,7 @@
         "OpenTheory.Assumptions.Generated.Task.SatHolderWith.satMemHolder",
         "OpenTheory.Assumptions.Generated.Task.SatHolderWith.satUniformContinuous",
         "OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsCoveringMap",
+        "OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsLocalHomeomorph",
         "OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsOpenQuotientMap",
         "OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satIsQuotientCoveringMap",
         "OpenTheory.Assumptions.Generated.Task.SatIsAddQuotientCoveringMap.satTopologyIsQuotientMap",
@@ -10490,6 +10533,7 @@
         "OpenTheory.Assumptions.Generated.Task.SatIsLocalMin.satIsLocalMinOn",
         "OpenTheory.Assumptions.Generated.Task.SatIsLocalMinOn.satIsLocalMin",
         "OpenTheory.Assumptions.Generated.Task.SatIsLocallyConstant.satContinuous",
+        "OpenTheory.Assumptions.Generated.Task.SatIsLocallyConstant.satFilterEventuallyConst",
         "OpenTheory.Assumptions.Generated.Task.SatIsOpenMap.satDenseRange",
         "OpenTheory.Assumptions.Generated.Task.SatIsOpenQuotientMap.satContinuous",
         "OpenTheory.Assumptions.Generated.Task.SatIsOpenQuotientMap.satFunctionSurjective",
@@ -10500,6 +10544,7 @@
         "OpenTheory.Assumptions.Generated.Task.SatIsProperMap.satIsSpectralMap",
         "OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsAddQuotientCoveringMap",
         "OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsCoveringMap",
+        "OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsLocalHomeomorph",
         "OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satIsOpenQuotientMap",
         "OpenTheory.Assumptions.Generated.Task.SatIsQuotientCoveringMap.satTopologyIsQuotientMap",
         "OpenTheory.Assumptions.Generated.Task.SatIsSpectralMap.satContinuous",
@@ -10650,7 +10695,7 @@
         "axis": "task",
         "role": "generated-relations",
         "family": "predicate-topology",
-        "count": 292,
+        "count": 296,
         "cover": 211,
         "from": [
           "atlas:task:gen:predicate-topology"
@@ -11889,7 +11934,7 @@
     {
       "id": "atlas:population:gen:law-probability",
       "kind": "definition",
-      "title": "Generated population primitives: law-probability (22)",
+      "title": "Generated population primitives: law-probability (21)",
       "leanName": "OpenTheory.Assumptions.Generated.Population.IsBrownianRealProjectiveFamily",
       "leanNames": [
         "OpenTheory.Assumptions.Generated.Population.IsBrownianRealProjectiveFamily",
@@ -11901,7 +11946,9 @@
         "OpenTheory.Assumptions.Generated.Population.IsMeasureIicSnd",
         "OpenTheory.Assumptions.Generated.Population.IsMeasureInfinitePi",
         "OpenTheory.Assumptions.Generated.Population.IsMeasureInfinitePiNat",
+        "OpenTheory.Assumptions.Generated.Population.IsMeasureOfMultiset",
         "OpenTheory.Assumptions.Generated.Population.IsMeasureToPMF",
+        "OpenTheory.Assumptions.Generated.Population.IsMeasureUniformOfFinset",
         "OpenTheory.Assumptions.Generated.Population.IsPMFBind",
         "OpenTheory.Assumptions.Generated.Population.IsPMFBindOnSupport",
         "OpenTheory.Assumptions.Generated.Population.IsPMFFilter",
@@ -11909,11 +11956,8 @@
         "OpenTheory.Assumptions.Generated.Population.IsPMFNormalize",
         "OpenTheory.Assumptions.Generated.Population.IsPMFOfFinset",
         "OpenTheory.Assumptions.Generated.Population.IsPMFOfFintype",
-        "OpenTheory.Assumptions.Generated.Population.IsPMFOfMultiset",
         "OpenTheory.Assumptions.Generated.Population.IsPMFPure",
-        "OpenTheory.Assumptions.Generated.Population.IsPMFSeq",
-        "OpenTheory.Assumptions.Generated.Population.IsPMFUniformOfFinset",
-        "OpenTheory.Assumptions.Generated.Population.IsPMFUniformOfFintype"
+        "OpenTheory.Assumptions.Generated.Population.IsPMFSeq"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -11931,7 +11975,7 @@
         "status": "defined",
         "generated": true,
         "source": "law",
-        "count": 22,
+        "count": 21,
         "card": "atlas/assumptions/population/generated/law-probability.toml"
       },
       "regionDependencies": []
@@ -12075,9 +12119,10 @@
     {
       "id": "atlas:population:gen:measure-predicate-probability",
       "kind": "definition",
-      "title": "Generated population primitives: measure-predicate-probability (4)",
-      "leanName": "OpenTheory.Assumptions.Generated.Population.SatIsGaussian",
+      "title": "Generated population primitives: measure-predicate-probability (5)",
+      "leanName": "OpenTheory.Assumptions.Generated.Population.SatIndistinguishable",
       "leanNames": [
+        "OpenTheory.Assumptions.Generated.Population.SatIndistinguishable",
         "OpenTheory.Assumptions.Generated.Population.SatIsGaussian",
         "OpenTheory.Assumptions.Generated.Population.SatKernelIsIrreducible",
         "OpenTheory.Assumptions.Generated.Population.SatMeasureIsCondKernel",
@@ -12099,7 +12144,7 @@
         "status": "defined",
         "generated": true,
         "source": "measure-predicate",
-        "count": 4,
+        "count": 5,
         "card": "atlas/assumptions/population/generated/measure-predicate-probability.toml"
       },
       "regionDependencies": []

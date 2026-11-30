@@ -29,9 +29,9 @@ import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.Convex.Quasiconvex
 import Mathlib.Analysis.Normed.Group.Continuity
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.Computability.AkraBazzi.GrowsPolynomially
 import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.FunLike.Embedding
 import Mathlib.Data.Int.Order.Basic
 import Mathlib.Geometry.Manifold.ImmersionDiff
 import Mathlib.Logic.Small.Defs
@@ -856,17 +856,17 @@ theorem OpenTheory.Assumptions.Generated.Task.SatIsMaxFilter.satFilterTendsto {�
     OpenTheory.Assumptions.Generated.Task.SatFilterTendsto l (Filter.principal (Set.Iic (f a))) f :=
   @_root_.IsMaxFilter.tendsto_principal_Iic _ _ _ _ _ _ h
 
-/-- `IsMaxFilter` implies `IsExtrFilter` (Mathlib `IsMaxFilter.isExtr`). -/
+/-- `IsMaxFilter` implies `IsExtrFilter` (Mathlib `IsMaxFilter.isExtrFilter`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatIsMaxFilter.satIsExtrFilter {α : Type u_1} {β : Type u_2} [Preorder β] {f : α → β} {l : Filter α} {a : α}
     (h : OpenTheory.Assumptions.Generated.Task.SatIsMaxFilter l a f) :
     OpenTheory.Assumptions.Generated.Task.SatIsExtrFilter l a f :=
-  @_root_.IsMaxFilter.isExtr _ _ _ _ _ _ h
+  @_root_.IsMaxFilter.isExtrFilter _ _ _ _ _ _ h
 
-/-- `IsMaxOn` implies `IsExtrOn` (Mathlib `IsMaxOn.isExtr`). -/
+/-- `IsMaxOn` implies `IsExtrOn` (Mathlib `IsMaxOn.isExtrOn`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatIsMaxOn.satIsExtrOn {α : Type u_1} {β : Type u_2} [Preorder β] {f : α → β} {s : Set α} {a : α}
     (h : OpenTheory.Assumptions.Generated.Task.SatIsMaxOn s a f) :
     OpenTheory.Assumptions.Generated.Task.SatIsExtrOn s a f :=
-  @_root_.IsMaxOn.isExtr _ _ _ _ _ _ h
+  @_root_.IsMaxOn.isExtrOn _ _ _ _ _ _ h
 
 /-- `IsMaxOn` implies `IsLocalMax`, when `s ∈ nhds a` (Mathlib `IsMaxOn.isLocalMax`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatIsMaxOn.satIsLocalMax {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [Preorder β] {f : α → β} {s : Set α} {a : α} (hs : s ∈ nhds a)
@@ -886,17 +886,17 @@ theorem OpenTheory.Assumptions.Generated.Task.SatIsMinFilter.satFilterTendsto {�
     OpenTheory.Assumptions.Generated.Task.SatFilterTendsto l (Filter.principal (Set.Ici (f a))) f :=
   @_root_.IsMinFilter.tendsto_principal_Ici _ _ _ _ _ _ h
 
-/-- `IsMinFilter` implies `IsExtrFilter` (Mathlib `IsMinFilter.isExtr`). -/
+/-- `IsMinFilter` implies `IsExtrFilter` (Mathlib `IsMinFilter.isExtrFilter`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatIsMinFilter.satIsExtrFilter {α : Type u_1} {β : Type u_2} [Preorder β] {f : α → β} {l : Filter α} {a : α}
     (h : OpenTheory.Assumptions.Generated.Task.SatIsMinFilter l a f) :
     OpenTheory.Assumptions.Generated.Task.SatIsExtrFilter l a f :=
-  @_root_.IsMinFilter.isExtr _ _ _ _ _ _ h
+  @_root_.IsMinFilter.isExtrFilter _ _ _ _ _ _ h
 
-/-- `IsMinOn` implies `IsExtrOn` (Mathlib `IsMinOn.isExtr`). -/
+/-- `IsMinOn` implies `IsExtrOn` (Mathlib `IsMinOn.isExtrOn`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatIsMinOn.satIsExtrOn {α : Type u_1} {β : Type u_2} [Preorder β] {f : α → β} {s : Set α} {a : α}
     (h : OpenTheory.Assumptions.Generated.Task.SatIsMinOn s a f) :
     OpenTheory.Assumptions.Generated.Task.SatIsExtrOn s a f :=
-  @_root_.IsMinOn.isExtr _ _ _ _ _ _ h
+  @_root_.IsMinOn.isExtrOn _ _ _ _ _ _ h
 
 /-- `IsMinOn` implies `IsLocalMin`, when `s ∈ nhds a` (Mathlib `IsMinOn.isLocalMin`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatIsMinOn.satIsLocalMin {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [Preorder β] {f : α → β} {s : Set α} {a : α} (hs : s ∈ nhds a)

@@ -312,9 +312,9 @@ implies = [
   { id = "gen-predicate-sat-filter-eventually-eq", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satFilterEventuallyEq", cover = true },
   { id = "gen-predicate-sat-fin-strongly-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satFinStronglyMeasurable", cover = true },
   { id = "gen-predicate-sat-measure-preserving", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satMeasurePreserving", cover = true },
-  { id = "gen-predicate-sat-measure-quasi-measure-preserving", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satMeasureQuasiMeasurePreserving", cover = true },
   { id = "gen-predicate-sat-null-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satNullMeasurable", cover = true },
   { id = "gen-predicate-sat-quasi-ergodic", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satQuasiErgodic", cover = true },
+  { id = "gen-predicate-sat-quasi-measure-preserving", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satQuasiMeasurePreserving", cover = true },
   { id = "gen-predicate-sat-strongly-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasurable.satStronglyMeasurable", cover = true },
 ]
 title = "`f` satisfies `_root_.Measurable f`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
@@ -335,24 +335,6 @@ implies = [
   { id = "gen-predicate-sat-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasurableEmbedding.satMeasurable", cover = true },
 ]
 title = "`f` satisfies `_root_.MeasurableEmbedding f`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
-
-[[card]]
-id = "gen-predicate-sat-measure-quasi-measure-preserving"
-axis = "task"
-family = "predicate-measure-theory"
-status = "defined"
-generated = true
-source = "predicate"
-key = "MeasureTheory.Measure.QuasiMeasurePreserving"
-lean = ["OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving"]
-reuses = ["Mathlib: MeasureTheory.Measure.QuasiMeasurePreserving"]
-references = []
-implies = [
-  { id = "gen-predicate-sat-ae-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving.satAEMeasurable", cover = true },
-  { id = "gen-predicate-sat-filter-tendsto", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving.satFilterTendsto", cover = true },
-  { id = "gen-predicate-sat-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving.satMeasurable", cover = true },
-]
-title = "`f` satisfies `_root_.MeasureTheory.Measure.QuasiMeasurePreserving f μa μb`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
 
 [[card]]
 id = "gen-predicate-sat-mem-lp"
@@ -389,6 +371,24 @@ implies = [
   { id = "gen-predicate-sat-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatNullMeasurable.satMeasurable", cover = true },
 ]
 title = "`f` satisfies `_root_.MeasureTheory.NullMeasurable f μ`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
+
+[[card]]
+id = "gen-predicate-sat-quasi-measure-preserving"
+axis = "task"
+family = "predicate-measure-theory"
+status = "defined"
+generated = true
+source = "predicate"
+key = "MeasureTheory.QuasiMeasurePreserving"
+lean = ["OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving"]
+reuses = ["Mathlib: MeasureTheory.QuasiMeasurePreserving"]
+references = []
+implies = [
+  { id = "gen-predicate-sat-ae-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving.satAEMeasurable", cover = true },
+  { id = "gen-predicate-sat-filter-tendsto", lean = "OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving.satFilterTendsto", cover = true },
+  { id = "gen-predicate-sat-measurable", lean = "OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving.satMeasurable", cover = true },
+]
+title = "`f` satisfies `_root_.MeasureTheory.QuasiMeasurePreserving f μa μb`. Through the canonical forms (`Assumptions.Canonical`), a predicate on maps also applies to the map that generates a population or a sampling law."
 
 [[card]]
 id = "gen-predicate-sat-strongly-measurable"

@@ -322,7 +322,8 @@ references = []
 implies = [
   { id = "gen-hom-add-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isAddHom" },
   { id = "gen-hom-add-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isAddMonoidHom" },
-  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isMonoidHom", cover = true },
+  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isMonoidHom" },
+  { id = "gen-hom-monoid-with-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isMonoidWithZeroHom", cover = true },
   { id = "gen-hom-mul-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isMulHom" },
   { id = "gen-hom-non-unital-ring-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isNonUnitalRingHom", cover = true },
   { id = "gen-hom-one-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsMulSemiringActionHom.isOneHom" },

@@ -119,14 +119,14 @@ theorem OpenTheory.Assumptions.Generated.Task.SatMeasurePreserving.satMeasurable
     OpenTheory.Assumptions.Generated.Task.SatMeasurable f :=
   @_root_.MeasureTheory.MeasurePreserving.measurable _ _ _ _ _ _ _ h
 
-/-- `QuasiErgodic` implies `MeasureTheory.Measure.QuasiMeasurePreserving` (Mathlib `QuasiErgodic.toQuasiMeasurePreserving`). -/
-theorem OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic.satMeasureQuasiMeasurePreserving {α : Type u_1} {m : MeasurableSpace α} {f : α → α} {μ : MeasureTheory.Measure α}
-    (h : OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic m μ f) :
-    OpenTheory.Assumptions.Generated.Task.SatMeasureQuasiMeasurePreserving m m μ μ f :=
-  @_root_.QuasiErgodic.toQuasiMeasurePreserving _ _ _ _ h
-
 /-- `QuasiErgodic` implies `PreErgodic` (Mathlib `QuasiErgodic.toPreErgodic`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic.satPreErgodic {α : Type u_1} {m : MeasurableSpace α} {f : α → α} {μ : MeasureTheory.Measure α}
     (h : OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic m μ f) :
     OpenTheory.Assumptions.Generated.Task.SatPreErgodic m μ f :=
   @_root_.QuasiErgodic.toPreErgodic _ _ _ _ h
+
+/-- `QuasiErgodic` implies `MeasureTheory.QuasiMeasurePreserving` (Mathlib `QuasiErgodic.toQuasiMeasurePreserving`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic.satQuasiMeasurePreserving {α : Type u_1} {m : MeasurableSpace α} {f : α → α} {μ : MeasureTheory.Measure α}
+    (h : OpenTheory.Assumptions.Generated.Task.SatQuasiErgodic m μ f) :
+    OpenTheory.Assumptions.Generated.Task.SatQuasiMeasurePreserving m m μ μ f :=
+  @_root_.QuasiErgodic.toQuasiMeasurePreserving _ _ _ _ h

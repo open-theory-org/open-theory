@@ -2,7 +2,7 @@ import Assumptions.Generated.Hom.GroupTheory
 import Assumptions.Generated.Predicate.GroupTheory
 import Assumptions.Generated.Predicate.Init
 import Assumptions.Generated.Predicate.Logic
-import Mathlib.Data.FunLike.Embedding
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.GroupTheory.EckmannHilton
 import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 import Mathlib.GroupTheory.GroupExtension.Defs

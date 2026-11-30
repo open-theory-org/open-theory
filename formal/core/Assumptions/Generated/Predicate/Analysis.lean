@@ -207,6 +207,10 @@ def OpenTheory.Assumptions.Generated.Task.SatDistributionIsVanishingOn (α : Typ
 def OpenTheory.Assumptions.Generated.Task.SatFunctionHasTemperateGrowth {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) : Prop :=
   _root_.Function.HasTemperateGrowth f
 
+/-- `f` satisfies `_root_.Function.IsRadial f` (generated from `Function.IsRadial`). -/
+def OpenTheory.Assumptions.Generated.Task.SatFunctionIsRadial {E : Type u_1} {F : Type u_2} [Norm E] (f : E → F) : Prop :=
+  _root_.Function.IsRadial f
+
 /-- `f` satisfies `_root_.HasConstantSpeedOnWith f s l` (generated from `HasConstantSpeedOnWith`). -/
 def OpenTheory.Assumptions.Generated.Task.SatHasConstantSpeedOnWith {E : Type u_1} [TopologicalSpace E] [WeakPseudoEMetricSpace E] (s : Set ℝ) (l : NNReal) (f : ℝ → E) : Prop :=
   _root_.HasConstantSpeedOnWith f s l
@@ -420,8 +424,12 @@ def OpenTheory.Assumptions.Generated.Task.SatStrongConvexOn {E : Type u_1} [Norm
   _root_.StrongConvexOn s m a
 
 /-- `u` satisfies `_root_.Subadditive u` (generated from `Subadditive`). -/
-def OpenTheory.Assumptions.Generated.Task.SatSubadditive  (u : ℕ → ℝ) : Prop :=
+def OpenTheory.Assumptions.Generated.Task.SatSubadditive {α : Type u_1} {β : Type u_2} [Add α] [Add β] [LE β] (u : α → β) : Prop :=
   _root_.Subadditive u
+
+/-- `u` satisfies `_root_.Submultiplicative u` (generated from `Submultiplicative`). -/
+def OpenTheory.Assumptions.Generated.Task.SatSubmultiplicative {α : Type u_1} {β : Type u_2} [Add α] [Mul β] [LE β] (u : α → β) : Prop :=
+  _root_.Submultiplicative u
 
 /-- `u` satisfies `_root_.SuccDiffBounded C u` (generated from `SuccDiffBounded`). -/
 def OpenTheory.Assumptions.Generated.Task.SatSuccDiffBounded (C : ℕ) (u : ℕ → ℕ) : Prop :=

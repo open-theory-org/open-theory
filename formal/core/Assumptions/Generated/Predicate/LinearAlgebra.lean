@@ -1,7 +1,7 @@
 import Mathlib.LinearAlgebra.AffineSpace.Independent
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
-import Mathlib.LinearAlgebra.Matrix.Echelon.Pivot
+import Mathlib.LinearAlgebra.Matrix.Echelon.Decomposition
 import Mathlib.LinearAlgebra.Projectivization.Independence
 import Mathlib.LinearAlgebra.TensorProduct.Vanishing
 
@@ -17,9 +17,17 @@ set_option linter.checkUnivs false
 
 universe u_1 u_2 u_3 u_4 u_5
 
+/-- `p` satisfies `_root_.AffineIndepOn k p s` (generated from `AffineIndepOn`). -/
+def OpenTheory.Assumptions.Generated.Task.SatAffineIndepOn (k : Type u_1) (V : Type u_2) {P : Type u_3} [Ring k] [AddCommGroup V] [Module k V] [AddTorsor V P] {ι : Type u_4} (s : Set ι) (p : ι → P) : Prop :=
+  _root_.AffineIndepOn k p s
+
 /-- `p` satisfies `_root_.AffineIndependent k p` (generated from `AffineIndependent`). -/
 def OpenTheory.Assumptions.Generated.Task.SatAffineIndependent (k : Type u_1) (V : Type u_2) {P : Type u_3} [Ring k] [AddCommGroup V] [Module k V] [AddTorsor V P] {ι : Type u_4} (p : ι → P) : Prop :=
   _root_.AffineIndependent k p
+
+/-- `pivot` satisfies `_root_.Echelon.Decomposition A L σ pivot` (generated from `Echelon.Decomposition`). -/
+def OpenTheory.Assumptions.Generated.Task.SatEchelonDecomposition {m : Type u_1} [Fintype m] [LinearOrder m] {n : Type u_2} [LinearOrder n] (R : Type u_3) [CommRing R] (A : Matrix m n R) (L : Matrix m m R) (σ : Equiv.Perm m) (pivot : m → WithTop n) : Prop :=
+  _root_.Echelon.Decomposition A L σ pivot
 
 /-- `f` satisfies `_root_.IsBilinearMap R f` (generated from `IsBilinearMap`). -/
 def OpenTheory.Assumptions.Generated.Task.SatIsBilinearMap (R : Type u_1) [CommSemiring R] {E : Type u_2} [AddCommMonoid E] [Module R E] {F : Type u_3} [AddCommMonoid F] [Module R F] {G : Type u_4} [AddCommMonoid G] [Module R G] (f : E → F → G) : Prop :=

@@ -3,7 +3,7 @@ import Assumptions.Generated.Predicate.Init
 import Assumptions.Generated.Predicate.Logic
 import Assumptions.Generated.Predicate.RepresentationTheory
 import Assumptions.Generated.Predicate.Topology
-import Mathlib.Data.FunLike.Embedding
+import Mathlib.Basic.FunLike.Embedding
 import Mathlib.RepresentationTheory.Continuous.Basic
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 

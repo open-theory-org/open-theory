@@ -112,6 +112,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingH
     (h : OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `Subtype` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isMonoidWithZeroHom {R : TopCommRingCat.{u_1}} {S : TopCommRingCat.{u_1}} {f : TopCommRingCat.α.{u_1} R → TopCommRingCat.α.{u_1} S}
+    (h : OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `Subtype` is a map of type `MulHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe.isMulHom {R : TopCommRingCat.{u_1}} {S : TopCommRingCat.{u_1}} {f : TopCommRingCat.α.{u_1} R → TopCommRingCat.α.{u_1} S}
     (h : OpenTheory.Assumptions.Generated.Task.IsSubtypeOfInstFunLikeSubtypeRingHomContinuousCoe f) : OpenTheory.Assumptions.Generated.Task.IsMulHom f :=

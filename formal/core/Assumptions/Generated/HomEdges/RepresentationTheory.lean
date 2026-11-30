@@ -102,11 +102,6 @@ theorem OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isHomeom
     (h : OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv R G ρ σ f) : OpenTheory.Assumptions.Generated.Task.IsHomeomorph f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
-/-- A map of type `ContRepresentation.Equiv` is a map of type `LinearMap` (same function). -/
-theorem OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isLinearMap {R : Type u_1} {G : Type u_2} {V : Type u_3} {W : Type u_4} [Monoid G] [Ring R] [AddCommGroup V] [TopologicalSpace V] [IsTopologicalAddGroup V] [Module R V] [AddCommGroup W] [TopologicalSpace W] [IsTopologicalAddGroup W] [Module R W] {ρ : ContRepresentation R G V} {σ : ContRepresentation R G W} {f : V → W}
-    (h : OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv R G ρ σ f) : OpenTheory.Assumptions.Generated.Task.IsLinearMap R R (RingHom.id R) f :=
-  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
-
 /-- A map of type `ContRepresentation.Equiv` is a map of type `ZeroHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv.isZeroHom {R : Type u_1} {G : Type u_2} {V : Type u_3} {W : Type u_4} [Monoid G] [Ring R] [AddCommGroup V] [TopologicalSpace V] [IsTopologicalAddGroup V] [Module R V] [AddCommGroup W] [TopologicalSpace W] [IsTopologicalAddGroup W] [Module R W] {ρ : ContRepresentation R G V} {σ : ContRepresentation R G W} {f : V → W}
     (h : OpenTheory.Assumptions.Generated.Task.IsContRepresentationEquiv R G ρ σ f) : OpenTheory.Assumptions.Generated.Task.IsZeroHom f :=

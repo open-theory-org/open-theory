@@ -7,6 +7,7 @@ import Assumptions.Generated.Hom.Topology
 import Mathlib.Algebra.AddConstMap.Equiv
 import Mathlib.Algebra.Group.Semigroup
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import Mathlib.Algebra.GroupWithZero.Equiv
 import Mathlib.Algebra.Lie.Character
 import Mathlib.Algebra.Lie.Cochain
 import Mathlib.Algebra.Lie.Derivation.Basic
@@ -157,6 +158,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike.isMonoid
     (h : OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `AlgEquiv` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike.isMonoidWithZeroHom {R : Type u_1} {A₁ : Type u_2} {A₂ : Type u_3} [CommSemiring R] [Semiring A₁] [Semiring A₂] [Algebra R A₁] [Algebra R A₂] {f : A₁ → A₂}
+    (h : OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `AlgEquiv` is a map of type `MulEquiv` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike.isMulEquiv {R : Type u_1} {A₁ : Type u_2} {A₂ : Type u_3} [CommSemiring R] [Semiring A₁] [Semiring A₂] [Algebra R A₁] [Algebra R A₂] {f : A₁ → A₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstEquivLike R f) : OpenTheory.Assumptions.Generated.Task.IsMulEquiv f :=
@@ -247,6 +253,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike.isMonoidHo
     (h : OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `AlgEquiv` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike.isMonoidWithZeroHom {R : Type u_1} {A₁ : Type u_2} {A₂ : Type u_3} [CommSemiring R] [Semiring A₁] [Semiring A₂] [Algebra R A₁] [Algebra R A₂] {f : A₁ → A₂}
+    (h : OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `AlgEquiv` is a map of type `MulEquiv` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike.isMulEquiv {R : Type u_1} {A₁ : Type u_2} {A₂ : Type u_3} [CommSemiring R] [Semiring A₁] [Semiring A₂] [Algebra R A₁] [Algebra R A₂] {f : A₁ → A₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsAlgEquivOfInstFunLike R f) : OpenTheory.Assumptions.Generated.Task.IsMulEquiv f :=
@@ -310,6 +321,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsAlgHom.isLinearMap {R : Type u_1
 /-- A map of type `AlgHom` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsAlgHom.isMonoidHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsAlgHom R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `AlgHom` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsAlgHom.isMonoidWithZeroHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B] {f : A → B}
+    (h : OpenTheory.Assumptions.Generated.Task.IsAlgHom R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `AlgHom` is a map of type `MulHom` (same function). -/
@@ -1012,6 +1028,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom.isMonoidH
     (h : OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `OrderMonoidWithZeroHom` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom.isMonoidWithZeroHom {α : Type u_1} {β : Type u_2} [Preorder α] [Preorder β] [MulZeroOneClass α] [MulZeroOneClass β] {f : α → β}
+    (h : OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `OrderMonoidWithZeroHom` is a map of type `MulHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom.isMulHom {α : Type u_1} {β : Type u_2} [Preorder α] [Preorder β] [MulZeroOneClass α] [MulZeroOneClass β] {f : α → β}
     (h : OpenTheory.Assumptions.Generated.Task.IsOrderMonoidWithZeroHom f) : OpenTheory.Assumptions.Generated.Task.IsMulHom f :=
@@ -1050,6 +1071,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsOrderRingHom.isAddMonoidHom {α 
 /-- A map of type `OrderRingHom` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsOrderRingHom.isMonoidHom {α : Type u_1} {β : Type u_2} [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β] [Preorder β] {f : α → β}
     (h : OpenTheory.Assumptions.Generated.Task.IsOrderRingHom f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `OrderRingHom` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsOrderRingHom.isMonoidWithZeroHom {α : Type u_1} {β : Type u_2} [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β] [Preorder β] {f : α → β}
+    (h : OpenTheory.Assumptions.Generated.Task.IsOrderRingHom f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `OrderRingHom` is a map of type `MulHom` (same function). -/
@@ -1257,6 +1283,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsRingHom.isMonoidHom {α : Type u
     (h : OpenTheory.Assumptions.Generated.Task.IsRingHom x x_1 f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
+/-- A map of type `RingHom` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsRingHom.isMonoidWithZeroHom {α : Type u_1} {β : Type u_2} {x : NonAssocSemiring α} {x_1 : NonAssocSemiring β} {f : α → β}
+    (h : OpenTheory.Assumptions.Generated.Task.IsRingHom x x_1 f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
 /-- A map of type `RingHom` is a map of type `MulHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsRingHom.isMulHom {α : Type u_1} {β : Type u_2} {x : NonAssocSemiring α} {x_1 : NonAssocSemiring β} {f : α → β}
     (h : OpenTheory.Assumptions.Generated.Task.IsRingHom x x_1 f) : OpenTheory.Assumptions.Generated.Task.IsMulHom f :=
@@ -1365,6 +1396,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsStarAlgHom.isLinearMap {R : Type
 /-- A map of type `StarAlgHom` is a map of type `MonoidHom` (same function). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsStarAlgHom.isMonoidHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [Algebra R A] [Star A] [Semiring B] [Algebra R B] [Star B] {f : A → B}
     (h : OpenTheory.Assumptions.Generated.Task.IsStarAlgHom R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidHom f :=
+  match h with | ⟨φ, h⟩ => ⟨φ, h⟩
+
+/-- A map of type `StarAlgHom` is a map of type `MonoidWithZeroHom` (same function). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsStarAlgHom.isMonoidWithZeroHom {R : Type u_1} {A : Type u_2} {B : Type u_3} [CommSemiring R] [Semiring A] [Algebra R A] [Star A] [Semiring B] [Algebra R B] [Star B] {f : A → B}
+    (h : OpenTheory.Assumptions.Generated.Task.IsStarAlgHom R f) : OpenTheory.Assumptions.Generated.Task.IsMonoidWithZeroHom f :=
   match h with | ⟨φ, h⟩ => ⟨φ, h⟩
 
 /-- A map of type `StarAlgHom` is a map of type `MulHom` (same function). -/

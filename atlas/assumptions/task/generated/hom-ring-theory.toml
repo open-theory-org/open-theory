@@ -59,6 +59,7 @@ implies = [
   { id = "gen-hom-linear-equiv-of-inst-equiv-like-linear-equiv", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isLinearEquivOfInstEquivLikeLinearEquiv" },
   { id = "gen-hom-linear-map", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isLinearMap" },
   { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isMonoidHom" },
+  { id = "gen-hom-monoid-with-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isMonoidWithZeroHom" },
   { id = "gen-hom-mul-equiv", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isMulEquiv" },
   { id = "gen-hom-mul-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isMulHom" },
   { id = "gen-hom-non-unital-alg-hom-of-inst-fun-like", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstEquivLike.isNonUnitalAlgHomOfInstFunLike" },
@@ -101,6 +102,7 @@ implies = [
   { id = "gen-hom-linear-equiv-of-inst-equiv-like-linear-equiv", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isLinearEquivOfInstEquivLikeLinearEquiv" },
   { id = "gen-hom-linear-map", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isLinearMap" },
   { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMonoidHom" },
+  { id = "gen-hom-monoid-with-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMonoidWithZeroHom" },
   { id = "gen-hom-mul-equiv", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMulEquiv" },
   { id = "gen-hom-mul-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isMulHom" },
   { id = "gen-hom-non-unital-alg-hom-of-inst-fun-like", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgEquivOfInstFunLike.isNonUnitalAlgHomOfInstFunLike" },
@@ -135,6 +137,7 @@ implies = [
   { id = "gen-hom-distrib-mul-action-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isDistribMulActionHom" },
   { id = "gen-hom-linear-map", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isLinearMap" },
   { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isMonoidHom" },
+  { id = "gen-hom-monoid-with-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isMonoidWithZeroHom" },
   { id = "gen-hom-mul-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isMulHom" },
   { id = "gen-hom-non-unital-alg-hom-of-inst-fun-like", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isNonUnitalAlgHomOfInstFunLike" },
   { id = "gen-hom-non-unital-alg-hom-of-inst-fun-like-1", lean = "OpenTheory.Assumptions.Generated.Task.IsBialgHom.isNonUnitalAlgHomOfInstFunLike_1" },
@@ -255,7 +258,8 @@ references = []
 implies = [
   { id = "gen-hom-add-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isAddHom" },
   { id = "gen-hom-add-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isAddMonoidHom" },
-  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isMonoidHom", cover = true },
+  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isMonoidHom" },
+  { id = "gen-hom-monoid-with-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isMonoidWithZeroHom", cover = true },
   { id = "gen-hom-mul-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isMulHom" },
   { id = "gen-hom-non-unital-ring-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isNonUnitalRingHom", cover = true },
   { id = "gen-hom-one-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsDividedPowersDPMorphism.isOneHom" },
@@ -282,6 +286,7 @@ implies = [
   { id = "gen-hom-distrib-mul-action-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isDistribMulActionHom" },
   { id = "gen-hom-linear-map", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isLinearMap" },
   { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isMonoidHom" },
+  { id = "gen-hom-monoid-with-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isMonoidWithZeroHom" },
   { id = "gen-hom-mul-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isMulHom" },
   { id = "gen-hom-non-unital-alg-hom-of-inst-fun-like", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isNonUnitalAlgHomOfInstFunLike" },
   { id = "gen-hom-non-unital-alg-hom-of-inst-fun-like-1", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedAlgHom.isNonUnitalAlgHomOfInstFunLike_1" },
@@ -306,7 +311,8 @@ references = []
 implies = [
   { id = "gen-hom-add-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isAddHom" },
   { id = "gen-hom-add-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isAddMonoidHom" },
-  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isMonoidHom", cover = true },
+  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isMonoidHom" },
+  { id = "gen-hom-monoid-with-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isMonoidWithZeroHom", cover = true },
   { id = "gen-hom-mul-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isMulHom" },
   { id = "gen-hom-non-unital-ring-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isNonUnitalRingHom", cover = true },
   { id = "gen-hom-one-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsGradedRingHom.isOneHom" },
@@ -362,7 +368,8 @@ implies = [
   { id = "gen-hom-add-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isAddMonoidHom" },
   { id = "gen-hom-equiv", lean = "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isEquiv" },
   { id = "gen-hom-function-embedding", lean = "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isFunctionEmbedding" },
-  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMonoidHom", cover = true },
+  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMonoidHom" },
+  { id = "gen-hom-monoid-with-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMonoidWithZeroHom", cover = true },
   { id = "gen-hom-mul-equiv", lean = "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMulEquiv" },
   { id = "gen-hom-mul-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isMulHom" },
   { id = "gen-hom-non-unital-ring-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsRingInvo.isNonUnitalRingHom", cover = true },
@@ -388,9 +395,10 @@ reuses = ["Mathlib: Valuation"]
 specializes = "is-hom"
 references = []
 implies = [
-  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsValuation.isMonoidHom", cover = true },
+  { id = "gen-hom-monoid-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsValuation.isMonoidHom" },
+  { id = "gen-hom-monoid-with-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsValuation.isMonoidWithZeroHom", cover = true },
   { id = "gen-hom-mul-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsValuation.isMulHom" },
   { id = "gen-hom-one-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsValuation.isOneHom" },
-  { id = "gen-hom-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsValuation.isZeroHom", cover = true },
+  { id = "gen-hom-zero-hom", lean = "OpenTheory.Assumptions.Generated.Task.IsValuation.isZeroHom" },
 ]
 title = "`f` is a map of type `Valuation R Γ₀`."

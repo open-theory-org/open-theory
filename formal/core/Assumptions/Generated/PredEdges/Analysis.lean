@@ -43,7 +43,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Calculus.TangentCone.Defs
 import Mathlib.Analysis.Complex.CanonicalDecomposition
 import Mathlib.Analysis.Complex.CauchyIntegral
@@ -61,6 +60,7 @@ import Mathlib.Analysis.Convex.Intrinsic
 import Mathlib.Analysis.Convex.Quasiconvex
 import Mathlib.Analysis.Convex.Strong
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.Analysis.Distribution.TestFunction
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
@@ -82,11 +82,11 @@ import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Analysis.ODE.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Basic.FunLike.Embedding
+import Mathlib.Basic.SProd
 import Mathlib.Computability.AkraBazzi.GrowsPolynomially
-import Mathlib.Data.FunLike.Embedding
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Data.Nat.Init
-import Mathlib.Data.SProd
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.GroupTheory.GroupAction.Ring
@@ -95,6 +95,7 @@ import Mathlib.LinearAlgebra.Complex.Module
 import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.NumberTheory.LSeries.Basic
 import Mathlib.Order.Filter.AtTopBot.Defs
+import Mathlib.Order.Filter.Cofinite
 import Mathlib.Order.Interval.Set.UnorderedInterval
 import Mathlib.Order.WithBot
 import Mathlib.Topology.Algebra.Field
@@ -119,11 +120,11 @@ set_option linter.checkUnivs false
 
 universe u_1 u_2 u_3 u_4 u_5
 
-/-- A map of type `AffineIsometry` satisfies `AntilipschitzWith` (Mathlib `AffineIsometry.antilipschitz`). -/
+/-- A map of type `AffineIsometry` satisfies `AntilipschitzWith` (Mathlib `AffineIsometry.antilipschitzWith`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsAffineIsometry.satAntilipschitzWith {𝕜 : Type u_1} {V : Type u_2} {V₂ : Type u_3} {P : Type u_4} {P₂ : Type u_5} [NormedField 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [PseudoMetricSpace P] [NormedAddTorsor V P] [SeminormedAddCommGroup V₂] [NormedSpace 𝕜 V₂] [PseudoMetricSpace P₂] [NormedAddTorsor V₂ P₂] {f : P → P₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsAffineIsometry 𝕜 V V₂ f) :
     OpenTheory.Assumptions.Generated.Task.SatAntilipschitzWith 1 f :=
-  by obtain ⟨φ, rfl⟩ := h; exact @_root_.AffineIsometry.antilipschitz _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.AffineIsometry.antilipschitzWith _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
 
 /-- A map of type `AffineIsometry` satisfies `Continuous` (Mathlib `AffineIsometry.continuous`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsAffineIsometry.satContinuous {𝕜 : Type u_1} {V : Type u_2} {V₂ : Type u_3} {P : Type u_4} {P₂ : Type u_5} [NormedField 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [PseudoMetricSpace P] [NormedAddTorsor V P] [SeminormedAddCommGroup V₂] [NormedSpace 𝕜 V₂] [PseudoMetricSpace P₂] [NormedAddTorsor V₂ P₂] {f : P → P₂}
@@ -137,17 +138,17 @@ theorem OpenTheory.Assumptions.Generated.Task.IsAffineIsometry.satIsometry {𝕜
     OpenTheory.Assumptions.Generated.Task.SatIsometry f :=
   by obtain ⟨φ, rfl⟩ := h; exact @_root_.AffineIsometry.isometry _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
 
-/-- A map of type `AffineIsometry` satisfies `LipschitzWith` (Mathlib `AffineIsometry.lipschitz`). -/
+/-- A map of type `AffineIsometry` satisfies `LipschitzWith` (Mathlib `AffineIsometry.lipschitzWith`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsAffineIsometry.satLipschitzWith {𝕜 : Type u_1} {V : Type u_2} {V₂ : Type u_3} {P : Type u_4} {P₂ : Type u_5} [NormedField 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [PseudoMetricSpace P] [NormedAddTorsor V P] [SeminormedAddCommGroup V₂] [NormedSpace 𝕜 V₂] [PseudoMetricSpace P₂] [NormedAddTorsor V₂ P₂] {f : P → P₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsAffineIsometry 𝕜 V V₂ f) :
     OpenTheory.Assumptions.Generated.Task.SatLipschitzWith 1 f :=
-  by obtain ⟨φ, rfl⟩ := h; exact @_root_.AffineIsometry.lipschitz _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.AffineIsometry.lipschitzWith _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
 
-/-- A map of type `AffineIsometryEquiv` satisfies `AntilipschitzWith` (Mathlib `AffineIsometryEquiv.antilipschitz`). -/
+/-- A map of type `AffineIsometryEquiv` satisfies `AntilipschitzWith` (Mathlib `AffineIsometryEquiv.antilipschitzWith`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsAffineIsometryEquiv.satAntilipschitzWith {𝕜 : Type u_1} {V : Type u_2} {V₂ : Type u_3} {P : Type u_4} {P₂ : Type u_5} [NormedField 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [PseudoMetricSpace P] [NormedAddTorsor V P] [SeminormedAddCommGroup V₂] [NormedSpace 𝕜 V₂] [PseudoMetricSpace P₂] [NormedAddTorsor V₂ P₂] {f : P → P₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsAffineIsometryEquiv 𝕜 V V₂ f) :
     OpenTheory.Assumptions.Generated.Task.SatAntilipschitzWith 1 f :=
-  by obtain ⟨φ, rfl⟩ := h; exact @_root_.AffineIsometryEquiv.antilipschitz _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.AffineIsometryEquiv.antilipschitzWith _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
 
 /-- A map of type `AffineIsometryEquiv` satisfies `Continuous` (Mathlib `AffineIsometryEquiv.continuous`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsAffineIsometryEquiv.satContinuous {𝕜 : Type u_1} {V : Type u_2} {V₂ : Type u_3} {P : Type u_4} {P₂ : Type u_5} [NormedField 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [PseudoMetricSpace P] [NormedAddTorsor V P] [SeminormedAddCommGroup V₂] [NormedSpace 𝕜 V₂] [PseudoMetricSpace P₂] [NormedAddTorsor V₂ P₂] {f : P → P₂}
@@ -179,11 +180,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsAffineIsometryEquiv.satIsometry 
     OpenTheory.Assumptions.Generated.Task.SatIsometry f :=
   by obtain ⟨φ, rfl⟩ := h; exact @_root_.AffineIsometryEquiv.isometry _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
 
-/-- A map of type `AffineIsometryEquiv` satisfies `LipschitzWith` (Mathlib `AffineIsometryEquiv.lipschitz`). -/
+/-- A map of type `AffineIsometryEquiv` satisfies `LipschitzWith` (Mathlib `AffineIsometryEquiv.lipschitzWith`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsAffineIsometryEquiv.satLipschitzWith {𝕜 : Type u_1} {V : Type u_2} {V₂ : Type u_3} {P : Type u_4} {P₂ : Type u_5} [NormedField 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [PseudoMetricSpace P] [NormedAddTorsor V P] [SeminormedAddCommGroup V₂] [NormedSpace 𝕜 V₂] [PseudoMetricSpace P₂] [NormedAddTorsor V₂ P₂] {f : P → P₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsAffineIsometryEquiv 𝕜 V V₂ f) :
     OpenTheory.Assumptions.Generated.Task.SatLipschitzWith 1 f :=
-  by obtain ⟨φ, rfl⟩ := h; exact @_root_.AffineIsometryEquiv.lipschitz _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.AffineIsometryEquiv.lipschitzWith _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
 
 /-- A map of type `CompletelyPositiveMap` satisfies `Continuous` (Mathlib `ContinuousMapClass.map_continuous`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsCompletelyPositiveMap.satContinuous {A₁ : Type u_1} {A₂ : Type u_2} [NonUnitalCStarAlgebra A₁] [NonUnitalCStarAlgebra A₂] [PartialOrder A₁] [PartialOrder A₂] [StarOrderedRing A₁] [StarOrderedRing A₂] {f : A₁ → A₂}
@@ -197,6 +198,30 @@ theorem OpenTheory.Assumptions.Generated.Task.IsCompletelyPositiveMap.satMonoton
     OpenTheory.Assumptions.Generated.Task.SatMonotone f :=
   by obtain ⟨φ, rfl⟩ := h; exact @_root_.OrderHomClass.mono _ _ _ _ _ _ _ φ
 
+/-- A map of type `ContDiffMapSupportedIn` satisfies `ContDiff` (Mathlib `ContDiffMapSupportedIn.contDiff`). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.satContDiff {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {K : TopologicalSpace.Compacts E} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn n K f) :
+    OpenTheory.Assumptions.Generated.Task.SatContDiff ℝ ↑n f :=
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.ContDiffMapSupportedIn.contDiff _ _ _ _ _ _ _ _ φ
+
+/-- A map of type `ContDiffMapSupportedIn` satisfies `Continuous` (Mathlib `ContinuousMapClass.map_continuous`). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.satContinuous {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {K : TopologicalSpace.Compacts E} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn n K f) :
+    OpenTheory.Assumptions.Generated.Task.SatContinuous f :=
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.ContinuousMapClass.map_continuous _ _ _ _ _ _ _ φ
+
+/-- A map of type `ContDiffMapSupportedIn` satisfies `HasCompactSupport` (Mathlib `ContDiffMapSupportedIn.hasCompactSupport`). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.satHasCompactSupport {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {K : TopologicalSpace.Compacts E} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn n K f) :
+    OpenTheory.Assumptions.Generated.Task.SatHasCompactSupport f :=
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.ContDiffMapSupportedIn.hasCompactSupport _ _ _ _ _ _ _ _ φ
+
+/-- A map of type `ContDiffMapSupportedIn` satisfies `Set.EqOn` (Mathlib `ContDiffMapSupportedIn.zero_on_compl`). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn.satSetEqOn {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {K : TopologicalSpace.Compacts E} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsContDiffMapSupportedIn n K f) :
+    OpenTheory.Assumptions.Generated.Task.SatSetEqOn 0 ((↑K)ᶜ) f :=
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.ContDiffMapSupportedIn.zero_on_compl _ _ _ _ _ _ _ _ φ
+
 /-- A map of type `ContinuousLinearMapWOT` satisfies `Continuous` (Mathlib `ContinuousMapClass.map_continuous`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsContinuousLinearMapWOT.satContinuous {𝕜₁ : Type u_1} {𝕜₂ : Type u_2} [NormedField 𝕜₁] [NormedField 𝕜₂] {σ : 𝕜₁ →+* 𝕜₂} {E : Type u_3} {F : Type u_4} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜₁ E] [AddCommGroup F] [TopologicalSpace F] [Module 𝕜₂ F] {f : E → F}
     (h : OpenTheory.Assumptions.Generated.Task.IsContinuousLinearMapWOT 𝕜₁ 𝕜₂ σ f) :
@@ -209,11 +234,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsHilbertBasis.satOrthonormal {ι 
     OpenTheory.Assumptions.Generated.Task.SatOrthonormal 𝕜 f :=
   by obtain ⟨φ, rfl⟩ := h; exact @_root_.HilbertBasis.orthonormal _ _ _ _ _ _ φ
 
-/-- A map of type `LinearIsometry` satisfies `AntilipschitzWith` (Mathlib `IsometryClass.antilipschitz`). -/
+/-- A map of type `LinearIsometry` satisfies `AntilipschitzWith` (Mathlib `IsometryClass.antilipschitzWith`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometry.satAntilipschitzWith {R : Type u_1} {R₂ : Type u_2} {E : Type u_3} {E₂ : Type u_4} [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] {f : E → E₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsLinearIsometry R R₂ σ₁₂ f) :
     OpenTheory.Assumptions.Generated.Task.SatAntilipschitzWith 1 f :=
-  by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryClass.antilipschitz _ _ _ _ _ _ _ φ
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryClass.antilipschitzWith _ _ _ _ _ _ _ φ
 
 /-- A map of type `LinearIsometry` satisfies `Continuous` (Mathlib `ContinuousMapClass.map_continuous`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometry.satContinuous {R : Type u_1} {R₂ : Type u_2} {E : Type u_3} {E₂ : Type u_4} [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] {f : E → E₂}
@@ -227,17 +252,17 @@ theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometry.satIsometry {R : 
     OpenTheory.Assumptions.Generated.Task.SatIsometry f :=
   by obtain ⟨φ, rfl⟩ := h; exact @_root_.LinearIsometry.isometry _ _ _ _ _ _ _ _ _ _ _ φ
 
-/-- A map of type `LinearIsometry` satisfies `LipschitzWith` (Mathlib `LinearIsometry.lipschitz`). -/
+/-- A map of type `LinearIsometry` satisfies `LipschitzWith` (Mathlib `IsometryClass.lipschitzWith`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometry.satLipschitzWith {R : Type u_1} {R₂ : Type u_2} {E : Type u_3} {E₂ : Type u_4} [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] {f : E → E₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsLinearIsometry R R₂ σ₁₂ f) :
     OpenTheory.Assumptions.Generated.Task.SatLipschitzWith 1 f :=
-  by obtain ⟨φ, rfl⟩ := h; exact @_root_.LinearIsometry.lipschitz _ _ _ _ _ _ _ _ _ _ _ φ
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryClass.lipschitzWith _ _ _ _ _ _ _ φ
 
-/-- A map of type `LinearIsometryEquiv` satisfies `AntilipschitzWith` (Mathlib `IsometryClass.antilipschitz`). -/
+/-- A map of type `LinearIsometryEquiv` satisfies `AntilipschitzWith` (Mathlib `IsometryClass.antilipschitzWith`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.satAntilipschitzWith {R : Type u_1} {R₂ : Type u_2} {E : Type u_3} {E₂ : Type u_4} [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] {f : E → E₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv R R₂ σ₁₂ σ₂₁ f) :
     OpenTheory.Assumptions.Generated.Task.SatAntilipschitzWith 1 f :=
-  by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryClass.antilipschitz _ _ _ _ _ _ _ φ
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryClass.antilipschitzWith _ _ _ _ _ _ _ φ
 
 /-- A map of type `LinearIsometryEquiv` satisfies `Continuous` (Mathlib `HomeomorphClass.map_continuous`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.satContinuous {R : Type u_1} {R₂ : Type u_2} {E : Type u_3} {E₂ : Type u_4} [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] {f : E → E₂}
@@ -269,11 +294,11 @@ theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.satIsometry 
     OpenTheory.Assumptions.Generated.Task.SatIsometry f :=
   by obtain ⟨φ, rfl⟩ := h; exact @_root_.LinearIsometryEquiv.isometry _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
 
-/-- A map of type `LinearIsometryEquiv` satisfies `LipschitzWith` (Mathlib `LinearIsometryEquiv.lipschitz`). -/
+/-- A map of type `LinearIsometryEquiv` satisfies `LipschitzWith` (Mathlib `IsometryClass.lipschitzWith`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv.satLipschitzWith {R : Type u_1} {R₂ : Type u_2} {E : Type u_3} {E₂ : Type u_4} [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] {f : E → E₂}
     (h : OpenTheory.Assumptions.Generated.Task.IsLinearIsometryEquiv R R₂ σ₁₂ σ₂₁ f) :
     OpenTheory.Assumptions.Generated.Task.SatLipschitzWith 1 f :=
-  by obtain ⟨φ, rfl⟩ := h; exact @_root_.LinearIsometryEquiv.lipschitz _ _ _ _ _ _ _ _ _ _ _ _ _ _ φ
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.IsometryClass.lipschitzWith _ _ _ _ _ _ _ φ
 
 /-- A map of type `NormedAddGroupHom` satisfies `Continuous` (Mathlib `ContinuousMapClass.map_continuous`). -/
 theorem OpenTheory.Assumptions.Generated.Task.IsNormedAddGroupHom.satContinuous {V₁ : Type u_1} {V₂ : Type u_2} [SeminormedAddCommGroup V₁] [SeminormedAddCommGroup V₂] {f : V₁ → V₂}
@@ -316,6 +341,30 @@ theorem OpenTheory.Assumptions.Generated.Task.IsSchwartzMap.satFunctionHasTemper
     (h : OpenTheory.Assumptions.Generated.Task.IsSchwartzMap f) :
     OpenTheory.Assumptions.Generated.Task.SatFunctionHasTemperateGrowth f :=
   by obtain ⟨φ, rfl⟩ := h; exact @_root_.SchwartzMap.hasTemperateGrowth _ _ _ _ _ _ φ
+
+/-- A map of type `TestFunction` satisfies `ContDiff` (Mathlib `TestFunction.contDiff`). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsTestFunction.satContDiff {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : TopologicalSpace.Opens E} {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsTestFunction Ω n f) :
+    OpenTheory.Assumptions.Generated.Task.SatContDiff ℝ ↑n f :=
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.TestFunction.contDiff _ _ _ _ _ _ _ _ φ
+
+/-- A map of type `TestFunction` satisfies `Continuous` (Mathlib `ContinuousMapClass.map_continuous`). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsTestFunction.satContinuous {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : TopologicalSpace.Opens E} {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsTestFunction Ω n f) :
+    OpenTheory.Assumptions.Generated.Task.SatContinuous f :=
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.ContinuousMapClass.map_continuous _ _ _ _ _ _ _ φ
+
+/-- A map of type `TestFunction` satisfies `HasCompactSupport` (Mathlib `TestFunction.hasCompactSupport`). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsTestFunction.satHasCompactSupport {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : TopologicalSpace.Opens E} {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsTestFunction Ω n f) :
+    OpenTheory.Assumptions.Generated.Task.SatHasCompactSupport f :=
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.TestFunction.hasCompactSupport _ _ _ _ _ _ _ _ φ
+
+/-- A map of type `TestFunction` satisfies `Set.EqOn` (Mathlib `TestFunction.zero_on_compl`). -/
+theorem OpenTheory.Assumptions.Generated.Task.IsTestFunction.satSetEqOn {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : TopologicalSpace.Opens E} {F : Type u_2} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞} {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.IsTestFunction Ω n f) :
+    OpenTheory.Assumptions.Generated.Task.SatSetEqOn 0 ((↑Ω)ᶜ) f :=
+  by obtain ⟨φ, rfl⟩ := h; exact @_root_.TestFunction.zero_on_compl _ _ _ _ _ _ _ _ φ
 
 /-- `AnalyticAt` implies `AnalyticWithinAt` (Mathlib `AnalyticAt.analyticWithinAt`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatAnalyticAt.satAnalyticWithinAt {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {s : Set E} {x : E}
@@ -599,11 +648,11 @@ theorem OpenTheory.Assumptions.Generated.Task.SatAsymptoticsIsEquivalent.satFilt
     OpenTheory.Assumptions.Generated.Task.SatFilterTendsto l (nhds c) u :=
   @_root_.Asymptotics.IsEquivalent.tendsto_const _ _ _ _ _ _ h
 
-/-- `Asymptotics.IsEquivalent` implies `Summable`, when `Summable g` (Mathlib `summable_of_isEquivalent_nat`). -/
-theorem OpenTheory.Assumptions.Generated.Task.SatAsymptoticsIsEquivalent.satSummable {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {f : ℕ → E} {g : ℕ → E} (hg : Summable g)
-    (h : OpenTheory.Assumptions.Generated.Task.SatAsymptoticsIsEquivalent Filter.atTop g f) :
-    OpenTheory.Assumptions.Generated.Task.SatSummable (SummationFilter.unconditional ℕ) f :=
-  @_root_.summable_of_isEquivalent_nat _ _ _ _ _ _ hg h
+/-- `Asymptotics.IsEquivalent` implies `Summable`, when `Summable g` (Mathlib `summable_of_isEquivalent`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatAsymptoticsIsEquivalent.satSummable {ι : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {f : ι → E} {g : ι → E} (hg : Summable g)
+    (h : OpenTheory.Assumptions.Generated.Task.SatAsymptoticsIsEquivalent Filter.cofinite g f) :
+    OpenTheory.Assumptions.Generated.Task.SatSummable (SummationFilter.unconditional ι) f :=
+  @_root_.summable_of_isEquivalent _ _ _ _ _ _ _ hg h
 
 /-- `Asymptotics.IsLittleO` implies `Asymptotics.IsBigO` (Mathlib `Asymptotics.IsLittleO.isBigO`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatAsymptoticsIsLittleO.satAsymptoticsIsBigO {α : Type u_1} {E : Type u_2} {F : Type u_3} [Norm E] [Norm F] {f : α → E} {g : α → F} {l : Filter α}
@@ -1336,6 +1385,12 @@ theorem OpenTheory.Assumptions.Generated.Task.SatDifferentiableWithinAt.satMDiff
     (h : OpenTheory.Assumptions.Generated.Task.SatDifferentiableWithinAt 𝕜 s x f) :
     OpenTheory.Assumptions.Generated.Task.SatMDifferentiableWithinAt 𝕜 E E (modelWithCornersSelf 𝕜 E) (E') (E') (modelWithCornersSelf 𝕜 E') s x f :=
   @_root_.DifferentiableWithinAt.mdifferentiableWithinAt _ _ _ _ _ _ _ _ _ _ _ h
+
+/-- `Function.IsRadial` implies `Function.Even` (Mathlib `Function.IsRadial.even`). -/
+theorem OpenTheory.Assumptions.Generated.Task.SatFunctionIsRadial.satFunctionEven {E : Type u_1} {F : Type u_2} [SeminormedAddGroup E] {f : E → F}
+    (h : OpenTheory.Assumptions.Generated.Task.SatFunctionIsRadial f) :
+    OpenTheory.Assumptions.Generated.Task.SatFunctionEven f :=
+  @_root_.Function.IsRadial.even _ _ _ _ h
 
 /-- `HasConstantSpeedOnWith` implies `LocallyBoundedVariationOn` (Mathlib `HasConstantSpeedOnWith.hasLocallyBoundedVariationOn`). -/
 theorem OpenTheory.Assumptions.Generated.Task.SatHasConstantSpeedOnWith.satLocallyBoundedVariationOn {E : Type u_1} [TopologicalSpace E] [WeakPseudoEMetricSpace E] {f : ℝ → E} {s : Set ℝ} {l : NNReal}
