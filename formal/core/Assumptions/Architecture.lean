@@ -1,0 +1,435 @@
+import Assumptions.Task
+import Models.Basic
+import Models.Torch
+import Models.Grammar.Features
+import Models.Grammar.Graph
+import Models.Grammar.StateSpace
+import Models.Grammar.Zoo2
+import Models.Grammar.Properties
+import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+/-! # Architecture axis: the parameterization `θ ↦ f_θ`
+
+Primitives on `model : Θ → X → O`. Concrete families reuse the existing model layer: TorchLean
+MLPs (`Models.Torch`) and the two-layer network (`Models.Basic`).
+
+| Primitive | Meaning |
+| --- | --- |
+| `Realizes` | some parameter computes the target exactly |
+| `FiniteClass`, `CountableClass` | finitely (countably) many parameters: a finite (countable) hypothesis class (Mathlib `Finite`, `Countable`) |
+| `EquivariantModel` | every `f_θ` is equivariant (built-in symmetry) |
+| `LipschitzInParams` | each output is Lipschitz in the parameters |
+| `InputLipschitz` | each network is Lipschitz in its input |
+| `TorchMLP` | `f_θ` is a two-layer TorchLean ReLU MLP |
+| `TwoLayer` | `f_θ` is a `TwoLayerNet` with a fixed activation |
+
+**Grammar.** An architecture is a term of the model grammar `Grammar.Arch`
+(`Models/Grammar/Syntax.lean`), built from a closed set of atoms, each one named TorchLean
+operation (`Models/Grammar/Atom.lean`). The zoo covers the core neural families, each term
+proved equal to TorchLean's specification: two-layer MLP, residual MLP, autoencoder, two-block
+CNN, Transformer encoder layer and stack, Transformer decoder and encoder–decoder, Elman RNN,
+GRU, LSTM, two-layer GCN, diagonal S4, gated and selective Mamba, RNN sequence-to-sequence, VAE
+(`Models/Grammar/{Feedforward,Transformer,Recurrent,Graph,StateSpace,Zoo2}.lean`). TorchLean
+models outside this list (GAN, VQ-VAE, Hopfield, diffusion, and the classical models: GMM, HMM,
+trees, k-NN, SVM, PCA, naive Bayes, linear and logistic regression) are not terms yet.
+
+**Inclusion versus parameterization.** `ArchitectureIs t model` says that every `f_θ` is the term
+`t` at some parameters (`model` maps *into* the family of `t`); it holds for `Θ = Empty` and for a
+constant model. `ArchitectureExactly t model` adds that every parameter of `t` is reached, so
+`θ ↦ f_θ` *is* the family of `t`. Statements that quantify over the whole family (approximation,
+T2; training, T3; lower bounds, T5) use `ArchitectureExactly`; upper bounds that hold for every
+network of the family may use `ArchitectureIs`. The named families below are exact.
+
+**Features are properties of the given term.** `DepthLE k t`, `WidthLE w t`, `HasResidual t`,
+`UsesAttention t`, `WeightTied t` and `Recurrent t` say that the architecture is the term `t`
+*and* `t` has the feature (read at live subterms, `Arch.Live`). They never ask whether some term
+has the feature, which would be vacuous.
+
+| Primitive | Meaning |
+| --- | --- |
+| `ArchitectureIs t` | every `f_θ` is the term `t` at parameters decoded from `θ` |
+| `ArchitectureExactly t` | the same, with the decoding onto the parameters of `t` |
+| `ArchitectureIsPack t`, `ArchitectureExactlyPack t` | the same for multi-wire terms (recurrent models) |
+| `DepthLE k t`, `WidthLE w t` (and `…Pack`) | the architecture is `t`, of depth `≤ k` (width `≤ w`) |
+| `HasResidual t`, `UsesAttention t`, `WeightTied t` (and `…Pack`), `Recurrent t` | the architecture is `t` and `t` has the feature |
+| `GrammarMLP`, `ResidualMLP`, `Autoencoder`, `CNN`, `TransformerEncoder`, `GCN`, `RNN`, `GRU`, `LSTM`, `S4`, `Mamba`, `TransformerEncoderDecoder`, `Seq2Seq`, `MlpVAE`, `SelectiveMamba` | the architecture is exactly the named term of the zoo |
+| `ModelIsHom F` | every `f_θ` is a morphism of the Mathlib type `F` (the task generator `IsHom` applied to `f_θ`) |
+| `ModelRespects s` | every `f_θ` is invariant under the relation `s` (generator `Respects`) |
+| `PositivelyHomogeneous` | every `f_θ` is positively homogeneous of degree one in the input |
+| `PiecewiseAffine` | every `f_θ` is continuous and agrees pointwise with one of finitely many affine maps | -/
+
+noncomputable section
+open TorchLean Spec
+
+namespace OpenTheory.Assumptions.Architecture
+
+variable {X O Θ : Type*}
+
+/-- The architecture can represent `f` exactly. -/
+def Realizes (model : Θ → X → O) (f : X → O) : Prop := ∃ θ, model θ = f
+
+/-- Finitely many parameters: the architecture is a finite hypothesis class indexed by `Θ`
+(Mathlib `Finite`; the bounds of finite-class learning theory count `Nat.card Θ`). -/
+def FiniteClass (_model : Θ → X → O) : Prop := Finite Θ
+
+/-- Countably many parameters: a countable hypothesis class (Mathlib `Countable`), the setting
+of Occam bounds with prior weights. -/
+def CountableClass (_model : Θ → X → O) : Prop := Countable Θ
+
+/-- A finite class is countable. -/
+theorem FiniteClass.countableClass {model : Θ → X → O} (h : FiniteClass model) :
+    CountableClass model :=
+  @Finite.to_countable Θ h
+
+/-- Every network of the architecture is equivariant under the given actions. -/
+def EquivariantModel {G : Type*} (act : G → X → X) (actO : G → O → O)
+    (model : Θ → X → O) : Prop :=
+  ∀ θ, Task.Equivariant act actO (model θ)
+
+/-- Each output of the network is `L`-Lipschitz in the parameters. -/
+def LipschitzInParams [PseudoEMetricSpace Θ] [PseudoEMetricSpace O] (L : NNReal)
+    (model : Θ → X → O) : Prop :=
+  ∀ x, LipschitzWith L (fun θ => model θ x)
+
+/-- Each network of the architecture is Lipschitz in its input. -/
+def InputLipschitz [PseudoEMetricSpace X] [PseudoEMetricSpace O] (model : Θ → X → O) : Prop :=
+  ∀ θ, ∃ L, LipschitzWith L (model θ)
+
+/-- Every network of the architecture is a two-layer TorchLean ReLU MLP, read from the parameters
+by `decode` (inclusion: `decode` need not reach every MLP; see `GrammarMLP` for the exact
+family). -/
+def TorchMLP {d m o : ℕ} (model : Θ → Tensor ℝ [d] → Tensor ℝ [o]) : Prop :=
+  ∃ decode : Θ → Torch.MLP d m o, ∀ θ, model θ = (decode θ).forward
+
+/-- Every network of the architecture is a two-layer network with input dimension `d`, width `m`
+and a fixed activation (inclusion: `decode` need not reach every such network). -/
+def TwoLayer {d m : ℕ} (model : Θ → (Fin d → ℝ) → ℝ) : Prop :=
+  ∃ decode : Θ → TwoLayerNet d m, (∀ θ θ', (decode θ).act = (decode θ').act) ∧
+    ∀ θ, model θ = (decode θ).forward
+
+/-- A TorchLean MLP architecture is Lipschitz in its input, for each parameter. -/
+theorem TorchMLP.inputLipschitz {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]}
+    (h : TorchMLP (m := m) model) : InputLipschitz model := by
+  obtain ⟨decode, hd⟩ := h
+  exact fun θ => ⟨_, hd θ ▸ (decode θ).lipschitz⟩
+
+/-! ## Architectures as grammar terms -/
+
+section Grammar
+
+open Grammar
+
+/-- Every network of the architecture is the grammar term `t`: `f_θ` is `t` evaluated at the
+parameters `decode θ`, over `ℝ` (inclusion of `θ ↦ f_θ` in the family of `t`). -/
+def ArchitectureIs {ps : List Shape} {σ τ : Shape} (t : Arch ps [σ] [τ])
+    (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ∃ decode : Θ → TensorPack ℝ ps, ∀ θ, model θ = t.apply (decode θ)
+
+/-- The architecture is exactly the family of the grammar term `t`: every parameter of `t` is
+reached, and `f_θ` is `t` at the parameters `decode θ`. -/
+def ArchitectureExactly {ps : List Shape} {σ τ : Shape} (t : Arch ps [σ] [τ])
+    (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ∃ decode : Θ → TensorPack ℝ ps, Function.Surjective decode ∧ ∀ θ, model θ = t.apply (decode θ)
+
+/-- Every network of the architecture is the multi-wire grammar term `t` (for example a
+recurrent model whose input is the initial state and the sequence). -/
+def ArchitectureIsPack {ps ins outs : List Shape} (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ∃ decode : Θ → TensorPack ℝ ps, ∀ θ, model θ = t.eval (decode θ)
+
+/-- The architecture is exactly the family of the multi-wire grammar term `t`. -/
+def ArchitectureExactlyPack {ps ins outs : List Shape} (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ∃ decode : Θ → TensorPack ℝ ps, Function.Surjective decode ∧ ∀ θ, model θ = t.eval (decode θ)
+
+variable {ps : List Shape} {σ τ : Shape}
+
+/-- An exact parameterization is in particular an inclusion. -/
+theorem ArchitectureExactly.architectureIs {t : Arch ps [σ] [τ]}
+    {model : Θ → Tensor ℝ σ → Tensor ℝ τ} (h : ArchitectureExactly t model) :
+    ArchitectureIs t model :=
+  let ⟨decode, _, hd⟩ := h; ⟨decode, hd⟩
+
+/-- An exact multi-wire parameterization is in particular an inclusion. -/
+theorem ArchitectureExactlyPack.architectureIsPack {ins outs : List Shape} {t : Arch ps ins outs}
+    {model : Θ → TensorPack ℝ ins → TensorPack ℝ outs} (h : ArchitectureExactlyPack t model) :
+    ArchitectureIsPack t model :=
+  let ⟨decode, _, hd⟩ := h; ⟨decode, hd⟩
+
+/-- A term, read with its own parameters, is exactly its family. -/
+theorem architectureExactly_self (t : Arch ps [σ] [τ]) :
+    ArchitectureExactly t (fun p : TensorPack ℝ ps => t.apply p) :=
+  ⟨fun p => p, Function.surjective_id, fun _ => rfl⟩
+
+/-- A term, read with its own parameters, is exactly its multi-wire family. -/
+theorem architectureExactlyPack_self {ins outs : List Shape} (t : Arch ps ins outs) :
+    ArchitectureExactlyPack t (fun p : TensorPack ℝ ps => t.eval p) :=
+  ⟨fun p => p, Function.surjective_id, fun _ => rfl⟩
+
+/-! ### Features of the given term -/
+
+/-- The architecture is `t`, whose depth (parametrized atoms on the longest path, `Arch.depth`)
+is at most `k`. A property of the given term `t`. -/
+def DepthLE (k : ℕ) (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.depth ≤ k
+
+/-- The architecture is `t`, no stage of which carries more than `w` scalars. -/
+def WidthLE (w : ℕ) (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.width ≤ w
+
+/-- The architecture is `t`, which has a live residual connection. -/
+def HasResidual (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.HasResidual
+
+/-- The architecture is `t`, which has a live self- or cross-attention atom. -/
+def UsesAttention (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.UsesAttention
+
+/-- The architecture is `t`, which has a live weight-sharing reparameterization. -/
+def WeightTied (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.WeightTied
+
+section Pack
+
+variable {ins outs : List Shape}
+
+/-- `DepthLE` for a multi-wire term. -/
+def DepthLEPack (k : ℕ) (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.depth ≤ k
+
+/-- `WidthLE` for a multi-wire term. -/
+def WidthLEPack (w : ℕ) (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.width ≤ w
+
+/-- `HasResidual` for a multi-wire term. -/
+def HasResidualPack (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.HasResidual
+
+/-- `UsesAttention` for a multi-wire term. -/
+def UsesAttentionPack (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.UsesAttention
+
+/-- `WeightTied` for a multi-wire term. -/
+def WeightTiedPack (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.WeightTied
+
+/-- The architecture is the multi-wire term `t`, which has a live recurrence (a scan over
+`T > 0` steps with a nonempty state). -/
+def Recurrent (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.IsRecurrent
+
+end Pack
+
+/-! ### The named architectures of the zoo (exact families) -/
+
+/-- The two-layer ReLU MLP term. -/
+def GrammarMLP (d m o : ℕ) (model : Θ → Tensor ℝ [d] → Tensor ℝ [o]) : Prop :=
+  ArchitectureExactly (Zoo.mlp d m o) model
+
+/-- The residual MLP block `x ↦ x + MLP(x)`. -/
+def ResidualMLP (d m : ℕ) (model : Θ → Tensor ℝ [d] → Tensor ℝ [d]) : Prop :=
+  ArchitectureExactly (Zoo.residualMlp d m) model
+
+/-- The one-hidden-layer autoencoder with activation `k`. -/
+def Autoencoder (d h : ℕ) (k : Activation.Kind) (model : Θ → Tensor ℝ [d] → Tensor ℝ [d]) :
+    Prop :=
+  ArchitectureExactly (Zoo.autoencoder d h k) model
+
+/-- TorchLean's two-block convolutional network. -/
+def CNN {d : ℕ} (config : Models.TwoBlockCnn.Config d) (inC : ℕ) (spatial : Tensor Nat [d])
+    (hCfg : config.WF) (model : Θ → Tensor ℝ (Shape.ofList (inC :: Tensor.to spatial (List Nat))) →
+      Tensor ℝ [config.outputSize]) : Prop :=
+  ArchitectureExactly (Zoo.cnn config inC spatial hCfg) model
+
+/-- A stack of `L` post-norm Transformer encoder layers (mask `mask`, stabilizer `ε`). -/
+def TransformerEncoder (L n H d f : ℕ) (h₁ : n > 0) (h₂ : d > 0)
+    (mask : Option (Tensor Bool [n, n])) (ε : ScalarConst)
+    (model : Θ → Tensor ℝ [n, d] → Tensor ℝ [n, d]) : Prop :=
+  ArchitectureExactly (Zoo.encoder L n H d f h₁ h₂ mask ε) model
+
+/-- The two-layer graph convolutional network with mean readout. -/
+def GCN (n i hd o : ℕ) (hn : n > 0) (model : Θ → Tensor ℝ [n, i] → Tensor ℝ [o]) : Prop :=
+  ArchitectureExactly (Zoo.gcn2 n i hd o hn) model
+
+/-- The Elman RNN unrolled over `T` steps (input: initial state and sequence). -/
+def RNN (T d h : ℕ) (model : Θ → TensorPack ℝ [[h], [T, d]] → TensorPack ℝ [[T, h]]) : Prop :=
+  ArchitectureExactlyPack (Zoo.rnn T d h) model
+
+/-- The GRU unrolled over `T` steps. -/
+def GRU (T d h : ℕ) (model : Θ → TensorPack ℝ [[h], [T, d]] → TensorPack ℝ [[T, h]]) : Prop :=
+  ArchitectureExactlyPack (Zoo.gru T d h) model
+
+/-- The LSTM unrolled over `T` steps. -/
+def LSTM (T d h : ℕ)
+    (model : Θ → TensorPack ℝ [[h], [h], [T, d]] → TensorPack ℝ [[h], [h], [T, h]]) : Prop :=
+  ArchitectureExactlyPack (Zoo.lstm T d h) model
+
+/-- The diagonal S4 layer over `T` steps. -/
+def S4 (T i s o : ℕ) (model : Θ → TensorPack ℝ [[s], [T, i]] → TensorPack ℝ [[s], [T, o]]) :
+    Prop :=
+  ArchitectureExactlyPack (Zoo.s4 T i s o) model
+
+/-- TorchLean's gated Mamba block over `T` steps. -/
+def Mamba (T i s o : ℕ) (model : Θ → TensorPack ℝ [[s], [T, i]] → TensorPack ℝ [[s], [T, o]]) :
+    Prop :=
+  ArchitectureExactlyPack (Zoo.mamba T i s o) model
+
+/-- The architecture is an `L`-layer encoder–decoder Transformer (`Zoo.transformer`, equal to
+TorchLean's `Spec.Transformer` by `transformer_spec_eq`). -/
+def TransformerEncoderDecoder (L n H d f : ℕ) (h₁ : n > 0) (h₂ : d > 0)
+    (targetMask memoryMask : Option (Tensor Bool [n, n])) (ε : ScalarConst)
+    (model : Θ → TensorPack ℝ [[n, d], [n, d]] → TensorPack ℝ [[n, d]]) : Prop :=
+  ArchitectureExactlyPack (Zoo.transformer L n H d f h₁ h₂ targetMask memoryMask ε) model
+
+/-- The architecture is an RNN encoder–decoder (`Zoo.seq2seq`, equal to TorchLean's
+teacher-forced `Seq2SeqSpec.forwardTrainingOneHot` by `seq2seq_spec_eq`). -/
+def Seq2Seq (srcLen tgtLen srcV tgtV d h : ℕ) (hTgt : tgtLen ≠ 0) (attnHeads : Option ℕ)
+    (model : Θ → TensorPack ℝ [[srcLen, srcV], [tgtLen, tgtV]] → TensorPack ℝ [[tgtLen, tgtV]]) :
+    Prop :=
+  ArchitectureExactlyPack (Zoo.seq2seq srcLen tgtLen srcV tgtV d h hTgt attnHeads) model
+
+/-- The architecture is a VAE with two-layer MLP encoder heads and decoder, the noise being an
+input (`Zoo.mlpVae`, equal to TorchLean's `Generative.VAE.forward` by `mlpVae_spec_eq`). -/
+def MlpVAE (d m z : ℕ) (model : Θ → TensorPack ℝ [[d], [z]] → TensorPack ℝ [[d]]) : Prop :=
+  ArchitectureExactlyPack (Zoo.mlpVae d m z) model
+
+/-- The architecture is a selective Mamba block (input-dependent discretization and causal
+depthwise convolution; `Zoo.selectiveMamba`, equal to TorchLean's
+`SelectiveMambaBlockSpec.runArray` by `selectiveMamba_spec_eq`). -/
+def SelectiveMamba (T i d s o w : ℕ)
+    (model : Θ → TensorPack ℝ [[d, s], [T, i]] → TensorPack ℝ [[d, s], [T, o]]) : Prop :=
+  ArchitectureExactlyPack (Zoo.selectiveMamba T i d s o w) model
+
+/-! ### Relations -/
+
+/-- Read a TorchLean MLP from the grammar MLP's parameter pack. -/
+def mlpOfPack {d m o : ℕ} : TensorPack ℝ (NN.GraphSpec.Models.mlpParams d m o) → Torch.MLP d m o
+  | .cons w₁ (.cons b₁ (.cons w₂ (.cons b₂ .nil))) => ⟨⟨w₁, b₁⟩, ⟨w₂, b₂⟩⟩
+
+theorem torchMlpParams_mlpOfPack {d m o : ℕ} (p : TensorPack ℝ (NN.GraphSpec.Models.mlpParams d m o)) :
+    Zoo.torchMlpParams (mlpOfPack p) = p := by
+  match p with
+  | .cons w₁ (.cons b₁ (.cons w₂ (.cons b₂ .nil))) => rfl
+
+/-- `TorchMLP` (every network is a two-layer TorchLean MLP) is inclusion in the grammar's MLP. -/
+theorem torchMLP_iff_architectureIs_mlp {d m o : ℕ} (model : Θ → Tensor ℝ [d] → Tensor ℝ [o]) :
+    TorchMLP (m := m) model ↔ ArchitectureIs (Zoo.mlp d m o) model := by
+  constructor
+  · rintro ⟨decode, hd⟩
+    refine ⟨fun θ => Zoo.torchMlpParams (decode θ), fun θ => ?_⟩
+    funext x
+    rw [hd θ]
+    exact (Zoo.mlp_torch_eq (decode θ) x).symm
+  · rintro ⟨decode, hd⟩
+    refine ⟨fun θ => mlpOfPack (decode θ), fun θ => ?_⟩
+    funext x
+    rw [hd θ, ← Zoo.mlp_torch_eq, torchMlpParams_mlpOfPack]
+
+/-- The exact grammar MLP family is in particular a family of two-layer TorchLean MLPs. -/
+theorem GrammarMLP.torchMLP {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]}
+    (h : GrammarMLP d m o model) : TorchMLP (m := m) model :=
+  (torchMLP_iff_architectureIs_mlp model).2 h.architectureIs
+
+/-- The grammar's MLP is Lipschitz in its input. -/
+theorem GrammarMLP.inputLipschitz {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]}
+    (h : GrammarMLP d m o model) : InputLipschitz model :=
+  h.torchMLP.inputLipschitz
+
+/-- A residual MLP has a residual connection. -/
+theorem ResidualMLP.hasResidual {d m : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [d]}
+    (h : ResidualMLP d m model) : HasResidual (Zoo.residualMlp d m) model :=
+  ⟨h.architectureIs, Zoo.residualMlp_hasResidual d m⟩
+
+/-- A Transformer encoder layer uses attention. -/
+theorem usesAttention_encoderLayer {n H d f : ℕ} (h₁ : n > 0) (h₂ : d > 0)
+    (mask : Option (Tensor Bool [n, n])) (ε : ScalarConst)
+    {model : Θ → Tensor ℝ [n, d] → Tensor ℝ [n, d]}
+    (h : ArchitectureIs (Zoo.encoderLayer n H d f h₁ h₂ mask ε) model) :
+    UsesAttention (Zoo.encoderLayer n H d f h₁ h₂ mask ε) model :=
+  ⟨h, Zoo.encoderLayer_usesAttention n H d f h₁ h₂ mask ε⟩
+
+/-- The grammar's MLP does not use attention. -/
+theorem GrammarMLP.not_usesAttention {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]} :
+    ¬ UsesAttention (Zoo.mlp d m o) model :=
+  fun h => Zoo.mlp_not_usesAttention d m o h.2
+
+/-- The grammar's MLP has depth at most two. -/
+theorem GrammarMLP.depthLE {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]}
+    (h : GrammarMLP d m o model) : DepthLE 2 (Zoo.mlp d m o) model :=
+  ⟨h.architectureIs, (Zoo.mlp_depth d m o).le⟩
+
+/-- The grammar's MLP has width `max d (max m o)`. -/
+theorem GrammarMLP.widthLE {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]}
+    (h : GrammarMLP d m o model) : WidthLE (max d (max m o)) (Zoo.mlp d m o) model :=
+  ⟨h.architectureIs, (Zoo.mlp_width d m o).le⟩
+
+/-- The RNN over `T > 0` steps with a nonempty hidden state is recurrent. -/
+theorem RNN.recurrent {T d h : ℕ} (hT : 0 < T) (hh : 0 < h)
+    {model : Θ → TensorPack ℝ [[h], [T, d]] → TensorPack ℝ [[T, h]]} (hm : RNN T d h model) :
+    Recurrent (Zoo.rnn T d h) model :=
+  ⟨hm.architectureIsPack, Zoo.rnn_isRecurrent hT hh⟩
+
+end Grammar
+
+/-! ## Task generators applied to `θ ↦ f_θ` -/
+
+/-- Every network is a morphism of the Mathlib map type `F` (linear, additive, monotone,
+continuous, equivariant, …): the task generator `IsHom` applied to each `f_θ`. -/
+def ModelIsHom (F : Type*) [FunLike F X O] (model : Θ → X → O) : Prop :=
+  ∀ θ, Task.IsHom F (model θ)
+
+/-- Every network is constant on the classes of `s` (invariance): the generator `Respects`
+applied to each `f_θ`. -/
+def ModelRespects (s : Setoid X) (model : Θ → X → O) : Prop :=
+  ∀ θ, Task.Respects s (model θ)
+
+/-- Every network is positively homogeneous of degree one in its input:
+`f_θ (c • x) = c • f_θ x` for `c > 0` (bias-free ReLU networks). -/
+def PositivelyHomogeneous [SMul ℝ X] [SMul ℝ O] (model : Θ → X → O) : Prop :=
+  ∀ θ (c : ℝ) x, 0 < c → model θ (c • x) = c • model θ x
+
+/-- Every network is continuous and piecewise affine with finitely many pieces: at every input
+it agrees with one of finitely many affine maps. ReLU networks satisfy it
+(`Grammar.Properties.grammarMlp_piecewiseAffine` and its variants). -/
+def PiecewiseAffine [TopologicalSpace X] [TopologicalSpace O] [AddCommGroup X] [Module ℝ X]
+    [AddCommGroup O] [Module ℝ O] (model : Θ → X → O) : Prop :=
+  ∀ θ, Continuous (model θ) ∧ ∃ s : Finset (X →ᵃ[ℝ] O), ∀ x, ∃ a ∈ s, model θ x = a x
+
+/-- The grammar's MLP family is piecewise affine. -/
+theorem GrammarMLP.piecewiseAffine {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]}
+    (h : GrammarMLP d m o model) : PiecewiseAffine model :=
+  Grammar.Properties.grammarMlp_piecewiseAffine h.architectureIs
+
+/-- The grammar's residual MLP family is piecewise affine. -/
+theorem ResidualMLP.piecewiseAffine {d m : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [d]}
+    (h : ResidualMLP d m model) : PiecewiseAffine model :=
+  Grammar.Properties.residualMlp_piecewiseAffine h.architectureIs
+
+/-- An equivariant architecture is a morphism family for Mathlib's equivariant maps. -/
+theorem equivariantModel_iff_modelIsHom {M : Type*} [SMul M X] [SMul M O] (model : Θ → X → O) :
+    EquivariantModel (fun (g : M) (x : X) => g • x) (fun (g : M) (y : O) => g • y) model ↔
+      ModelIsHom (X →[M] O) model := by
+  simp only [EquivariantModel, ModelIsHom]
+  exact forall_congr' fun θ => Task.equivariant_iff_isEquivariantHom (model θ)
+
+/-- Invariance under a group action is respecting its orbit relation, network by network. -/
+theorem modelRespects_orbitRel {G : Type*} [Group G] [MulAction G X] (model : Θ → X → O) :
+    ModelRespects (MulAction.orbitRel G X) model ↔ ∀ θ, Task.Invariant (fun (g : G) x => g • x)
+      (model θ) :=
+  forall_congr' fun θ => (Task.invariant_iff_respects (model θ)).symm
+
+/-- A linear architecture (every `f_θ` is `ℝ`-linear) is positively homogeneous. -/
+theorem ModelIsHom.positivelyHomogeneous [AddCommMonoid X] [Module ℝ X] [AddCommMonoid O]
+    [Module ℝ O] {model : Θ → X → O} (h : ModelIsHom (X →ₗ[ℝ] O) model) :
+    PositivelyHomogeneous model := by
+  intro θ c x _
+  obtain ⟨φ, hφ⟩ := h θ
+  rw [← hφ, φ.map_smul]
+
+end OpenTheory.Assumptions.Architecture

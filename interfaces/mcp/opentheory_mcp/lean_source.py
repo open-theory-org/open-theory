@@ -167,6 +167,18 @@ def is_complete(source: str) -> bool:
     return INCOMPLETE.search(mask(source)) is None
 
 
+PROOF_KINDS = ("theorem", "lemma")
+
+
+def statement_text(source: str, kind: str) -> str:
+    """What a declaration asserts. For a theorem or lemma, its text up to the top-level `:=` (the
+    proof after it may change); for anything else, all of it, since a definition's body is its meaning.
+    The MCP server shows this to agents, and check_statement_lock.py holds pull requests to it."""
+    if kind in PROOF_KINDS and (assign := top_level_assign(mask(source))) is not None:
+        return source[:assign].rstrip()
+    return source.rstrip()
+
+
 def splice_proof(text: str, decl: Decl, proof: str) -> str:
     """Replace everything after the top-level `:=` of `decl` with `proof`.
 

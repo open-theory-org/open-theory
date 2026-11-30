@@ -9,6 +9,9 @@ sound = ["OpenTheory.onRegion_sound"]
 checks = []
 methods = []
 assumptions = ["A3-model-binding"]
+region = []
+region_lean = "statement"
+atlas = []
 references = [{ key = "gowal2018ibp", relation = "adapts", note = "integer interval propagation with a kernel-checked soundness proof for every ReLU MLP" }]
 +++
 # Claim: robust on a region (`robust-region`)

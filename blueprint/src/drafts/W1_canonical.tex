@@ -1,0 +1,143 @@
+\section{Canonical forms}\label{sec:canonical}
+
+Population, task and sampling lose nothing, and each of them is a deterministic map applied
+to uniform noise on $I=[0,1]$. Throughout, $\lambda$ is Lebesgue measure on $I$.
+
+\begin{theorem}[Population in canonical form]\label{thm:canonical_population}
+\lean{OpenTheory.Assumptions.Canonical.population_canonical}
+\leanok
+\uses{def:space_setting}
+Let $X$ be standard Borel and nonempty, and $P$ a probability measure on $X$. There is a
+measurable $f\colon I\to X$ with $f_\#\lambda=P$.
+\end{theorem}
+\begin{proof}
+\leanok
+Mathlib's representation theorem (Kallenberg, Lemma~4.22): embed $X$ in $\mathbb R$, take the
+quantile function of the image law, and invert the embedding.
+\end{proof}
+
+\begin{theorem}[Task in canonical form]\label{thm:canonical_task}
+\lean{OpenTheory.Assumptions.Canonical.task_canonical}
+\leanok
+\uses{def:space_setting}
+Let $Y$ be standard Borel and nonempty, and $\kappa$ a Markov kernel from $X$ to $Y$. There
+is a jointly measurable $g\colon X\times I\to Y$ with $g(x,\cdot)_\#\lambda=\kappa(x)$ for
+every $x$.
+\end{theorem}
+\begin{proof}
+\leanok
+The same construction with a conditional quantile function, measurable in $x$
+(Mathlib \texttt{Kernel.exists\_measurable\_map\_eq\_unitInterval}).
+\end{proof}
+
+\begin{theorem}[One example in canonical form]\label{thm:canonical_example}
+\lean{OpenTheory.Assumptions.Canonical.example_canonical}
+\leanok
+\uses{lem:space_disintegration, thm:canonical_population, thm:canonical_task}
+Let $X$ and $Y$ be standard Borel and nonempty. Every probability measure $\rho$ on
+$X\times Y$ equals $P\otimes\kappa$ with $P$ a probability measure, $\kappa$ a Markov kernel,
+$P=f_\#\lambda$ and $\kappa(x)=g(x,\cdot)_\#\lambda$ for measurable $f$ and jointly
+measurable $g$.
+\end{theorem}
+\begin{proof}
+\leanok
+Take $P=\rho_X$ and $\kappa$ the conditional kernel of $\rho$
+(Lemma~\ref{lem:space_disintegration}); apply Theorems~\ref{thm:canonical_population}
+and~\ref{thm:canonical_task}.
+\end{proof}
+
+\begin{definition}[Sampling chain and its law]\label{def:canonical_chain}
+\lean{OpenTheory.Assumptions.Canonical.Chain, OpenTheory.Assumptions.Canonical.chainLaw}
+\leanok
+\uses{def:space_setting}
+A sampling chain of length $n$ on a measurable space $Z$ is a family of kernels
+$\kappa_i$ from $Z^{i}$ to $Z$, $i<n$: example $i$ is drawn given the first $i$ examples.
+Its law on $Z^n$ is defined by recursion: the Dirac mass at the empty dataset for $n=0$, and
+\[
+  \mathrm{chainLaw}(\kappa_0,\dots,\kappa_n)
+  =\bigl(\mathrm{chainLaw}(\kappa_0,\dots,\kappa_{n-1})\otimes\kappa_n\bigr)\circ
+  \mathrm{snoc}^{-1},
+\]
+where $\mathrm{snoc}(d,z)$ appends $z$ to $d$. If every $\kappa_i$ is Markov, the law is a
+probability measure.
+\end{definition}
+
+\begin{theorem}[Sampling in canonical form]\label{thm:canonical_sampling}
+\lean{OpenTheory.Assumptions.Canonical.sampling_canonical}
+\leanok
+\uses{def:canonical_chain, lem:space_disintegration}
+Let $Z$ be standard Borel and nonempty. Every probability measure $S$ on $Z^n$ is
+$\mathrm{chainLaw}(\kappa)$ for some chain of Markov kernels $\kappa$.
+\end{theorem}
+\begin{proof}
+\leanok
+Induction on $n$. For $n=0$, $Z^0$ is a point and $S$ is the Dirac mass. For $n+1$, push
+$S$ forward by $d\mapsto(d_{<n},d_n)$ to $\mu$ on $Z^n\times Z$. By induction $\mu_{Z^n}$ is
+the law of a chain $\kappa_0,\dots,\kappa_{n-1}$; set $\kappa_n$ the conditional kernel of
+$\mu$. Disintegration gives $\mu_{Z^n}\otimes\kappa_n=\mu$, and pushing back by
+$\mathrm{snoc}$ returns $S$.
+\end{proof}
+
+\begin{corollary}[Sampling in noise form]\label{cor:canonical_sampling_noise}
+\lean{OpenTheory.Assumptions.Canonical.sampling_noise_canonical,
+  OpenTheory.Assumptions.Canonical.sampling_uniform_canonical}
+\leanok
+\uses{thm:canonical_sampling, thm:canonical_task, thm:canonical_population}
+Let $Z$ be standard Borel and nonempty and $S$ a probability measure on $Z^n$. Then
+$S=\mathrm{chainLaw}(\kappa)$ with $\kappa_i(x)=h_i(x,\cdot)_\#\lambda$ for jointly measurable
+$h_i\colon Z^i\times I\to Z$. Also $S=F_\#\lambda$ for one measurable $F\colon I\to Z^n$.
+\end{corollary}
+\begin{proof}
+\leanok
+Apply Theorem~\ref{thm:canonical_task} to each $\kappa_i$ of Theorem~\ref{thm:canonical_sampling};
+for the second form apply Theorem~\ref{thm:canonical_population} to $Z^n$, which is standard
+Borel.
+\end{proof}
+
+\begin{definition}[Dimensions of a sampling chain]\label{def:canonical_chain_dimensions}
+\lean{OpenTheory.Assumptions.Canonical.Chain.IgnoresPast,
+  OpenTheory.Assumptions.Canonical.Chain.IdenticalSteps,
+  OpenTheory.Assumptions.Canonical.Chain.Markov}
+\leanok
+\uses{def:canonical_chain}
+A chain $\kappa$ \emph{ignores the past} if each $\kappa_i$ is constant, equal to a law
+$\mu_i$. It has \emph{identical steps} if all examples have the same law under
+$\mathrm{chainLaw}(\kappa)$. It is \emph{Markov} if $\kappa_i(x)=\kappa_i(y)$ whenever $x$ and
+$y$ agree on their last example.
+\end{definition}
+
+\begin{lemma}[Ignoring the past]\label{lem:canonical_ignores_past}
+\lean{OpenTheory.Assumptions.Canonical.chainLaw_const,
+  OpenTheory.Assumptions.Canonical.Chain.IgnoresPast.markov,
+  OpenTheory.Assumptions.Canonical.Chain.IgnoresPast.exists_eq_pi,
+  OpenTheory.Assumptions.Canonical.independent_iff_chainLaw}
+\leanok
+\uses{def:canonical_chain_dimensions, atlas:sampling:independent}
+The chain of constant kernels $\mu_i$ (probability measures) has law $\bigotimes_i\mu_i$.
+Hence a chain that ignores the past is Markov and generates independent sampling, and
+independent sampling from $(\rho_i)$ is exactly the chain of constant kernels $\rho_i$.
+\end{lemma}
+\begin{proof}
+\leanok
+Induction on $n$, checking the two measures on boxes: the preimage of a box under
+$\mathrm{snoc}$ is a box times a set, so the step multiplies by $\mu_n(s_n)$.
+\end{proof}
+
+\begin{theorem}[IID is ignoring the past with identical steps]\label{thm:canonical_iid}
+\lean{OpenTheory.Assumptions.Canonical.exists_iid_iff_exists_chain,
+  OpenTheory.Assumptions.Canonical.iid_iff_chainLaw,
+  OpenTheory.Assumptions.Canonical.iid_exists_chain,
+  OpenTheory.Assumptions.Canonical.exists_iid_of_chain}
+\leanok
+\uses{lem:canonical_ignores_past, atlas:sampling:iid}
+Let $Z$ be nonempty. A law $S$ on $Z^n$ is $\rho^{\otimes n}$ for a probability measure $\rho$
+if and only if $S=\mathrm{chainLaw}(\kappa)$ for a chain of Markov kernels that ignores the past
+and has identical steps. In particular IID sampling from $\rho$ is the chain of constant
+kernels $\rho$.
+\end{theorem}
+\begin{proof}
+\leanok
+By Lemma~\ref{lem:canonical_ignores_past} the law is $\bigotimes_i\mu_i$, whose $i$-th
+marginal is $\mu_i$; identical steps make all $\mu_i$ equal. For $n=0$ any probability
+measure works.
+\end{proof}

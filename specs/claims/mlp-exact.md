@@ -9,6 +9,9 @@ sound = []         # open: the theorem that acceptance implies the claim is not 
 checks = ["mlp-exact"]
 methods = ["mlp-exact-kernel-check"]
 assumptions = ["A3-model-binding"]
+region = []
+region_lean = "statement"
+atlas = []
 references = [{ key = "harvey2009kronecker", relation = "background" }]
 +++
 # Claim: exact output (`mlp-exact`)

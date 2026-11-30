@@ -6,6 +6,8 @@ build/
 *.c
 *.o
 
+conv.md
+
 # Python cache & virtual environments
 __pycache__/
 *.pyc

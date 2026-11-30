@@ -9,6 +9,9 @@ sound = ["OpenTheory.judgedRate_sound", "OpenTheory.judgedRate_alarms_sound"]
 checks = ["pool", "pool-witness"]
 methods = ["judged-rate-certificate"]
 assumptions = ["A5-beacon", "A6-timestamp", "A7-issuer-identity", "A9-gold-labels"]
+region = ["design-based"]
+region_lean = "informal"
+atlas = []
 references = [{ key = "clopper1934use", relation = "implements" }]
 +++
 # Claim: judged rate (`judged-rate`, v0.1)
@@ -58,7 +61,7 @@ The report also prints the gold-only failure rate on the audited items, for comp
 ## Assumptions
 
 `A5-beacon`, `A6-timestamp`, `A7-issuer-identity`, `A9-gold-labels`. The judge needs no
-assumption: a bad judge loosens the bound, it never makes it wrong.
+assumption: a bad judge loosens the bound, it never makes it wrong. Atlas region: [`design-based`](../../atlas/assumptions/sampling/design-based.md) (informal).
 
 ## Does not cover
 

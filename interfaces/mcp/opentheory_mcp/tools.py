@@ -9,11 +9,12 @@ import re
 import sys
 import tempfile
 import threading
+from datetime import datetime, timezone
 from pathlib import Path
 
 from . import ENV, LEAN_ROOTS, ROOT, blueprint, run
-from .lean_source import (Decl, Index, SpliceError, top_level_assign, declarations, is_complete, mask,
-                          splice_proof)
+from .lean_source import (PROOF_KINDS, Decl, Index, SpliceError, declarations, is_complete, splice_proof,
+                          statement_text)
 
 
 def _load_sdk():
@@ -29,7 +30,6 @@ def _load_sdk():
 _load_sdk()
 from opentheory_verifier.engine import ALLOWED_AXIOMS  # noqa: E402
 
-PROOF_KINDS = ("theorem", "lemma")
 INDEX = Index(LEAN_ROOTS)
 DIAGNOSTIC = re.compile(r"^(?P<file>.+?):(?P<line>\d+):(?P<col>\d+): (?P<severity>error|warning|info)\b[^:]*: ",
                         re.MULTILINE)
@@ -88,10 +88,8 @@ def _lean_entry(name: str, decls: dict[str, Decl], with_source: bool = False) ->
 
 def _statement_of(decl: Decl) -> str:
     """A theorem's statement (its text up to `:=`); a definition in full, since its body is the meaning."""
-    source = decl.source()
-    if decl.kind in PROOF_KINDS and (assign := top_level_assign(mask(source))) is not None:
-        return source[:assign].rstrip()
-    return source if len(source) <= 4000 else source[:4000] + "\n-- … (truncated)"
+    text = statement_text(decl.source(), decl.kind)
+    return text if len(text) <= 4000 else text[:4000] + "\n-- … (truncated)"
 
 
 def list_targets(include_verified: bool = False, kind: str | None = None, ready_only: bool = False,
@@ -215,11 +213,12 @@ def _git(*args: str, env: dict | None = None) -> str:
 
 
 def commit_proof(target: str, proof: str, branch: str | None = None, message: str | None = None,
-                 timeout_s: int = 900) -> dict:
+                 timeout_s: int = 900, agent: str | None = None) -> dict:
     """Check the proof, then commit it (with the blueprint update) to a new branch off HEAD.
 
     The commit is built in a private index, so the checkout, its branch and any other
-    uncommitted work are left exactly as they were.
+    uncommitted work are left exactly as they were. When the node becomes verified, the blueprint
+    also records who proved it (`% proved-by:`): git user.name, github.user if set, `agent`, the date.
     """
     with _commit_lock:
         node, decl = _proof_target(target)
@@ -241,7 +240,7 @@ def commit_proof(target: str, proof: str, branch: str | None = None, message: st
         notes: list[str] = []
         try:
             decl.path.write_text(text, encoding="utf-8")
-            marked = node is not None and _mark_blueprint(node, notes)
+            marked = node is not None and _mark_blueprint(node, notes, _proved_by(agent))
             changed = [p for p in files if p.read_bytes() != originals[p]]
             subject = message or f"proof: {decl.name}"
             body = (f"Kernel-checked with `lake env lean` and `#print axioms`: {', '.join(checked['axioms']) or 'none'}."
@@ -273,8 +272,24 @@ def _commit_refusal(files: list[Path], branch: str) -> str | None:
     return None
 
 
-def _mark_blueprint(node: dict, notes: list[str]) -> bool:
-    """\\leanok the node, only if every Lean declaration it names is now free of sorry."""
+def _proved_by(agent: str | None) -> dict:
+    """The credit line's content. github.user is the git config key GitHub tooling reads."""
+    def config(key: str) -> str:
+        res = run(["git", "config", "--get", key], 30)
+        return res.output.strip() if res.ok else ""
+
+    credit = {"author": config("user.name") or "unknown"}
+    if github := config("github.user"):
+        credit["github"] = github
+    if agent and agent.strip():
+        credit["agent"] = agent.strip()
+    credit["date"] = datetime.now(timezone.utc).date().isoformat()
+    return credit
+
+
+def _mark_blueprint(node: dict, notes: list[str], proved_by: dict | None = None) -> bool:
+    """\\leanok the node, only if every Lean declaration it names is now free of sorry.
+    If that newly verifies it, add the `proved_by` credit line."""
     decls = INDEX.all()
     missing = [n for n in node["leanNames"] if n not in decls]
     open_ = [n for n in node["leanNames"] if n in decls and not is_complete(decls[n].source())]
@@ -284,6 +299,9 @@ def _mark_blueprint(node: dict, notes: list[str]) -> bool:
         return False
     tex, more = blueprint.mark_proved(blueprint.CONTENT.read_text(encoding="utf-8"), node["id"])
     notes.extend(more)
+    if proved_by and not node["isVerified"]:
+        tex, more = blueprint.credit(tex, node["id"], proved_by)
+        notes.extend(more)
     blueprint.CONTENT.write_text(tex, encoding="utf-8")
     blueprint.regenerate()
     return blueprint.nodes()[node["id"]]["isVerified"]
@@ -308,6 +326,7 @@ def audit_repository(build: bool = True, timeout_s: int = 3600) -> dict:
         ("blueprint \\lean names exist", [py, "tests/regression/check_lean_decls.py"]),
         ("method catalog", [py, "tests/regression/check_catalog.py"]),
         ("blueprint.json is current", [py, "blueprint/export_blueprint.py", "--check"]),
+        ("statements unchanged since origin/main", [py, "tests/regression/check_statement_lock.py"]),
     ]
     if build:
         steps.append(("lake build", ["lake", "build"]))

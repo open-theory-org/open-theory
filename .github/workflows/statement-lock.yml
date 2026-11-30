@@ -1,0 +1,37 @@
+name: Statement lock
+
+# A pull request may prove things, not change what they say. Text only (no Lean), so it runs in
+# seconds and re-runs when a maintainer adds or removes the `statement-change` label.
+# See tests/regression/check_statement_lock.py. Make this check required in branch protection.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  statement-lock:
+    name: Statements unchanged, new proofs credited
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the pull request
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+
+      - name: Compare statements with the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          ALLOW_STATEMENT_CHANGES: ${{ contains(github.event.pull_request.labels.*.name, 'statement-change') && '1' || '' }}
+        run: python3 tests/regression/check_statement_lock.py --base "origin/${BASE_REF}"

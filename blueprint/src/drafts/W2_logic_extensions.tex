@@ -1,0 +1,121 @@
+\section{Logic of regions}
+
+Every assumption expressible in Lean defines a region of the six-axis assumption space, either directly on settings or along one of the six axes. Guarantees on regions satisfy a sound set-theoretic calculus.
+
+\begin{definition}[Universal and axis-wise regions]\label{def:logic_axis_regions}
+\lean{OpenTheory.Assumptions.Region.satisfies, OpenTheory.Assumptions.Region.ofPopulation, OpenTheory.Assumptions.Region.ofTask, OpenTheory.Assumptions.Region.ofSampling, OpenTheory.Assumptions.Region.ofModel, OpenTheory.Assumptions.Region.ofAlgorithm, OpenTheory.Assumptions.Region.ofLoss, OpenTheory.Assumptions.Region.pullback}
+\leanok
+\uses{def:space_region}
+Any predicate $P$ on settings defines the region $\mathrm{satisfies}(P)=\{s\mid P(s)\}$. Similarly, predicates on each of the six axes define the axis-wise regions $\mathrm{ofPopulation}(P)$, $\mathrm{ofTask}(P)$, $\mathrm{ofSampling}(P)$, $\mathrm{ofModel}(P)$, $\mathrm{ofAlgorithm}(P)$ and $\mathrm{ofLoss}(P)$. Given a map $\varphi$ between assumption spaces and a target region $R'$, the pullback region is $\varphi^{-1}(R')$.
+\end{definition}
+
+\begin{definition}[Noise representation of a task]\label{def:logic_via_noise}
+\lean{OpenTheory.Assumptions.Task.ViaNoise}
+\leanok
+\uses{def:space_setting}
+Given a predicate $P$ on maps $g:X\times[0,1]\to Y$, a task kernel $\kappa$ from $X$ to $Y$ satisfies $\mathrm{ViaNoise}(P,\kappa)$ if there exists a jointly measurable $g:X\to[0,1]\to Y$ such that $P(g)$ holds and, for every $x\in X$, the pushforward of Lebesgue measure on $[0,1]$ under $g(x,\cdot)$ equals $\kappa(x)$. By the canonical form theorem for Markov kernels into standard Borel spaces, every Markov kernel admits such a representation, so any condition on the noise map $g$ is a task-axis assumption.
+\end{definition}
+
+\begin{lemma}[Properties of noise representations]\label{lem:logic_via_noise}
+\lean{OpenTheory.Assumptions.Task.ViaNoise.mono, OpenTheory.Assumptions.Task.ViaNoise.of_deterministic}
+\leanok
+\uses{def:logic_via_noise}
+If $P$ implies $Q$ pointwise on noise maps, then $\mathrm{ViaNoise}(P,\kappa)$ implies $\mathrm{ViaNoise}(Q,\kappa)$. Every measurable deterministic task $\kappa(x)=\delta_{f(x)}$ satisfies $\mathrm{ViaNoise}(\forall x\,u,\, g(x,u)=f(x),\,\kappa)$.
+\end{lemma}
+\begin{proof}
+\leanok
+Monotonicity keeps the same witness $g$. For a measurable deterministic task, take $g(x,u)=f(x)$; pushing the unit-mass Lebesgue measure on $[0,1]$ forward along a constant map gives $\delta_{f(x)}$.
+\end{proof}
+
+\begin{lemma}[Set-theoretic calculus of guarantees]\label{lem:logic_holds_set}
+\lean{OpenTheory.Assumptions.Holds.satisfies_iff, OpenTheory.Assumptions.Holds.union, OpenTheory.Assumptions.Holds.iUnion, OpenTheory.Assumptions.Holds.iInter_of, OpenTheory.Assumptions.Holds.univ_iff, OpenTheory.Assumptions.Holds.empty}
+\leanok
+\uses{def:space_region, def:logic_axis_regions, lem:space_mono}
+For any regions $R,R'$, indexed family $(R_a)_a$, predicate $P$ and guarantee $G$:
+\begin{enumerate}
+  \item $G$ holds on $\mathrm{satisfies}(P)$ iff $P(s)\Rightarrow G(s)$ for all $s$;
+  \item $G$ holds on $R\cup R'$ iff it holds on $R$ and on $R'$;
+  \item $G$ holds on $\bigcup_a R_a$ iff it holds on $R_a$ for every $a$;
+  \item if $G$ holds on $R_a$ for some $a$, then $G$ holds on $\bigcap_i R_i$;
+  \item $G$ holds on the full space iff $G(s)$ for every $s$, and every $G$ holds vacuously on $\emptyset$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leanok
+Direct from the definition of \texttt{Holds} and monotonicity on subregions.
+\end{proof}
+
+\begin{lemma}[Differences, complements, pullbacks and guarantee combinators]\label{lem:logic_holds_ops}
+\lean{OpenTheory.Assumptions.Holds.diff, OpenTheory.Assumptions.Holds.diff_iff, OpenTheory.Assumptions.Holds.of_diff_inter, OpenTheory.Assumptions.Holds.of_diff, OpenTheory.Assumptions.Holds.compl_union, OpenTheory.Assumptions.Holds.pullback, OpenTheory.Assumptions.Holds.and, OpenTheory.Assumptions.Holds.and_iff, OpenTheory.Assumptions.Holds.imp, OpenTheory.Assumptions.Holds.mp}
+\leanok
+\uses{def:space_region, def:logic_axis_regions, lem:logic_holds_set}
+For any regions $R,R'$ and guarantees $G,G'$:
+\begin{enumerate}
+  \item $G$ holds on $R\setminus R'$ iff $s\notin R'\Rightarrow G(s)$ holds on $R$; in particular, guarantees pass from $R$ to $R\setminus R'$, and holding on both $R\setminus R'$ and $R\cap R'$ (or $R'$) implies holding on $R$;
+  \item if $G$ holds on both $R$ and $R^c$, then $G$ holds on the entire assumption space;
+  \item if $G'$ holds on $R'$, then $G'\circ\varphi$ holds on $\varphi^{-1}(R')$;
+  \item guarantees on a fixed region $R$ are closed under conjunction ($G\wedge G'$) and pointwise implication ($G\Rightarrow G'$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leanok
+Each identity unfolds to propositional logic on settings $s\in R$, using $R\cup R^c=\mathrm{univ}$ for the complement case split.
+\end{proof}
+
+\section{Beyond fixed samples}
+
+The base schema fixes a deterministic sample size $n$ and a data law independent of the learner. Three extensions cover the remaining sampling protocols of learning theory: infinite streams (online learning and $n\to\infty$), random sample sizes (sequential and stopping-time designs), and learner-dependent protocols (active learning, bandits and reinforcement learning).
+
+\begin{definition}[Stream sampling]\label{def:logic_stream}
+\lean{OpenTheory.Assumptions.StreamSampling, OpenTheory.Assumptions.Stream.traj, OpenTheory.Assumptions.Stream.ofKernels, OpenTheory.Assumptions.Stream.iid, OpenTheory.Assumptions.Stream.firstK}
+\leanok
+\uses{def:space_setting}
+A stream sampling law is a measure on $(X\times Y)^{\mathbb{N}}$, covering online learning, streaming data, Markovian processes and $n\to\infty$ asymptotics. Given an initial law $\mu_0$ on $X\times Y$ and Markov step kernels $\kappa_t$ from histories $(X\times Y)^{\{0,\dots,t\}}$ to $X\times Y$, Mathlib's Ionescu--Tulcea construction (\texttt{Kernel.traj} and \texttt{Kernel.trajMeasure}) defines the conditional trajectory kernel and the unconditional stream law $\mathrm{ofKernels}(\mu_0,\kappa)$. For a probability law $\rho$, the IID stream is the infinite product measure $\mathrm{iid}(\rho)=\rho^{\otimes\mathbb{N}}$. For any $k\in\mathbb{N}$, the prefix law $\mathrm{prefix}_k(S)$ is the pushforward of $S$ along restriction to the first $k$ coordinates.
+\end{definition}
+
+\begin{lemma}[Prefixes and constant kernels of IID streams]\label{lem:logic_stream_iid}
+\lean{OpenTheory.Assumptions.Stream.prefix_iid_eq, OpenTheory.Assumptions.Stream.prefix_iid, OpenTheory.Assumptions.Stream.ofKernels_const}
+\leanok
+\uses{def:logic_stream}
+For every probability measure $\rho$ on $X\times Y$ and every $k\in\mathbb{N}$, the $k$-prefix of $\mathrm{iid}(\rho)$ equals the fixed-size IID law $\rho^{\otimes k}$ (\texttt{Sampling.IID}). Moreover, the Ionescu--Tulcea stream with initial law $\rho$ and constant step kernels $\kappa_t\equiv\rho$ equals $\mathrm{iid}(\rho)$.
+\end{lemma}
+\begin{proof}
+\leanok
+For the prefix, both measures agree on measurable rectangles by \texttt{Measure.pi\_eq} and \texttt{Measure.infinitePi\_pi}. For constant step kernels, induction on $b$ shows agreement on every finite prefix $\{0,\dots,b\}$, whence equality on $(X\times Y)^{\mathbb{N}}$ by uniqueness of projective limits.
+\end{proof}
+
+\begin{definition}[Random sample size]\label{def:logic_random_size}
+\lean{OpenTheory.Assumptions.RandomSizeSampling, OpenTheory.Assumptions.RandomSize.ofFixed, OpenTheory.Assumptions.RandomSize.sizeLaw, OpenTheory.Assumptions.RandomSize.ofSizeLaw, OpenTheory.Assumptions.RandomSize.ofStoppingTime}
+\leanok
+\uses{def:logic_stream}
+A random-size sampling law is a measure on the disjoint union $\Sigma_{n\in\mathbb{N}}(X\times Y)^n$, covering sequential testing, optional stopping, Poissonized sampling and random-horizon designs. A fixed-$n$ law $S$ embeds via pushforward along $d\mapsto(n,d)$, a size law $\nu$ on $\mathbb{N}$ combines with conditional fixed-size laws via Giry bind, and a stopping time $\tau:(X\times Y)^{\mathbb{N}}\to\mathbb{N}$ stops a stream $S$ via $\omega\mapsto(\tau(\omega),(\omega_0,\dots,\omega_{\tau(\omega)-1}))$. The size marginal is the pushforward along the first projection.
+\end{definition}
+
+\begin{lemma}[Size marginals of fixed and stopped designs]\label{lem:logic_random_size}
+\lean{OpenTheory.Assumptions.RandomSize.sizeLaw_ofFixed, OpenTheory.Assumptions.RandomSize.sizeLaw_ofStoppingTime}
+\leanok
+\uses{def:logic_random_size}
+For any probability measure $S$ on $(X\times Y)^n$, the size marginal of $\mathrm{ofFixed}(n,S)$ is the Dirac mass $\delta_n$. For any stream $S$ and measurable stopping time $\tau$, the size marginal of $\mathrm{ofStoppingTime}(\tau,S)$ is the pushforward $S\circ\tau^{-1}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Both follow from functoriality of pushforward (\texttt{Measure.map\_map}) after verifying measurability of the sigma injection, the first projection, and the stopped-prefix map (by decomposing over the countable partition $\{\tau=n\}$).
+\end{proof}
+
+\begin{definition}[Adaptive protocols]\label{def:logic_adaptive}
+\lean{OpenTheory.Assumptions.AdaptiveProtocol, OpenTheory.Assumptions.AdaptiveProtocol.initJoint, OpenTheory.Assumptions.AdaptiveProtocol.stepKernel, OpenTheory.Assumptions.AdaptiveProtocol.jointLaw, OpenTheory.Assumptions.AdaptiveProtocol.exampleStream, OpenTheory.Assumptions.AdaptiveProtocol.stateStream, OpenTheory.Assumptions.AdaptiveProtocol.NonAdaptive}
+\leanok
+\uses{def:logic_stream}
+An adaptive protocol with learner state space $U$ consists of an initial state law $\nu_0$ on $U$, an initial example kernel from $U$ to $X\times Y$, learner state-update kernels $\mathrm{stateStep}_t$ from histories in $(U\times(X\times Y))^{\{0,\dots,t\}}$ to $U$, and environment example kernels $\mathrm{dataStep}_t$ from histories and the updated state $u_{t+1}$ to $X\times Y$. This captures active learning (query-dependent examples), bandits (arm-dependent rewards) and reinforcement learning (policy-dependent transitions). Forming the composition products $\nu_0\otimes\mathrm{initData}$ and $\mathrm{stateStep}_t\otimes_k\mathrm{dataStep}_t$ yields the joint trajectory law on $(U\times(X\times Y))^{\mathbb{N}}$ via Ionescu--Tulcea (\texttt{Kernel.trajMeasure}), with marginal example stream and state stream obtained by coordinate projection.
+\end{definition}
+
+\begin{lemma}[Non-adaptive reduction]\label{lem:logic_adaptive_nonadaptive}
+\lean{OpenTheory.Assumptions.AdaptiveProtocol.exampleStream_eq_ofKernels, OpenTheory.Assumptions.AdaptiveProtocol.exampleStream_eq_iid}
+\leanok
+\uses{def:logic_adaptive, lem:logic_stream_iid}
+Let $P$ be an adaptive protocol whose initial state law is a probability measure and whose kernels are Markov. If $\mathrm{initData}(u)=\mu_0$ for all $u\in U$ and $\mathrm{dataStep}_t(h,u)=\kappa_t(\pi_2\circ h)$ depends only on the example history (ignoring learner states), then the induced example stream of $P$ equals the non-adaptive Ionescu--Tulcea stream $\mathrm{ofKernels}(\mu_0,\kappa)$. In particular, if both kernels are constantly $\rho$, then the induced example stream equals $\mathrm{iid}(\rho)$.
+\end{lemma}
+\begin{proof}
+\leanok
+By induction on $b\in\mathbb{N}$, the finite-prefix marginal on $\{0,\dots,b\}$ of the example stream agrees with that of $\mathrm{ofKernels}(\mu_0,\kappa)$: at step $b+1$, integrating out the learner state $u_{b+1}$ against the Markov kernel $\mathrm{stateStep}_b$ leaves $\kappa_b$ applied to the projected example history. Equality of the full stream laws follows by uniqueness of projective limits, and the constant case follows from Lemma~\ref{lem:logic_stream_iid}.
+\end{proof}

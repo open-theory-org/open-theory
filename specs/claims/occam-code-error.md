@@ -9,9 +9,14 @@ sound = []         # bridge to `Sound` planned: the bound is uniform over every 
 methods = ["occam-code-certificate"]
 checks = []
 assumptions = ["A1-iid", "A4-labels"]
+region = ["iid"]
+region_lean = "informal"
+atlas = ["occam-binomial"]
 references = [{ key = "blumer1987occam", relation = "implements" }]
 +++
 # Claim: Occam error bound (`occam-code-error`)
 
 **Statement.** For a model selected from a finite code family using the training data, the
 population error is at most the training error plus `ε`, with probability at least `1 − δ`.
+
+**Atlas.** Region [`iid`](../../atlas/assumptions/sampling/iid.md) (informal); atlas theorem [`occam-binomial`](../../atlas/theorems/occam-binomial.md).
