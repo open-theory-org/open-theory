@@ -123,9 +123,19 @@ structure Spec (M X) where
   aggregate  : Aggregate
 ```
 
-Its **target**, `Spec.Target σ m`, is what it asks of the model `m`. Combinations without a
-meaning, such as a mean over a region or a gap over a single domain, have the target `False`: no
-certificate can establish them. Every known claim fits:
+Its **target**, `Spec.Target σ m`, is what it asks of the model `m`.
+
+**The space of cells.** Crossing the observable kind (`property`, `quantity`), the domain kind
+(`region`, `pool`, `distribution`, `pool × pool`, `distribution × distribution`,
+`pool × distribution`, or a pair containing a region) and the six aggregates gives 84 cells.
+Thirty-eight are *meaningful*: `all` on every domain kind; `meanLe`, `meanGe` and `quantileLe` on
+`pool` and `distribution`; `gapLe` and `ratioGe` on the three pairs without a region. The other 46
+cells are *n/a*: `Spec.Target` falls through to `False`, so no sound certificate can establish them,
+and each n/a combination is proved impossible in `formal/core/Specs/Cells.lean`.
+[`specs/coverage.md`](../specs/coverage.md) lists all 84 cells with their status (existing claims
+with their assurance level, `open`, or `n/a` citing the Lean lemma); `check_specs.py` fails if a
+claim sits in an n/a cell. Examples of claims in this space (training-procedure claims such as
+differential privacy sit outside it, see [`specs/taxonomy.md`](../specs/taxonomy.md)):
 
 | Claim | Observable | Domain | Aggregate |
 | --- | --- | --- | --- |
@@ -182,9 +192,21 @@ implementation is not, `experimental` otherwise. A region claim checked by the k
 deterministic and `verified`. A population claim is statistical, and `verified` only for the
 sampling procedure its assumptions describe.
 
-**Assumptions are never hidden.** Each one has an id (`specs/assumptions/`): the sample is IID
-(A1), the held-out data was not used in training (A2), the certified model is the deployed one
-(A3), the labels are correct (A4). Each scope brings its own, and a claim lists all of them.
+**Assumptions are never hidden.** Each assumption has an id and one of three kinds
+([`specs/assumptions/README.md`](../specs/assumptions/README.md)); each domain brings its own, and
+a claim lists all of them:
+
+| Kind | Meaning | Examples |
+| --- | --- | --- |
+| `region` | condition on the learning problem; names one or more atlas primitives ([docs/atlas.md](atlas.md)) | `A1-iid` → `iid`, `A5-beacon` → `design-based` |
+| `protocol` | how the evidence was produced and ordered | `A2-heldout-independent`, `A6-timestamp`, `A7-issuer-identity` |
+| `binding` | the formal object is the real system, log or label (**semantic fidelity**, [Verification and Models](#verification-and-models)) | `A3-model-binding`, `A4-labels`, `A8-log-complete`, `A9-gold-labels`, `A10-group-membership` |
+
+A claim card's `region` field is the atlas region formed by its `region`-kind assumptions
+(`region_lean` is `"statement"` when a `sound` Lean theorem is phrased through those atlas
+primitives, such as `OpenTheory.heldOut_sound_setting` in `formal/core/Specs/Regions.lean`, or when
+the region is empty, and `"informal"` otherwise), and its `atlas` field links the atlas theorem
+cards that state the same guarantee on a setting.
 
 
 # A Taxonomy of properties
@@ -204,9 +226,11 @@ specification "this property, on this scope"; its status is what the repository 
 | Internals | head-ablation fidelity | theorem only | — |
 | Behavior over steps | allowed actions | planned (agent gate) | violation rate (planned) |
 
-This table is a summary. The authoritative version, `specs/coverage.md`, is generated from the
-registries in `specs/` (one card per model, property, scope and claim) and the levels in
-`catalog/`, and CI fails when it drifts from what is proved.
+This table is a summary. The authoritative version, [`specs/coverage.md`](../specs/coverage.md), is
+generated from the registries in `specs/` (one card per model, property, domain and claim) and the
+levels in `catalog/`: it lists every observable kind × domain kind × aggregate cell (claims, `open`
+or `n/a`) together with each claim's atlas region and theorem links, and CI fails when it drifts
+from what is proved.
 
 
 # Proofs

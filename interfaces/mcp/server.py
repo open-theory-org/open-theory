@@ -23,7 +23,7 @@ from opentheory_mcp import tools  # noqa: E402
 
 INSTRUCTIONS = """\
 OpenTheory: a Lean 4 + Mathlib library with a leanblueprint (blueprint/src/content.tex).
-Work loop: list_targets → get_target → check_proof (repeat until ok) → commit_proof.
+Work loop: list_targets → get_target → check_proof (repeat until ok) → commit_proof (pass `agent`).
 - A proof is the Lean text after `:=` (usually a `by` block). The statement is never edited.
 - A proof counts only when the Lean kernel accepts it and `#print axioms` shows nothing beyond
   propext, Classical.choice and Quot.sound. sorry/admit and new commands are refused.
@@ -86,11 +86,13 @@ async def commit_proof(
     branch: Annotated[str | None, Field(description="New branch name (default proof/<name>)")] = None,
     message: Annotated[str | None, Field(description="Commit subject (default 'proof: <Lean name>')")] = None,
     timeout_s: Timeout = 900,
+    agent: Annotated[str | None, Field(description="Your model or agent name (e.g. a model id), credited with "
+                                                   "the proof alongside the git author")] = None,
 ) -> dict[str, Any]:
     """Re-check the proof, then commit it to a new branch off HEAD together with the blueprint update
-    (\\leanok in content.tex, regenerated blueprint.json). The checkout is left unchanged. Refused
-    if the files involved have uncommitted changes or the branch exists."""
-    return await _call(tools.commit_proof, target, proof, branch, message, timeout_s)
+    (\\leanok and a `% proved-by:` credit line in content.tex, regenerated blueprint.json). The
+    checkout is left unchanged. Refused if the files involved have uncommitted changes or the branch exists."""
+    return await _call(tools.commit_proof, target, proof, branch, message, timeout_s, agent)
 
 
 @mcp.tool(annotations=READ)
@@ -99,7 +101,7 @@ async def audit_repository(
     timeout_s: Annotated[int, Field(ge=10, le=14400, description="Seconds allowed per step")] = 3600,
 ) -> dict[str, Any]:
     """Run the repository's own checks, as CI does: blueprint \\lean names, method catalog, blueprint.json
-    freshness, lake build and the whole-library axiom audit."""
+    freshness, statements unchanged since origin/main, lake build and the whole-library axiom audit."""
     return await _call(tools.audit_repository, build, timeout_s)
 
 

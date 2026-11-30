@@ -48,6 +48,9 @@ jobs:
       - name: Check the specs registries and the coverage matrix
         run: python3 tests/regression/check_specs.py
 
+      - name: Check the atlas (assumption space x theorem space) and its map
+        run: python3 tests/regression/check_atlas.py
+
       - name: Fail if committed graph is stale
         run: python3 blueprint/export_blueprint.py --check
 
@@ -55,8 +58,12 @@ jobs:
         run: |
           python3 -m unittest discover -s tests/regression -p 'test_*.py'
           python3 -m unittest discover -s tests/integration -p 'test_*.py'
+          python3 -m unittest discover -s tests/unit -p 'test_*.py'
           lake build audit_axioms
           for f in tests/regression/lean/*.lean; do echo "== $f"; lake env lean "$f"; done
+
+      - name: "Conformance: bridge testers on planted structure, local-to-global exhaustive checks"
+        run: python3 tests/conformance/bridge/run.py
 
       - name: "Conformance: ot verify (1 accept, 14 rejects)"
         run: python3 tests/conformance/heldout_verify.py

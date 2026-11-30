@@ -5,10 +5,13 @@ domain = "distribution"
 aggregate = "meanLe"
 models = ["quantized-mlp"]
 lean = ["OpenTheory.HeldOut.Claim", "OpenTheory.HeldOut.Claim.of_tail"]
-sound = ["OpenTheory.heldOut_sound"]
+sound = ["OpenTheory.heldOut_sound", "OpenTheory.heldOut_sound_setting"]
 checks = []        # `ot verify` writes the kernel statement from the template itself
 methods = ["heldout-binomial-bound", "quantized-mlp-kernel-inference"]
 assumptions = ["A1-iid", "A2-heldout-independent", "A3-model-binding", "A4-labels"]
+region = ["iid"]
+region_lean = "statement"
+atlas = ["demo-heldout-certificate"]
 references = [{ key = "clopper1934use", relation = "implements" }]
 +++
 # Claim: held-out error (`heldout-error`, v0.1)
@@ -25,6 +28,8 @@ references = [{ key = "clopper1934use", relation = "implements" }]
 It is built only through `Claim.of_tail`, which uses `testSet_bound` and the integer check `d · tailNumerator n k a b ≤ bⁿ`.
 
 **Assumptions.** A1-iid, A2-heldout-independent, A3-model-binding, A4-labels.
+
+**Atlas.** Region [`iid`](../../atlas/assumptions/sampling/iid.md), stated on `Assumptions.Setting` by `OpenTheory.heldOut_sound_setting` (`formal/core/Specs/Regions.lean`); atlas theorem [`demo-heldout-certificate`](../../atlas/theorems/demo-heldout-certificate.md).
 
 **Evidence.** A v0.1 bundle ([certificate format](../certificates/README.md)) holds:
 

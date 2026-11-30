@@ -1,0 +1,82 @@
+\section{Local-to-global for juntas}
+
+Inputs are bit vectors $x\in\mathbb F_2^{\iota}$ for a finite index set
+$\iota$ (for instance $\iota=\{1,\dots,d\}$) drawn from the uniform population.
+Labels lie in an arbitrary set $B$. Write $x^{\oplus i}$ for $x$ with
+coordinate $i$ flipped, and $\operatorname{dist}(f,g)$ for the fraction of
+inputs on which $f$ and $g$ differ.
+
+\begin{definition}[Junta check]
+\label{def:junta-flip-rej}
+\lean{OpenTheory.Bridge.Junta.flipRej, OpenTheory.Bridge.Junta.flipAt, OpenTheory.Bridge.Junta.dist}
+\leanok
+\uses{atlas:task:junta}
+Let $J\subseteq\iota$ and $f\colon\mathbb F_2^{\iota}\to B$. The rejection
+probability $\operatorname{rej}_J(f)$ is the probability, over $x$ uniform and
+$i$ uniform in $J^c$, that $f(x^{\oplus i})\ne f(x)$. Equivalently, it is
+$\frac1{|J^c|}\sum_{i\notin J}\operatorname{Inf}_i(f)$, where
+$\operatorname{Inf}_i(f)=\Pr_x[f(x^{\oplus i})\ne f(x)]$. When $J^c$ is
+empty, set $\operatorname{rej}_J(f)=0$.
+\end{definition}
+
+\begin{lemma}[Junta check: completeness]
+\label{lem:junta-complete}
+\lean{OpenTheory.Bridge.Junta.flipRej_eq_zero_of_junta}
+\leanok
+\uses{def:junta-flip-rej, atlas:task:junta}
+If $f$ is a junta on $J$, then $\operatorname{rej}_J(f)=0$.
+\end{lemma}
+\begin{proof}
+\leanok
+For $i\notin J$, the inputs $x^{\oplus i}$ and $x$ agree on $J$.
+\end{proof}
+
+\begin{theorem}[Junta check: soundness]
+\label{thm:junta-sound}
+\lean{OpenTheory.Bridge.Junta.exists_junta_dist_le}
+\leanok
+\uses{def:junta-flip-rej, atlas:task:junta}
+For every $f\colon\mathbb F_2^{\iota}\to B$ and $J\subseteq\iota$, some junta
+$g$ on $J$ satisfies
+\[
+  \operatorname{dist}(f,g)\le\frac{|J^c|}{2}\,\operatorname{rej}_J(f).
+\]
+\end{theorem}
+\begin{proof}
+\leanok
+This is a hybrid argument. For $z\in\mathbb F_2^{\iota}$, let $g_z(x)=f(x_J,z_{J^c})$,
+which is a junta on $J$. For $S\subseteq\iota$, write $m_S(x,z)$ for the
+vector equal to $z$ on $S$ and to $x$ off $S$. Take $x,z$ independent and
+uniform, and induct on $S$ to show that
+\[
+  \Pr_{x,z}[f(x)\ne f(m_S(x,z))]\le\tfrac12\sum_{i\in S}\operatorname{Inf}_i(f).
+\]
+For $S=\emptyset$ there is nothing to prove. Adding $a\notin S$ changes
+$m_S(x,z)$ only at coordinate $a$, where it resamples that coordinate as $z_a$.
+Swapping $x$ and $z$ on $S$ preserves the joint law and fixes $z_a$. So
+$(m_S(x,z),z_a)$ is distributed as $(w,u_a)$ with $w,u$ independent and
+uniform. Resampling coordinate $a$ of $w$ changes $f$ only when the new bit
+differs from $w_a$, which happens with probability $\frac12$, and the new
+value is then $f(w^{\oplus a})$. The step therefore costs
+$\frac12\operatorname{Inf}_a(f)$, and a union bound completes the induction.
+With $S=J^c$ this gives
+$\mathbb E_z\operatorname{dist}(f,g_z)\le\frac12\sum_{i\notin J}
+\operatorname{Inf}_i(f)=\frac{|J^c|}{2}\operatorname{rej}_J(f)$.
+A minimizing $z$ does at least as well as the average.
+\end{proof}
+
+\begin{corollary}[Junta check: characterization and uniform constant]
+\label{cor:junta-check}
+\lean{OpenTheory.Bridge.Junta.flipRej_eq_zero_iff, OpenTheory.Bridge.Junta.exists_junta_dist_le_card}
+\leanok
+\uses{lem:junta-complete, thm:junta-sound}
+$\operatorname{rej}_J(f)=0$ if and only if $f$ is a junta on $J$. Moreover,
+some junta $g$ on $J$ satisfies
+$\operatorname{dist}(f,g)\le\frac{|\iota|}{2}\operatorname{rej}_J(f)$.
+\end{corollary}
+\begin{proof}
+\leanok
+If $\operatorname{rej}_J(f)=0$, then Theorem~\ref{thm:junta-sound} gives a junta
+at distance $0$, which must equal $f$. The second claim follows from
+$|J^c|\le|\iota|$ and $\operatorname{rej}_J(f)\ge0$.
+\end{proof}

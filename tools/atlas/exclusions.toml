@@ -1,0 +1,78 @@
+# Cases found by tools/atlas/Enumerate.lean that are not generated, with the reason.
+#
+# tests/regression/check_atlas.py fails if a case of tools/atlas/coverage.json is neither
+# generated, carded by hand, nor matched here, and if an entry here matches no such case.
+#
+# [[rule]]: source, a regular expression on the case's recorded reason, and why.
+# [[case]]: source, key (the Mathlib constant), optionally instance, and why.
+
+[[rule]]
+source = "hom"
+reason = "^dependent-codomain$"
+why = """The coercion to functions is dependent, `(a : α) → β a` (DFinsupp, DirectSum, sections,
+restricted products, sieves of a Grothendieck topology). `Task.IsHom` is about maps `X → Y` with
+a fixed codomain, so these types are outside the morphism generator."""
+
+[[case]]
+source = "hom"
+key = "CharacterModule"
+why = """The codomain is `AddCircle (1 : ℚ)`. Every printing of the declaration loses the type of
+the numeral `1`, which then elaborates in ℕ (no `AddCommGroup ℕ`). The specialization
+`CharacterModule.int` is generated."""
+
+[[case]]
+source = "hom"
+key = "LeftInvariantDerivation"
+why = """The codomain is a type of smooth maps with exponent `⊤ : WithTop ℕ∞`; the printed `⊤`
+elaborates in `ℕ∞` and is coerced, so the `FunLike` instance is not found on the printed type."""
+
+[[case]]
+source = "hom"
+key = "PointDerivation"
+why = """Same as LeftInvariantDerivation: the smoothness exponent `⊤` of `PointedContMDiffMap`
+does not round-trip through the printer."""
+
+[[case]]
+source = "hom"
+key = "SmoothPartitionOfUnity"
+why = """Same as LeftInvariantDerivation: the smoothness exponent `⊤` of `ContMDiffMap` does not
+round-trip through the printer."""
+
+[[case]]
+source = "kernel"
+key = "ProbabilityTheory.condExpKernel"
+why = """The kernel is taken with respect to a sub-σ-algebra `m` passed explicitly, not as an
+instance; in the printed declaration instance resolution picks the ambient σ-algebra instead, so
+the statement does not elaborate. The conditional expectation kernel needs a hand-written card."""
+
+[[rule]]
+source = "*"
+reason = "^deprecated$"
+why = """Deprecated Mathlib declarations: each names its replacement, which is a case of its own
+(e.g. `PMF.bernoulli` → `bernoulliMeasure`, `stdSimplex` → `Convexity.StdSimplex`)."""
+
+[[rule]]
+source = "*"
+reason = "^dependent-parameter$"
+why = """Another argument of the predicate depends on the map, measure or kernel itself (an instance
+on it, as `[Functor f]` in `LawfulFunctor f`, or a fibre bundle over the projection): the
+predicate is a structure carried by the object, not a condition on a given map, so it has no
+`Sat` form with the object as the last argument."""
+
+[[case]]
+source = "predicate"
+key = "BoxIntegral.TaggedPrepartition.IsSubordinate"
+why = """The map takes values in `Set.Ioi (0 : ℝ)`; the printed `Set.Ioi 0` loses the type of the
+numeral, which elaborates in ℕ, in every printing variant."""
+
+[[case]]
+source = "predicate"
+key = "Set.TermDefinable₁"
+why = """No printing variant elaborates: with elided universes a universe of the first-order language
+is left unused ("unused universe parameter"), and the explicit variants do not round-trip."""
+
+[[case]]
+source = "predicate"
+key = "BoxIntegral.IntegrationParams.MemBaseSet"
+why = """Same as `IsSubordinate`: the map takes values in `Set.Ioi (0 : ℝ)`, and the printed numeral
+elaborates in ℕ in every printing variant."""

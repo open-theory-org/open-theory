@@ -1,5 +1,6 @@
 """The MCP server finds what the blueprint names, splices proofs without touching statements,
 and refuses proofs that could change anything else. (No Lean and no MCP SDK needed.)"""
+import json
 import re
 import sys
 import unittest
@@ -88,6 +89,28 @@ class Blueprint(unittest.TestCase):
         self.assertIn("\\lean{OpenTheory.t}\n\\leanok\n\\uses", tex)
         self.assertIn("\\begin{proof}\n\\leanok\nSketch.", tex)
         self.assertEqual(blueprint.mark_proved(tex, "lem:t")[0], tex)
+
+    def test_credit_after_leanok_once_and_exported(self):
+        tex = blueprint.mark_proved(self.TEX, "lem:t")[0]
+        by = {"author": "Ada", "agent": "some-model", "date": "2026-11-30"}
+        credited, notes = blueprint.credit(tex, "lem:t", by)
+        self.assertEqual(notes, [])
+        self.assertIn('\\leanok\n% proved-by: {"author": "Ada", "agent": "some-model", "date": "2026-11-30"}\n\\uses',
+                      credited)
+        self.assertEqual(blueprint.credit(credited, "lem:t", {**by, "author": "Other"})[0], credited)
+        body = next(blueprint.exporter.ENV_RE.finditer(credited)).group(4)
+        self.assertEqual(json.loads(blueprint.exporter.PROVED_BY_RE.search(body).group(1)), by)
+        self.assertIsNone(re.search(r"^% atlas(?:-theorem)?: ", credited, re.M))
+
+    def test_no_credit_inside_the_generated_atlas_block(self):
+        tex = "% BEGIN ATLAS: generated\n" + blueprint.mark_proved(self.TEX, "lem:t")[0] + "% END ATLAS\n"
+        out, notes = blueprint.credit(tex, "lem:t", {"author": "Ada", "date": "2026-11-30"})
+        self.assertEqual(out, tex)
+        self.assertIn("atlas card", notes[0])
+
+    def test_statements_drop_comment_lines_but_not_escaped_percent(self):
+        self.assertEqual(blueprint.COMMENT_LINE.sub("", "A.\n% proved-by: {}\n  % atlas: {}\n50\\% off."),
+                         "A.\n50\\% off.")
 
     def test_missing_proof_environment_is_reported(self):
         tex, notes = blueprint.mark_proved(self.TEX.split("\\begin{proof}")[0], "lem:t")

@@ -28,6 +28,10 @@ ENV_RE = re.compile(
 
 PROOF_RE = re.compile(r"^\s*\\begin\{proof\}(.*?)\\end\{proof\}", re.DOTALL)
 
+# Credit for a completed proof, written by the MCP tool commit_proof next to the statement's
+# \leanok: `% proved-by: {"author": ..., "github": ..., "agent": ..., "date": "YYYY-MM-DD"}`.
+PROVED_BY_RE = re.compile(r"^% proved-by: (\{.*\})\s*$", re.M)
+
 
 def split_lean_names(raw: str | None) -> list[str]:
     if not raw:
@@ -36,7 +40,7 @@ def split_lean_names(raw: str | None) -> list[str]:
 
 
 def strip_macros(body: str) -> str:
-    cleaned = re.sub(r"\\lean\{.*?\}", "", body)
+    cleaned = re.sub(r"\\lean\{.*?\}", "", body, flags=re.DOTALL)
     cleaned = re.sub(r"\\leanok", "", cleaned)
     cleaned = re.sub(r"\\uses\{.*?\}", "", cleaned)
     cleaned = re.sub(r"\\notready", "", cleaned)
@@ -55,11 +59,11 @@ def blueprint_payload() -> dict:
     for match in ENV_RE.finditer(text):
         kind, title, label, body = match.groups()
         lean_names = []
-        for lean_match in re.finditer(r"\\lean\{(.*?)\}", body):
+        for lean_match in re.finditer(r"\\lean\{(.*?)\}", body, re.DOTALL):
             lean_names.extend(split_lean_names(lean_match.group(1)))
 
         statement_ok = r"\leanok" in body
-        uses_match = re.search(r"\\uses\{(.*?)\}", body)
+        uses_match = re.search(r"\\uses\{(.*?)\}", body, re.DOTALL)
         dependencies = (
             [u.strip() for u in uses_match.group(1).split(",") if u.strip()]
             if uses_match
@@ -87,21 +91,34 @@ def blueprint_payload() -> dict:
         else:
             is_verified = proof_ok
 
-        items.append(
-            {
-                "id": label,
-                "kind": kind,
-                "title": title or label,
-                "leanName": lean_names[0] if lean_names else None,
-                "leanNames": lean_names,
-                "statementFormalized": statement_ok,
-                "proofFormalized": proof_ok,
-                "isVerified": is_verified,
-                "dependencies": dependencies,
-                "bountyUsd": bounty_usd,
-                "informalSketch": proof_sketch,
-            }
-        )
+        # Atlas metadata (tests/regression/check_atlas.py): axis, family and status of a
+        # primitive, pillar and region of a theorem. `regionDependencies` are the primitive nodes
+        # of the region the theorem holds on, distinct from its mathematical `dependencies`.
+        atlas = None
+        atlas_match = re.search(r"^% atlas(?:-theorem)?: (\{.*\})\s*$", body, re.M)
+        if atlas_match:
+            atlas = json.loads(atlas_match.group(1))
+
+        node = {
+            "id": label,
+            "kind": kind,
+            "title": title or label,
+            "leanName": lean_names[0] if lean_names else None,
+            "leanNames": lean_names,
+            "statementFormalized": statement_ok,
+            "proofFormalized": proof_ok,
+            "isVerified": is_verified,
+            "dependencies": dependencies,
+            "bountyUsd": bounty_usd,
+            "informalSketch": proof_sketch,
+        }
+        if atlas is not None:
+            node["atlas"] = atlas
+            node["regionDependencies"] = atlas.get("region", [])
+        proved_by = PROVED_BY_RE.search(body)
+        if proved_by:
+            node["provedBy"] = json.loads(proved_by.group(1))
+        items.append(node)
 
     payload = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),

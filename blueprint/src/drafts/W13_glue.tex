@@ -1,0 +1,181 @@
+\section{Bridge instances: juntas, finite-group additivity and coordinate symmetry}
+
+The generic tester and bridge theorem (Theorem~\ref{thm:bridge-locate}) turn any
+local-to-global inequality into a finite-query certification bound. Here we plug
+three further local-to-global results into the bridge interface: Boolean juntas
+from Section~1, additivity over arbitrary finite abelian groups (including
+$\mathbb Z/p\mathbb Z$ and modular addition) via a thresholded bridge theorem,
+and permutation symmetry of coordinates via group invariance.
+
+\subsection{Juntas on the Boolean hypercube}
+
+\begin{definition}[Junta flip check]
+\label{def:bridge-flip-check}
+\lean{OpenTheory.Bridge.flipCheck, OpenTheory.Bridge.flipCheck_of_junta, OpenTheory.Bridge.rej_flipCheck}
+\leanok
+\uses{def:bridge-check, def:junta-flip-rej, atlas:task:junta}
+Let $\iota$ be a finite index set with measurable singletons and $J\subseteq\iota$.
+Unlike the generic resampling check \texttt{juntaCheck} (which draws an arbitrary
+coordinate in $\iota$ and resamples it to a fresh value $r$), the \emph{flip
+check} on the query space $\mathbb F_2^\iota\times\{i\in\iota : i\notin J\}$
+tests $f(x^{\oplus i})=f(x)$. Every junta on $J$ passes every flip query, and
+under the uniform query law on $\mathbb F_2^\iota\times\{i\notin J\}$, its
+violation rate equals $\operatorname{rej}_J(f)$.
+\end{definition}
+\begin{proof}
+\leanok
+Completeness follows because $x^{\oplus i}$ agrees with $x$ on $J$ whenever
+$i\notin J$. The bijection $(x,\langle i,h\rangle)\mapsto(x,i)$ identifies the
+failed flip queries with the filtered product in
+Definition~\ref{def:junta-flip-rej}, and $|\{i\notin J\}|=|J^c|$.
+\end{proof}
+
+\begin{theorem}[Juntas are located with constant $|J^c|/2$]
+\label{thm:bridge-junta}
+\lean{OpenTheory.Bridge.junta_localToGlobal, OpenTheory.Bridge.locate_junta}
+\leanok
+\uses{def:bridge-flip-check, thm:junta-sound, thm:bridge-locate, atlas:task:junta, atlas:population:uniform}
+Under the uniform population on $\mathbb F_2^\iota$ and the uniform query law on
+$\mathbb F_2^\iota\times\{i\notin J\}$, the flip check satisfies local-to-global
+for the juntas on $J$ with constant $c=|J^c|/2$. Hence, when $J^c$ is nonempty
+and $t\ge0$, over $m$ IID flip queries,
+\[
+  \Pr\Bigl[\text{accept}\ \wedge\ d\bigl(f,\mathrm{Junta}(J)\bigr)
+    >\tfrac{|J^c|}{2}(\tau+t)\Bigr]\le e^{-2mt^2}.
+\]
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:junta-sound} gives a junta $g$ on $J$ with
+$d(f,g)\le\frac{|J^c|}{2}\operatorname{rej}_J(f)$, which yields
+\texttt{LocalToGlobal} via Definition~\ref{def:bridge-flip-check}. When $J^c$ is
+nonempty the uniform query law is a probability measure, so
+Theorem~\ref{thm:bridge-locate} applies.
+\end{proof}
+
+\subsection{Thresholded bridge, finite-group additivity and modular addition}
+
+\begin{theorem}[Thresholded bridge theorem]
+\label{thm:bridge-locate-lt}
+\lean{OpenTheory.Bridge.locate_of_lt}
+\leanok
+\uses{thm:bridge-tester, def:bridge-near}
+Fix a target $f$ with measurable violation set, a constant $c$, and a threshold
+$\theta\in\mathbb R$. Suppose $d_P(f,R)\le c\,\mathrm{rej}(f)$ holds whenever
+$\mathrm{rej}(f)<\theta$. Then for every $t\ge0$ with $\tau+t\le\theta$, over
+$m$ IID queries,
+\[
+  \Pr\bigl[\text{accept}\ \wedge\ d_P(f,R)>c(\tau+t)\bigr]\le e^{-2mt^2}.
+\]
+\end{theorem}
+\begin{proof}
+\leanok
+Assume $d_P(f,R)>c(\tau+t)$. If $\mathrm{rej}(f)<\theta$, the thresholded
+local-to-global hypothesis gives $c(\tau+t)<d_P(f,R)\le c\,\mathrm{rej}(f)$, so
+$\mathrm{rej}(f)>\tau+t$. If instead $\mathrm{rej}(f)\ge\theta$, then
+$\mathrm{rej}(f)\ge\theta\ge\tau+t$ holds directly (giving the even stronger
+tail $e^{-2m(\theta-\tau)^2}\le e^{-2mt^2}$). In both cases, soundness
+(Theorem~\ref{thm:bridge-tester}) bounds the acceptance probability by
+$e^{-2mt^2}$.
+\end{proof}
+
+\begin{theorem}[Additivity over finite abelian groups is located below $1/6$]
+\label{thm:bridge-zmod}
+\lean{OpenTheory.Bridge.rej_linearityCheck_eq_zmod, OpenTheory.Bridge.localToGlobal_zmod_of_lt, OpenTheory.Bridge.locate_zmod}
+\leanok
+\uses{thm:w11-blr-sound, thm:bridge-locate-lt, lem:bridge-checks, atlas:task:add-hom, atlas:population:uniform}
+Let $G$ be a finite abelian group with measurable singletons and $A$ an abelian
+group (in particular $A=\mathbb Z/p\mathbb Z$). Under the uniform population on
+$G$ and uniform query pairs on $G\times G$, whenever
+$\mathrm{rej}(f)<1/6$,
+\[
+  d\bigl(f,\mathrm{Hom}(G,A)\bigr)\le\frac{3-\sqrt5}{2}\,\mathrm{rej}(f).
+\]
+Consequently, for every $t\ge0$ with $\tau+t\le1/6$, over $m$ IID additivity
+queries,
+\[
+  \Pr\Bigl[\text{accept}\ \wedge\ d\bigl(f,\mathrm{Hom}(G,A)\bigr)
+    >\frac{3-\sqrt5}{2}(\tau+t)\Bigr]\le e^{-2mt^2}.
+\]
+\end{theorem}
+\begin{proof}
+\leanok
+Under the uniform query law on $G\times G$, the violation rate of
+\texttt{linearityCheck} agrees with $\operatorname{rej}(f)$ of
+Definition~\ref{def:w11-blr-rates}. Theorem~\ref{thm:w11-blr-sound} therefore
+gives the thresholded local-to-global bound for $\mathrm{rej}(f)<1/6$, and
+Theorem~\ref{thm:bridge-locate-lt} with $\theta=1/6$ yields the bridge bound.
+\end{proof}
+
+\begin{theorem}[Modular addition is located below $1/6$]
+\label{thm:bridge-modular-addition}
+\lean{OpenTheory.Bridge.modularAddition_localToGlobal_of_lt, OpenTheory.Bridge.locate_modularAddition}
+\leanok
+\uses{thm:w11-modular-sound, thm:bridge-locate-lt, atlas:task:group-law, atlas:population:uniform}
+Let $p>0$ and let $f\colon(\mathbb Z/p\mathbb Z)^2\to\mathbb Z/p\mathbb Z$ have
+strict majority shift-vote $1$ on both generators $(1,0)$ and $(0,1)$. Whenever
+$\mathrm{rej}(f)<1/6$, the distance from $f$ to the group-law target
+$(a,b)\mapsto a+b$ is at most $\frac{3-\sqrt5}{2}\mathrm{rej}(f)$. Hence, for
+every $t\ge0$ with $\tau+t\le1/6$, over $m$ IID additivity queries,
+\[
+  \Pr\Bigl[\text{accept}\ \wedge\ d\bigl(f,\mathrm{GroupLaw}\bigr)
+    >\frac{3-\sqrt5}{2}(\tau+t)\Bigr]\le e^{-2mt^2}.
+\]
+\end{theorem}
+\begin{proof}
+\leanok
+Combine Theorem~\ref{thm:w11-modular-sound} with
+Theorem~\ref{thm:bridge-locate-lt} at $\theta=1/6$.
+\end{proof}
+
+\subsection{Symmetry under permutations of coordinates}
+
+\begin{lemma}[Permutation invariance of product and uniform laws]
+\label{lem:bridge-perm-invariant}
+\lean{OpenTheory.Bridge.instMeasurableConstSMulDomMulActPerm, OpenTheory.Bridge.smulInvariantMeasure_domMulAct_perm_pi, OpenTheory.Bridge.smulInvariantMeasure_domMulAct_perm_uniformOn}
+\leanok
+\uses{atlas:population:invariant-law, atlas:population:iid-coordinates, atlas:population:uniform}
+Let $\iota$ be finite and $R$ a measurable space. The right coordinate-reindexing
+action $x\mapsto x\circ\sigma$ of $\mathrm{Perm}(\iota)$ on $\iota\to R$ is
+Mathlib's left action of the domain-action group $\mathrm{Perm}(\iota)^{\mathrm{dma}}$,
+and acts measurably. Both any IID product measure $\mu^{\otimes\iota}$ (for
+$\sigma$-finite $\mu$) and the uniform law on a finite product $\iota\to R$ are
+invariant under this action.
+\end{lemma}
+\begin{proof}
+\leanok
+Measurability follows from measurability of coordinate projections. For
+$\mu^{\otimes\iota}$, coordinate permutation is Mathlib's measure-preserving
+equivalence \texttt{piCongrLeft}. For the uniform law on finite $\iota\to R$,
+every permutation acts as a bijection on $\iota\to R$ and preserves counting
+measure.
+\end{proof}
+
+\begin{theorem}[Coordinate symmetry is located with constant $1$]
+\label{thm:bridge-symmetry}
+\lean{OpenTheory.Bridge.symmetricSet, OpenTheory.Bridge.symmetry_distToSet_le_rej, OpenTheory.Bridge.symmetry_localToGlobal, OpenTheory.Bridge.symmetry_localToGlobal_uniformOn, OpenTheory.Bridge.locate_symmetry, OpenTheory.Bridge.locate_symmetry_pi, OpenTheory.Bridge.locate_symmetry_uniformOn}
+\leanok
+\uses{thm:bridge-invariance, lem:bridge-perm-invariant, lem:bridge-checks, atlas:task:invariant, atlas:population:invariant-law}
+Let $\iota$ be finite, $Y$ countable with measurable singletons, and $P$ a
+$\mathrm{Perm}(\iota)^{\mathrm{dma}}$-invariant population on $\iota\to R$ (in
+particular an IID product law $\mu^{\otimes\iota}$ or the uniform law on finite
+$\iota\to R$). For every measurable target $f\colon(\iota\to R)\to Y$,
+\[
+  d_P\bigl(f,\{h : h(x\circ\sigma)=h(x)\ \forall\sigma,x\}\bigr)
+  \le\Pr_{x\sim P,\,\sigma\sim\mathrm{Unif}(\mathrm{Perm}(\iota))}[f(x\circ\sigma)\neq f(x)].
+\]
+When $P$ is a probability measure and $t\ge0$, over $m$ IID symmetry queries,
+\[
+  \Pr\bigl[\text{accept}\ \wedge\ d_P(f,\mathrm{Sym})>\tau+t\bigr]\le e^{-2mt^2}.
+\]
+\end{theorem}
+\begin{proof}
+\leanok
+The bijection $\sigma\mapsto\mathrm{DomMulAct.mk}(\sigma)$ identifies both the
+symmetric target set and the violation rate of \texttt{symmetryCheck} with those
+of \texttt{invarianceCheck} for $\mathrm{Perm}(\iota)^{\mathrm{dma}}$.
+Theorem~\ref{thm:bridge-invariance} then yields local-to-global with constant
+$1$, and Theorem~\ref{thm:bridge-locate} gives the bridge bound.
+Lemma~\ref{lem:bridge-perm-invariant} specializes the result to IID product
+populations and to the uniform population on finite $\iota\to R$.
+\end{proof}

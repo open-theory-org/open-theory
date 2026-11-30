@@ -5,7 +5,8 @@ Layout: [docs/architecture/repository.md](docs/architecture/repository.md).
 
 ## Source of truth
 
-- Mathematics: `formal/core/**/*.lean` (layers `Checks.…` → `Foundations.…` → `Models.…` → `Properties.…` → `Theory.…` → `Scopes.…` → `Specs.…`, each importing only earlier layers, `Checks` only Lean's core; declarations in `OpenTheory.`) and `blueprint/src/content.tex`
+- Mathematics: `formal/core/**/*.lean` (layers `Checks.…` → `Foundations.…` → `Models.…` → `Assumptions.…` → `Properties.…` → `Theory.…` → `Scopes.…` → `Specs.…`, each importing only earlier layers, `Checks` only Lean's core; declarations in `OpenTheory.`) and `blueprint/src/content.tex`
+- Research map: `atlas/` in three parts, assumptions × theorems × bridge ([docs/atlas.md](docs/atlas.md)). A learning problem is an `Assumptions.Setting` on six axes; primitives live in `formal/core/Assumptions/<Axis>.lean` and reuse Mathlib, StatLean and TorchLean; every theorem card names its pillar (T1–T6) and region; bridge cards (`formal/core/Bridge/`) locate real tasks near regions. `atlas/map.md` is generated
 - Assurance levels: `specs/protocols/assurance-levels.md`, with one manifest per method in `catalog/methods/`
 - Platform feed: `blueprint/blueprint.json` (regenerate with `python3 blueprint/export_blueprint.py`)
 - Local agents: `interfaces/mcp/` (stdio). Do not add an HTTP API on this repo.
@@ -13,8 +14,11 @@ Layout: [docs/architecture/repository.md](docs/architecture/repository.md).
 ## Honesty rules
 
 - Every `\lean{Name}` in `content.tex` must be a real declaration (`python3 tests/regression/check_lean_decls.py`).
+- An atlas theorem card says `region_lean = "statement"` only if its Lean statement is phrased through the `Assumptions` primitives of its region; otherwise `informal`.
+- A spec claim's `region` is the union of the atlas primitives of its region-kind assumptions (`specs/assumptions/README.md`); it says `region_lean = "statement"` only if one of its `sound` theorems is phrased through them (`python3 tests/regression/check_specs.py`).
 - `\leanok` on a lemma/conjecture **proof** means no `sorry`. Statement-only `\leanok` means the claim is in Lean and may still be `sorry`.
 - Do not mark stubs, `True` fillers, or trivial `use` proofs as verified.
+- Never edit an existing statement to make it provable: only the text after `:=` may change. `tests/regression/check_statement_lock.py` fails the PR otherwise; a maintainer's `statement-change` label is the only exception.
 - Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`, and `sorryAx` on open targets.
 - A method is `verified` only with a Lean specification, a kernel-checked correctness theorem and a conformance test. Floating-point implementations are at most `specified`. `research/` is experimental (`python3 tests/regression/check_catalog.py`).
 
@@ -25,6 +29,11 @@ lake build
 lake env lean --run verifier/backends/formal/audit_axioms.lean
 python3 tests/regression/check_lean_decls.py
 python3 tests/regression/check_catalog.py
+python3 tests/regression/check_atlas.py         # --write regenerates atlas/map.md
+python3 tests/regression/check_specs.py         # --write regenerates specs/coverage.md
+python3 tests/regression/check_statement_lock.py  # statements unchanged vs origin/main, new proofs credited
 python3 blueprint/export_blueprint.py blueprint/blueprint.json
 python3 tests/conformance/heldout_verify.py   # ot verify conformance
+python3 tests/conformance/bridge/run.py       # bridge testers on planted structure
+uv run --python 3.12 --no-project python tools/atlas/generate.py   # regenerate Mathlib/TorchLean coverage (after a bump)
 ```

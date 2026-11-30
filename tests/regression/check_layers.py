@@ -2,7 +2,7 @@
 """Enforce the bottom-up layering of formal/core (see formal/README.md).
 
 A module in layer L may import only modules of L and of the layers before it:
-Checks → Foundations → Models → Properties → Theory → Scopes → Specs.
+Checks → Foundations → Models → Assumptions → Properties → Theory → Bridge → Scopes → Specs.
 
 `Checks` holds the executable certificate checks. They must run in a kernel environment with
 nothing but Lean's core, so they may import only `Init`, `Std` and other `Checks` modules.
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "formal" / "core"
-ORDER = ["Checks", "Foundations", "Models", "Properties", "Theory", "Scopes", "Specs"]
+ORDER = ["Checks", "Foundations", "Models", "Assumptions", "Properties", "Theory", "Bridge", "Scopes", "Specs"]
 CORE_ONLY = ("Init", "Std")
 
 

@@ -1,0 +1,54 @@
+\section{Generated primitives and coverage}\label{sec:atlas_coverage}
+
+No hand-written list of structures can cover Mathlib. The task and population axes are therefore
+built from generators that are parametric over Mathlib (morphism \texttt{Task.IsHom}, quotient
+\texttt{Task.Respects}, named law, named kernel), and every case of a generator that exists in
+Mathlib or TorchLean is turned into a primitive \emph{mechanically}.
+
+\begin{definition}[Generated primitive]\label{def:atlas_generated_primitive}
+\uses{atlas:task:is-hom, atlas:task:respects}
+An enumerator (\texttt{tools/atlas/Enumerate.lean}, a Lean program run in the environment of all
+of Mathlib and the built TorchLean modules) finds
+\begin{itemize}
+  \item every type $F$ with an instance \texttt{FunLike F A B} or \texttt{EquivLike F A B}
+    (bundled maps: additive, linear, order, lattice, continuous, isometric, measurable maps and
+    their equivalences, \ldots), giving \texttt{Is}$F$\,$f :=$ \texttt{Task.IsHom F f};
+  \item every definition with values in \texttt{Setoid}~$\alpha$, giving
+    \texttt{Respects}$s$\,$f :=$ \texttt{Task.Respects s f};
+  \item every \texttt{Measure}-, \texttt{PMF}- or \texttt{Kernel}-valued definition of
+    \texttt{Mathlib.Probability}, giving $P = \mu_0$ (population) or $\kappa = \kappa_0$ (task);
+  \item every \texttt{Prop}-valued definition or structure with an explicit argument that is a map
+    (\texttt{Monotone}, \texttt{Continuous}, \texttt{Measurable}, \texttt{LipschitzWith K},
+    \ldots), a measure (\texttt{IsProbabilityMeasure}, \texttt{SigmaFinite}, \ldots) or a kernel
+    (\texttt{IsMarkovKernel}, \ldots), giving \texttt{Sat}$P$\,$x := P\,x$;
+  \item TorchLean's IR operators, activations and optimizer updates (architecture, algorithm).
+\end{itemize}
+Each primitive is printed by Lean's delaborator and kept only if the printed declaration
+elaborates; the generated modules are then compiled with narrow imports.
+\end{definition}
+
+\begin{lemma}[Generated inclusions]\label{lem:atlas_generated_inclusions}
+\uses{def:atlas_generated_primitive}
+For bundled-map types $F$ and $G$ over the same $A$ and $B$, if Mathlib coerces every $\varphi : F$
+to $G$ with the same underlying function, then $\texttt{Is}F\,f \Rightarrow \texttt{Is}G\,f$. The
+enumerator tests every ordered pair and the kernel checks each kept inclusion. Likewise, every
+Mathlib lemma or instance $P\,x \Rightarrow Q\,x$ between predicates whose other hypotheses are
+instances or side conditions on the parameters (kept as hypotheses, e.g.\ $1 \le n$) gives $\texttt{Sat}P\,x \Rightarrow \texttt{Sat}Q\,x$, and every Mathlib lemma $Q\,(\Uparrow\varphi)$
+for $\varphi : F$ gives $\texttt{Is}F\,f \Rightarrow \texttt{Sat}Q\,f$. The atlas draws the
+transitive reduction.
+\end{lemma}
+\begin{proof}
+Each instance is a Lean theorem in \texttt{Assumptions/Generated/HomEdges/}. Given $\varphi : F$ with $\Uparrow\varphi = f$, the coercion $\uparrow\varphi : G$ satisfies
+$\Uparrow(\uparrow\varphi) = \Uparrow\varphi$ definitionally, so
+$\langle \uparrow\varphi, h\rangle$ witnesses $\texttt{Is}G\,f$.
+\end{proof}
+
+\begin{definition}[Coverage]\label{def:atlas_coverage}
+\uses{def:atlas_generated_primitive}
+Every case found is \emph{generated}, \emph{carded} (a hand-written card covers it),
+\emph{skipped} (outside the generator: dependent codomain, a map between propositions) or
+\emph{failed} (the printed declaration does not elaborate). Skipped and failed cases must be
+listed with a reason in \texttt{tools/atlas/exclusions.toml}; \texttt{check\_atlas.py} fails on
+any other, and checks that the generated Lean files, cards and manifest are exactly those
+written from the enumeration.
+\end{definition}

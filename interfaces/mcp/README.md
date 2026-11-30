@@ -40,8 +40,8 @@ The server finds `lake` on `PATH`, `~/.elan/bin`, `/opt/homebrew/bin` or `/usr/l
 | `list_targets` | no | Blueprint nodes not yet verified, with each Lean declaration and whether it still uses `sorry`. Also reports blueprint/Lean disagreements |
 | `get_target` | no | LaTeX statement and informal proof, Lean source, and every dependency's statement in LaTeX and Lean |
 | `check_proof` | no | Splices a proof into a copy of the file, runs `lake env lean` and `#print axioms` |
-| `commit_proof` | new branch only | Re-checks, then commits the proof, `\leanok` and the regenerated `blueprint.json` to `proof/<name>` |
-| `audit_repository` | build outputs only | The CI checks: `\lean` names, catalog, `blueprint.json` freshness, `lake build`, axiom audit |
+| `commit_proof` | new branch only | Re-checks, then commits the proof, `\leanok`, a `% proved-by:` credit line and the regenerated `blueprint.json` to `proof/<name>` |
+| `audit_repository` | build outputs only | The CI checks: `\lean` names, catalog, `blueprint.json` freshness, statement lock, `lake build`, axiom audit |
 | `verify_certificate` | no | `ot verify` on a certificate bundle |
 
 A target is a blueprint label (`lem:alignment_nonneg`) or a Lean name (`OpenTheory.alignment_nonneg`,
@@ -63,6 +63,13 @@ stay as they were. It refuses when the Lean file, `content.tex` or `blueprint.js
 uncommitted changes, so the commit holds only the proof. It adds `\leanok` only when every
 `\lean{}` declaration of the node is free of `sorry`. CI then rebuilds everything and reruns the
 whole-library axiom audit.
+
+Credit: when the commit newly verifies a node, `commit_proof` adds a line after the statement's
+`\leanok`, for example
+`% proved-by: {"author": "Ada Lovelace", "github": "ada", "agent": "claude-opus-5-5", "date": "2026-11-30"}`.
+`author` is your git `user.name`, `github` your `git config github.user` if set, and `agent` the
+tool's `agent` argument. The exporter copies it into the node's `provedBy` in `blueprint.json`.
+CI (`check_statement_lock.py`) fails a pull request that proves a node without that line.
 
 ## Layout
 

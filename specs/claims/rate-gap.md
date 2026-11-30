@@ -9,6 +9,9 @@ sound = ["OpenTheory.RateGap.gap_sound"]
 checks = ["pool", "pool-witness"]
 methods = ["rate-gap-certificate"]
 assumptions = ["A5-beacon", "A6-timestamp", "A7-issuer-identity", "A10-group-membership"]
+region = ["design-based"]
+region_lean = "informal"
+atlas = []
 references = [{ key = "clopper1934use", relation = "implements" }, { key = "luck2026certified", relation = "background" }]
 +++
 # Claim: Rate gap between two committed pools (`rate-gap`, v0.1)
@@ -37,6 +40,7 @@ uniform by `DesignSampling.seedFrac_restrict`.
 aggregate's inequality on the four bounds.
 
 **Assumptions.** `A5-beacon`, `A6-timestamp`, `A7-issuer-identity`, `A10-group-membership`.
+Atlas region: [`design-based`](../../atlas/assumptions/sampling/design-based.md) (informal).
 
 **Does not cover.** Applications outside the committed pools; whether the pools are the right
 groups (`A10`) or the rate the right metric; why the rates differ.
