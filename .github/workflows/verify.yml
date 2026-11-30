@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
 
+# A new push to a pull request supersedes its running check; pushes to main all run.
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   verify-kernel:
     name: Lean kernel, axioms, and blueprint names
@@ -37,8 +42,34 @@ jobs:
       - name: Fetch Mathlib cache
         run: lake exe cache get || true
 
+      # `lake exe cache get` covers Mathlib and its dependencies only. The other packages
+      # (hironaka, TorchLean and theirs) are cached here, keyed on the toolchain and the manifest,
+      # and restored after the clone above so that Lake finds them already built.
+      - name: Restore dependency builds
+        id: deps-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/packages/*/.lake
+            !.lake/packages/mathlib/.lake
+            !.lake/packages/batteries/.lake
+          key: lake-deps-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+
       - name: Lake build
+        id: build
         run: lake build
+
+      # Saved even when our own modules fail to compile, so a broken PR does not discard the
+      # dependency build; Lake rebuilds whatever a partial cache is missing.
+      - name: Save dependency builds
+        if: ${{ !cancelled() && steps.deps-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .lake/packages/*/.lake
+            !.lake/packages/mathlib/.lake
+            !.lake/packages/batteries/.lake
+          key: ${{ steps.deps-cache.outputs.cache-primary-key }}
 
       - name: Axiom audit
         run: lake env lean --run verifier/backends/formal/audit_axioms.lean

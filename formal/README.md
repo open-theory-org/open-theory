@@ -7,7 +7,7 @@ Library `OpenTheory`, root module [`OpenTheory.lean`](OpenTheory.lean). Modules 
 | Layer | Contents |
 | --- | --- |
 | [Checks](core/Checks/) | Certificate checks in core Lean only (no Mathlib, no TorchLean), so the kernel can evaluate them in a tiny environment; one registry shared by the kernel lane (`ot_kernel`) and the compiled lane (`ot_check`). `MLP`: exact forward pass of a quantized ReLU network on packed integers |
-| [Foundations](core/Foundations/) | Maths not specific to ML: data and samples, probability (including the binomial tail), linear algebra, ridge and first-order optimization, exact arithmetic (Kronecker substitution), Hironaka |
+| [Foundations](core/Foundations/) | Maths not specific to ML: data and samples, probability (including the binomial tail), linear algebra, ridge and first-order optimization, exact arithmetic (Kronecker substitution) |
 | [Models](core/Models/) | Model semantics: MLP, attention, transformer, residual, quantized MLP and its packed kernel runner, and [exact integer networks](core/Models/Exact/) (below) |
 | [Assumptions](core/Assumptions/) | The assumption space ([docs/atlas.md](../docs/atlas.md)): `Setting`, a learning problem on six axes (population, task, sampling, architecture, algorithm, objective), regions and `Holds`; one file of primitives per axis, reusing Mathlib, StatLean and TorchLean; named instances (modular addition, sparse parity) |
 | [Properties](core/Properties/) | Yes/no tests on one model output: `Predicts` (strict-margin classification) |

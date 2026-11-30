@@ -26,7 +26,7 @@ require TorchLean from git
   "https://github.com/lean-dojo/TorchLean.git" @ "1c08e752b722e3fd331bb487253ec5880ca0703c"
 
 -- Resolution's Hironaka formalization, tag `v4.35.0` (same Mathlib commit as ours).
--- The whole library is imported by `formal/core/Foundations/Hironaka.lean`.
+-- Only `Hironaka.Resolution.Standard.Analytic` is imported (`Theory/Training/Singular/Resolution.lean`).
 require hironaka from git
   "https://github.com/resolutionorg/hironaka.git" @ "044d89c9455859446fc5e986667319f910e15f4b"
 
