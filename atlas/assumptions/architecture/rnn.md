@@ -11,4 +11,4 @@ references = []
 +++
 # Architecture: Elman RNN
 
-Exactly the family of the cell `concat → linear → tanh` scanned over `T` steps; equal to TorchLean's `rnnSequenceSpec` for every initial state (`rnn_spec_eq`). Recurrent when `T > 0` and the hidden size is positive.
+Exactly the family of the cell `concat → linear → tanh` scanned over `T` steps; equal to TorchLean's `rnnSequenceSpec` for every initial state (`rnn_spec_eq`). It is recurrent only when `T > 0` and the hidden size `h > 0` (`RNN.recurrent` takes both as hypotheses); the implication to `recurrent` holds under these two conditions.

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T22:36:17.398586+00:00",
+  "generatedAt": "2026-11-30T22:52:43.001012+00:00",
   "toolchain": "leanprover/lean4:v4.34.0",
   "convention": "massot-leanblueprint",
   "nodesCount": 544,
@@ -916,9 +916,11 @@
       "leanNames": [
         "OpenTheory.Grammar.Arch.numParams_append",
         "OpenTheory.Grammar.Arch.numParams_repPs",
-        "OpenTheory.Grammar.Arch.depth_seq",
-        "OpenTheory.Grammar.Arch.depth_stack",
+        "OpenTheory.Grammar.Arch.depthOut",
+        "OpenTheory.Grammar.Arch.depth",
         "OpenTheory.Grammar.Arch.depth_scan_stateless",
+        "OpenTheory.Grammar.Arch.depth_scan_zero",
+        "OpenTheory.Grammar.Arch.width_scan_zero",
         "OpenTheory.Grammar.Arch.width_seq"
       ],
       "statementFormalized": true,
@@ -928,7 +930,7 @@
         "def:grammar-arch"
       ],
       "bountyUsd": null,
-      "informalSketch": "\\texttt{List.sum\\_append} and induction on $k$."
+      "informalSketch": "\\texttt{List.sum\\_append}, induction on $k$, and unfolding of the per-wire depth."
     },
     {
       "id": "thm:grammar-feedforward",
@@ -1008,13 +1010,15 @@
       "leanName": "OpenTheory.Grammar.Arch.needIn",
       "leanNames": [
         "OpenTheory.Grammar.Arch.needIn",
+        "OpenTheory.Grammar.Arch.needParam",
         "OpenTheory.Grammar.Arch.Live",
         "OpenTheory.Grammar.Arch.Contains",
+        "OpenTheory.Grammar.Arch.TiedAt",
+        "OpenTheory.Grammar.ParamMap.SharesAt",
         "OpenTheory.Grammar.Arch.HasResidual",
         "OpenTheory.Grammar.Arch.UsesAttention",
         "OpenTheory.Grammar.Arch.WeightTied",
-        "OpenTheory.Grammar.Arch.IsRecurrent",
-        "OpenTheory.Grammar.ParamMap.Shares"
+        "OpenTheory.Grammar.Arch.IsRecurrent"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -1040,10 +1044,13 @@
         "OpenTheory.Grammar.Zoo.encoderLayer_usesAttention",
         "OpenTheory.Grammar.Zoo.rnn_isRecurrent",
         "OpenTheory.Grammar.Zoo.not_isRecurrent_map",
+        "OpenTheory.Grammar.Arch.not_usesAttention_scan_zero",
         "OpenTheory.Grammar.Zoo.depth_map_linear",
-        "OpenTheory.Grammar.Arch.weightTied_tie",
-        "OpenTheory.Grammar.Arch.weightTied_iterate",
-        "OpenTheory.Grammar.Arch.not_sharesParams_tie_nil"
+        "OpenTheory.Grammar.Zoo.depth_parallel_linear",
+        "OpenTheory.Grammar.Zoo.depth_scaleBy_twice",
+        "OpenTheory.Grammar.Zoo.iterate_linear_weightTied",
+        "OpenTheory.Grammar.Zoo.deadDuplicate_not_weightTied",
+        "OpenTheory.Grammar.Arch.not_weightTied_tie_nil"
       ],
       "statementFormalized": true,
       "proofFormalized": true,
@@ -1341,6 +1348,10 @@
         "OpenTheory.Assumptions.TestClass.integrable",
         "OpenTheory.Assumptions.ipmDist",
         "OpenTheory.Assumptions.ipmDist_le_of_bound",
+        "OpenTheory.Assumptions.ipmDist_le",
+        "OpenTheory.Assumptions.ipmDist_ne_top",
+        "OpenTheory.Assumptions.ipmDist_eq_zero_iff",
+        "OpenTheory.Assumptions.abs_real_univ_sub_le_ipmDist",
         "OpenTheory.Assumptions.NearPopulation"
       ],
       "statementFormalized": true,
@@ -12865,7 +12876,8 @@
       "leanNames": [
         "OpenTheory.Assumptions.Architecture.DepthLE",
         "OpenTheory.Assumptions.Architecture.DepthLEPack",
-        "OpenTheory.Grammar.Arch.depth"
+        "OpenTheory.Grammar.Arch.depth",
+        "OpenTheory.Grammar.Arch.depthOut"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -13625,7 +13637,9 @@
         "OpenTheory.Assumptions.Architecture.WeightTied",
         "OpenTheory.Assumptions.Architecture.WeightTiedPack",
         "OpenTheory.Grammar.Arch.WeightTied",
-        "OpenTheory.Grammar.ParamMap.Shares",
+        "OpenTheory.Grammar.Arch.TiedAt",
+        "OpenTheory.Grammar.ParamMap.SharesAt",
+        "OpenTheory.Grammar.Arch.needParam",
         "OpenTheory.Grammar.Arch.tie",
         "OpenTheory.Grammar.Arch.iterate"
       ],
@@ -15202,7 +15216,7 @@
     {
       "id": "atlas:bridge:bridge-population-distance",
       "kind": "definition",
-      "title": "integral probability metric of a bounded measurable test class",
+      "title": "integral probability metric of a uniformly bounded measurable test class",
       "leanName": "OpenTheory.Assumptions.TestClass",
       "leanNames": [
         "OpenTheory.Assumptions.TestClass",
@@ -15211,6 +15225,10 @@
         "OpenTheory.Assumptions.NearPopulation",
         "OpenTheory.Assumptions.ipmDist_triangle",
         "OpenTheory.Assumptions.ipmDist_le_of_bound",
+        "OpenTheory.Assumptions.ipmDist_le",
+        "OpenTheory.Assumptions.ipmDist_ne_top",
+        "OpenTheory.Assumptions.ipmDist_eq_zero_iff",
+        "OpenTheory.Assumptions.abs_real_univ_sub_le_ipmDist",
         "OpenTheory.Assumptions.subset_nearPopulation"
       ],
       "statementFormalized": true,

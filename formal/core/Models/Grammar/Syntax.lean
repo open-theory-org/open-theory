@@ -97,13 +97,18 @@ def map {α : Type} [TorchLean.Storage α] : {ps qs : List Shape} → ParamMap p
 /-- Number of scalars of an ABI. -/
 def numParams (ps : List Shape) : ℕ := (ps.map Shape.size).sum
 
-/-- The reindexing reads some parameter tensor with at least one scalar at least twice. -/
-def Shares : {ps qs : List Shape} → ParamMap ps qs → Prop
-  | _, _, .appendNil _ => False
-  | _, _, .dup ps => 0 < numParams ps
-  | _, _, .replicate ps k => 2 ≤ k ∧ 0 < numParams ps
-  | ps, _, .select sel => ∃ (s : Shape) (v : DAG.Var ps s), 0 < s.size ∧
-      1 < sel.indices.count (varIndex v)
+/-- For each parameter slot of the new ABI `qs`, the position in `ps` it reads. -/
+def sources : {ps qs : List Shape} → ParamMap ps qs → List ℕ
+  | _, _, .appendNil ps => List.range ps.length
+  | _, _, .dup ps => List.range ps.length ++ List.range ps.length
+  | _, _, .replicate ps k => (List.replicate k (List.range ps.length)).flatten
+  | _, _, .select sel => sel.indices
+
+/-- Among the slots of `qs` marked in `M` (the slots some live output needs), two read the same
+parameter tensor of `ps`, and that tensor has at least one scalar. -/
+def SharesAt {ps qs : List Shape} (r : ParamMap ps qs) (M : List Bool) : Prop :=
+  ∃ (s : Shape) (v : DAG.Var ps s), 0 < s.size ∧
+    1 < ((r.sources.zip M).filter (fun p => p.2 && p.1 == varIndex v)).length
 
 variable {α : Type} [TorchLean.Storage α]
 
@@ -417,24 +422,46 @@ theorem numParams_repPs (ps : List Shape) (k : ℕ) : numParams (repPs ps k) = k
 /-- Number of scalars carried by a bundle of wires. -/
 def wireSize (ws : List Shape) : ℕ := (ws.map Shape.size).sum
 
-/-- Depth: the number of parametrized atoms on the longest path. A scan with a state counts its
-`T` unrolled steps; a scan without state (`S = []`) is a map over the sequence and counts its
-cell once. Parameter-free atoms (activations, additions, wiring) count zero. A `param` atom,
-which places a weight on a wire for the operation that consumes it, counts one in place of that
-operation. Depth is a property of the term: a layer-level atom (attention, layer norm, a
-selective-SSM update) counts one. -/
-def depth : {ps ins outs : List Shape} → Arch ps ins outs → ℕ
-  | _, _, _, .atom (ps := ps) _ => if ps.isEmpty then 0 else 1
-  | _, _, _, .id _ => 0
-  | _, _, _, .copy _ => 0
-  | _, _, _, .drop _ => 0
-  | _, _, _, .swap _ _ => 0
-  | _, _, _, .seq f g => depth f + depth g
-  | _, _, _, .par f g => max (depth f) (depth g)
-  | _, _, _, .reparam _ f => depth f
-  | _, _, _, .scan (S := S) T cell => if S.isEmpty then depth cell else T * depth cell
+/-- The depth carried by a wire, and whether the wire carries a parameter tensor (`param`). -/
+abbrev WireDepth := ℕ × Bool
 
-/-- Width: the largest number of scalars carried at once by the wires of any stage. -/
+/-- The largest depth among wires (`0` for no wire). -/
+def maxDepth (xs : List WireDepth) : ℕ := xs.foldl (fun m w => max m w.1) 0
+
+/-- Per-wire depth: from the depths of the input wires, the depths of the output wires. An atom
+that has parameters, or that consumes a parameter placed on a wire by `param`, adds one to the
+largest depth of its inputs; other atoms (activations, additions) add zero; wiring moves depths
+without changing them. A scan over `T > 0` steps adds `T` times the depth of its cell (once if
+the state is empty: a map over the sequence); a scan over `0` steps runs no cell, returns its
+state unchanged and an empty sequence. -/
+def depthOut : {ps ins outs : List Shape} → Arch ps ins outs → List WireDepth → List WireDepth
+  | _, _, _, .atom (.param _), _ => [(0, true)]
+  | _, _, _, .atom (ps := ps) (outs := outs) _, xs =>
+      List.replicate outs.length
+        (maxDepth xs + (if !ps.isEmpty || xs.any (fun w => w.2) then 1 else 0), false)
+  | _, _, _, .id _, xs => xs
+  | _, _, _, .copy _, xs => xs ++ xs
+  | _, _, _, .drop _, _ => []
+  | _, _, _, .swap a _, xs => xs.drop a.length ++ xs.take a.length
+  | _, _, _, .seq f g, xs => depthOut g (depthOut f xs)
+  | _, _, _, .par (a := a) f g, xs => depthOut f (xs.take a.length) ++ depthOut g (xs.drop a.length)
+  | _, _, _, .reparam _ f, xs => depthOut f xs
+  | _, _, _, .scan (S := S) (x := x) (y := y) T cell, xs =>
+      if T = 0 then xs.take S.length ++ [(0, false)]
+      else
+        let c := maxDepth (depthOut cell (List.replicate (S ++ [x]).length (0, false)))
+        List.replicate (S ++ [y]).length
+          (maxDepth xs + (if S.isEmpty then c else T * c), false)
+
+/-- Depth: the largest number of parametrized operations on a path from an input wire to an
+output wire, computed per wire (`depthOut`), so it does not depend on where parameters are
+loaded. It is a property of the term and of its atom granularity: a layer-level atom
+(attention, layer norm, a selective-SSM update) counts one. -/
+def depth {ps ins outs : List Shape} (t : Arch ps ins outs) : ℕ :=
+  maxDepth (t.depthOut (List.replicate ins.length (0, false)))
+
+/-- Width: the largest number of scalars carried at once by the wires of any stage. The cell of
+a zero-step scan never runs and does not count. -/
 def width : {ps ins outs : List Shape} → Arch ps ins outs → ℕ
   | _, _, _, .atom (ins := ins) (outs := outs) _ => max (wireSize ins) (wireSize outs)
   | _, _, _, .id ws => wireSize ws
@@ -445,28 +472,32 @@ def width : {ps ins outs : List Shape} → Arch ps ins outs → ℕ
   | _, _, _, .par f g => width f + width g
   | _, _, _, .reparam _ f => width f
   | _, _, _, .scan (S := S) (x := x) (y := y) T cell =>
-      max (width cell) (max (wireSize (S ++ [.dim T x])) (wireSize (S ++ [.dim T y])))
+      max (if T = 0 then 0 else width cell)
+        (max (wireSize (S ++ [.dim T x])) (wireSize (S ++ [.dim T y])))
 
 /-- Composition does not add width. -/
 theorem width_seq {ps₁ ps₂ a b c : List Shape} (f : Arch ps₁ a b) (g : Arch ps₂ b c) :
     (seq f g).width = max f.width g.width := rfl
 
-/-- Sequential composition adds depth. -/
-theorem depth_seq {ps₁ ps₂ a b c : List Shape} (f : Arch ps₁ a b) (g : Arch ps₂ b c) :
-    (seq f g).depth = f.depth + g.depth := rfl
+/-- A stateless scan over `T > 0` steps (a map over the sequence) has the depth of its cell. -/
+theorem depth_scan_stateless {ps : List Shape} {x y : Shape} {T : ℕ} (hT : 0 < T)
+    (cell : Arch ps ([] ++ [x]) ([] ++ [y])) : (scan (S := []) T cell).depth = cell.depth := by
+  simp [depth, depthOut, Nat.pos_iff_ne_zero.mp hT, maxDepth]
 
-/-- `k` stacked copies have `k` times the depth of the block. -/
-theorem depth_stack {ps a : List Shape} (f : Arch ps a a) (k : ℕ) :
-    (stack f k).depth = k * f.depth := by
-  induction k with
-  | zero => simp [stack, depth]
-  | succ k ih =>
-    change f.depth + (stack f k).depth = _
-    rw [ih, Nat.succ_mul, Nat.add_comm]
+/-- A zero-step scan has depth zero: its cell never runs. -/
+theorem depth_scan_zero {ps S : List Shape} {x y : Shape} (cell : Arch ps (S ++ [x]) (S ++ [y])) :
+    (scan 0 cell).depth = 0 := by
+  have h0 : ∀ n, (List.replicate n ((0 : ℕ), false)).foldl (fun m w => max m w.1) 0 = 0 := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih => simpa [List.replicate_succ'] using ih
+  simp [depth, depthOut, maxDepth, List.take_replicate, h0]
 
-/-- A stateless scan (a map over the sequence) has the depth of its cell. -/
-theorem depth_scan_stateless {ps : List Shape} {x y : Shape} (T : ℕ)
-    (cell : Arch ps ([] ++ [x]) ([] ++ [y])) : (scan (S := []) T cell).depth = cell.depth := rfl
+/-- The cell of a zero-step scan does not contribute width. -/
+theorem width_scan_zero {ps S : List Shape} {x y : Shape} (cell : Arch ps (S ++ [x]) (S ++ [y])) :
+    (scan 0 cell).width = max (wireSize (S ++ [.dim 0 x])) (wireSize (S ++ [.dim 0 y])) := by
+  simp [width]
 
 /-! ## Liveness and subterms
 
@@ -485,7 +516,9 @@ def needIn : {ps ins outs : List Shape} → Arch ps ins outs → List Bool → L
   | _, _, _, .seq f g, N => needIn f (needIn g N)
   | _, _, _, .par (b := b) f g, N => needIn f (N.take b.length) ++ needIn g (N.drop b.length)
   | _, _, _, .reparam _ f, N => needIn f N
-  | _, _, _, .scan (S := S) (x := x) _ _, N => List.replicate (S ++ [x]).length (N.any (fun b => b))
+  | _, _, _, .scan (S := S) (x := x) T _, N =>
+      if T = 0 then N.take S.length ++ [false]
+      else List.replicate (S ++ [x]).length (N.any (fun b => b))
 
 /-- Some live subterm of `t` (possibly `t` itself), given the needed outputs `N`, satisfies `P`. -/
 def LiveAny (P : ∀ {ps ins outs : List Shape}, Arch ps ins outs → Prop) :
@@ -498,8 +531,36 @@ def LiveAny (P : ∀ {ps ins outs : List Shape}, Arch ps ins outs → Prop) :
   | _, _, _, .reparam r f, N => (N.any (fun b => b) = true ∧ P (.reparam r f)) ∨ LiveAny P f N
   | _, _, _, .scan (S := S) (y := y) T cell, N =>
       N.any (fun b => b) = true ∧
-        (P (.scan T cell) ∨ LiveAny P cell (List.replicate (S ++ [y]).length true))
+        (P (.scan T cell) ∨ (T ≠ 0 ∧ LiveAny P cell (List.replicate (S ++ [y]).length true)))
   | _, _, _, t, N => N.any (fun b => b) = true ∧ P t
+
+/-- The parameter slots needed to produce the output wires marked in `N` (one flag per slot). -/
+def needParam : {ps ins outs : List Shape} → Arch ps ins outs → List Bool → List Bool
+  | _, _, _, .atom (ps := ps) _, N => List.replicate ps.length (N.any (fun b => b))
+  | _, _, _, .id _, _ => []
+  | _, _, _, .copy _, _ => []
+  | _, _, _, .drop _, _ => []
+  | _, _, _, .swap _ _, _ => []
+  | _, _, _, .seq f g, N => needParam f (needIn g N) ++ needParam g N
+  | _, _, _, .par (b := b) f g, N =>
+      needParam f (N.take b.length) ++ needParam g (N.drop b.length)
+  | _, _, _, .reparam (ps := ps) r f, N =>
+      (List.range ps.length).map fun i =>
+        (r.sources.zip (needParam f N)).any fun p => p.2 && p.1 == i
+  | _, _, _, .scan (ps := ps) (S := S) (y := y) T cell, N =>
+      if T = 0 then List.replicate ps.length false
+      else if N.any (fun b => b) then needParam cell (List.replicate (S ++ [y]).length true)
+      else List.replicate ps.length false
+
+/-- Some live reparameterization of `t` (given the needed outputs `N`) reads one parameter tensor
+in two slots that live outputs both need. -/
+def TiedAt : {ps ins outs : List Shape} → Arch ps ins outs → List Bool → Prop
+  | _, _, _, .seq f g, N => TiedAt f (needIn g N) ∨ TiedAt g N
+  | _, _, _, .par (b := b) f g, N => TiedAt f (N.take b.length) ∨ TiedAt g (N.drop b.length)
+  | _, _, _, .reparam r f, N => r.SharesAt (needParam f N) ∨ TiedAt f N
+  | _, _, _, .scan (S := S) (y := y) T cell, N =>
+      T ≠ 0 ∧ N.any (fun b => b) = true ∧ TiedAt cell (List.replicate (S ++ [y]).length true)
+  | _, _, _, _, _ => False
 
 /-- Some live subterm of `t` satisfies `P` (all outputs of `t` are needed). -/
 def Live (P : ∀ {ps ins outs : List Shape}, Arch ps ins outs → Prop)

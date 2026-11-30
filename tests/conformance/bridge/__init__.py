@@ -8,6 +8,13 @@ distance bounds on planted synthetic families with exact enumerated distances.
 
 from .planted import PlantedFunction, SuiteCase, build_conformance_suite
 from .testers import (
+    make_symmetry_tester,
+    make_generator_vote_tester,
+    make_lipschitz_all_pairs_tester,
+    two_sample_statistic,
+    run_two_sample_tester,
+    two_sample_tail_bound,
+    zmod_blr_bound,
     LocalCheckTester,
     TesterOutcome,
     compute_orbits,
@@ -44,6 +51,13 @@ from .testers import (
 )
 
 __all__ = [
+    "make_symmetry_tester",
+    "make_generator_vote_tester",
+    "make_lipschitz_all_pairs_tester",
+    "two_sample_statistic",
+    "run_two_sample_tester",
+    "two_sample_tail_bound",
+    "zmod_blr_bound",
     "LocalCheckTester",
     "PlantedFunction",
     "SuiteCase",

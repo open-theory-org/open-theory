@@ -36,14 +36,21 @@ trees, k-NN, SVM, PCA, naive Bayes, linear and logistic regression) are not term
 **Inclusion versus parameterization.** `ArchitectureIs t model` says that every `f_θ` is the term
 `t` at some parameters (`model` maps *into* the family of `t`); it holds for `Θ = Empty` and for a
 constant model. `ArchitectureExactly t model` adds that every parameter of `t` is reached, so
-`θ ↦ f_θ` *is* the family of `t`. Statements that quantify over the whole family (approximation,
-T2; training, T3; lower bounds, T5) use `ArchitectureExactly`; upper bounds that hold for every
-network of the family may use `ArchitectureIs`. The named families below are exact.
+`θ ↦ f_θ` *is* the family of `t`. Statements that quantify over the whole family of predictors
+(approximation, T2; lower bounds, T5) use `ArchitectureExactly`; upper bounds that hold for every
+network of the family may use `ArchitectureIs`. A surjective decoding preserves the family of
+predictors but not the geometry of the parameter space: it can change smoothness, gradients and
+the effect of an optimizer update in `Θ`. So a training statement (T3) proved in the grammar's
+parameters transfers to `Θ` only under conditions on the decoding (for example a smooth
+bijection) and on the update rule; `ArchitectureExactly` alone does not give it. The named
+families below are exact.
 
 **Features are properties of the given term.** `DepthLE k t`, `WidthLE w t`, `HasResidual t`,
 `UsesAttention t`, `WeightTied t` and `Recurrent t` say that the architecture is the term `t`
-*and* `t` has the feature (read at live subterms, `Arch.Live`). They never ask whether some term
-has the feature, which would be vacuous.
+*and* `t` has the feature (read at live subterms, `Arch.Live`; weight tying among parameter
+slots needed by live outputs, `Arch.TiedAt`). They never ask whether some term has the feature,
+which would be vacuous. Depth is computed per wire (`Arch.depthOut`), so it does not depend on
+where parameters are loaded; the cell of a zero-step scan never runs and counts for nothing.
 
 | Primitive | Meaning |
 | --- | --- |
@@ -168,8 +175,9 @@ theorem architectureExactlyPack_self {ins outs : List Shape} (t : Arch ps ins ou
 
 /-! ### Features of the given term -/
 
-/-- The architecture is `t`, whose depth (parametrized atoms on the longest path, `Arch.depth`)
-is at most `k`. A property of the given term `t`. -/
+/-- The architecture is `t`, whose depth (the largest number of parametrized operations on a path
+from an input wire to an output wire, computed per wire by `Arch.depth`) is at most `k`. A
+property of the given term `t`. -/
 def DepthLE (k : ℕ) (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
   ArchitectureIs t model ∧ t.depth ≤ k
 
@@ -185,7 +193,8 @@ def HasResidual (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor
 def UsesAttention (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
   ArchitectureIs t model ∧ t.UsesAttention
 
-/-- The architecture is `t`, which has a live weight-sharing reparameterization. -/
+/-- The architecture is `t`, which reads one parameter tensor in two slots that live outputs both
+need. -/
 def WeightTied (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
   ArchitectureIs t model ∧ t.WeightTied
 
@@ -369,7 +378,8 @@ theorem GrammarMLP.widthLE {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tens
     (h : GrammarMLP d m o model) : WidthLE (max d (max m o)) (Zoo.mlp d m o) model :=
   ⟨h.architectureIs, (Zoo.mlp_width d m o).le⟩
 
-/-- The RNN over `T > 0` steps with a nonempty hidden state is recurrent. -/
+/-- The RNN over `T > 0` steps with a positive hidden size is recurrent (both guards are needed:
+a zero-step scan runs no cell, and a zero-size state carries nothing). -/
 theorem RNN.recurrent {T d h : ℕ} (hT : 0 < T) (hh : 0 < h)
     {model : Θ → TensorPack ℝ [[h], [T, d]] → TensorPack ℝ [[T, h]]} (hm : RNN T d h model) :
     Recurrent (Zoo.rnn T d h) model :=

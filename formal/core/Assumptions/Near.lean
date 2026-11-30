@@ -150,56 +150,68 @@ end Regions
 
 /-! ## Population distance: integral probability metric of a test class -/
 
-/-- A class of **bounded measurable** test functions. Boundedness and measurability make every
-test integrable against every finite measure (`TestClass.integrable`), so the integrals in
-`ipmDist` are genuine and never Bochner's junk value `0` of a non-integrable function. -/
+/-- A class of measurable test functions with a **uniform** bound `bound` on their absolute
+values. Measurability and boundedness make every test integrable against every finite measure
+(`TestClass.integrable`), and the uniform bound makes `ipmDist` finite between finite measures
+(`ipmDist_le`). -/
 structure TestClass (X : Type*) [MeasurableSpace X] where
   /-- The tests. -/
   tests : Set (X → ℝ)
+  /-- A bound on the absolute value of every test. -/
+  bound : ℝ
   measurable : ∀ t ∈ tests, Measurable t
-  bounded : ∀ t ∈ tests, ∃ C, ∀ x, |t x| ≤ C
+  bounded : ∀ t ∈ tests, ∀ x, |t x| ≤ bound
 
 namespace TestClass
 
-/-- A class of measurable tests with values in `[0, 1]`. -/
+/-- A class of measurable tests with values in `[0, 1]` (uniform bound `1`). -/
 def ofUnitInterval (𝒯 : Set (X → ℝ)) (hm : ∀ t ∈ 𝒯, Measurable t)
     (hb : ∀ t ∈ 𝒯, ∀ x, t x ∈ Set.Icc (0 : ℝ) 1) : TestClass X where
   tests := 𝒯
+  bound := 1
   measurable := hm
-  bounded t ht := ⟨1, fun x => abs_le.mpr ⟨by linarith [(hb t ht x).1], (hb t ht x).2⟩⟩
+  bounded t ht x := abs_le.mpr ⟨by linarith [(hb t ht x).1], (hb t ht x).2⟩
 
 @[simp] theorem ofUnitInterval_tests (𝒯 : Set (X → ℝ)) (hm) (hb) :
     (ofUnitInterval 𝒯 hm hb).tests = 𝒯 := rfl
 
+@[simp] theorem ofUnitInterval_bound (𝒯 : Set (X → ℝ)) (hm) (hb) :
+    (ofUnitInterval 𝒯 hm hb).bound = 1 := rfl
+
 /-- Every test is integrable against every finite measure. -/
 theorem integrable (𝒯 : TestClass X) {t : X → ℝ} (ht : t ∈ 𝒯.tests) (P : Measure X)
-    [IsFiniteMeasure P] : Integrable t P := by
-  obtain ⟨C, hC⟩ := 𝒯.bounded t ht
-  exact Integrable.of_bound (𝒯.measurable t ht).aestronglyMeasurable C
-    (Filter.Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hC x)
+    [IsFiniteMeasure P] : Integrable t P :=
+  Integrable.of_bound (𝒯.measurable t ht).aestronglyMeasurable 𝒯.bound
+    (Filter.Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact 𝒯.bounded t ht x)
 
 end TestClass
 
-/-- The integral probability metric of the test class `𝒯`:
-`⨆ t ∈ 𝒯, |∫ t dP - ∫ t dQ|`. It is meant for **finite** measures `P` and `Q` (the
-neighbourhoods `NearPopulation` require them); then every integral is a genuine integral of an
-integrable function (`TestClass.integrable`). Examples, by unfolding the definition (not
-formalized further here): for the indicators of the measurable sets and finite measures it is
-`sup_A |P A - Q A|`, the total-variation distance; for the `1`-Lipschitz functions bounded by
-`1` it is the bounded-Lipschitz (Dudley) metric; for a finite class it is what a finite battery
-of statistics can see. -/
-def ipmDist (𝒯 : TestClass X) (P Q : Measure X) : ℝ≥0∞ :=
+/-- The integral probability metric of the test class `𝒯` between two **finite** measures:
+`⨆ t ∈ 𝒯, |∫ t dP - ∫ t dQ|`. Finiteness is required by the signature, so every integral is the
+genuine integral of an integrable function (`TestClass.integrable`); infinite measures such as
+the counting measure on `ℕ` are rejected by type checking. It is at most
+`bound · (P univ + Q univ)` (`ipmDist_le`).
+
+Readings, by unfolding the definition (not formalized further here): for **probability**
+measures and the indicators of the measurable sets it is `sup_A |P A - Q A|`, the
+total-variation distance (for finite measures of unequal mass this supremum is not
+`½ ‖P - Q‖`); for a finite class it is what a finite battery of statistics can see. -/
+def ipmDist (𝒯 : TestClass X) (P Q : Measure X) [IsFiniteMeasure P] [IsFiniteMeasure Q] :
+    ℝ≥0∞ :=
   ⨆ t ∈ 𝒯.tests, ENNReal.ofReal |∫ x, t x ∂P - ∫ x, t x ∂Q|
 
-variable {𝒯 𝒯' : TestClass X} {Q R : Measure X}
+variable {𝒯 𝒯' : TestClass X}
 
-@[simp] theorem ipmDist_self (𝒯 : TestClass X) (P : Measure X) : ipmDist 𝒯 P P = 0 := by
+@[simp] theorem ipmDist_self (𝒯 : TestClass X) (P : Measure X) [IsFiniteMeasure P] :
+    ipmDist 𝒯 P P = 0 := by
   simp [ipmDist]
 
-theorem ipmDist_comm (𝒯 : TestClass X) (P Q : Measure X) : ipmDist 𝒯 P Q = ipmDist 𝒯 Q P := by
+theorem ipmDist_comm (𝒯 : TestClass X) (P Q : Measure X) [IsFiniteMeasure P]
+    [IsFiniteMeasure Q] : ipmDist 𝒯 P Q = ipmDist 𝒯 Q P := by
   simp only [ipmDist, abs_sub_comm]
 
-theorem ipmDist_triangle (𝒯 : TestClass X) (P Q R : Measure X) :
+theorem ipmDist_triangle (𝒯 : TestClass X) (P Q R : Measure X) [IsFiniteMeasure P]
+    [IsFiniteMeasure Q] [IsFiniteMeasure R] :
     ipmDist 𝒯 P R ≤ ipmDist 𝒯 P Q + ipmDist 𝒯 Q R := by
   refine iSup₂_le fun t ht => ?_
   calc ENNReal.ofReal |∫ x, t x ∂P - ∫ x, t x ∂R|
@@ -215,17 +227,32 @@ theorem ipmDist_triangle (𝒯 : TestClass X) (P Q R : Measure X) :
             ENNReal.ofReal |∫ x, t x ∂Q - ∫ x, t x ∂R|) t ht)
 
 /-- More tests separate more. -/
-theorem ipmDist_mono (h : 𝒯.tests ⊆ 𝒯'.tests) (P Q : Measure X) :
-    ipmDist 𝒯 P Q ≤ ipmDist 𝒯' P Q :=
+theorem ipmDist_mono (h : 𝒯.tests ⊆ 𝒯'.tests) (P Q : Measure X) [IsFiniteMeasure P]
+    [IsFiniteMeasure Q] : ipmDist 𝒯 P Q ≤ ipmDist 𝒯' P Q :=
   iSup₂_le fun t ht => le_iSup₂ (f := fun t (_ : t ∈ 𝒯'.tests) =>
     ENNReal.ofReal |∫ x, t x ∂P - ∫ x, t x ∂Q|) t (h ht)
 
 /-- Each test is controlled by the metric. -/
-theorem abs_integral_sub_le_ipmDist {t : X → ℝ} (ht : t ∈ 𝒯.tests) (P Q : Measure X) :
+theorem abs_integral_sub_le_ipmDist {t : X → ℝ} (ht : t ∈ 𝒯.tests) (P Q : Measure X)
+    [IsFiniteMeasure P] [IsFiniteMeasure Q] :
     ENNReal.ofReal |∫ x, t x ∂P - ∫ x, t x ∂Q| ≤ ipmDist 𝒯 P Q :=
   le_iSup₂ (f := fun t (_ : t ∈ 𝒯.tests) => ENNReal.ofReal |∫ x, t x ∂P - ∫ x, t x ∂Q|) t ht
 
-/-- Between finite measures the metric is finite: if every test is bounded by `C`, it is at most
+/-- The metric vanishes exactly when every test has the same integral under both measures. -/
+theorem ipmDist_eq_zero_iff (𝒯 : TestClass X) (P Q : Measure X) [IsFiniteMeasure P]
+    [IsFiniteMeasure Q] :
+    ipmDist 𝒯 P Q = 0 ↔ ∀ t ∈ 𝒯.tests, ∫ x, t x ∂P = ∫ x, t x ∂Q := by
+  simp only [ipmDist, ENNReal.iSup_eq_zero, ENNReal.ofReal_eq_zero, abs_nonpos_iff, sub_eq_zero]
+
+/-- If the constant test `1` is in the class, the metric sees the difference of total masses. In
+particular a finite measure and the zero measure are at positive distance unless the former is
+zero. -/
+theorem abs_real_univ_sub_le_ipmDist (h1 : (fun _ => (1 : ℝ)) ∈ 𝒯.tests) (P Q : Measure X)
+    [IsFiniteMeasure P] [IsFiniteMeasure Q] :
+    ENNReal.ofReal |P.real Set.univ - Q.real Set.univ| ≤ ipmDist 𝒯 P Q := by
+  simpa using abs_integral_sub_le_ipmDist h1 P Q
+
+/-- If every test is bounded by `C`, the metric between finite measures is at most
 `C (P univ + Q univ)`. -/
 theorem ipmDist_le_of_bound (𝒯 : TestClass X) {C : ℝ} (hC : ∀ t ∈ 𝒯.tests, ∀ x, |t x| ≤ C)
     (P Q : Measure X) [IsFiniteMeasure P] [IsFiniteMeasure Q] :
@@ -242,33 +269,44 @@ theorem ipmDist_le_of_bound (𝒯 : TestClass X) {C : ℝ} (hC : ∀ t ∈ 𝒯.
   calc |∫ x, t x ∂P - ∫ x, t x ∂Q| ≤ |∫ x, t x ∂P| + |∫ x, t x ∂Q| := abs_sub _ _
     _ ≤ C * (P.real Set.univ + Q.real Set.univ) := by linarith
 
+/-- Between finite measures the metric is at most `bound · (P univ + Q univ)` for the uniform
+bound of the class; in particular it is finite (`ipmDist_ne_top`) and at most `2 · bound`
+between probability measures. -/
+theorem ipmDist_le (𝒯 : TestClass X) (P Q : Measure X) [IsFiniteMeasure P]
+    [IsFiniteMeasure Q] :
+    ipmDist 𝒯 P Q ≤ ENNReal.ofReal (𝒯.bound * (P.real Set.univ + Q.real Set.univ)) :=
+  ipmDist_le_of_bound 𝒯 𝒯.bounded P Q
+
+theorem ipmDist_ne_top (𝒯 : TestClass X) (P Q : Measure X) [IsFiniteMeasure P]
+    [IsFiniteMeasure Q] : ipmDist 𝒯 P Q ≠ ⊤ :=
+  ne_top_of_le_ne_top ENNReal.ofReal_ne_top (ipmDist_le 𝒯 P Q)
+
 section Regions
 
 variable {O Θ U : Type*} [MeasurableSpace Y] [MeasurableSpace U] {n : ℕ}
 
 /-- The settings with a finite population within `ε` of some finite law of `𝔓`, as seen by the
-bounded measurable tests `𝒯`. Finiteness of both laws is part of the definition, so the metric
-compares genuine integrals. -/
+tests `𝒯`. Finiteness of both laws is part of the definition (and required by `ipmDist`). -/
 def NearPopulation (𝒯 : TestClass X) (ε : ℝ≥0∞) (𝔓 : Set (Measure X)) :
     Region X Y O Θ U n :=
-  {s | IsFiniteMeasure s.population ∧
-    ∃ Q ∈ 𝔓, IsFiniteMeasure Q ∧ ipmDist 𝒯 s.population Q ≤ ε}
+  {s | ∃ (_ : IsFiniteMeasure s.population) (Q : Measure X) (_ : IsFiniteMeasure Q),
+    Q ∈ 𝔓 ∧ ipmDist 𝒯 s.population Q ≤ ε}
 
 theorem NearPopulation.mono {𝔓 : Set (Measure X)} {ε ε' : ℝ≥0∞} (hε : ε ≤ ε') :
     (NearPopulation 𝒯 ε 𝔓 : Region X Y O Θ U n) ⊆ NearPopulation 𝒯 ε' 𝔓 :=
-  fun _ ⟨hP, Q, hQ, hQf, hd⟩ => ⟨hP, Q, hQ, hQf, hd.trans hε⟩
+  fun _ ⟨hP, Q, hQf, hQ, hd⟩ => ⟨hP, Q, hQf, hQ, hd.trans hε⟩
 
 /-- Fewer tests, larger neighbourhoods. -/
 theorem NearPopulation.anti_tests {𝔓 : Set (Measure X)} {ε : ℝ≥0∞}
     (h : 𝒯.tests ⊆ 𝒯'.tests) :
     (NearPopulation 𝒯' ε 𝔓 : Region X Y O Θ U n) ⊆ NearPopulation 𝒯 ε 𝔓 :=
-  fun _ ⟨hP, Q, hQ, hQf, hd⟩ => ⟨hP, Q, hQ, hQf, (ipmDist_mono h _ _).trans hd⟩
+  fun _ ⟨hP, Q, hQf, hQ, hd⟩ => ⟨hP, Q, hQf, hQ, (ipmDist_mono h _ _).trans hd⟩
 
 /-- Every setting whose population is a finite law of `𝔓` is in each neighbourhood of `𝔓`. -/
 theorem subset_nearPopulation {𝔓 : Set (Measure X)} (ε : ℝ≥0∞) :
     {s : Setting X Y O Θ U n | s.population ∈ 𝔓 ∧ IsFiniteMeasure s.population} ⊆
       NearPopulation 𝒯 ε 𝔓 :=
-  fun s hs => ⟨hs.2, s.population, hs.1, hs.2, by simp⟩
+  fun s hs => ⟨hs.2, s.population, hs.2, hs.1, by simp⟩
 
 end Regions
 

@@ -387,7 +387,8 @@ theorem isStoppingTime_firstHit (A : Set (X × Y)) (hA : MeasurableSet A) (N : �
   exact hA.preimage ((measurable_pi_apply j).comp (comap_measurable (Finset.range k).restrict))
 
 /-- A random-size dataset formed by retaining the first `τ ω` examples of a stream.
-A measurable random index can depend on the whole stream. -/
+Any index, possibly depending on the whole stream (measurability is needed only for
+`sizeLaw_ofRandomIndex`). -/
 def ofRandomIndex (τ : (ℕ → X × Y) → ℕ) (S : StreamSampling X Y) :
     RandomSizeSampling X Y :=
   S.map fun ω => ⟨τ ω, fun i : Fin (τ ω) => ω i.1⟩
