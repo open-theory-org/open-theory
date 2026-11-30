@@ -1,0 +1,25 @@
+# What decides whether a proof counts needs a maintainer's review. Pull request workflows run the
+# pull request's own copy of .github/ and of the checks, so without this a pull request could
+# replace a check with `exit 0`. Takes effect with "Require review from Code Owners" in the branch
+# protection of main.
+
+/.github/                      @matthieu-perso
+/verifier/                     @matthieu-perso
+/tests/                        @matthieu-perso
+/interfaces/                   @matthieu-perso
+/blueprint/*.py                @matthieu-perso
+/catalog/                      @matthieu-perso
+/specs/protocols/              @matthieu-perso
+/formal/vendors/               @matthieu-perso
+/lakefile.lean                 @matthieu-perso
+/lake-manifest.json            @matthieu-perso
+/lean-toolchain                @matthieu-perso
+/AGENTS.md                     @matthieu-perso
+/lakefile.toml                 @matthieu-perso
+/blueprint/**/*.py             @matthieu-perso
+/blueprint/src/web.tex         @matthieu-perso
+/blueprint/src/print.tex       @matthieu-perso
+/blueprint/src/macros/         @matthieu-perso
+/blueprint/src/latexmkrc       @matthieu-perso
+/blueprint/src/plastex.cfg     @matthieu-perso
+/blueprint/src/blueprint.sty   @matthieu-perso

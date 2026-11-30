@@ -171,10 +171,11 @@ def _kernel_check(text: str, decl: Decl, timeout: float) -> dict:
         res = run(["lake", "env", "lean", str(path)], timeout)
     diags = _diagnostics(AXIOMS.sub("", res.output), str(path))
     errors = [d for d in diags if d["severity"] == "error"]
-    reports = list(AXIOMS.finditer(res.output))
+    # Exactly one report, and for the target: anything else means the output was tampered with.
+    reports = [r for r in AXIOMS.finditer(res.output) if r["name"] == decl.name]
     axioms = None
-    if reports:
-        axioms = [a.strip() for a in (reports[-1]["list"] or "").replace("\n", " ").split(",") if a.strip()]
+    if len(reports) == 1:
+        axioms = [a.strip() for a in (reports[0]["list"] or "").replace("\n", " ").split(",") if a.strip()]
     disallowed = sorted(set(axioms or []) - ALLOWED_AXIOMS)
     result = {"ok": res.ok and not errors and axioms is not None and not disallowed,
               "target": decl.name, "file": _rel(decl.path), "seconds": round(res.seconds, 1),

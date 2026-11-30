@@ -21,6 +21,7 @@ Layout: [docs/architecture/repository.md](docs/architecture/repository.md).
 - Do not mark stubs, `True` fillers, or trivial `use` proofs as verified.
 - Never edit an existing statement to make it provable: only the text after `:=` may change. `tests/regression/check_statement_lock.py` fails the PR otherwise; a maintainer's `statement-change` label is the only exception.
 - Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`, and `sorryAx` on open targets.
+- Every credited proof (a `\leanok` proof, a `verified` catalog entry) is judged in CI by `lake comparator` against the base: same statement, only the three axioms above, accepted by the kernel after a replay, built in a sandbox ([verifier/backends/formal/comparator/](verifier/backends/formal/comparator/README.md)). A new statement lands first, with `sorry`; its proof comes in a later pull request.
 - A method is `verified` only with a Lean specification, a kernel-checked correctness theorem and a conformance test. Floating-point implementations are at most `specified`. Code in `open-theory-research` is experimental (`python3 tests/regression/check_catalog.py`).
 
 ## Commands
@@ -37,4 +38,6 @@ python3 blueprint/export_blueprint.py blueprint/blueprint.json
 python3 tests/conformance/heldout_verify.py   # ot verify conformance (needs ../open-theory-methods)
 python3 tests/conformance/bridge/run.py       # bridge testers on planted structure
 uv run --python 3.12 --no-project python tools/atlas/generate.py   # regenerate Mathlib/TorchLean coverage (after a bump)
+python3 verifier/backends/formal/comparator/claims.py --base . --head . --out /tmp/claims  # what CI's lake comparator judges
+python3 tests/conformance/comparator_conformance.py --no-sandbox   # comparator conformance (sandboxed in CI; locally only on your own code)
 ```

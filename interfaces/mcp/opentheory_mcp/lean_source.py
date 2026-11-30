@@ -24,7 +24,8 @@ SCOPE = re.compile(
 CONTINUATION = re.compile(r"(?:by|:=|\||where|deriving|termination_by|decreasing_by)\b")
 TRAILER = re.compile(r"^[ \t]*(?:where|termination_by|decreasing_by)\b", re.MULTILINE)
 
-INCOMPLETE = re.compile(r"\b(sorry|admit)\b")
+# Not a finished proof: a hole, or a tactic that trusts the compiler through an extra axiom.
+INCOMPLETE = re.compile(r"\b(sorry|sorryAx|admit|native_decide|ofReduceBool|ofReduceNat)\b|\bdecide\s*\+\s*native\b")
 # A proof is one term or `by` block; anything that opens a new command could change the file
 # around the target, so it is refused rather than spliced in.
 COMMAND = re.compile(
@@ -34,6 +35,11 @@ COMMAND = re.compile(
     r"prefix|postfix|macro|macro_rules|syntax|elab|elab_rules|initialize)\b)",
     re.MULTILINE,
 )
+# Metaprogramming never belongs in a proof, wherever it appears (`set_option … in elab …` puts it
+# mid-line), and neither does switching off a kernel check.
+META = re.compile(
+    r"\b(?:macro|macro_rules|syntax|elab|elab_rules|initialize|builtin_initialize|run_cmd|run_elab|"
+    r"run_meta|declare_syntax_cat|add_decl_doc|axiom)\b|\bdebug\.\w+")
 OPEN, CLOSE = "([{⟨⦃", ")]}⟩⦄"
 SPECIAL = re.compile(r"--|/-|\"|'")
 CHAR = re.compile(r"'(?:\\.|[^\\'\n])'")
@@ -188,6 +194,8 @@ def splice_proof(text: str, decl: Decl, proof: str) -> str:
     masked = mask(proof)
     if m := INCOMPLETE.search(masked):
         raise SpliceError(f"the proof uses `{m.group(1)}`")
+    if m := META.search(masked):
+        raise SpliceError(f"the proof may not use `{m.group(0)}`")
     if m := COMMAND.search(masked):
         raise SpliceError("the proof must be a single term or `by` block; "
                           f"it starts a new command: {proof[m.start():].splitlines()[0].strip()!r}")

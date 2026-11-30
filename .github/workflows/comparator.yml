@@ -1,0 +1,218 @@
+name: Comparator
+
+# Every credited proof is judged by `lake comparator` (Lean 4.35): the statement is the one on the
+# base, the proof uses only propext, Quot.sound and Classical.choice, and the kernel accepts it.
+# Code of the change is only ever built and exported inside comparator's bubblewrap sandbox.
+#
+# Trust: the scripts that decide what is judged (claims.py, prepare.py, export_challenge.py,
+# setup_sandbox.sh) run from a checkout of the base commit; the change is read as data. (Only on
+# the pull request that introduces them, when the base has none, do the change's own scripts run.) The job
+# `conformance` alone runs the change's own scripts: it tests them, it decides nothing. This file
+# itself comes from the change, so a maintainer must review changes to it: .github/CODEOWNERS, and
+# branch protection on main requiring code-owner review, dismissal of stale approvals, up-to-date
+# branches and the single check `Comparator gate`. No actions/cache anywhere: a pull request run can
+# write a cache entry that a later run would restore. Design: docs/proposals/comparator.md.
+
+on:
+  pull_request:
+    # `edited` covers a change of base branch: the change is judged again against the new base.
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comparator-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  COMPARATOR: verifier/backends/formal/comparator
+  # The base: the base branch's commit the merge was made against, or the pushed commit.
+  BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+  # The change: for a pull request, GitHub's merge commit (what main becomes), else the pushed commit.
+  HEAD_SHA: ${{ github.sha }}
+  ELAN_INIT: https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh
+
+jobs:
+  conformance:
+    name: Comparator conformance (sandboxed)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Sandbox
+        run: $COMPARATOR/setup_sandbox.sh
+      - name: Install elan
+        run: |
+          curl -sSf "$ELAN_INIT" | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Honest accepted, cheats rejected, sandbox holds
+        run: python3 tests/conformance/comparator_conformance.py
+
+  claims:
+    name: Claims and metadata lock
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the base (trusted)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE_SHA }}
+          path: trusted
+          persist-credentials: false
+      - name: Checkout the change (data)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          path: head
+          fetch-depth: 2
+          persist-credentials: false
+      - name: The change is merged onto this base
+        if: github.event_name == 'pull_request'
+        run: test "$(git -C head rev-parse HEAD^1)" = "$BASE_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Scripts of the base
+        # Bootstrap: only while the base predates comparator (the pull request that introduces it)
+        # do the change's own scripts run. Once comparator is on the base, they never do.
+        run: |
+          if [ -f trusted/$COMPARATOR/claims.py ]; then src=trusted; else
+            echo "::warning::the base has no comparator scripts: bootstrapping from the change"; src=head; fi
+          mkdir -p scripts && cp -R "$src/$COMPARATOR/." scripts/
+          echo "SCRIPTS_FROM=$src" >> "$GITHUB_ENV"
+      - name: Extract claims, lock metadata
+        run: python3 $SCRIPTS_FROM/$COMPARATOR/claims.py --base trusted --head head --out claims
+      - uses: actions/upload-artifact@v4
+        with:
+          name: claims
+          path: claims/
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scripts
+          path: scripts/
+          retention-days: 3
+
+  challenge:
+    name: Challenge export (base)
+    needs: claims
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.0
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+      - name: Checkout the base (trusted)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE_SHA }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: claims
+          path: ${{ runner.temp }}/claims
+      - uses: actions/download-artifact@v4
+        with:
+          name: scripts
+          path: ${{ runner.temp }}/scripts
+      - name: Install elan
+        run: |
+          curl -sSf "$ELAN_INIT" | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the claimed theorems of the base
+        run: |
+          python3 "$RUNNER_TEMP/scripts/prepare.py" --trusted . --project . --root "$RUNNER_TEMP/claims/BaseRoot.lean"
+          lake exe cache get
+          lake build ComparatorRoot
+      - name: Export
+        run: python3 "$RUNNER_TEMP/scripts/export_challenge.py" --names "$RUNNER_TEMP/claims/names.txt" --out "$RUNNER_TEMP/challenge.ndjson"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: challenge
+          path: ${{ runner.temp }}/challenge.ndjson
+          retention-days: 1
+
+  judge:
+    name: Comparator (credited proofs)
+    needs: [claims, challenge]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.0
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+      - name: Checkout the base (trusted)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE_SHA }}
+          path: trusted
+          persist-credentials: false
+      - name: Checkout the change (judged)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          path: solution
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: claims
+          path: ${{ runner.temp }}/claims
+      - uses: actions/download-artifact@v4
+        with:
+          name: challenge
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: scripts
+          path: ${{ runner.temp }}/scripts
+      - name: Sandbox
+        run: bash "$RUNNER_TEMP/scripts/setup_sandbox.sh"
+      - name: Install elan
+        run: |
+          curl -sSf "$ELAN_INIT" | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Dependencies, fetched in the trusted checkout
+        working-directory: trusted
+        run: lake exe cache get
+      - name: Base toolchain and dependencies in the change, generated root
+        run: |
+          python3 "$RUNNER_TEMP/scripts/prepare.py" --trusted trusted --project solution --root "$RUNNER_TEMP/claims/HeadRoot.lean"
+          mkdir -p solution/.lake
+          cp -a trusted/.lake/packages solution/.lake/packages
+      - name: Judge
+        working-directory: solution
+        run: |
+          lake comparator --config="$RUNNER_TEMP/claims/comparator.json" \
+            --challenge-from-export="$RUNNER_TEMP/challenge.ndjson" \
+            ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && '--paranoid' || '' }}
+
+  gate:
+    # The one check to require in branch protection: a skipped job counts as passed there, so this
+    # job runs always and fails unless every job above succeeded.
+    name: Comparator gate
+    if: always()
+    needs: [conformance, claims, challenge, judge]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
