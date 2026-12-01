@@ -11,8 +11,8 @@ Pipeline (docs: atlas/README.md, section "Generated primitives"):
    built TorchLean modules) and finds every case of the generators `IsHom` (bundled maps),
    `Respects` (setoids), named laws and kernels (`Mathlib.Probability`), unbundled predicates on a
    map, a measure or a kernel (`Monotone`, `Continuous`, `IsProbabilityMeasure`, …) and TorchLean's
-   operators, activations, optimizer updates and neural-network layers. For each it prints a Lean
-   declaration and elaborates it from the printed text. Inclusions: every pair of bundled-map types
+   operators, activations, optimizer updates, neural-network layers and losses. For each it prints a
+   Lean declaration and elaborates it from the printed text. Inclusions: every pair of bundled-map types
    (`Is<F> f → Is<G> f`), every Mathlib lemma or instance `P x → Q x` between predicates, and
    every Mathlib lemma `Q ⇑φ` for a bundled map (`Is<F> f → Sat<Q> f`). Output: tools/atlas/enumeration.json (committed: the generated files are
    a function of it, which check_atlas.py verifies).
@@ -57,7 +57,9 @@ TORCHLEAN = ["NN.IR.Graph", "NN.Spec.Layers.Activation", "NN.Runtime.Optim.Optim
              "NN.Spec.Layers.Gru", "NN.Spec.Layers.Linear", "NN.Spec.Layers.Lstm",
              "NN.Spec.Layers.Normalization.BatchNorm", "NN.Spec.Layers.Normalization.Core",
              "NN.Spec.Layers.Pooling.Spatial", "NN.Spec.Layers.PositionalEncoding",
-             "NN.Spec.Layers.RealFFT", "NN.Spec.Layers.Rnn", "NN.Spec.Layers.SelectiveScan"]
+             "NN.Spec.Layers.RealFFT", "NN.Spec.Layers.Rnn", "NN.Spec.Layers.SelectiveScan",
+             # the losses (`torch-loss`, objective axis)
+             "NN.Spec.Layers.Loss"]
 
 # source -> (axis, Lean folder, generator card it specializes, short description)
 SOURCES = {
@@ -71,6 +73,7 @@ SOURCES = {
     "torch-optimizer": ("algorithm", "TorchOptimizer", None, "TorchLean optimizer updates"),
     "torch-layer": ("architecture", "TorchLayer", None,
                     "TorchLean neural-network layers (`NN.Spec.Layers`)"),
+    "torch-loss": ("objective", "TorchLoss", None, "TorchLean losses (`NN.Spec.Layers.Loss`)"),
     "predicate": ("task", "Predicate", None,
                   "predicates on maps (`Prop`-valued definitions whose last argument is a map)"),
     "measure-predicate": ("population", "MeasurePredicate", None,

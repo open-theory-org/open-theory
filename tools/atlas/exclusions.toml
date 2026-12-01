@@ -76,3 +76,13 @@ source = "predicate"
 key = "BoxIntegral.IntegrationParams.MemBaseSet"
 why = """Same as `IsSubordinate`: the map takes values in `Set.Ioi (0 : ℝ)`, and the printed numeral
 elaborates in ℕ in every printing variant."""
+
+[[rule]]
+source = "torch-layer"
+reason = "^building block of "
+why = """TorchLean's own building blocks of a layer it defines: the core and the bias broadcast of a
+convolution, the max and shifted exponentials of a numerically stable softmax, the head split and
+merge of multi-head attention, the pair rotation of RoPE, the shared normalization step, the
+associative combine of a selective scan, PyTorch parameter remaps. Each is listed with a layer
+that uses it in `layerBuildingBlocks` (tools/atlas/Enumerate.lean); that layer is generated, so
+the atlas shows layers rather than their implementation steps."""

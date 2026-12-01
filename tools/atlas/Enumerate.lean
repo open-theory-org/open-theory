@@ -22,7 +22,10 @@ generators of the assumption space (docs/atlas.md):
   `def Is<kernel> … (κ : Kernel α β) : Prop := κ = kernel …`.
 * `torchlean`: the constructors of TorchLean's operator, activation and optimizer types, and
   TorchLean's neural-network layers: every public definition of a `NN.Spec.Layers` module (losses
-  excluded) that maps data over the scalar type to data over the scalar type (`torch-layer`).
+  excluded) that maps data over the scalar type to data over the scalar type (`torch-layer`;
+  TorchLean's own building blocks of a layer, `layerBuildingBlocks`, are skipped), and its losses:
+  every definition of `NN.Spec.Layers.Loss` that maps a prediction and a target to the scalar
+  type (`torch-loss`, objective axis).
 
 Each candidate declaration is printed with the delaborator and then **elaborated from its text**
 in the loaded environment (four printing variants, from notation to fully explicit, until one
@@ -436,6 +439,42 @@ def isLayerCandidate (env : Environment) (n : Name) : Bool :=
     !(["backward", "jvp", "vjp", "deriv", "grad", "linearization", "intermediate"].any
       fun b => (s.splitOn b).length > 1)
 
+/-- TorchLean's own building blocks of a layer, each with a layer that uses it: the core and the
+bias broadcast of a convolution, the max and shifted exponentials of a numerically stable
+softmax, the head split and merge of multi-head attention, the pair rotation of RoPE, the shared
+normalization step, the associative combine of a selective scan, PyTorch parameter remaps. They
+are skipped (`building block of <layer>`, a rule of `tools/atlas/exclusions.toml`): the layer is
+generated, so the atlas shows layers, not their implementation steps. -/
+def layerBuildingBlocks : List (Name × Name) := [
+  (`Activation.maxVecSpec, `Activation.softmaxSpec),
+  (`Activation.maxShiftedExpVecSpec, `Activation.softmaxSpec),
+  (`Activation.softmaxVecSpec, `Activation.softmaxSpec),
+  (`Activation.logSoftmaxVecSpec, `Activation.logSoftmaxSpec),
+  (`Spec.splitHeadsSpec, `Spec.MultiHeadAttention.forward),
+  (`Spec.combineHeadsSpec, `Spec.MultiHeadAttention.forward),
+  (`Spec.hardMaskedMax?, `Spec.hardMaskedSoftmaxSpec),
+  (`Spec.hardMaskedSoftmaxVecSpec, `Spec.hardMaskedSoftmaxSpec),
+  (`Spec.convCoreSpec, `Spec.convSpec),
+  (`Spec.convBiasBroadcastSpec, `Spec.convSpec),
+  (`Spec.convBiasBroadcastDilatedSpec, `Spec.groupedConvSpec),
+  (`Spec.groupedConvCoreSpec, `Spec.groupedConvSpec),
+  (`Spec.groupedConvPackedCoreSpec, `Spec.groupedConvPackedSpec),
+  (`Spec.groupedConvDenseWeights, `Spec.groupedConvSpec),
+  (`Spec.broadcastChannel, `Spec.batchNorm),
+  (`Spec.normalizeCore, `Spec.layerNorm),
+  (`Spec.ropeRotatePairsSpec, `Spec.ropeApplySpec),
+  (`Spec.GRUResetAfterSpec.ofPyTorch, `Spec.gruResetAfterCellSpec),
+  (`Spec.DiagonalTransition.compose, `Spec.runDiagonalTransitions),
+  (`Spec.ScalarAffineTransition.compose, `Spec.scalarAffineScan)]
+
+/-- A candidate loss of TorchLean: a public definition of `NN.Spec.Layers.Loss` that is not a
+derivative or a backward pass (`isLossType` checks its type). -/
+def isLossCandidate (env : Environment) (n : Name) : Bool :=
+  let s := n.toString.toLower
+  moduleOf env n == "NN.Spec.Layers.Loss" && isPublicDecl n && !env.isProjectionFn n &&
+    !(n.components.any (· == `Internal)) &&
+    !(["backward", "jvp", "vjp", "deriv", "grad"].any fun b => (s.splitOn b).length > 1)
+
 def torchCandidates (env : Environment) : Array Cand := Id.run do
   let mut out := #[]
   if let some (.inductInfo v) := env.find? `NN.IR.OpKind then
@@ -453,6 +492,8 @@ def torchCandidates (env : Environment) : Array Cand := Id.run do
   for (n, ci) in env.constants.map₁.toList do
     if ci.isDefinition && isLayerCandidate env n then
       out := out.push { source := "torch-layer", key := n }
+    if ci.isDefinition && isLossCandidate env n then
+      out := out.push { source := "torch-loss", key := n }
   return out
 
 /-- Data over a scalar type: a type whose head is applied to one of the `scalars` first (a
@@ -476,6 +517,20 @@ def isLayerType (ty : Expr) : MetaM Bool :=
       if d.type.isType then scalars := scalars.push x
       if d.binderInfo == .default && isDataType scalars d.type then hasInput := true
     return hasInput && isDataType scalars body
+
+/-- A loss maps a prediction and a target to the scalar type: the result is a scalar type variable
+of the declaration and at least two explicit arguments are data over it or the scalar itself. -/
+def isLossType (ty : Expr) : MetaM Bool :=
+  forallTelescope ty fun xs body => do
+    let mut scalars := #[]
+    let mut inputs := 0
+    for x in xs do
+      let d ← x.fvarId!.getDecl
+      if d.type.isType then scalars := scalars.push x
+      let t := d.type.consumeTypeAnnotations
+      if d.binderInfo == .default && (isDataType scalars t || scalars.contains t) then
+        inputs := inputs + 1
+    return inputs ≥ 2 && scalars.contains body.consumeTypeAnnotations
 
 /-- `Spec.MultiHeadAttention.forward` ↦ `MultiHeadAttentionForward`, `Activation.leakyReluSpec` ↦
 `LeakyRelu`: the name without TorchLean's `Spec`/`Activation` namespaces and `Spec` suffix. -/
@@ -547,6 +602,10 @@ def prepareTorch (env : Environment) (c : Cand) (name : Name) : MetaM Cand := do
     let some ci := env.find? c.key | return { c with status := "failed", reason := "missing" }
     unless ← isLayerType ci.type do return { c with status := "failed", reason := "not a layer" }
     prepareFixed env c name c.key none "f" "The layer" (strip := true) (bare := true)
+  | "torch-loss" =>
+    let some ci := env.find? c.key | return { c with status := "failed", reason := "missing" }
+    unless ← isLossType ci.type do return { c with status := "failed", reason := "not a loss" }
+    prepareFixed env c name c.key none "loss" "The loss" (strip := true) (bare := true)
   | _ => prepareFixed env c name c.key none "u" "The update map"
 
 /-! ### Unbundled predicates on a function, a measure or a kernel -/
@@ -881,7 +940,7 @@ unsafe def main (args : List String) : IO UInt32 := do
     (a.key.toString < b.key.toString || (a.key == b.key && a.inst.toString < b.inst.toString)))
   if let some lim := (← IO.getEnv "ATLAS_LIMIT").bind String.toNat? then
     let srcs := ["hom", "quotient", "law", "kernel", "torch-op", "torch-activation",
-      "torch-optimizer", "torch-layer", "predicate", "measure-predicate", "kernel-predicate"]
+      "torch-optimizer", "torch-layer", "torch-loss", "predicate", "measure-predicate", "kernel-predicate"]
     cands := srcs.foldl (fun acc s => acc ++ ((cands.filter (·.source == s)).extract 0 lim)) #[]
   IO.eprintln s!"[atlas] {cands.size} candidates"
   -- 2. name and print
@@ -899,6 +958,7 @@ unsafe def main (args : List String) : IO UInt32 := do
       | "torch-op" => genNs ++ `Architecture ++ Name.mkSimple ("UsesOp" ++ capitalize c.key.getString!)
       | "torch-activation" => genNs ++ `Architecture ++ Name.mkSimple ("IsActivation" ++ capitalize c.key.getString!)
       | "torch-layer" => genNs ++ `Architecture ++ Name.mkSimple ("IsLayer" ++ layerCamel c.key)
+      | "torch-loss" => genNs ++ `Objective ++ Name.mkSimple ("IsLoss" ++ layerCamel c.key)
       | "torch-optimizer" => genNs ++ `Algorithm ++ Name.mkSimple ("Is" ++ camel c.key)
       | "predicate" | "kernel-predicate" => genNs ++ `Task ++ Name.mkSimple ("Sat" ++ camel c.key)
       | "measure-predicate" => genNs ++ `Population ++ Name.mkSimple ("Sat" ++ camel c.key)
@@ -909,6 +969,12 @@ unsafe def main (args : List String) : IO UInt32 := do
     if Linter.isDeprecated env0 c.key || (!c.inst.isAnonymous && Linter.isDeprecated env0 c.inst) then
       prepared := prepared.push #[{ c with status := "skipped", reason := "deprecated" }]
       continue
+    -- a building block of a TorchLean layer is skipped: the layer is generated (exclusion rule)
+    if c.source == "torch-layer" then
+      if let some (_, layer) := layerBuildingBlocks.find? (·.1 == c.key) then
+        let reason := s!"building block of {layer}"
+        prepared := prepared.push #[{ c with status := "skipped", reason }]
+        continue
     let mut variants := #[]
     for variant in [0, 1, 2, 3] do
       let c' ← try
@@ -923,9 +989,10 @@ unsafe def main (args : List String) : IO UInt32 := do
         { c' with status := "failed", reason := "inaccessible or metavariable in printed term" } else c'
       variants := variants.push { c' with variant }
     -- an alias without a `FunLike`/`EquivLike` instance is not a bundled-map type, and a
-    -- definition that does not map data to data is not a layer: not a case
+    -- definition that does not map data to data (to the scalar type) is not a layer (a loss):
+    -- not a case
     unless variants.all (fun v => v.reason == "no FunLike or EquivLike instance" ||
-        v.reason == "not a layer") do
+        v.reason == "not a layer" || v.reason == "not a loss") do
       prepared := prepared.push variants
   -- 3. elaborate the printed text
   let mut env := env0
