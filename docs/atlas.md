@@ -25,6 +25,11 @@ reimplement the closure, modality and access rules. The blueprint's chapters bel
 parts too: [atlas/chapters.toml](../atlas/chapters.toml) assigns each `\chapter` of the blueprint to
 one part, and `atlas.json` (`chapters`) carries the assignment.
 
+The [deep-learning research programme](../atlas/programme/README.md) adds parameterized
+[assumption profiles](../atlas/programme/assumptions.md) and
+[theorem targets](../atlas/programme/theorems.md) over combinations of assumptions.
+It records precise propositions before they enter the Lean proof workflow.
+
 ## 1. The frame
 
 | Object | What it is | In Lean |
