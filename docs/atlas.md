@@ -194,6 +194,7 @@ real tasks are at best *near* a region. The bridge makes "near" precise and chec
 | tester | `m` draws estimate the rejection rate: accept ⇒ `Near (c (τ + t)) R`, except with probability `exp (-2 m t²)` (optionally `against` an alternative) | `Bridge.locate` |
 | transfer | a guarantee on `R` holds on `Near ε R` at a stated price in `ε`; along the architecture axis, a guarantee for a model holds for an edited model (heads ablated, a circuit changed) at a stated price in the edit | `Bridge.Transfer`, `AttentionAblation` |
 | limit | no test under its `access` model can locate `R` (optionally `against` an alternative, with `downward` propagation to subregions) | `Bridge.Limits` |
+| certificate | a guarantee about one saved artifact (a trained network, a committed pool), an instance of a theorem or a spec claim with numbers the kernel checks, under stated assumptions (`atlas/certificates/`) | `CertifiedDigits.*` |
 
 **Access model (`access` field).** Testability depends on how the task is accessed:
 

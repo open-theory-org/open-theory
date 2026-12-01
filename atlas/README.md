@@ -70,6 +70,25 @@ reference with relation `poses`. Open theorems never count as coverage or fill a
 of map II.2 they are listed under `questions`, and on the gaps of map IV they are listed as asked.
 Gaps count only established theorems (`proved`, `sorry`, `published`).
 
+## certificates/&lt;id&gt;.md: a guarantee about one saved artifact
+
+```toml
+id = "digits-binomial-mlp"
+theorem = "binomial-test-set"   # the theorem card it instantiates (or spec = "<claim id>")
+claim = "the saved network's population zero-one error is at most 303/5000 with probability ≥ 95%"
+artifact = "formal/certificates/CertifiedDigits/BinomialMLPDigits.lean"   # must exist
+assumes = ["the 397 held-out rows are an IID sample of the deployment law"]   # unchecked assumptions
+status = "proved"                # proved | sorry: the kernel checks the numbers
+lean = ["OpenTheory.BinomialMLPDigits.heldout_testSet_certificate"]
+blueprint = "lem:binomial_mlp_certificate"   # optional
+references = []
+```
+
+A theorem holds on a region of problems; a certificate is one instance of it with numbers, about one
+trained network or committed pool, checked after the fact. Certificates are listed in map III.4 and
+`atlas.json` (`certificates`), and reach the blueprint entries of their Lean names. Spec claims
+(`specs/claims/`) reach the entries of their `lean` and `sound` names the same way.
+
 ## gaps.toml: gaps that are not questions
 
 Each gap of map IV (`atlas.json` `gaps`: empty pairs, instances × pairs, unmatched bounds, blueprint
