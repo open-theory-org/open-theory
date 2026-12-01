@@ -99,7 +99,7 @@
   "thm:grammar-seq2seq": {"part": ["primitive:seq2seq"], "used": []},
   "thm:grammar-vae": {"part": ["primitive:vae"], "used": []},
   "thm:grammar-selective-mamba": {"part": ["primitive:selective-mamba"], "used": []},
-  "def:grammar-analytic-properties": {"part": ["primitive:piecewise-affine", "primitive:positively-homogeneous"], "used": []},
+  "def:grammar-analytic-properties": {"part": [], "used": ["primitive:architecture-exactly", "primitive:equivariant-model", "primitive:grammar-mlp", "primitive:model-is-hom", "primitive:residual-mlp", "primitive:rnn", "primitive:torch-mlp"]},
   "thm:relu-mlp-piecewise-affine": {"part": [], "used": ["primitive:architecture-exactly", "primitive:equivariant-model", "primitive:grammar-mlp", "primitive:model-is-hom", "primitive:residual-mlp", "primitive:rnn"]},
   "thm:relu-mlp-pos-hom": {"part": ["primitive:torch-mlp"], "used": []},
   "def:bridge-near": {"part": ["bridge:bridge-task-distance"], "used": []},
