@@ -57,6 +57,16 @@ class Statements(unittest.TestCase):
                 "formal/core/B.lean": "namespace OpenTheory\n\ndef double (n : ℕ) : ℕ := 2 * n\n\nend OpenTheory\n"}
         self.assertEqual(lock.changed_statements(lock.statements({"formal/core/A.lean": BASE}), lock.statements(head)), [])
 
+    def test_generated_primitives_follow_mathlib(self):
+        gen = "formal/core/Assumptions/Generated/Hom/Algebra.lean"
+        base = {"formal/core/A.lean": BASE, gen: "namespace G\n\ndef IsOld (f : ℕ → ℕ) : Prop := True\n\nend G\n"}
+        head = {"formal/core/A.lean": BASE, gen: "namespace G\n\ndef IsNew (f : ℕ → ℕ) : Prop := True\n\nend G\n"}
+        self.assertEqual(lock.changed_statements(lock.statements(base), lock.statements(head)), [])
+        # The exemption is only for the generated folder: the same change elsewhere is caught.
+        moved = {k.replace("Assumptions/Generated/Hom/Algebra", "Theory/X"): v for k, v in base.items()}
+        moved_head = {k.replace("Assumptions/Generated/Hom/Algebra", "Theory/X"): v for k, v in head.items()}
+        self.assertEqual(len(lock.changed_statements(lock.statements(moved), lock.statements(moved_head))), 1)
+
 
 class Credit(unittest.TestCase):
     def node(self, id, verified, **extra):
