@@ -5,6 +5,7 @@ family = "symmetry"
 status = "defined"
 lean = ["OpenTheory.Assumptions.Architecture.ModelIsHom"]
 reuses = ["Mathlib: FunLike"]
+implies = [{ id = "positively-homogeneous", lean = "OpenTheory.Assumptions.Architecture.ModelIsHom.positivelyHomogeneous" }]
 references = []
 +++
 # Architecture: Every network is a morphism

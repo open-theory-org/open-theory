@@ -11,6 +11,7 @@ constant = "half the number of coordinates outside J"
 hypotheses = ["Boolean inputs ι → ZMod 2, ι finite", "any label type"]
 status = "proved"
 lean = ["OpenTheory.Bridge.Junta.exists_junta_dist_le", "OpenTheory.Bridge.rej_flipCheck", "OpenTheory.Bridge.junta_localToGlobal", "OpenTheory.Bridge.locate_junta", "OpenTheory.Bridge.juntaCheck", "OpenTheory.Bridge.juntaCheck_of_junta"]
+anchors = ["lem:junta-complete", "cor:junta-check"]
 references = []
 +++
 # Local-to-global: juntas on the Boolean cube

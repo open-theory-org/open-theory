@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T14:25:58.021940+00:00",
+  "generatedAt": "2026-12-01T14:31:48.294447+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 605,
+  "nodesCount": 616,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -1133,7 +1133,9 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "def:grammar-architecture-primitives"
+        "def:grammar-architecture-primitives",
+        "lem:grammar-features-zoo",
+        "thm:relu-mlp-piecewise-affine"
       ],
       "bountyUsd": null,
       "informalSketch": "From the equivalence theorems, the feature lemmas and the definitions."
@@ -2427,7 +2429,8 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "thm:w15-generator-tail"
+        "thm:w15-generator-tail",
+        "thm:bridge-modular-addition"
       ],
       "bountyUsd": null,
       "informalSketch": "If a population generator vote lacks a strict majority, its acceptance\n  probability controls the joint event. If both have strict majorities,\n  the modular addition location theorem controls the event through the\n  additivity test. Each bound uses the corresponding marginal of the\n  joint query law."
@@ -2459,7 +2462,8 @@
       "proofFormalized": false,
       "isVerified": false,
       "dependencies": [
-        "def:space_setting"
+        "def:space_setting",
+        "thm:canonical_example"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3244,6 +3248,32 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:task:via-noise",
+      "kind": "definition",
+      "title": "Structure on the noise map",
+      "leanName": "OpenTheory.Assumptions.Task.ViaNoise",
+      "leanNames": [
+        "OpenTheory.Assumptions.Task.ViaNoise"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:task"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "task",
+        "family": "noise",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/task/via-noise.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:task:analytic",
       "kind": "definition",
       "title": "Analytic target",
@@ -3521,7 +3551,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3578,7 +3610,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3610,7 +3644,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3645,7 +3681,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3685,7 +3723,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3719,7 +3759,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3750,7 +3792,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3782,7 +3826,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3818,7 +3864,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3868,7 +3916,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3911,7 +3961,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3955,7 +4007,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -3988,7 +4042,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4029,7 +4085,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4063,7 +4121,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4105,7 +4165,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4164,7 +4226,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4196,7 +4260,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4232,7 +4298,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4278,7 +4346,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4360,7 +4430,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:is-hom"
+        "atlas:task:is-hom",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4402,7 +4474,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4475,7 +4549,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4534,7 +4610,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4566,7 +4644,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4595,7 +4675,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4728,7 +4810,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4759,7 +4843,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4798,7 +4884,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4840,7 +4928,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4898,7 +4988,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -4928,7 +5020,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5007,7 +5101,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5049,7 +5145,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5125,7 +5223,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5164,7 +5264,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5253,7 +5355,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5301,7 +5405,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5364,7 +5470,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5425,7 +5533,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5459,7 +5569,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5499,7 +5611,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5629,7 +5743,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5705,7 +5821,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5741,7 +5859,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5789,7 +5909,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5820,7 +5942,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -5853,7 +5977,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6026,7 +6152,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:task"
+        "atlas:axis:task",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6062,7 +6190,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6094,7 +6224,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6125,7 +6257,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6158,7 +6292,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6193,7 +6329,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6224,7 +6362,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6260,7 +6400,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6291,7 +6433,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6336,7 +6480,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6367,7 +6513,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6400,7 +6548,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6431,7 +6581,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6462,7 +6614,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6494,7 +6648,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6525,7 +6681,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6569,7 +6727,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6600,7 +6760,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6632,7 +6794,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -6669,7 +6833,9 @@
       "isVerified": true,
       "dependencies": [
         "atlas:axis:task",
-        "atlas:task:respects"
+        "atlas:task:respects",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -7082,7 +7248,8 @@
         "atlas:task:gen:hom-order",
         "atlas:task:gen:hom-topology",
         "atlas:task:gen:predicate-algebra",
-        "atlas:task:gen:predicate-order"
+        "atlas:task:gen:predicate-order",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7226,7 +7393,8 @@
         "atlas:task:gen:hom-topology",
         "atlas:task:gen:predicate-algebra",
         "atlas:task:gen:predicate-analysis",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7278,7 +7446,8 @@
       "dependencies": [
         "atlas:task:gen:hom-combinatorics",
         "atlas:task:gen:hom-logic",
-        "atlas:task:gen:predicate-init"
+        "atlas:task:gen:predicate-init",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7337,7 +7506,8 @@
         "atlas:task:gen:hom-group-theory",
         "atlas:task:gen:hom-order",
         "atlas:task:gen:hom-topology",
-        "atlas:task:gen:predicate-algebra"
+        "atlas:task:gen:predicate-algebra",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7379,7 +7549,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:task:gen:hom-dynamics",
-        "atlas:task:gen:hom-order"
+        "atlas:task:gen:hom-order",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7447,7 +7618,8 @@
       "dependencies": [
         "atlas:task:gen:hom-field-theory",
         "atlas:task:gen:hom-algebra",
-        "atlas:task:gen:hom-group-theory"
+        "atlas:task:gen:hom-group-theory",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7507,7 +7679,8 @@
         "atlas:task:gen:hom-geometry",
         "atlas:task:gen:hom-logic",
         "atlas:task:gen:hom-topology",
-        "atlas:task:gen:predicate-geometry"
+        "atlas:task:gen:predicate-geometry",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7595,7 +7768,8 @@
       "dependencies": [
         "atlas:task:gen:hom-group-theory",
         "atlas:task:gen:hom-algebra",
-        "atlas:task:gen:predicate-init"
+        "atlas:task:gen:predicate-init",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7659,7 +7833,8 @@
         "atlas:task:gen:hom-init",
         "atlas:task:gen:hom-algebra",
         "atlas:task:gen:hom-analysis",
-        "atlas:task:gen:hom-linear-algebra"
+        "atlas:task:gen:hom-linear-algebra",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7744,7 +7919,8 @@
         "atlas:task:gen:hom-algebra",
         "atlas:task:gen:hom-logic",
         "atlas:task:gen:predicate-algebra",
-        "atlas:task:gen:predicate-linear-algebra"
+        "atlas:task:gen:predicate-linear-algebra",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7791,7 +7967,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:task:gen:hom-logic",
-        "atlas:task:gen:predicate-init"
+        "atlas:task:gen:predicate-init",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7831,7 +8008,8 @@
       "dependencies": [
         "atlas:task:gen:hom-measure-theory",
         "atlas:task:gen:hom-logic",
-        "atlas:task:gen:predicate-measure-theory"
+        "atlas:task:gen:predicate-measure-theory",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7872,7 +8050,8 @@
       "dependencies": [
         "atlas:task:gen:hom-model-theory",
         "atlas:task:gen:hom-logic",
-        "atlas:task:gen:predicate-init"
+        "atlas:task:gen:predicate-init",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -7934,7 +8113,8 @@
         "atlas:task:gen:hom-algebra",
         "atlas:task:gen:hom-topology",
         "atlas:task:gen:predicate-algebra",
-        "atlas:task:gen:predicate-number-theory"
+        "atlas:task:gen:predicate-number-theory",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -8097,7 +8277,8 @@
         "atlas:task:gen:hom-order",
         "atlas:task:gen:hom-logic",
         "atlas:task:gen:predicate-init",
-        "atlas:task:gen:predicate-order"
+        "atlas:task:gen:predicate-order",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -8134,7 +8315,8 @@
       "dependencies": [
         "atlas:task:gen:hom-probability",
         "atlas:task:gen:predicate-measure-theory",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -8207,7 +8389,8 @@
       "dependencies": [
         "atlas:task:gen:hom-representation-theory",
         "atlas:task:gen:hom-algebra",
-        "atlas:task:gen:hom-topology"
+        "atlas:task:gen:hom-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -8390,7 +8573,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:task:gen:hom-ring-theory",
-        "atlas:task:gen:hom-algebra"
+        "atlas:task:gen:hom-algebra",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -8710,7 +8894,8 @@
         "atlas:task:gen:hom-linear-algebra",
         "atlas:task:gen:hom-logic",
         "atlas:task:gen:hom-order",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -8753,7 +8938,8 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "atlas:task:gen:kernel-predicate-probability"
+        "atlas:task:gen:kernel-predicate-probability",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -8802,7 +8988,8 @@
         "atlas:task:gen:predicate-data",
         "atlas:task:gen:predicate-init",
         "atlas:task:gen:predicate-order",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9173,7 +9360,8 @@
         "atlas:task:gen:predicate-measure-theory",
         "atlas:task:gen:predicate-number-theory",
         "atlas:task:gen:predicate-order",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9217,7 +9405,8 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "atlas:task:gen:predicate-category-theory"
+        "atlas:task:gen:predicate-category-theory",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9254,7 +9443,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:task:gen:predicate-combinatorics",
-        "atlas:task:gen:predicate-data"
+        "atlas:task:gen:predicate-data",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9301,7 +9491,8 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "atlas:task:gen:predicate-computability"
+        "atlas:task:gen:predicate-computability",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9354,7 +9545,8 @@
         "atlas:task:gen:predicate-analysis",
         "atlas:task:gen:predicate-init",
         "atlas:task:gen:predicate-order",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9405,7 +9597,8 @@
         "atlas:task:gen:predicate-logic",
         "atlas:task:gen:predicate-measure-theory",
         "atlas:task:gen:predicate-probability",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9526,7 +9719,8 @@
       "dependencies": [
         "atlas:task:gen:predicate-geometry",
         "atlas:task:gen:predicate-analysis",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9560,7 +9754,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:task:gen:predicate-group-theory",
-        "atlas:task:gen:predicate-init"
+        "atlas:task:gen:predicate-init",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9683,7 +9878,8 @@
         "atlas:task:gen:predicate-data",
         "atlas:task:gen:predicate-logic",
         "atlas:task:gen:predicate-order",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9731,7 +9927,8 @@
       "dependencies": [
         "atlas:task:gen:predicate-linear-algebra",
         "atlas:task:gen:predicate-data",
-        "atlas:task:gen:predicate-order"
+        "atlas:task:gen:predicate-order",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9788,7 +9985,8 @@
         "atlas:task:gen:predicate-logic",
         "atlas:task:gen:predicate-data",
         "atlas:task:gen:predicate-dynamics",
-        "atlas:task:gen:predicate-init"
+        "atlas:task:gen:predicate-init",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9888,7 +10086,8 @@
         "atlas:task:gen:predicate-init",
         "atlas:task:gen:predicate-order",
         "atlas:task:gen:predicate-probability",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -9929,7 +10128,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:task:gen:predicate-number-theory",
-        "atlas:task:gen:predicate-analysis"
+        "atlas:task:gen:predicate-analysis",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -10154,7 +10354,8 @@
         "atlas:task:gen:predicate-probability",
         "atlas:task:gen:predicate-ring-theory",
         "atlas:task:gen:predicate-tactic",
-        "atlas:task:gen:predicate-topology"
+        "atlas:task:gen:predicate-topology",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -10234,7 +10435,8 @@
       "dependencies": [
         "atlas:task:gen:predicate-probability",
         "atlas:task:gen:predicate-measure-theory",
-        "atlas:task:gen:predicate-order"
+        "atlas:task:gen:predicate-order",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -10267,7 +10469,8 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "atlas:task:gen:predicate-representation-theory"
+        "atlas:task:gen:predicate-representation-theory",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -10308,7 +10511,8 @@
         "atlas:task:gen:predicate-ring-theory",
         "atlas:task:gen:predicate-algebra",
         "atlas:task:gen:predicate-linear-algebra",
-        "atlas:task:gen:predicate-order"
+        "atlas:task:gen:predicate-order",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -10343,7 +10547,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:task:gen:predicate-set-theory",
-        "atlas:task:gen:predicate-order"
+        "atlas:task:gen:predicate-order",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -10377,7 +10582,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:task:gen:predicate-tactic",
-        "atlas:task:gen:predicate-order"
+        "atlas:task:gen:predicate-order",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -10710,7 +10916,8 @@
         "atlas:task:gen:predicate-data",
         "atlas:task:gen:predicate-init",
         "atlas:task:gen:predicate-measure-theory",
-        "atlas:task:gen:predicate-order"
+        "atlas:task:gen:predicate-order",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -10964,6 +11171,34 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:implies:task:deterministic:via-noise",
+      "kind": "lemma",
+      "title": "deterministic $\\Rightarrow$ via-noise",
+      "leanName": "OpenTheory.Assumptions.Task.ViaNoise.of_deterministic",
+      "leanNames": [
+        "OpenTheory.Assumptions.Task.ViaNoise.of_deterministic"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:task:deterministic",
+        "atlas:task:via-noise"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "task",
+        "role": "relation",
+        "from": [
+          "atlas:task:deterministic"
+        ],
+        "to": "atlas:task:via-noise"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:implies:task:equivariant:equivariant-hom",
       "kind": "lemma",
       "title": "equivariant $\\Rightarrow$ equivariant-hom",
@@ -11057,7 +11292,8 @@
       "proofFormalized": false,
       "isVerified": false,
       "dependencies": [
-        "def:space_setting"
+        "def:space_setting",
+        "thm:canonical_example"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -11987,7 +12223,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:population"
+        "atlas:axis:population",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -12016,7 +12254,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:population"
+        "atlas:axis:population",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -12046,7 +12286,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:population"
+        "atlas:axis:population",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -12123,7 +12365,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:population"
+        "atlas:axis:population",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -12156,7 +12400,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:population"
+        "atlas:axis:population",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -12187,7 +12433,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:population:gen:measure-predicate-dynamics",
-        "atlas:population:gen:measure-predicate-measure-theory"
+        "atlas:population:gen:measure-predicate-measure-theory",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -12292,7 +12539,8 @@
       "dependencies": [
         "atlas:population:gen:measure-predicate-measure-theory",
         "atlas:population:gen:measure-predicate-analysis",
-        "atlas:population:gen:measure-predicate-probability"
+        "atlas:population:gen:measure-predicate-probability",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -12326,7 +12574,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:population:gen:measure-predicate-probability",
-        "atlas:population:gen:measure-predicate-measure-theory"
+        "atlas:population:gen:measure-predicate-measure-theory",
+        "lem:atlas_generated_inclusions"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -12524,7 +12773,8 @@
       "proofFormalized": false,
       "isVerified": false,
       "dependencies": [
-        "def:space_setting"
+        "def:space_setting",
+        "cor:canonical_sampling_noise"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -12532,6 +12782,84 @@
         "space": "assumption",
         "axis": "sampling",
         "role": "axis"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:sampling:identical-steps",
+      "kind": "definition",
+      "title": "Identical steps",
+      "leanName": "OpenTheory.Assumptions.Canonical.Chain.IdenticalSteps",
+      "leanNames": [
+        "OpenTheory.Assumptions.Canonical.Chain.IdenticalSteps"
+      ],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "chain",
+        "role": "primitive",
+        "status": "informal",
+        "card": "atlas/assumptions/sampling/identical-steps.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:sampling:ignores-past",
+      "kind": "definition",
+      "title": "Each example ignores the past",
+      "leanName": "OpenTheory.Assumptions.Canonical.Chain.IgnoresPast",
+      "leanNames": [
+        "OpenTheory.Assumptions.Canonical.Chain.IgnoresPast"
+      ],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "chain",
+        "role": "primitive",
+        "status": "informal",
+        "card": "atlas/assumptions/sampling/ignores-past.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:sampling:markov-steps",
+      "kind": "definition",
+      "title": "Each example depends on the previous one only",
+      "leanName": "OpenTheory.Assumptions.Canonical.Chain.Markov",
+      "leanNames": [
+        "OpenTheory.Assumptions.Canonical.Chain.Markov"
+      ],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "chain",
+        "role": "primitive",
+        "status": "informal",
+        "card": "atlas/assumptions/sampling/markov-steps.md"
       },
       "regionDependencies": []
     },
@@ -13282,6 +13610,90 @@
           "atlas:sampling:iid"
         ],
         "to": "atlas:sampling:stationary"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:sampling:iid:ignores-past",
+      "kind": "lemma",
+      "title": "iid $\\Rightarrow$ ignores-past",
+      "leanName": "OpenTheory.Assumptions.Canonical.iid_exists_chain",
+      "leanNames": [
+        "OpenTheory.Assumptions.Canonical.iid_exists_chain"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:iid",
+        "atlas:sampling:ignores-past"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:iid"
+        ],
+        "to": "atlas:sampling:ignores-past"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:sampling:iid:identical-steps",
+      "kind": "lemma",
+      "title": "iid $\\Rightarrow$ identical-steps",
+      "leanName": "OpenTheory.Assumptions.Canonical.iid_exists_chain",
+      "leanNames": [
+        "OpenTheory.Assumptions.Canonical.iid_exists_chain"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:iid",
+        "atlas:sampling:identical-steps"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:iid"
+        ],
+        "to": "atlas:sampling:identical-steps"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:sampling:independent:ignores-past",
+      "kind": "lemma",
+      "title": "independent $\\Rightarrow$ ignores-past",
+      "leanName": "OpenTheory.Assumptions.Canonical.independent_iff_chainLaw",
+      "leanNames": [
+        "OpenTheory.Assumptions.Canonical.independent_iff_chainLaw"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:independent",
+        "atlas:sampling:ignores-past"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:independent"
+        ],
+        "to": "atlas:sampling:ignores-past"
       },
       "regionDependencies": []
     },
@@ -14285,7 +14697,8 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:architecture"
+        "atlas:axis:architecture",
+        "lem:reuse_mlp"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -14976,7 +15389,8 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:architecture"
+        "atlas:axis:architecture",
+        "def:grammar-analytic-properties"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -15002,7 +15416,8 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:architecture"
+        "atlas:axis:architecture",
+        "def:grammar-analytic-properties"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -15158,7 +15573,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:architecture"
+        "atlas:axis:architecture",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -15239,7 +15656,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:architecture"
+        "atlas:axis:architecture",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -15309,7 +15728,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:architecture"
+        "atlas:axis:architecture",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -15659,6 +16080,62 @@
           "atlas:architecture:grammar-mlp"
         ],
         "to": "atlas:architecture:activations-are"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:grammar-mlp:depth-le",
+      "kind": "lemma",
+      "title": "grammar-mlp $\\Rightarrow$ depth-le",
+      "leanName": "OpenTheory.Assumptions.Architecture.GrammarMLP.depthLE",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.GrammarMLP.depthLE"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:grammar-mlp",
+        "atlas:architecture:depth-le"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:grammar-mlp"
+        ],
+        "to": "atlas:architecture:depth-le"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:grammar-mlp:width-le",
+      "kind": "lemma",
+      "title": "grammar-mlp $\\Rightarrow$ width-le",
+      "leanName": "OpenTheory.Assumptions.Architecture.GrammarMLP.widthLE",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.GrammarMLP.widthLE"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:grammar-mlp",
+        "atlas:architecture:width-le"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:grammar-mlp"
+        ],
+        "to": "atlas:architecture:width-le"
       },
       "regionDependencies": []
     },
@@ -16195,6 +16672,34 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:implies:architecture:model-is-hom:positively-homogeneous",
+      "kind": "lemma",
+      "title": "model-is-hom $\\Rightarrow$ positively-homogeneous",
+      "leanName": "OpenTheory.Assumptions.Architecture.ModelIsHom.positivelyHomogeneous",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.ModelIsHom.positivelyHomogeneous"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:model-is-hom",
+        "atlas:architecture:positively-homogeneous"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:model-is-hom"
+        ],
+        "to": "atlas:architecture:positively-homogeneous"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:axis:algorithm",
       "kind": "definition",
       "title": "Algorithm axis",
@@ -16521,7 +17026,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:algorithm"
+        "atlas:axis:algorithm",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -16792,7 +17299,9 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:objective"
+        "atlas:axis:objective",
+        "def:atlas_generated_primitive",
+        "def:atlas_coverage"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -17238,7 +17747,9 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "atlas:task:junta"
+        "atlas:task:junta",
+        "lem:junta-complete",
+        "cor:junta-check"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -17484,7 +17995,8 @@
       "isVerified": true,
       "dependencies": [
         "atlas:task:continuous",
-        "atlas:task:lipschitz"
+        "atlas:task:lipschitz",
+        "thm:w8-design-marginals"
       ],
       "bountyUsd": null,
       "informalSketch": "In Lean.",
@@ -17550,7 +18062,9 @@
       "proofFormalized": false,
       "isVerified": false,
       "dependencies": [
-        "def:pillars"
+        "def:pillars",
+        "lem:pillars_mono",
+        "lem:logic_holds_ops"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -17572,7 +18086,9 @@
       "proofFormalized": false,
       "isVerified": false,
       "dependencies": [
-        "def:pillars"
+        "def:pillars",
+        "lem:pillars_mono",
+        "lem:logic_holds_ops"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -17594,7 +18110,9 @@
       "proofFormalized": false,
       "isVerified": false,
       "dependencies": [
-        "def:pillars"
+        "def:pillars",
+        "lem:pillars_mono",
+        "lem:logic_holds_ops"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -17616,7 +18134,9 @@
       "proofFormalized": false,
       "isVerified": false,
       "dependencies": [
-        "def:pillars"
+        "def:pillars",
+        "lem:pillars_mono",
+        "lem:logic_holds_ops"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -17783,7 +18303,8 @@
       "dependencies": [
         "def:spiked_model",
         "def:approx_error",
-        "def:activation"
+        "def:activation",
+        "lem:approx_error_pointwise"
       ],
       "bountyUsd": null,
       "informalSketch": "Split the sum over $\\mathrm{Fin}\\,d$ into the first $k$ signal coordinates and the remaining $d-k$ zeroed coordinates to establish \\texttt{subspaceLiftWeights\\_dot\\_eq} and \\texttt{subspaceLiftNet\\_forward\\_eq}. For exact sample interpolation, set $W_{2,0,i} = \\mathrm{target}(z_i)/\\sigma(c)$ so each neuron activates solely on sample $i$.",
@@ -17936,7 +18457,8 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "def:alignment"
+        "def:alignment",
+        "lem:alignment_nonneg"
       ],
       "bountyUsd": null,
       "informalSketch": "By symmetry $P^\\top=P$ and idempotence $P^2=P$, each row $i$ satisfies $\\sum_j ((HP)_{ij})^2 = \\sum_j (HP)_{ij} H_{ij}$. Expanding $\\lVert H - HP\\rVert_F^2$ row by row yields the exact Frobenius Pythagorean identity $\\lVert H - HP\\rVert_F^2 = \\lVert H\\rVert_F^2 - \\lVert HP\\rVert_F^2$. Since $\\lVert H - HP\\rVert_F^2 \\ge 0$, $\\lVert HP\\rVert_F^2 \\le \\lVert H\\rVert_F^2$, so dividing by $\\lVert H\\rVert_F^2 > 0$ gives $a(H,P)\\le 1$."
@@ -18771,7 +19293,9 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "lem:tangent_step"
+        "lem:tangent_step",
+        "lem:reuse_attention",
+        "lem:reuse_risk_envelopes"
       ],
       "bountyUsd": null,
       "informalSketch": "Split the full sum over $\\mathrm{Fin}\\,H$ into $\\mathrm{keep}$ and $\\mathrm{keep}^c$ via \\texttt{Finset.sum\\_add\\_sum\\_compl}. Bound each ablated head's row output by $B_{V,h}$ using \\texttt{Attention.rowOutput\\_norm\\_le} and apply the continuous linear operator norm bound $\\|W_{O,h}(u)\\| \\le \\|W_{O,h}\\|_{\\mathrm{op}}\\|u\\|$. Propagate through $G$ by Lipschitz continuity and through $L$ residual stages by induction on $L$. For the population risk bound, apply \\texttt{PredictionGap.sq\\_norm\\_le\\_double} pointwise a.e. and integrate against $P.\\mathrm{law}$."
@@ -18854,7 +19378,8 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "lem:attention_ablation"
+        "lem:attention_ablation",
+        "lem:reuse_attention"
       ],
       "bountyUsd": null,
       "informalSketch": "Since $\\sum_i p(s_1,m)_i = \\sum_i p(s_2,m)_i = 1$, subtracting $\\sum_i (p_1(i)-p_2(i))\\bar{v} = 0$ rewrites the output difference in terms of centered values $v_i - \\bar{v}$, yielding the $\\Delta_V\\|p_1-p_2\\|_1$ bound by the triangle inequality. For a dominant key $i_\\star$, rewrite $\\mathrm{rowOutput}(s,m,v) - v_{i_\\star} = \\sum_{j\\ne i_\\star} p_j(v_j - v_{i_\\star})$ and use $\\sum_{j\\ne i_\\star} p_j = 1 - p_{i_\\star} \\le \\varepsilon$. Under a logit margin $\\gamma$, \\texttt{Attention.weight\\_formula} gives $\\exp(s_j) \\le e^{-\\gamma}\\exp(s_{i_\\star})$ on unmasked keys $j\\ne i_\\star$, and summing over the $n-1$ non-dominant keys bounds the tail mass by $(n-1)e^{-\\gamma}$."
@@ -18986,7 +19511,8 @@
       "isVerified": true,
       "dependencies": [
         "lem:attention_logit_stability",
-        "lem:attention_ablation"
+        "lem:attention_ablation",
+        "lem:reuse_risk_envelopes"
       ],
       "bountyUsd": null,
       "informalSketch": "Induct on $T$ to show $s_{T,j} \\le s_{T,i_\\star} - (\\gamma_0 + T\\eta\\Delta_g)$ on unmasked keys $j\\ne i_\\star$. Apply \\cref{lem:attention_logit_stability} with margin $\\gamma_T = \\gamma_0 + T\\eta\\Delta_g$ to bound the tail weight and output retrieval error, solve $(n-1)D_V e^{-\\gamma_0 - T\\eta\\Delta_g} \\le \\varepsilon$ via $\\log$, and integrate the pointwise Young inequality $\\|\\hat{y} - y\\|^2 \\le 2\\|v_{i_\\star} - y\\|^2 + 2\\|\\hat{y} - v_{i_\\star}\\|^2$."
@@ -19016,7 +19542,9 @@
       "dependencies": [
         "lem:attention_ablation",
         "lem:in_context_retrieval",
-        "lem:trajectory_generalization"
+        "lem:trajectory_generalization",
+        "lem:representation_contraction",
+        "lem:reuse_risk_envelopes"
       ],
       "bountyUsd": null,
       "informalSketch": "Factor $\\|u-v\\|_2$ out of \\texttt{residualPerturbationEnvelope} by induction on $L$ (\\texttt{transformerPerturbationEnvelope\\_smul}) and apply \\texttt{multilayer\\_residual\\_perturbation}. Under $1/L$ depth scaling, bound the recurrence by $L_0(1+c_0/L)^L \\le L_0 e^{c_0}$. Combine with \\texttt{BallCover.euclideanBall\\_net} and \\texttt{Covering.uniform\\_deviation\\_tail} for the generalization tail. For safety interventions, combine \\texttt{multilayer\\_residual\\_perturbation} and \\texttt{PredictionGap.sq\\_norm\\_le\\_double} under \\texttt{P.risk\\_le\\_envelope}, and use linearity of $P_{\\mathrm{unsafe}}$ over \\texttt{keep}."

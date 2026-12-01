@@ -111,6 +111,13 @@ BRIDGE_STATUS = {"proved", "open", "published"}
 ACCESS = ["samples", "queries"]
 PARTS = ["assumptions", "theorems", "bridge"]
 UNASSIGNED_CHAPTERS = {"Introduction"}
+# Hand-written blueprint entries the generated nodes rest on (\uses): the canonical forms behind
+# each world axis, the transfer rules behind the quantities, and the generator's own definitions.
+AXIS_FOUNDATIONS = {"population": ["thm:canonical_example"], "task": ["thm:canonical_example"],
+                    "sampling": ["cor:canonical_sampling_noise"]}
+PILLAR_FOUNDATIONS = ["def:pillars", "lem:pillars_mono", "lem:logic_holds_ops"]
+FAMILY_FOUNDATIONS = ["def:atlas_generated_primitive", "def:atlas_coverage"]
+INCLUSION_FOUNDATIONS = ["lem:atlas_generated_inclusions"]
 RELATIONS = {"implements", "adapts", "formalizes", "background", "contrasts", "poses", "proves"}
 MISFIT_KINDS = ["setting", "quantity", "modality", "primitive"]
 PROBLEM_STATUS = ["open", "partial", "resolved"]
@@ -118,16 +125,16 @@ GAP_KINDS = ["empty_pairs", "instance_pairs", "unmatched_upper", "unmatched_lowe
 TRIAGE_KINDS = GAP_KINDS + ["unreached_blueprint"]
 FIELDS = {
     "primitive": ({"id", "axis", "family", "status", "lean", "reuses", "references"},
-                  {"implies", "specializes"}),
+                  {"implies", "specializes", "anchors"}),
     "generated": ({"id", "axis", "family", "status", "lean", "reuses", "references", "generated",
                    "source", "key", "title"}, {"implies", "specializes", "twin"}),
     "instance": ({"id", "name", "kind", "fixes", "unknown", "lean", "facts", "evidence",
                   "references"}, set()),
     "theorem": ({"id", "quantity", "modality", "status", "region", "region_lean", "lean",
-                 "references"}, {"blueprint"}),
+                 "references"}, {"blueprint", "anchors"}),
     "bridge": ({"id", "kind", "axis", "status", "lean", "references"},
                {"primitives", "access", "check", "query", "population", "constant", "hypotheses",
-                "blueprint", "against", "downward"}),
+                "blueprint", "against", "downward", "anchors"}),
 }
 TEX = {
     "²": "$^2$", "·": "$\\cdot$", "é": "\\'e", "ö": '\\"o', "ő": "\\H{o}", "α": "$\\alpha$",
@@ -319,7 +326,12 @@ def main() -> int:
                 if rest is not other and cid in rest:
                     errors.append(f"atlas/{part}/{cid}: id also used in atlas/{name}")
 
+    labels = set(re.findall(r"\\label\{([^}]+)\}", content))
+
     def check_common(where: str, card: dict, names: list[str]) -> None:
+        for a in card.get("anchors", []):
+            if a not in labels:
+                errors.append(f"{where}: anchor {a} is not a label of content.tex")
         for name in names:
             if name not in declared:
                 errors.append(f"{where}: Lean name {name} not declared in formal/core or examples")
@@ -414,7 +426,6 @@ def main() -> int:
                 errors.append(f"{where}: evidence path {ev} does not exist")
         check_common(where, card, card["lean"] + card["facts"])
 
-    labels = set(re.findall(r"\\label\{([^}]+)\}", content))
     for tid, (path, card, _, _) in thms.items():
         where = str(path.relative_to(ROOT))
         if not check_fields("theorem", where, card, errors):
@@ -612,7 +623,7 @@ def render_blueprint(content, prims, insts, thms, index, errors, gen, bridge) ->
         out += [f"\\section{{{axis.capitalize()}}}", "",
                 f"\\begin{{definition}}[{axis.capitalize()} axis]\\label{{{label('axis', axis)}}}",
                 f"% atlas: {json.dumps({'space': 'assumption', 'axis': axis, 'role': 'axis'})}",
-                "\\uses{def:space_setting}",
+                f"\\uses{{{', '.join(['def:space_setting'] + AXIS_FOUNDATIONS.get(axis, []))}}}",
                 f"The {axis} axis of a setting. Families: {families}.",
                 "\\end{definition}", ""]
         for fam in sorted(by_axis[axis]):
@@ -625,6 +636,7 @@ def render_blueprint(content, prims, insts, thms, index, errors, gen, bridge) ->
                 if card.get("specializes"):
                     meta["specializes"] = card["specializes"]
                     uses.append(label(axis, card["specializes"]))
+                uses += card.get("anchors", [])
                 out.append(f"\\begin{{definition}}[{tex(name, errors, where)}]\\label{{{label(axis, pid)}}}")
                 out.append(f"% atlas: {json.dumps(meta)}")
                 if card["lean"]:
@@ -650,6 +662,7 @@ def render_blueprint(content, prims, insts, thms, index, errors, gen, bridge) ->
             if card0.get("specializes"):
                 meta["specializes"] = card0["specializes"]
                 uses.append(label(axis, card0["specializes"]))
+            uses += FAMILY_FOUNDATIONS
             out += [f"\\begin{{definition}}[Generated {axis} primitives: {fam} ({len(members)})]"
                     f"\\label{{{label(axis, 'gen', fam)}}}",
                     f"% atlas: {json.dumps(meta)}",
@@ -673,7 +686,7 @@ def render_blueprint(content, prims, insts, thms, index, errors, gen, bridge) ->
                     f"\\label{{{label('implies', axis, 'gen', fam)}}}",
                     f"% atlas: {json.dumps(meta)}",
                     f"\\lean{{{', '.join(imp['lean'] for _, imp in imps)}}}", "\\leanok",
-                    f"\\uses{{{', '.join([label(axis, 'gen', fam)] + targets)}}}",
+                    f"\\uses{{{', '.join([label(axis, 'gen', fam)] + targets + INCLUSION_FOUNDATIONS)}}}",
                     f"{len(imps)} proved inclusions between generated primitives ({n_cover} cover "
                     f"edges of the order): Mathlib's coercions between bundled maps (same "
                     f"function), and the Mathlib lemmas and instances between predicates.",
@@ -684,12 +697,13 @@ def render_blueprint(content, prims, insts, thms, index, errors, gen, bridge) ->
                     dst, extra = imp["id"], imp.get("with", [])
                     premises = [pid] + extra
                     lab = label("implies", axis, "-".join(premises), dst)
+                    node = lambda p: group[p] if p in gen else label(prims[p][1]["axis"], p)
                     meta = {"space": "assumption", "axis": axis, "role": "relation",
-                            "from": [label(axis, p) for p in premises], "to": label(axis, dst)}
+                            "from": [node(p) for p in premises], "to": node(dst)}
                     out += [f"\\begin{{lemma}}[{' + '.join(premises)} $\\Rightarrow$ {dst}]\\label{{{lab}}}",
                             f"% atlas: {json.dumps(meta)}",
                             f"\\lean{{{imp['lean']}}}", "\\leanok",
-                            f"\\uses{{{', '.join(label(axis, p) for p in premises + [dst])}}}",
+                            f"\\uses{{{', '.join(node(p) for p in premises + [dst])}}}",
                             f"A setting satisfying {', '.join(premises)} satisfies {dst}.",
                             "\\end{lemma}", "\\begin{proof}", "\\leanok", "In Lean.",
                             "\\end{proof}", ""]
@@ -739,6 +753,7 @@ def render_blueprint(content, prims, insts, thms, index, errors, gen, bridge) ->
                         uses.append(u)
             if card.get("blueprint") in labels:
                 uses.append(card["blueprint"])
+            uses += [a for a in card.get("anchors", []) if a not in uses]
             out.append(f"\\begin{{{env}}}[{tex(title.split(': ', 1)[-1], errors, where)}]"
                        f"\\label{{{label('bridge', bid)}}}")
             out.append(f"% atlas: {json.dumps(meta)}")
@@ -754,7 +769,7 @@ def render_blueprint(content, prims, insts, thms, index, errors, gen, bridge) ->
     for q, name in QUANTITIES.items():
         out += [f"\\begin{{definition}}[{q} {name}]\\label{{{label('pillar', q)}}}",
                 f"% atlas: {json.dumps({'space': 'theorem', 'role': 'pillar', 'quantity': q, 'pillar': q})}",
-                "\\uses{def:pillars}", QUANTITY_TEXT[q], "\\end{definition}", ""]
+                f"\\uses{{{', '.join(PILLAR_FOUNDATIONS)}}}", QUANTITY_TEXT[q], "\\end{definition}", ""]
     out.append(END)
     block = "\n".join(out)
 
@@ -963,31 +978,65 @@ def card_lean_names(card: dict) -> set[str]:
     return names
 
 
-def unreached_blueprint(content, prims, insts, thms, bridge, gen) -> list[dict]:
-    # Contract: the platform sync recomputes this list and fails if it differs from
-    # atlas.json `gaps.unreached_blueprint`. Change the definition only together with it.
-    """Blueprint entries that no atlas card reaches: not an atlas node, not named by a card's
-    `blueprint` field, sharing no Lean name with a card, and not a dependency (transitively) of
-    an entry that is reached. Spec claim cards that name the entry are listed for each."""
+def blueprint_reach(content, prims, insts, thms, bridge, gen) -> dict[str, dict[str, list[str]]]:
+    """Which atlas nodes reach each blueprint entry (atlas.json `reach`).
+
+    `part`: the reacher anchors the entry directly: a card whose `blueprint` field names it or whose
+    Lean names (lean, facts, implies[].lean, check) share a name with its \\lean, or the entry is
+    itself an atlas node. `used` (listed only when `part` is empty): the reachers whose part
+    entries reach it through statement-level \\uses. A reacher is `<kind>:<id>` for a card (primitive, instance, theorem,
+    bridge) and the blueprint label for a generated node that is not a card. Generated primitive
+    cards do not seed: their family node does."""
     entries = blueprint_entries(content)
     by_label = {e["label"]: e for e in entries}
-    names: set[str] = set()
-    labels: set[str] = set()
-    for group in (prims, insts, thms, bridge):
+    by_name: dict[str, set[str]] = {}
+    for e in entries:
+        for n in e["lean"]:
+            by_name.setdefault(n, set()).add(e["label"])
+    part: dict[str, set[str]] = {}
+    for kind, group in (("primitive", prims), ("instance", insts), ("theorem", thms),
+                        ("bridge", bridge)):
         for cid, (_, card, _, _) in group.items():
             if cid in gen:
                 continue
-            names |= card_lean_names(card)
-            if card.get("blueprint"):
-                labels.add(card["blueprint"])
-    reached = {e["label"] for e in entries
-               if e["label"].startswith("atlas:") or e["label"] in labels or set(e["lean"]) & names}
-    stack = list(reached)
-    while stack:
-        for u in by_label.get(stack.pop(), {}).get("uses", []):
-            if u in by_label and u not in reached:
-                reached.add(u)
-                stack.append(u)
+            hits = {lab for n in card_lean_names(card) for lab in by_name.get(n, ())}
+            hits |= {lab for lab in [card.get("blueprint"), *card.get("anchors", [])] if lab in by_label}
+            for lab in hits:
+                part.setdefault(lab, set()).add(f"{kind}:{cid}")
+    cards_node = {label(c["axis"], pid): f"primitive:{pid}" for pid, (_, c, _, _) in prims.items()
+                  if pid not in gen}
+    cards_node |= {label("instance", iid): f"instance:{iid}" for iid in insts}
+    cards_node |= {label("bridge", bid): f"bridge:{bid}" for bid in bridge}
+    for e in entries:
+        lab = e["label"]
+        if lab.startswith("atlas:"):
+            owner = cards_node.get(lab) or cards_node.get(lab.replace(":instance-facts:", ":instance:"))
+            part.setdefault(lab, set()).add(owner or lab)
+    used: dict[str, set[str]] = {}
+    for seed, reachers in part.items():
+        stack, seen = [seed], {seed}
+        while stack:
+            for u in by_label.get(stack.pop(), {}).get("uses", []):
+                if u in by_label and u not in seen:
+                    seen.add(u)
+                    stack.append(u)
+                    used.setdefault(u, set()).update(reachers)
+    # `used` only matters for placement when nothing anchors the entry, so it is listed only then
+    out = {}
+    for e in entries:
+        lab = e["label"]
+        if lab in part:
+            out[lab] = {"part": sorted(part[lab]), "used": []}
+        elif lab in used:
+            out[lab] = {"part": [], "used": sorted(used[lab])}
+    return out
+
+
+def unreached_blueprint(content, prims, insts, thms, bridge, gen) -> list[dict]:
+    """Blueprint entries that no atlas card reaches: the complement of blueprint_reach. Spec claim
+    cards that name the entry are listed for each."""
+    entries = blueprint_entries(content)
+    reached = set(blueprint_reach(content, prims, insts, thms, bridge, gen))
     spec = {}
     for path in sorted((ROOT / "specs" / "claims").glob("*.md")):
         card, _, _ = read_card(path)
@@ -1304,6 +1353,7 @@ def atlas_data(prims, insts, thms, implies, gen, bridge, content, chapters) -> d
             "unreached_blueprint_entries": len(unreached),
         },
         "chapters": chapters,
+        "reach": blueprint_reach(content, prims, insts, thms, bridge, gen),
         "theorems": theorems,
         "all_settings": [t["id"] for t in theorems if not t["region"]],
         "cells": cells,
