@@ -2047,6 +2047,7 @@ establish.
 
 \begin{theorem}[ERM distance to the modular law]
   \label{thm:w15-group-law-chain}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:population:uniform", "atlas:task:deterministic", "atlas:sampling:iid", "atlas:objective:zero-one", "atlas:task:group-law"], "regionLean": "informal", "card": "atlas/theorems/demo-modular-addition-chain-exact.md"}
   \lean{OpenTheory.Bridge.Demo.modularAddition_chain_exact}
   \uses{thm:w15-locate-group-law}
   \leanok
@@ -2077,7 +2078,7 @@ One node per axis, per primitive, per proved relation between primitives, and pe
 \begin{definition}[Task axis]\label{atlas:axis:task}
 % atlas: {"space": "assumption", "axis": "task", "role": "axis"}
 \uses{def:space_setting, thm:canonical_example}
-The task axis of a setting. Families: algebra, computation, dependence, dictionary, generator, morphism, noise, regularity, symmetry.
+The task axis of a setting. Families: algebra, computation, dependence, dictionary, generator, morphism, noise, regularity, structure, symmetry.
 \end{definition}
 
 \begin{definition}[Group law]\label{atlas:task:group-law}
@@ -2263,12 +2264,26 @@ A real polynomial of total degree at most \texttt{k}. Reuses: Mathlib: MvPolynom
 The label is \texttt{f x + $\xi$}, \texttt{$\xi$} independent of \texttt{x}. \texttt{RidgeRisk.LabelNoise} is the centred, variance-bounded version of the ridge theorems. Reuses: Mathlib: Measure.map.
 \end{definition}
 
+\begin{definition}[Bounded label noise]\label{atlas:task:bounded-noise}
+% atlas: {"space": "assumption", "axis": "task", "family": "noise", "role": "primitive", "status": "planned", "card": "atlas/assumptions/task/bounded-noise.md"}
+\notready
+\uses{atlas:axis:task}
+Labels are the target plus noise bounded in norm almost surely.
+\end{definition}
+
 \begin{definition}[Noiseless target]\label{atlas:task:deterministic}
 % atlas: {"space": "assumption", "axis": "task", "family": "noise", "role": "primitive", "status": "defined", "card": "atlas/assumptions/task/deterministic.md"}
 \lean{OpenTheory.Assumptions.Task.Deterministic}
 \leanok
 \uses{atlas:axis:task}
 The label is \texttt{f x}. Reuses: Mathlib: Measure.dirac.
+\end{definition}
+
+\begin{definition}[Gaussian label noise]\label{atlas:task:gaussian-noise}
+% atlas: {"space": "assumption", "axis": "task", "family": "noise", "role": "primitive", "status": "planned", "card": "atlas/assumptions/task/gaussian-noise.md"}
+\notready
+\uses{atlas:axis:task}
+Labels are the target plus centred Gaussian noise, independent of the input (vector-valued for multi-output targets: i.i.d. \texttt{N(0, 1)} entries).
 \end{definition}
 
 \begin{definition}[Label law through a statistic]\label{atlas:task:kernel-factors-through}
@@ -2367,6 +2382,13 @@ The Fourier transform \texttt{F} of the target has a finite first moment, \textt
 \leanok
 \uses{atlas:axis:task}
 \texttt{k} times continuously differentiable. Reuses: Mathlib: ContDiff.
+\end{definition}
+
+\begin{definition}[Associative retrieval]\label{atlas:task:associative-retrieval}
+% atlas: {"space": "assumption", "axis": "task", "family": "structure", "role": "primitive", "status": "planned", "card": "atlas/assumptions/task/associative-retrieval.md"}
+\notready
+\uses{atlas:axis:task}
+The label is the value stored at a target key of the context, and the target key has a positive initial logit margin over the other keys: the in-context retrieval task of attention analyses.
 \end{definition}
 
 \begin{definition}[Equivariant target]\label{atlas:task:equivariant}
@@ -4780,6 +4802,14 @@ The exact parameterization \texttt{architecture-exactly} for multi-wire terms.
 The inclusion \texttt{architecture-is} for terms with several input or output tensors, such as a recurrent model fed an initial state and a sequence. Reuses: TorchLean: TensorPack.
 \end{definition}
 
+\begin{definition}[No biases]\label{atlas:architecture:bias-free}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "regularity", "role": "primitive", "status": "planned", "card": "atlas/assumptions/architecture/bias-free.md"}
+\notready
+\uses{atlas:axis:architecture}
+Every layer's bias is zero, so each linear layer is linear rather than affine: with ReLU (or any
+positively homogeneous activation) the network is positively homogeneous in its input.
+\end{definition}
+
 \begin{definition}[Convex in the parameters]\label{atlas:architecture:convex-in-params}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "regularity", "role": "primitive", "status": "planned", "card": "atlas/assumptions/architecture/convex-in-params.md"}
 \notready
@@ -4817,6 +4847,13 @@ Each \texttt{f\_$\theta$} is continuous and agrees at every input with one of fi
 \leanok
 \uses{atlas:axis:architecture, def:grammar-analytic-properties}
 \texttt{f\_$\theta$ (c $\bullet$ x) = c $\bullet$ f\_$\theta$ x} for \texttt{c > 0}, as for bias-free ReLU networks.
+\end{definition}
+
+\begin{definition}[Activation with a bounded, Lipschitz derivative]\label{atlas:architecture:smooth-activation}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "regularity", "role": "primitive", "status": "planned", "card": "atlas/assumptions/architecture/smooth-activation.md"}
+\notready
+\uses{atlas:axis:architecture}
+The activation is differentiable, its derivative is bounded by \texttt{L} and Lipschitz, as for GELU, tanh and the sigmoid (not ReLU).
 \end{definition}
 
 \begin{definition}[Smooth in the parameters]\label{atlas:architecture:smooth-in-params}
@@ -5133,6 +5170,18 @@ A setting satisfying torch-mlp satisfies input-lipschitz.
 In Lean.
 \end{proof}
 
+\begin{lemma}[torch-mlp + bias-free $\Rightarrow$ positively-homogeneous]\label{atlas:implies:architecture:torch-mlp-bias-free:positively-homogeneous}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:torch-mlp", "atlas:architecture:bias-free"], "to": "atlas:architecture:positively-homogeneous"}
+\lean{OpenTheory.Grammar.Properties.grammarMlp_positivelyHomogeneous}
+\leanok
+\uses{atlas:architecture:torch-mlp, atlas:architecture:bias-free, atlas:architecture:positively-homogeneous}
+A setting satisfying torch-mlp, bias-free satisfies positively-homogeneous.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
 \begin{lemma}[transformer $\Rightarrow$ heads-eq]\label{atlas:implies:architecture:transformer:heads-eq}
 % atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:transformer"], "to": "atlas:architecture:heads-eq"}
 \lean{OpenTheory.Assumptions.Architecture.TransformerEncoder.headsEq}
@@ -5294,7 +5343,7 @@ In Lean.
 \begin{definition}[Algorithm axis]\label{atlas:axis:algorithm}
 % atlas: {"space": "assumption", "axis": "algorithm", "role": "axis"}
 \uses{def:space_setting}
-The algorithm axis of a setting. Families: dynamics, initialization, parameterization.
+The algorithm axis of a setting. Families: dynamics, estimator, initialization, parameterization, regularization.
 \end{definition}
 
 \begin{definition}[Adam and AdamW]\label{atlas:algorithm:adam}
@@ -5319,6 +5368,20 @@ The learner samples from a posterior; Mathlib's \texttt{posterior} is the target
 Every transition is a Dirac mass.
 \end{definition}
 
+\begin{definition}[Diagonal preconditioning]\label{atlas:algorithm:diagonal-preconditioned}
+% atlas: {"space": "assumption", "axis": "algorithm", "family": "dynamics", "role": "primitive", "status": "planned", "card": "atlas/assumptions/algorithm/diagonal-preconditioned.md"}
+\notready
+\uses{atlas:axis:algorithm}
+Each step is \texttt{$\theta$ $\leftarrow$ $\theta$ - $\eta$ $\odot$ g} with a per-coordinate step size \texttt{$\eta$}: sign descent and memoryless Adam are instances.
+\end{definition}
+
+\begin{definition}[Stop at a training-loss threshold]\label{atlas:algorithm:early-stopping}
+% atlas: {"space": "assumption", "axis": "algorithm", "family": "dynamics", "role": "primitive", "status": "planned", "card": "atlas/assumptions/algorithm/early-stopping.md"}
+\notready
+\uses{atlas:axis:algorithm}
+Training stops at a data-dependent time: a fixed multiple of the first time the training loss falls below a threshold \texttt{$\rho$}.
+\end{definition}
+
 \begin{definition}[Gradient descent]\label{atlas:algorithm:gradient-descent}
 % atlas: {"space": "assumption", "axis": "algorithm", "family": "dynamics", "role": "primitive", "status": "defined", "card": "atlas/assumptions/algorithm/gradient-descent.md"}
 \lean{OpenTheory.Assumptions.Algorithm.GradientDescent}
@@ -5334,12 +5397,40 @@ Full-batch GD. Reuses: TorchLean: Optim.GD.step.
 Continuous-time descent.
 \end{definition}
 
+\begin{definition}[Bayes posterior under a scale-invariant prior]\label{atlas:algorithm:scale-invariant-prior}
+% atlas: {"space": "assumption", "axis": "algorithm", "family": "dynamics", "role": "primitive", "status": "planned", "card": "atlas/assumptions/algorithm/scale-invariant-prior.md"}
+\notready
+\uses{atlas:axis:algorithm}
+The learner uses the posterior (mean) under the improper prior \texttt{|u|\^{}($\alpha$-1) du}, which is not a probability measure.
+\end{definition}
+
 \begin{definition}[Single-example SGD]\label{atlas:algorithm:sgd}
 % atlas: {"space": "assumption", "axis": "algorithm", "family": "dynamics", "role": "primitive", "status": "defined", "card": "atlas/assumptions/algorithm/sgd.md"}
 \lean{OpenTheory.Assumptions.Algorithm.SGD}
 \leanok
 \uses{atlas:axis:algorithm}
 One uniformly random example per step. Reuses: TorchLean: Optim.GD.step, Mathlib: uniformOn.
+\end{definition}
+
+\begin{definition}[Truncated SVD]\label{atlas:algorithm:svd-truncation}
+% atlas: {"space": "assumption", "axis": "algorithm", "family": "estimator", "role": "primitive", "status": "planned", "card": "atlas/assumptions/algorithm/svd-truncation.md"}
+\notready
+\uses{atlas:axis:algorithm}
+The output is the singular-value truncation at a threshold \texttt{$\tau$} of the data cross-covariance: the singular values below \texttt{$\tau$} are set to zero.
+\end{definition}
+
+\begin{definition}[Data-aligned initialization]\label{atlas:algorithm:aligned-init}
+% atlas: {"space": "assumption", "axis": "algorithm", "family": "initialization", "role": "primitive", "status": "planned", "card": "atlas/assumptions/algorithm/aligned-init.md"}
+\notready
+\uses{atlas:axis:algorithm}
+The initial weights are aligned with the singular vectors of the data cross-covariance (a spectral start).
+\end{definition}
+
+\begin{definition}[Balanced initialization]\label{atlas:algorithm:balanced-init}
+% atlas: {"space": "assumption", "axis": "algorithm", "family": "initialization", "role": "primitive", "status": "planned", "card": "atlas/assumptions/algorithm/balanced-init.md"}
+\notready
+\uses{atlas:axis:algorithm}
+For a factored network \texttt{x $\mapsto$ B A x}, the start satisfies \texttt{A A$^\top$ = B$^\top$ B}, a balance the gradient flow preserves.
 \end{definition}
 
 \begin{definition}[Deterministic initialization]\label{atlas:algorithm:deterministic-init}
@@ -5366,6 +5457,13 @@ IID centred Gaussian coordinates. Reuses: Mathlib: gaussianReal.
 The law of the initial training state.
 \end{definition}
 
+\begin{definition}[Vanishing initialization scale]\label{atlas:algorithm:small-init}
+% atlas: {"space": "assumption", "axis": "algorithm", "family": "initialization", "role": "primitive", "status": "planned", "card": "atlas/assumptions/algorithm/small-init.md"}
+\notready
+\uses{atlas:axis:algorithm}
+The initialization is \texttt{$\varepsilon$} times a fixed start and the statement holds in the limit \texttt{$\varepsilon$ $\to$ 0}, the regime of saddle-to-saddle dynamics and plateaus.
+\end{definition}
+
 \begin{definition}[$\mu$P scaling]\label{atlas:algorithm:mup}
 % atlas: {"space": "assumption", "axis": "algorithm", "family": "parameterization", "role": "primitive", "status": "informal", "card": "atlas/assumptions/algorithm/mup.md"}
 \lean{OpenTheory.MuPScaling}
@@ -5378,6 +5476,13 @@ Maximal-update parameterization.
 \lean{OpenTheory.NTKScaling}
 \uses{atlas:axis:algorithm}
 Neural-tangent parameterization.
+\end{definition}
+
+\begin{definition}[Weight decay]\label{atlas:algorithm:weight-decay}
+% atlas: {"space": "assumption", "axis": "algorithm", "family": "regularization", "role": "primitive", "status": "planned", "card": "atlas/assumptions/algorithm/weight-decay.md"}
+\notready
+\uses{atlas:axis:algorithm}
+The algorithm descends the empirical risk plus \texttt{$\lambda$ $\|$$\theta$$\|$$^2$}: an \texttt{$\ell$$^2$} penalty on the parameters, part of the training objective but not of the loss of a prediction.
 \end{definition}
 
 \begin{definition}[Generated algorithm primitives: torch-optimizer-torch-lean (11)]\label{atlas:algorithm:gen:torch-optimizer-torch-lean}
@@ -5672,6 +5777,21 @@ every \texttt{$\varepsilon$' > $\varepsilon$}), and \texttt{Near $\infty$ T} con
 \texttt{$\varepsilon$}, membership forces \texttt{T} nonempty.
 \end{definition}
 
+\begin{theorem}[additivity on a finite abelian group]\label{atlas:bridge:bridge-additivity-finite-group}
+% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["add-hom"], "card": "atlas/bridge/bridge-additivity-finite-group.md", "access": "queries", "constant": "(3 \u2212 \u221a5)/2, valid when the rejection rate is below 1/6"}
+\lean{OpenTheory.Bridge.LinearityZMod.blr, OpenTheory.Bridge.LinearityZMod.rej_eq_zero_of_isAddHom, OpenTheory.Bridge.rej_linearityCheck_eq_zmod, OpenTheory.Bridge.localToGlobal_zmod_of_lt, OpenTheory.Bridge.locate_of_lt, OpenTheory.Bridge.locate_zmod}
+\leanok
+\uses{atlas:task:add-hom, thm:bridge-zmod}
+The additivity check \texttt{f x + f y = f (x + y)} on uniform pairs of a finite abelian group: an additive
+task never fails it, and a task failing it with rate \texttt{rej < 1/6} is within \texttt{((3 - $\surd$5)/2) rej} of an
+additive map (majority vote). The row of docs/atlas.md \S{}4 for modular addition.
+\end{theorem}
+
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
 \begin{theorem}[invariance under a finite group, constant 1]\label{atlas:bridge:bridge-invariance}
 % atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["invariant", "invariant-law"], "card": "atlas/bridge/bridge-invariance.md", "access": "queries", "constant": "1"}
 \lean{OpenTheory.Bridge.Invariance.distToSet_le_rej, OpenTheory.Bridge.Invariance.invariance_localToGlobal, OpenTheory.Bridge.Invariance.locate_invariance}
@@ -5744,6 +5864,21 @@ The map \texttt{x $\mapsto$ x $\circ$ s} is Mathlib's action of the domain-actio
 invariance theorem (\texttt{bridge-invariance}) applies to it, with constant 1 under any
 permutation-invariant population. IID product laws and the uniform law are permutation-invariant
 (\texttt{smulInvariantMeasure\_domMulAct\_perm\_pi}, \texttt{\ldots{}\_uniformOn}).
+\end{theorem}
+
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{theorem}[the exact modular-addition law from queries]\label{atlas:bridge:bridge-group-law}
+% atlas: {"part": "bridge", "role": "bridge", "kind": "tester", "axis": "task", "status": "proved", "primitives": ["group-law"], "card": "atlas/bridge/bridge-group-law.md", "access": "queries"}
+\lean{OpenTheory.Bridge.LinearityZMod.modularAddition_complete, OpenTheory.Bridge.LinearityZMod.modularAddition_sound, OpenTheory.Bridge.modularAddition_localToGlobal_of_lt, OpenTheory.Bridge.locate_modularAddition, OpenTheory.Bridge.Demo.generatorCheck, OpenTheory.Bridge.Demo.groupLawQueryLaw, OpenTheory.Bridge.Demo.generator_accept_le, OpenTheory.Bridge.Demo.locate_groupLaw}
+\leanok
+\uses{atlas:task:group-law, thm:w15-locate-group-law}
+Additivity alone locates the additive maps, not addition itself. Two generator tests with sampled
+votes pin the law down: with probability at least \texttt{1 - exp(-2mt$^2$)}, if all three tests accept then
+the task is within \texttt{((3 - $\surd$5)/2)($\tau$ + t)} of \texttt{(a, b) $\mapsto$ a + b}. Addition passes all three tests.
 \end{theorem}
 
 \begin{proof}
@@ -6595,6 +6730,7 @@ Flatten the $m\times d$ displacement matrix via $\mathrm{finProdFinEquiv}$ so th
 \end{proof}
 
 \begin{lemma}[Horizon-free contractive MLP trajectory and statistical risk]\label{lem:mlp_contractive}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:fixed-design", "atlas:task:additive-noise", "atlas:task:bounded-noise", "atlas:objective:squared", "atlas:architecture:two-layer", "atlas:architecture:smooth-activation", "atlas:algorithm:gradient-descent", "atlas:algorithm:weight-decay"], "regionLean": "informal", "card": "atlas/theorems/mlp-contractive-fixed-design.md"}
 \lean{OpenTheory.MLPContractive.nonlinearBatchStep_norm_le, OpenTheory.MLPContractive.contractive_norm_le, OpenTheory.MLPContractive.contractive_shift_le, OpenTheory.MLPContractive.contractive_residual_le, OpenTheory.MLPContractive.accumulated_contracting_vector_defect, OpenTheory.MLPContractive.linearBatchStep_contractive, OpenTheory.MLPContractive.contractive_nonlinear_linear_param_gap, OpenTheory.MLPContractive.contractive_nonlinear_linear_output_gap, OpenTheory.MLPContractive.contractive_batch_trained_ridge_gap, OpenTheory.MLPContractive.contractive_batch_pointwise_error_le, OpenTheory.MLPContractive.contractive_batch_expected_mse, OpenTheory.MLPContractive.contractive_batch_expected_mse_of_rank}
 \leanok
 \uses{lem:mlp_batch_risk}
@@ -6678,6 +6814,7 @@ Complete the square in $\eta$ to prove optimality of $\eta^\star = 1/S_{\mathrm{
 \end{proof}
 
 \begin{lemma}[Trajectory-localized out-of-sample generalization bound]\label{lem:trajectory_generalization}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:objective:lipschitz-in-output", "atlas:architecture:lipschitz-in-params", "atlas:architecture:norm-bounded"], "regionLean": "informal", "card": "atlas/theorems/param-ball-cover.md"}
 \lean{OpenTheory.TrajectoryGeneralization.forward_param_diff_le, OpenTheory.TrajectoryGeneralization.paramLoss_lipschitz, OpenTheory.TrajectoryGeneralization.clippedSqLoss_lipschitz, OpenTheory.TrajectoryGeneralization.clippedSqLoss_param_lipschitz, OpenTheory.TrajectoryGeneralization.trajectoryBall_loss_cover, OpenTheory.TrajectoryGeneralization.trajectory_uniform_deviation_tail, OpenTheory.TrajectoryGeneralization.contractive_trajectory_in_ball, OpenTheory.TrajectoryGeneralization.contractive_trajectory_generalization_tail, OpenTheory.TrajectoryGeneralization.approx_erm_trajectory_excess_risk_tail}
 \leanok
 \uses{lem:mlp_contractive, lem:forward_lipschitz}
@@ -6737,6 +6874,7 @@ Decompose $F(u+\Delta) - y = r_u + (J_u\Delta + \mathrm{rem})$ around the shifte
 \end{proof}
 
 \begin{lemma}[Diagonal preconditioned and SignGD/Adam-style optimization speedup]\label{lem:preconditioned_descent}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T3", "modality": "upper", "pillar": "T3", "pillarNode": "atlas:pillar:T3", "status": "proved", "region": ["atlas:joint:preconditioned-pl-risk", "atlas:algorithm:diagonal-preconditioned"], "regionLean": "informal", "card": "atlas/theorems/preconditioned-pl-convergence.md"}
 \lean{OpenTheory.PreconditionedDescent.anisotropic_sharpness_descent, OpenTheory.PreconditionedDescent.optimal_diagonal_progress_eq, OpenTheory.PreconditionedDescent.optimal_diagonal_descent_drop, OpenTheory.PreconditionedDescent.coordProgress_sub_eq_sum_sq, OpenTheory.PreconditionedDescent.optimal_diagonal_maximizes_progress, OpenTheory.PreconditionedDescent.diagonal_vs_scalar_gap_eq, OpenTheory.PreconditionedDescent.diagonal_dominates_scalar_sgd, OpenTheory.PreconditionedDescent.diagonal_strictly_beats_scalar_sgd, OpenTheory.PreconditionedDescent.diagonal_dominates_any_scalar_step, OpenTheory.PreconditionedDescent.signGD_descent, OpenTheory.PreconditionedDescent.signGD_optimal_lr_drop, OpenTheory.PreconditionedDescent.signGD_strictly_beats_scalar_sgd, OpenTheory.PreconditionedDescent.preconditioned_pl_geometric_convergence}
 \leanok
 \uses{lem:local_sharpness_descent}
@@ -6777,6 +6915,7 @@ Square $\|\nabla\mathcal{L}_0(u)\|_2 = \frac{1}{n}\|J_u^* r_u\|_2 \ge \frac{\sig
 \end{proof}
 
 \begin{lemma}[In-context associative retrieval dynamics and step complexity]\label{lem:in_context_retrieval}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T3", "modality": "upper", "pillar": "T3", "pillarNode": "atlas:pillar:T3", "status": "proved", "region": ["atlas:task:associative-retrieval", "atlas:architecture:single-head", "atlas:algorithm:gradient-descent", "atlas:objective:squared"], "regionLean": "informal", "card": "atlas/theorems/in-context-retrieval.md"}
 \lean{OpenTheory.InContextRetrieval.logitMargin_after_step, OpenTheory.InContextRetrieval.logitMargin_trajectory_ge, OpenTheory.InContextRetrieval.bilinearScore_step_eq, OpenTheory.InContextRetrieval.queryStep_score_separation, OpenTheory.InContextRetrieval.bilinearQueryStep_margin_growth, OpenTheory.InContextRetrieval.icl_attention_weight_convergence_real_sub, OpenTheory.InContextRetrieval.icl_retrieval_error_exponential_decay, OpenTheory.InContextRetrieval.icl_step_complexity_certificate, OpenTheory.InContextRetrieval.icl_population_risk_bound}
 \leanok
 \uses{lem:attention_logit_stability, lem:attention_ablation, lem:reuse_risk_envelopes}
@@ -7032,6 +7171,7 @@ sets can be gamed by the certified party \cite{luck2026certified}; election risk
 use public randomness in the same way \cite{lindeman2012gentle}.
 
 \begin{theorem}[Soundness of a pool-rate certificate]\label{thm:pool_rate_sound}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:design-based"], "regionLean": "informal", "card": "atlas/theorems/design-pool-rate.md"}
 \lean{OpenTheory.DesignSampling.rate_sound, OpenTheory.DesignSampling.bad_subset, OpenTheory.DesignSampling.card_deriveIndex_fiber_le, OpenTheory.DesignSampling.card_derive_preimage_le, OpenTheory.DesignSampling.sampleLaw_uniformPool, OpenTheory.DesignSampling.card_clopperPearson_le}
 \leanok
 \uses{thm:binomial_test_set}
@@ -7125,6 +7265,7 @@ Count item by item. Every prefix has exactly $(2^b)^{n-m}$ extensions.
 \end{proof}
 
 \begin{theorem}[Exact finite-sample prediction-powered failure rate]\label{thm:judged_rate}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:design-based"], "regionLean": "informal", "card": "atlas/theorems/design-judged-rate.md"}
 \lean{OpenTheory.JudgedRate.Claim, OpenTheory.JudgedRate.bad, OpenTheory.JudgedRate.bad_frac, OpenTheory.JudgedRate.Claim.sound, OpenTheory.JudgedRate.Claim.sound_alarms}
 \leanok
 \uses{thm:pool_rate_sound, lem:rectifier, def:pool_rate_claim}
@@ -7208,6 +7349,7 @@ compact interval, and a $C^1$ field is Lipschitz on a closed ball.
 \end{proof}
 
 \begin{theorem}[Bayes second moment for a scale-invariant prior]\label{thm:bayes_scale_invariant}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "exact", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:task:additive-noise", "atlas:task:gaussian-noise", "atlas:algorithm:scale-invariant-prior", "atlas:objective:squared"], "regionLean": "informal", "card": "atlas/theorems/bayes-scale-invariant-prior.md"}
 \lean{OpenTheory.BayesToy.integrable_abs_rpow_mul_exp, OpenTheory.BayesToy.hasDerivAt_q, OpenTheory.BayesToy.hasDerivAt_q1, OpenTheory.BayesToy.integral_Fode', OpenTheory.BayesToy.ode, OpenTheory.BayesToy.q1_sq_le, OpenTheory.BayesToy.abs_L1_le, OpenTheory.BayesToy.gaussian_ibp, OpenTheory.BayesToy.moment_identity, OpenTheory.BayesToy.postMean_eq, OpenTheory.BayesToy.bayes_second_moment}
 \leanok
 Let $\alpha>0$, observe $z\sim N(u,1)$ with the improper prior $|u|^{\alpha-1}du$, and let
@@ -7269,6 +7411,7 @@ The covariance of Mathlib's \texttt{stdGaussian} is the inner product; Fernique 
 \end{proof}
 
 \begin{theorem}[Asymptotic risk of the truncated SVD is the manifold dimension]\label{thm:truncation_risk}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "exact", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:fixed-design", "atlas:task:linear-map", "atlas:task:additive-noise", "atlas:task:gaussian-noise", "atlas:algorithm:svd-truncation", "atlas:objective:squared"], "regionLean": "informal", "card": "atlas/theorems/truncated-svd-risk.md"}
 \uses{lem:truncation_second_order, lem:gaussian_trace}
 \lean{OpenTheory.TruncationRisk.tendsto_risk, OpenTheory.TruncationRank.rankL_eq_rankR, OpenTheory.TruncationRank.sum_hs_sq_tangent_noise, OpenTheory.TruncationRank.tendsto_risk_iid}
 \leanok
@@ -7303,6 +7446,7 @@ of a spectral subspace.
 \end{proof}
 
 \begin{theorem}[The gradient-descent plateau is the truncated SVD and pays the true dimension]\label{thm:gd_plateau_end_to_end}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "exact", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:fixed-design", "atlas:task:linear-map", "atlas:task:additive-noise", "atlas:task:gaussian-noise", "atlas:architecture:deep-linear", "atlas:algorithm:gradient-flow", "atlas:algorithm:small-init", "atlas:algorithm:aligned-init", "atlas:objective:squared"], "regionLean": "informal", "card": "atlas/theorems/gd-plateau-end-to-end.md"}
 \uses{thm:truncation_risk, lem:truncation_good_event, lem:rrr_rlct_gain}
 \lean{OpenTheory.Plateau.trunc_eq_svd, OpenTheory.Plateau.rotated_plateau, OpenTheory.Plateau.plateau_eq_trunc, OpenTheory.Plateau.gd_plateau_end_to_end}
 \leanok
@@ -7325,6 +7469,7 @@ the good event; Theorem~\ref{thm:truncation_risk} for the risk; Lemma~\ref{lem:r
 \end{proof}
 
 \begin{theorem}[A loss-threshold stopping rule provably lands on the plateau]\label{thm:stopping_rule}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T3", "modality": "exact", "pillar": "T3", "pillarNode": "atlas:pillar:T3", "status": "proved", "region": ["atlas:sampling:fixed-design", "atlas:task:linear-map", "atlas:task:additive-noise", "atlas:task:gaussian-noise", "atlas:architecture:deep-linear", "atlas:algorithm:gradient-flow", "atlas:algorithm:small-init", "atlas:algorithm:aligned-init", "atlas:algorithm:early-stopping", "atlas:objective:squared"], "regionLean": "informal", "card": "atlas/theorems/plateau-stopping-rule.md"}
 \uses{thm:gd_plateau_end_to_end}
 \lean{OpenTheory.Plateau.trainLoss, OpenTheory.Plateau.hitTime, OpenTheory.Plateau.trainLoss_rotate, OpenTheory.Plateau.rotated_plateau_window, OpenTheory.Plateau.plateauMatrix_eq, OpenTheory.Plateau.stopping_rule, OpenTheory.Plateau.good_event, OpenTheory.Plateau.stopping_rule_end_to_end}
 \leanok
@@ -7370,6 +7515,7 @@ the dual identity $\langle h,d\rangle=\langle Qh,d\rangle+\sum_c\varphi_c\langle
 \end{proof}
 
 \begin{theorem}[The plateau from a balanced, non-aligned initialization]\label{thm:balanced_plateau}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T3", "modality": "exact", "pillar": "T3", "pillarNode": "atlas:pillar:T3", "status": "proved", "region": ["atlas:sampling:fixed-design", "atlas:task:linear-map", "atlas:task:additive-noise", "atlas:task:gaussian-noise", "atlas:architecture:deep-linear", "atlas:algorithm:gradient-flow", "atlas:algorithm:small-init", "atlas:algorithm:balanced-init", "atlas:objective:squared"], "regionLean": "informal", "card": "atlas/theorems/balanced-plateau.md"}
 \uses{lem:riccati_window, thm:gd_plateau_end_to_end}
 \lean{OpenTheory.Plateau.gap_const, OpenTheory.Plateau.Zmat_grad, OpenTheory.Plateau.hasDerivAt_Pop, OpenTheory.Plateau.wD, OpenTheory.Plateau.Sop_wD, OpenTheory.Plateau.target_expand, OpenTheory.Plateau.balanced_plateau_diag, OpenTheory.Plateau.balanced_plateau_eq_trunc}
 \leanok
@@ -7431,6 +7577,7 @@ Induction on the number of variables, splitting off the first coordinate.
 \end{proof}
 
 \begin{theorem}[The learning coefficient of a normal-crossing model]\label{thm:normal_crossing_rlct}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "exact", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:architecture:realizes", "atlas:algorithm:bayes-posterior", "atlas:objective:log-loss", "atlas:joint:normal-crossing-loss"], "regionLean": "informal", "card": "atlas/theorems/normal-crossing-rlct.md"}
 \lean{OpenTheory.Singular.cube, OpenTheory.Singular.monomialLoss, OpenTheory.Singular.monomialPrior, OpenTheory.Singular.lintegral_Ioo_rpow_lt_top_iff, OpenTheory.Singular.lintegral_Ioo_rpow_pos, OpenTheory.Singular.zetaIntegrand_eq_prod, OpenTheory.Singular.zetaIntegral_monomial, OpenTheory.Singular.isRLCT_monomial}
 \leanok
 \uses{def:rlct, lem:lintegral_fin_prod}
@@ -7457,6 +7604,7 @@ Fubini and $\int_0^1y^{a}dy=1/(a+1)$.
 \end{proof}
 
 \begin{theorem}[Free energy of a normal-crossing model]\label{thm:normal_crossing_free_energy}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:architecture:realizes", "atlas:algorithm:bayes-posterior", "atlas:objective:log-loss", "atlas:joint:normal-crossing-loss"], "regionLean": "informal", "card": "atlas/theorems/normal-crossing-free-energy.md"}
 \lean{OpenTheory.Singular.lintegral_Ioo_pow, OpenTheory.Singular.measurable_monomialLoss, OpenTheory.Singular.measurable_monomialPrior, OpenTheory.Singular.partition_lower, OpenTheory.Singular.partition, OpenTheory.Singular.freeEnergy_le}
 \leanok
 \uses{lem:lintegral_fin_prod}

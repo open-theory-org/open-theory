@@ -11,7 +11,7 @@ methods = ["pool-rate-certificate"]
 assumptions = ["A5-beacon", "A6-timestamp", "A7-issuer-identity"]
 region = ["design-based"]
 region_lean = "informal"
-atlas = []
+atlas = ["design-pool-rate"]
 references = [{ key = "clopper1934use", relation = "implements" }, { key = "luck2026certified", relation = "background" }]
 +++
 # Claim: pool rate (`pool-rate`, v0.1)
