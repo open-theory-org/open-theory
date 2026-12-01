@@ -44,6 +44,10 @@ Generated views (rewritten by --write, compared otherwise):
 - one `% atlas: {...}` metadata line in each blueprint node a theorem card points to (quantity,
   modality and region), read by blueprint/export_blueprint.py.
 
+atlas/chapters.toml assigns each \\chapter of content.tex to a part (assumptions, theorems, bridge);
+the check fails on a chapter with no part or a listed title that is not a chapter, and
+atlas/atlas.json (`chapters`) carries the assignment.
+
     python3 tests/regression/check_atlas.py           # check
     python3 tests/regression/check_atlas.py --write   # regenerate the views
     python3 tests/regression/check_atlas.py --content=PATH   # use another copy of content.tex
@@ -63,6 +67,7 @@ TOOLS = ROOT / "tools" / "atlas"
 EXCLUSIONS = TOOLS / "exclusions.toml"
 MAP = ATLAS / "map.md"
 JSON_OUT = ATLAS / "atlas.json"
+CHAPTERS = ATLAS / "chapters.toml"
 CONTENT = ROOT / "blueprint" / "src" / "content.tex"
 for _arg in sys.argv[1:]:
     if _arg.startswith("--content="):
@@ -95,6 +100,8 @@ INSTANCE_KINDS = ["elementary", "compositional", "real-world"]
 BRIDGE_KINDS = ["distance", "local-to-global", "tester", "transfer", "limit"]
 BRIDGE_STATUS = {"proved", "open", "published"}
 ACCESS = ["samples", "queries"]
+PARTS = ["assumptions", "theorems", "bridge"]
+UNASSIGNED_CHAPTERS = {"Introduction"}
 RELATIONS = {"implements", "adapts", "formalizes", "background", "contrasts"}
 FIELDS = {
     "primitive": ({"id", "axis", "family", "status", "lean", "reuses", "references"},
@@ -468,7 +475,8 @@ def main() -> int:
         return 1
 
     new_content = render_blueprint(content, prims, insts, thms, index, errors, gen, bridge)
-    data = atlas_data(prims, insts, thms, implies, gen, bridge, new_content)
+    chapters = chapter_parts(new_content, errors)
+    data = atlas_data(prims, insts, thms, implies, gen, bridge, new_content, chapters)
     new_json = dump_json(data)
     new_map = render_map(prims, insts, thms, implies, gen, coverage, bridge, data)
     if errors:
@@ -972,6 +980,31 @@ def unreached_blueprint(content, prims, insts, thms, bridge, gen) -> list[dict]:
     return out
 
 
+def chapter_parts(content: str, errors: list[str]) -> dict[str, str]:
+    """atlas/chapters.toml: the part of the atlas (assumptions, theorems, bridge) of every
+    \\chapter of content.tex, in the order of content.tex."""
+    raw = tomllib.loads(CHAPTERS.read_text(encoding="utf-8"))
+    where = str(CHAPTERS.relative_to(ROOT))
+    part_of: dict[str, str] = {}
+    for part, table in raw.items():
+        if part not in PARTS:
+            errors.append(f"{where}: part {part} not in {PARTS}")
+            continue
+        for title in table.get("chapters", []):
+            if title in part_of:
+                errors.append(f"{where}: chapter {title!r} is in both {part_of[title]} and {part}")
+            part_of[title] = part
+    titles = [t for t in re.findall(r"^\\chapter\{(.*)\}\s*$", content, re.M)
+              if t not in UNASSIGNED_CHAPTERS]
+    for t in titles:
+        if t not in part_of:
+            errors.append(f"{where}: blueprint chapter {t!r} has no part")
+    for t in part_of:
+        if t not in titles:
+            errors.append(f"{where}: {t!r} is not a chapter of {CONTENT.name}")
+    return {t: part_of[t] for t in titles if t in part_of}
+
+
 def dump_json(data: dict) -> str:
     """JSON with one record per line inside lists, so that diffs stay readable."""
     def dump(v, depth: int) -> str:
@@ -986,7 +1019,7 @@ def dump_json(data: dict) -> str:
     return dump(data, 0) + "\n"
 
 
-def atlas_data(prims, insts, thms, implies, gen, bridge, content) -> dict:
+def atlas_data(prims, insts, thms, implies, gen, bridge, content, chapters) -> dict:
     """Everything map.md shows, machine-readable (atlas/atlas.json), so consumers never
     reimplement the closure, modality and access rules."""
     hand = sorted(pid for pid in prims if pid not in gen)
@@ -1041,6 +1074,7 @@ def atlas_data(prims, insts, thms, implies, gen, bridge, content) -> dict:
                              for acc in ACCESS},
             "unreached_blueprint_entries": len(unreached),
         },
+        "chapters": chapters,
         "theorems": theorems,
         "all_settings": [t["id"] for t in theorems if not t["region"]],
         "cells": cells,

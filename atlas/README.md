@@ -65,6 +65,13 @@ no sample-based test can detect. Format: [bridge/README.md](bridge/README.md). `
 checks their fields, ids, Lean names and primitives, lists them and the world-primitive bridge
 status in `map.md` (part III), and gives each card a blueprint node `atlas:bridge:<id>`.
 
+## chapters.toml: the part of each blueprint chapter
+
+The blueprint has no `\part`. `chapters.toml` lists, under `[assumptions]`, `[theorems]` and
+`[bridge]`, the titles of the `\chapter`s of `blueprint/src/content.tex` that belong to that part
+(the Introduction excepted). `check_atlas.py` fails when a chapter has no part or a title is not a
+chapter, and writes the assignment to `atlas.json` (`chapters`), where the platform map reads it.
+
 ## assumptions/&lt;axis&gt;/generated/&lt;source&gt;-&lt;family&gt;.toml: generated primitives
 
 Written by `tools/atlas/generate.py`; do not edit. One primitive is generated for every case of a

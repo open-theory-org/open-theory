@@ -22,6 +22,28 @@
   "bridge_known": {"samples": 4, "queries": 7},
   "unreached_blueprint_entries": 102
  },
+ "chapters": {
+  "The assumption space": "assumptions",
+  "The theorem space": "theorems",
+  "The model grammar": "assumptions",
+  "The bridge: from a real task to a region": "bridge",
+  "From data to a guarantee": "bridge",
+  "Atlas of the assumption space": "assumptions",
+  "Data": "assumptions",
+  "Architectures": "assumptions",
+  "Parameterization": "assumptions",
+  "Representation": "theorems",
+  "Optimization": "theorems",
+  "Generalization": "theorems",
+  "Dynamics": "theorems",
+  "Checked reuse foundation": "theorems",
+  "Certified generalization of a trained network": "theorems",
+  "Design-based certificates from a public seed": "bridge",
+  "Gradient-descent plateau and singular learning": "theorems",
+  "Resolution of singularities and the learning coefficient": "theorems",
+  "Exact integer networks and region certificates": "bridge",
+  "Specifications": "bridge"
+ },
  "theorems": [
   {"id": "analytic-rlct", "quantity": "T4", "modality": "upper", "status": "proved", "region": ["iid", "bayes-posterior"], "region_lean": "informal"},
   {"id": "binomial-test-set", "quantity": "T4", "modality": "upper", "status": "proved", "region": ["iid"], "region_lean": "statement"},
