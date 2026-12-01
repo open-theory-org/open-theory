@@ -5281,7 +5281,7 @@ The µP scale is a parameter of the statement. Proving the rate $c$ from the gra
 \end{lemma}
 \begin{proof}
 \leanok
-Define the rescaled excess risk $g(s) = e^{cs}(L(s)-F)$. By the product and chain rules, $g'(s) = e^{cs}(c(L(s)-F) + L'(s)) \le 0$ for all $s\in\mathbb{R}$. Monotonicity of functions with nonpositive derivative (`image_le_of_deriv_right_le_deriv_boundary`) yields $g(t)\le g(0) = L(0)-F$ for $t\ge 0$, and multiplying by $e^{-ct}>0$ completes the proof.
+Define the rescaled excess risk $g(s) = e^{cs}(L(s)-F)$. By the product and chain rules, $g'(s) = e^{cs}(c(L(s)-F) + L'(s)) \le 0$ for all $s\in\mathbb{R}$. Monotonicity of functions with nonpositive derivative (\texttt{image\_le\_of\_deriv\_right\_le\_deriv\_boundary}) yields $g(t)\le g(0) = L(0)-F$ for $t\ge 0$, and multiplying by $e^{-ct}>0$ completes the proof.
 \end{proof}
 
 \chapter{Generalization}
@@ -5310,7 +5310,7 @@ where $L$ is a Lipschitz constant of $\sigma$.
 \end{lemma}
 \begin{proof}
 \leanok
-Apply the finite-sum Cauchy--Schwarz inequality (`Finset.sum_mul_sq_le_sq_mul_sq`) to $\langle w, x\rangle - \langle w, y\rangle = \langle w, x-y\rangle$ to obtain $|\langle w,x\rangle - \langle w,y\rangle| \le \|w\|_2\|x-y\|_2$, and compose with the activation Lipschitz bound $|\sigma(a)-\sigma(b)|\le L|a-b|$.
+Apply the finite-sum Cauchy--Schwarz inequality (\texttt{Finset.sum\_mul\_sq\_le\_sq\_mul\_sq}) to $\langle w, x\rangle - \langle w, y\rangle = \langle w, x-y\rangle$ to obtain $|\langle w,x\rangle - \langle w,y\rangle| \le \|w\|_2\|x-y\|_2$, and compose with the activation Lipschitz bound $|\sigma(a)-\sigma(b)|\le L|a-b|$.
 \end{proof}
 
 \begin{lemma}[Lipschitz bound for the network]\label{lem:forward_lipschitz}
@@ -5794,7 +5794,7 @@ yielding a horizon-uniform expected in-sample MSE bound under bounded white labe
 \end{lemma}
 \begin{proof}
 \leanok
-Combine the operator-norm bound on the shifted Jacobian with the output-change bound to establish the one-step affine norm recurrence $\|u_{t+1}\|_2 \le q_{\mathrm{nl}}\|u_t\|_2 + c_{\mathrm{nl}}S$. Induct on $t$ using $q_{\mathrm{nl}}<1$ to obtain the geometric fixed-point bound $U_\infty$, and deduce the time-uniform shift and residual envelopes $D_\infty$ and $R_\infty$. Use strict contraction of the strongly convex ridge GD step (`Optim.GD.step_norm_sq_le` and `Optim.GD.q_lt_one_of_mul_sq_lt`) to sum the one-step defects as a convergent geometric series bounded by $\delta_{\mathrm{step}}/(1-q_{\mathrm{gd}})$. Combine with geometric convergence to the ridge solution and integrate via `PredictionGap.sq_norm_le_double` and `MLPFixedDesign.ridge_expected_mse`.
+Combine the operator-norm bound on the shifted Jacobian with the output-change bound to establish the one-step affine norm recurrence $\|u_{t+1}\|_2 \le q_{\mathrm{nl}}\|u_t\|_2 + c_{\mathrm{nl}}S$. Induct on $t$ using $q_{\mathrm{nl}}<1$ to obtain the geometric fixed-point bound $U_\infty$, and deduce the time-uniform shift and residual envelopes $D_\infty$ and $R_\infty$. Use strict contraction of the strongly convex ridge GD step (\texttt{Optim.GD.step\_norm\_sq\_le} and \texttt{Optim.GD.q\_lt\_one\_of\_mul\_sq\_lt}) to sum the one-step defects as a convergent geometric series bounded by $\delta_{\mathrm{step}}/(1-q_{\mathrm{gd}})$. Combine with geometric convergence to the ridge solution and integrate via \texttt{PredictionGap.sq\_norm\_le\_double} and \texttt{MLPFixedDesign.ridge\_expected\_mse}.
 \end{proof}
 
 \begin{lemma}[Feature-learning advantage over frozen initial kernels]\label{lem:feature_learning_advantage}
@@ -5810,7 +5810,7 @@ and strictly reduces the total expected ridge mean squared error $\bigl(\frac{\l
 \end{lemma}
 \begin{proof}
 \leanok
-Specialize `FeatureStep.preactivation_step` to $f_0(x)=0$, $W_{2,i}=s_i/m$, and $\eta_1=m$ to cancel $m$ and obtain the exact shift $y\alpha s_i\|x\|_2^2$. Expand $(p_i + \Delta\mathrm{pre}_i)^2 - p_i^2$ and sum over neurons to establish strict kernel growth. Evaluate the centered ridge objective and finite-noise expected MSE at `MLPEndpoint.ridgeWeights`, put the difference of rational functions over the common denominator $(K_0+\lambda)^2(K_1+\lambda)^2$, and apply positivity under the signal-to-noise threshold. Combine with the Frobenius Pythagorean identity from Lemma~\ref{lem:alignment_le_one} for the subspace residual reduction.
+Specialize \texttt{FeatureStep.preactivation\_step} to $f_0(x)=0$, $W_{2,i}=s_i/m$, and $\eta_1=m$ to cancel $m$ and obtain the exact shift $y\alpha s_i\|x\|_2^2$. Expand $(p_i + \Delta\mathrm{pre}_i)^2 - p_i^2$ and sum over neurons to establish strict kernel growth. Evaluate the centered ridge objective and finite-noise expected MSE at \texttt{MLPEndpoint.ridgeWeights}, put the difference of rational functions over the common denominator $(K_0+\lambda)^2(K_1+\lambda)^2$, and apply positivity under the signal-to-noise threshold. Combine with the Frobenius Pythagorean identity from Lemma~\ref{lem:alignment_le_one} for the subspace residual reduction.
 \end{proof}
 
 \begin{lemma}[Multi-head attention ablation fidelity, residual propagation, and risk transfer]\label{lem:attention_ablation}
@@ -5824,7 +5824,7 @@ Consider an $H$-head hard-masked attention layer $\mathrm{MHA}(x) = \sum_{h=1}^H
 \bigl\|\mathrm{MHA}(x) - \mathrm{MHA}_{\mathrm{keep}}(x)\bigr\| \le \sum_{h\in\mathrm{keep}^c} \|W_{O,h}\|_{\mathrm{op}}\,B_{V,h},
 \]
 and zeroing a single head $h_0$ changes the output by at most $\|W_{O,h_0}\|_{\mathrm{op}}\,B_{V,h_0}$.
-\item \textbf{Downstream residual & multilayer propagation:} Passing the post-attention residual $x + \mathrm{MHA}(x)$ through an $L_{\mathrm{ff}}$-Lipschitz downstream block $G$ bounds the output change by $L_{\mathrm{ff}}\sum_{h\in\mathrm{keep}^c}\|W_{O,h}\|_{\mathrm{op}}B_{V,h}$, and across an $L$-layer residual stack with branch Lipschitz constants $c_t$ and layerwise perturbations $\varepsilon_t$, the end-to-end perturbation is bounded by the recurrence $E_{t+1} = (1+c_t)E_t + \varepsilon_t$.
+\item \textbf{Downstream residual \& multilayer propagation:} Passing the post-attention residual $x + \mathrm{MHA}(x)$ through an $L_{\mathrm{ff}}$-Lipschitz downstream block $G$ bounds the output change by $L_{\mathrm{ff}}\sum_{h\in\mathrm{keep}^c}\|W_{O,h}\|_{\mathrm{op}}B_{V,h}$, and across an $L$-layer residual stack with branch Lipschitz constants $c_t$ and layerwise perturbations $\varepsilon_t$, the end-to-end perturbation is bounded by the recurrence $E_{t+1} = (1+c_t)E_t + \varepsilon_t$.
 \item \textbf{Statistical population risk transfer:} Under a data population $P$ where the mask and value bounds hold almost surely on $\mathrm{keep}^c$, the population squared-error risk of the ablated model is bounded by
 \[
 R_P(\mathrm{MHA}_{\mathrm{keep}}) \le 2\,R_P(\mathrm{MHA}) + 2\left(\sum_{h\in\mathrm{keep}^c} \|W_{O,h}\|_{\mathrm{op}}\,B_{V,h}\right)^2.
@@ -5833,7 +5833,7 @@ R_P(\mathrm{MHA}_{\mathrm{keep}}) \le 2\,R_P(\mathrm{MHA}) + 2\left(\sum_{h\in\m
 \end{lemma}
 \begin{proof}
 \leanok
-Split the full sum over $\mathrm{Fin}\,H$ into $\mathrm{keep}$ and $\mathrm{keep}^c$ via `Finset.sum_add_sum_compl`. Bound each ablated head's row output by $B_{V,h}$ using `Attention.rowOutput_norm_le` and apply the continuous linear operator norm bound $\|W_{O,h}(u)\| \le \|W_{O,h}\|_{\mathrm{op}}\|u\|$. Propagate through $G$ by Lipschitz continuity and through $L$ residual stages by induction on $L$. For the population risk bound, apply `PredictionGap.sq_norm_le_double` pointwise a.e. and integrate against $P.\mathrm{law}$.
+Split the full sum over $\mathrm{Fin}\,H$ into $\mathrm{keep}$ and $\mathrm{keep}^c$ via \texttt{Finset.sum\_add\_sum\_compl}. Bound each ablated head's row output by $B_{V,h}$ using \texttt{Attention.rowOutput\_norm\_le} and apply the continuous linear operator norm bound $\|W_{O,h}(u)\| \le \|W_{O,h}\|_{\mathrm{op}}\|u\|$. Propagate through $G$ by Lipschitz continuity and through $L$ residual stages by induction on $L$. For the population risk bound, apply \texttt{PredictionGap.sq\_norm\_le\_double} pointwise a.e. and integrate against $P.\mathrm{law}$.
 \end{proof}
 
 \begin{lemma}[Local-sharpness adaptive descent, objective coercivity, and discrete PL convergence]\label{lem:local_sharpness_descent}
@@ -5872,7 +5872,7 @@ In particular, under the contractive training condition $q_{\mathrm{nl}}<1$, eve
 \end{lemma}
 \begin{proof}
 \leanok
-Write $f_u(x) - f_v(x)$ as the forward change from base network $\mathrm{atDisplacement}(\mathrm{net}, v)$ under displacement $u-v$, bound preactivation shifts by $\|u-v\|_2\sqrt{E}$, and apply `MLPResidual.forward_change_le` to obtain $|f_u(x)-f_v(x)| \le m A L\sqrt{E}\|u-v\|_2$. Combine with `BallCover.euclideanBall_net` to construct the finite loss cover of $B_{md}(R)$ and apply `Covering.uniform_deviation_tail` and `Covering.approx_learner_tail`.
+Write $f_u(x) - f_v(x)$ as the forward change from base network $\mathrm{atDisplacement}(\mathrm{net}, v)$ under displacement $u-v$, bound preactivation shifts by $\|u-v\|_2\sqrt{E}$, and apply \texttt{MLPResidual.forward\_change\_le} to obtain $|f_u(x)-f_v(x)| \le m A L\sqrt{E}\|u-v\|_2$. Combine with \texttt{BallCover.euclideanBall\_net} to construct the finite loss cover of $B_{md}(R)$ and apply \texttt{Covering.uniform\_deviation\_tail} and \texttt{Covering.approx\_learner\_tail}.
 \end{proof}
 
 \begin{lemma}[Softmax score sensitivity, joint Q/K/V stability, and logit-margin concentration]\label{lem:attention_logit_stability}
@@ -5881,7 +5881,7 @@ Write $f_u(x) - f_v(x)$ as the forward change from base network $\mathrm{atDispl
 \uses{lem:attention_ablation}
 Let $p(s, m) = \mathrm{rowWeights}(s, m)$ denote the hard-masked softmax attention distribution on $\mathrm{Fin}\,n$ when at least one key is unmasked:
 \begin{enumerate}
-\item \textbf{Centered value-dispersion & joint Q/K/V perturbation:} For any reference vector $\bar{v}\in E$ with $\|v_i - \bar{v}\|\le \Delta_V$ on unmasked keys and value shift $\|v_{1,i} - v_{2,i}\|\le \delta_V$, perturbing scores $s_1\to s_2$ and values $v_1\to v_2$ satisfies
+\item \textbf{Centered value-dispersion \& joint Q/K/V perturbation:} For any reference vector $\bar{v}\in E$ with $\|v_i - \bar{v}\|\le \Delta_V$ on unmasked keys and value shift $\|v_{1,i} - v_{2,i}\|\le \delta_V$, perturbing scores $s_1\to s_2$ and values $v_1\to v_2$ satisfies
 \[
 \bigl\|\mathrm{rowOutput}(s_1, m, v_1) - \mathrm{rowOutput}(s_2, m, v_2)\bigr\| \le \Delta_V\,\|p(s_1,m) - p(s_2,m)\|_1 + \delta_V,
 \]
@@ -5892,7 +5892,7 @@ and across $H$ heads, $\|\mathrm{MHA}(s_1, v_1) - \mathrm{MHA}(s_2, v_2)\| \le \
 \end{lemma}
 \begin{proof}
 \leanok
-Since $\sum_i p(s_1,m)_i = \sum_i p(s_2,m)_i = 1$, subtracting $\sum_i (p_1(i)-p_2(i))\bar{v} = 0$ rewrites the output difference in terms of centered values $v_i - \bar{v}$, yielding the $\Delta_V\|p_1-p_2\|_1$ bound by the triangle inequality. For a dominant key $i_\star$, rewrite $\mathrm{rowOutput}(s,m,v) - v_{i_\star} = \sum_{j\ne i_\star} p_j(v_j - v_{i_\star})$ and use $\sum_{j\ne i_\star} p_j = 1 - p_{i_\star} \le \varepsilon$. Under a logit margin $\gamma$, `Attention.weight_formula` gives $\exp(s_j) \le e^{-\gamma}\exp(s_{i_\star})$ on unmasked keys $j\ne i_\star$, and summing over the $n-1$ non-dominant keys bounds the tail mass by $(n-1)e^{-\gamma}$.
+Since $\sum_i p(s_1,m)_i = \sum_i p(s_2,m)_i = 1$, subtracting $\sum_i (p_1(i)-p_2(i))\bar{v} = 0$ rewrites the output difference in terms of centered values $v_i - \bar{v}$, yielding the $\Delta_V\|p_1-p_2\|_1$ bound by the triangle inequality. For a dominant key $i_\star$, rewrite $\mathrm{rowOutput}(s,m,v) - v_{i_\star} = \sum_{j\ne i_\star} p_j(v_j - v_{i_\star})$ and use $\sum_{j\ne i_\star} p_j = 1 - p_{i_\star} \le \varepsilon$. Under a logit margin $\gamma$, \texttt{Attention.weight\_formula} gives $\exp(s_j) \le e^{-\gamma}\exp(s_{i_\star})$ on unmasked keys $j\ne i_\star$, and summing over the $n-1$ non-dominant keys bounds the tail mass by $(n-1)e^{-\gamma}$.
 \end{proof}
 
 \begin{lemma}[First-principles MLP local sharpness and unconditional coercive trajectory]\label{lem:mlp_derived_sharpness}
@@ -5915,7 +5915,7 @@ Consequently, when $\|F(0)-y\|_2\le S$ and the step size satisfies $0\le \eta \l
 \end{lemma}
 \begin{proof}
 \leanok
-Decompose $F(u+\Delta) - y = r_u + (J_u\Delta + \mathrm{rem})$ around the shifted network $\mathrm{atDisplacement}(\mathrm{net}, u)$. Bound $\|J_u\Delta + \mathrm{rem}\|_2 \le \sqrt{n} m A L\sqrt{E}\|\Delta\|_2$ via `MLPBatchBounds.batchOutput_change_le` and $\|\mathrm{rem}\|_2 \le \sqrt{n} M m A E\|\Delta\|_2^2$ via `MLPBatchBounds.output_remainder_le`. Expand $\|r_u + (J_u\Delta + \mathrm{rem})\|_2^2$ and $\|u+\Delta\|_2^2$ using `norm_add_sq_real`, identify the linear term $\langle \nabla\mathcal{L}(u), \Delta\rangle$ via adjointness of $J_u$, and bound $\langle r_u, \mathrm{rem}\rangle \le R\|\mathrm{rem}\|_2$ by Cauchy--Schwarz. Induct on $t$ using Lemma~\ref{lem:local_sharpness_descent}: at each step $\mathcal{L}(u_t)\le \mathcal{L}(0)$ implies $\|r_{u_t}\|_2\le S$, which keeps the local sharpness bounded by $S_{\mathrm{MLP}}(S)$ for step $t+1$. Telescope the one-step drops to bound the minimum squared gradient norm over $T$ steps.
+Decompose $F(u+\Delta) - y = r_u + (J_u\Delta + \mathrm{rem})$ around the shifted network $\mathrm{atDisplacement}(\mathrm{net}, u)$. Bound $\|J_u\Delta + \mathrm{rem}\|_2 \le \sqrt{n} m A L\sqrt{E}\|\Delta\|_2$ via \texttt{MLPBatchBounds.batchOutput\_change\_le} and $\|\mathrm{rem}\|_2 \le \sqrt{n} M m A E\|\Delta\|_2^2$ via \texttt{MLPBatchBounds.output\_remainder\_le}. Expand $\|r_u + (J_u\Delta + \mathrm{rem})\|_2^2$ and $\|u+\Delta\|_2^2$ using \texttt{norm\_add\_sq\_real}, identify the linear term $\langle \nabla\mathcal{L}(u), \Delta\rangle$ via adjointness of $J_u$, and bound $\langle r_u, \mathrm{rem}\rangle \le R\|\mathrm{rem}\|_2$ by Cauchy--Schwarz. Induct on $t$ using Lemma~\ref{lem:local_sharpness_descent}: at each step $\mathcal{L}(u_t)\le \mathcal{L}(0)$ implies $\|r_{u_t}\|_2\le S$, which keeps the local sharpness bounded by $S_{\mathrm{MLP}}(S)$ for step $t+1$. Telescope the one-step drops to bound the minimum squared gradient norm over $T$ steps.
 \end{proof}
 
 \begin{lemma}[Diagonal preconditioned and SignGD/Adam-style optimization speedup]\label{lem:preconditioned_descent}
@@ -5935,7 +5935,7 @@ which is strictly positive whenever any active gradient coordinate $g_{i_0}\ne 0
 \end{lemma}
 \begin{proof}
 \leanok
-Complete the square coordinate by coordinate to establish $\sum_i g_i^2/(2S_i) - \mathrm{coordProgress}(\eta,S,g) = \sum_i \frac{S_i}{2}(\eta_i - 1/S_i)^2 g_i^2 \ge 0$. Combine fractions over $2 S_i S_{\max}$ for the scalar SGD comparison and apply `Finset.sum_pos'` when an active coordinate has $S_{i_0} < S_{\max}$. For SignGD, use $\mathrm{sign}(x)x = |x|$ and $\mathrm{sign}(x)^2 \le 1$ to obtain the quadratic bound in $\eta$ and substitute $\eta_{\mathrm{sign}} = \|g\|_1/\|S\|_1$.
+Complete the square coordinate by coordinate to establish $\sum_i g_i^2/(2S_i) - \mathrm{coordProgress}(\eta,S,g) = \sum_i \frac{S_i}{2}(\eta_i - 1/S_i)^2 g_i^2 \ge 0$. Combine fractions over $2 S_i S_{\max}$ for the scalar SGD comparison and apply \texttt{Finset.sum\_pos'} when an active coordinate has $S_{i_0} < S_{\max}$. For SignGD, use $\mathrm{sign}(x)x = |x|$ and $\mathrm{sign}(x)^2 \le 1$ to obtain the quadratic bound in $\eta$ and substitute $\eta_{\mathrm{sign}} = \|g\|_1/\|S\|_1$.
 \end{proof}
 
 \begin{lemma}[Nonlinear global PL convergence to zero training loss and $\mup$ acceleration]\label{lem:joint_pl_convergence}
@@ -5989,7 +5989,7 @@ For an $L$-layer Transformer residual stack $\mathrm{residualTrajectory}(L, \mat
 \end{lemma}
 \begin{proof}
 \leanok
-Factor $\|u-v\|_2$ out of `residualPerturbationEnvelope` by induction on $L$ (`transformerPerturbationEnvelope_smul`) and apply `multilayer_residual_perturbation`. Under $1/L$ depth scaling, bound the recurrence by $L_0(1+c_0/L)^L \le L_0 e^{c_0}$. Combine with `BallCover.euclideanBall_net` and `Covering.uniform_deviation_tail` for the generalization tail. For safety interventions, combine `multilayer_residual_perturbation` and `PredictionGap.sq_norm_le_double` under `P.risk_le_envelope`, and use linearity of $P_{\mathrm{unsafe}}$ over `keep`.
+Factor $\|u-v\|_2$ out of \texttt{residualPerturbationEnvelope} by induction on $L$ (\texttt{transformerPerturbationEnvelope\_smul}) and apply \texttt{multilayer\_residual\_perturbation}. Under $1/L$ depth scaling, bound the recurrence by $L_0(1+c_0/L)^L \le L_0 e^{c_0}$. Combine with \texttt{BallCover.euclideanBall\_net} and \texttt{Covering.uniform\_deviation\_tail} for the generalization tail. For safety interventions, combine \texttt{multilayer\_residual\_perturbation} and \texttt{PredictionGap.sq\_norm\_le\_double} under \texttt{P.risk\_le\_envelope}, and use linearity of $P_{\mathrm{unsafe}}$ over \texttt{keep}.
 \end{proof}
 
 \begin{lemma}[Convolutional translation equivariance, receptive-field locality, and a comparison of CNN vs.\ MLP covering upper bounds]\label{lem:convolutional_generalization}
@@ -6005,7 +6005,7 @@ For a $c$-channel convolutional layer with filter width $k \le d$, shared weight
 \end{lemma}
 \begin{proof}
 \leanok
-Equivariance follows from associativity and commutativity of index addition in $\mathrm{Fin}\,d$, and pooling invariance follows by reindexing the spatial sum along `Equiv.addRight s`. Cauchy--Schwarz on each $k$-dimensional patch bounds the parameter perturbation by $c A L\sqrt{E_{\mathrm{patch}}}\|u-v\|_2$ uniformly across spatial positions. Monotonicity of `coverAxis` in the parameter dimension $ck < cd$ together with strict power growth yields the strict covering and $k/d$ sample complexity separation.
+Equivariance follows from associativity and commutativity of index addition in $\mathrm{Fin}\,d$, and pooling invariance follows by reindexing the spatial sum along \texttt{Equiv.addRight s}. Cauchy--Schwarz on each $k$-dimensional patch bounds the parameter perturbation by $c A L\sqrt{E_{\mathrm{patch}}}\|u-v\|_2$ uniformly across spatial positions. Monotonicity of \texttt{coverAxis} in the parameter dimension $ck < cd$ together with strict power growth yields the strict covering and $k/d$ sample complexity separation.
 \end{proof}
 
 \chapter{Certified generalization of a trained network}
