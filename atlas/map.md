@@ -11,8 +11,8 @@ near a region, and what survives the move to that neighbourhood.
 
 | Part | Organized by | Size | Gaps |
 | --- | --- | --- | --- |
-| [I. Assumptions](#i-assumption-space) | 6 axes | 197 primitives (155 defined), 1454 generated, 4 instances | [I.4](#i4-gaps) |
-| [II. Theorems](#ii-theorem-space) | 4 quantities × 4 modalities | 41 theorems (13 with the region in the statement), 10 of 16 pairs, covered cells 10 of 3152 | [II.4](#ii4-gaps) |
+| [I. Assumptions](#i-assumption-space) | 6 axes | 199 primitives (155 defined), 1454 generated, 4 instances | [I.4](#i4-gaps) |
+| [II. Theorems](#ii-theorem-space) | 4 quantities × 4 modalities | 41 theorems (13 with the region in the statement), 10 of 16 pairs, covered cells 10 of 3184 | [II.4](#ii4-gaps) |
 | [III. Bridge](#iii-bridge) | 5 kinds | 16 cards (0 open); located or proved untestable: samples 4 of 98, queries 8 of 98 | [III.3](#iii3-gaps) |
 
 ## I. Assumption space
@@ -61,12 +61,12 @@ are their instances (→ marks a proved implication or a definitional specializa
   - initialization: [`aligned-init`](assumptions/algorithm/aligned-init.md) *(planned)*, [`balanced-init`](assumptions/algorithm/balanced-init.md) *(planned)*, [`deterministic-init`](assumptions/algorithm/deterministic-init.md), [`gaussian-init`](assumptions/algorithm/gaussian-init.md), [`init-law`](assumptions/algorithm/init-law.md), [`small-init`](assumptions/algorithm/small-init.md) *(planned)*
   - parameterization: [`mup`](assumptions/algorithm/mup.md) *(informal)*, [`ntk`](assumptions/algorithm/ntk.md) *(informal)*
   - regularization: [`weight-decay`](assumptions/algorithm/weight-decay.md) *(planned)*
-- **Objective** (7 defined of 7)
-  - form: [`log-loss`](assumptions/objective/log-loss.md), [`squared`](assumptions/objective/squared.md) → nonneg, [`zero-one`](assumptions/objective/zero-one.md) → bounded01
+- **Objective** (7 defined of 8)
+  - form: [`exponential-tail-loss`](assumptions/objective/exponential-tail-loss.md) *(planned)*, [`log-loss`](assumptions/objective/log-loss.md), [`squared`](assumptions/objective/squared.md) → nonneg, [`zero-one`](assumptions/objective/zero-one.md) → bounded01
   - range: [`bounded01`](assumptions/objective/bounded01.md) → nonneg, [`nonneg`](assumptions/objective/nonneg.md)
   - regularity: [`convex-in-output`](assumptions/objective/convex-in-output.md), [`lipschitz-in-output`](assumptions/objective/lipschitz-in-output.md)
-- **Joint** (0 defined of 8)
-  - landscape: [`convex-risk`](assumptions/joint/convex-risk.md) *(planned)*, [`ntk-conditioned`](assumptions/joint/ntk-conditioned.md) *(planned)*, [`pl-risk`](assumptions/joint/pl-risk.md) *(planned)*, [`preconditioned-pl-risk`](assumptions/joint/preconditioned-pl-risk.md) *(planned)*, [`smooth-risk`](assumptions/joint/smooth-risk.md) *(planned)*, [`strongly-convex-risk`](assumptions/joint/strongly-convex-risk.md) *(planned)*
+- **Joint** (0 defined of 9)
+  - landscape: [`convex-risk`](assumptions/joint/convex-risk.md) *(planned)*, [`ntk-conditioned`](assumptions/joint/ntk-conditioned.md) *(planned)*, [`pl-risk`](assumptions/joint/pl-risk.md) *(planned)*, [`preconditioned-pl-risk`](assumptions/joint/preconditioned-pl-risk.md) *(planned)*, [`separable`](assumptions/joint/separable.md) *(planned)*, [`smooth-risk`](assumptions/joint/smooth-risk.md) *(planned)*, [`strongly-convex-risk`](assumptions/joint/strongly-convex-risk.md) *(planned)*
   - protocol: [`protocol-prefix`](assumptions/joint/protocol-prefix.md) *(informal)*
   - singular: [`normal-crossing-loss`](assumptions/joint/normal-crossing-loss.md) *(informal)*
 
@@ -198,7 +198,7 @@ fails on any other. Per-case statuses: `tools/atlas/coverage.json`.
 
 ### I.4 Gaps
 
-- Planned primitives, no Lean yet (29): `aligned-init`, `associative-retrieval`, `balanced-init`, `barron`, `bayes-posterior`, `bias-free`, `bounded-noise`, `convex-in-params`, `convex-risk`, `deep-linear`, `diagonal-preconditioned`, `early-stopping`, `finite-vc`, `gaussian-noise`, `hierarchical-composition`, `norm-bounded`, `ntk-conditioned`, `param-dim-le`, `pl-risk`, `preconditioned-pl-risk`, `scale-invariant-prior`, `small-init`, `smooth-activation`, `smooth-in-params`, `smooth-risk`, `strongly-convex-in-params`, `strongly-convex-risk`, `svd-truncation`, `weight-decay`.
+- Planned primitives, no Lean yet (31): `aligned-init`, `associative-retrieval`, `balanced-init`, `barron`, `bayes-posterior`, `bias-free`, `bounded-noise`, `convex-in-params`, `convex-risk`, `deep-linear`, `diagonal-preconditioned`, `early-stopping`, `exponential-tail-loss`, `finite-vc`, `gaussian-noise`, `hierarchical-composition`, `norm-bounded`, `ntk-conditioned`, `param-dim-le`, `pl-risk`, `preconditioned-pl-risk`, `scale-invariant-prior`, `separable`, `small-init`, `smooth-activation`, `smooth-in-params`, `smooth-risk`, `strongly-convex-in-params`, `strongly-convex-risk`, `svd-truncation`, `weight-decay`.
 - Informal primitives, only an older declaration (13): `adam`, `design-based`, `gradient-flow`, `identical-steps`, `ignores-past`, `linear`, `markov-steps`, `mup`, `normal-crossing-loss`, `ntk`, `protocol-prefix`, `spiked-covariance`, `stream-prefix`.
 
 ## II. Theorem space
@@ -412,6 +412,7 @@ Hold on every region: [`excess-risk-split`](theorems/excess-risk-split.md) (T4 u
 | algorithm | parameterization | [`mup`](assumptions/algorithm/mup.md) | · · · · | · · · · | · · · · | · · · · |
 | algorithm | parameterization | [`ntk`](assumptions/algorithm/ntk.md) | · · · · | · · · · | · · · · | · · · · |
 | algorithm | regularization | [`weight-decay`](assumptions/algorithm/weight-decay.md) | · · · · | · · · · | · · · · | ◐ · · · |
+| objective | form | [`exponential-tail-loss`](assumptions/objective/exponential-tail-loss.md) | · · · · | · · · · | · · · · | · · · · |
 | objective | form | [`log-loss`](assumptions/objective/log-loss.md) | · · · · | · · · · | · · · · | ◐ · · ◐ |
 | objective | form | [`squared`](assumptions/objective/squared.md) | · · · · | · · · · | ◐ ◐ · ◐ | ◐ · · ◐ |
 | objective | form | [`zero-one`](assumptions/objective/zero-one.md) | · · · · | · · · · | · · · · | ◐ ● ◐ · |
@@ -423,6 +424,7 @@ Hold on every region: [`excess-risk-split`](theorems/excess-risk-split.md) (T4 u
 | joint | landscape | [`ntk-conditioned`](assumptions/joint/ntk-conditioned.md) | · · · · | · · · · | · · · · | · · · · |
 | joint | landscape | [`pl-risk`](assumptions/joint/pl-risk.md) | · · · · | · · · · | · · · · | · · · · |
 | joint | landscape | [`preconditioned-pl-risk`](assumptions/joint/preconditioned-pl-risk.md) | · · · · | · · · · | ◐ · · · | · · · · |
+| joint | landscape | [`separable`](assumptions/joint/separable.md) | · · · · | · · · · | · · · · | · · · · |
 | joint | landscape | [`smooth-risk`](assumptions/joint/smooth-risk.md) | · · · · | · · · · | · · · · | · · · · |
 | joint | landscape | [`strongly-convex-risk`](assumptions/joint/strongly-convex-risk.md) | · · · · | · · · · | · · · · | · · · · |
 | joint | protocol | [`protocol-prefix`](assumptions/joint/protocol-prefix.md) | · · · · | · · · · | · · · · | · · · · |
@@ -433,23 +435,23 @@ Summary by quantity, modality and axis (`covered / partial / open`, where covere
 
 | Quantity × modality | task | population | sampling | architecture | algorithm | objective | joint | all |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 upper | 0 / 0 / 41 | 0 / 3 / 31 | 0 / 9 / 14 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 7 | 0 / 0 / 8 | 0 / 12 / 185 |
-| T1 lower | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 7 | 0 / 0 / 8 | 0 / 0 / 197 |
-| T1 universal | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 7 | 0 / 0 / 8 | 0 / 0 / 197 |
-| T1 exact | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 7 | 0 / 0 / 8 | 0 / 0 / 197 |
-| T2 upper | 0 / 1 / 40 | 0 / 1 / 33 | 0 / 0 / 23 | 0 / 1 / 64 | 0 / 0 / 19 | 0 / 0 / 7 | 0 / 0 / 8 | 0 / 3 / 194 |
-| T2 lower | 0 / 0 / 41 | 1 / 0 / 33 | 0 / 0 / 23 | 1 / 0 / 64 | 0 / 0 / 19 | 0 / 0 / 7 | 0 / 0 / 8 | 2 / 0 / 195 |
-| T2 universal | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 7 | 0 / 0 / 8 | 0 / 0 / 197 |
-| T2 exact | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 7 | 0 / 0 / 8 | 0 / 0 / 197 |
-| T3 upper | 0 / 1 / 40 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 5 / 60 | 0 / 4 / 15 | 0 / 2 / 5 | 0 / 1 / 7 | 0 / 13 / 184 |
-| T3 lower | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 2 / 63 | 0 / 3 / 16 | 0 / 2 / 5 | 0 / 0 / 8 | 0 / 7 / 190 |
-| T3 universal | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 7 | 0 / 0 / 8 | 0 / 0 / 197 |
-| T3 exact | 0 / 3 / 38 | 0 / 0 / 34 | 0 / 1 / 22 | 0 / 1 / 64 | 0 / 5 / 14 | 0 / 2 / 5 | 0 / 0 / 8 | 0 / 12 / 185 |
-| T4 upper | 0 / 6 / 35 | 0 / 4 / 30 | 2 / 9 / 12 | 0 / 8 / 57 | 0 / 4 / 15 | 0 / 6 / 1 | 0 / 1 / 7 | 2 / 38 / 157 |
-| T4 lower | 2 / 0 / 39 | 0 / 0 / 34 | 1 / 9 / 13 | 0 / 2 / 63 | 0 / 0 / 19 | 3 / 0 / 4 | 0 / 0 / 8 | 6 / 11 / 180 |
-| T4 universal | 0 / 0 / 41 | 0 / 1 / 33 | 0 / 9 / 14 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 3 / 4 | 0 / 0 / 8 | 0 / 13 / 184 |
-| T4 exact | 0 / 3 / 38 | 0 / 0 / 34 | 0 / 10 / 13 | 0 / 2 / 63 | 0 / 6 / 13 | 0 / 3 / 4 | 0 / 1 / 7 | 0 / 25 / 172 |
-| **all** | 2 / 14 / 640 | 1 / 9 / 534 | 3 / 47 / 318 | 1 / 21 / 1018 | 0 / 22 / 282 | 3 / 18 / 91 | 0 / 3 / 125 | 10 / 134 / 3008 |
+| T1 upper | 0 / 0 / 41 | 0 / 3 / 31 | 0 / 9 / 14 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 8 | 0 / 0 / 9 | 0 / 12 / 187 |
+| T1 lower | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 8 | 0 / 0 / 9 | 0 / 0 / 199 |
+| T1 universal | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 8 | 0 / 0 / 9 | 0 / 0 / 199 |
+| T1 exact | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 8 | 0 / 0 / 9 | 0 / 0 / 199 |
+| T2 upper | 0 / 1 / 40 | 0 / 1 / 33 | 0 / 0 / 23 | 0 / 1 / 64 | 0 / 0 / 19 | 0 / 0 / 8 | 0 / 0 / 9 | 0 / 3 / 196 |
+| T2 lower | 0 / 0 / 41 | 1 / 0 / 33 | 0 / 0 / 23 | 1 / 0 / 64 | 0 / 0 / 19 | 0 / 0 / 8 | 0 / 0 / 9 | 2 / 0 / 197 |
+| T2 universal | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 8 | 0 / 0 / 9 | 0 / 0 / 199 |
+| T2 exact | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 8 | 0 / 0 / 9 | 0 / 0 / 199 |
+| T3 upper | 0 / 1 / 40 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 5 / 60 | 0 / 4 / 15 | 0 / 2 / 6 | 0 / 1 / 8 | 0 / 13 / 186 |
+| T3 lower | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 2 / 63 | 0 / 3 / 16 | 0 / 2 / 6 | 0 / 0 / 9 | 0 / 7 / 192 |
+| T3 universal | 0 / 0 / 41 | 0 / 0 / 34 | 0 / 0 / 23 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 0 / 8 | 0 / 0 / 9 | 0 / 0 / 199 |
+| T3 exact | 0 / 3 / 38 | 0 / 0 / 34 | 0 / 1 / 22 | 0 / 1 / 64 | 0 / 5 / 14 | 0 / 2 / 6 | 0 / 0 / 9 | 0 / 12 / 187 |
+| T4 upper | 0 / 6 / 35 | 0 / 4 / 30 | 2 / 9 / 12 | 0 / 8 / 57 | 0 / 4 / 15 | 0 / 6 / 2 | 0 / 1 / 8 | 2 / 38 / 159 |
+| T4 lower | 2 / 0 / 39 | 0 / 0 / 34 | 1 / 9 / 13 | 0 / 2 / 63 | 0 / 0 / 19 | 3 / 0 / 5 | 0 / 0 / 9 | 6 / 11 / 182 |
+| T4 universal | 0 / 0 / 41 | 0 / 1 / 33 | 0 / 9 / 14 | 0 / 0 / 65 | 0 / 0 / 19 | 0 / 3 / 5 | 0 / 0 / 9 | 0 / 13 / 186 |
+| T4 exact | 0 / 3 / 38 | 0 / 0 / 34 | 0 / 10 / 13 | 0 / 2 / 63 | 0 / 6 / 13 | 0 / 3 / 5 | 0 / 1 / 8 | 0 / 25 / 174 |
+| **all** | 2 / 14 / 640 | 1 / 9 / 534 | 3 / 47 / 318 | 1 / 21 / 1018 | 0 / 22 / 282 | 3 / 18 / 107 | 0 / 3 / 141 | 10 / 134 / 3040 |
 
 Generated primitives (1454, same rules):
 
@@ -489,9 +491,9 @@ upper, `↓` lower, `≈` universal, `=` exact.
 ### II.4 Gaps
 
 - Empty (quantity, modality) cells (6 of 16): T1 lower, T1 universal, T1 exact, T2 universal, T2 exact, T3 universal.
-- Open matrix cells (3008 of 3152): T1 upper: 185, T1 lower: 197, T1 universal: 197, T1 exact: 197, T2 upper: 194, T2 lower: 195, T2 universal: 197, T2 exact: 197, T3 upper: 184, T3 lower: 190, T3 universal: 197, T3 exact: 185, T4 upper: 157, T4 lower: 180, T4 universal: 184, T4 exact: 172.
+- Open matrix cells (3040 of 3184): T1 upper: 187, T1 lower: 199, T1 universal: 199, T1 exact: 199, T2 upper: 196, T2 lower: 197, T2 universal: 199, T2 exact: 199, T3 upper: 186, T3 lower: 192, T3 universal: 199, T3 exact: 187, T4 upper: 159, T4 lower: 182, T4 universal: 186, T4 exact: 174.
 - Theorems whose region is informal (28 of 41): `analytic-rlct`, `balanced-plateau`, `bayes-scale-invariant-prior`, `deep-linear-gd-exponential-time`, `demo-modular-addition-chain-exact`, `depth-separation-beyond-three`, `design-judged-rate`, `design-pool-rate`, `finite-class-minimax-lower`, `fixed-design-ridge`, `gd-plateau-end-to-end`, `in-context-retrieval`, `mlp-contractive-fixed-design`, `mlp-global-pl-convergence`, `normal-crossing-free-energy`, `normal-crossing-rlct`, `param-ball-cover`, `plateau-flow`, `plateau-stopping-rule`, `preconditioned-pl-convergence`, `risk-exponential-approach`, `sgd-last-iterate-constant-dimension`, `sgd-leap-complexity`, `trained-ridge-tail`, `truncated-svd-risk`, `universal-approximation`, `vc-piecewise-polynomial-depth`, `zero-sample-obstruction`.
-- Primitives with no covered or partial cell in any (quantity, modality) pair (135 of 197): `activations-are`, `activations-in`, `adam`, `adaptive`, `analytic`, `architecture-exactly`, `architecture-exactly-pack`, `architecture-is`, `architecture-is-pack`, `autoencoder`, `autoregressive`, `barron`, `beam-search`, `bernoulli`, `beta`, `bias-free`, `binomial`, `bootstrap`, `cauchy`, `causal-attention`, `cluster`, `cnn`, `composed-of`, `computable`, `conditioned`, `continuous-uniform`, `convex-in-output`, `convex-in-params`, `convex-risk`, `covariate-shift`, `decoded-by`, `deep-mlp`, `depth-le`, `deterministic-init`, `dfa-recognizable`, `dirac`, `epsilon-sampling`, `equivariant`, `equivariant-hom`, `equivariant-model`, `exponential`, `factors-through`, `finite-moment`, `finite-vc`, `fourier-sparse`, `gamma`, `gated-mlp`, `gaussian`, `gaussian-init`, `gaussian-real`, `gcn`, `geometric`, `grammar-mlp`, `graph-hom`, `greedy`, `gru`, `has-density`, `has-residual`, `hierarchical-composition`, `holder`, `iid-coordinates`, `importance-weighted`, `input-lipschitz`, `invariant`, `invariant-law`, `is-hom`, `isometric`, `junta`, `kernel-factors-through`, `kernel-invariant`, `latent-composition`, `lattice-hom`, `lipschitz`, `low-dimensional`, `lstm`, `mamba`, `markov-chain`, `markov-steps`, `min-p`, `mixture`, `mixture-of-iid`, `model-is-hom`, `model-respects`, `monoid-hom`, `multi-index`, `multivariate-gaussian`, `mup`, `no-signal`, `ntk`, `ntk-conditioned`, `of-pmf`, `order-hom`, `param-dim-le`, `pareto`, `piecewise-affine`, `pl-risk`, `poisson`, `polynomial-degree`, `positively-homogeneous`, `product`, `protocol-prefix`, `pushforward`, `random-graph`, `recurrent`, `residual-mlp`, `respects`, `ring-hom`, `rnn`, `s4`, `selection-biased`, `selective-mamba`, `seq2seq`, `set-bernoulli`, `sgd`, `smooth`, `smooth-in-params`, `smooth-risk`, `sparse`, `std-gaussian`, `stratified`, `strongly-convex-in-params`, `strongly-convex-risk`, `subgaussian-coordinates`, `symmetric-label-noise`, `temperature`, `top-k`, `top-p`, `torch-mlp`, `transformer`, `transformer-decoder`, `uses-activation`, `vae`, `weight-tied`, `with-density`, `without-replacement`.
+- Primitives with no covered or partial cell in any (quantity, modality) pair (137 of 199): `activations-are`, `activations-in`, `adam`, `adaptive`, `analytic`, `architecture-exactly`, `architecture-exactly-pack`, `architecture-is`, `architecture-is-pack`, `autoencoder`, `autoregressive`, `barron`, `beam-search`, `bernoulli`, `beta`, `bias-free`, `binomial`, `bootstrap`, `cauchy`, `causal-attention`, `cluster`, `cnn`, `composed-of`, `computable`, `conditioned`, `continuous-uniform`, `convex-in-output`, `convex-in-params`, `convex-risk`, `covariate-shift`, `decoded-by`, `deep-mlp`, `depth-le`, `deterministic-init`, `dfa-recognizable`, `dirac`, `epsilon-sampling`, `equivariant`, `equivariant-hom`, `equivariant-model`, `exponential`, `exponential-tail-loss`, `factors-through`, `finite-moment`, `finite-vc`, `fourier-sparse`, `gamma`, `gated-mlp`, `gaussian`, `gaussian-init`, `gaussian-real`, `gcn`, `geometric`, `grammar-mlp`, `graph-hom`, `greedy`, `gru`, `has-density`, `has-residual`, `hierarchical-composition`, `holder`, `iid-coordinates`, `importance-weighted`, `input-lipschitz`, `invariant`, `invariant-law`, `is-hom`, `isometric`, `junta`, `kernel-factors-through`, `kernel-invariant`, `latent-composition`, `lattice-hom`, `lipschitz`, `low-dimensional`, `lstm`, `mamba`, `markov-chain`, `markov-steps`, `min-p`, `mixture`, `mixture-of-iid`, `model-is-hom`, `model-respects`, `monoid-hom`, `multi-index`, `multivariate-gaussian`, `mup`, `no-signal`, `ntk`, `ntk-conditioned`, `of-pmf`, `order-hom`, `param-dim-le`, `pareto`, `piecewise-affine`, `pl-risk`, `poisson`, `polynomial-degree`, `positively-homogeneous`, `product`, `protocol-prefix`, `pushforward`, `random-graph`, `recurrent`, `residual-mlp`, `respects`, `ring-hom`, `rnn`, `s4`, `selection-biased`, `selective-mamba`, `separable`, `seq2seq`, `set-bernoulli`, `sgd`, `smooth`, `smooth-in-params`, `smooth-risk`, `sparse`, `std-gaussian`, `stratified`, `strongly-convex-in-params`, `strongly-convex-risk`, `subgaussian-coordinates`, `symmetric-label-noise`, `temperature`, `top-k`, `top-p`, `torch-mlp`, `transformer`, `transformer-decoder`, `uses-activation`, `vae`, `weight-tied`, `with-density`, `without-replacement`.
 
 ## III. Bridge
 
@@ -709,18 +711,15 @@ Machine-readable: [atlas.json](atlas.json) (`literature`).
 
 | Source | Filed | Fit | Misfit (setting, quantity, modality, primitive) | Outside | Fit rate |
 | --- | --- | --- | --- | --- | --- |
-| [COLT open problems, 2012–2026](literature/colt-open-problems.toml) | 75 | 3 | 38 (33, 2, 3, 0) | 34 | 7% |
-| [Telgarsky, Deep learning theory lecture notes (2021)](literature/telgarsky-dlt.toml) | 49 | 23 | 12 (0, 4, 0, 8) | 14 | 66% |
-| **total** | 124 | 26 | 50 (33, 6, 3, 8) | 48 | 34% |
+| [COLT open problems, 2012–2026](literature/colt-open-problems.toml) | 75 | 4 | 37 (33, 1, 3, 0) | 34 | 10% |
+| [Telgarsky, Deep learning theory lecture notes (2021)](literature/telgarsky-dlt.toml) | 49 | 35 | 0 (0, 0, 0, 0) | 14 | 100% |
+| **total** | 124 | 39 | 37 (33, 1, 3, 0) | 48 | 51% |
 
 **What the misfits ask of the frame** ([literature/needs.toml](literature/needs.toml)),
 most needed first:
 
 - `adaptive-data` (setting, 17): The learner chooses what it observes: bandits, reinforcement learning, active learning, data selection from a pool, adaptive reuse of a test set. Assumptions.Extensions defines AdaptiveProtocol, but no quantity is stated over it.
 - `online-stream` (setting, 13): Data arrive one at a time and the learner is scored by its regret or its number of mistakes against a comparator, not by the population risk of one trained model. Assumptions.Extensions defines streams (StreamSampling), but no quantity is stated over them.
-- `joint-condition` (primitive, 8): A hypothesis on the training objective as a whole, combining the model, the loss and the data: smoothness, convexity, strong convexity or a Polyak–Łojasiewicz inequality of the empirical risk, or a lower bound on the least eigenvalue of the kernel at initialization. Region.satisfies can state it, but no conjunction of single-axis primitives does.
-- `training-limit` (quantity, 3): Which solution training reaches (its limit point, its direction, a cycle: implicit bias, margin maximization), not how small its error is. Two runs with the same error can differ here.
-- `landscape` (quantity, 2): A property of the training objective itself (critical points, spurious local minima, whether the infimum is attained, connectivity of minima), stated for no particular algorithm. T3 measures what an algorithm reaches.
 - `minimax-objective` (setting, 2): Training solves a saddle problem (GANs, adversarial training, two-player games, mean-field descent-ascent), not the minimization of a loss of the prediction against a label.
 - `relative-claim` (modality, 2): A claim relating two choices on the same region (one algorithm converges faster than another; one problem reduces to another), not a bound on one quantity.
 - `computation` (quantity, 1): A resource other than samples and training steps: memory, arithmetic, or the complexity of deciding a property of a network. T1–T4 measure risk and optimization error.

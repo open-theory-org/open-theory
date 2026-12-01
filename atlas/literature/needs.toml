@@ -1,4 +1,8 @@
 # What the frame is missing, as measured by the literature entries that do not fit it.
+# Needs the frame has since met are removed and their entries re-filed: joint-condition (joint
+# primitives, E4), landscape and training-limit (T3 widened to what the optimizer outputs, E2,
+# with the exact modality, E3).
+#
 # Each `need` is named by the misfit entries of atlas/literature/*.toml (`need = "<id>"`), and
 # check_atlas.py lists them in atlas.json (`literature.needs`), most used first. A need is a
 # proposal for the frame, not a decision: changing the frame is the maintainers' call.
@@ -46,25 +50,6 @@ group-robust and collaborative learning). A setting has one population.
 proposal = "A setting indexed by a finite family of populations, with the worst-case risk."
 
 [[need]]
-id = "landscape"
-kind = "quantity"
-text = """
-A property of the training objective itself (critical points, spurious local minima, whether the
-infimum is attained, connectivity of minima), stated for no particular algorithm. T3 measures what
-an algorithm reaches.
-"""
-proposal = "A landscape quantity on (architecture, objective, data), or landscape facts as primitives that T3 theorems use."
-
-[[need]]
-id = "training-limit"
-kind = "quantity"
-text = """
-Which solution training reaches (its limit point, its direction, a cycle: implicit bias, margin
-maximization), not how small its error is. Two runs with the same error can differ here.
-"""
-proposal = "An implicit-bias quantity: the limit (or direction) of the parameters, compared to a named solution such as the max-margin one."
-
-[[need]]
 id = "computation"
 kind = "quantity"
 text = """
@@ -90,14 +75,3 @@ A claim relating two choices on the same region (one algorithm converges faster 
 one problem reduces to another), not a bound on one quantity.
 """
 proposal = "A comparison modality between two regions that differ on one axis, or reductions as bridge-like cards."
-
-[[need]]
-id = "joint-condition"
-kind = "primitive"
-text = """
-A hypothesis on the training objective as a whole, combining the model, the loss and the data:
-smoothness, convexity, strong convexity or a Polyak–Łojasiewicz inequality of the empirical risk,
-or a lower bound on the least eigenvalue of the kernel at initialization. Region.satisfies can
-state it, but no conjunction of single-axis primitives does.
-"""
-proposal = "A family of joint primitives on (architecture, objective, data), with lemmas deriving them from single-axis ones (a linear model with a convex loss has a convex risk)."

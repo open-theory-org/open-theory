@@ -5513,6 +5513,15 @@ In Lean.
 The objective axis of a setting. Families: form, range, regularity.
 \end{definition}
 
+\begin{definition}[Exponentially tailed loss]\label{atlas:objective:exponential-tail-loss}
+% atlas: {"space": "assumption", "axis": "objective", "family": "form", "role": "primitive", "status": "planned", "card": "atlas/assumptions/objective/exponential-tail-loss.md"}
+\notready
+\uses{atlas:axis:objective}
+A margin loss \texttt{$\ell$(y f(x))} with an exponential tail, such as the exponential loss \texttt{e\^{}(-z)} or the
+logistic loss \texttt{log(1 + e\^{}(-z))}: on separable data its infimum is not attained, and gradient methods
+drift towards a maximum-margin direction.
+\end{definition}
+
 \begin{definition}[Log loss]\label{atlas:objective:log-loss}
 % atlas: {"space": "assumption", "axis": "objective", "family": "form", "role": "primitive", "status": "defined", "card": "atlas/assumptions/objective/log-loss.md"}
 \lean{OpenTheory.Assumptions.Objective.LogLoss}
@@ -5647,6 +5656,14 @@ The empirical risk satisfies the Polyak--\L{}ojasiewicz inequality \texttt{$\|$$
 \notready
 \uses{atlas:axis:joint}
 The empirical risk is smooth coordinate by coordinate (anisotropic sharpness) and satisfies a Polyak--\L{}ojasiewicz inequality in the norm of a diagonal preconditioner, the conditions under which diagonal and sign methods beat scalar step sizes.
+\end{definition}
+
+\begin{definition}[Separable data]\label{atlas:joint:separable}
+% atlas: {"space": "assumption", "axis": "joint", "family": "landscape", "role": "primitive", "status": "planned", "card": "atlas/assumptions/joint/separable.md", "spans": ["task", "population", "architecture"]}
+\notready
+\uses{atlas:axis:joint}
+Some parameter classifies every example of the support with a positive margin: a condition on the
+labels, the inputs and the model together, the setting of margin-maximization results.
 \end{definition}
 
 \begin{definition}[Smooth empirical risk]\label{atlas:joint:smooth-risk}
