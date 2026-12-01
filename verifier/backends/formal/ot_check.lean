@@ -1,4 +1,4 @@
-import Checks.Registry
+import Checks.Budget
 
 /-! # `ot_check`: certificate checks run as compiled code
 
@@ -6,7 +6,8 @@ The compiled lane of the fast verifier. Same requests as `ot_kernel`:
 
     ot_check NAME ARGS... [+ NAME ARGS...]    prints true iff every check is accepted
 
-Numbers are decimal or `0x` hexadecimal; exit code 2 on a usage error. Each check is the
+Numbers are decimal or `0x` hexadecimal; exit code 2 on a usage error, including a request whose
+sizes could make a check build numbers wider than `Checks.Budget.limit` (refused unevaluated). Each check is the
 registry entry's `run`, the compiled form of the constant `ot_kernel` hands to the kernel. A
 compiled run trusts the Lean compiler, so its result is never labelled `verified`
 (specs/protocols/assurance-levels.md); `ot_kernel --compare` checks that both lanes agree.
@@ -45,6 +46,7 @@ def runCheck (words : List String) : Except String Bool := do
   let name := words.head!
   let some e := entries.find? (·.cli == name) | throw s!"unknown check '{name}'"
   let some args := words.tail.mapM parseNat | throw s!"bad number in '{name}'"
+  if let some msg := Budget.refusal name args then throw msg
   if let .nats k := e.shape then
     if args.length != k then throw s!"{name} takes {k} arguments, got {args.length}"
   return e.run args

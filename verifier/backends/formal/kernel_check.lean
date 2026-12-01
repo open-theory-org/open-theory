@@ -1,5 +1,5 @@
 import Lean
-import Checks.Registry
+import Checks.Budget
 
 /-!
 # `ot_kernel`: certificate checks evaluated by the Lean kernel
@@ -18,7 +18,8 @@ Usage (same requests as `ot_check`):
     ot_kernel --compare ...                    also run the compiled lane (`Entry.run`, what
                                                `ot_check` calls) and report any disagreement
 
-Numbers are decimal or `0x` hexadecimal. Exit code 2 on a usage error, 3 if `--compare` found a
+Numbers are decimal or `0x` hexadecimal. A request whose sizes could make a check build numbers
+wider than `Checks.Budget.limit` is a usage error, refused unevaluated. Exit code 2 on a usage error, 3 if `--compare` found a
 disagreement between the lanes. `--compare` is the differential test of the compiled lane
 against the kernel; CI runs it on honest, tampered and randomly corrupted certificates.
 -/
@@ -108,6 +109,7 @@ def runRequest (env : Environment) (time compare : Bool) (words : List String) (
     let name := chk.head!
     let some e := entries.find? (·.cli == name) | return .error s!"unknown check '{name}'"
     let some args := chk.tail.mapM parseNat | return .error s!"bad number in '{name}'"
+    if let some msg := Budget.refusal name args then return .error msg
     let prop ← match requestProp e (e.prepare args) with
       | .ok p => pure p
       | .error msg => return .error msg
