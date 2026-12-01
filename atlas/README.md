@@ -83,7 +83,8 @@ they define, not only the ones someone carded by hand:
 | `torch-op` | operator | `UsesOp<op> g`: the TorchLean IR graph has an `op` node | architecture |
 | `torch-activation` | activation | `IsActivation<k> σ := σ = Kind.applySpec k` | architecture |
 | `torch-optimizer` | update rule | `Is<Opt>Update u := u = Opt.update` | algorithm |
-| `torch-layer` | neural-network layer | `IsLayer<L> f := f = L`, for every definition of a TorchLean `NN.Spec.Layers` module (losses excluded) that maps data over the scalar type (tensors, tensor packs, parameter or state structures) to such data: activations, softmax, attention, normalizations, positional encodings, embeddings, dropout, convolutions, pooling, recurrent cells, selective scans | architecture |
+| `torch-layer` | neural-network layer | `IsLayer<L> f := f = L`, for every definition of a TorchLean `NN.Spec.Layers` module (losses excluded) that maps data over the scalar type (tensors, tensor packs, parameter or state structures) to such data: activations, softmax, attention, normalizations, positional encodings, embeddings, dropout, convolutions, pooling, recurrent cells, selective scans; TorchLean's building blocks of a layer (`layerBuildingBlocks`) are skipped | architecture |
+| `torch-loss` | loss | `IsLoss<L> loss := loss = L`, for every definition of `NN.Spec.Layers.Loss` that maps a prediction and a target to the scalar type (MSE, MAE, Huber, cross-entropy, binary cross-entropy, hinge, Poisson, cosine, log-cosh) | objective |
 
 Each file holds one `[[card]]` table per primitive, with the fields of a hand-written card plus
 `generated = true`, `source`, `key` (the Mathlib/TorchLean constant) and `title`; `twin` names a

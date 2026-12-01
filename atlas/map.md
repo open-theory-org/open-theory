@@ -11,7 +11,7 @@ near a region, and what survives the move to that neighbourhood.
 
 | Part | Organized by | Size | Gaps |
 | --- | --- | --- | --- |
-| [I. Assumptions](#i-assumption-space) | 6 axes | 163 primitives (154 defined), 1455 generated, 4 instances | [I.4](#i4-gaps) |
+| [I. Assumptions](#i-assumption-space) | 6 axes | 163 primitives (154 defined), 1446 generated, 4 instances | [I.4](#i4-gaps) |
 | [II. Theorems](#ii-theorem-space) | 4 quantities × 3 modalities | 20 theorems (13 with the region in the statement), 6 of 12 pairs, covered cells 8 of 1956 | [II.4](#ii4-gaps) |
 | [III. Bridge](#iii-bridge) | 5 kinds | 13 cards (0 open); located or proved untestable: samples 4 of 89, queries 7 of 89 | [III.3](#iii3-gaps) |
 
@@ -160,9 +160,10 @@ diagram).
 | population | measure-predicate-measure-theory | 49 | 72 (56) | [measure-predicate-measure-theory.toml](assumptions/population/generated/measure-predicate-measure-theory.toml) |
 | population | measure-predicate-probability | 4 | 1 (1) | [measure-predicate-probability.toml](assumptions/population/generated/measure-predicate-probability.toml) |
 | architecture | torch-activation-torch-lean | 5 | 0 (0) | [torch-activation-torch-lean.toml](assumptions/architecture/generated/torch-activation-torch-lean.toml) |
-| architecture | torch-layer-torch-lean | 73 | 0 (0) | [torch-layer-torch-lean.toml](assumptions/architecture/generated/torch-layer-torch-lean.toml) |
+| architecture | torch-layer-torch-lean | 53 | 0 (0) | [torch-layer-torch-lean.toml](assumptions/architecture/generated/torch-layer-torch-lean.toml) |
 | architecture | torch-op-torch-lean | 42 | 0 (0) | [torch-op-torch-lean.toml](assumptions/architecture/generated/torch-op-torch-lean.toml) |
 | algorithm | torch-optimizer-torch-lean | 11 | 0 (0) | [torch-optimizer-torch-lean.toml](assumptions/algorithm/generated/torch-optimizer-torch-lean.toml) |
+| objective | torch-loss-torch-lean | 11 | 0 (0) | [torch-loss-torch-lean.toml](assumptions/objective/generated/torch-loss-torch-lean.toml) |
 
 Coverage of Mathlib and TorchLean. Every case the enumerator finds is *generated*,
 *carded* (a hand-written card covers it), *skipped* (structurally outside the generator,
@@ -180,10 +181,11 @@ fails on any other. Per-case statuses: `tools/atlas/coverage.json`.
 | predicate | 884 | 817 | 0 | 64 | 3 | 92% |
 | quotient | 74 | 74 | 0 | 0 | 0 | 100% |
 | torch-activation | 5 | 5 | 0 | 0 | 0 | 100% |
-| torch-layer | 73 | 73 | 0 | 0 | 0 | 100% |
+| torch-layer | 73 | 53 | 0 | 20 | 0 | 73% |
+| torch-loss | 11 | 11 | 0 | 0 | 0 | 100% |
 | torch-op | 42 | 42 | 0 | 0 | 0 | 100% |
 | torch-optimizer | 11 | 11 | 0 | 0 | 0 | 100% |
-| **all** | 1556 | 1455 | 17 | 76 | 8 | 95% |
+| **all** | 1567 | 1446 | 17 | 96 | 8 | 93% |
 
 ### I.4 Gaps
 
@@ -402,20 +404,20 @@ Summary by quantity, modality and axis (`covered / partial / open`, where covere
 | T4 universal | 0 / 0 / 36 | 0 / 1 / 33 | 0 / 6 / 13 | 0 / 0 / 56 | 0 / 0 / 11 | 0 / 3 / 4 | 0 / 10 / 153 |
 | **all** | 1 / 3 / 428 | 1 / 8 / 399 | 2 / 18 / 208 | 1 / 4 / 667 | 0 / 6 / 126 | 3 / 9 / 72 | 8 / 48 / 1900 |
 
-Generated primitives (1455, same rules):
+Generated primitives (1446, same rules):
 
-- T1 Identifiability (upper): 0 covered, 0 touched (1455 open).
-- T1 Identifiability (lower): 0 covered, 0 touched (1455 open).
-- T1 Identifiability (universal): 0 covered, 0 touched (1455 open).
-- T2 Approximation (upper): 0 covered, 0 touched (1455 open).
-- T2 Approximation (lower): 0 covered, 0 touched (1455 open).
-- T2 Approximation (universal): 0 covered, 0 touched (1455 open).
-- T3 Optimization (upper): 0 covered, 0 touched (1455 open).
-- T3 Optimization (lower): 0 covered, 0 touched (1455 open).
-- T3 Optimization (universal): 0 covered, 0 touched (1455 open).
-- T4 Statistics (upper): 0 covered, 0 touched (1455 open).
-- T4 Statistics (lower): 0 covered, 0 touched (1455 open).
-- T4 Statistics (universal): 0 covered, 0 touched (1455 open).
+- T1 Identifiability (upper): 0 covered, 0 touched (1446 open).
+- T1 Identifiability (lower): 0 covered, 0 touched (1446 open).
+- T1 Identifiability (universal): 0 covered, 0 touched (1446 open).
+- T2 Approximation (upper): 0 covered, 0 touched (1446 open).
+- T2 Approximation (lower): 0 covered, 0 touched (1446 open).
+- T2 Approximation (universal): 0 covered, 0 touched (1446 open).
+- T3 Optimization (upper): 0 covered, 0 touched (1446 open).
+- T3 Optimization (lower): 0 covered, 0 touched (1446 open).
+- T3 Optimization (universal): 0 covered, 0 touched (1446 open).
+- T4 Statistics (upper): 0 covered, 0 touched (1446 open).
+- T4 Statistics (lower): 0 covered, 0 touched (1446 open).
+- T4 Statistics (universal): 0 covered, 0 touched (1446 open).
 
 ### II.3 Instances × quantities
 

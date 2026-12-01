@@ -73,6 +73,7 @@ import Assumptions.Generated.Quotient.Std
 import Assumptions.Generated.Quotient.Topology
 import Assumptions.Generated.TorchActivation.TorchLean
 import Assumptions.Generated.TorchLayer.TorchLean
+import Assumptions.Generated.TorchLoss.TorchLean
 import Assumptions.Generated.TorchOp.TorchLean
 import Assumptions.Generated.TorchOptimizer.TorchLean
 import Assumptions.Generated.HomEdges.Algebra

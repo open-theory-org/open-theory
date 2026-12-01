@@ -20,8 +20,6 @@ set_option linter.unusedVariables false
 -- a universe structure inherited from the Mathlib declaration (as in Mathlib itself)
 set_option linter.checkUnivs false
 
-universe u_1
-
 /-- The layer is `Spec.adaptiveAvgPoolSpec` (generated from `Spec.adaptiveAvgPoolSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerAdaptiveAvgPool {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {C : ℕ} {inSpatial : TorchLean.Tensor ℕ [d]} {outSpatial : TorchLean.Tensor ℕ [d]} (f : TorchLean.Tensor α (Spec.Shape.ofList (C :: (TorchLean.Tensor.Internal.Rep.data inSpatial).toList)) → (∀ (i : Fin d), inSpatial.getScalar i ≠ 0) → (∀ (i : Fin d), outSpatial.getScalar i ≠ 0) → TorchLean.Tensor α (Spec.Shape.ofList (C :: (TorchLean.Tensor.Internal.Rep.data outSpatial).toList))) : Prop :=
   f = @Spec.adaptiveAvgPoolSpec _ _ _ _ _ _ _
@@ -54,29 +52,9 @@ def OpenTheory.Assumptions.Generated.Architecture.IsLayerBatchNorm {α : Type} [
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerBatchNormInference {α : Type} [TorchLean.Storage α] [Context α] {channels : ℕ} {sSpatial : Spec.Shape} (f : TorchLean.Tensor α (Spec.Shape.concat [channels] sSpatial) → TorchLean.Tensor α [channels] → TorchLean.Tensor α [channels] → TorchLean.Tensor α [channels] → TorchLean.Tensor α [channels] → α → TorchLean.Tensor α (Spec.Shape.concat [channels] sSpatial)) : Prop :=
   f = @Spec.batchNormInference _ _ _ _ _
 
-/-- The layer is `Spec.broadcastChannel` (generated from `Spec.broadcastChannel`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerBroadcastChannel {α : Type} [TorchLean.Storage α] [Inhabited α] {channels : ℕ} (f : (sSpatial : Spec.Shape) → TorchLean.Tensor α [channels] → TorchLean.Tensor α (Spec.Shape.concat [channels] sSpatial)) : Prop :=
-  f = @Spec.broadcastChannel _ _ _ _
-
-/-- The layer is `Spec.combineHeadsSpec` (generated from `Spec.combineHeadsSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerCombineHeads {α : Type} [TorchLean.Storage α] {n : ℕ} {numHeads : ℕ} {headDim : ℕ} (f : TorchLean.Tensor α [numHeads, n, headDim] → TorchLean.Tensor α [n, numHeads * headDim]) : Prop :=
-  f = @Spec.combineHeadsSpec _ _ _ _ _
-
 /-- The layer is `Spec.convSpec` (generated from `Spec.convSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerConv {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {inC : ℕ} {outC : ℕ} {kernel : TorchLean.Tensor ℕ [d]} {stride : TorchLean.Tensor ℕ [d]} {padding : TorchLean.Tensor ℕ [d]} {inSpatial : TorchLean.Tensor ℕ [d]} (f : Spec.ConvSpec d inC outC kernel stride padding α → TorchLean.Tensor α (Spec.Shape.ofList (inC :: (TorchLean.Tensor.Internal.Rep.data inSpatial).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: (TorchLean.Tensor.Internal.Rep.data (Spec.convOutSpatial inSpatial kernel stride padding)).toList))) : Prop :=
   f = @Spec.convSpec _ _ _ _ _ _ _ _ _ _
-
-/-- The layer is `Spec.convBiasBroadcastSpec` (generated from `Spec.convBiasBroadcastSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerConvBiasBroadcast {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {outC : ℕ} {kernel : TorchLean.Tensor ℕ [d]} {stride : TorchLean.Tensor ℕ [d]} {padding : TorchLean.Tensor ℕ [d]} {inSpatial : TorchLean.Tensor ℕ [d]} (f : TorchLean.Tensor α [outC] → TorchLean.Tensor α (Spec.Shape.ofList (outC :: (TorchLean.Tensor.Internal.Rep.data (Spec.convOutSpatial inSpatial kernel stride padding)).toList))) : Prop :=
-  f = @Spec.convBiasBroadcastSpec _ _ _ _ _ _ _ _ _
-
-/-- The layer is `Spec.convBiasBroadcastDilatedSpec` (generated from `Spec.convBiasBroadcastDilatedSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerConvBiasBroadcastDilated {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {outC : ℕ} {kernel : TorchLean.Tensor ℕ [d]} {stride : TorchLean.Tensor ℕ [d]} {dilation : TorchLean.Tensor ℕ [d]} {paddingBefore : TorchLean.Tensor ℕ [d]} {paddingAfter : TorchLean.Tensor ℕ [d]} {inSpatial : TorchLean.Tensor ℕ [d]} (f : TorchLean.Tensor α [outC] → TorchLean.Tensor α (Spec.Shape.ofList (outC :: (TorchLean.Tensor.Internal.Rep.data (Spec.convOutSpatialDilated inSpatial kernel stride dilation paddingBefore paddingAfter)).toList))) : Prop :=
-  f = @Spec.convBiasBroadcastDilatedSpec _ _ _ _ _ _ _ _ _ _ _
-
-/-- The layer is `Spec.convCoreSpec` (generated from `Spec.convCoreSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerConvCore {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {inC : ℕ} {outC : ℕ} {kernel : TorchLean.Tensor ℕ [d]} {stride : TorchLean.Tensor ℕ [d]} {padding : TorchLean.Tensor ℕ [d]} {inSpatial : TorchLean.Tensor ℕ [d]} (f : TorchLean.Tensor α (Spec.Shape.ofList (outC :: inC :: (TorchLean.Tensor.Internal.Rep.data kernel).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (inC :: (TorchLean.Tensor.Internal.Rep.data inSpatial).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: (TorchLean.Tensor.Internal.Rep.data (Spec.convOutSpatial inSpatial kernel stride padding)).toList))) : Prop :=
-  f = @Spec.convCoreSpec _ _ _ _ _ _ _ _ _ _
 
 /-- The layer is `Spec.convTransposeSpec` (generated from `Spec.convTransposeSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerConvTranspose {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {inC : ℕ} {outC : ℕ} {kernel : TorchLean.Tensor ℕ [d]} {stride : TorchLean.Tensor ℕ [d]} {padding : TorchLean.Tensor ℕ [d]} {inSpatial : TorchLean.Tensor ℕ [d]} (f : Spec.ConvTransposeSpec d inC outC kernel stride padding α → TorchLean.Tensor α (Spec.Shape.ofList (inC :: (TorchLean.Tensor.Internal.Rep.data inSpatial).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: (TorchLean.Tensor.Internal.Rep.data (Spec.convTransposeOutSpatial inSpatial kernel stride padding)).toList))) : Prop :=
@@ -85,10 +63,6 @@ def OpenTheory.Assumptions.Generated.Architecture.IsLayerConvTranspose {α : Typ
 /-- The layer is `Spec.DiagonalTransition.apply` (generated from `Spec.DiagonalTransition.apply`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerDiagonalTransitionApply {α : Type} [TorchLean.Storage α] [Add α] [Mul α] {stateDim : ℕ} (f : Spec.DiagonalTransition α stateDim → TorchLean.Tensor α [stateDim] → TorchLean.Tensor α [stateDim]) : Prop :=
   f = @Spec.DiagonalTransition.apply _ _ _ _ _
-
-/-- The layer is `Spec.DiagonalTransition.compose` (generated from `Spec.DiagonalTransition.compose`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerDiagonalTransitionCompose {α : Type} [TorchLean.Storage α] [Add α] [Mul α] {stateDim : ℕ} (f : Spec.DiagonalTransition α stateDim → Spec.DiagonalTransition α stateDim → Spec.DiagonalTransition α stateDim) : Prop :=
-  f = @Spec.DiagonalTransition.compose _ _ _ _ _
 
 /-- The layer is `Spec.dropoutInferenceSpec` (generated from `Spec.dropoutInferenceSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerDropoutInference {α : Type} [TorchLean.Storage α] {s : Spec.Shape} (f : α → TorchLean.Tensor α s → TorchLean.Tensor α s) : Prop :=
@@ -110,10 +84,6 @@ def OpenTheory.Assumptions.Generated.Architecture.IsLayerEmbeddingOneHot {α : T
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerFlashAttention {α : Type} [TorchLean.Storage α] [Context α] [DecidableRel fun (x1 x2 : α) ↦ x1 > x2] (f : Spec.FlashAttentionConfig → {nQ nK dModel : ℕ} → {h1 : nQ ≠ 0} → {h2 : nK ≠ 0} → Spec.AttentionContext α nQ nK dModel h1 h2 → TorchLean.Tensor α [nQ, dModel]) : Prop :=
   f = @Spec.flashAttention _ _ _ _
 
-/-- The layer is `Spec.GRUResetAfterSpec.ofPyTorch` (generated from `Spec.GRUResetAfterSpec.ofPyTorch`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerGRUResetAfterSpecOfPyTorch {α : Type} [TorchLean.Storage α] {inputSize : ℕ} {hiddenSize : ℕ} (f : TorchLean.Tensor α [3 * hiddenSize, inputSize] → TorchLean.Tensor α [3 * hiddenSize, hiddenSize] → TorchLean.Tensor α [3 * hiddenSize] → TorchLean.Tensor α [3 * hiddenSize] → Spec.GRUResetAfterSpec α inputSize hiddenSize) : Prop :=
-  f = @Spec.GRUResetAfterSpec.ofPyTorch _ _ _ _
-
 /-- The layer is `Spec.gcnLayerSpec` (generated from `Spec.gcnLayerSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerGcnLayer {α : Type} [TorchLean.Storage α] [Add α] [Mul α] [Zero α] {n : ℕ} {inDim : ℕ} {outDim : ℕ} (f : Spec.GCNLayerSpec n inDim outDim α → TorchLean.Tensor α [n, inDim] → TorchLean.Tensor α [n, outDim]) : Prop :=
   f = @Spec.gcnLayerSpec _ _ _ _ _ _ _ _
@@ -130,21 +100,9 @@ def OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupNorm {α : Type} [
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConv {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {inC : ℕ} {outC : ℕ} {kernel : TorchLean.Tensor ℕ [d]} {stride : TorchLean.Tensor ℕ [d]} {dilation : TorchLean.Tensor ℕ [d]} {paddingBefore : TorchLean.Tensor ℕ [d]} {paddingAfter : TorchLean.Tensor ℕ [d]} {inSpatial : TorchLean.Tensor ℕ [d]} (f : ℕ → TorchLean.Tensor α (Spec.Shape.ofList (outC :: inC :: (TorchLean.Tensor.Internal.Rep.data kernel).toList)) → TorchLean.Tensor α [outC] → TorchLean.Tensor α (Spec.Shape.ofList (inC :: (TorchLean.Tensor.Internal.Rep.data inSpatial).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: (TorchLean.Tensor.Internal.Rep.data (Spec.convOutSpatialDilated inSpatial kernel stride dilation paddingBefore paddingAfter)).toList))) : Prop :=
   f = @Spec.groupedConvSpec _ _ _ _ _ _ _ _ _ _ _ _
 
-/-- The layer is `Spec.groupedConvCoreSpec` (generated from `Spec.groupedConvCoreSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvCore {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {inC : ℕ} {outC : ℕ} {kernel : TorchLean.Tensor ℕ [d]} {stride : TorchLean.Tensor ℕ [d]} {dilation : TorchLean.Tensor ℕ [d]} {paddingBefore : TorchLean.Tensor ℕ [d]} {paddingAfter : TorchLean.Tensor ℕ [d]} {inSpatial : TorchLean.Tensor ℕ [d]} (f : ℕ → TorchLean.Tensor α (Spec.Shape.ofList (outC :: inC :: (TorchLean.Tensor.Internal.Rep.data kernel).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (inC :: (TorchLean.Tensor.Internal.Rep.data inSpatial).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: (TorchLean.Tensor.Internal.Rep.data (Spec.convOutSpatialDilated inSpatial kernel stride dilation paddingBefore paddingAfter)).toList))) : Prop :=
-  f = @Spec.groupedConvCoreSpec _ _ _ _ _ _ _ _ _ _ _ _
-
-/-- The layer is `Spec.groupedConvDenseWeights` (generated from `Spec.groupedConvDenseWeights`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvDenseWeights {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {inC : ℕ} {outC : ℕ} {kernel : TorchLean.Tensor ℕ [d]} (f : (groups : ℕ) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: inC / groups :: (TorchLean.Tensor.Internal.Rep.data kernel).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: inC :: (TorchLean.Tensor.Internal.Rep.data kernel).toList))) : Prop :=
-  f = @Spec.groupedConvDenseWeights _ _ _ _ _ _ _
-
 /-- The layer is `Spec.groupedConvPackedSpec` (generated from `Spec.groupedConvPackedSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvPacked {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {inC : ℕ} {outC : ℕ} {kernel : TorchLean.Tensor ℕ [d]} {stride : TorchLean.Tensor ℕ [d]} {dilation : TorchLean.Tensor ℕ [d]} {paddingBefore : TorchLean.Tensor ℕ [d]} {paddingAfter : TorchLean.Tensor ℕ [d]} {inSpatial : TorchLean.Tensor ℕ [d]} (f : (groups : ℕ) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: inC / groups :: (TorchLean.Tensor.Internal.Rep.data kernel).toList)) → TorchLean.Tensor α [outC] → TorchLean.Tensor α (Spec.Shape.ofList (inC :: (TorchLean.Tensor.Internal.Rep.data inSpatial).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: (TorchLean.Tensor.Internal.Rep.data (Spec.convOutSpatialDilated inSpatial kernel stride dilation paddingBefore paddingAfter)).toList))) : Prop :=
   f = @Spec.groupedConvPackedSpec _ _ _ _ _ _ _ _ _ _ _ _
-
-/-- The layer is `Spec.groupedConvPackedCoreSpec` (generated from `Spec.groupedConvPackedCoreSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvPackedCore {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {inC : ℕ} {outC : ℕ} {kernel : TorchLean.Tensor ℕ [d]} {stride : TorchLean.Tensor ℕ [d]} {dilation : TorchLean.Tensor ℕ [d]} {paddingBefore : TorchLean.Tensor ℕ [d]} {paddingAfter : TorchLean.Tensor ℕ [d]} {inSpatial : TorchLean.Tensor ℕ [d]} (f : (groups : ℕ) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: inC / groups :: (TorchLean.Tensor.Internal.Rep.data kernel).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (inC :: (TorchLean.Tensor.Internal.Rep.data inSpatial).toList)) → TorchLean.Tensor α (Spec.Shape.ofList (outC :: (TorchLean.Tensor.Internal.Rep.data (Spec.convOutSpatialDilated inSpatial kernel stride dilation paddingBefore paddingAfter)).toList))) : Prop :=
-  f = @Spec.groupedConvPackedCoreSpec _ _ _ _ _ _ _ _ _ _ _ _
 
 /-- The layer is `Spec.gruCellSpec` (generated from `Spec.gruCellSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerGruCell {α : Type} [TorchLean.Storage α] [Context α] {inputSize : ℕ} {hiddenSize : ℕ} (f : Spec.GRUSpec α inputSize hiddenSize → TorchLean.Tensor α [inputSize] → TorchLean.Tensor α [hiddenSize] → TorchLean.Tensor α [hiddenSize]) : Prop :=
@@ -162,17 +120,9 @@ def OpenTheory.Assumptions.Generated.Architecture.IsLayerGruResetAfterSequence {
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerGruSequence {α : Type} [TorchLean.Storage α] [Context α] {seqLen : ℕ} {inputSize : ℕ} {hiddenSize : ℕ} (f : Spec.GRUSpec α inputSize hiddenSize → TorchLean.Tensor α [seqLen, inputSize] → TorchLean.Tensor α [hiddenSize] → TorchLean.Tensor α [seqLen, hiddenSize]) : Prop :=
   f = @Spec.gruSequenceSpec _ _ _ _ _ _
 
-/-- The layer is `Spec.hardMaskedMax?` (generated from `Spec.hardMaskedMax?`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerHardMaskedMax {α : Type} [TorchLean.Storage α] [Context α] [DecidableRel fun (x1 x2 : α) ↦ x1 > x2] {n : ℕ} (f : TorchLean.Tensor α [n] → TorchLean.Tensor Bool [n] → Option α) : Prop :=
-  f = @Spec.hardMaskedMax? _ _ _ _ _
-
 /-- The layer is `Spec.hardMaskedSoftmaxSpec` (generated from `Spec.hardMaskedSoftmaxSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerHardMaskedSoftmax {α : Type} [TorchLean.Storage α] [Context α] [DecidableRel fun (x1 x2 : α) ↦ x1 > x2] {s : Spec.Shape} (f : TorchLean.Tensor α s → TorchLean.Tensor Bool s → TorchLean.Tensor α s) : Prop :=
   f = @Spec.hardMaskedSoftmaxSpec _ _ _ _ _
-
-/-- The layer is `Spec.hardMaskedSoftmaxVecSpec` (generated from `Spec.hardMaskedSoftmaxVecSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerHardMaskedSoftmaxVec {α : Type} [TorchLean.Storage α] [Context α] [DecidableRel fun (x1 x2 : α) ↦ x1 > x2] {n : ℕ} (f : TorchLean.Tensor α [n] → TorchLean.Tensor Bool [n] → TorchLean.Tensor α [n]) : Prop :=
-  f = @Spec.hardMaskedSoftmaxVecSpec _ _ _ _ _
 
 /-- The layer is `Spec.layerNorm` (generated from `Spec.layerNorm`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerLayerNorm {α : Type} [TorchLean.Storage α] [Context α] {seqLen : ℕ} {embedDim : ℕ} (f : TorchLean.Tensor α [seqLen, embedDim] → TorchLean.Tensor α [embedDim] → TorchLean.Tensor α [embedDim] → seqLen > 0 → embedDim > 0 → α → TorchLean.Tensor α [seqLen, embedDim]) : Prop :=
@@ -190,10 +140,6 @@ def OpenTheory.Assumptions.Generated.Architecture.IsLayerLinear {α : Type} [Tor
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerLogSoftmax {α : Type} [TorchLean.Storage α] [Context α] {s : Spec.Shape} (f : (axis : ℕ) → [inst_2 : Spec.Shape.AxisInBounds axis s] → TorchLean.Tensor α s → TorchLean.Tensor α s) : Prop :=
   f = @Activation.logSoftmaxSpec _ _ _ _
 
-/-- The layer is `Activation.logSoftmaxVecSpec` (generated from `Activation.logSoftmaxVecSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerLogSoftmaxVec {α : Type} [TorchLean.Storage α] [Context α] {n : ℕ} (f : TorchLean.Tensor α [n] → TorchLean.Tensor α [n]) : Prop :=
-  f = @Activation.logSoftmaxVecSpec _ _ _ _
-
 /-- The layer is `Spec.lstmCellSpec` (generated from `Spec.lstmCellSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerLstmCell {α : Type} [TorchLean.Storage α] [Context α] {inputSize : ℕ} {hiddenSize : ℕ} (f : Spec.LSTMSpec α inputSize hiddenSize → TorchLean.Tensor α [inputSize] → Spec.LSTMState α hiddenSize → Spec.LSTMState α hiddenSize) : Prop :=
   f = @Spec.lstmCellSpec _ _ _ _ _
@@ -210,21 +156,9 @@ def OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxPool {α : Type} [To
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxPoolSpatial {α : Type} [TorchLean.Storage α] [Context α] {d : ℕ} {inSpatial : TorchLean.Tensor ℕ [d]} {kernel : TorchLean.Tensor ℕ [d]} {stride : TorchLean.Tensor ℕ [d]} {padding : TorchLean.Tensor ℕ [d]} {hKernel : ∀ (i : Fin d), kernel.getScalar i ≠ 0} {hStride : ∀ (i : Fin d), stride.getScalar i ≠ 0} (f : Spec.MaxPoolSpec d kernel stride padding hKernel hStride → TorchLean.Tensor α (Spec.Shape.ofList (TorchLean.Tensor.Internal.Rep.data inSpatial).toList) → TorchLean.Tensor α (Spec.Shape.ofList (TorchLean.Tensor.Internal.Rep.data (Spec.poolOutSpatialPad inSpatial kernel stride padding)).toList)) : Prop :=
   f = @Spec.maxPoolSpatialSpec _ _ _ _ _ _ _ _ _ _
 
-/-- The layer is `Activation.maxShiftedExpVecSpec` (generated from `Activation.maxShiftedExpVecSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxShiftedExpVec {α : Type} [TorchLean.Storage α] [Context α] {n : ℕ} (f : TorchLean.Tensor α [n.succ] → TorchLean.Tensor α [n.succ]) : Prop :=
-  f = @Activation.maxShiftedExpVecSpec _ _ _ _
-
-/-- The layer is `Activation.maxVecSpec` (generated from `Activation.maxVecSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxVec {α : Type} [TorchLean.Storage α] [Context α] {n : ℕ} (f : TorchLean.Tensor α [n.succ] → TorchLean.Tensor α Spec.Shape.scalar) : Prop :=
-  f = @Activation.maxVecSpec _ _ _ _
-
 /-- The layer is `Spec.MultiHeadAttention.forward` (generated from `Spec.MultiHeadAttention.forward`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerMultiHeadAttentionForward {α : Type} [TorchLean.Storage α] [Context α] [DecidableRel fun (x1 x2 : α) ↦ x1 > x2] {numHeads : ℕ} {dModel : ℕ} {headDim : ℕ} (f : (n : ℕ) → n ≠ 0 → Spec.MultiHeadAttention α numHeads dModel headDim → TorchLean.Tensor α [n, dModel] → Option (TorchLean.Tensor Bool [n, n]) → TorchLean.Tensor α [n, dModel]) : Prop :=
   f = @Spec.MultiHeadAttention.forward _ _ _ _ _ _ _
-
-/-- The layer is `Spec.normalizeCore` (generated from `Spec.normalizeCore`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerNormalizeCore {α : Type} [TorchLean.Storage α] [Context α] (f : (s sMean sVar sGamma sBeta : Spec.Shape) → α → TorchLean.Tensor α s → TorchLean.Tensor α sMean → TorchLean.Tensor α sVar → TorchLean.Tensor α sGamma → TorchLean.Tensor α sBeta → sMean.CanBroadcastTo s → sVar.CanBroadcastTo s → sGamma.CanBroadcastTo s → sBeta.CanBroadcastTo s → TorchLean.Tensor α s) : Prop :=
-  f = @Spec.normalizeCore _ _ _
 
 /-- The layer is `Activation.reluSpec` (generated from `Activation.reluSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerRelu {α : Type} [TorchLean.Storage α] [Zero α] [Max α] [BEq α] {s : Spec.Shape} (f : TorchLean.Tensor α s → TorchLean.Tensor α s) : Prop :=
@@ -250,10 +184,6 @@ def OpenTheory.Assumptions.Generated.Architecture.IsLayerRopeApply {α : Type} [
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerRopeApplyHeads {α : Type} [TorchLean.Storage α] [Context α] {numHeads : ℕ} {seqLen : ℕ} {headDim : ℕ} (f : TorchLean.Tensor α [numHeads, seqLen, headDim] → ℕ → TorchLean.Tensor α [numHeads, seqLen, headDim]) : Prop :=
   f = @Spec.ropeApplyHeadsSpec _ _ _ _ _ _
 
-/-- The layer is `Spec.ropeRotatePairsSpec` (generated from `Spec.ropeRotatePairsSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerRopeRotatePairs {α : Type} [TorchLean.Storage α] [Context α] {headDim : ℕ} (f : TorchLean.Tensor α [headDim] → TorchLean.Tensor α [headDim]) : Prop :=
-  f = @Spec.ropeRotatePairsSpec _ _ _ _
-
 /-- The layer is `Spec.runDiagonalTransitions` (generated from `Spec.runDiagonalTransitions`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerRunDiagonalTransitions {α : Type} [TorchLean.Storage α] [Add α] [Mul α] {stateDim : ℕ} (f : TorchLean.Tensor α [stateDim] → Array (Spec.DiagonalTransition α stateDim) → TorchLean.Tensor α [stateDim]) : Prop :=
   f = @Spec.runDiagonalTransitions _ _ _ _ _
@@ -261,10 +191,6 @@ def OpenTheory.Assumptions.Generated.Architecture.IsLayerRunDiagonalTransitions 
 /-- The layer is `Activation.safeLogSpec` (generated from `Activation.safeLogSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerSafeLog {α : Type} [TorchLean.Storage α] [Context α] {s : Spec.Shape} (f : TorchLean.Tensor α s → α → TorchLean.Tensor α s) : Prop :=
   f = @Activation.safeLogSpec _ _ _ _
-
-/-- The layer is `Spec.ScalarAffineTransition.compose` (generated from `Spec.ScalarAffineTransition.compose`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerScalarAffineTransitionCompose {α : Type u_1} [Mul α] [Add α] (f : Spec.ScalarAffineTransition α → Spec.ScalarAffineTransition α → Spec.ScalarAffineTransition α) : Prop :=
-  f = @Spec.ScalarAffineTransition.compose _ _ _
 
 /-- The layer is `Spec.scaledDotProductAttention` (generated from `Spec.scaledDotProductAttention`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerScaledDotProductAttention {α : Type} [TorchLean.Storage α] [Context α] [DecidableRel fun (x1 x2 : α) ↦ x1 > x2] {nQ : ℕ} {nK : ℕ} {dModel : ℕ} {h1 : nQ ≠ 0} {h2 : nK ≠ 0} (f : Spec.AttentionContext α nQ nK dModel h1 h2 → TorchLean.Tensor α [nQ, dModel]) : Prop :=
@@ -294,17 +220,9 @@ def OpenTheory.Assumptions.Generated.Architecture.IsLayerSmoothMaxPoolSpatial {�
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerSoftmax {α : Type} [TorchLean.Storage α] [Context α] {s : Spec.Shape} (f : (axis : ℕ) → [inst_2 : Spec.Shape.AxisInBounds axis s] → TorchLean.Tensor α s → TorchLean.Tensor α s) : Prop :=
   f = @Activation.softmaxSpec _ _ _ _
 
-/-- The layer is `Activation.softmaxVecSpec` (generated from `Activation.softmaxVecSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerSoftmaxVec {α : Type} [TorchLean.Storage α] [Context α] {n : ℕ} (f : TorchLean.Tensor α [n] → TorchLean.Tensor α [n]) : Prop :=
-  f = @Activation.softmaxVecSpec _ _ _ _
-
 /-- The layer is `Activation.softplusSpec` (generated from `Activation.softplusSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerSoftplus {α : Type} [TorchLean.Storage α] [Context α] {s : Spec.Shape} (f : TorchLean.Tensor α s → TorchLean.Tensor α s) : Prop :=
   f = @Activation.softplusSpec _ _ _ _
-
-/-- The layer is `Spec.splitHeadsSpec` (generated from `Spec.splitHeadsSpec`). -/
-def OpenTheory.Assumptions.Generated.Architecture.IsLayerSplitHeads {α : Type} [TorchLean.Storage α] {n : ℕ} {dModel : ℕ} (f : TorchLean.Tensor α [n, dModel] → (numHeads headDim : ℕ) → dModel = numHeads * headDim → TorchLean.Tensor α [numHeads, n, headDim]) : Prop :=
-  f = @Spec.splitHeadsSpec _ _ _ _
 
 /-- The layer is `Activation.swishSpec` (generated from `Activation.swishSpec`). -/
 def OpenTheory.Assumptions.Generated.Architecture.IsLayerSwish {α : Type} [TorchLean.Storage α] [Context α] {s : Spec.Shape} (f : TorchLean.Tensor α s → TorchLean.Tensor α s) : Prop :=
