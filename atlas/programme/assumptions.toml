@@ -1,0 +1,485 @@
+# The description specifies each family. Atlas links identify reusable ingredients.
+# A linked definition can cover only a special case of the family.
+
+[[assumption]]
+id = "matrix-regression"
+facet = "task"
+description = "Predict W₀x in Euclidean matrix regression. With noise, the conditional observation has mean W₀x and its centered noise law is supplied explicitly."
+parameters = ["W₀: real output-by-input matrix", "Σ: positive semidefinite noise covariance"]
+atlas = ["linear-map", "additive-noise", "gaussian-noise"]
+
+[[assumption]]
+id = "supervised-target"
+facet = "task"
+description = "A conditional label kernel on a measurable input space, specialized when needed to a deterministic target, finite labels, or regression."
+parameters = ["κ: Markov kernel from inputs to labels"]
+atlas = ["deterministic", "via-noise"]
+
+[[assumption]]
+id = "grid-target"
+facet = "task"
+description = "A label kernel on a finite periodic image grid. Its invariant subfamily is unchanged by simultaneous cyclic translations of the image."
+parameters = ["G: finite translation group", "κ: image-to-label kernel"]
+atlas = ["invariant", "kernel-invariant"]
+
+[[assumption]]
+id = "sequence-target"
+facet = "task"
+description = "The target is a conditional next-token law for each prefix, or a fixed-length sequence-to-sequence function. State which of these outputs is compared."
+parameters = ["V: finite vocabulary", "L: context bound"]
+
+[[assumption]]
+id = "latent-observation"
+facet = "task"
+description = "A decoder kernel maps latent z to an observation; the observed law is the pushforward or kernel mixture. Latent quantities are considered modulo transformations preserving the prior."
+parameters = ["Z: latent space", "κ: latent-to-observation Markov kernel"]
+atlas = ["latent-composition"]
+
+[[assumption]]
+id = "score-target"
+facet = "task"
+description = "For each strictly positive, differentiable noised density pₜ, the target score is ∇ log pₜ. The noise kernel and its time index are part of the target."
+parameters = ["p: data density", "t: positive noise time"]
+
+[[assumption]]
+id = "policy-target"
+facet = "task"
+description = "Predict actions in a controlled process with horizon H. Specify the admissible policies, reward function and reference policy class."
+parameters = ["H: positive horizon", "Π: class of policies"]
+
+[[assumption]]
+id = "finite-structured-target"
+facet = "task"
+description = "A deterministic target from a parameterized structured family, such as parity on at most k Boolean coordinates or the operation of a finite group."
+parameters = ["k: sparsity budget", "G: finite group"]
+atlas = ["group-law", "junta", "fourier-sparse"]
+
+[[assumption]]
+id = "fixed-covariates"
+facet = "population"
+description = "The training design is fixed. For population risk, separately specify the test input law and the covariance that weights prediction error."
+parameters = ["P: test input law", "Σₓ: test second-moment matrix"]
+
+[[assumption]]
+id = "bounded-inputs"
+facet = "population"
+description = "The input law assigns probability one to a compact input set, or to the norm ball named in the result."
+parameters = ["R: nonnegative input norm bound"]
+atlas = ["bounded-support", "probability"]
+
+[[assumption]]
+id = "sequence-population"
+facet = "population"
+description = "The law on complete sequences, including length and any conditioning prompts. Token marginals need not be independent."
+parameters = ["P: law of complete sequences"]
+
+[[assumption]]
+id = "latent-prior"
+facet = "population"
+description = "A specified probability law on latent variables, often a standard Gaussian. Latent identifiability explicitly states the prior-preserving symmetry group."
+parameters = ["ν: latent probability law", "G: group acting on latent space"]
+atlas = ["gaussian", "probability"]
+
+[[assumption]]
+id = "regular-density"
+facet = "population"
+description = "The data law has a density with specified moments or support. Conditions on the noised densities and on tails are stated component by component."
+parameters = ["P: data law", "B: optional moment bound"]
+atlas = ["has-density", "finite-moment", "bounded-support"]
+
+[[assumption]]
+id = "environment-family"
+facet = "population"
+description = "An environment specifies initial state law, state transitions conditional on action, and reward law. A family declares what the learner does not know."
+parameters = ["E: environment class", "P₀: initial state law"]
+
+[[assumption]]
+id = "finite-population"
+facet = "population"
+description = "A probability measure on a finite input support. Uniform sampling from that support is an explicit special case."
+parameters = ["X: finite nonempty support"]
+atlas = ["finite-support", "uniform"]
+
+[[assumption]]
+id = "fixed-design-sample"
+facet = "sampling"
+description = "The covariates form a fixed design matrix, with randomness only in the labels, initialization or optimizer when specified."
+parameters = ["n: number of rows", "X: design matrix"]
+atlas = ["fixed-design"]
+
+[[assumption]]
+id = "iid-dataset"
+facet = "sampling"
+description = "The n training examples are independent draws from the same joint law. Use a separate assumption for fresh validation data or a changed deployment law."
+parameters = ["n: sample count"]
+atlas = ["iid"]
+
+[[assumption]]
+id = "iid-sequences"
+facet = "sampling"
+description = "The n sequences are independent draws from a sequence law. Training may observe all prefixes of each sequence and the within-sequence dependence is retained."
+parameters = ["n: number of whole sequences"]
+atlas = ["iid"]
+
+[[assumption]]
+id = "noise-indexed-sample"
+facet = "sampling"
+description = "A data draw is paired with a noise level and a noise sample using the specified forward kernel. The loss uses their joint law."
+parameters = ["ν: law of noise time", "qₜ: forward noise kernel"]
+
+[[assumption]]
+id = "adaptive-feedback"
+facet = "sampling"
+description = "At round t, the action is measurable in the past history and learner randomness; the next observation uses a kernel depending on the selected action."
+parameters = ["T: interaction budget", "Hₜ: observable history"]
+atlas = ["adaptive", "protocol-prefix"]
+
+[[assumption]]
+id = "structured-access"
+facet = "sampling"
+description = "State whether structure is observed through passive draws from a population or through membership queries to the target. Record sample or query budgets separately."
+parameters = ["n: passive sample budget", "q: query budget"]
+atlas = ["iid", "without-replacement"]
+
+[[assumption]]
+id = "deep-linear-family"
+facet = "architecture"
+description = "The predictor is a product W_L⋯W₁ of trainable matrices. Its realizable rank is constrained by the narrowest hidden width."
+parameters = ["L: number of factors", "w: vector of intermediate widths"]
+atlas = ["deep-linear", "width-le"]
+
+[[assumption]]
+id = "feedforward-family"
+facet = "architecture"
+description = "Compositions of affine layers with a specified elementwise activation and output map. State input dimension, depth, width and any norm restrictions independently."
+parameters = ["L: layer count", "m: width bound", "σ: activation"]
+atlas = ["two-layer", "deep-mlp", "depth-le", "width-le", "uses-activation"]
+
+[[assumption]]
+id = "convolution-residual-family"
+facet = "architecture"
+description = "Convolutions on a finite grid share weights across positions; optionally compose residual blocks with global pooling. Stride, boundary, bias, pooling and receptive field are part of the graph."
+parameters = ["G: spatial grid", "L: number of blocks", "k: kernel support"]
+atlas = ["cnn", "residual-mlp", "has-residual"]
+
+[[assumption]]
+id = "causal-transformer-family"
+facet = "architecture"
+description = "Token embeddings and position encodings feed masked attention blocks. The output at position i uses positions at most i. Record width, heads, layer count and context separately."
+parameters = ["L: context length", "h: head count", "m: embedding dimension"]
+atlas = ["transformer-decoder", "causal-attention", "heads-eq", "autoregressive"]
+
+[[assumption]]
+id = "recurrent-family"
+facet = "architecture"
+description = "A shared state transition acts on the next token and the previous state; a readout gives predictions. Linear state-space models and nonlinear gated recurrences are subfamilies."
+parameters = ["d: state dimension", "F: state transition", "g: readout"]
+atlas = ["recurrent", "rnn", "gru", "lstm", "s4", "mamba"]
+
+[[assumption]]
+id = "encoder-decoder-family"
+facet = "architecture"
+description = "A neural encoder specifies an approximate latent posterior and a neural decoder specifies an observation kernel. The two parameter blocks are tracked independently."
+parameters = ["f: encoder", "g: decoder"]
+atlas = ["autoencoder", "vae"]
+
+[[assumption]]
+id = "score-family"
+facet = "architecture"
+description = "A time-conditioned neural score field and a reverse SDE, ODE or discrete transition rule form the generator. A fit of the score alone does not fix the sampling implementation."
+parameters = ["sθ: state-and-time score", "K: reverse transition family"]
+
+[[assumption]]
+id = "neural-policy-family"
+facet = "architecture"
+description = "A network maps observations or belief state to an action distribution. The policy's memory and any baseline or value network are explicit components."
+parameters = ["πθ: action kernel", "A: action space"]
+
+[[assumption]]
+id = "factor-coordinates"
+facet = "parameterization"
+description = "Train the factors directly with their product decoding and the ordinary Euclidean metric in each factor. Different factor scalings can preserve the product and change updates."
+parameters = ["θ: tuple of factors"]
+atlas = ["architecture-exactly", "deep-linear"]
+
+[[assumption]]
+id = "standard-coordinates"
+facet = "parameterization"
+description = "The trainable coordinates map directly to the declared weights with fixed layer multipliers. For each claim record any reparametrization and the metric used by its update."
+parameters = ["d: parameter dimension", "α: vector of layer multipliers"]
+atlas = ["architecture-exactly", "architecture-exactly-pack"]
+
+[[assumption]]
+id = "width-scaling"
+facet = "parameterization"
+description = "For every width specify forward multipliers, the initialization law and layer learning rates as a function of width. Different choices define different indexed settings even when their predictor classes coincide."
+parameters = ["m: width", "a: forward exponents", "b: initialization exponents", "c: step-size exponents"]
+atlas = ["mup", "ntk"]
+
+[[assumption]]
+id = "latent-coordinates"
+facet = "parameterization"
+description = "Encoder and decoder parameters have a specified latent chart or group action; transformations preserving the prior can relate equivalent observational models."
+parameters = ["G: latent symmetry group"]
+
+[[assumption]]
+id = "small-factor-init"
+facet = "initialization"
+description = "Initialize factors at ε times given factors and study ε decreasing to zero. Balanced starts obey A₀A₀ᵀ=B₀ᵀB₀; alignment with data singular directions is a separate condition."
+parameters = ["ε: positive initial scale", "A₀: base first factor", "B₀: base second factor"]
+atlas = ["small-init", "balanced-init", "aligned-init", "deterministic-init"]
+
+[[assumption]]
+id = "independent-init"
+facet = "initialization"
+description = "State the probability law of each independent parameter block and the optimizer state at step zero. Gaussian and point-mass choices are special cases."
+parameters = ["νⱼ: probability law for block j"]
+atlas = ["init-law", "gaussian-init", "deterministic-init"]
+
+[[assumption]]
+id = "fan-scaled-init"
+facet = "initialization"
+description = "Use a centered product law whose variance depends on the recorded fan-in and fan-out per layer. Fan-in scaling uses c/fan-in and fan-average scaling uses 2c/(fan-in + fan-out). Record the distribution as well as the variance."
+parameters = ["c: positive gain squared", "ν: standardized centered unit-variance law"]
+atlas = ["init-law"]
+
+[[assumption]]
+id = "orthogonal-init"
+facet = "initialization"
+description = "The square recurrent block is a fixed scale times an orthogonal matrix, with a named law on the orthogonal group or a fixed deterministic draw."
+parameters = ["ρ: nonnegative scale", "Q: orthogonal matrix or law"]
+atlas = ["init-law", "deterministic-init"]
+
+[[assumption]]
+id = "width-indexed-init"
+facet = "initialization"
+description = "An initialization law is specified for each width and block. A limiting assertion must state the moment conditions and any coupling across widths."
+parameters = ["m: width", "νₘ: initialization law at width m"]
+atlas = ["init-law", "gaussian-init"]
+
+[[assumption]]
+id = "gradient-flow-rule"
+facet = "optimizer"
+description = "The trajectory solves the gradient-flow equation for the stated empirical loss, metric and initial condition. State its time domain and solution notion."
+parameters = ["t: nonnegative training time"]
+atlas = ["gradient-flow"]
+
+[[assumption]]
+id = "gradient-updates"
+facet = "optimizer"
+description = "Training state evolves by full-batch or sampled-batch gradient updates, with a stated batch law, learning-rate sequence, and stopping rule."
+parameters = ["Bₜ: batch law at step t", "ηₜ: learning rate", "T: stopping step"]
+atlas = ["gradient-descent", "sgd", "early-stopping", "weight-decay"]
+
+[[assumption]]
+id = "stateful-optimizer"
+facet = "optimizer"
+description = "Specify a state initialization, minibatch law, moments or preconditioner updates, bias correction, schedules and parameter readout. Adam and AdamW differ in how decay enters the step."
+parameters = ["U: optimizer state space", "Bₜ: batch law", "ηₜ: step-size schedule"]
+atlas = ["adam", "deterministic-dynamics", "gen-torch-optimizer-optim-adam-update", "gen-torch-optimizer-optim-adam-w-update"]
+
+[[assumption]]
+id = "feedback-update"
+facet = "optimizer"
+description = "A policy update uses only the available interaction history, including its exploration rule and any optimistic or confidence-based estimator."
+parameters = ["Hₜ: available history", "Aₜ: update map"]
+atlas = ["deterministic-dynamics", "protocol-prefix"]
+
+[[assumption]]
+id = "squared-objective"
+facet = "objective"
+description = "Use squared prediction error, with explicit empirical normalization and any penalty."
+parameters = ["λ: optional penalty coefficient"]
+atlas = ["squared"]
+
+[[assumption]]
+id = "supervised-objective"
+facet = "objective"
+description = "Use a specified loss on predictions and labels. Distinguish optimization loss, evaluation loss, and penalties. Bounded-loss theorems name the scaling or clipping assumptions."
+parameters = ["ℓ: training loss"]
+atlas = ["squared", "zero-one", "log-loss", "bounded01", "weight-decay"]
+
+[[assumption]]
+id = "teacher-forced-loss"
+facet = "objective"
+description = "Train using next-token loss conditioned on reference prefixes, with the length normalization and distribution on positions explicitly fixed."
+parameters = ["ℓ: per-token loss", "wᵢ: weights on positions"]
+atlas = ["log-loss", "autoregressive"]
+
+[[assumption]]
+id = "variational-objective"
+facet = "objective"
+description = "Optimize a specified variational lower bound for the observation law. Specify prior, encoder posterior class, decoder likelihood and any regularization weight."
+parameters = ["qφ: approximate posterior", "pθ: joint latent-observation density"]
+atlas = ["vae"]
+
+[[assumption]]
+id = "denoising-loss"
+facet = "objective"
+description = "Train a time-dependent score or noise predictor against the forward noise at sampled times, with the exact target and time weighting stated."
+parameters = ["w(t): nonnegative time weight"]
+
+[[assumption]]
+id = "cumulative-reward"
+facet = "objective"
+description = "Optimize expected cumulative reward or another declared trajectory objective. Reward normalization, discount and horizon are fixed for each theorem."
+parameters = ["r: reward function", "H: episode horizon", "γ: discount"]
+
+[[assumption]]
+id = "prediction-risk"
+facet = "evaluation"
+description = "Specify a deployment loss and expectation under its joint input-label law. Keep empirical optimization error, population excess risk and generalization gap separate."
+parameters = ["R: population risk", "ℓ_eval: evaluation loss"]
+atlas = ["zero-one", "squared", "bounded01"]
+
+[[assumption]]
+id = "input-perturbation"
+facet = "evaluation"
+description = "An admissible perturbation is a pair of inputs separated by at most ε in a named metric. A label, score or distribution-level guarantee states which output distance it bounds."
+parameters = ["d_X: input metric", "ε: perturbation radius", "d_Y: output metric"]
+atlas = ["input-lipschitz", "lipschitz-in-params"]
+
+[[assumption]]
+id = "autoregressive-evaluation"
+facet = "evaluation"
+description = "State whether evaluation uses reference prefixes or generated histories and which decoder samples tokens or chooses them. A sequence loss and a per-token loss are distinct quantities."
+parameters = ["K: decoder", "H: generation length"]
+atlas = ["autoregressive", "decoded-by", "greedy", "temperature", "top-p"]
+
+[[assumption]]
+id = "law-discrepancy"
+facet = "evaluation"
+description = "Choose a discrepancy between the generated law and a reference law, such as KL with its direction specified, total variation or Wasserstein distance with a specified ground metric."
+parameters = ["D: law discrepancy", "P: reference law"]
+
+[[assumption]]
+id = "policy-evaluation"
+facet = "evaluation"
+description = "Evaluate cumulative expected reward in the specified environment, or regret relative to an explicitly named policy comparator with the same information and interaction budget."
+parameters = ["Π₀: comparator class", "T: common episode budget"]
+
+[[assumption]]
+id = "matched-comparison"
+facet = "evaluation"
+description = "Compare procedures on the same task distribution with the same named sample, trajectory-time or operation budget. State any coupling between their randomness."
+parameters = ["B: common budget", "G: shared metric", "C: optional coupling"]
+
+[[assumption]]
+id = "finite-and-small-init"
+facet = "regime"
+description = "Keep the design and model dimensions fixed while ε decreases. A plateau can be observed at an ε-dependent time rather than as the infinite-time endpoint."
+parameters = ["ε: initial scale", "t(ε): observation time"]
+atlas = ["small-init"]
+
+[[assumption]]
+id = "finite-training"
+facet = "regime"
+description = "The named parameter counts, number of data points and training budget are finite. The statement says which constants are uniform as these values vary."
+parameters = ["n: sample size", "m: width", "T: update budget"]
+atlas = ["width-le", "depth-le", "param-dim-le"]
+
+[[assumption]]
+id = "operation-budget"
+facet = "regime"
+description = "State the cost model and precision, up-front training versus per-query inference, and the budget under which alternatives are compared."
+parameters = ["B: resource budget", "C: operation-count function"]
+
+[[assumption]]
+id = "sequence-scale"
+facet = "regime"
+description = "The number of observed tokens, retained context and generated horizon are independently stated. A limit names which of them vary."
+parameters = ["L: context length", "H: rollout horizon"]
+
+[[assumption]]
+id = "width-and-time"
+facet = "regime"
+description = "Train networks of increasing width over a fixed or growing time interval. Record which parameters are held fixed and whether width or training time tends to infinity first."
+parameters = ["m: width", "Tₘ: time horizon"]
+
+[[assumption]]
+id = "diffusion-time"
+facet = "regime"
+description = "Specify maximum forward diffusion time, lower cutoff, and the reverse integrator step count or grid."
+parameters = ["τ: positive time cutoff", "T: maximum time", "K: reverse steps"]
+
+[[assumption]]
+id = "whitened-design"
+facet = "joint"
+description = "The finite design has normalized Gram matrix equal to the identity, or satisfies explicit spectral bounds when approximate whitening is allowed."
+parameters = ["X: finite design matrix", "n: row count"]
+atlas = ["fixed-design"]
+
+[[assumption]]
+id = "tangent-conditioning"
+facet = "joint"
+description = "At the declared initialization on the given design, the empirical tangent Gram matrix has smallest eigenvalue at least λ. State separately any bound along the trajectory."
+parameters = ["λ: positive spectral lower bound"]
+atlas = ["ntk-conditioned", "pl-risk"]
+
+[[assumption]]
+id = "contractive-state"
+facet = "joint"
+description = "For all admissible inputs, the state update contracts state differences by factor ρ under the named state metric."
+parameters = ["ρ: contraction factor in [0,1)", "d_U: state metric"]
+atlas = ["recurrent"]
+
+[[assumption]]
+id = "feature-coverage"
+facet = "joint"
+description = "Under the exploration law, the expected feature covariance has minimum eigenvalue at least λ, with features and policy class fixed in the claim."
+parameters = ["λ: positive excitation threshold", "φ: state-action features"]
+
+[[assumption]]
+id = "bounded-deployment-shift"
+facet = "population"
+description = "Give a relation between the source and target laws on the input space, joint input-label space or complete sequences. Density-ratio, total-variation and conditional per-step constraints are separate instances of this family."
+parameters = ["κ: likelihood-ratio bound when used", "ε: total-variation bound when used"]
+atlas = ["covariate-shift", "importance-weighted", "shifted"]
+
+[[assumption]]
+id = "matched-intervention"
+facet = "evaluation"
+description = "Compare the same input to two models with a specified internal change. Fix parameters off the edited part and give the activation and output norms used for propagation."
+parameters = ["I: intervention map", "δ: bound on the edited contribution"]
+atlas = ["uses-attention", "input-lipschitz"]
+
+[[assumption]]
+id = "frozen-neural-base"
+facet = "architecture"
+description = "The reference neural model and selected hidden features are fixed before downstream fitting. The adaptation specifies which blocks or readout are trainable."
+parameters = ["h: frozen feature map", "W₀: reference weight matrix"]
+atlas = ["linear", "two-layer", "transformer-decoder"]
+
+[[assumption]]
+id = "adapter-coordinates"
+facet = "parameterization"
+description = "A chosen weight matrix is decoded as W₀+UV for fixed W₀ and trainable factors U,V with inner dimension r. Tied factors, scaling and trainable biases are stated separately."
+parameters = ["r: adapter rank", "U: output-by-rank factor", "V: rank-by-input factor"]
+atlas = ["architecture-exactly"]
+
+[[assumption]]
+id = "zero-effect-init"
+facet = "initialization"
+description = "The initial adapter product UV is zero. Initializing both factors to zero and initializing just one factor to zero have different stated initialization laws."
+parameters = ["U₀: first initial factor", "V₀: second initial factor"]
+atlas = ["deterministic-init", "init-law"]
+
+[[assumption]]
+id = "adapter-updates"
+facet = "optimizer"
+description = "Only the named adapter factors or head are updated on the downstream sample. State any mismatch between update rates, penalties and rank constraints."
+parameters = ["ηₜ: adapter learning rate at step t", "T: downstream update budget"]
+atlas = ["gradient-descent", "sgd", "weight-decay"]
+
+[[assumption]]
+id = "heldout-calibration"
+facet = "evaluation"
+description = "Fix the model, confidence definition, predicted class convention and confidence bins before observing independent validation labels. Calibration error is the difference between mean confidence and success frequency within a bin."
+parameters = ["B: number of prespecified bins", "C: predicted confidence", "Z: correctness indicator"]
+
+[[assumption]]
+id = "neighbor-dataset-coupling"
+facet = "joint"
+description = "Two training runs have datasets differing in one example and share initialization and index choices. Smoothness, gradient norms and the stability norm hold on every iterate segment used by the proof."
+parameters = ["n: training sample size", "L: gradient Lipschitz constant", "G: gradient norm upper bound"]
+atlas = ["smooth-risk", "iid", "sgd"]

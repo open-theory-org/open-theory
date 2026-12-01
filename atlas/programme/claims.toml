@@ -1,0 +1,785 @@
+# A form and a profile generate a slot. Each compatible slot needs at least one statement.
+# Atlas aliases inherit an existing card. Other entries state a proposed target or cite a result.
+
+[[form]]
+id = "recover-law"
+subject = "data-generating mechanism"
+observable = "identifiable target"
+area = "Data and identifiability"
+mode = "upper"
+quantity = "T1"
+description = "An observation law determines a specified target, possibly modulo a stated equivalence."
+capabilities = ["observational"]
+
+[[form]]
+id = "approximation"
+subject = "predictor class"
+observable = "best approximation error"
+area = "Expressivity"
+mode = "upper"
+quantity = "T2"
+description = "The best error over a stated predictor class is bounded on a target family."
+capabilities = ["expressivity"]
+
+[[form]]
+id = "separation"
+subject = "pair of predictor classes"
+observable = "minimum error at fixed resources"
+area = "Expressivity"
+mode = "lower"
+quantity = "T2"
+description = "A witness target has a positive best approximation error in a restricted class."
+capabilities = ["separation"]
+
+[[form]]
+id = "training-rate"
+subject = "training trajectory"
+observable = "empirical loss or stationarity residual"
+area = "Optimization"
+mode = "upper"
+quantity = "T3"
+description = "The loss or stationarity residual of a specified training trajectory falls at an explicit rate."
+capabilities = ["descent"]
+
+[[form]]
+id = "endpoint"
+subject = "training trajectory"
+observable = "limit predictor, parameter or stopping-time output"
+area = "Optimization and implicit bias"
+mode = "exact"
+quantity = "T3"
+description = "Identify a trajectory limit, intermediate plateau, or solution selection rule."
+capabilities = ["endpoint"]
+
+[[form]]
+id = "feature-learning"
+subject = "internal representation"
+observable = "representation displacement"
+area = "Representations"
+mode = "lower"
+description = "A specific observable of the representation changes by a quantitative amount."
+capabilities = ["features"]
+
+[[form]]
+id = "risk"
+subject = "trained predictor"
+observable = "deployment loss or excess risk"
+area = "Generalization"
+mode = "upper"
+quantity = "T4"
+description = "Bound expected risk, the generalization gap, or excess risk with stated probability and sampling."
+capabilities = ["population-risk"]
+
+[[form]]
+id = "risk-lower"
+subject = "learner class and experiment family"
+observable = "worst-case risk"
+area = "Statistical limits"
+mode = "lower"
+quantity = "T4"
+description = "For every learner under a specified access and resource budget, some member of a nonempty experiment family forces a quantitative excess-risk or estimation-error lower bound. State whether the bound is in expectation or in probability."
+capabilities = ["hardness"]
+
+[[form]]
+id = "risk-limit"
+subject = "family of estimators"
+observable = "normalized expected risk"
+area = "Generalization"
+mode = "exact"
+quantity = "T4"
+description = "Identify the limiting value of a normalized population risk."
+capabilities = ["risk-limit"]
+
+[[form]]
+id = "heldout-law"
+subject = "predictor and independent validation design"
+observable = "count distribution"
+area = "Generalization"
+mode = "universal"
+quantity = "T4"
+description = "Describe which details of the sampling law determine the conditional held-out count distribution."
+capabilities = ["holdout"]
+
+[[form]]
+id = "robustness"
+subject = "trained predictor or state transition"
+observable = "perturbation sensitivity"
+area = "Model behavior"
+mode = "upper"
+description = "Bound the change in prediction, states or output law under stated perturbations."
+capabilities = ["perturbations"]
+
+[[form]]
+id = "comparison"
+subject = "pair of procedures or architectures"
+observable = "difference in a shared metric"
+area = "Interventions and comparisons"
+mode = "comparison"
+description = "Compare two choices with the same task, metric and specified budget."
+capabilities = ["comparison"]
+
+[[form]]
+id = "width-limit"
+subject = "width-indexed network family"
+observable = "limit of the predictor or its trajectory"
+area = "Scaling"
+mode = "scaling"
+description = "State the width-indexed observable, normalization and mode or rate of convergence."
+capabilities = ["width-limit"]
+
+[[form]]
+id = "compute-frontier"
+subject = "costed model or procedure family"
+observable = "achievable risk, error or horizon"
+area = "Resources and scaling"
+mode = "trade-off"
+description = "State how a fixed budget constrains attainable error, expressivity or sequence length."
+capabilities = ["compute"]
+
+[[form]]
+id = "horizon"
+subject = "sequence model"
+observable = "rollout error or memory over time"
+area = "Sequence behavior"
+mode = "scaling"
+description = "Quantify how predictions, rollout error or dependence on history changes with the horizon."
+capabilities = ["horizon"]
+
+[[form]]
+id = "generation"
+subject = "generator and reference law"
+observable = "law discrepancy or variational gap"
+area = "Generative modeling"
+mode = "upper"
+description = "Relate an observable objective, score or sampler error to a discrepancy between laws."
+capabilities = ["distribution"]
+
+[[form]]
+id = "regret"
+subject = "adaptive learner and comparator"
+observable = "cumulative pseudo-regret"
+area = "Interactive learning"
+mode = "upper"
+description = "Bound regret over a stated feedback horizon relative to an admissible comparator."
+capabilities = ["feedback"]
+
+[[form]]
+id = "structure-test"
+subject = "world hypothesis and testing procedure"
+observable = "testing error and cost"
+area = "Testing assumptions"
+mode = "upper"
+description = "Bound error or query complexity when distinguishing a structural family from specified alternatives."
+capabilities = ["testing"]
+
+# Deep linear matrix regression
+
+[[target]]
+id = "linear-rank-approximation"
+profile = "linear-plateau"
+form = "approximation"
+status = "target"
+statement = "For every target matrix W₀ and hidden rank budget r with no smaller bottleneck, under squared prediction error and test second moment equal to the identity, the minimum excess risk over feedforward products with bottleneck r is the sum of σⱼ(W₀)² over j > r. A rank-r SVD truncation attains the minimum. The factorization permits any maps of rank at most r."
+
+[[target]]
+id = "linear-flow-descent"
+profile = "linear-plateau"
+form = "training-rate"
+status = "target"
+statement = "For every differentiable segment of factored matrix gradient flow on a fixed design, write F for the empirical squared loss and F* for its infimum. If ‖∇F‖² ≥ 2μ(F−F*) throughout the segment [0,T], then F(θ(t))−F* ≤ exp(−2μt)(F(θ(0))−F*) for every t∈[0,T]. This target concerns the consequence of PL, with the hypotheses needed to establish PL recorded separately."
+
+[[target]]
+id = "linear-balanced-endpoint"
+profile = "linear-plateau"
+form = "endpoint"
+atlas = "balanced-plateau"
+
+[[target]]
+id = "linear-stopping-rule"
+profile = "linear-plateau"
+form = "endpoint"
+atlas = "plateau-stopping-rule"
+
+[[target]]
+id = "linear-plateau-risk-limit"
+profile = "linear-plateau"
+form = "risk-limit"
+atlas = "gd-plateau-end-to-end"
+
+[[target]]
+id = "linear-low-rank-tail"
+profile = "linear-plateau"
+form = "risk"
+status = "target"
+statement = "For an isotropic test population and whitened fixed design, let Y=W₀+E with rank(W₀)≤r and ‖E‖op≤η. For the rank-r SVD truncation Ŵ of Y, the excess squared prediction risk is at most 8rη². In a Gaussian experiment use the stated operator-norm quantile for η to obtain the corresponding probability over training noise."
+
+[[target]]
+id = "linear-early-versus-late"
+profile = "linear-plateau"
+form = "comparison"
+status = "target"
+requires = ["matched-comparison"]
+statement = "For whitened matrix regression with target rank r<min(din,dout), fixed nonzero signal singular values and noise matrix n⁻¹ᐟ²Z with independent standard Gaussian entries, compare the rank-r plateau estimator and the full-rank interpolation estimator on the same observations. Show that n times their expected Frobenius errors tends to r(din+dout−r) and din·dout, respectively, in the limit of n→∞ with dimensions fixed."
+
+# Finite-width nonlinear MLPs
+
+[[target]]
+id = "mlp-universal-approximation"
+profile = "finite-mlp"
+form = "approximation"
+atlas = "universal-approximation"
+
+[[target]]
+id = "mlp-depth-separation"
+profile = "finite-mlp"
+form = "separation"
+source = "deep-relu"
+source_role = "proof"
+locator = "Theorem 1.1, ReLU specialization"
+status = "published"
+statement = "For each positive integer k, there is a scalar ReLU target on [0,1] with 2k³+8 layers and 3k³+12 total nodes. Every ReLU network with at most k layers and at most 2ᵏ total nodes has Lebesgue L¹ error at least 1/64 against this target."
+
+[[target]]
+id = "mlp-depth-beyond-three"
+profile = "finite-mlp"
+form = "separation"
+atlas = "depth-separation-beyond-three"
+
+[[target]]
+id = "mlp-pl-rate"
+profile = "finite-mlp"
+form = "training-rate"
+atlas = "mlp-global-pl-convergence"
+
+[[target]]
+id = "mlp-finite-class-risk"
+profile = "finite-mlp"
+form = "risk"
+atlas = "finite-class-deviation"
+
+[[target]]
+id = "mlp-minimax-finite-family"
+profile = "finite-mlp"
+form = "risk-lower"
+atlas = "finite-class-minimax-lower"
+
+[[target]]
+id = "mlp-heldout-law"
+profile = "finite-mlp"
+form = "heldout-law"
+atlas = "t6-heldout-law"
+
+[[target]]
+id = "mlp-label-margin-certificate"
+profile = "finite-mlp"
+form = "robustness"
+status = "target"
+statement = "For a finite ReLU network with weight operators W₁,…,W_L, if the margin of its top logit at x exceeds 2ε∏ⱼ‖Wⱼ‖₂→₂, then the top class is unchanged at every x′ satisfying ‖x′−x‖₂≤ε. The claim concerns exact real-valued inference and needs no probability over training."
+
+[[target]]
+id = "mlp-batch-variance"
+profile = "finite-mlp"
+form = "comparison"
+status = "target"
+requires = ["matched-comparison"]
+statement = "Freeze the MLP at θ and take B independent single-example gradients with common mean g and covariance C. Compare one average of the B gradients with one single-example gradient at the same θ. Their squared ℓ₂ estimation errors have expectations tr(C)/B and tr(C). A subsequent convergence comparison must record that the first update uses B gradient evaluations."
+
+# Convolutional and residual networks
+
+[[target]]
+id = "conv-invariant-linear-realization"
+profile = "conv-residual"
+form = "approximation"
+status = "target"
+statement = "For every finite periodic image grid and every translation-invariant linear functional on multichannel images, a shared 1×1 affine channel map followed by global sum pooling realizes it exactly when its bias is zero. The result quantifies over all inputs and uses no learned parameters tied to an absolute position."
+
+[[target]]
+id = "conv-frozen-feature-rate"
+profile = "conv-residual"
+form = "training-rate"
+status = "target"
+statement = "Freeze a convolutional feature map on n training examples, form the feature matrix Φ, and train only a ridge-penalized linear head with F(w)=‖Φw−y‖²/(2n)+λ‖w‖²/2 for λ>0. For full-batch GD with 0<η≤1/(λ+‖Φ‖op²/n), every initialization satisfies F(w_T)−F(w*)≤(1−ηλ)^T(F(w₀)−F(w*))."
+
+[[target]]
+id = "conv-shared-parameter-risk"
+profile = "conv-residual"
+form = "risk"
+status = "target"
+statement = "For convolutional networks parametrized by P shared real weights in [−R,R], suppose the bounded [0,1] loss as a function of weights is K-Lipschitz in ℓ∞ uniformly in the example. For IID data and 0<h≤2R, bound the uniform population-to-empirical gap with probability 1−δ by 2Kh+sqrt((P log(1+2R/h)+log(2/δ))/(2n)), using a grid cover of the weight cube."
+
+[[target]]
+id = "residual-composition-robustness"
+profile = "conv-residual"
+form = "robustness"
+status = "target"
+statement = "If every residual branch Fⱼ is ℓⱼ-Lipschitz on an invariant input domain, then for every two inputs in the domain the output distance of their residual composition is at most ∏ⱼ(1+ℓⱼ) times their input distance. For a norm-bounded linear head, multiply the bound by its operator norm."
+
+[[target]]
+id = "conv-receptive-field-budget"
+profile = "conv-residual"
+form = "compute-frontier"
+status = "target"
+statement = "For a stride-one circular convolutional stack on a periodic grid with kernel radius at most r, no global pooling or attention, and L convolutional blocks, the readout at one site depends only on inputs within grid distance Lr. Under a depth budget L, a task assigning opposite labels to inputs agreeing on that ball has average 0/1 risk at least 1/2 under the two-point uniform law."
+
+# Autoregressive attention
+
+[[target]]
+id = "causal-prefix-realization"
+profile = "transformer-sequence"
+form = "approximation"
+status = "conjecture"
+source = "transformer-approximation"
+source_role = "background"
+locator = "Theorem 3, corresponding full-attention result"
+statement = "Fix a finite vocabulary V and horizon H, and any map from nonempty prefixes of length at most H to strictly positive distributions on V. For every ε>0 there exists a causal softmax Transformer with learned absolute positions, ReLU feedforward blocks, and finite width and depth whose next-token law is within ε total variation of the target on every such prefix."
+
+[[target]]
+id = "truncated-context-obstruction"
+profile = "transformer-sequence"
+form = "separation"
+status = "target"
+statement = "Let a bit b be uniform and place it at the first position of an otherwise fixed sequence. If the final predictor sees only the last L positions of a sequence of length greater than L and receives no cached state carrying b, every randomized last-bit decoder based on its observed suffix has mean 0/1 error at least 1/2."
+
+[[target]]
+id = "sequence-log-risk"
+profile = "transformer-sequence"
+form = "risk"
+status = "target"
+statement = "For n IID validation sequences of fixed length H independent of a fixed trained Transformer, suppose every predicted probability for an observed token is at least a>0. With probability 1−δ over validation sequences, the population mean per-token log loss is at most the empirical mean plus log(1/a)sqrt(log(1/δ)/(2n)). Each sequence contributes one bounded observation."
+
+[[target]]
+id = "bounded-attention-stability"
+profile = "transformer-sequence"
+form = "robustness"
+status = "target"
+statement = "Fix one masked softmax head with matrices W_Q,W_K,W_V and at least one allowed key per query. For any two inputs each with row norms at most R, with the same visibility mask and max row difference at most ε, the max row output difference is at most ‖W_V‖op[1+4R²‖W_Q‖op‖W_K‖op/√d_k]ε, independent of the number of visible keys."
+
+[[target]]
+id = "conditional-context-value"
+profile = "transformer-sequence"
+form = "comparison"
+status = "target"
+requires = ["matched-comparison"]
+statement = "For any finite-vocabulary joint law and fixed prediction position, the difference of the minimum expected log losses of unrestricted suffix-conditioned and unrestricted full-prefix-conditioned policies equals the conditional mutual information between the target token and the removed prefix given the retained suffix. Evaluate both at the same position under the same data law."
+
+[[target]]
+id = "language-model-compute-allocation"
+profile = "transformer-sequence"
+form = "compute-frontier"
+status = "target"
+source = "compute-optimal"
+source_role = "background"
+locator = "Sections 2–3, empirical motivating comparison"
+statement = "Assume the loss model L(N,D)=L∞+aN⁻ᵅ+bD⁻ᵝ for positive a,b,α,β and continuous N,D>0, and compute cND≤C. Show the optimum uses cND=C and satisfies αaN⁻ᵅ=βbD⁻ᵝ. Consequently N scales as C^(β/(α+β)) and D as C^(α/(α+β)). The asserted optimization is conditional on the fitted law."
+
+[[target]]
+id = "autoregressive-rollout-tv"
+profile = "transformer-sequence"
+form = "horizon"
+status = "target"
+statement = "Suppose two causal decoders on a finite vocabulary have the same law for the initial prefix, and at generation step t their next-token kernels have total variation at most εₜ∈[0,1] on every common prefix. The length-H sequence laws have total variation at most 1−∏ₜ(1−εₜ) and thus at most Σₜεₜ. The bound is over generated prefixes, not only teacher-forced prefixes."
+
+# Recurrent and state-space models
+
+[[target]]
+id = "finite-impulse-response-realization"
+profile = "recurrent-state"
+form = "approximation"
+status = "target"
+statement = "For every linear length-K causal convolution on d-dimensional inputs, there exists a linear recurrent model with state dimension (K−1)d and a direct current-input term whose readout matches every convolution output from a zero padded start. The construction stores the preceding K−1 inputs exactly."
+
+[[target]]
+id = "recurrent-heldout-mse"
+profile = "recurrent-state"
+form = "risk"
+status = "target"
+statement = "For n independent length-H validation sequences independent of a fixed recurrent predictor, suppose each coordinate-averaged per-step evaluation loss lies in [0,1]. With probability at least 1−δ over validation, the predictor's expected mean across positions on a fresh sequence is at most the validation mean plus sqrt(log(1/δ)/(2n)), with no independence assumption within a sequence."
+
+[[target]]
+id = "recurrent-input-stability"
+profile = "recurrent-state"
+form = "robustness"
+status = "target"
+statement = "Suppose a recurrent update is ρ-contractive in state and K-Lipschitz in the current input, with 0≤ρ<1, and its readout L-Lipschitz in state. For input streams with max per-step input difference ε and identical initial states, the output difference at every time is at most LKε/(1−ρ)."
+
+[[target]]
+id = "state-space-operation-bound"
+profile = "recurrent-state"
+form = "compute-frontier"
+status = "target"
+statement = "For a dense linear recurrence with d-dimensional state, p-dimensional inputs and q-dimensional readout, realizing H predictions sequentially requires at most H(d²+dp+qd) multiply-accumulates when the initial state is given. With streamed inputs and outputs, the live state and workspace need at most O(d+p+q) scalars beyond the fixed weights."
+
+[[target]]
+id = "recurrent-fading-memory"
+profile = "recurrent-state"
+form = "horizon"
+status = "target"
+statement = "For every pair of state trajectories in a ρ-contractive recurrence, if their last K inputs coincide and their states before that suffix are at metric distance at most D, their final readouts differ by at most LDρ^K for any L-Lipschitz readout. State the bound at every horizon H≥K."
+
+# Width limits and feature learning
+
+[[target]]
+id = "uniform-tangent-conditioning-rate"
+profile = "wide-feature"
+form = "training-rate"
+status = "target"
+statement = "For scalar training predictions on a finite design, take loss ‖f(θ)−y‖²/2 and parameter gradient flow. If the empirical tangent Gram matrix J(θ(t))J(θ(t))ᵀ is bounded below by λI throughout [0,T], then the training residual norm is bounded by exp(−λt)‖f(θ(0))−y‖ simultaneously for 0≤t≤T. An at-initialization eigenvalue condition is insufficient on its own."
+
+[[target]]
+id = "frozen-tangent-endpoint"
+profile = "wide-feature"
+form = "endpoint"
+status = "target"
+statement = "For a fixed empirical tangent Gram matrix K that is symmetric positive semidefinite, the prediction-space flow du/dt=−K(u−y) has limit y+proj_ker(K)(u(0)−y) as t→∞. Positive definiteness gives interpolation. This is the endpoint of the frozen linearization."
+
+[[target]]
+id = "mu-feature-motion"
+profile = "wide-feature"
+form = "feature-learning"
+status = "target"
+source = "tensor-programs"
+source_role = "background"
+locator = "Section 3 and the feature-learning limit"
+statement = "For the two-layer ReLU model f_m(x)=m⁻¹Σⱼ aⱼReLU(wⱼ·x), hold the aⱼ fixed and apply one first-layer update with learning rate η_m to the loss (f_m(x)−y)²/2. If wⱼ·x>0, the change in wⱼ·x equals −(η_m/m)aⱼ(f_m(x)−y)‖x‖². When η_m=mη and |aⱼ|, |f_m(x)−y|, and ‖x‖ are bounded below by positive constants, its magnitude is bounded below uniformly in m."
+
+[[target]]
+id = "width-one-step-matched-comparison"
+profile = "wide-feature"
+form = "comparison"
+status = "target"
+statement = "On the same initial two-layer predictor and single example, compare first-layer updates of rates η and mη while the readout is frozen. For each initially active unit, the absolute preactivation shift at the larger rate is exactly m times the shift at the smaller rate. The common budget is one gradient step on the same example."
+
+[[target]]
+id = "tangent-trajectory-width-limit"
+profile = "wide-feature"
+form = "width-limit"
+status = "target"
+source = "tensor-programs"
+source_role = "background"
+locator = "Section 3, kernel and feature-learning regimes"
+statement = "Let r_m satisfy dr_m/dt=−K_m(t)r_m on a common finite design for 0≤t≤T. If the positive semidefinite matrices K_m converge uniformly in operator norm to a fixed K and r_m(0) converges to r₀, then supₜ≤T ‖r_m(t)−exp(−tK)r₀‖ tends to zero. A separate model-specific theorem must establish the uniform tangent approximation."
+
+# Latent-variable generative models
+
+[[target]]
+id = "latent-symmetry-identifiability"
+profile = "latent-variable"
+form = "recover-law"
+status = "target"
+statement = "Let ν be a prior on a standard Borel latent space and g a measurable decoder. For every measurable, ν-preserving bijection T, the observation laws g#ν and (g∘T)#ν agree. Conversely, if two decoders are Borel isomorphisms from the latent space onto the same Borel subset of a standard Borel observation space and their pushforward laws are equal, the decoders differ by a Borel, ν-preserving bijection."
+
+[[target]]
+id = "latent-validation-risk"
+profile = "latent-variable"
+form = "risk"
+status = "target"
+statement = "Fix an encoder-decoder independently of an IID validation sample of n observations, and clip its per-observation variational loss to [0,B]. With probability at least 1−δ, the expected clipped validation loss on a fresh draw is at most the observed average plus B sqrt(log(1/δ)/(2n))."
+
+[[target]]
+id = "latent-representation-hardness"
+profile = "latent-variable"
+form = "risk-lower"
+status = "target"
+statement = "Take two latent models with the same observation law but latent target matrices M₀ and M₁ at Frobenius distance d>0. For every estimator based only on n IID observations, the maximum of its two expected Frobenius errors is at least d/2, for every n, with expectation over observations and estimator randomness."
+
+[[target]]
+id = "latent-elbo-posterior-gap"
+profile = "latent-variable"
+form = "generation"
+status = "published"
+source = "variational"
+source_role = "proof"
+locator = "Section 2.1, equations (1) and (2)"
+statement = "For an observation x with finite log marginal and an approximate posterior q absolutely continuous with respect to the model posterior, under integrability permitting the decomposition, log pθ(x) equals the evidence lower bound plus KL(q(·|x) || pθ(·|x)). A zero posterior KL gives equality with the lower bound."
+
+# Neural score and diffusion models
+
+[[target]]
+id = "score-determines-positive-density"
+profile = "score-diffusion"
+form = "recover-law"
+status = "target"
+statement = "On a connected Euclidean domain, any two positive continuously differentiable normalized densities with the same score at all points are equal. Equal normalized noised densities determine equal base laws under convolution by a fixed nondegenerate Gaussian, using its nonvanishing characteristic function."
+
+[[target]]
+id = "reverse-kernel-error-budget"
+profile = "score-diffusion"
+form = "generation"
+status = "target"
+source = "diffusion"
+source_role = "background"
+locator = "Section 2, forward and reverse chains"
+statement = "For a K-step reverse chain, suppose its starting law differs from the ideal starting law by total variation of at most ε₀ and each approximate reverse kernel differs uniformly in total variation from the ideal reverse kernel by εⱼ. The generated terminal law differs from the ideal terminal law by at most ε₀+Σⱼεⱼ. A distinct target is to derive the stepwise errors from score error."
+
+[[target]]
+id = "diffusion-step-budget"
+profile = "score-diffusion"
+form = "compute-frontier"
+status = "target"
+statement = "For a fixed-time probability-flow ODE in a bounded invariant region with globally L-Lipschitz drift there and uniform O(h²) local Euler defect, a K-step equal-grid Euler sampler started from the same random initial law has W₁ error at most C/K for explicit defect and stability constants. If a drift evaluation costs one unit, the drift-evaluation budget is K; couple each approximate path to its exact path."
+
+# Neural policies with interactive feedback
+
+[[target]]
+id = "linear-head-policy-regret"
+profile = "online-neural"
+form = "regret"
+status = "target"
+statement = "Consider a finite-action contextual bandit with a frozen neural feature map φ, ‖φ(x,a)‖₂≤1, and conditional mean reward θ*·φ(x,a) for ‖θ*‖₂≤S, with conditionally R-sub-Gaussian reward noise. With ridge λ≥1 and the usual ellipsoidal confidence radius β_T=√λ S+R sqrt(2 log(1/δ)+d log(1+T/(λd))), the policy that maximizes its upper confidence prediction has T-round cumulative pseudo-regret at most 2β_T sqrt(2Td log(1+T/(λd))) with probability at least 1−δ. Compare with the best action per observed context."
+
+[[target]]
+id = "policy-feature-approximation-loss"
+profile = "online-neural"
+form = "comparison"
+status = "target"
+requires = ["matched-comparison"]
+statement = "In a fixed finite-horizon MDP, suppose a neural policy takes a greedy action for scores within εₜ uniformly of the optimal Q function at step t. Compare it with the optimal policy on the same initial state law and horizon H. Its expected cumulative reward is at least the optimal value minus 2Σₜεₜ."
+
+[[target]]
+id = "policy-evaluation-sample-budget"
+profile = "online-neural"
+form = "compute-frontier"
+status = "target"
+statement = "For a fixed neural policy and deterministic episode length H≥1, with independent reset trajectories and every per-step reward in [0,1], estimate expected return by the mean of T episodes. To obtain absolute error ε with failure probability at most δ, it suffices to take T≥H²log(2/δ)/(2ε²), for a total of TH environment transitions."
+
+# Structured synthetic learning problems
+
+[[target]]
+id = "structured-iid-identifies"
+profile = "structured-tasks"
+form = "recover-law"
+atlas = "t1-iid-identifies"
+
+[[target]]
+id = "structured-parity-realization"
+profile = "structured-tasks"
+form = "approximation"
+status = "target"
+statement = "For every subset S of at most k of the d Boolean input coordinates, there is a two-layer ReLU network of width at most k+1 that computes parity on S exactly on {0,1}^d. Its hidden units are hinges on the integer Hamming weight Σᵢ∈S xᵢ and its piecewise-linear output interpolates alternating 0 and 1 at the points 0,…,|S|."
+
+[[target]]
+id = "structured-orthogonal-head-descent"
+profile = "structured-tasks"
+form = "training-rate"
+status = "target"
+statement = "Fix a feature layer whose outputs on the finite labeled training population form columns with empirical Gram ΦᵀΦ/n=I. With loss ‖Φw−y‖²/(2n), full-batch GD from any initial linear head reaches the least-squares empirical minimizer in one step at learning rate 1. Optimization of the feature layer is a separate question."
+
+[[target]]
+id = "structured-parity-risk"
+profile = "structured-tasks"
+form = "risk"
+atlas = "demo-sparse-parity-chain"
+
+[[target]]
+id = "structured-parity-small-sample-limit"
+profile = "structured-tasks"
+form = "risk-lower"
+status = "target"
+statement = "Under uniform input on {0,1}^d and all unrestricted parity targets, every learner using n<d noiseless independent samples has, for at least one target, expected population 0/1 risk at least (1−2^(n−d))/2. This lower bound allows randomized prediction and uses the uniform prior on parity coefficients."
+
+[[target]]
+id = "structured-heldout-law"
+profile = "structured-tasks"
+form = "heldout-law"
+atlas = "t6-heldout-law"
+
+[[target]]
+id = "parity-local-test"
+profile = "structured-tasks"
+form = "structure-test"
+status = "target"
+statement = "For f:{0,1}^d→{0,1} at distance at least ε in uniform disagreement from every parity, sample x,y independently uniformly and query f at x,y,x⊕y. Show the XOR consistency check rejects with probability at least ε, and accepts surely if f is a parity. Repeating the independent triplets q times amplifies acceptance of a far function to at most (1−ε)^q."
+
+[[form]]
+id = "shift-risk"
+area = "Generalization under deployment change"
+subject = "trained predictor and two laws"
+observable = "deployment loss under a changed law"
+mode = "upper"
+description = "Transfer a risk or calibration bound under a stated relation between the reference and deployment laws."
+capabilities = ["shift"]
+
+[[form]]
+id = "initialization-scale"
+area = "Initialization and signal propagation"
+subject = "initialization law and a model block"
+observable = "activation variance, gradient scale or Jacobian statistic"
+mode = "exact"
+description = "Derive a quantitative initial signal statistic as a function of dimensions and the initialization law."
+capabilities = ["init-scale"]
+
+[[form]]
+id = "internal-intervention"
+area = "Interventions and comparisons"
+subject = "an original network and an edited network"
+observable = "prediction change caused by a local edit"
+mode = "comparison"
+description = "Relate a local intervention to the change in a shared output on the same inputs."
+capabilities = ["intervention"]
+
+[[target]]
+id = "mlp-covariate-shift-bound"
+profile = "finite-mlp"
+form = "shift-risk"
+status = "target"
+requires = ["bounded-deployment-shift"]
+statement = "Let P and Q have the same conditional label law, with dQ_X/dP_X≤κ. For every fixed finite MLP and every common nonnegative measurable loss, its expected Q loss is at most κ times its expected P loss. A probability statement for the P risk transfers on the same event over the P validation sample."
+
+[[target]]
+id = "convolution-shift-conditional-risk"
+profile = "conv-residual"
+form = "shift-risk"
+status = "target"
+requires = ["bounded-deployment-shift"]
+statement = "For a fixed convolutional predictor evaluated with loss in [0,1], suppose the deployment joint law Q satisfies TV(P,Q)≤ε from the source joint law P. Its deployment error differs from its source error by at most ε even when the conditional labels shift, under the same loss function."
+
+[[target]]
+id = "sequence-likelihood-shift"
+profile = "transformer-sequence"
+form = "shift-risk"
+status = "target"
+requires = ["bounded-deployment-shift"]
+statement = "For fixed horizon H, suppose two sequence laws P,Q have Q prefix kernels absolutely continuous with respect to the corresponding P kernels, with conditional density ratios at most κₜ. For any fixed autoregressive decoder and nonnegative measurable sequence loss, its expected loss on Q is at most (∏ₜκₜ) times its expected loss on P. Both expectations evaluate the same decoder on reference sequences."
+
+[[target]]
+id = "convolution-fan-in-forward-scale"
+profile = "conv-residual"
+form = "initialization-scale"
+status = "target"
+statement = "Fix the r input scalars seen by one convolutional site. If its r distinct channel-and-spatial weights are centered and independent with variance v/r and bias is zero, the preactivation at that site has mean zero and second moment (v/r) times the squared Euclidean norm of the patch. Weight sharing across sites does not change this marginal calculation."
+
+[[target]]
+id = "wide-readout-initial-scale"
+profile = "wide-feature"
+form = "initialization-scale"
+status = "target"
+statement = "For a two-layer network at a fixed input x, assume readout weights aⱼ are independent centered variables of common variance σ², independent of hidden features hⱼ(x) identically distributed with finite second moment q(x). The variance of m⁻ᵅΣⱼaⱼhⱼ(x) is σ²q(x)m^(1−2α) for every m≥1 and real α."
+
+[[target]]
+id = "attention-ablation-output-change"
+profile = "transformer-sequence"
+form = "internal-intervention"
+status = "target"
+requires = ["matched-intervention"]
+statement = "A multi-head attention block concatenates its head outputs and applies output projection W_O, with a residual held fixed. Ablate a specified subset by zeroing their outputs, keeping the other head outputs fixed. On any input, the post-block change in Frobenius norm is at most ‖W_O‖op times the Frobenius norm of the removed head outputs, multiplied by the downstream Lipschitz constant when the comparison includes a common downstream map."
+
+[[target]]
+id = "transformer-frozen-head-convergence"
+profile = "transformer-sequence"
+form = "training-rate"
+status = "target"
+statement = "Freeze all Transformer features on a fixed teacher-forced corpus, fit only its linear softmax readout with empirical cross entropy plus λ‖W‖F²/2, and suppose each feature norm is at most R. For λ>0 and full-batch GD with step 0<η≤1/(R²+λ), the objective gap at step T is at most (1−ηλ)^T times the initial gap."
+
+[[target]]
+id = "recurrent-frozen-head-convergence"
+profile = "recurrent-state"
+form = "training-rate"
+status = "target"
+statement = "With fixed recurrent states u at all teacher-forced positions, concatenate the states as rows of design Φ and train only the linear squared-loss readout. Full-batch GD with 0<η≤1/L for L=‖ΦᵀΦ/n‖op and n the number of rows converges on the range of Φᵀ to least squares. If the smallest nonzero eigenvalue is μ>0 then the empirical objective gap is bounded by (1−ημ)^(2T) times its initial value."
+
+[[target]]
+id = "latent-variational-stationarity"
+profile = "latent-variable"
+form = "training-rate"
+status = "target"
+statement = "On a fixed finite training set, assume the empirical negative ELBO F is differentiable, L-smooth and bounded below by F_min on a domain containing every full-batch gradient update segment. For T≥1 gradient steps of size 1/L, min over steps 0≤t<T of ‖∇F(θₜ)‖² is at most 2L(F(θ₀)−F_min)/T."
+
+[[target]]
+id = "score-head-normal-equations"
+profile = "score-diffusion"
+form = "training-rate"
+status = "target"
+statement = "Fix the hidden score features and a finite set of weighted noised observations, so denoising least squares for the last linear head has Gram G and objective F. If λI≤G≤LI for λ>0 and gradient descent uses step 1/L, the excess empirical denoising loss after T updates is at most (1−λ/L)^(2T) times its initial value."
+
+[[target]]
+id = "wide-linearization-risk-transfer"
+profile = "wide-feature"
+form = "risk"
+status = "target"
+statement = "At fixed training time, suppose the network and its linearized predictor differ by at most ε in the expected output norm under the named test law. For a common ℓ-Lipschitz evaluation loss in its prediction argument, the absolute difference of their population risks is at most ℓε. The hypothesis is on test predictions rather than the empirical tangent matrix alone."
+
+[[form]]
+id = "calibration"
+area = "Model behavior and generalization"
+subject = "fixed confidence predictor and validation law"
+observable = "conditional accuracy minus mean confidence"
+mode = "upper"
+description = "Quantify confidence calibration at the declared resolution, with explicit validation dependence."
+capabilities = ["calibration"]
+
+[[form]]
+id = "dataset-stability"
+area = "Training stability"
+subject = "paired training trajectories on neighboring data"
+observable = "parameter or prediction sensitivity to one training example"
+mode = "upper"
+description = "Control the influence of one changed example using coupled runs."
+capabilities = ["dataset-stability"]
+
+[[target]]
+id = "mlp-binned-calibration"
+profile = "finite-mlp"
+form = "calibration"
+status = "target"
+requires = ["heldout-calibration"]
+statement = "For a fixed classifier validated on IID independent draws, and B≥1 fixed confidence bins, let mᵢ be the observed count in bin i. With probability at least 1−δ, simultaneously in every populated bin the absolute error between its empirical and population means of accuracy minus confidence is at most sqrt(2 log(2B/δ)/mᵢ). Condition on the bin memberships and use that each difference lies in [−1,1]."
+
+[[target]]
+id = "sequence-next-token-calibration"
+profile = "transformer-sequence"
+form = "calibration"
+status = "target"
+requires = ["heldout-calibration"]
+statement = "For a fixed decoder choose one prediction position from each of n independent held-out sequences using independent prespecified position draws. In any fixed confidence bin with conditional probability p>0, the empirical mean of correctness minus confidence converges in probability to the bin's population calibration gap as n→∞. The randomness is over complete sequences and position draws."
+
+[[target]]
+id = "mlp-coupled-sgd-stability"
+profile = "finite-mlp"
+form = "dataset-stability"
+status = "target"
+requires = ["neighbor-dataset-coupling"]
+statement = "For two runs of single-example SGD on datasets differing at one of n positions, share initialization and independent uniform per-step indices. If every loss gradient is L-Lipschitz and bounded in norm by G on the relevant trajectories and segments, then E‖θ_T−θ′_T‖≤(2G/n)Σₜ< T ηₜ∏ₛ>ₜ, s<T(1+Lηₛ) for nonnegative deterministic step sizes. The expectation is over the shared sampled indices and initialization."
+
+[[target]]
+id = "conv-gd-replacement-stability"
+profile = "conv-residual"
+form = "dataset-stability"
+status = "target"
+requires = ["neighbor-dataset-coupling"]
+statement = "For two full-batch GD runs fitting the same shared-weight convolutional graph from a common initialization on datasets of size n differing at one point, suppose all per-example losses are G-gradient-bounded and L-smooth on all iterate segments. At constant step η≥0, the parameter separation after T steps is at most (2Gη/n)Σₖ₌₀^{T−1}(1+ηL)^k. Converting this to function stability additionally requires a weight-to-output Lipschitz bound."
+
+[[target]]
+id = "adapter-best-rank-approximation"
+profile = "pretrained-adaptation"
+form = "approximation"
+status = "target"
+statement = "For a frozen linear weight W₀ and a desired weight W*, the minimum of ‖W₀+UV−W*‖F² over factors of inner dimension r equals the sum of squared singular values of W*−W₀ past rank r. This is also the best excess squared-loss transfer error for an isotropic fixed feature law."
+
+[[target]]
+id = "adapter-stationarity-certificate"
+profile = "pretrained-adaptation"
+form = "training-rate"
+status = "target"
+statement = "Train only one adapter factor with the other fixed and use the squared empirical loss plus λ times the trained factor's squared Frobenius norm divided by two, for λ>0. If H is the largest eigenvalue of the factor-space Hessian and η∈(0,1/H], then after T full-batch gradient steps the excess objective is at most (1−ηλ)^(2T) times the initial gap."
+
+[[target]]
+id = "adapter-frozen-feature-risk"
+profile = "pretrained-adaptation"
+form = "risk"
+status = "target"
+statement = "Let h be a scalar-output downstream frozen feature representation with ‖h(x)‖₂≤R and consider linear residual heads w·h(x), ‖w‖₂≤B, added to a fixed base score. Under IID downstream data and a loss that is L-Lipschitz in score and bounded in [0,1], bound the expected supremum of the absolute generalization gap by 4LBR/√n + 1/√n. Account separately for the fixed base loss and the residual-indexed class."
+
+[[target]]
+id = "adapter-zero-factor-comparison"
+profile = "pretrained-adaptation"
+form = "comparison"
+status = "target"
+requires = ["matched-comparison"]
+statement = "For any differentiable loss of W=W₀+UV, compare full-batch GD at (U,V)=(0,0) and at (0,V₀), on the same sample and with the same step η>0. Both start at W₀. The first leaves the weights unchanged. In the second case, writing G=∇_W loss(W₀), the decoded first update is W₀−ηG V₀ᵀV₀, and it changes W if G V₀ᵀ is nonzero."
+
+[[target]]
+id = "adapter-inference-operation-count"
+profile = "pretrained-adaptation"
+form = "compute-frontier"
+status = "target"
+statement = "For an output-by-input weight of dimensions o×d and adapter factors U∈ℝ^(o×r), V∈ℝ^(r×d), computing the unfused residual U(Vx) uses at most r(d+o) multiply-accumulates and stores r(d+o) adapter scalars. It equals the residual computed by multiplying with the dense product UV over exact real arithmetic."

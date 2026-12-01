@@ -1,0 +1,268 @@
+[scope]
+id = "deep-learning-v1"
+title = "Deep-learning research programme"
+description = "The first audited scope covers neural representation, training, prediction and generation in the profiles below. A profile is a parameterized family, with interchangeable choices declared in the assumption map."
+boundary = "Coverage is exhaustive for the declared profile × claim-form product and recorded reference census. The census has an existing textbook-wide audit and explicitly selected primary-source checks. Classical estimators are included only as comparators. New architectures, claims or sources extend the scope through the same registries."
+literature = ["telgarsky-dlt", "colt-open-problems"]
+
+[[facet]]
+id = "task"
+title = "Task and target"
+description = "The target function, conditional law, data-generating law, or sequential decision problem."
+required = true
+
+[[facet]]
+id = "population"
+title = "Population and deployment"
+description = "The input law, support, environments and distribution shift."
+required = true
+
+[[facet]]
+id = "sampling"
+title = "Observation and sampling"
+description = "The law of the dataset or feedback, access to its components and how it may depend on the learner."
+required = true
+
+[[facet]]
+id = "architecture"
+title = "Architecture"
+description = "The computation graph and the families of functions or kernels it realizes."
+required = true
+
+[[facet]]
+id = "parameterization"
+title = "Parametrization"
+description = "The parameter coordinates, their decoding into architecture weights, and the family of decodings as width or depth varies."
+required = true
+
+[[facet]]
+id = "initialization"
+title = "Initialization"
+description = "The law of the initial trainable weights and optimizer state, including dependencies between blocks."
+required = true
+
+[[facet]]
+id = "optimizer"
+title = "Optimization and estimator"
+description = "Updates, batch selection, state, schedules, stopping rules and other choices that determine the learner's output."
+required = true
+
+[[facet]]
+id = "objective"
+title = "Training objective"
+description = "Loss, regularization or reward, including objectives defined on a trajectory or in function space."
+required = true
+
+[[facet]]
+id = "evaluation"
+title = "Evaluation and comparison"
+description = "Evaluation law, metric, perturbation or coupling, and the budget shared by a comparison."
+required = true
+
+[[facet]]
+id = "regime"
+title = "Scale and resources"
+description = "The ordered limits and finite ranges over sample size, width, depth, steps, horizon and compute."
+required = true
+
+[[facet]]
+id = "joint"
+title = "Joint hypotheses"
+description = "Conditions on several facets at once, including design geometry, optimizer stability, tangent kernels and coverage of policy features."
+required = false
+
+[[capability]]
+id = "observational"
+description = "An observation law and a target functional are specified."
+[[capability]]
+id = "expressivity"
+description = "There is an explicit class of realized functions and an approximation error."
+[[capability]]
+id = "separation"
+description = "Two nested or resource-constrained model classes can be compared on a common function domain."
+[[capability]]
+id = "descent"
+description = "There is a training trajectory and a scalar residual to bound."
+[[capability]]
+id = "endpoint"
+description = "The regime specifies a trajectory limit or a concrete solution-selector question."
+[[capability]]
+id = "features"
+description = "A representation or tangent kernel is observable during training."
+[[capability]]
+id = "population-risk"
+description = "The model has a specified deployment law and performance loss."
+[[capability]]
+id = "hardness"
+description = "A common experiment, class of learners and worst-case performance criterion are specified."
+[[capability]]
+id = "perturbations"
+description = "Inputs, parameters, or state can be perturbed in a declared metric."
+[[capability]]
+id = "comparison"
+description = "Two choices can share a reference task, evaluation metric and stated budget."
+[[capability]]
+id = "width-limit"
+description = "Models at different widths are indexed by a common family and evaluated on the same predictions or trajectories."
+[[capability]]
+id = "compute"
+description = "Comparable model sizes, passes or updates have a cost in a stated operation model."
+[[capability]]
+id = "horizon"
+description = "Predictions or states are composed over a variable number of sequence positions."
+[[capability]]
+id = "distribution"
+description = "The predictor defines a generated law that can be compared with a reference law."
+[[capability]]
+id = "feedback"
+description = "The learner chooses actions and receives sequential observations or rewards."
+[[capability]]
+id = "testing"
+description = "The learner can test a stated structural hypothesis under a specified access model."
+[[capability]]
+id = "risk-limit"
+description = "A parameter-indexed population-risk normalization and a distinguished limiting estimator are specified."
+[[capability]]
+id = "holdout"
+description = "A predictor can be fixed independently of IID held-out draws."
+
+[[capability]]
+id = "shift"
+description = "Training and deployment laws can be related by an explicit density-ratio or discrepancy bound."
+[[capability]]
+id = "init-scale"
+description = "Layer dimensions and the initial weight law determine a measurable activation or gradient statistic."
+[[capability]]
+id = "intervention"
+description = "A localized architectural or internal intervention can be evaluated against the original model."
+
+[[capability]]
+id = "calibration"
+description = "A predictor reports confidences and independent labeled examples allow validation in prespecified bins."
+[[capability]]
+id = "dataset-stability"
+description = "A training procedure can be coupled across neighboring datasets under the same optimizer configuration."
+
+[[profile]]
+id = "linear-plateau"
+title = "Deep linear matrix regression"
+description = "Factored linear networks trained on a finite design, with a Gaussian-noise subfamily for the vanishing-initialization plateau."
+example = "A rank-one target in two input and two output dimensions, identity design, Gaussian label noise and an aligned rank-one initial product."
+assumptions = ["matrix-regression", "fixed-covariates", "fixed-design-sample", "deep-linear-family", "factor-coordinates", "small-factor-init", "gradient-flow-rule", "squared-objective", "prediction-risk", "finite-and-small-init", "whitened-design"]
+capabilities = ["expressivity", "descent", "endpoint", "population-risk", "comparison", "risk-limit"]
+
+[[profile]]
+id = "finite-mlp"
+title = "Finite-width nonlinear MLPs"
+description = "Nonlinear feedforward networks for supervised regression or classification, with both training and fixed-artifact questions."
+example = "A finite two-layer ReLU classifier on independently sampled bounded vectors with an independent test sample."
+assumptions = ["supervised-target", "bounded-inputs", "iid-dataset", "feedforward-family", "standard-coordinates", "independent-init", "gradient-updates", "supervised-objective", "prediction-risk", "input-perturbation", "finite-training"]
+capabilities = ["expressivity", "separation", "descent", "population-risk", "hardness", "perturbations", "comparison", "holdout", "shift", "calibration", "dataset-stability"]
+
+[[profile]]
+id = "conv-residual"
+title = "Convolutional and residual networks"
+description = "Finite image grids with weight sharing and residual blocks. The profile includes an invariant case and fan-scaled initialization."
+example = "A circular two-dimensional convolution followed by residual layers and global pooling on a fixed periodic grid."
+assumptions = ["grid-target", "bounded-inputs", "iid-dataset", "convolution-residual-family", "standard-coordinates", "fan-scaled-init", "gradient-updates", "supervised-objective", "prediction-risk", "input-perturbation", "operation-budget", "finite-training"]
+capabilities = ["expressivity", "descent", "population-risk", "perturbations", "compute", "shift", "init-scale", "dataset-stability"]
+
+[[profile]]
+id = "transformer-sequence"
+title = "Autoregressive attention and sequence models"
+description = "Causal attention models with finite vocabulary and context, with full-prefix and truncated-context variants."
+example = "A masked decoder with an alphabet of two tokens, learned positional vectors and a context of four."
+assumptions = ["sequence-target", "sequence-population", "iid-sequences", "causal-transformer-family", "standard-coordinates", "fan-scaled-init", "stateful-optimizer", "teacher-forced-loss", "autoregressive-evaluation", "input-perturbation", "operation-budget", "sequence-scale"]
+capabilities = ["expressivity", "separation", "population-risk", "perturbations", "comparison", "compute", "horizon", "descent", "intervention", "shift", "calibration"]
+
+[[profile]]
+id = "recurrent-state"
+title = "Recurrent and state-space sequence models"
+description = "Finite-dimensional hidden state, with contractive, linear and general recurrent subfamilies."
+example = "A linear state update with state multiplier I/2 and a fixed linear readout."
+assumptions = ["sequence-target", "sequence-population", "iid-sequences", "recurrent-family", "standard-coordinates", "orthogonal-init", "stateful-optimizer", "teacher-forced-loss", "autoregressive-evaluation", "input-perturbation", "operation-budget", "sequence-scale", "contractive-state"]
+capabilities = ["expressivity", "population-risk", "perturbations", "compute", "horizon", "descent"]
+
+[[profile]]
+id = "wide-feature"
+title = "Width limits and feature learning"
+description = "A common finite-input experiment compares neural networks along a width-indexed family and distinguishes lazy and feature-learning scalings."
+example = "A sequence of two-layer ReLU networks trained on the same finite design and initialized independently within each width."
+assumptions = ["supervised-target", "fixed-covariates", "fixed-design-sample", "feedforward-family", "width-scaling", "width-indexed-init", "gradient-flow-rule", "squared-objective", "matched-comparison", "width-and-time", "tangent-conditioning"]
+capabilities = ["descent", "endpoint", "features", "comparison", "width-limit", "init-scale", "population-risk"]
+
+[[profile]]
+id = "latent-variable"
+title = "Latent-variable generative models"
+description = "Data generated by a latent prior and an observation kernel. A fit can be evaluated in observation space even when the latent representation is identifiable only up to symmetry."
+example = "A Gaussian latent with an affine conditional Gaussian decoder and a Gaussian encoder family."
+assumptions = ["latent-observation", "latent-prior", "iid-dataset", "encoder-decoder-family", "latent-coordinates", "independent-init", "stateful-optimizer", "variational-objective", "law-discrepancy", "finite-training"]
+capabilities = ["observational", "population-risk", "hardness", "distribution", "descent"]
+
+[[profile]]
+id = "score-diffusion"
+title = "Neural score and diffusion models"
+description = "A noise-indexed score model and a specified reverse-time sampler for recovering the data law."
+example = "A one-dimensional Gaussian data law with a Gaussian forward corruption kernel and a time-conditioned linear score network."
+assumptions = ["score-target", "regular-density", "noise-indexed-sample", "score-family", "standard-coordinates", "fan-scaled-init", "stateful-optimizer", "denoising-loss", "law-discrepancy", "operation-budget", "diffusion-time"]
+capabilities = ["observational", "distribution", "compute", "descent"]
+
+[[profile]]
+id = "online-neural"
+title = "Neural policies with interactive feedback"
+description = "A finite-horizon sequential experiment with neural policies and a separate contextual bandit subfamily."
+example = "A two-action contextual bandit with a frozen neural feature map and bounded linear conditional means."
+assumptions = ["policy-target", "environment-family", "adaptive-feedback", "neural-policy-family", "standard-coordinates", "independent-init", "feedback-update", "cumulative-reward", "policy-evaluation", "operation-budget", "sequence-scale", "feature-coverage"]
+capabilities = ["feedback", "comparison", "compute"]
+
+[[profile]]
+id = "structured-tasks"
+title = "Structured synthetic learning problems"
+description = "Sparse parity, modular addition and related finite structured tasks, with explicit passive and query-access variants."
+example = "Uniform Boolean inputs with a fixed noiseless parity, observed either through IID sampling or membership queries."
+assumptions = ["finite-structured-target", "finite-population", "structured-access", "feedforward-family", "standard-coordinates", "independent-init", "gradient-updates", "supervised-objective", "prediction-risk", "finite-training"]
+capabilities = ["observational", "expressivity", "descent", "population-risk", "hardness", "testing", "holdout"]
+
+[[profile]]
+id = "pretrained-adaptation"
+title = "Pretrained neural networks and low-rank adaptation"
+description = "A fixed pretrained predictor or intermediate feature map is adapted on independent downstream data by training a readout or a specified low-rank residual."
+example = "A fixed two-dimensional feature map and a downstream linear head with an added rank-one update initialized with one zero factor."
+assumptions = ["supervised-target", "bounded-inputs", "iid-dataset", "frozen-neural-base", "adapter-coordinates", "zero-effect-init", "adapter-updates", "supervised-objective", "prediction-risk", "operation-budget", "finite-training"]
+capabilities = ["expressivity", "descent", "population-risk", "comparison", "compute"]
+
+[[source]]
+id = "tensor-programs"
+title = "Yang and Hu, Feature Learning in Infinite-Width Neural Networks"
+url = "https://proceedings.mlr.press/v139/yang21c.html"
+scope = "The infinite-width distinction between kernel and feature-learning parametrizations."
+
+[[source]]
+id = "deep-relu"
+title = "Telgarsky, Benefits of Depth in Neural Networks"
+url = "https://proceedings.mlr.press/v49/telgarsky16.html"
+scope = "The depth-separation construction in Theorem 1.1."
+
+[[source]]
+id = "transformer-approximation"
+title = "Yun et al., Are Transformers Universal Approximators of Sequence-to-Sequence Functions?"
+url = "https://arxiv.org/abs/1912.10077v2"
+scope = "The positional-encoding universal approximation result for the encoder architecture."
+
+[[source]]
+id = "compute-optimal"
+title = "Hoffmann et al., An Empirical Analysis of Compute-Optimal Large Language Model Training"
+url = "https://proceedings.neurips.cc/paper_files/paper/2022/hash/c1e2faff6f588870935f114ebe04a3e5-Abstract-Conference.html"
+scope = "The empirical comparison of size and data allocation under a compute budget."
+
+[[source]]
+id = "variational"
+title = "Kingma and Welling, Auto-Encoding Variational Bayes"
+url = "https://arxiv.org/abs/1312.6114v11"
+scope = "The variational lower bound and posterior-gap identity."
+
+[[source]]
+id = "diffusion"
+title = "Ho, Jain and Abbeel, Denoising Diffusion Probabilistic Models"
+url = "https://proceedings.neurips.cc/paper_files/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html"
+scope = "The definition and parameterization of the finite Gaussian denoising model."
