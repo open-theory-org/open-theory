@@ -84,21 +84,23 @@ def main() -> int:
     proc = subprocess.run([str(KERNEL), "--compare", "--stdin"], input="\n".join(c[1] for c in cases) + "\n",
                           capture_output=True, text=True, timeout=600)
     answers = proc.stdout.splitlines()
-    failures = []
+    failures, passed = [], 0
     if len(answers) != len(cases):
         failures.append(f"expected {len(cases)} answers, got {len(answers)}")
     for (label, _, expected), got in zip(cases, answers):
         ok = (expected == "any" and got in ("true", "false")) or (expected == "error" and got.startswith("error")) \
             or (expected == "false-only" and (got == "false" or got.startswith("error"))) or got == expected
         print(f"[{'ok' if ok else 'FAIL'}] {label}: expected {expected}, got {got}")
+        passed += ok
         if not ok:
             failures.append(label)
     disagreements = [l for l in proc.stderr.splitlines() if l.startswith("DISAGREE")]
     for d in disagreements:
         print(f"[FAIL] {d}")
+    if proc.returncode not in (0,):
+        print(proc.stderr.strip()[-500:])
     if proc.returncode not in (0,) or disagreements:
         failures.append(f"ot_kernel exit code {proc.returncode}, {len(disagreements)} lane disagreements")
-    passed = len(cases) - len([f for f in failures if not f.startswith(("expected", "ot_kernel"))])
     print(f"\n{passed}/{len(cases)} fast-check cases pass; kernel and compiled lanes "
           f"{'agree' if not disagreements else 'DISAGREE'}")
     return 1 if failures else 0
