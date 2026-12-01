@@ -5,6 +5,7 @@ family = "family"
 status = "defined"
 lean = ["OpenTheory.Assumptions.Architecture.GRU", "OpenTheory.Grammar.Zoo.gru", "OpenTheory.Grammar.Zoo.gru_spec_eq", "OpenTheory.Grammar.Zoo.gruCell_eval"]
 reuses = ["TorchLean: gruCellSpec, gruSequenceSpec"]
+implies = [{ id = "activations-in", lean = "OpenTheory.Assumptions.Architecture.GRU.activationsInPack" }]
 specializes = "architecture-exactly-pack"
 references = []
 +++

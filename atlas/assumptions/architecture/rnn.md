@@ -5,7 +5,7 @@ family = "family"
 status = "defined"
 lean = ["OpenTheory.Assumptions.Architecture.RNN", "OpenTheory.Grammar.Zoo.rnn", "OpenTheory.Grammar.Zoo.rnn_spec_eq"]
 reuses = ["TorchLean: rnnSequenceSpec"]
-implies = [{ id = "recurrent", lean = "OpenTheory.Assumptions.Architecture.RNN.recurrent" }]
+implies = [{ id = "recurrent", lean = "OpenTheory.Assumptions.Architecture.RNN.recurrent" }, { id = "activations-are", lean = "OpenTheory.Assumptions.Architecture.RNN.activationsArePack" }]
 specializes = "architecture-exactly-pack"
 references = []
 +++

@@ -6,6 +6,7 @@ import Mathlib.Probability.ConditionalProbability
 import Mathlib.Probability.Independence.Basic
 import Mathlib.Dynamics.Ergodic.MeasurePreserving
 import Mathlib.Logic.Equiv.Fin.Basic
+import Mathlib.Probability.ProductMeasure
 
 /-! # Sampling axis: how the dataset reaches the learner
 
@@ -115,8 +116,10 @@ More ways the dataset reaches the learner, each built from Mathlib:
 | `ImportanceWeighted` | IID from a proposal `Q` with `ρ ≪ Q`, so the weights `dρ/dQ` exist |
 | `SelectionBiased` | IID from `ρ` reweighted by the probability `sel` that an example is kept |
 
-Poisson sampling (each example of a pool kept independently) gives a dataset of random size and
-is outside the fixed-`n` setting. -/
+IID sampling is stationary (`IID.stationary`: the first values of Mathlib's `Measure.infinitePi`,
+which the shift preserves) and `m`-dependent for every `m` (`IID.mDependent`). Poisson sampling
+(each example of a pool kept independently) gives a dataset of random size and is outside the
+fixed-`n` setting. -/
 
 namespace OpenTheory.Assumptions.Sampling
 
@@ -195,6 +198,57 @@ is kept (missing data not at random when `sel` depends on the label). -/
 def SelectionBiased (ρ : Measure (X × Y)) (sel : X × Y → ℝ≥0∞)
     (S : Measure (Fin n → X × Y)) : Prop :=
   IID ((∫⁻ z, sel z ∂ρ)⁻¹ • ρ.withDensity sel) S
+
+/-- IID examples are `m`-dependent for every `m` (Mathlib `iIndepFun_pi`). -/
+theorem IID.mDependent {ρ : Measure (X × Y)} [IsProbabilityMeasure ρ]
+    {S : Measure (Fin n → X × Y)} (h : IID ρ S) (m : ℕ) : MDependent m S := by
+  intro k
+  subst h
+  have hind : iIndepFun (fun (i : Fin n) (d : Fin n → X × Y) => d i)
+      (StatLean.StatisticalLearning.sampleLaw ρ n) :=
+    iIndepFun_pi (μ := fun _ : Fin n => ρ) (X := fun _ => id) (fun _ => aemeasurable_id)
+  classical
+  let A : Finset (Fin n) := Finset.univ.filter fun i => i.val ≤ k
+  let B : Finset (Fin n) := Finset.univ.filter fun i => k + m < i.val
+  have hAB : Disjoint A B := by
+    rw [Finset.disjoint_filter]; intro i _ h1 h2; omega
+  have hAB' := hind.indepFun_finset A B hAB (fun i => measurable_pi_apply i)
+  let φ : (A → X × Y) → ({i : Fin n // i.val ≤ k} → X × Y) :=
+    fun g i => g ⟨i.1, by simp [A, i.2]⟩
+  let ψ : (B → X × Y) → ({i : Fin n // k + m < i.val} → X × Y) :=
+    fun g i => g ⟨i.1, by simp [B, i.2]⟩
+  have hφ : Measurable φ := measurable_pi_iff.2 fun _ => measurable_pi_apply _
+  have hψ : Measurable ψ := measurable_pi_iff.2 fun _ => measurable_pi_apply _
+  exact hAB'.comp hφ hψ
+
+/-- IID examples are `n` consecutive values of the stationary IID process (Mathlib
+`Measure.infinitePi`, shift-invariant by `eq_infinitePi`). -/
+theorem IID.stationary {ρ : Measure (X × Y)} [IsProbabilityMeasure ρ]
+    {S : Measure (Fin n → X × Y)} (h : IID ρ S) : Stationary S := by
+  subst h
+  have hshift : Measurable (fun (ω : ℕ → X × Y) k => ω (k + 1)) := by fun_prop
+  have hfirst : Measurable (fun (ω : ℕ → X × Y) (i : Fin n) => ω i.val) := by fun_prop
+  refine ⟨Measure.infinitePi fun _ : ℕ => ρ, inferInstance, ⟨hshift, ?_⟩, ?_⟩
+  · refine Measure.eq_infinitePi _ fun s t ht => ?_
+    classical
+    have hpre : (fun (ω : ℕ → X × Y) k => ω (k + 1)) ⁻¹' Set.pi s t =
+        Set.pi (s.image (· + 1) : Set ℕ) (fun j => t (j - 1)) := by
+      ext ω; simp
+    rw [Measure.map_apply hshift (.pi s.countable_toSet fun i _ => ht i), hpre,
+      Measure.infinitePi_pi _ (fun j _ => ht (j - 1)), Finset.prod_image fun a _ b _ h => by simpa using h]
+    simp
+  · show Measure.pi (fun _ : Fin n => ρ) = _
+    refine Measure.pi_eq fun t ht => ?_
+    classical
+    have hpre : (fun (ω : ℕ → X × Y) (i : Fin n) => ω i.val) ⁻¹' Set.univ.pi t =
+        Set.pi (Finset.range n : Set ℕ) (fun j => if hj : j < n then t ⟨j, hj⟩ else Set.univ) := by
+      ext ω
+      simp only [Set.mem_preimage, Set.mem_pi, Set.mem_univ, true_implies, Finset.coe_range,
+        Set.mem_Iio, Fin.forall_iff]
+      exact forall_congr' fun i => forall_congr' fun hi => by simp [hi]
+    rw [Measure.map_apply hfirst (.univ_pi ht), hpre, Measure.infinitePi_pi _ (fun j _ => by
+      split_ifs <;> [exact ht _; exact .univ]), ← Fin.prod_univ_eq_prod_range]
+    simp
 
 /-- Stratified sampling is independent sampling. -/
 theorem Stratified.independent {r : ℕ} {ρ : Measure (X × Y)} [IsFiniteMeasure ρ]

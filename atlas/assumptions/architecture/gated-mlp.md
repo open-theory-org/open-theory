@@ -3,8 +3,9 @@ id = "gated-mlp"
 axis = "architecture"
 family = "family"
 status = "defined"
-lean = ["OpenTheory.Assumptions.Architecture.GatedMLP", "OpenTheory.Grammar.Zoo.gatedMlp", "OpenTheory.Grammar.Zoo.gatedMlpParams"]
+lean = ["OpenTheory.Assumptions.Architecture.GatedMLP", "OpenTheory.Grammar.Zoo.gatedMlp", "OpenTheory.Grammar.Zoo.gatedMlpParams", "OpenTheory.Grammar.Zoo.gatedMlp_activationsAre"]
 reuses = ["TorchLean: GraphSpec Primitive.linear, Activation.Kind, DAG.PrimOp.mul"]
+implies = [{ id = "activations-are", lean = "OpenTheory.Assumptions.Architecture.GatedMLP.activationsAre" }]
 specializes = "architecture-exactly"
 references = []
 +++

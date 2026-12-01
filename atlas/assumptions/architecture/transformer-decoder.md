@@ -5,6 +5,7 @@ family = "family"
 status = "defined"
 lean = ["OpenTheory.Assumptions.Architecture.TransformerEncoderDecoder", "OpenTheory.Grammar.Zoo.decoderLayer", "OpenTheory.Grammar.Zoo.decoder", "OpenTheory.Grammar.Zoo.transformer", "OpenTheory.Grammar.Zoo.decoderLayer_spec_eq", "OpenTheory.Grammar.Zoo.decoder_spec_eq", "OpenTheory.Grammar.Zoo.transformer_spec_eq"]
 reuses = ["TorchLean: multiHeadCrossAttention, TransformerDecoderLayer.forward, TransformerDecoder.forward, Transformer.forward"]
+implies = [{ id = "heads-eq", lean = "OpenTheory.Assumptions.Architecture.TransformerEncoderDecoder.headsEqPack" }]
 specializes = "architecture-exactly-pack"
 references = []
 +++

@@ -3,9 +3,9 @@ id = "activations-are"
 axis = "architecture"
 family = "feature"
 status = "defined"
-lean = ["OpenTheory.Assumptions.Architecture.ActivationsAre", "OpenTheory.Grammar.Arch.ActivationsAre"]
+lean = ["OpenTheory.Assumptions.Architecture.ActivationsAre", "OpenTheory.Grammar.Arch.ActivationsAre", "OpenTheory.Assumptions.Architecture.ActivationsArePack"]
 reuses = ["TorchLean: Activation.Kind"]
-implies = [{ id = "uses-activation", lean = "OpenTheory.Assumptions.Architecture.ActivationsAre.usesActivation" }]
+implies = [{ id = "uses-activation", lean = "OpenTheory.Assumptions.Architecture.ActivationsAre.usesActivation" }, { id = "activations-in", lean = "OpenTheory.Assumptions.Architecture.ActivationsAre.activationsIn" }]
 specializes = "architecture-is"
 references = []
 +++

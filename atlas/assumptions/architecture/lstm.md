@@ -5,6 +5,7 @@ family = "family"
 status = "defined"
 lean = ["OpenTheory.Assumptions.Architecture.LSTM", "OpenTheory.Grammar.Zoo.lstm", "OpenTheory.Grammar.Zoo.lstm_spec_eq", "OpenTheory.Grammar.Zoo.lstmCell_eval"]
 reuses = ["TorchLean: lstmCellSpec, lstmSequenceSpec"]
+implies = [{ id = "activations-in", lean = "OpenTheory.Assumptions.Architecture.LSTM.activationsInPack" }]
 specializes = "architecture-exactly-pack"
 references = []
 +++
