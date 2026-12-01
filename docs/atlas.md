@@ -85,6 +85,13 @@ time), and learner-dependent data for active learning, bandits and RL (`Adaptive
 example depends on the learner state; a protocol that ignores the state is an ordinary stream,
 `exampleStream_eq_ofKernels`). Out of scope: spaces that are not standard Borel.
 
+**Joint conditions.** Some hypotheses span several axes at once: the empirical risk is smooth,
+convex or Polyak–Łojasiewicz in `θ` (model, loss and data together), the tangent kernel at
+initialization is well conditioned, the population loss is normal-crossing (task, population and
+architecture). They are primitives of a seventh group, `joint` (`atlas/assumptions/joint/`), each
+listing the axes it `spans`; their regions are given by `Region.satisfies`. Like the learner's
+axes, they carry no bridge status.
+
 **Any assumption is a region** (`Assumptions.Logic`). `Region.satisfies P` is the region of any
 Lean predicate `P` on settings, with axis-wise forms (`Region.ofTask`, …) and `Task.ViaNoise` for
 structure on the noise map. Union, intersection, difference, parametric unions and pullbacks come

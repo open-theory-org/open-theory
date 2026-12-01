@@ -5486,6 +5486,63 @@ A setting satisfying bounded01 satisfies nonneg.
 In Lean.
 \end{proof}
 
+\section{Joint}
+
+\begin{definition}[Joint axis]\label{atlas:axis:joint}
+% atlas: {"space": "assumption", "axis": "joint", "role": "axis"}
+\uses{def:space_setting}
+Joint conditions: hypotheses on several axes at once, regions given by \texttt{Region.satisfies}. Families: landscape, singular.
+\end{definition}
+
+\begin{definition}[Convex empirical risk]\label{atlas:joint:convex-risk}
+% atlas: {"space": "assumption", "axis": "joint", "family": "landscape", "role": "primitive", "status": "planned", "card": "atlas/assumptions/joint/convex-risk.md", "spans": ["architecture", "objective", "sampling"]}
+\notready
+\uses{atlas:axis:joint}
+The empirical risk is convex in \texttt{$\theta$}. A linear model with a convex loss is the main instance; a network's risk generally is not.
+\end{definition}
+
+\begin{definition}[Well-conditioned tangent kernel at initialization]\label{atlas:joint:ntk-conditioned}
+% atlas: {"space": "assumption", "axis": "joint", "family": "landscape", "role": "primitive", "status": "planned", "card": "atlas/assumptions/joint/ntk-conditioned.md", "spans": ["architecture", "algorithm", "sampling"]}
+\notready
+\uses{atlas:axis:joint}
+The tangent kernel of the model at the initialization, evaluated on the training inputs, has least eigenvalue at least \texttt{$\lambda$ > 0}: the condition of lazy (NTK) training analyses.
+\end{definition}
+
+\begin{definition}[Polyak--\L{}ojasiewicz empirical risk]\label{atlas:joint:pl-risk}
+% atlas: {"space": "assumption", "axis": "joint", "family": "landscape", "role": "primitive", "status": "planned", "card": "atlas/assumptions/joint/pl-risk.md", "spans": ["architecture", "objective", "sampling"]}
+\notready
+\uses{atlas:axis:joint}
+The empirical risk satisfies the Polyak--\L{}ojasiewicz inequality \texttt{$\|$$\nabla$R\_n($\theta$)$\|$$^2$ $\ge$ 2$\mu$ (R\_n($\theta$) - inf R\_n)} along the region training visits, the condition behind linear convergence without convexity.
+\end{definition}
+
+\begin{definition}[Coordinate-wise smoothness and a preconditioned PL inequality]\label{atlas:joint:preconditioned-pl-risk}
+% atlas: {"space": "assumption", "axis": "joint", "family": "landscape", "role": "primitive", "status": "planned", "card": "atlas/assumptions/joint/preconditioned-pl-risk.md", "spans": ["architecture", "objective", "sampling"]}
+\notready
+\uses{atlas:axis:joint}
+The empirical risk is smooth coordinate by coordinate (anisotropic sharpness) and satisfies a Polyak--\L{}ojasiewicz inequality in the norm of a diagonal preconditioner, the conditions under which diagonal and sign methods beat scalar step sizes.
+\end{definition}
+
+\begin{definition}[Smooth empirical risk]\label{atlas:joint:smooth-risk}
+% atlas: {"space": "assumption", "axis": "joint", "family": "landscape", "role": "primitive", "status": "planned", "card": "atlas/assumptions/joint/smooth-risk.md", "spans": ["architecture", "objective", "sampling"]}
+\notready
+\uses{atlas:axis:joint}
+The empirical risk \texttt{$\theta$ $\mapsto$ R\_n($\theta$)} is differentiable with a \texttt{$\beta$}-Lipschitz gradient on the datasets the sampling law produces: a condition on the model, the loss and the data together.
+\end{definition}
+
+\begin{definition}[Strongly convex empirical risk]\label{atlas:joint:strongly-convex-risk}
+% atlas: {"space": "assumption", "axis": "joint", "family": "landscape", "role": "primitive", "status": "planned", "card": "atlas/assumptions/joint/strongly-convex-risk.md", "spans": ["architecture", "objective", "sampling"]}
+\notready
+\uses{atlas:axis:joint}
+The empirical risk is \texttt{$\lambda$}-strongly convex in \texttt{$\theta$}, as for ridge regression with a full-rank design.
+\end{definition}
+
+\begin{definition}[Normal-crossing population loss]\label{atlas:joint:normal-crossing-loss}
+% atlas: {"space": "assumption", "axis": "joint", "family": "singular", "role": "primitive", "status": "informal", "card": "atlas/assumptions/joint/normal-crossing-loss.md", "spans": ["task", "population", "architecture"]}
+\lean{OpenTheory.Singular.monomialLoss}
+\uses{atlas:axis:joint}
+In some chart the population loss \texttt{K(w) = KL(q $\|$ p\_w)} is a monomial \texttt{$\prod$ y$_i$\^{}(2k$_i$)} and the prior density \texttt{$\prod$ y$_i$\^{}h$_i$}: the form that resolution of singularities gives every analytic model locally, and on which the learning coefficient is computed exactly.
+\end{definition}
+
 \section{Instances}
 
 \begin{definition}[MNIST digits]\label{atlas:instance:mnist}
