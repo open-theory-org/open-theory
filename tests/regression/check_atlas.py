@@ -6,7 +6,7 @@ The atlas maps the research programme onto three parts (docs/atlas.md):
 - the assumption space: one card per primitive, atlas/assumptions/<axis>/<id>.md, on the six axes
   task, population, sampling, architecture, algorithm, objective;
 - the theorem space: one card per theorem, atlas/theorems/<id>.md, classified by quantity
-  (T1 identifiability … T4 statistics) and modality (upper, lower, universal), with the region
+  (T1 identifiability … T4 statistics) and modality (upper, lower, universal, exact), with the region
   (a set of primitives) it holds on;
 - the bridge: one card per result, atlas/bridge/<id>.md (format in atlas/bridge/README.md): how
   to decide from samples or queries that a real task lies near a region (distance, local-to-global,
@@ -95,13 +95,13 @@ QUANTITIES = {
 QUANTITY_TEXT = {
     "T1": "Does the data determine what must be learned? (\\texttt{Identifiable})",
     "T2": "Can the architecture represent it? (\\texttt{approxError})",
-    "T3": "Does the algorithm fit the data? (\\texttt{optError}, \\texttt{TrainsTo})",
+    "T3": "What does the optimizer output? Whether it fits the data (\\texttt{optError}, \\texttt{TrainsTo}), and which solution it reaches: its limit, implicit bias, plateaus, and the landscape it moves on.",
     "T4": "Does the trained model perform on the population? (\\texttt{excessTail}, \\texttt{Generalizes}; lower: \\texttt{minimaxExcess}, \\texttt{informationLimit})",
 }
 CELL_SYMBOL = {"covered": "●", "covered-informal": "●ⁱ", "touched": "◐", "open": "·"}
-MODALITIES = ["upper", "lower", "universal"]
-DOWNWARD = {"upper", "universal"}
-MODALITY_MARK = {"upper": "↑", "lower": "↓", "universal": "≈"}
+MODALITIES = ["upper", "lower", "universal", "exact"]
+DOWNWARD = {"upper", "universal", "exact"}
+MODALITY_MARK = {"upper": "↑", "lower": "↓", "universal": "≈", "exact": "="}
 PRIMITIVE_STATUS = {"defined", "informal", "planned"}
 THEOREM_STATUS = {"proved", "sorry", "open", "published"}
 REGION_LEAN = {"statement", "informal"}
@@ -1663,9 +1663,9 @@ def render_theorems(prims, insts, thms, implies, gen, by_axis, cells, link) -> l
         "### II.2 Primitives × quantities × modalities",
         "",
         "Every hand-written primitive against the four quantities, grouped by axis and family. Each",
-        "cell shows three symbols in order: `upper lower universal`. Let `C(p)` be the implication",
-        "closure of `{p}` and `C(R)` that of a theorem's non-empty region `R`: for downward",
-        "modalities (`upper`, `universal`; `Holds.mono`), a theorem *covers* `p` when `R ⊆ C(p)`",
+        "cell shows four symbols in order: `upper lower universal exact`. Let `C(p)` be the",
+        "implication closure of `{p}` and `C(R)` that of a theorem's non-empty region `R`: for downward",
+        "modalities (`upper`, `universal`, `exact`; `Holds.mono`), a theorem *covers* `p` when `R ⊆ C(p)`",
         "and *touches* `p` when `p ∈ C(R)`; for the upward modality (`lower`; `minimaxExcess_mono`),",
         "these swap (`p ∈ C(R)` covers, `R ⊆ C(p)` touches). Symbols: `●` covered by a proved",
         "theorem with the region in its statement, `●ⁱ` covered only by proved theorems with an",
@@ -1740,7 +1740,7 @@ def render_theorems(prims, insts, thms, implies, gen, by_axis, cells, link) -> l
         "implication); a lower bound applies when its region's world primitives imply the instance's",
         "(its hard settings lie in the instance), so a lower bound on all settings applies to none.",
         "Architecture, algorithm and objective primitives are choices of the learner. Modality marks: `↑`",
-        "upper, `↓` lower, `≈` universal.",
+        "upper, `↓` lower, `≈` universal, `=` exact.",
         "",
         "| Instance | " + " | ".join(QUANTITIES) + " |",
         "| --- | " + " | ".join("---" for _ in QUANTITIES) + " |",

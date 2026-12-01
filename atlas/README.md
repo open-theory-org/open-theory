@@ -45,7 +45,7 @@ references = [{ key = "power2022grokking", relation = "background" }]
 ```toml
 id = "catoni-pac-bayes"
 quantity = "T4"              # T1 identifiability … T4 statistics
-modality = "upper"           # upper | lower | universal
+modality = "upper"           # upper | lower | universal | exact (one algorithm, characterized: a two-sided limit)
 status = "proved"            # proved | sorry | open | published (in a paper, not in Lean)
 region = ["iid", "bounded01", "finite-class"]
 region_lean = "informal"     # statement: the Lean statement uses these primitives (checked); informal: mapped by reading
