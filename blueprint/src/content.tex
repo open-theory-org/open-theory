@@ -2319,6 +2319,13 @@ The clean label with probability \texttt{1 - $\eta$}, a uniform label otherwise.
 Real-analytic everywhere. Reuses: Mathlib: AnalyticOnNhd.
 \end{definition}
 
+\begin{definition}[Barron class]\label{atlas:task:barron}
+% atlas: {"space": "assumption", "axis": "task", "family": "regularity", "role": "primitive", "status": "planned", "card": "atlas/assumptions/task/barron.md"}
+\notready
+\uses{atlas:axis:task}
+The Fourier transform \texttt{F} of the target has a finite first moment, \texttt{$\int$ $\|$$\omega$$\|$ |F $\omega$| d$\omega$ < $\infty$} (Barron's constant): the class that two-layer networks approximate at a rate free of the dimension.
+\end{definition}
+
 \begin{definition}[H\"older target]\label{atlas:task:holder}
 % atlas: {"space": "assumption", "axis": "task", "family": "regularity", "role": "primitive", "status": "defined", "card": "atlas/assumptions/task/holder.md"}
 \lean{OpenTheory.Assumptions.Task.Holder}
@@ -4275,6 +4282,27 @@ Finitely many parameters, so a finite hypothesis class indexed by \texttt{$\Thet
 \texttt{Nat.card $\Theta$}. Reuses: Mathlib: Finite.
 \end{definition}
 
+\begin{definition}[Finite VC dimension]\label{atlas:architecture:finite-vc}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "capacity", "role": "primitive", "status": "planned", "card": "atlas/assumptions/architecture/finite-vc.md"}
+\notready
+\uses{atlas:axis:architecture}
+The classifiers \texttt{x $\mapsto$ sign (f\_$\theta$ x)} form a class of VC dimension at most \texttt{d}. Finite and threshold-network classes are instances.
+\end{definition}
+
+\begin{definition}[Weights bounded in norm]\label{atlas:architecture:norm-bounded}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "capacity", "role": "primitive", "status": "planned", "card": "atlas/assumptions/architecture/norm-bounded.md"}
+\notready
+\uses{atlas:axis:architecture}
+The parameters range over a norm ball: each weight matrix has a norm (Frobenius, spectral, \texttt{(2,1)} or \texttt{(1,$\infty$)}) at most a given bound, the setting of norm-based generalization bounds.
+\end{definition}
+
+\begin{definition}[Parameter dimension at most D]\label{atlas:architecture:param-dim-le}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "capacity", "role": "primitive", "status": "planned", "card": "atlas/assumptions/architecture/param-dim-le.md"}
+\notready
+\uses{atlas:axis:architecture}
+\texttt{$\Theta$ = $\mathbb{R}$\^{}d} with \texttt{d $\le$ D}, a constant that does not grow with the sample size or the number of training steps.
+\end{definition}
+
 \begin{definition}[Realizable]\label{atlas:architecture:realizes}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "capacity", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/realizes.md"}
 \lean{OpenTheory.Assumptions.Architecture.Realizes}
@@ -4377,6 +4405,14 @@ Exactly the family \texttt{Linear $\to$ activation $\to$ Linear}; equal to Torch
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-exactly}
 Exactly the family \texttt{(Conv $\to$ ReLU $\to$ MaxPool)$^2$ $\to$ Flatten $\to$ Linear} at any spatial rank, from GraphSpec's primitives; equal to TorchLean's \texttt{TwoBlockCnn.Model.forward} (\texttt{cnn\_spec\_eq}). Reuses: TorchLean: GraphSpec Primitive.conv, maxPool, flatten, linear; TwoBlockCnn.Model.forward.
+\end{definition}
+
+\begin{definition}[Deep linear network]\label{atlas:architecture:deep-linear}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "family", "role": "primitive", "status": "planned", "card": "atlas/assumptions/architecture/deep-linear.md"}
+\notready
+\uses{atlas:axis:architecture}
+\texttt{f\_$\theta$ x = W\_L $\cdots$ W\_1 x}: a product of weight matrices with no activation. The function is linear in
+\texttt{x}, but the parameterization is not, so the training landscape differs from \texttt{linear}.
 \end{definition}
 
 \begin{definition}[MLP of any depth]\label{atlas:architecture:deep-mlp}
@@ -4642,6 +4678,13 @@ The exact parameterization \texttt{architecture-exactly} for multi-wire terms.
 The inclusion \texttt{architecture-is} for terms with several input or output tensors, such as a recurrent model fed an initial state and a sequence. Reuses: TorchLean: TensorPack.
 \end{definition}
 
+\begin{definition}[Convex in the parameters]\label{atlas:architecture:convex-in-params}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "regularity", "role": "primitive", "status": "planned", "card": "atlas/assumptions/architecture/convex-in-params.md"}
+\notready
+\uses{atlas:axis:architecture}
+For every input \texttt{x}, \texttt{$\theta$ $\mapsto$ f\_$\theta$ x} is convex. With the identity loss (or a convex nondecreasing one) this is stochastic convex optimization: the risk is convex in \texttt{$\theta$}. A linear predictor is the main instance.
+\end{definition}
+
 \begin{definition}[Lipschitz in the input]\label{atlas:architecture:input-lipschitz}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "regularity", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/input-lipschitz.md"}
 \lean{OpenTheory.Assumptions.Architecture.InputLipschitz}
@@ -4672,6 +4715,20 @@ Each \texttt{f\_$\theta$} is continuous and agrees at every input with one of fi
 \leanok
 \uses{atlas:axis:architecture}
 \texttt{f\_$\theta$ (c $\bullet$ x) = c $\bullet$ f\_$\theta$ x} for \texttt{c > 0}, as for bias-free ReLU networks.
+\end{definition}
+
+\begin{definition}[Smooth in the parameters]\label{atlas:architecture:smooth-in-params}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "regularity", "role": "primitive", "status": "planned", "card": "atlas/assumptions/architecture/smooth-in-params.md"}
+\notready
+\uses{atlas:axis:architecture}
+For every input \texttt{x}, \texttt{$\theta$ $\mapsto$ f\_$\theta$ x} is differentiable with a \texttt{$\beta$}-Lipschitz gradient.
+\end{definition}
+
+\begin{definition}[Strongly convex in the parameters]\label{atlas:architecture:strongly-convex-in-params}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "regularity", "role": "primitive", "status": "planned", "card": "atlas/assumptions/architecture/strongly-convex-in-params.md"}
+\notready
+\uses{atlas:axis:architecture}
+For every input \texttt{x}, \texttt{$\theta$ $\mapsto$ f\_$\theta$ x} is \texttt{$\lambda$}-strongly convex, so the risk is (with the identity loss) a \texttt{$\lambda$}-strongly convex function of \texttt{$\theta$}.
 \end{definition}
 
 \begin{definition}[Equivariant architecture]\label{atlas:architecture:equivariant-model}

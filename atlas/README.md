@@ -57,6 +57,56 @@ references = [{ key = "catoni2007pac", relation = "formalizes" }]
 Upper bounds and universality transfer down to every subregion (`Holds.mono`); lower bounds transfer
 up to every larger family (`minimaxExcess_mono`).
 
+`references` relations: `formalizes`, `implements`, `adapts`, `background`, `contrasts`, and two for
+cards that are not proved here: `proves` (the source proves the result; for `published` cards) and
+`poses` (the source states the problem as open; for `open` cards).
+
+An **open** theorem is a question, not a result: it states a precise claim on a region that nobody
+has proved, and it must come from a source, either a `literature/` entry that names it (`card`) or a
+reference with relation `poses`. Open theorems never count as coverage or fill a gap: in the cells
+of map II.2 they are listed under `questions`, and on the gaps of map IV they are listed as asked.
+Gaps count only established theorems (`proved`, `sorry`, `published`).
+
+## gaps.toml: gaps that are not questions
+
+Each gap of map IV (`atlas.json` `gaps`: empty pairs, instances × pairs, unmatched bounds, blueprint
+entries no card reaches) is closed by an established card, asked by an open card that would close it
+(computed), dismissed in `gaps.toml` with a reason, or untriaged. `check_atlas.py` fails on a
+dismissal that matches no current gap or dismisses a gap an open card asks.
+
+## literature/: how much of the literature the frame can state
+
+`literature/<source>.toml` files a reference set of results or open problems, one `[[result]]` each:
+
+```toml
+[source]
+title = "Telgarsky, Deep learning theory lecture notes (2021)"
+key = "telgarsky2021dlt"     # references.bib key, or url = "https://…" (one is required, here or per result)
+scope = "Every numbered Theorem and Proposition …"   # what was filed, so the fit rate means something
+
+[[result]]
+id = "thm-5.1"
+where = "Theorem 5.1"
+claim = "Depth separation: …"
+# exactly one of three outcomes:
+quantity = "T2"              # fits: a quantity, a modality and a region of existing primitives
+modality = "lower"           #   (add a planned primitive card when one is missing on one axis)
+region = ["lipschitz", "continuous-uniform", "deep-mlp", "depth-le", "width-le"]
+card = "…"                   #   optional: the theorem card that states it (same quantity and modality)
+# misfit = "primitive"       # does not fit: setting | quantity | modality | primitive,
+# need = "joint-condition"   #   and what is missing, a need of literature/needs.toml
+# outside = "a probability tool"   # not deep learning theory, with the reason
+problem = "open"             # optional, for open problems: open | partial | resolved
+resolved_by = [{ url = "https://…", note = "…" }]   # required when partial or resolved
+```
+
+`needs.toml` lists what the misfits ask of the frame (a missing setting, quantity, modality, or a
+hypothesis no conjunction of single-axis primitives states), each with a proposal. A need is evidence
+for a frame change, not the change. `check_atlas.py` writes, to `atlas.json` (`literature`) and map
+part V, the fit rate of each source (fits / (fits + misfits)), the needs ordered by how many entries
+ask for them, and the open problems. An open problem that is still open and fits the frame becomes an
+`open` theorem card.
+
 ## bridge/&lt;id&gt;.md: from real tasks to regions
 
 The third part of the atlas: distance, local-to-global, tester, transfer and limit cards, which say

@@ -11,9 +11,9 @@ near a region, and what survives the move to that neighbourhood.
 
 | Part | Organized by | Size | Gaps |
 | --- | --- | --- | --- |
-| [I. Assumptions](#i-assumption-space) | 6 axes | 163 primitives (154 defined), 1454 generated, 4 instances | [I.4](#i4-gaps) |
-| [II. Theorems](#ii-theorem-space) | 4 quantities × 3 modalities | 20 theorems (13 with the region in the statement), 6 of 12 pairs, covered cells 8 of 1956 | [II.4](#ii4-gaps) |
-| [III. Bridge](#iii-bridge) | 5 kinds | 13 cards (0 open); located or proved untestable: samples 4 of 89, queries 7 of 89 | [III.3](#iii3-gaps) |
+| [I. Assumptions](#i-assumption-space) | 6 axes | 171 primitives (154 defined), 1454 generated, 4 instances | [I.4](#i4-gaps) |
+| [II. Theorems](#ii-theorem-space) | 4 quantities × 3 modalities | 27 theorems (13 with the region in the statement), 8 of 12 pairs, covered cells 8 of 2052 | [II.4](#ii4-gaps) |
+| [III. Bridge](#iii-bridge) | 5 kinds | 13 cards (0 open); located or proved untestable: samples 4 of 90, queries 7 of 90 | [III.3](#iii3-gaps) |
 
 ## I. Assumption space
 
@@ -24,7 +24,7 @@ are their instances (→ marks a proved implication or a definitional specializa
 
 ### I.1 Primitives by axis
 
-- **Task** (35 defined of 36)
+- **Task** (35 defined of 37)
   - algebra: [`group-law`](assumptions/task/group-law.md) → add-hom
   - computation: [`computable`](assumptions/task/computable.md), [`dfa-recognizable`](assumptions/task/dfa-recognizable.md)
   - dependence: [`factors-through`](assumptions/task/factors-through.md) → respects, composed-of, [`hierarchical-composition`](assumptions/task/hierarchical-composition.md) *(planned)*, [`junta`](assumptions/task/junta.md) → respects, factors-through, [`multi-index`](assumptions/task/multi-index.md) → factors-through
@@ -32,7 +32,7 @@ are their instances (→ marks a proved implication or a definitional specializa
   - generator: [`composed-of`](assumptions/task/composed-of.md), [`is-hom`](assumptions/task/is-hom.md), [`respects`](assumptions/task/respects.md), [`sparse`](assumptions/task/sparse.md)
   - morphism: [`add-hom`](assumptions/task/add-hom.md) → is-hom, [`continuous`](assumptions/task/continuous.md) → is-hom, [`equivariant-hom`](assumptions/task/equivariant-hom.md) → is-hom, [`graph-hom`](assumptions/task/graph-hom.md) → is-hom, [`lattice-hom`](assumptions/task/lattice-hom.md) → is-hom, [`linear-map`](assumptions/task/linear-map.md) → is-hom, [`monoid-hom`](assumptions/task/monoid-hom.md) → is-hom, [`order-hom`](assumptions/task/order-hom.md) → is-hom, [`ring-hom`](assumptions/task/ring-hom.md) → is-hom
   - noise: [`additive-noise`](assumptions/task/additive-noise.md), [`deterministic`](assumptions/task/deterministic.md) → kernel-invariant, kernel-factors-through, [`kernel-factors-through`](assumptions/task/kernel-factors-through.md), [`kernel-invariant`](assumptions/task/kernel-invariant.md), [`latent-composition`](assumptions/task/latent-composition.md), [`no-signal`](assumptions/task/no-signal.md), [`symmetric-label-noise`](assumptions/task/symmetric-label-noise.md)
-  - regularity: [`analytic`](assumptions/task/analytic.md), [`holder`](assumptions/task/holder.md), [`isometric`](assumptions/task/isometric.md), [`lipschitz`](assumptions/task/lipschitz.md), [`smooth`](assumptions/task/smooth.md)
+  - regularity: [`analytic`](assumptions/task/analytic.md), [`barron`](assumptions/task/barron.md) *(planned)*, [`holder`](assumptions/task/holder.md), [`isometric`](assumptions/task/isometric.md), [`lipschitz`](assumptions/task/lipschitz.md), [`smooth`](assumptions/task/smooth.md)
   - symmetry: [`equivariant`](assumptions/task/equivariant.md) → equivariant-hom, [`invariant`](assumptions/task/invariant.md) → respects, equivariant
 - **Population** (33 defined of 34)
   - constructor: [`conditioned`](assumptions/population/conditioned.md), [`iid-coordinates`](assumptions/population/iid-coordinates.md) → product, [`mixture`](assumptions/population/mixture.md), [`product`](assumptions/population/product.md), [`pushforward`](assumptions/population/pushforward.md), [`with-density`](assumptions/population/with-density.md)
@@ -44,13 +44,13 @@ are their instances (→ marks a proved implication or a definitional specializa
   - finite: [`bootstrap`](assumptions/sampling/bootstrap.md) → shifted, [`design-based`](assumptions/sampling/design-based.md) *(informal)*, [`without-replacement`](assumptions/sampling/without-replacement.md)
   - independent: [`fixed-design`](assumptions/sampling/fixed-design.md), [`iid`](assumptions/sampling/iid.md) → exchangeable, independent, contaminated, m-dependent, stationary, [`independent`](assumptions/sampling/independent.md), [`stratified`](assumptions/sampling/stratified.md) → independent
   - symmetric: [`exchangeable`](assumptions/sampling/exchangeable.md), [`mixture-of-iid`](assumptions/sampling/mixture-of-iid.md)
-- **Architecture** (55 defined of 56)
-  - capacity: [`countable-class`](assumptions/architecture/countable-class.md), [`depth-le`](assumptions/architecture/depth-le.md) → architecture-is, [`finite-class`](assumptions/architecture/finite-class.md) → countable-class, [`realizes`](assumptions/architecture/realizes.md), [`width-le`](assumptions/architecture/width-le.md) → architecture-is
+- **Architecture** (55 defined of 63)
+  - capacity: [`countable-class`](assumptions/architecture/countable-class.md), [`depth-le`](assumptions/architecture/depth-le.md) → architecture-is, [`finite-class`](assumptions/architecture/finite-class.md) → countable-class, [`finite-vc`](assumptions/architecture/finite-vc.md) *(planned)*, [`norm-bounded`](assumptions/architecture/norm-bounded.md) *(planned)*, [`param-dim-le`](assumptions/architecture/param-dim-le.md) *(planned)*, [`realizes`](assumptions/architecture/realizes.md), [`width-le`](assumptions/architecture/width-le.md) → architecture-is
   - decoding: [`autoregressive`](assumptions/architecture/autoregressive.md), [`beam-search`](assumptions/architecture/beam-search.md), [`decoded-by`](assumptions/architecture/decoded-by.md), [`epsilon-sampling`](assumptions/architecture/epsilon-sampling.md), [`greedy`](assumptions/architecture/greedy.md) → top-k, [`min-p`](assumptions/architecture/min-p.md), [`temperature`](assumptions/architecture/temperature.md) → top-k, min-p, epsilon-sampling, [`top-k`](assumptions/architecture/top-k.md), [`top-p`](assumptions/architecture/top-p.md)
-  - family: [`autoencoder`](assumptions/architecture/autoencoder.md) → architecture-exactly, [`cnn`](assumptions/architecture/cnn.md) → architecture-exactly, [`deep-mlp`](assumptions/architecture/deep-mlp.md) → architecture-exactly, activations-are, [`gated-mlp`](assumptions/architecture/gated-mlp.md) → architecture-exactly, activations-are, [`gcn`](assumptions/architecture/gcn.md) → architecture-exactly, [`grammar-mlp`](assumptions/architecture/grammar-mlp.md) → architecture-exactly, torch-mlp, input-lipschitz, piecewise-affine, deep-mlp, activations-are, [`gru`](assumptions/architecture/gru.md) → architecture-exactly-pack, activations-in, [`linear`](assumptions/architecture/linear.md) *(informal)*, [`lstm`](assumptions/architecture/lstm.md) → architecture-exactly-pack, activations-in, [`mamba`](assumptions/architecture/mamba.md) → architecture-exactly-pack, [`residual-mlp`](assumptions/architecture/residual-mlp.md) → architecture-exactly, has-residual, piecewise-affine, [`rnn`](assumptions/architecture/rnn.md) → architecture-exactly-pack, recurrent, activations-are, [`s4`](assumptions/architecture/s4.md) → architecture-exactly-pack, [`selective-mamba`](assumptions/architecture/selective-mamba.md) → architecture-exactly-pack, [`seq2seq`](assumptions/architecture/seq2seq.md) → architecture-exactly-pack, [`torch-mlp`](assumptions/architecture/torch-mlp.md) → input-lipschitz, [`transformer`](assumptions/architecture/transformer.md) → architecture-exactly, heads-eq, activations-are, [`transformer-decoder`](assumptions/architecture/transformer-decoder.md) → architecture-exactly-pack, heads-eq, [`two-layer`](assumptions/architecture/two-layer.md), [`vae`](assumptions/architecture/vae.md) → architecture-exactly-pack
+  - family: [`autoencoder`](assumptions/architecture/autoencoder.md) → architecture-exactly, [`cnn`](assumptions/architecture/cnn.md) → architecture-exactly, [`deep-linear`](assumptions/architecture/deep-linear.md) *(planned)*, [`deep-mlp`](assumptions/architecture/deep-mlp.md) → architecture-exactly, activations-are, [`gated-mlp`](assumptions/architecture/gated-mlp.md) → architecture-exactly, activations-are, [`gcn`](assumptions/architecture/gcn.md) → architecture-exactly, [`grammar-mlp`](assumptions/architecture/grammar-mlp.md) → architecture-exactly, torch-mlp, input-lipschitz, piecewise-affine, deep-mlp, activations-are, [`gru`](assumptions/architecture/gru.md) → architecture-exactly-pack, activations-in, [`linear`](assumptions/architecture/linear.md) *(informal)*, [`lstm`](assumptions/architecture/lstm.md) → architecture-exactly-pack, activations-in, [`mamba`](assumptions/architecture/mamba.md) → architecture-exactly-pack, [`residual-mlp`](assumptions/architecture/residual-mlp.md) → architecture-exactly, has-residual, piecewise-affine, [`rnn`](assumptions/architecture/rnn.md) → architecture-exactly-pack, recurrent, activations-are, [`s4`](assumptions/architecture/s4.md) → architecture-exactly-pack, [`selective-mamba`](assumptions/architecture/selective-mamba.md) → architecture-exactly-pack, [`seq2seq`](assumptions/architecture/seq2seq.md) → architecture-exactly-pack, [`torch-mlp`](assumptions/architecture/torch-mlp.md) → input-lipschitz, [`transformer`](assumptions/architecture/transformer.md) → architecture-exactly, heads-eq, activations-are, [`transformer-decoder`](assumptions/architecture/transformer-decoder.md) → architecture-exactly-pack, heads-eq, [`two-layer`](assumptions/architecture/two-layer.md), [`vae`](assumptions/architecture/vae.md) → architecture-exactly-pack
   - feature: [`activations-are`](assumptions/architecture/activations-are.md) → architecture-is, uses-activation, activations-in, [`activations-in`](assumptions/architecture/activations-in.md) → architecture-is, [`causal-attention`](assumptions/architecture/causal-attention.md) → architecture-is, uses-attention, [`has-residual`](assumptions/architecture/has-residual.md) → architecture-is, [`heads-eq`](assumptions/architecture/heads-eq.md) → architecture-is, heads-le, uses-attention, [`heads-le`](assumptions/architecture/heads-le.md) → architecture-is, [`recurrent`](assumptions/architecture/recurrent.md) → architecture-is-pack, [`single-head`](assumptions/architecture/single-head.md) → heads-eq, heads-eq, [`uses-activation`](assumptions/architecture/uses-activation.md) → architecture-is, [`uses-attention`](assumptions/architecture/uses-attention.md) → architecture-is, [`weight-tied`](assumptions/architecture/weight-tied.md) → architecture-is
   - grammar: [`architecture-exactly`](assumptions/architecture/architecture-exactly.md) → architecture-is, [`architecture-exactly-pack`](assumptions/architecture/architecture-exactly-pack.md) → architecture-is-pack, [`architecture-is`](assumptions/architecture/architecture-is.md), [`architecture-is-pack`](assumptions/architecture/architecture-is-pack.md)
-  - regularity: [`input-lipschitz`](assumptions/architecture/input-lipschitz.md), [`lipschitz-in-params`](assumptions/architecture/lipschitz-in-params.md), [`piecewise-affine`](assumptions/architecture/piecewise-affine.md), [`positively-homogeneous`](assumptions/architecture/positively-homogeneous.md)
+  - regularity: [`convex-in-params`](assumptions/architecture/convex-in-params.md) *(planned)*, [`input-lipschitz`](assumptions/architecture/input-lipschitz.md), [`lipschitz-in-params`](assumptions/architecture/lipschitz-in-params.md), [`piecewise-affine`](assumptions/architecture/piecewise-affine.md), [`positively-homogeneous`](assumptions/architecture/positively-homogeneous.md), [`smooth-in-params`](assumptions/architecture/smooth-in-params.md) *(planned)*, [`strongly-convex-in-params`](assumptions/architecture/strongly-convex-in-params.md) *(planned)*
   - symmetry: [`equivariant-model`](assumptions/architecture/equivariant-model.md) → model-is-hom, [`model-is-hom`](assumptions/architecture/model-is-hom.md), [`model-respects`](assumptions/architecture/model-respects.md)
 - **Algorithm** (6 defined of 11)
   - dynamics: [`adam`](assumptions/algorithm/adam.md) *(informal)*, [`bayes-posterior`](assumptions/algorithm/bayes-posterior.md) *(planned)*, [`deterministic-dynamics`](assumptions/algorithm/deterministic-dynamics.md), [`gradient-descent`](assumptions/algorithm/gradient-descent.md) → deterministic-dynamics, [`gradient-flow`](assumptions/algorithm/gradient-flow.md) *(informal)*, [`sgd`](assumptions/algorithm/sgd.md)
@@ -189,7 +189,7 @@ fails on any other. Per-case statuses: `tools/atlas/coverage.json`.
 
 ### I.4 Gaps
 
-- Planned primitives, no Lean yet (2): `bayes-posterior`, `hierarchical-composition`.
+- Planned primitives, no Lean yet (10): `barron`, `bayes-posterior`, `convex-in-params`, `deep-linear`, `finite-vc`, `hierarchical-composition`, `norm-bounded`, `param-dim-le`, `smooth-in-params`, `strongly-convex-in-params`.
 - Informal primitives, only an older declaration (7): `adam`, `design-based`, `gradient-flow`, `linear`, `mup`, `ntk`, `spiked-covariance`.
 
 ## II. Theorem space
@@ -199,9 +199,9 @@ fails on any other. Per-case statuses: `tools/atlas/coverage.json`.
 | Quantity | Upper | Lower | Universal |
 | --- | --- | --- | --- |
 | T1 Identifiability | [`t1-iid-identifies`](theorems/t1-iid-identifies.md) (proved; region: iid, probability)<br>[`t1-uniform-identifies-task`](theorems/t1-uniform-identifies-task.md) (proved; region: iid, uniform) | **none yet** | **none yet** |
-| T2 Approximation | **none yet** | [`zero-sample-obstruction`](theorems/zero-sample-obstruction.md) (proved; region: two-layer, spiked-covariance, informal) | **none yet** |
-| T3 Optimization | [`mlp-global-pl-convergence`](theorems/mlp-global-pl-convergence.md) (proved; region: gradient-descent, squared, two-layer, informal)<br>[`plateau-flow`](theorems/plateau-flow.md) (proved; region: gradient-flow, squared, informal)<br>[`risk-exponential-approach`](theorems/risk-exponential-approach.md) (proved; region: gradient-flow, two-layer, informal) | **none yet** | **none yet** |
-| T4 Statistics | [`analytic-rlct`](theorems/analytic-rlct.md) (proved; region: iid, bayes-posterior, informal)<br>[`binomial-test-set`](theorems/binomial-test-set.md) (proved; region: iid)<br>[`catoni-pac-bayes`](theorems/catoni-pac-bayes.md) (proved; region: iid, bounded01, finite-class)<br>[`demo-heldout-certificate`](theorems/demo-heldout-certificate.md) (proved; region: iid)<br>[`demo-modular-addition-chain`](theorems/demo-modular-addition-chain.md) (proved; region: uniform, deterministic, iid, zero-one, add-hom)<br>[`demo-sparse-parity-chain`](theorems/demo-sparse-parity-chain.md) (proved; region: uniform, deterministic, iid, zero-one, add-hom)<br>[`excess-risk-split`](theorems/excess-risk-split.md) (proved; region: all settings)<br>[`finite-class-deviation`](theorems/finite-class-deviation.md) (proved; region: iid, bounded01, finite-class)<br>[`fixed-design-ridge`](theorems/fixed-design-ridge.md) (proved; region: fixed-design, additive-noise, squared, linear, informal)<br>[`occam-binomial`](theorems/occam-binomial.md) (proved; region: iid, zero-one, countable-class)<br>[`trained-ridge-tail`](theorems/trained-ridge-tail.md) (proved; region: iid, bounded-support, squared, linear, gradient-descent, informal) | [`t5-no-extrapolation`](theorems/t5-no-extrapolation.md) (proved; region: shifted, deterministic, zero-one)<br>[`t5-two-point`](theorems/t5-two-point.md) (proved; region: all settings) | [`t6-heldout-law`](theorems/t6-heldout-law.md) (proved; region: iid, probability, zero-one) |
+| T2 Approximation | [`universal-approximation`](theorems/universal-approximation.md) (published; region: continuous, two-layer, gen-torch-activation-activation-sigmoid, bounded-support, informal) | [`depth-separation-beyond-three`](theorems/depth-separation-beyond-three.md) (open; region: lipschitz, continuous-uniform, deep-mlp, gen-torch-activation-activation-relu, depth-le, width-le, informal)<br>[`zero-sample-obstruction`](theorems/zero-sample-obstruction.md) (proved; region: two-layer, spiked-covariance, informal) | **none yet** |
+| T3 Optimization | [`mlp-global-pl-convergence`](theorems/mlp-global-pl-convergence.md) (proved; region: gradient-descent, squared, two-layer, informal)<br>[`plateau-flow`](theorems/plateau-flow.md) (proved; region: gradient-flow, squared, informal)<br>[`risk-exponential-approach`](theorems/risk-exponential-approach.md) (proved; region: gradient-flow, two-layer, informal)<br>[`sgd-last-iterate-constant-dimension`](theorems/sgd-last-iterate-constant-dimension.md) (open; region: sgd, convex-in-params, lipschitz-in-params, param-dim-le, informal) | [`deep-linear-gd-exponential-time`](theorems/deep-linear-gd-exponential-time.md) (published; region: gradient-descent, init-law, deep-linear, width-le, squared, informal) | **none yet** |
+| T4 Statistics | [`analytic-rlct`](theorems/analytic-rlct.md) (proved; region: iid, bayes-posterior, informal)<br>[`binomial-test-set`](theorems/binomial-test-set.md) (proved; region: iid)<br>[`catoni-pac-bayes`](theorems/catoni-pac-bayes.md) (proved; region: iid, bounded01, finite-class)<br>[`demo-heldout-certificate`](theorems/demo-heldout-certificate.md) (proved; region: iid)<br>[`demo-modular-addition-chain`](theorems/demo-modular-addition-chain.md) (proved; region: uniform, deterministic, iid, zero-one, add-hom)<br>[`demo-sparse-parity-chain`](theorems/demo-sparse-parity-chain.md) (proved; region: uniform, deterministic, iid, zero-one, add-hom)<br>[`excess-risk-split`](theorems/excess-risk-split.md) (proved; region: all settings)<br>[`finite-class-deviation`](theorems/finite-class-deviation.md) (proved; region: iid, bounded01, finite-class)<br>[`fixed-design-ridge`](theorems/fixed-design-ridge.md) (proved; region: fixed-design, additive-noise, squared, linear, informal)<br>[`occam-binomial`](theorems/occam-binomial.md) (proved; region: iid, zero-one, countable-class)<br>[`sgd-leap-complexity`](theorems/sgd-leap-complexity.md) (open; region: iid, std-gaussian, multi-index, two-layer, sgd, squared, informal)<br>[`trained-ridge-tail`](theorems/trained-ridge-tail.md) (proved; region: iid, bounded-support, squared, linear, gradient-descent, informal)<br>[`vc-piecewise-polynomial-depth`](theorems/vc-piecewise-polynomial-depth.md) (open; region: iid, zero-one, deep-mlp, informal) | [`finite-class-minimax-lower`](theorems/finite-class-minimax-lower.md) (published; region: iid, zero-one, finite-class, informal)<br>[`t5-no-extrapolation`](theorems/t5-no-extrapolation.md) (proved; region: shifted, deterministic, zero-one)<br>[`t5-two-point`](theorems/t5-two-point.md) (proved; region: all settings) | [`t6-heldout-law`](theorems/t6-heldout-law.md) (proved; region: iid, probability, zero-one) |
 
 Region *informal*: the Lean statement uses its own hypotheses, which the card maps to
 primitives by reading; the statement is not yet phrased through `Assumptions`.
@@ -235,7 +235,7 @@ Hold on every region: [`excess-risk-split`](theorems/excess-risk-split.md) (T4 u
 | task | generator | [`respects`](assumptions/task/respects.md) | · · · | · · · | · · · | · · · |
 | task | generator | [`sparse`](assumptions/task/sparse.md) | · · · | · · · | · · · | · · · |
 | task | morphism | [`add-hom`](assumptions/task/add-hom.md) | · · · | · · · | · · · | ◐ · · |
-| task | morphism | [`continuous`](assumptions/task/continuous.md) | · · · | · · · | · · · | · · · |
+| task | morphism | [`continuous`](assumptions/task/continuous.md) | · · · | ◐ · · | · · · | · · · |
 | task | morphism | [`equivariant-hom`](assumptions/task/equivariant-hom.md) | · · · | · · · | · · · | · · · |
 | task | morphism | [`graph-hom`](assumptions/task/graph-hom.md) | · · · | · · · | · · · | · · · |
 | task | morphism | [`lattice-hom`](assumptions/task/lattice-hom.md) | · · · | · · · | · · · | · · · |
@@ -251,6 +251,7 @@ Hold on every region: [`excess-risk-split`](theorems/excess-risk-split.md) (T4 u
 | task | noise | [`no-signal`](assumptions/task/no-signal.md) | · · · | · · · | · · · | · · · |
 | task | noise | [`symmetric-label-noise`](assumptions/task/symmetric-label-noise.md) | · · · | · · · | · · · | · · · |
 | task | regularity | [`analytic`](assumptions/task/analytic.md) | · · · | · · · | · · · | · · · |
+| task | regularity | [`barron`](assumptions/task/barron.md) | · · · | · · · | · · · | · · · |
 | task | regularity | [`holder`](assumptions/task/holder.md) | · · · | · · · | · · · | · · · |
 | task | regularity | [`isometric`](assumptions/task/isometric.md) | · · · | · · · | · · · | · · · |
 | task | regularity | [`lipschitz`](assumptions/task/lipschitz.md) | · · · | · · · | · · · | · · · |
@@ -281,7 +282,7 @@ Hold on every region: [`excess-risk-split`](theorems/excess-risk-split.md) (T4 u
 | population | named | [`set-bernoulli`](assumptions/population/set-bernoulli.md) | · · · | · · · | · · · | · · · |
 | population | named | [`std-gaussian`](assumptions/population/std-gaussian.md) | · · · | · · · | · · · | · · · |
 | population | named | [`uniform`](assumptions/population/uniform.md) | ◐ · · | · · · | · · · | ◐ · · |
-| population | property | [`bounded-support`](assumptions/population/bounded-support.md) | · · · | · · · | · · · | ◐ · · |
+| population | property | [`bounded-support`](assumptions/population/bounded-support.md) | · · · | ◐ · · | · · · | ◐ · · |
 | population | property | [`finite-moment`](assumptions/population/finite-moment.md) | · · · | · · · | · · · | · · · |
 | population | property | [`finite-support`](assumptions/population/finite-support.md) | ◐ · · | · · · | · · · | ◐ · · |
 | population | property | [`gaussian`](assumptions/population/gaussian.md) | · · · | · · · | · · · | · · · |
@@ -291,30 +292,33 @@ Hold on every region: [`excess-risk-split`](theorems/excess-risk-split.md) (T4 u
 | population | property | [`probability`](assumptions/population/probability.md) | ◐ · · | · · · | · · · | ◐ · ◐ |
 | population | property | [`spiked-covariance`](assumptions/population/spiked-covariance.md) | · · · | · ●ⁱ · | · · · | · · · |
 | population | property | [`subgaussian-coordinates`](assumptions/population/subgaussian-coordinates.md) | · · · | · · · | · · · | · · · |
-| sampling | corrupted | [`contaminated`](assumptions/sampling/contaminated.md) | ◐ · · | · · · | · · · | ◐ · ◐ |
+| sampling | corrupted | [`contaminated`](assumptions/sampling/contaminated.md) | ◐ · · | · · · | · · · | ◐ ◐ ◐ |
 | sampling | corrupted | [`covariate-shift`](assumptions/sampling/covariate-shift.md) | · · · | · · · | · · · | · · · |
 | sampling | corrupted | [`importance-weighted`](assumptions/sampling/importance-weighted.md) | · · · | · · · | · · · | · · · |
 | sampling | corrupted | [`selection-biased`](assumptions/sampling/selection-biased.md) | · · · | · · · | · · · | · · · |
 | sampling | corrupted | [`shifted`](assumptions/sampling/shifted.md) | · · · | · · · | · · · | · ● · |
 | sampling | dependent | [`adaptive`](assumptions/sampling/adaptive.md) | · · · | · · · | · · · | · · · |
 | sampling | dependent | [`cluster`](assumptions/sampling/cluster.md) | · · · | · · · | · · · | · · · |
-| sampling | dependent | [`m-dependent`](assumptions/sampling/m-dependent.md) | ◐ · · | · · · | · · · | ◐ · ◐ |
+| sampling | dependent | [`m-dependent`](assumptions/sampling/m-dependent.md) | ◐ · · | · · · | · · · | ◐ ◐ ◐ |
 | sampling | dependent | [`markov-chain`](assumptions/sampling/markov-chain.md) | · · · | · · · | · · · | · · · |
-| sampling | dependent | [`stationary`](assumptions/sampling/stationary.md) | ◐ · · | · · · | · · · | ◐ · ◐ |
+| sampling | dependent | [`stationary`](assumptions/sampling/stationary.md) | ◐ · · | · · · | · · · | ◐ ◐ ◐ |
 | sampling | finite | [`bootstrap`](assumptions/sampling/bootstrap.md) | · · · | · · · | · · · | · · · |
 | sampling | finite | [`design-based`](assumptions/sampling/design-based.md) | · · · | · · · | · · · | · · · |
 | sampling | finite | [`without-replacement`](assumptions/sampling/without-replacement.md) | · · · | · · · | · · · | · · · |
 | sampling | independent | [`fixed-design`](assumptions/sampling/fixed-design.md) | · · · | · · · | · · · | ◐ · · |
-| sampling | independent | [`iid`](assumptions/sampling/iid.md) | ◐ · · | · · · | · · · | ● · ◐ |
-| sampling | independent | [`independent`](assumptions/sampling/independent.md) | ◐ · · | · · · | · · · | ◐ · ◐ |
+| sampling | independent | [`iid`](assumptions/sampling/iid.md) | ◐ · · | · · · | · · · | ● ◐ ◐ |
+| sampling | independent | [`independent`](assumptions/sampling/independent.md) | ◐ · · | · · · | · · · | ◐ ◐ ◐ |
 | sampling | independent | [`stratified`](assumptions/sampling/stratified.md) | · · · | · · · | · · · | · · · |
-| sampling | symmetric | [`exchangeable`](assumptions/sampling/exchangeable.md) | ◐ · · | · · · | · · · | ◐ · ◐ |
+| sampling | symmetric | [`exchangeable`](assumptions/sampling/exchangeable.md) | ◐ · · | · · · | · · · | ◐ ◐ ◐ |
 | sampling | symmetric | [`mixture-of-iid`](assumptions/sampling/mixture-of-iid.md) | · · · | · · · | · · · | · · · |
-| architecture | capacity | [`countable-class`](assumptions/architecture/countable-class.md) | · · · | · · · | · · · | ◐ · · |
+| architecture | capacity | [`countable-class`](assumptions/architecture/countable-class.md) | · · · | · · · | · · · | ◐ ◐ · |
 | architecture | capacity | [`depth-le`](assumptions/architecture/depth-le.md) | · · · | · · · | · · · | · · · |
-| architecture | capacity | [`finite-class`](assumptions/architecture/finite-class.md) | · · · | · · · | · · · | ◐ · · |
+| architecture | capacity | [`finite-class`](assumptions/architecture/finite-class.md) | · · · | · · · | · · · | ◐ ◐ · |
+| architecture | capacity | [`finite-vc`](assumptions/architecture/finite-vc.md) | · · · | · · · | · · · | · · · |
+| architecture | capacity | [`norm-bounded`](assumptions/architecture/norm-bounded.md) | · · · | · · · | · · · | · · · |
+| architecture | capacity | [`param-dim-le`](assumptions/architecture/param-dim-le.md) | · · · | · · · | · · · | · · · |
 | architecture | capacity | [`realizes`](assumptions/architecture/realizes.md) | · · · | · · · | · · · | · · · |
-| architecture | capacity | [`width-le`](assumptions/architecture/width-le.md) | · · · | · · · | · · · | · · · |
+| architecture | capacity | [`width-le`](assumptions/architecture/width-le.md) | · · · | · · · | · ◐ · | · · · |
 | architecture | decoding | [`autoregressive`](assumptions/architecture/autoregressive.md) | · · · | · · · | · · · | · · · |
 | architecture | decoding | [`beam-search`](assumptions/architecture/beam-search.md) | · · · | · · · | · · · | · · · |
 | architecture | decoding | [`decoded-by`](assumptions/architecture/decoded-by.md) | · · · | · · · | · · · | · · · |
@@ -326,6 +330,7 @@ Hold on every region: [`excess-risk-split`](theorems/excess-risk-split.md) (T4 u
 | architecture | decoding | [`top-p`](assumptions/architecture/top-p.md) | · · · | · · · | · · · | · · · |
 | architecture | family | [`autoencoder`](assumptions/architecture/autoencoder.md) | · · · | · · · | · · · | · · · |
 | architecture | family | [`cnn`](assumptions/architecture/cnn.md) | · · · | · · · | · · · | · · · |
+| architecture | family | [`deep-linear`](assumptions/architecture/deep-linear.md) | · · · | · · · | · ◐ · | · · · |
 | architecture | family | [`deep-mlp`](assumptions/architecture/deep-mlp.md) | · · · | · · · | · · · | · · · |
 | architecture | family | [`gated-mlp`](assumptions/architecture/gated-mlp.md) | · · · | · · · | · · · | · · · |
 | architecture | family | [`gcn`](assumptions/architecture/gcn.md) | · · · | · · · | · · · | · · · |
@@ -342,7 +347,7 @@ Hold on every region: [`excess-risk-split`](theorems/excess-risk-split.md) (T4 u
 | architecture | family | [`torch-mlp`](assumptions/architecture/torch-mlp.md) | · · · | · · · | · · · | · · · |
 | architecture | family | [`transformer`](assumptions/architecture/transformer.md) | · · · | · · · | · · · | · · · |
 | architecture | family | [`transformer-decoder`](assumptions/architecture/transformer-decoder.md) | · · · | · · · | · · · | · · · |
-| architecture | family | [`two-layer`](assumptions/architecture/two-layer.md) | · · · | · ●ⁱ · | ◐ · · | · · · |
+| architecture | family | [`two-layer`](assumptions/architecture/two-layer.md) | · · · | ◐ ●ⁱ · | ◐ · · | · · · |
 | architecture | family | [`vae`](assumptions/architecture/vae.md) | · · · | · · · | · · · | · · · |
 | architecture | feature | [`activations-are`](assumptions/architecture/activations-are.md) | · · · | · · · | · · · | · · · |
 | architecture | feature | [`activations-in`](assumptions/architecture/activations-in.md) | · · · | · · · | · · · | · · · |
@@ -359,29 +364,32 @@ Hold on every region: [`excess-risk-split`](theorems/excess-risk-split.md) (T4 u
 | architecture | grammar | [`architecture-exactly-pack`](assumptions/architecture/architecture-exactly-pack.md) | · · · | · · · | · · · | · · · |
 | architecture | grammar | [`architecture-is`](assumptions/architecture/architecture-is.md) | · · · | · · · | · · · | · · · |
 | architecture | grammar | [`architecture-is-pack`](assumptions/architecture/architecture-is-pack.md) | · · · | · · · | · · · | · · · |
+| architecture | regularity | [`convex-in-params`](assumptions/architecture/convex-in-params.md) | · · · | · · · | · · · | · · · |
 | architecture | regularity | [`input-lipschitz`](assumptions/architecture/input-lipschitz.md) | · · · | · · · | · · · | · · · |
 | architecture | regularity | [`lipschitz-in-params`](assumptions/architecture/lipschitz-in-params.md) | · · · | · · · | · · · | · · · |
 | architecture | regularity | [`piecewise-affine`](assumptions/architecture/piecewise-affine.md) | · · · | · · · | · · · | · · · |
 | architecture | regularity | [`positively-homogeneous`](assumptions/architecture/positively-homogeneous.md) | · · · | · · · | · · · | · · · |
+| architecture | regularity | [`smooth-in-params`](assumptions/architecture/smooth-in-params.md) | · · · | · · · | · · · | · · · |
+| architecture | regularity | [`strongly-convex-in-params`](assumptions/architecture/strongly-convex-in-params.md) | · · · | · · · | · · · | · · · |
 | architecture | symmetry | [`equivariant-model`](assumptions/architecture/equivariant-model.md) | · · · | · · · | · · · | · · · |
 | architecture | symmetry | [`model-is-hom`](assumptions/architecture/model-is-hom.md) | · · · | · · · | · · · | · · · |
 | architecture | symmetry | [`model-respects`](assumptions/architecture/model-respects.md) | · · · | · · · | · · · | · · · |
 | algorithm | dynamics | [`adam`](assumptions/algorithm/adam.md) | · · · | · · · | · · · | · · · |
 | algorithm | dynamics | [`bayes-posterior`](assumptions/algorithm/bayes-posterior.md) | · · · | · · · | · · · | ◐ · · |
-| algorithm | dynamics | [`deterministic-dynamics`](assumptions/algorithm/deterministic-dynamics.md) | · · · | · · · | ◐ · · | ◐ · · |
-| algorithm | dynamics | [`gradient-descent`](assumptions/algorithm/gradient-descent.md) | · · · | · · · | ◐ · · | ◐ · · |
+| algorithm | dynamics | [`deterministic-dynamics`](assumptions/algorithm/deterministic-dynamics.md) | · · · | · · · | ◐ ◐ · | ◐ · · |
+| algorithm | dynamics | [`gradient-descent`](assumptions/algorithm/gradient-descent.md) | · · · | · · · | ◐ ◐ · | ◐ · · |
 | algorithm | dynamics | [`gradient-flow`](assumptions/algorithm/gradient-flow.md) | · · · | · · · | ◐ · · | · · · |
 | algorithm | dynamics | [`sgd`](assumptions/algorithm/sgd.md) | · · · | · · · | · · · | · · · |
 | algorithm | initialization | [`deterministic-init`](assumptions/algorithm/deterministic-init.md) | · · · | · · · | · · · | · · · |
 | algorithm | initialization | [`gaussian-init`](assumptions/algorithm/gaussian-init.md) | · · · | · · · | · · · | · · · |
-| algorithm | initialization | [`init-law`](assumptions/algorithm/init-law.md) | · · · | · · · | · · · | · · · |
+| algorithm | initialization | [`init-law`](assumptions/algorithm/init-law.md) | · · · | · · · | · ◐ · | · · · |
 | algorithm | parameterization | [`mup`](assumptions/algorithm/mup.md) | · · · | · · · | · · · | · · · |
 | algorithm | parameterization | [`ntk`](assumptions/algorithm/ntk.md) | · · · | · · · | · · · | · · · |
 | objective | form | [`log-loss`](assumptions/objective/log-loss.md) | · · · | · · · | · · · | · · · |
-| objective | form | [`squared`](assumptions/objective/squared.md) | · · · | · · · | ◐ · · | ◐ · · |
+| objective | form | [`squared`](assumptions/objective/squared.md) | · · · | · · · | ◐ ◐ · | ◐ · · |
 | objective | form | [`zero-one`](assumptions/objective/zero-one.md) | · · · | · · · | · · · | ◐ ● ◐ |
 | objective | range | [`bounded01`](assumptions/objective/bounded01.md) | · · · | · · · | · · · | ◐ ● ◐ |
-| objective | range | [`nonneg`](assumptions/objective/nonneg.md) | · · · | · · · | ◐ · · | ◐ ● ◐ |
+| objective | range | [`nonneg`](assumptions/objective/nonneg.md) | · · · | · · · | ◐ ◐ · | ◐ ● ◐ |
 | objective | regularity | [`convex-in-output`](assumptions/objective/convex-in-output.md) | · · · | · · · | · · · | · · · |
 | objective | regularity | [`lipschitz-in-output`](assumptions/objective/lipschitz-in-output.md) | · · · | · · · | · · · | · · · |
 
@@ -390,26 +398,26 @@ Summary by quantity, modality and axis (`covered / partial / open`, where covere
 
 | Quantity × modality | task | population | sampling | architecture | algorithm | objective | all |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 upper | 0 / 0 / 36 | 0 / 3 / 31 | 0 / 6 / 13 | 0 / 0 / 56 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 9 / 154 |
-| T1 lower | 0 / 0 / 36 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 0 / 56 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 0 / 163 |
-| T1 universal | 0 / 0 / 36 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 0 / 56 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 0 / 163 |
-| T2 upper | 0 / 0 / 36 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 0 / 56 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 0 / 163 |
-| T2 lower | 0 / 0 / 36 | 1 / 0 / 33 | 0 / 0 / 19 | 1 / 0 / 55 | 0 / 0 / 11 | 0 / 0 / 7 | 2 / 0 / 161 |
-| T2 universal | 0 / 0 / 36 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 0 / 56 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 0 / 163 |
-| T3 upper | 0 / 0 / 36 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 1 / 55 | 0 / 3 / 8 | 0 / 2 / 5 | 0 / 6 / 157 |
-| T3 lower | 0 / 0 / 36 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 0 / 56 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 0 / 163 |
-| T3 universal | 0 / 0 / 36 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 0 / 56 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 0 / 163 |
-| T4 upper | 0 / 3 / 33 | 0 / 4 / 30 | 1 / 6 / 12 | 0 / 3 / 53 | 0 / 3 / 8 | 0 / 4 / 3 | 1 / 23 / 139 |
-| T4 lower | 1 / 0 / 35 | 0 / 0 / 34 | 1 / 0 / 18 | 0 / 0 / 56 | 0 / 0 / 11 | 3 / 0 / 4 | 5 / 0 / 158 |
-| T4 universal | 0 / 0 / 36 | 0 / 1 / 33 | 0 / 6 / 13 | 0 / 0 / 56 | 0 / 0 / 11 | 0 / 3 / 4 | 0 / 10 / 153 |
-| **all** | 1 / 3 / 428 | 1 / 8 / 399 | 2 / 18 / 208 | 1 / 4 / 667 | 0 / 6 / 126 | 3 / 9 / 72 | 8 / 48 / 1900 |
+| T1 upper | 0 / 0 / 37 | 0 / 3 / 31 | 0 / 6 / 13 | 0 / 0 / 63 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 9 / 162 |
+| T1 lower | 0 / 0 / 37 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 0 / 63 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 0 / 171 |
+| T1 universal | 0 / 0 / 37 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 0 / 63 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 0 / 171 |
+| T2 upper | 0 / 1 / 36 | 0 / 1 / 33 | 0 / 0 / 19 | 0 / 1 / 62 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 3 / 168 |
+| T2 lower | 0 / 0 / 37 | 1 / 0 / 33 | 0 / 0 / 19 | 1 / 0 / 62 | 0 / 0 / 11 | 0 / 0 / 7 | 2 / 0 / 169 |
+| T2 universal | 0 / 0 / 37 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 0 / 63 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 0 / 171 |
+| T3 upper | 0 / 0 / 37 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 1 / 62 | 0 / 3 / 8 | 0 / 2 / 5 | 0 / 6 / 165 |
+| T3 lower | 0 / 0 / 37 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 2 / 61 | 0 / 3 / 8 | 0 / 2 / 5 | 0 / 7 / 164 |
+| T3 universal | 0 / 0 / 37 | 0 / 0 / 34 | 0 / 0 / 19 | 0 / 0 / 63 | 0 / 0 / 11 | 0 / 0 / 7 | 0 / 0 / 171 |
+| T4 upper | 0 / 3 / 34 | 0 / 4 / 30 | 1 / 6 / 12 | 0 / 3 / 60 | 0 / 3 / 8 | 0 / 4 / 3 | 1 / 23 / 147 |
+| T4 lower | 1 / 0 / 36 | 0 / 0 / 34 | 1 / 6 / 12 | 0 / 2 / 61 | 0 / 0 / 11 | 3 / 0 / 4 | 5 / 8 / 158 |
+| T4 universal | 0 / 0 / 37 | 0 / 1 / 33 | 0 / 6 / 13 | 0 / 0 / 63 | 0 / 0 / 11 | 0 / 3 / 4 | 0 / 10 / 161 |
+| **all** | 1 / 4 / 439 | 1 / 9 / 398 | 2 / 24 / 202 | 1 / 9 / 746 | 0 / 9 / 123 | 3 / 11 / 70 | 8 / 66 / 1978 |
 
 Generated primitives (1454, same rules):
 
 - T1 Identifiability (upper): 0 covered, 0 touched (1454 open).
 - T1 Identifiability (lower): 0 covered, 0 touched (1454 open).
 - T1 Identifiability (universal): 0 covered, 0 touched (1454 open).
-- T2 Approximation (upper): 0 covered, 0 touched (1454 open).
+- T2 Approximation (upper): 0 covered, 1 touched (1453 open).
 - T2 Approximation (lower): 0 covered, 0 touched (1454 open).
 - T2 Approximation (universal): 0 covered, 0 touched (1454 open).
 - T3 Optimization (upper): 0 covered, 0 touched (1454 open).
@@ -430,17 +438,17 @@ upper, `↓` lower, `≈` universal.
 
 | Instance | T1 | T2 | T3 | T4 |
 | --- | --- | --- | --- | --- |
-| [`modular-addition`](instances/modular-addition.md) | · | · | `mlp-global-pl-convergence`↑, `plateau-flow`↑, `risk-exponential-approach`↑ | `excess-risk-split`↑ |
-| [`sparse-parity`](instances/sparse-parity.md) | `t1-iid-identifies`↑, `t1-uniform-identifies-task`↑ | · | `mlp-global-pl-convergence`↑, `plateau-flow`↑, `risk-exponential-approach`↑ | `analytic-rlct`↑, `binomial-test-set`↑, `catoni-pac-bayes`↑, `demo-heldout-certificate`↑, `demo-modular-addition-chain`↑, `demo-sparse-parity-chain`↑, `excess-risk-split`↑, `finite-class-deviation`↑, `occam-binomial`↑, `t6-heldout-law`≈ |
-| [`xor`](instances/xor.md) | `t1-iid-identifies`↑, `t1-uniform-identifies-task`↑ | · | `mlp-global-pl-convergence`↑, `plateau-flow`↑, `risk-exponential-approach`↑ | `analytic-rlct`↑, `binomial-test-set`↑, `catoni-pac-bayes`↑, `demo-heldout-certificate`↑, `demo-modular-addition-chain`↑, `demo-sparse-parity-chain`↑, `excess-risk-split`↑, `finite-class-deviation`↑, `occam-binomial`↑, `t6-heldout-law`≈ |
-| [`mnist`](instances/mnist.md) | · | · | `mlp-global-pl-convergence`↑, `plateau-flow`↑, `risk-exponential-approach`↑ | `analytic-rlct`↑, `binomial-test-set`↑, `catoni-pac-bayes`↑, `demo-heldout-certificate`↑, `excess-risk-split`↑, `finite-class-deviation`↑, `occam-binomial`↑ |
+| [`modular-addition`](instances/modular-addition.md) | · | · | `mlp-global-pl-convergence`↑, `plateau-flow`↑, `risk-exponential-approach`↑, `sgd-last-iterate-constant-dimension`↑ | `excess-risk-split`↑ |
+| [`sparse-parity`](instances/sparse-parity.md) | `t1-iid-identifies`↑, `t1-uniform-identifies-task`↑ | · | `mlp-global-pl-convergence`↑, `plateau-flow`↑, `risk-exponential-approach`↑, `sgd-last-iterate-constant-dimension`↑ | `analytic-rlct`↑, `binomial-test-set`↑, `catoni-pac-bayes`↑, `demo-heldout-certificate`↑, `demo-modular-addition-chain`↑, `demo-sparse-parity-chain`↑, `excess-risk-split`↑, `finite-class-deviation`↑, `occam-binomial`↑, `vc-piecewise-polynomial-depth`↑, `t6-heldout-law`≈ |
+| [`xor`](instances/xor.md) | `t1-iid-identifies`↑, `t1-uniform-identifies-task`↑ | · | `mlp-global-pl-convergence`↑, `plateau-flow`↑, `risk-exponential-approach`↑, `sgd-last-iterate-constant-dimension`↑ | `analytic-rlct`↑, `binomial-test-set`↑, `catoni-pac-bayes`↑, `demo-heldout-certificate`↑, `demo-modular-addition-chain`↑, `demo-sparse-parity-chain`↑, `excess-risk-split`↑, `finite-class-deviation`↑, `occam-binomial`↑, `vc-piecewise-polynomial-depth`↑, `t6-heldout-law`≈ |
+| [`mnist`](instances/mnist.md) | · | · | `mlp-global-pl-convergence`↑, `plateau-flow`↑, `risk-exponential-approach`↑, `sgd-last-iterate-constant-dimension`↑ | `analytic-rlct`↑, `binomial-test-set`↑, `catoni-pac-bayes`↑, `demo-heldout-certificate`↑, `excess-risk-split`↑, `finite-class-deviation`↑, `occam-binomial`↑, `vc-piecewise-polynomial-depth`↑, `finite-class-minimax-lower`↓ |
 
 ### II.4 Gaps
 
-- Empty (quantity, modality) cells (6 of 12): T1 lower, T1 universal, T2 upper, T2 universal, T3 lower, T3 universal.
-- Open matrix cells (1900 of 1956): T1 upper: 154, T1 lower: 163, T1 universal: 163, T2 upper: 163, T2 lower: 161, T2 universal: 163, T3 upper: 157, T3 lower: 163, T3 universal: 163, T4 upper: 139, T4 lower: 158, T4 universal: 153.
-- Theorems whose region is informal (7 of 20): `analytic-rlct`, `fixed-design-ridge`, `mlp-global-pl-convergence`, `plateau-flow`, `risk-exponential-approach`, `trained-ridge-tail`, `zero-sample-obstruction`.
-- Primitives with no covered or partial cell in any (quantity, modality) pair (135 of 163): `activations-are`, `activations-in`, `adam`, `adaptive`, `analytic`, `architecture-exactly`, `architecture-exactly-pack`, `architecture-is`, `architecture-is-pack`, `autoencoder`, `autoregressive`, `beam-search`, `bernoulli`, `beta`, `binomial`, `bootstrap`, `cauchy`, `causal-attention`, `cluster`, `cnn`, `composed-of`, `computable`, `conditioned`, `continuous`, `continuous-uniform`, `convex-in-output`, `covariate-shift`, `decoded-by`, `deep-mlp`, `depth-le`, `design-based`, `deterministic-init`, `dfa-recognizable`, `dirac`, `epsilon-sampling`, `equivariant`, `equivariant-hom`, `equivariant-model`, `exponential`, `factors-through`, `finite-moment`, `fourier-sparse`, `gamma`, `gated-mlp`, `gaussian`, `gaussian-init`, `gaussian-real`, `gcn`, `geometric`, `grammar-mlp`, `graph-hom`, `greedy`, `group-law`, `gru`, `has-density`, `has-residual`, `heads-eq`, `heads-le`, `hierarchical-composition`, `holder`, `iid-coordinates`, `importance-weighted`, `init-law`, `input-lipschitz`, `invariant`, `invariant-law`, `is-hom`, `isometric`, `junta`, `kernel-factors-through`, `kernel-invariant`, `latent-composition`, `lattice-hom`, `linear-map`, `lipschitz`, `lipschitz-in-output`, `lipschitz-in-params`, `log-loss`, `low-dimensional`, `lstm`, `mamba`, `markov-chain`, `min-p`, `mixture`, `mixture-of-iid`, `model-is-hom`, `model-respects`, `monoid-hom`, `multi-index`, `multivariate-gaussian`, `mup`, `no-signal`, `ntk`, `of-pmf`, `order-hom`, `pareto`, `piecewise-affine`, `poisson`, `polynomial-degree`, `positively-homogeneous`, `product`, `pushforward`, `random-graph`, `realizes`, `recurrent`, `residual-mlp`, `respects`, `ring-hom`, `rnn`, `s4`, `selection-biased`, `selective-mamba`, `seq2seq`, `set-bernoulli`, `sgd`, `single-head`, `smooth`, `sparse`, `std-gaussian`, `stratified`, `subgaussian-coordinates`, `symmetric-label-noise`, `temperature`, `top-k`, `top-p`, `torch-mlp`, `transformer`, `transformer-decoder`, `uses-activation`, `uses-attention`, `vae`, `weight-tied`, `width-le`, `with-density`, `without-replacement`.
+- Empty (quantity, modality) cells (4 of 12): T1 lower, T1 universal, T2 universal, T3 universal.
+- Open matrix cells (1978 of 2052): T1 upper: 162, T1 lower: 171, T1 universal: 171, T2 upper: 168, T2 lower: 169, T2 universal: 171, T3 upper: 165, T3 lower: 164, T3 universal: 171, T4 upper: 147, T4 lower: 158, T4 universal: 161.
+- Theorems whose region is informal (14 of 27): `analytic-rlct`, `deep-linear-gd-exponential-time`, `depth-separation-beyond-three`, `finite-class-minimax-lower`, `fixed-design-ridge`, `mlp-global-pl-convergence`, `plateau-flow`, `risk-exponential-approach`, `sgd-last-iterate-constant-dimension`, `sgd-leap-complexity`, `trained-ridge-tail`, `universal-approximation`, `vc-piecewise-polynomial-depth`, `zero-sample-obstruction`.
+- Primitives with no covered or partial cell in any (quantity, modality) pair (139 of 171): `activations-are`, `activations-in`, `adam`, `adaptive`, `analytic`, `architecture-exactly`, `architecture-exactly-pack`, `architecture-is`, `architecture-is-pack`, `autoencoder`, `autoregressive`, `barron`, `beam-search`, `bernoulli`, `beta`, `binomial`, `bootstrap`, `cauchy`, `causal-attention`, `cluster`, `cnn`, `composed-of`, `computable`, `conditioned`, `continuous-uniform`, `convex-in-output`, `convex-in-params`, `covariate-shift`, `decoded-by`, `deep-mlp`, `depth-le`, `design-based`, `deterministic-init`, `dfa-recognizable`, `dirac`, `epsilon-sampling`, `equivariant`, `equivariant-hom`, `equivariant-model`, `exponential`, `factors-through`, `finite-moment`, `finite-vc`, `fourier-sparse`, `gamma`, `gated-mlp`, `gaussian`, `gaussian-init`, `gaussian-real`, `gcn`, `geometric`, `grammar-mlp`, `graph-hom`, `greedy`, `group-law`, `gru`, `has-density`, `has-residual`, `heads-eq`, `heads-le`, `hierarchical-composition`, `holder`, `iid-coordinates`, `importance-weighted`, `input-lipschitz`, `invariant`, `invariant-law`, `is-hom`, `isometric`, `junta`, `kernel-factors-through`, `kernel-invariant`, `latent-composition`, `lattice-hom`, `linear-map`, `lipschitz`, `lipschitz-in-output`, `lipschitz-in-params`, `log-loss`, `low-dimensional`, `lstm`, `mamba`, `markov-chain`, `min-p`, `mixture`, `mixture-of-iid`, `model-is-hom`, `model-respects`, `monoid-hom`, `multi-index`, `multivariate-gaussian`, `mup`, `no-signal`, `norm-bounded`, `ntk`, `of-pmf`, `order-hom`, `param-dim-le`, `pareto`, `piecewise-affine`, `poisson`, `polynomial-degree`, `positively-homogeneous`, `product`, `pushforward`, `random-graph`, `realizes`, `recurrent`, `residual-mlp`, `respects`, `ring-hom`, `rnn`, `s4`, `selection-biased`, `selective-mamba`, `seq2seq`, `set-bernoulli`, `sgd`, `single-head`, `smooth`, `smooth-in-params`, `sparse`, `std-gaussian`, `stratified`, `strongly-convex-in-params`, `subgaussian-coordinates`, `symmetric-label-noise`, `temperature`, `top-k`, `top-p`, `torch-mlp`, `transformer`, `transformer-decoder`, `uses-activation`, `uses-attention`, `vae`, `weight-tied`, `with-density`, `without-replacement`.
 
 ## III. Bridge
 
@@ -514,6 +522,7 @@ downward limit propagation (`via q`).
 | task | noise | [`no-signal`](assumptions/task/no-signal.md) | open | open |
 | task | noise | [`symmetric-label-noise`](assumptions/task/symmetric-label-noise.md) | open | open |
 | task | regularity | [`analytic`](assumptions/task/analytic.md) | open | open |
+| task | regularity | [`barron`](assumptions/task/barron.md) | open | open |
 | task | regularity | [`holder`](assumptions/task/holder.md) | open | open |
 | task | regularity | [`isometric`](assumptions/task/isometric.md) | open | open |
 | task | regularity | [`lipschitz`](assumptions/task/lipschitz.md) | split: testable [`bridge-lipschitz`](bridge/bridge-lipschitz.md); untestable [`bridge-limit-ae-version`](bridge/bridge-limit-ae-version.md) | testable: [`bridge-lipschitz`](bridge/bridge-lipschitz.md) (via samples) |
@@ -576,12 +585,12 @@ downward limit propagation (`via q`).
 
 ### III.3 Gaps
 
-- World primitives open under samples (85 of 89):
-  - task (34 of 36): `add-hom`, `additive-noise`, `analytic`, `composed-of`, `computable`, `deterministic`, `dfa-recognizable`, `equivariant`, `equivariant-hom`, `factors-through`, `fourier-sparse`, `graph-hom`, `group-law`, `hierarchical-composition`, `holder`, `invariant`, `is-hom`, `isometric`, `junta`, `kernel-factors-through`, `kernel-invariant`, `latent-composition`, `lattice-hom`, `linear-map`, `monoid-hom`, `multi-index`, `no-signal`, `order-hom`, `polynomial-degree`, `respects`, `ring-hom`, `smooth`, `sparse`, `symmetric-label-noise`.
+- World primitives open under samples (86 of 90):
+  - task (35 of 37): `add-hom`, `additive-noise`, `analytic`, `barron`, `composed-of`, `computable`, `deterministic`, `dfa-recognizable`, `equivariant`, `equivariant-hom`, `factors-through`, `fourier-sparse`, `graph-hom`, `group-law`, `hierarchical-composition`, `holder`, `invariant`, `is-hom`, `isometric`, `junta`, `kernel-factors-through`, `kernel-invariant`, `latent-composition`, `lattice-hom`, `linear-map`, `monoid-hom`, `multi-index`, `no-signal`, `order-hom`, `polynomial-degree`, `respects`, `ring-hom`, `smooth`, `sparse`, `symmetric-label-noise`.
   - population (34 of 34): `bernoulli`, `beta`, `binomial`, `bounded-support`, `cauchy`, `conditioned`, `continuous-uniform`, `dirac`, `exponential`, `finite-moment`, `finite-support`, `gamma`, `gaussian`, `gaussian-real`, `geometric`, `has-density`, `iid-coordinates`, `invariant-law`, `low-dimensional`, `mixture`, `multivariate-gaussian`, `of-pmf`, `pareto`, `poisson`, `probability`, `product`, `pushforward`, `random-graph`, `set-bernoulli`, `spiked-covariance`, `std-gaussian`, `subgaussian-coordinates`, `uniform`, `with-density`.
   - sampling (17 of 19): `adaptive`, `bootstrap`, `cluster`, `contaminated`, `covariate-shift`, `design-based`, `exchangeable`, `fixed-design`, `importance-weighted`, `independent`, `m-dependent`, `markov-chain`, `mixture-of-iid`, `selection-biased`, `stationary`, `stratified`, `without-replacement`.
-- World primitives open under queries (82 of 89):
-  - task (32 of 36): `additive-noise`, `analytic`, `composed-of`, `computable`, `continuous`, `deterministic`, `dfa-recognizable`, `equivariant`, `equivariant-hom`, `factors-through`, `fourier-sparse`, `graph-hom`, `group-law`, `hierarchical-composition`, `holder`, `is-hom`, `isometric`, `kernel-factors-through`, `kernel-invariant`, `latent-composition`, `lattice-hom`, `linear-map`, `monoid-hom`, `multi-index`, `no-signal`, `order-hom`, `polynomial-degree`, `respects`, `ring-hom`, `smooth`, `sparse`, `symmetric-label-noise`.
+- World primitives open under queries (83 of 90):
+  - task (33 of 37): `additive-noise`, `analytic`, `barron`, `composed-of`, `computable`, `continuous`, `deterministic`, `dfa-recognizable`, `equivariant`, `equivariant-hom`, `factors-through`, `fourier-sparse`, `graph-hom`, `group-law`, `hierarchical-composition`, `holder`, `is-hom`, `isometric`, `kernel-factors-through`, `kernel-invariant`, `latent-composition`, `lattice-hom`, `linear-map`, `monoid-hom`, `multi-index`, `no-signal`, `order-hom`, `polynomial-degree`, `respects`, `ring-hom`, `smooth`, `sparse`, `symmetric-label-noise`.
   - population (33 of 34): `bernoulli`, `beta`, `binomial`, `bounded-support`, `cauchy`, `conditioned`, `continuous-uniform`, `dirac`, `exponential`, `finite-moment`, `finite-support`, `gamma`, `gaussian`, `gaussian-real`, `geometric`, `has-density`, `iid-coordinates`, `low-dimensional`, `mixture`, `multivariate-gaussian`, `of-pmf`, `pareto`, `poisson`, `probability`, `product`, `pushforward`, `random-graph`, `set-bernoulli`, `spiked-covariance`, `std-gaussian`, `subgaussian-coordinates`, `uniform`, `with-density`.
   - sampling (17 of 19): `adaptive`, `bootstrap`, `cluster`, `contaminated`, `covariate-shift`, `design-based`, `exchangeable`, `fixed-design`, `importance-weighted`, `independent`, `m-dependent`, `markov-chain`, `mixture-of-iid`, `selection-biased`, `stationary`, `stratified`, `without-replacement`.
 - Open local-to-global cards (a check in Lean, no proved constant): none.
@@ -593,11 +602,15 @@ downward limit propagation (`via q`).
 The units of open work, as opposed to the cells of II.2 and III.2, which index coverage.
 Machine-readable: [atlas.json](atlas.json) (`gaps`).
 
-**Empty (quantity, modality) pairs.** T1 lower, T1 universal, T2 upper, T2 universal, T3 lower, T3 universal.
+Gaps count established theorems (proved, sorry, published). An open theorem does not fill a
+gap: it is listed as *asked* on the gap it would close. A gap that is not a question is
+*dismissed* with a reason in [gaps.toml](gaps.toml). Triage: 53 gaps, 0 asked, 0 dismissed, 53 untriaged.
+
+**Empty (quantity, modality) pairs.** T1 lower, T1 universal, T2 universal, T3 universal.
 
 **Instances × (quantity, modality) with no theorem that applies.**
 
-- [`mnist`](instances/mnist.md): T1 upper, T1 lower, T1 universal, T2 upper, T2 lower, T2 universal, T3 lower, T3 universal, T4 lower, T4 universal.
+- [`mnist`](instances/mnist.md): T1 upper, T1 lower, T1 universal, T2 upper, T2 lower, T2 universal, T3 lower, T3 universal, T4 universal.
 - [`modular-addition`](instances/modular-addition.md): T1 upper, T1 lower, T1 universal, T2 upper, T2 lower, T2 universal, T3 lower, T3 universal, T4 lower, T4 universal.
 - [`sparse-parity`](instances/sparse-parity.md): T1 lower, T1 universal, T2 upper, T2 lower, T2 universal, T3 lower, T3 universal, T4 lower.
 - [`xor`](instances/xor.md): T1 lower, T1 universal, T2 upper, T2 lower, T2 universal, T3 lower, T3 universal, T4 lower.
@@ -607,11 +620,11 @@ quantity are *matched* when `R ⊆ C(R')`: the region of `R'` lies inside that o
 both bounds hold on both regions. Matching says both directions are proved on a common
 family, not that the rates agree. Theorems on all settings are left out, as in II.2.
 
-- Matched: none.
-- Upper bounds with no matching lower bound: [`t1-iid-identifies`](theorems/t1-iid-identifies.md) (T1), [`t1-uniform-identifies-task`](theorems/t1-uniform-identifies-task.md) (T1), [`mlp-global-pl-convergence`](theorems/mlp-global-pl-convergence.md) (T3), [`plateau-flow`](theorems/plateau-flow.md) (T3), [`risk-exponential-approach`](theorems/risk-exponential-approach.md) (T3), [`analytic-rlct`](theorems/analytic-rlct.md) (T4), [`binomial-test-set`](theorems/binomial-test-set.md) (T4), [`catoni-pac-bayes`](theorems/catoni-pac-bayes.md) (T4), [`demo-heldout-certificate`](theorems/demo-heldout-certificate.md) (T4), [`demo-modular-addition-chain`](theorems/demo-modular-addition-chain.md) (T4), [`demo-sparse-parity-chain`](theorems/demo-sparse-parity-chain.md) (T4), [`finite-class-deviation`](theorems/finite-class-deviation.md) (T4), [`fixed-design-ridge`](theorems/fixed-design-ridge.md) (T4), [`occam-binomial`](theorems/occam-binomial.md) (T4), [`trained-ridge-tail`](theorems/trained-ridge-tail.md) (T4).
-- Lower bounds with no matching upper bound: [`zero-sample-obstruction`](theorems/zero-sample-obstruction.md) (T2), [`t5-no-extrapolation`](theorems/t5-no-extrapolation.md) (T4).
+- Matched: [`binomial-test-set`](theorems/binomial-test-set.md) ↔ [`finite-class-minimax-lower`](theorems/finite-class-minimax-lower.md) (T4), [`catoni-pac-bayes`](theorems/catoni-pac-bayes.md) ↔ [`finite-class-minimax-lower`](theorems/finite-class-minimax-lower.md) (T4), [`demo-heldout-certificate`](theorems/demo-heldout-certificate.md) ↔ [`finite-class-minimax-lower`](theorems/finite-class-minimax-lower.md) (T4), [`finite-class-deviation`](theorems/finite-class-deviation.md) ↔ [`finite-class-minimax-lower`](theorems/finite-class-minimax-lower.md) (T4), [`occam-binomial`](theorems/occam-binomial.md) ↔ [`finite-class-minimax-lower`](theorems/finite-class-minimax-lower.md) (T4).
+- Upper bounds with no matching lower bound: [`t1-iid-identifies`](theorems/t1-iid-identifies.md) (T1), [`t1-uniform-identifies-task`](theorems/t1-uniform-identifies-task.md) (T1), [`universal-approximation`](theorems/universal-approximation.md) (T2), [`mlp-global-pl-convergence`](theorems/mlp-global-pl-convergence.md) (T3), [`plateau-flow`](theorems/plateau-flow.md) (T3), [`risk-exponential-approach`](theorems/risk-exponential-approach.md) (T3), [`analytic-rlct`](theorems/analytic-rlct.md) (T4), [`demo-modular-addition-chain`](theorems/demo-modular-addition-chain.md) (T4), [`demo-sparse-parity-chain`](theorems/demo-sparse-parity-chain.md) (T4), [`fixed-design-ridge`](theorems/fixed-design-ridge.md) (T4), [`trained-ridge-tail`](theorems/trained-ridge-tail.md) (T4).
+- Lower bounds with no matching upper bound: [`zero-sample-obstruction`](theorems/zero-sample-obstruction.md) (T2), [`deep-linear-gd-exponential-time`](theorems/deep-linear-gd-exponential-time.md) (T3), [`t5-no-extrapolation`](theorems/t5-no-extrapolation.md) (T4).
 
-**Cards not proved** (open, sorry or published): none.
+**Cards not proved** (open, sorry or published): `deep-linear-gd-exponential-time` (published), `depth-separation-beyond-three` (open), `finite-class-minimax-lower` (published), `sgd-last-iterate-constant-dimension` (open), `sgd-leap-complexity` (open), `universal-approximation` (published), `vc-piecewise-polynomial-depth` (open).
 
 **Blueprint entries no atlas card reaches** (102): not an atlas node, not named by a
 card's `blueprint` field, sharing no Lean name with a card, and not a dependency of an
@@ -621,3 +634,32 @@ entry that is reached. Each needs a card, a link to an axis or quantity node, or
 - definition (16): `def:canonical_chain`, `def:canonical_chain_dimensions`, `def:logic_axis_regions`, `def:logic_via_noise`, `def:logic_stream`, `def:logic_random_size`, `def:logic_adaptive`, `def:atlas_generated_primitive` *(open)*, `def:atlas_coverage` *(open)*, `def:grammar-analytic-properties`, `def:w15-generator-test`, `def:residual`, `def:pool_rate_claim`, `def:exact_net`, `def:interval_rule`, `def:spec`.
 - lemma (48): `lem:space_disintegration`, `lem:space_mono`, `lem:canonical_ignores_past`, `lem:logic_via_noise`, `lem:logic_holds_set`, `lem:logic_holds_ops`, `lem:logic_stream_iid`, `lem:logic_random_size`, `lem:logic_adaptive_nonadaptive`, `lem:atlas_generated_inclusions` *(open)*, `lem:pillars_mono`, `lem:grammar-features-zoo`, `lem:junta-complete`, `lem:approx_error_pointwise`, `lem:alignment_nonneg`, `lem:lipschitz_gelu`, `lem:layer_lipschitz`, `lem:forward_lipschitz`, `lem:bounded_mean`, `lem:rademacher_bound`, `lem:gaussian_operator_norm`, `lem:representation_contraction`, `lem:reuse_mlp`, `lem:reuse_attention`, `lem:reuse_risk_envelopes`, `lem:kernel_ridge`, `lem:mlp_contractive`, `lem:attention_ablation`, `lem:trajectory_generalization`, `lem:attention_logit_stability`, `lem:preconditioned_descent`, `lem:in_context_retrieval`, `lem:transformer_generalization`, `lem:convolutional_generalization`, `lem:quantized_mlp_certificate`, `lem:pacbayes_mlp_certificate`, `lem:binomial_mlp_certificate`, `lem:kronecker_dot`, `lem:chernoff_witness`, `lem:pool_check`, `lem:rectifier`, `lem:rrr_rlct_gain`, `lem:truncation_second_order`, `lem:gaussian_trace`, `lem:truncation_good_event`, `lem:riccati_closed_form`, `lem:riccati_window`, `lem:exact_primitives`.
 - theorem (34): `thm:canonical_population`, `thm:canonical_task`, `thm:canonical_example`, `thm:canonical_sampling`, `thm:canonical_iid`, `thm:relu-mlp-piecewise-affine`, `thm:relu-mlp-pos-hom`, `thm:w11-blr-complete`, `thm:w11-modular-complete`, `thm:w11-modular-sound`, `thm:bridge-modular-addition`, `thm:w8-fixed-design`, `thm:w8-random-design`, `thm:w8-design-marginals`, `thm:w15-generator-tail`, `thm:w15-locate-group-law`, `thm:w15-group-law-chain`, `thm:packed_mlp_inference`, `thm:pool_rate_sound`, `thm:judged_rate`, `thm:rate_gap`, `thm:bayes_scale_invariant`, `thm:truncation_risk`, `thm:gd_plateau_end_to_end`, `thm:stopping_rule`, `thm:balanced_plateau`, `thm:normal_crossing_rlct`, `thm:normal_crossing_zeta`, `thm:normal_crossing_free_energy`, `thm:exact_agrees`, `thm:box_sound`, `thm:region_certificate`, `thm:sound_exact`, `thm:spec_instances`.
+
+## V. Literature
+
+Reference sets of deep-learning-theory results and open problems ([literature/](literature/)),
+each filed as fitting the frame (a region, a quantity and a modality), not fitting it (with
+what is missing), or outside the subject. The fit rate is fits / (fits + misfits).
+Machine-readable: [atlas.json](atlas.json) (`literature`).
+
+| Source | Filed | Fit | Misfit (setting, quantity, modality, primitive) | Outside | Fit rate |
+| --- | --- | --- | --- | --- | --- |
+| [COLT open problems, 2012–2026](literature/colt-open-problems.toml) | 75 | 3 | 38 (33, 2, 3, 0) | 34 | 7% |
+| [Telgarsky, Deep learning theory lecture notes (2021)](literature/telgarsky-dlt.toml) | 49 | 23 | 12 (0, 4, 0, 8) | 14 | 66% |
+| **total** | 124 | 26 | 50 (33, 6, 3, 8) | 48 | 34% |
+
+**What the misfits ask of the frame** ([literature/needs.toml](literature/needs.toml)),
+most needed first:
+
+- `adaptive-data` (setting, 17): The learner chooses what it observes: bandits, reinforcement learning, active learning, data selection from a pool, adaptive reuse of a test set. Assumptions.Extensions defines AdaptiveProtocol, but no quantity is stated over it.
+- `online-stream` (setting, 13): Data arrive one at a time and the learner is scored by its regret or its number of mistakes against a comparator, not by the population risk of one trained model. Assumptions.Extensions defines streams (StreamSampling), but no quantity is stated over them.
+- `joint-condition` (primitive, 8): A hypothesis on the training objective as a whole, combining the model, the loss and the data: smoothness, convexity, strong convexity or a Polyak–Łojasiewicz inequality of the empirical risk, or a lower bound on the least eigenvalue of the kernel at initialization. Region.satisfies can state it, but no conjunction of single-axis primitives does.
+- `training-limit` (quantity, 3): Which solution training reaches (its limit point, its direction, a cycle: implicit bias, margin maximization), not how small its error is. Two runs with the same error can differ here.
+- `landscape` (quantity, 2): A property of the training objective itself (critical points, spurious local minima, whether the infimum is attained, connectivity of minima), stated for no particular algorithm. T3 measures what an algorithm reaches.
+- `minimax-objective` (setting, 2): Training solves a saddle problem (GANs, adversarial training, two-player games, mean-field descent-ascent), not the minimization of a loss of the prediction against a label.
+- `relative-claim` (modality, 2): A claim relating two choices on the same region (one algorithm converges faster than another; one problem reduces to another), not a bound on one quantity.
+- `computation` (quantity, 1): A resource other than samples and training steps: memory, arithmetic, or the complexity of deciding a property of a network. T1–T4 measure risk and optimization error.
+- `learning-curve` (modality, 1): A claim about how a quantity varies with the sample size or the training time (monotone in n, double descent, a scaling-law exponent), not a bound at one size.
+- `multi-distribution` (setting, 1): The learner draws from several populations and is judged by the worst of them (multi-distribution, group-robust and collaborative learning). A setting has one population.
+
+**Open problems filed:** 2 open, 1 partly resolved, 2 resolved. Theorem cards: [`depth-separation-beyond-three`](theorems/depth-separation-beyond-three.md), [`sgd-last-iterate-constant-dimension`](theorems/sgd-last-iterate-constant-dimension.md), [`vc-piecewise-polynomial-depth`](theorems/vc-piecewise-polynomial-depth.md).

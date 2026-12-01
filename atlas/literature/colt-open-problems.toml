@@ -1,0 +1,588 @@
+[source]
+title = "COLT open problems, 2012–2026"
+url = "https://proceedings.mlr.press/"
+scope = """
+Every paper whose title starts with “Open Problem” in the COLT proceedings on PMLR, volumes 19
+(2011) to 336 (2026); 2011 has none. Each is filed from its abstract. `outside` means not deep
+learning theory: a classical model or problem with no neural network that is neither about the
+generic training algorithms (GD, SGD, adaptive methods) nor about learning in general.
+Problems outside the subject or not fitting the frame carry no `problem` status: their current
+status was not re-checked.
+"""
+
+[[result]]
+id = "2012-li12"
+where = "COLT 2012, PMLR 23"
+url = "https://proceedings.mlr.press/v23/li12.html"
+claim = "Regret Bounds for Thompson Sampling (Lihong Li, Olivier Chapelle)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2012-mcmahan12"
+where = "COLT 2012, PMLR 23"
+url = "https://proceedings.mlr.press/v23/mcmahan12.html"
+claim = "Better Bounds for Online Logistic Regression (H. Brendan McMahan, Matthew Streeter)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2012-ramon12"
+where = "COLT 2012, PMLR 23"
+url = "https://proceedings.mlr.press/v23/ramon12.html"
+claim = "Learning Dynamic Network Models from a Static Snapshot (Jan Ramon, Constantin Comendant)."
+outside = "identification of classical random-graph growth models; no network, no gradient training"
+
+[[result]]
+id = "2012-rudin12"
+where = "COLT 2012, PMLR 23"
+url = "https://proceedings.mlr.press/v23/rudin12.html"
+claim = "Does AdaBoost Always Cycle? (Cynthia Rudin, Robert E. Schapire, Ingrid Daubechies)."
+outside = "dynamics of AdaBoost's example weights; boosting, no network"
+
+[[result]]
+id = "2012-shamir12"
+where = "COLT 2012, PMLR 23"
+url = "https://proceedings.mlr.press/v23/shamir12.html"
+claim = "Is Averaging Needed for Strongly Convex Stochastic Gradient Descent? (Ohad Shamir)."
+quantity = "T3"
+modality = "upper"
+region = ["sgd", "strongly-convex-in-params", "lipschitz-in-params"]
+problem = "resolved"
+resolved_by = [{ url = "https://arxiv.org/abs/1812.05217", note = "Harvey, Liaw, Plan, Randhawa (COLT 2019): with the standard step sizes the last iterate pays a log T factor, so averaging (of a suffix) is needed" }, { url = "https://arxiv.org/abs/1904.12443", note = "Jain, Nagaraj, Netrapalli (COLT 2019): another step-size schedule makes the last iterate optimal without averaging" }]
+
+[[result]]
+id = "2013-Seldin13"
+where = "COLT 2013, PMLR 30"
+url = "https://proceedings.mlr.press/v30/Seldin13.html"
+claim = "Adversarial Multiarmed Bandits with Limited Advice (Yevgeny Seldin, Koby Crammer, Peter Bartlett)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2013-Koren13"
+where = "COLT 2013, PMLR 30"
+url = "https://proceedings.mlr.press/v30/Koren13.html"
+claim = "Fast Stochastic Exp-Concave Optimization (Tomer Koren)."
+outside = "stochastic exp-concave optimization of linear and logistic regression; classical, no network"
+
+[[result]]
+id = "2013-Nie13"
+where = "COLT 2013, PMLR 30"
+url = "https://proceedings.mlr.press/v30/Nie13.html"
+claim = "Lower bounds for Boosting with Hadamard Matrices (Jiazhong Nie, Manfred K. Warmuth, S.V.N. Vishwanathan, Xinhua Zhang)."
+outside = "boosting as a zero-sum game over Hadamard matrices; no network"
+
+[[result]]
+id = "2014-bandeira14"
+where = "COLT 2014, PMLR 35"
+url = "https://proceedings.mlr.press/v35/bandeira14.html"
+claim = "Tightness of maximum likelihood semidefinite relaxations (Afonso S. Bandeira, Yuehaw Khoo, Amit Singer)."
+outside = "tightness of semidefinite relaxations of maximum likelihood (Procrustes); no learned predictor"
+
+[[result]]
+id = "2014-kegl14"
+where = "COLT 2014, PMLR 35"
+url = "https://proceedings.mlr.press/v35/kegl14.html"
+claim = "A (Missing) Boosting-type Convergence Result for AdaBoost.MH with Factorized Multi-class Classifiers (Balázs Kégl)."
+outside = "boosting with factorized multi-class base classifiers; no network"
+
+[[result]]
+id = "2014-gomezrodriguez14"
+where = "COLT 2014, PMLR 35"
+url = "https://proceedings.mlr.press/v35/gomezrodriguez14.html"
+claim = "Finding Good Cascade Sampling Processes for the Network Inference Problem (Manuel Gomez-Rodriguez, Le Song, Bernhard Schoelkopf)."
+outside = "network inference from diffusion cascades; no learned predictor"
+
+[[result]]
+id = "2014-bhaskara14b"
+where = "COLT 2014, PMLR 35"
+url = "https://proceedings.mlr.press/v35/bhaskara14b.html"
+claim = "Tensor Decompositions: Algorithms up to the Uniqueness Threshold? (Aditya Bhaskara, Moses Charikar, Ankur Moitra, Aravindan Vijayaraghavan)."
+outside = "algorithms for tensor decomposition; classical, no network"
+
+[[result]]
+id = "2014-feldman14c"
+where = "COLT 2014, PMLR 35"
+url = "https://proceedings.mlr.press/v35/feldman14c.html"
+claim = "The Statistical Query Complexity of Learning Sparse Halfspaces (Vitaly Feldman)."
+outside = "attribute-efficient learning of sparse halfspaces in the statistical-query model; a classical concept class"
+
+[[result]]
+id = "2014-christiano14"
+where = "COLT 2014, PMLR 35"
+url = "https://proceedings.mlr.press/v35/christiano14.html"
+claim = "Online Local Learning (Paul Christiano)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2014-warmuth14"
+where = "COLT 2014, PMLR 35"
+url = "https://proceedings.mlr.press/v35/warmuth14.html"
+claim = "Shifting Experts on Easy Data (Manfred K. Warmuth, Wouter M. Koolen)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2014-kale14b"
+where = "COLT 2014, PMLR 35"
+url = "https://proceedings.mlr.press/v35/kale14b.html"
+claim = "Efficient Online Sparse Regression (Satyen Kale)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2015-Banerjee15"
+where = "COLT 2015, PMLR 40"
+url = "https://proceedings.mlr.press/v40/Banerjee15.html"
+claim = "Restricted Eigenvalue Condition for Heavy Tailed Designs (Arindam Banerjee, Sheng Chen, Vidyashankar Sivakumar)."
+outside = "restricted eigenvalue condition of heavy-tailed random designs (Lasso); classical high-dimensional regression"
+
+[[result]]
+id = "2015-Choromanska15"
+where = "COLT 2015, PMLR 40"
+url = "https://proceedings.mlr.press/v40/Choromanska15.html"
+claim = "The landscape of the loss surfaces of multilayer networks (Anna Choromanska, Yann LeCun, Gérard Ben Arous)."
+misfit = "quantity"
+need = "landscape"
+
+[[result]]
+id = "2015-Guzman15"
+where = "COLT 2015, PMLR 40"
+url = "https://proceedings.mlr.press/v40/Guzman15.html"
+claim = "The Oracle Complexity of Smooth Convex Optimization in Nonstandard Settings (Cristóbal Guzmán)."
+outside = "oracle complexity of convex optimization in ℓp/ℓq geometries; convex, no network"
+
+[[result]]
+id = "2015-Koolen15b"
+where = "COLT 2015, PMLR 40"
+url = "https://proceedings.mlr.press/v40/Koolen15b.html"
+claim = "Online Sabotaged Shortest Path (Wouter M. Koolen, Manfred K. Warmuth, Dmitri Adamskiy)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2015-Kun15"
+where = "COLT 2015, PMLR 40"
+url = "https://proceedings.mlr.press/v40/Kun15.html"
+claim = "Learning Quantum Circuits with Queries (Jeremy Kun, Lev Reyzin)."
+outside = "learning quantum circuits from value-injection queries"
+
+[[result]]
+id = "2015-Simon15b"
+where = "COLT 2015, PMLR 40"
+url = "https://proceedings.mlr.press/v40/Simon15b.html"
+claim = "Recursive Teaching Dimension Versus VC Dimension (Hans U. Simon, Sandra Zilles)."
+outside = "teaching dimension versus VC dimension: combinatorics of concept classes"
+
+[[result]]
+id = "2016-azizzadenesheli16b"
+where = "COLT 2016, PMLR 49"
+url = "https://proceedings.mlr.press/v49/azizzadenesheli16b.html"
+claim = "Approximate Planning of POMDPs in the class of Memoryless Policies (Kamyar Azizzadenesheli, Alessandro Lazaric, Animashree Anandkumar)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2016-chen16b"
+where = "COLT 2016, PMLR 49"
+url = "https://proceedings.mlr.press/v49/chen16b.html"
+claim = "Best Arm Identification: Almost Instance-Wise Optimality and the Gap Entropy Conjecture (Lijie Chen, Jian Li)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2016-feragen16"
+where = "COLT 2016, PMLR 49"
+url = "https://proceedings.mlr.press/v49/feragen16.html"
+claim = "Kernel methods on manifolds and metric spaces. What is the probability of a positive definite geodesic exponential kernel? (Aasa Feragen, Søren Hauberg)."
+outside = "positive definiteness of geodesic exponential kernels on metric spaces"
+
+[[result]]
+id = "2016-freund16"
+where = "COLT 2016, PMLR 49"
+url = "https://proceedings.mlr.press/v49/freund16.html"
+claim = "Second order regret bounds based on scaling time (Yoav Freund)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2016-frongillo16"
+where = "COLT 2016, PMLR 49"
+url = "https://proceedings.mlr.press/v49/frongillo16.html"
+claim = "Property Elicitation and Elicitation Complexity (Rafael Frongillo, Ian Kash, Stephen Becker)."
+outside = "which statistics a loss elicits: a property of losses, no learning problem"
+
+[[result]]
+id = "2016-orabona16"
+where = "COLT 2016, PMLR 49"
+url = "https://proceedings.mlr.press/v49/orabona16.html"
+claim = "Parameter-Free and Scale-Free Online Algorithms (Francesco Orabona, Dávid Pál)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2017-agarwal17a"
+where = "COLT 2017, PMLR 65"
+url = "https://proceedings.mlr.press/v65/agarwal17a.html"
+claim = "First-Order Regret Bounds for Contextual Bandits (Alekh Agarwal, Akshay Krishnamurthy, John Langford, Haipeng Luo, Schapire Robert E.)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2017-fish17a"
+where = "COLT 2017, PMLR 65"
+url = "https://proceedings.mlr.press/v65/fish17a.html"
+claim = "Meeting Times for Learning Random Automata (Benjamin Fish, Lev Reyzin)."
+outside = "learning random DFAs under the uniform distribution; a classical concept class"
+
+[[result]]
+id = "2018-jiang18a"
+where = "COLT 2018, PMLR 75"
+url = "https://proceedings.mlr.press/v75/jiang18a.html"
+claim = "The Dependence of Sample Complexity Lower Bounds on Planning Horizon (Nan Jiang, Alekh Agarwal)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2018-hazan18a"
+where = "COLT 2018, PMLR 75"
+url = "https://proceedings.mlr.press/v75/hazan18a.html"
+claim = "Improper learning of mixtures of Gaussians (Elad Hazan, Livni Roi)."
+outside = "efficient improper learning of Gaussian mixtures; classical unsupervised learning"
+
+[[result]]
+id = "2019-daniely19a"
+where = "COLT 2019, PMLR 99"
+url = "https://proceedings.mlr.press/v99/daniely19a.html"
+claim = "Is Margin Sufficient for Non-Interactive Private Distributed Learning? (Amit Daniely, Vitaly Feldman)."
+outside = "non-interactive locally private learning of Boolean classes with margin; classical"
+
+[[result]]
+id = "2019-feldman19b"
+where = "COLT 2019, PMLR 99"
+url = "https://proceedings.mlr.press/v99/feldman19b.html"
+claim = "How fast can a multiclass test set be overfit? (Vitaly Feldman, Roy Frostig, Moritz Hardt)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2019-ge19b"
+where = "COLT 2019, PMLR 99"
+url = "https://proceedings.mlr.press/v99/ge19b.html"
+claim = "Do Good Algorithms Necessarily Query Bad Points? (Rong Ge, Prateek Jain, Sham M. Kakade, Rahul Kidambi, Dheeraj M. Nagaraj, Praneeth Netrapalli)."
+outside = "whether optimal stochastic convex optimization must query suboptimal points; convex, no network"
+
+[[result]]
+id = "2019-perotto19a"
+where = "COLT 2019, PMLR 99"
+url = "https://proceedings.mlr.press/v99/perotto19a.html"
+claim = "Risk of Ruin in Multiarmed Bandits (Filipo S. Perotto, Mathieu Bourgais, Bruno C. Silva, Laurent Vercouter)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2019-viering19a"
+where = "COLT 2019, PMLR 99"
+url = "https://proceedings.mlr.press/v99/viering19a.html"
+claim = "Monotonicity of Learning (Tom Viering, Alexander Mey, Marco Loog)."
+misfit = "modality"
+need = "learning-curve"
+
+[[result]]
+id = "2019-woodworth19a"
+where = "COLT 2019, PMLR 99"
+url = "https://proceedings.mlr.press/v99/woodworth19a.html"
+claim = "The Oracle Complexity of Convex Optimization with Limited Memory (Blake Woodworth, Nathan Srebro)."
+outside = "memory-limited first-order convex optimization; convex, no network"
+
+[[result]]
+id = "2020-foster20a"
+where = "COLT 2020, PMLR 125"
+url = "https://proceedings.mlr.press/v125/foster20a.html"
+claim = "Model Selection for Contextual Bandits (Dylan J. Foster, Akshay Krishnamurthy, Haipeng Luo)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2020-koren20a"
+where = "COLT 2020, PMLR 125"
+url = "https://proceedings.mlr.press/v125/koren20a.html"
+claim = "Tight Convergence of SGD in Constant Dimension (Tomer Koren, Shahar Segal)."
+quantity = "T3"
+modality = "upper"
+region = ["sgd", "convex-in-params", "lipschitz-in-params", "param-dim-le"]
+card = "sgd-last-iterate-constant-dimension"
+problem = "partial"
+resolved_by = [{ url = "https://arxiv.org/abs/2106.14588", note = "Liu and Lu (2021): Ω(log d/√T) lower bounds for d ≤ T and more evidence for Θ(1/√T) in one dimension; the constant-dimension upper bound is still open" }]
+
+[[result]]
+id = "2020-luo20a"
+where = "COLT 2020, PMLR 125"
+url = "https://proceedings.mlr.press/v125/luo20a.html"
+claim = "Average-Case Hardness of Hypergraphic Planted Clique Detection (Yuetian Luo, Anru R Zhang)."
+outside = "average-case hardness of hypergraphic planted clique; no learned predictor"
+
+[[result]]
+id = "2020-steinke20b"
+where = "COLT 2020, PMLR 125"
+url = "https://proceedings.mlr.press/v125/steinke20b.html"
+claim = "Information Complexity of VC Learning (Thomas Steinke, Lydia Zakynthinou)."
+outside = "information complexity of learners for VC classes; classical learnability"
+
+[[result]]
+id = "2020-van-erven20a"
+where = "COLT 2020, PMLR 125"
+url = "https://proceedings.mlr.press/v125/van-erven20a.html"
+claim = "Fast and Optimal Online Portfolio Selection (Tim Van Erven, Dirk Van der Hoeven, Wojciech Kotłowski, Wouter M. Koolen)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2021-open-problem-agarwal21b"
+where = "COLT 2021, PMLR 134"
+url = "https://proceedings.mlr.press/v134/open-problem-agarwal21b.html"
+claim = "Are all VC-classes CPAC learnable? (Sushant Agarwal, Nivasini Ananthakrishnan, Shai Ben-David, Tosca Lechner, Ruth Urner)."
+outside = "computable PAC learnability of VC classes; classical learnability"
+
+[[result]]
+id = "2021-open-problem-hanneke21b"
+where = "COLT 2021, PMLR 134"
+url = "https://proceedings.mlr.press/v134/open-problem-hanneke21b.html"
+claim = "Is There an Online Learning Algorithm That Learns Whenever Online Learning Is Possible? (Steve Hanneke)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2021-open-problem-vakili21a"
+where = "COLT 2021, PMLR 134"
+url = "https://proceedings.mlr.press/v134/open-problem-vakili21a.html"
+claim = "Tight Online Confidence Intervals for RKHS Elements (Sattar Vakili, Jonathan Scarlett, Tara Javidi)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2021-open-problem-yun21a"
+where = "COLT 2021, PMLR 134"
+url = "https://proceedings.mlr.press/v134/open-problem-yun21a.html"
+claim = "Can Single-Shuffle SGD be Better than Reshuffling SGD and GD? (Chulhee Yun, Suvrit Sra, Ali Jadbabaie)."
+misfit = "modality"
+need = "relative-claim"
+
+[[result]]
+id = "2022-open-problem-blanc22a"
+where = "COLT 2022, PMLR 178"
+url = "https://proceedings.mlr.press/v178/open-problem-blanc22a.html"
+claim = "Properly learning decision trees in polynomial time? (Guy Blanc, Jane Lange, Mingda Qiao, Li-Yang Tan)."
+outside = "polynomial-time proper learning of decision trees; a classical concept class"
+
+[[result]]
+id = "2022-open-problem-vakili22a"
+where = "COLT 2022, PMLR 178"
+url = "https://proceedings.mlr.press/v178/open-problem-vakili22a.html"
+claim = "Regret Bounds for Noise-Free Kernel-Based Bandits (Sattar Vakili)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2022-open-problem-fountoulakis22a"
+where = "COLT 2022, PMLR 178"
+url = "https://proceedings.mlr.press/v178/open-problem-fountoulakis22a.html"
+claim = "Running time complexity of accelerated $\\ell_1$-regularized PageRank (Kimon Fountoulakis, Shenghao Yang)."
+outside = "running time of ℓ1-regularized PageRank; no learning problem"
+
+[[result]]
+id = "2022-open-problem-sanyal22a"
+where = "COLT 2022, PMLR 178"
+url = "https://proceedings.mlr.press/v178/open-problem-sanyal22a.html"
+claim = "Do you pay for Privacy in Online learning? (Amartya Sanyal, Giorgia Ramponi)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2022-open-problem-bassily22a"
+where = "COLT 2022, PMLR 178"
+url = "https://proceedings.mlr.press/v178/open-problem-bassily22a.html"
+claim = "Better Differentially Private Learning Algorithms with Margin Guarantees (Raef Bassily, Mehryar Mohri, Ananda Theertha Suresh)."
+outside = "differentially private learning with margin guarantees, mainly for linear and kernel classifiers"
+
+[[result]]
+id = "2022-open-problem-marinov22a"
+where = "COLT 2022, PMLR 178"
+url = "https://proceedings.mlr.press/v178/open-problem-marinov22a.html"
+claim = "Finite-Time Instance Dependent Optimality for Stochastic Online Learning with Feedback Graphs (Teodor Vanislavov Marinov, Mehryar Mohri, Julian Zimmert)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2022-open-problem-qin22a"
+where = "COLT 2022, PMLR 178"
+url = "https://proceedings.mlr.press/v178/open-problem-qin22a.html"
+claim = "Optimal Best Arm Identification with Fixed-Budget (Chao Qin)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2023-cohen23b"
+where = "COLT 2023, PMLR 195"
+url = "https://proceedings.mlr.press/v195/cohen23b.html"
+claim = "log(n) factor in \"Local Glivenko-Cantelli\" (Doron Cohen, Aryeh Kontorovich)."
+outside = "a log factor in local Glivenko–Cantelli bounds; empirical processes"
+
+[[result]]
+id = "2023-warmuth23a"
+where = "COLT 2023, PMLR 195"
+url = "https://proceedings.mlr.press/v195/warmuth23a.html"
+claim = "Learning sparse linear concepts by priming the features (Manfred K. Warmuth, Ehsan Amid)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2023-awasthi23a"
+where = "COLT 2023, PMLR 195"
+url = "https://proceedings.mlr.press/v195/awasthi23a.html"
+claim = "The Sample Complexity of Multi-Distribution Learning for VC Classes (Pranjal Awasthi, Nika Haghtalab, Eric Zhao)."
+misfit = "setting"
+need = "multi-distribution"
+
+[[result]]
+id = "2023-criscitiello23b"
+where = "COLT 2023, PMLR 195"
+url = "https://proceedings.mlr.press/v195/criscitiello23b.html"
+claim = "Polynomial linearly-convergent method for g-convex optimization? (Christopher Criscitiello, David Martínez-Rubio, Nicolas Boumal)."
+outside = "geodesically convex optimization on Riemannian manifolds; no network"
+
+[[result]]
+id = "2023-chae23a"
+where = "COLT 2023, PMLR 195"
+url = "https://proceedings.mlr.press/v195/chae23a.html"
+claim = "Is There a First-Order Method that Only Converges to Local Minimax Optima? (Jiseok Chae, Kyuwon Kim, Donghwan Kim)."
+misfit = "setting"
+need = "minimax-objective"
+
+[[result]]
+id = "2024-asilis24b"
+where = "COLT 2024, PMLR 247"
+url = "https://proceedings.mlr.press/v247/asilis24b.html"
+claim = "Can Local Regularization Learn All Multiclass Problems? (Julian Asilis, Siddartha Devic, Shaddin Dughmi, Vatsal Sharan, Shang-Hua Teng)."
+outside = "local regularization for multiclass learnability; classical learnability"
+
+[[result]]
+id = "2024-azize24a"
+where = "COLT 2024, PMLR 247"
+url = "https://proceedings.mlr.press/v247/azize24a.html"
+claim = "What is the Complexity of Joint Differential Privacy in Linear Contextual Bandits? (Achraf Azize, Debabrota Basu)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2024-canonne24a"
+where = "COLT 2024, PMLR 247"
+url = "https://proceedings.mlr.press/v247/canonne24a.html"
+claim = "Tight Characterization of Instance-Optimal Identity Testing (Clément Canonne)."
+outside = "instance-optimal identity testing of discrete distributions; no learned predictor"
+
+[[result]]
+id = "2024-chen24e"
+where = "COLT 2024, PMLR 247"
+url = "https://proceedings.mlr.press/v247/chen24e.html"
+claim = "Black-Box Reductions and Adaptive Gradient Methods for Nonconvex Optimization (Xinyi Chen, Elad Hazan)."
+misfit = "modality"
+need = "relative-claim"
+
+[[result]]
+id = "2024-hanneke24c"
+where = "COLT 2024, PMLR 247"
+url = "https://proceedings.mlr.press/v247/hanneke24c.html"
+claim = "Direct Sums in Learning Theory (Steve Hanneke, Shay Moran, Waknine Tom)."
+outside = "direct sums of learning tasks; classical learnability"
+
+[[result]]
+id = "2024-hu24a"
+where = "COLT 2024, PMLR 247"
+url = "https://proceedings.mlr.press/v247/hu24a.html"
+claim = "Optimal Rates for Stochastic Decision-Theoretic Online Learning Under Differentially Privacy (Bingshan Hu, Nishant A. Mehta)."
+misfit = "setting"
+need = "online-stream"
+
+[[result]]
+id = "2024-kornowski24a"
+where = "COLT 2024, PMLR 247"
+url = "https://proceedings.mlr.press/v247/kornowski24a.html"
+claim = "Anytime Convergence Rate of Gradient Descent (Guy Kornowski, Ohad Shamir)."
+quantity = "T3"
+modality = "upper"
+region = ["gradient-descent", "convex-in-params", "smooth-in-params"]
+problem = "resolved"
+resolved_by = [{ url = "https://arxiv.org/abs/2411.17668", note = "Zhang, Lee, Du, Chen, Anytime acceleration of gradient descent: a fixed schedule gives O(T^-1.119) at every stopping time" }]
+
+[[result]]
+id = "2024-vakili24a"
+where = "COLT 2024, PMLR 247"
+url = "https://proceedings.mlr.press/v247/vakili24a.html"
+claim = "Order Optimal Regret Bounds for Kernel-Based Reinforcement Learning (Sattar Vakili)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2024-wang24c"
+where = "COLT 2024, PMLR 247"
+url = "https://proceedings.mlr.press/v247/wang24c.html"
+claim = "Convergence of single-timescale mean-field Langevin descent-ascent for two-player zero-sum games (Guillaume Wang, Lénaïc Chizat)."
+misfit = "setting"
+need = "minimax-objective"
+
+[[result]]
+id = "2025-froese25b"
+where = "COLT 2025, PMLR 291"
+url = "https://proceedings.mlr.press/v291/froese25b.html"
+claim = "Fixed-Parameter Tractability of Zonotope Problems (Vincent Froese, Moritz Grillo, Christoph Hertrich, Martin Skutella)."
+misfit = "quantity"
+need = "computation"
+
+[[result]]
+id = "2025-gu25b"
+where = "COLT 2025, PMLR 291"
+url = "https://proceedings.mlr.press/v291/gu25b.html"
+claim = "Structure-Agnostic Minimax Risk for Partial Linear Model (Yihong Gu)."
+outside = "structure-agnostic minimax risk in the partial linear model; semiparametric statistics"
+
+[[result]]
+id = "2025-hanneke25e"
+where = "COLT 2025, PMLR 291"
+url = "https://proceedings.mlr.press/v291/hanneke25e.html"
+claim = "Data Selection for Regression Tasks (Steve Hanneke, Shay Moran, Alexander Shlimovich, Amir Yehudayoff)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2025-maiti25b"
+where = "COLT 2025, PMLR 291"
+url = "https://proceedings.mlr.press/v291/maiti25b.html"
+claim = "Optimal Instance-Dependent Sample Complexity for finding Nash Equilibrium in Two Player Zero-Sum Matrix games (Arnab Maiti)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2025-genalti25a"
+where = "COLT 2025, PMLR 291"
+url = "https://proceedings.mlr.press/v291/genalti25a.html"
+claim = "Regret Minimization in Heavy-Tailed Bandits with Unknown Distributional Parameters (Gianmarco Genalti, Alberto Maria Metelli)."
+misfit = "setting"
+need = "adaptive-data"
+
+[[result]]
+id = "2026-arvanitakis26a"
+where = "COLT 2026, PMLR 336"
+url = "https://proceedings.mlr.press/v336/arvanitakis26a.html"
+claim = "How much overparametrization is needed for ALS in tensor decomposition? (Dionysis Arvanitakis, Vaidehi Srinivas, Aravindan Vijayaraghavan)."
+outside = "tensor decomposition by alternating least squares (a proxy for feature learning, with no network)"
+
+[[result]]
+id = "2026-lau26a"
+where = "COLT 2026, PMLR 336"
+url = "https://proceedings.mlr.press/v336/lau26a.html"
+claim = "Is Interaction Necessary for Order-Optimal 1-bit Mean Estimation? (Ivan Lau, Jonathan Scarlett)."
+outside = "one-bit mean estimation with non-adaptive quantizers; no learned predictor"
+

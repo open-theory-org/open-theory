@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T11:57:47.852031+00:00",
+  "generatedAt": "2026-12-01T14:25:58.021940+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 597,
+  "nodesCount": 605,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -3266,6 +3266,30 @@
         "role": "primitive",
         "status": "defined",
         "card": "atlas/assumptions/task/analytic.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:task:barron",
+      "kind": "definition",
+      "title": "Barron class",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:task"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "task",
+        "family": "regularity",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/task/barron.md"
       },
       "regionDependencies": []
     },
@@ -13394,6 +13418,78 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:architecture:finite-vc",
+      "kind": "definition",
+      "title": "Finite VC dimension",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "capacity",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/architecture/finite-vc.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:norm-bounded",
+      "kind": "definition",
+      "title": "Weights bounded in norm",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "capacity",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/architecture/norm-bounded.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:param-dim-le",
+      "kind": "definition",
+      "title": "Parameter dimension at most D",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "capacity",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/architecture/param-dim-le.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:architecture:realizes",
       "kind": "definition",
       "title": "Realizable",
@@ -13749,6 +13845,30 @@
         "status": "defined",
         "card": "atlas/assumptions/architecture/cnn.md",
         "specializes": "architecture-exactly"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:deep-linear",
+      "kind": "definition",
+      "title": "Deep linear network",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "family",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/architecture/deep-linear.md"
       },
       "regionDependencies": []
     },
@@ -14769,6 +14889,30 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:architecture:convex-in-params",
+      "kind": "definition",
+      "title": "Convex in the parameters",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "regularity",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/architecture/convex-in-params.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:architecture:input-lipschitz",
       "kind": "definition",
       "title": "Lipschitz in the input",
@@ -14869,6 +15013,54 @@
         "role": "primitive",
         "status": "defined",
         "card": "atlas/assumptions/architecture/positively-homogeneous.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:smooth-in-params",
+      "kind": "definition",
+      "title": "Smooth in the parameters",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "regularity",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/architecture/smooth-in-params.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:strongly-convex-in-params",
+      "kind": "definition",
+      "title": "Strongly convex in the parameters",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "regularity",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/architecture/strongly-convex-in-params.md"
       },
       "regionDependencies": []
     },
