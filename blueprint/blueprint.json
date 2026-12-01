@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T14:34:34.418014+00:00",
+  "generatedAt": "2026-12-01T14:35:35.652888+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 624,
+  "nodesCount": 627,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -13310,6 +13310,33 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:sampling:stream-prefix",
+      "kind": "definition",
+      "title": "The first n examples of a stream",
+      "leanName": "OpenTheory.Assumptions.Stream.firstK",
+      "leanNames": [
+        "OpenTheory.Assumptions.Stream.firstK"
+      ],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:sampling",
+        "lem:logic_stream_iid"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "stream",
+        "role": "primitive",
+        "status": "informal",
+        "card": "atlas/assumptions/sampling/stream-prefix.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:sampling:exchangeable",
       "kind": "definition",
       "title": "Exchangeable",
@@ -13666,6 +13693,34 @@
           "atlas:sampling:iid"
         ],
         "to": "atlas:sampling:identical-steps"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:sampling:iid:stream-prefix",
+      "kind": "lemma",
+      "title": "iid $\\Rightarrow$ stream-prefix",
+      "leanName": "OpenTheory.Assumptions.Stream.prefix_iid_eq",
+      "leanNames": [
+        "OpenTheory.Assumptions.Stream.prefix_iid_eq"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:iid",
+        "atlas:sampling:stream-prefix"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:iid"
+        ],
+        "to": "atlas:sampling:stream-prefix"
       },
       "regionDependencies": []
     },
@@ -17593,6 +17648,37 @@
           "architecture",
           "objective",
           "sampling"
+        ]
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:joint:protocol-prefix",
+      "kind": "definition",
+      "title": "The first n examples of an adaptive protocol",
+      "leanName": "OpenTheory.Assumptions.AdaptiveProtocol.exampleStream",
+      "leanNames": [
+        "OpenTheory.Assumptions.AdaptiveProtocol.exampleStream"
+      ],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:joint",
+        "lem:logic_adaptive_nonadaptive"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "joint",
+        "family": "protocol",
+        "role": "primitive",
+        "status": "informal",
+        "card": "atlas/assumptions/joint/protocol-prefix.md",
+        "spans": [
+          "sampling",
+          "algorithm"
         ]
       },
       "regionDependencies": []

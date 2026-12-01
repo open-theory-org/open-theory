@@ -3997,7 +3997,7 @@ In Lean.
 \begin{definition}[Sampling axis]\label{atlas:axis:sampling}
 % atlas: {"space": "assumption", "axis": "sampling", "role": "axis"}
 \uses{def:space_setting, cor:canonical_sampling_noise}
-The sampling axis of a setting. Families: chain, corrupted, dependent, finite, independent, symmetric.
+The sampling axis of a setting. Families: chain, corrupted, dependent, finite, independent, stream, symmetric.
 \end{definition}
 
 \begin{definition}[Identical steps]\label{atlas:sampling:identical-steps}
@@ -4156,6 +4156,16 @@ Example \texttt{i} from its own law: stratified or heterogeneous data. Reuses: M
 Example \texttt{i} is drawn from the example law conditioned on its stratum \texttt{A (stratum i)} (Mathlib \texttt{$\mu$[|s]}), independently of the others: a fixed number of draws per stratum. Reuses: Mathlib: ProbabilityTheory.cond, Measure.pi.
 \end{definition}
 
+\begin{definition}[The first n examples of a stream]\label{atlas:sampling:stream-prefix}
+% atlas: {"space": "assumption", "axis": "sampling", "family": "stream", "role": "primitive", "status": "informal", "card": "atlas/assumptions/sampling/stream-prefix.md"}
+\lean{OpenTheory.Assumptions.Stream.firstK}
+\uses{atlas:axis:sampling, lem:logic_stream_iid}
+The dataset is the \texttt{n}-prefix \texttt{firstK n S} of a stream sampling law \texttt{S} on \texttt{(X $\times$ Y)\^{}$\mathbb{N}$}
+(\texttt{StreamSampling}, built by Ionescu-Tulcea from step kernels): online and streaming data seen at a
+fixed sample size. IID sampling is the prefix of the IID stream (\texttt{prefix\_iid\_eq}). Quantities over
+the whole stream (regret, \texttt{n $\to$ $\infty$}) are outside the fixed-size setting. Reuses: Mathlib: Kernel.traj (Ionescu-Tulcea).
+\end{definition}
+
 \begin{definition}[Exchangeable]\label{atlas:sampling:exchangeable}
 % atlas: {"space": "assumption", "axis": "sampling", "family": "symmetric", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/exchangeable.md"}
 \lean{OpenTheory.Assumptions.Sampling.Exchangeable}
@@ -4298,6 +4308,18 @@ In Lean.
 \leanok
 \uses{atlas:sampling:iid, atlas:sampling:identical-steps}
 A setting satisfying iid satisfies identical-steps.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[iid $\Rightarrow$ stream-prefix]\label{atlas:implies:sampling:iid:stream-prefix}
+% atlas: {"space": "assumption", "axis": "sampling", "role": "relation", "from": ["atlas:sampling:iid"], "to": "atlas:sampling:stream-prefix"}
+\lean{OpenTheory.Assumptions.Stream.prefix_iid_eq}
+\leanok
+\uses{atlas:sampling:iid, atlas:sampling:stream-prefix}
+A setting satisfying iid satisfies stream-prefix.
 \end{lemma}
 \begin{proof}
 \leanok
@@ -5491,7 +5513,7 @@ In Lean.
 \begin{definition}[Joint axis]\label{atlas:axis:joint}
 % atlas: {"space": "assumption", "axis": "joint", "role": "axis"}
 \uses{def:space_setting}
-Joint conditions: hypotheses on several axes at once, regions given by \texttt{Region.satisfies}. Families: landscape, singular.
+Joint conditions: hypotheses on several axes at once, regions given by \texttt{Region.satisfies}. Families: landscape, protocol, singular.
 \end{definition}
 
 \begin{definition}[Convex empirical risk]\label{atlas:joint:convex-risk}
@@ -5534,6 +5556,16 @@ The empirical risk \texttt{$\theta$ $\mapsto$ R\_n($\theta$)} is differentiable 
 \notready
 \uses{atlas:axis:joint}
 The empirical risk is \texttt{$\lambda$}-strongly convex in \texttt{$\theta$}, as for ridge regression with a full-rank design.
+\end{definition}
+
+\begin{definition}[The first n examples of an adaptive protocol]\label{atlas:joint:protocol-prefix}
+% atlas: {"space": "assumption", "axis": "joint", "family": "protocol", "role": "primitive", "status": "informal", "card": "atlas/assumptions/joint/protocol-prefix.md", "spans": ["sampling", "algorithm"]}
+\lean{OpenTheory.Assumptions.AdaptiveProtocol.exampleStream}
+\uses{atlas:axis:joint, lem:logic_adaptive_nonadaptive}
+The dataset is the \texttt{n}-prefix of the example stream of an adaptive protocol
+(\texttt{AdaptiveProtocol.exampleStream}): each example is drawn from a kernel of the learner's state, as
+in active learning, bandits and reinforcement learning, so the data law depends on the algorithm.
+A protocol that ignores the learner state is an ordinary stream (\texttt{exampleStream\_eq\_ofKernels}). Reuses: Mathlib: Kernel.traj (Ionescu-Tulcea).
 \end{definition}
 
 \begin{definition}[Normal-crossing population loss]\label{atlas:joint:normal-crossing-loss}

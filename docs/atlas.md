@@ -83,7 +83,11 @@ quantity is stated over them yet): streams for online learning (`StreamSampling`
 `Kernel.traj`), random sample sizes (`RandomSizeSampling`, including stopping a stream at a stopping
 time), and learner-dependent data for active learning, bandits and RL (`AdaptiveProtocol`: the next
 example depends on the learner state; a protocol that ignores the state is an ordinary stream,
-`exampleStream_eq_ofKernels`). Out of scope: spaces that are not standard Borel.
+`exampleStream_eq_ofKernels`). At a fixed sample size they enter the frame as primitives: the first
+`n` examples of a stream (`stream-prefix`; IID is the prefix of the IID stream) and of an adaptive
+protocol (`protocol-prefix`, a joint condition on sampling and algorithm), as `stationary`,
+`markov-chain` and `adaptive` already are. Quantities over the whole stream (regret, random sample
+sizes, `n → ∞`) wait for a scope extension. Out of scope: spaces that are not standard Borel.
 
 **Joint conditions.** Some hypotheses span several axes at once: the empirical risk is smooth,
 convex or Polyak–Łojasiewicz in `θ` (model, loss and data together), the tangent kernel at
