@@ -143,6 +143,10 @@ description = "A predictor reports confidences and independent labeled examples 
 id = "dataset-stability"
 description = "A training procedure can be coupled across neighboring datasets under the same optimizer configuration."
 
+[[capability]]
+id = "sample-scale"
+description = "One can compare learning with a width or model class indexed by the number of observed samples."
+
 [[profile]]
 id = "linear-plateau"
 title = "Deep linear matrix regression"
@@ -157,7 +161,7 @@ title = "Finite-width nonlinear MLPs"
 description = "Nonlinear feedforward networks for supervised regression or classification, with both training and fixed-artifact questions."
 example = "A finite two-layer ReLU classifier on independently sampled bounded vectors with an independent test sample."
 assumptions = ["supervised-target", "bounded-inputs", "iid-dataset", "feedforward-family", "standard-coordinates", "independent-init", "gradient-updates", "supervised-objective", "prediction-risk", "input-perturbation", "finite-training"]
-capabilities = ["expressivity", "separation", "descent", "population-risk", "hardness", "perturbations", "comparison", "holdout", "shift", "calibration", "dataset-stability"]
+capabilities = ["expressivity", "separation", "descent", "population-risk", "hardness", "perturbations", "comparison", "holdout", "shift", "calibration", "dataset-stability", "sample-scale"]
 
 [[profile]]
 id = "conv-residual"
@@ -266,3 +270,46 @@ id = "diffusion"
 title = "Ho, Jain and Abbeel, Denoising Diffusion Probabilistic Models"
 url = "https://proceedings.neurips.cc/paper_files/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html"
 scope = "The definition and parameterization of the finite Gaussian denoising model."
+
+[[literature_gap]]
+id = "adaptive-data"
+disposition = "partial"
+profiles = ["online-neural"]
+forms = ["regret", "comparison"]
+reason = "Neural policies and fixed-horizon feedback have targets. General active acquisition, adaptive holdout and all original interactive protocols still require a mapping of their own."
+
+[[literature_gap]]
+id = "online-stream"
+disposition = "partial"
+profiles = ["online-neural", "recurrent-state"]
+forms = ["regret", "horizon"]
+reason = "The map distinguishes growing sequence horizons from adaptive policy regret. Fully adversarial streams with arbitrary restart or stopping rules are outside these profiles."
+
+[[literature_gap]]
+id = "minimax-objective"
+disposition = "deferred"
+reason = "Two-player saddle training and adversarial min-max objectives need a game-valued objective and a duality or equilibrium observable. The current worst-case risk form expresses a statistical limit."
+
+[[literature_gap]]
+id = "relative-claim"
+disposition = "expressible"
+forms = ["comparison", "internal-intervention"]
+reason = "Paired claims have a shared task, metric and budget, or an intervention on a fixed model. An individual reduction still needs its exact simulation and comparison."
+
+[[literature_gap]]
+id = "computation"
+disposition = "partial"
+forms = ["compute-frontier"]
+reason = "The covered targets specify operation, memory or interaction budgets. Complexity classes for deciding neural-network properties are deferred."
+
+[[literature_gap]]
+id = "learning-curve"
+disposition = "expressible"
+forms = ["sample-scaling", "width-limit", "horizon", "compute-frontier"]
+reason = "The map can quantify over a scale, compare orders of limits and state a normalized rate. Each curve or scaling law remains a separate claim."
+
+[[literature_gap]]
+id = "multi-distribution"
+disposition = "partial"
+forms = ["shift-risk"]
+reason = "Source-to-deployment transfer has explicit two-law claims. Worst-group training across a family of populations needs its own objective and quantifier over populations."

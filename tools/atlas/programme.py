@@ -52,7 +52,7 @@ def references(row, key, known, *, required=False):
 
 def load(directory: Path, primitives, theorems, literature):
     scope = load_registry(directory, "scope.toml",
-                          {"scope", "facet", "capability", "profile", "source"})
+                          {"scope", "facet", "capability", "profile", "source", "literature_gap"})
     assumption_data = load_registry(directory, "assumptions.toml", {"assumption"})
     claim_data = load_registry(directory, "claims.toml", {"form", "target"})
     return compile_programme(scope, assumption_data, claim_data, primitives, theorems, literature)
@@ -66,6 +66,7 @@ def compile_programme(scope, assumption_data, claim_data, primitives, theorems, 
         text(definition, field)
     literature_sources = {item["id"]: item for item in literature["sources"]}
     literature_ids = references(definition, "literature", literature_sources, required=True)
+    literature_entries = [entry for entry in literature["entries"] if entry["source"] in literature_ids]
     facets = records(scope["facet"], "facet", ("title", "description", "required"))
     capabilities = records(scope["capability"], "capability", ("description",))
     profiles = records(scope["profile"], "profile",
@@ -198,12 +199,29 @@ def compile_programme(scope, assumption_data, claim_data, primitives, theorems, 
         unused = sorted((set(assumptions) - used_assumptions) | (set(sources) - used_sources))
         raise ValueError(f"unused assumptions or sources: {', '.join(unused)}")
 
+    gap_entries = defaultdict(list)
+    for entry in literature_entries:
+        if entry["outcome"] == "misfit":
+            gap_entries[entry["need"]].append(f"{entry['source']}/{entry['id']}")
+    gap_review = (
+        records(scope["literature_gap"], "literature gap", ("disposition", "reason"), ("forms", "profiles"))
+        if scope["literature_gap"] else {}
+    )
+    if gap_entries.keys() != gap_review.keys():
+        difference = sorted(gap_entries.keys() ^ gap_review.keys())
+        raise ValueError(f"literature misfit categories require one disposition each: {', '.join(difference)}")
+    for row in gap_review.values():
+        if row["disposition"] not in {"expressible", "partial", "deferred"}:
+            raise ValueError(f"{row['id']}: invalid literature gap disposition")
+        text(row, "reason")
+        references(row, "profiles", profiles)
+        references(row, "forms", forms, required=row["disposition"] != "deferred")
+
     return {"scope": definition, "facets": list(facets.values()), "capabilities": list(capabilities.values()),
             "profiles": list(profiles.values()), "sources": list(sources.values()),
             "literature": [literature_sources[key] for key in literature_ids],
-            "literature_entries": [entry for entry in literature["entries"]
-                                   if entry["source"] in literature_ids],
-            "literature_needs": literature["needs"],
+            "literature_entries": literature_entries,
+            "literature_gap_review": [{**row, "entries": gap_entries[key]} for key, row in gap_review.items()],
             "assumptions": list(assumptions.values()), "forms": list(forms.values()),
             "targets": rendered_targets, "slots": slots,
             "atlas_cards": [
@@ -303,11 +321,14 @@ def render(programme, primitives, atlas):
         misfit = sum(source["misfits"].values())
         t.append(f"- [{source['title']}](../literature/{source['id']}.toml): "
                  f"{source['fits']} fit, {misfit} misfit, {source['outside']} outside.")
-    t.extend(["", "The original audit records the following structural gaps. Its per-claim",
-              "dispositions and stable source IDs are included in [the JSON export](map.json).", ""])
-    for need in programme["literature_needs"]:
-        t.append(f"- **{need['id']}** ({need['kind']}, {len(need['results'])} reference entries). "
-                 + " ".join(need["text"].split()))
+    t.extend(["", "The following review accounts for every original misfit category in the census.",
+              "A form can be available while individual statements still need their exact regions.",
+              "The [JSON export](map.json) includes the original per-claim dispositions and IDs.", ""])
+    for gap in programme["literature_gap_review"]:
+        form_links = ", ".join(f"`{key}`" for key in gap.get("forms", []))
+        forms_note = f" Forms: {form_links}." if form_links else ""
+        t.append(f"- **{gap['id']}** ({gap['disposition']}, {len(gap['entries'])} reference entries). "
+                 f"{gap['reason']}{forms_note}")
     t.extend(["", "Additional primary-source checks cover the following explicitly selected claims.", ""])
     for source in sources.values():
         t.append(f"- [{source['title']}]({source['url']}). {source['scope']}")

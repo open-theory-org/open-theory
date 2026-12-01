@@ -24,8 +24,9 @@ bound still needs a rich hard-instance family and explicit quantification over l
 
 Coverage is relative to this version of the profiles, forms, and reference selections.
 The recorded census includes the existing Telgarsky notes and COLT open-problem audits, with
-their existing fit or misfit decisions. The additional primary-source checks have explicit
-locators. A source tagged `background` motivates a proposed statement. A source tagged
+their existing fit or misfit decisions. Each misfit category has a disposition in the new
+map and identifies any applicable profiles or claim forms. The additional primary-source
+checks have explicit locators. A source tagged `background` motivates a proposed statement. A source tagged
 `proof`, `poses`, or `counterexample` supports the corresponding status. The corpus can be
 extended by adding documented source selections and classifying their claims.
 
