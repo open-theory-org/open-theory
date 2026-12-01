@@ -4,6 +4,7 @@ level = "verified"
 mode = "verified-checker"
 kind = "statistical"
 summary = "Untrusted bisection finds the tightest bound; the kernel checks the integer tail inequality; a proved theorem turns it into a population bound."
+repository = "open-theory-org/open-theory-methods"
 implementation = ["methods/statistical/binomial_bound.py", "methods/statistical/heldout_certificate.py"]
 assumptions = ["A1-iid", "A2-heldout-independent", "A4-labels"]
 trusted = ["Lean kernel", "statement of OpenTheory.BinomialTail.testSet_bound"]

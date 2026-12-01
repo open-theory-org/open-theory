@@ -36,7 +36,7 @@ fixes = { task = ["deterministic", "group-law"], population = ["uniform"], sampl
 unknown = []                 # world axes with no known structure (real-world tasks)
 lean = ["OpenTheory.Assumptions.Instances.ModularAddition.region"]   # definitions
 facts = ["OpenTheory.Assumptions.Instances.ModularAddition.target_isAddHom"]   # proved structure
-evidence = []                # paths to experiments in research/
+evidence = []                # links to experiments in open-theory-research, or paths here
 references = [{ key = "power2022grokking", relation = "background" }]
 ```
 

@@ -9,6 +9,7 @@ requires `lake build ot_kernel`.
 """
 from __future__ import annotations
 
+import os
 import random
 import subprocess
 import sys
@@ -17,7 +18,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 KERNEL = ROOT / ".lake" / "build" / "bin" / "ot_kernel"
-sys.path.insert(0, str(ROOT / "methods" / "statistical"))
+# The untrusted producers: a checkout of open-theory-org/open-theory-methods ($OPENTHEORY_METHODS, else a
+# sibling of this repository). They read this core through $OPENTHEORY_CORE.
+METHODS = Path(os.environ.get("OPENTHEORY_METHODS") or ROOT.parent / "open-theory-methods")
+os.environ["OPENTHEORY_CORE"] = str(ROOT)
+if not (METHODS / "methods").is_dir():
+    print(f"needs a checkout of open-theory-org/open-theory-methods at {METHODS} (or set OPENTHEORY_METHODS). Not run.")
+    sys.exit(2)
+sys.path.insert(0, str(METHODS / "methods" / "statistical"))
 from binomial_bound import tightest_bound  # noqa: E402
 
 

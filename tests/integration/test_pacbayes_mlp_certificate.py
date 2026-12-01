@@ -1,11 +1,14 @@
 """Exact arithmetic regressions for the PAC-Bayes certificate generator."""
 import importlib.util
+import os
 from fractions import Fraction
 from pathlib import Path
 import math
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "methods/statistical/pacbayes_mlp_certificate.py"
+# The producer lives in open-theory-org/open-theory-methods: $OPENTHEORY_METHODS, else a sibling checkout.
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = Path(os.environ.get("OPENTHEORY_METHODS") or ROOT.parent / "open-theory-methods") / "methods/statistical/pacbayes_mlp_certificate.py"
 spec = importlib.util.spec_from_file_location("pacbayes_certificate", SCRIPT)
 certificate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(certificate)

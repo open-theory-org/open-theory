@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 # The same roots as tests/regression/check_lean_decls.py: where blueprint \lean names live.
-LEAN_ROOTS = [ROOT / "formal" / "core", ROOT / "examples"]
+LEAN_ROOTS = [ROOT / "formal" / "core", ROOT / "formal" / "certificates"]
 
 # MCP clients often start servers with a minimal PATH; add where elan puts lake.
 _FALLBACK = [str(Path.home() / ".elan" / "bin"), "/opt/homebrew/bin", "/usr/local/bin"]

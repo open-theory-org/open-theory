@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+from pathlib import Path
 
 from . import ROOT, verify
 
@@ -48,8 +50,15 @@ def run(argv: list[str]) -> int:
     args = ap.parse_args(argv)
 
     if args.cmd == "certify":
-        # Producers are untrusted and only ever loaded for `certify`, never by `verify`.
-        sys.path.append(str(ROOT / "methods" / "statistical"))
+        # Producers are untrusted, live in open-theory-org/open-theory-methods ($OPENTHEORY_METHODS, else a
+        # sibling checkout), and are only ever loaded for `certify`, never by `verify`.
+        methods = Path(os.environ.get("OPENTHEORY_METHODS") or ROOT.parent / "open-theory-methods")
+        if not (methods / "methods" / "statistical").is_dir():
+            sys.stderr.write(f"error: no checkout of open-theory-org/open-theory-methods at {methods}: clone it "
+                             "next to this repository or set OPENTHEORY_METHODS.\n")
+            return 2
+        os.environ.setdefault("OPENTHEORY_CORE", str(ROOT))
+        sys.path.append(str(methods / "methods" / "statistical"))
         if args.claim_type == "pool-rate":
             from pool_rate_certificate import main as certify_main
         else:

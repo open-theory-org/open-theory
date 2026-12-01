@@ -250,11 +250,11 @@ random queries and the IID sample, the event "the tester accepts, but the task i
 has probability at most `max(exp(−2mt²), δ)`. `sparseParity_chain_adaptive` lets the data choose
 `τ` from a grid of `K` thresholds (cost `K·exp(−2mt²) + δ`), `locate_groupLaw` certifies the exact
 modular-addition law with two sampled generator tests, and `heldout_certificate` is the
-structure-free guarantee for a real dataset (the scikit-learn 8×8 digits, `examples/certified_accuracy`):
+structure-free guarantee for a real dataset (the scikit-learn 8×8 digits, `examples/certified_accuracy` in open-theory-methods):
 an upper confidence bound on the error, valid under the explicit assumption that the held-out set
 is an IID sample from the deployment law (the split itself is drawn without replacement from a
 fixed corpus). The
-runnable demo is [examples/bridge_chain/](../examples/bridge_chain/); the conformance harness
+runnable demo is [examples/bridge_chain/](https://github.com/open-theory-org/open-theory-methods/tree/main/examples/bridge_chain) in open-theory-methods; the conformance harness
 [tests/conformance/bridge/](../tests/conformance/bridge/) runs the testers on planted structure and
 checks the local-to-global statements on small cases, exhaustively where feasible (e.g. BLR on
 all 65,536 functions `F₂⁴ → F₂`) and on planted pools otherwise (`Z₅²` additivity, Lipschitz); the

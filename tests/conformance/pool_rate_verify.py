@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Conformance for `ot verify` on `pool-rate` v0.1.
 
-Rebuilds the synthetic 100,000-item pool of examples/pool_rate (seeded), proves an honest bundle
+Rebuilds the synthetic 100,000-item pool of examples/pool_rate in open-theory-methods (seeded), proves an honest bundle
 from the recorded commitment, timestamp and drand round in fixtures/pool_rate/, derives forged
 bundles, and checks that `ot verify` accepts exactly the honest ones, each forgery for the
 expected reason, with the Lean kernel (the default, `verified` lane) and, for cases marked
@@ -24,9 +24,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OT = ROOT / "interfaces/cli/ot"
 FIX = ROOT / "tests/conformance/fixtures/pool_rate"
-PRODUCER = ROOT / "methods/statistical/pool_rate_certificate.py"
-sys.path.insert(0, str(ROOT / "examples/pool_rate"))
-sys.path.insert(0, str(ROOT / "methods/statistical"))
+# The untrusted producers: a checkout of open-theory-org/open-theory-methods ($OPENTHEORY_METHODS, else a
+# sibling of this repository). They read this core through $OPENTHEORY_CORE.
+METHODS = Path(os.environ.get("OPENTHEORY_METHODS") or ROOT.parent / "open-theory-methods")
+os.environ["OPENTHEORY_CORE"] = str(ROOT)
+if not (METHODS / "methods").is_dir():
+    print(f"needs a checkout of open-theory-org/open-theory-methods at {METHODS} (or set OPENTHEORY_METHODS). Not run.")
+    sys.exit(2)
+PRODUCER = METHODS / "methods/statistical/pool_rate_certificate.py"
+sys.path.insert(0, str(METHODS / "examples/pool_rate"))
+sys.path.insert(0, str(METHODS / "methods/statistical"))
 
 
 def sha(path):

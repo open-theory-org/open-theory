@@ -39,6 +39,6 @@ It is built only through `Claim.of_tail`, which uses `testSet_bound` and the int
 
 **Level.** verified. The kernel recomputes `k` and checks the inequality.
 
-**Reference instance.** [`examples/certified_accuracy/`](../../examples/certified_accuracy/).
+**Reference instance.** [`examples/certified_accuracy/`](https://github.com/open-theory-org/open-theory-methods/tree/main/examples/certified_accuracy) in open-theory-methods.
 
 **Does not cover.** Distribution shift, other models, or the binding of the Lean function to a deployed system (A3).

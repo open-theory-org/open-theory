@@ -19,7 +19,7 @@ structure on those axes. The exact one is the held-out (test-set) binomial certi
 `heldout_clopperPearson` is uniform in the observed error count (`BinomialTail.clopperPearson`).
 
 **The IID assumption is not established by a split.** The kernel-checked certificate
-`examples/certified_accuracy` (`DemoCert.certificate`, scikit-learn 8×8 digits) applies the first
+of `examples/certified_accuracy` in open-theory-methods (`DemoCert.certificate`, scikit-learn 8×8 digits) applies the first
 form, with the error count recomputed by the kernel. Its 397 held-out rows come from a seeded
 permutation of a fixed corpus of 1797 images, drawn without replacement. Its bound (6.06% at
 95%) is therefore an upper confidence bound on the risk under an explicit **IID superpopulation

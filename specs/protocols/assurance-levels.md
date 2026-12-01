@@ -1,6 +1,7 @@
 # Assurance levels (v0.1)
 
-Every method in `methods/` and every guarantee in `catalog/` carries exactly one level.
+Every method (its producer lives in open-theory-methods or open-theory-research) and every guarantee in
+`catalog/` carries exactly one level.
 CI enforces the requirements below with `tests/regression/check_catalog.py` and the axiom audit.
 
 | Level | Meaning | What you trust |
@@ -49,7 +50,7 @@ All six are required.
 
 - Anything else: probes, evals, research code, heuristics.
 - Output must carry the label `experimental`. It is never the only basis for a certificate.
-- Everything under `research/` is experimental by definition.
+- Everything in the research repository, `open-theory-research`, is experimental by definition.
 
 ## Composition
 

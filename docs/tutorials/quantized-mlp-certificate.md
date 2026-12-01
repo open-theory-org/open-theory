@@ -128,7 +128,7 @@ derivative identity `d/dp F_{n,p}(k) = -n b_{n-1,k}(p)`
   and `F_{n,p}(k) ≤ δ` (`mem_clopperPearson_event`). This closes the gap that
   the threshold 16 was read off the held-out rows.
 
-`examples/certified_accuracy/lean/CertifiedDigits/BinomialMLPDigits.lean` applies both to the saved
+`formal/certificates/CertifiedDigits/BinomialMLPDigits.lean` applies both to the saved
 network and rows of the second certificate, with `δ = 1/20` and
 `p = 303/5000`. `F_{397,p}(16) = N / 5000³⁹⁷` for a natural number `N`, and
 `20 N ≤ 5000³⁹⁷` is checked by kernel reduction with linear-time binomial
@@ -169,19 +169,22 @@ The file is hand-written and imports the generated
   the generic `dirac_certificate`, and rational inversion of `Φ_t`.
 - `formal/core/Foundations/Probability/BinomialTail.lean`: the exact binomial law of the
   error count, the test-set bound and Clopper–Pearson.
-- `examples/certified_accuracy/lean/CertifiedDigits/QuantizedMLPDigits.lean`,
-  `examples/certified_accuracy/lean/CertifiedDigits/PACBayesMLPDigits.lean`: generated files with the
+- `formal/certificates/CertifiedDigits/QuantizedMLPDigits.lean`,
+  `formal/certificates/CertifiedDigits/PACBayesMLPDigits.lean`: generated files with the
   saved networks, rows and constants. `BinomialMLPDigits.lean` is hand-written
   on top of the second. They use `decide +kernel`, with no
   `native_decide`, `sorry`, or custom axioms.
-- `examples/certified_accuracy/model/digits.json`, `pacbayes_digits64.json`: models,
+- `examples/certified_accuracy/model/digits.json`, `pacbayes_digits64.json` in
+  [open-theory-methods](https://github.com/open-theory-org/open-theory-methods): models,
   rows, provenance (seeds, source-data hashes, library versions) and the
   recomputable certificates.
 
 ```bash
+# in open-theory-methods (the export writes ../open-theory/formal/certificates/)
 python3 methods/statistical/quantized_mlp_certificate.py verify examples/certified_accuracy/model/digits.json
 python3 methods/statistical/pacbayes_mlp_certificate.py verify examples/certified_accuracy/model/pacbayes_digits64.json
 python3 methods/statistical/pacbayes_mlp_certificate.py export examples/certified_accuracy/model/pacbayes_digits64.json
+# in this repository
 python3 -m unittest discover -s tests -p "test_*mlp_certificate.py"
 lake build
 lake env lean tests/QuantizedMLPSmoke.lean

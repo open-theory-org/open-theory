@@ -1,7 +1,8 @@
 """OpenTheory Python SDK: `verify(bundle)` returns a Report (see verifier/core/engine.py).
 
 The verifier is loaded from verifier/core as the package `opentheory_verifier`. Nothing is added
-to `sys.path`: in particular the untrusted producers in methods/ are never importable from here.
+to `sys.path`: in particular the untrusted producers (open-theory-org/open-theory-methods) are never
+importable from here.
 """
 import importlib.util
 import sys

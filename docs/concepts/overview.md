@@ -7,7 +7,7 @@ and labels every method that produces evidence as **verified**, **specified** or
 The web dashboard is a **different** GitHub repo. It fetches `blueprint/blueprint.json` from this repository. This repository has no HTTP API.
 
 Layout: [../architecture/repository.md](../architecture/repository.md). Lean library areas: [formal/README.md](../../formal/README.md).
-Reusable Mathlib and external libraries: [lean-libraries.md](../../research/literature/lean-libraries.md).
+Reusable Mathlib and external libraries: `literature/lean-libraries.md` in `open-theory-research`.
 
 ## Blueprint convention
 

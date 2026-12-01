@@ -10,9 +10,19 @@ jobs:
   verify-kernel:
     name: Lean kernel, axioms, and blueprint names
     runs-on: ubuntu-latest
+    env:
+      # The untrusted producers that ot certify and the conformance tests run (tests/README.md).
+      OPENTHEORY_METHODS: ${{ github.workspace }}/.methods
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Checkout the producers (open-theory-methods, pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: open-theory-org/open-theory-methods
+          ref: f647d907c3b57dbb868d79046bbdace7e459a4de
+          path: .methods
 
       - name: Install Elan
         run: |

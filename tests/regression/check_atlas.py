@@ -388,8 +388,8 @@ def main() -> int:
         for name in card["facts"]:
             if index.get(name, ("",))[0] not in {"theorem", "lemma"}:
                 errors.append(f"{where}: fact {name} is not a theorem in formal/core")
-        for ev in card["evidence"]:
-            if not (ROOT / ev).exists():
+        for ev in card["evidence"]:  # a path here, or a link (experiments live in open-theory-research)
+            if not ev.startswith("https://") and not (ROOT / ev).exists():
                 errors.append(f"{where}: evidence path {ev} does not exist")
         check_common(where, card, card["lean"] + card["facts"])
 

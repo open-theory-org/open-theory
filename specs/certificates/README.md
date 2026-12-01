@@ -15,4 +15,4 @@ bundle/
 
 ## v0 (the demo)
 
-The demo writes a generated Lean file and runs `lake env lean` on it ([`examples/certified_accuracy/certify.py`](../../examples/certified_accuracy/certify.py)). It is kept as a demonstration. v0.1 supersedes it.
+The demo writes a generated Lean file and runs `lake env lean` on it ([`examples/certified_accuracy/certify.py`](https://github.com/open-theory-org/open-theory-methods/blob/main/examples/certified_accuracy/certify.py) in open-theory-methods). It is kept as a demonstration. v0.1 supersedes it.
