@@ -9,6 +9,7 @@ downward = true
 hypotheses = ["deterministic measurable task ℝ → ℝ", "population with no atoms (NullSingletonClass)", "IID samples"]
 status = "proved"
 lean = ["OpenTheory.Bridge.Limits.untestable_of_ae_eq", "OpenTheory.Bridge.Limits.exists_ae_eq_not_continuous", "OpenTheory.Bridge.Limits.exists_ae_eq_not_lipschitz"]
+anchors = ["thm:w8-design-marginals"]
 references = []
 +++
 # Limit: continuity and Lipschitzness from samples

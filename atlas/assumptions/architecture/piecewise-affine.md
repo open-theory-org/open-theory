@@ -5,6 +5,7 @@ family = "regularity"
 status = "defined"
 lean = ["OpenTheory.Assumptions.Architecture.PiecewiseAffine"]
 reuses = ["Mathlib: AffineMap"]
+anchors = ["def:grammar-analytic-properties"]
 references = []
 +++
 # Architecture: Piecewise affine

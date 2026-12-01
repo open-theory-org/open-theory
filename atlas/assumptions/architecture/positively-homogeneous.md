@@ -5,6 +5,7 @@ family = "regularity"
 status = "defined"
 lean = ["OpenTheory.Assumptions.Architecture.PositivelyHomogeneous"]
 reuses = []
+anchors = ["def:grammar-analytic-properties"]
 references = []
 +++
 # Architecture: Positively homogeneous

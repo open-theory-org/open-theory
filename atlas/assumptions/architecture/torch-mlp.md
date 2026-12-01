@@ -6,6 +6,7 @@ status = "defined"
 lean = ["OpenTheory.Assumptions.Architecture.TorchMLP", "OpenTheory.Torch.MLP"]
 reuses = ["TorchLean: LinearSpec, reluSpec"]
 implies = [{ id = "input-lipschitz", lean = "OpenTheory.Assumptions.Architecture.TorchMLP.inputLipschitz" }]
+anchors = ["lem:reuse_mlp"]
 references = []
 +++
 # Architecture: TorchLean MLP
