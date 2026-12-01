@@ -984,9 +984,10 @@ def blueprint_reach(content, prims, insts, thms, bridge, gen) -> dict[str, dict[
     `part`: the reacher anchors the entry directly: a card whose `blueprint` field names it or whose
     Lean names (lean, facts, implies[].lean, check) share a name with its \\lean, or the entry is
     itself an atlas node. `used` (listed only when `part` is empty): the reachers whose part
-    entries reach it through statement-level \\uses. A reacher is `<kind>:<id>` for a card (primitive, instance, theorem,
-    bridge) and the blueprint label for a generated node that is not a card. Generated primitive
-    cards do not seed: their family node does."""
+    entries reach it through statement-level \\uses. A reacher is `<kind>:<id>` for a card
+    (primitive, instance, theorem, bridge, spec: a claim of specs/claims, whose lean and sound
+    names count) and the blueprint label for a generated node that is not a card. Generated
+    primitive cards do not seed: their family node does."""
     entries = blueprint_entries(content)
     by_label = {e["label"]: e for e in entries}
     by_name: dict[str, set[str]] = {}
@@ -1003,6 +1004,14 @@ def blueprint_reach(content, prims, insts, thms, bridge, gen) -> dict[str, dict[
             hits |= {lab for lab in [card.get("blueprint"), *card.get("anchors", [])] if lab in by_label}
             for lab in hits:
                 part.setdefault(lab, set()).add(f"{kind}:{cid}")
+    # spec claims (specs/claims/*.md) reach the entries of their checks and guarantees
+    for path in sorted((ROOT / "specs" / "claims").glob("*.md")):
+        card, _, _ = read_card(path)
+        if not card:
+            continue
+        for n in set(card.get("lean", [])) | set(card.get("sound", [])):
+            for lab in by_name.get(n, ()):
+                part.setdefault(lab, set()).add(f"spec:{card['id']}")
     cards_node = {label(c["axis"], pid): f"primitive:{pid}" for pid, (_, c, _, _) in prims.items()
                   if pid not in gen}
     cards_node |= {label("instance", iid): f"instance:{iid}" for iid in insts}
