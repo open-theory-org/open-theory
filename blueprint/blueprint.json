@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T14:33:29.475852+00:00",
+  "generatedAt": "2026-12-01T14:34:34.418014+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 616,
+  "nodesCount": 624,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -17399,6 +17399,232 @@
           "atlas:objective:bounded01"
         ],
         "to": "atlas:objective:nonneg"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:axis:joint",
+      "kind": "definition",
+      "title": "Joint axis",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "def:space_setting"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "joint",
+        "role": "axis"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:joint:convex-risk",
+      "kind": "definition",
+      "title": "Convex empirical risk",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:joint"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "joint",
+        "family": "landscape",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/joint/convex-risk.md",
+        "spans": [
+          "architecture",
+          "objective",
+          "sampling"
+        ]
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:joint:ntk-conditioned",
+      "kind": "definition",
+      "title": "Well-conditioned tangent kernel at initialization",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:joint"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "joint",
+        "family": "landscape",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/joint/ntk-conditioned.md",
+        "spans": [
+          "architecture",
+          "algorithm",
+          "sampling"
+        ]
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:joint:pl-risk",
+      "kind": "definition",
+      "title": "Polyak--\\L{}ojasiewicz empirical risk",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:joint"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "joint",
+        "family": "landscape",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/joint/pl-risk.md",
+        "spans": [
+          "architecture",
+          "objective",
+          "sampling"
+        ]
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:joint:preconditioned-pl-risk",
+      "kind": "definition",
+      "title": "Coordinate-wise smoothness and a preconditioned PL inequality",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:joint"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "joint",
+        "family": "landscape",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/joint/preconditioned-pl-risk.md",
+        "spans": [
+          "architecture",
+          "objective",
+          "sampling"
+        ]
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:joint:smooth-risk",
+      "kind": "definition",
+      "title": "Smooth empirical risk",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:joint"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "joint",
+        "family": "landscape",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/joint/smooth-risk.md",
+        "spans": [
+          "architecture",
+          "objective",
+          "sampling"
+        ]
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:joint:strongly-convex-risk",
+      "kind": "definition",
+      "title": "Strongly convex empirical risk",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:joint"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "joint",
+        "family": "landscape",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/joint/strongly-convex-risk.md",
+        "spans": [
+          "architecture",
+          "objective",
+          "sampling"
+        ]
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:joint:normal-crossing-loss",
+      "kind": "definition",
+      "title": "Normal-crossing population loss",
+      "leanName": "OpenTheory.Singular.monomialLoss",
+      "leanNames": [
+        "OpenTheory.Singular.monomialLoss"
+      ],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:joint"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "joint",
+        "family": "singular",
+        "role": "primitive",
+        "status": "informal",
+        "card": "atlas/assumptions/joint/normal-crossing-loss.md",
+        "spans": [
+          "task",
+          "population",
+          "architecture"
+        ]
       },
       "regionDependencies": []
     },

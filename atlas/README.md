@@ -23,6 +23,9 @@ reuses = ["StatLean: sampleLaw"]
 implies = [{ id = "exchangeable", lean = "OpenTheory.Assumptions.Sampling.IID.exchangeable" }]   # optional, proved
 # an implication may need extra premises: { id = "kernel-invariant", lean = "…", with = ["invariant"] }
 # specializes = "is-hom"     # optional: the Lean definition is an instance of this generator (checked)
+# anchors = ["lem:reuse_mlp"]   # optional: blueprint entries the card rests on (\uses on its node; reach)
+# spans = ["architecture", "objective", "sampling"]   # joint primitives only (axis = "joint",
+#                              # atlas/assumptions/joint/): the axes a cross-axis condition spans
 references = []
 ```
 
