@@ -4837,7 +4837,7 @@ Each output is Lipschitz in the parameters. Reuses: Mathlib: LipschitzWith.
 % atlas: {"space": "assumption", "axis": "architecture", "family": "regularity", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/piecewise-affine.md"}
 \lean{OpenTheory.Assumptions.Architecture.PiecewiseAffine}
 \leanok
-\uses{atlas:axis:architecture, def:grammar-analytic-properties}
+\uses{atlas:axis:architecture}
 Each \texttt{f\_$\theta$} is continuous and agrees at every input with one of finitely many affine maps, as ReLU networks do (proved for the grammar MLP, residual MLP and deep ReLU MLPs in \texttt{Grammar.Properties}). Continuity excludes pathological examples such as the indicator of the rationals. Reuses: Mathlib: AffineMap.
 \end{definition}
 
@@ -4845,7 +4845,7 @@ Each \texttt{f\_$\theta$} is continuous and agrees at every input with one of fi
 % atlas: {"space": "assumption", "axis": "architecture", "family": "regularity", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/positively-homogeneous.md"}
 \lean{OpenTheory.Assumptions.Architecture.PositivelyHomogeneous}
 \leanok
-\uses{atlas:axis:architecture, def:grammar-analytic-properties}
+\uses{atlas:axis:architecture}
 \texttt{f\_$\theta$ (c $\bullet$ x) = c $\bullet$ f\_$\theta$ x} for \texttt{c > 0}, as for bias-free ReLU networks.
 \end{definition}
 

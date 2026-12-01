@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T14:41:35.218248+00:00",
+  "generatedAt": "2026-12-01T14:51:57.314064+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
   "nodesCount": 646,
@@ -15565,8 +15565,7 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:architecture",
-        "def:grammar-analytic-properties"
+        "atlas:axis:architecture"
       ],
       "bountyUsd": null,
       "informalSketch": null,
@@ -15592,8 +15591,7 @@
       "proofFormalized": false,
       "isVerified": true,
       "dependencies": [
-        "atlas:axis:architecture",
-        "def:grammar-analytic-properties"
+        "atlas:axis:architecture"
       ],
       "bountyUsd": null,
       "informalSketch": null,

@@ -541,6 +541,8 @@ def main() -> int:
         return 1
 
     new_content = render_blueprint(content, prims, insts, thms, index, errors, gen, bridge)
+    for cyc in uses_cycles(new_content):
+        errors.append("blueprint \\uses cycle (plasTeX cannot draw it): " + " -> ".join(cyc))
     chapters = chapter_parts(new_content, errors)
     data = atlas_data(prims, insts, thms, implies, gen, bridge, new_content, chapters)
     triage_gaps(data, errors)
@@ -1011,6 +1013,38 @@ def blueprint_entries(content: str) -> list[dict]:
         out.append({"label": lab, "kind": kind, "title": (title or lab).strip(), "lean": lean,
                     "uses": uses, "proved": proved})
     return out
+
+
+def uses_cycles(content: str) -> list[list[str]]:
+    """Cycles of the blueprint's \\uses graph, statement and proof \\uses together (leanblueprint
+    draws both, and plasTeX recurses forever on a cycle)."""
+    bp = module(ROOT / "blueprint" / "export_blueprint.py")
+    graph: dict[str, set[str]] = {}
+    for m in bp.ENV_RE.finditer(content):
+        _, _, lab, body = m.groups()
+        proof = bp.PROOF_RE.match(content[m.end():])
+        text = body + (proof.group(1) if proof else "")
+        graph[lab] = {u.strip() for g in re.findall(r"\\uses\{(.*?)\}", text, re.S)
+                      for u in g.split(",") if u.strip()}
+    color: dict[str, int] = {}
+    cycles: list[list[str]] = []
+    for root in graph:
+        if root in color:
+            continue
+        color[root] = 1
+        path, todo = [root], [iter(sorted(graph[root]))]
+        while todo:
+            v = next(todo[-1], None)
+            if v is None:
+                color[path.pop()] = 2
+                todo.pop()
+            elif v in graph and color.get(v) == 1:
+                cycles.append(path[path.index(v):] + [v])
+            elif v in graph and v not in color:
+                color[v] = 1
+                path.append(v)
+                todo.append(iter(sorted(graph[v])))
+    return cycles
 
 
 def card_lean_names(card: dict) -> set[str]:
