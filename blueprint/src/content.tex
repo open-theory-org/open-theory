@@ -4205,6 +4205,30 @@ A setting satisfying iid satisfies contaminated.
 In Lean.
 \end{proof}
 
+\begin{lemma}[iid $\Rightarrow$ m-dependent]\label{atlas:implies:sampling:iid:m-dependent}
+% atlas: {"space": "assumption", "axis": "sampling", "role": "relation", "from": ["atlas:sampling:iid"], "to": "atlas:sampling:m-dependent"}
+\lean{OpenTheory.Assumptions.Sampling.IID.mDependent}
+\leanok
+\uses{atlas:sampling:iid, atlas:sampling:m-dependent}
+A setting satisfying iid satisfies m-dependent.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[iid $\Rightarrow$ stationary]\label{atlas:implies:sampling:iid:stationary}
+% atlas: {"space": "assumption", "axis": "sampling", "role": "relation", "from": ["atlas:sampling:iid"], "to": "atlas:sampling:stationary"}
+\lean{OpenTheory.Assumptions.Sampling.IID.stationary}
+\leanok
+\uses{atlas:sampling:iid, atlas:sampling:stationary}
+A setting satisfying iid satisfies stationary.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
 \begin{lemma}[stratified $\Rightarrow$ independent]\label{atlas:implies:sampling:stratified:independent}
 % atlas: {"space": "assumption", "axis": "sampling", "role": "relation", "from": ["atlas:sampling:stratified"], "to": "atlas:sampling:independent"}
 \lean{OpenTheory.Assumptions.Sampling.Stratified.independent}
@@ -4317,7 +4341,7 @@ The emitted token is a maximizer of the logits (a Dirac mass; any maximizer when
 
 \begin{definition}[Temperature sampling]\label{atlas:architecture:temperature}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "decoding", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/temperature.md"}
-\lean{OpenTheory.Assumptions.Architecture.Temperature, OpenTheory.Assumptions.Architecture.softmaxLaw}
+\lean{OpenTheory.Assumptions.Architecture.Temperature, OpenTheory.Assumptions.Architecture.softmaxLaw, OpenTheory.Assumptions.Architecture.isProbabilityMeasure_softmaxLaw, OpenTheory.Assumptions.Architecture.softmaxLaw_cond_singleton}
 \leanok
 \uses{atlas:axis:architecture}
 The token is drawn from \texttt{softmax(logits / T)}: the counting measure on \texttt{V} exponentially tilted by \texttt{logits / T} (Mathlib \texttt{Measure.tilted}). \texttt{T = 1} is plain sampling from the model; greedy decoding is the limit \texttt{T $\to$ 0}. Reuses: Mathlib: Measure.tilted, Measure.count.
@@ -4357,7 +4381,7 @@ Exactly the family \texttt{(Conv $\to$ ReLU $\to$ MaxPool)$^2$ $\to$ Flatten $\t
 
 \begin{definition}[MLP of any depth]\label{atlas:architecture:deep-mlp}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "family", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/deep-mlp.md", "specializes": "architecture-exactly"}
-\lean{OpenTheory.Assumptions.Architecture.DeepMLP, OpenTheory.Grammar.Zoo.deepMlp, OpenTheory.Grammar.Zoo.deepMlpParams, OpenTheory.Grammar.Zoo.deepMlp_relu_single}
+\lean{OpenTheory.Assumptions.Architecture.DeepMLP, OpenTheory.Grammar.Zoo.deepMlp, OpenTheory.Grammar.Zoo.deepMlpParams, OpenTheory.Grammar.Zoo.deepMlp_relu_single, OpenTheory.Grammar.Zoo.deepMlp_activationsAre}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-exactly}
 Exactly the family \texttt{Linear(d, h$_1$) $\to$ k $\to$ Linear(h$_1$, h$_2$) $\to$ k $\to$ \ldots{} $\to$ Linear(h$_l$, o)} with hidden widths \texttt{hs = [h$_1$, \ldots{}, h$_l$]} and activation \texttt{k}, any depth. With ReLU and one hidden layer it is the two-layer MLP of the zoo (\texttt{deepMlp\_relu\_single}, so \texttt{grammar-mlp} implies it). Reuses: TorchLean: GraphSpec Primitive.linear, Activation.Kind.
@@ -4365,7 +4389,7 @@ Exactly the family \texttt{Linear(d, h$_1$) $\to$ k $\to$ Linear(h$_1$, h$_2$) $
 
 \begin{definition}[Gated feed-forward block]\label{atlas:architecture:gated-mlp}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "family", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/gated-mlp.md", "specializes": "architecture-exactly"}
-\lean{OpenTheory.Assumptions.Architecture.GatedMLP, OpenTheory.Grammar.Zoo.gatedMlp, OpenTheory.Grammar.Zoo.gatedMlpParams}
+\lean{OpenTheory.Assumptions.Architecture.GatedMLP, OpenTheory.Grammar.Zoo.gatedMlp, OpenTheory.Grammar.Zoo.gatedMlpParams, OpenTheory.Grammar.Zoo.gatedMlp_activationsAre}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-exactly}
 Exactly the family \texttt{x $\mapsto$ W$_2$ (k(W$_1$ x + b$_1$) * (V x + c)) + b$_2$}, the product taken entrywise: GLU for the sigmoid, and ReGLU, GeGLU and SwiGLU for ReLU, GELU and SiLU (the feed-forward block of many current Transformers). Reuses: TorchLean: GraphSpec Primitive.linear, Activation.Kind, DAG.PrimOp.mul.
@@ -4500,18 +4524,26 @@ Backbone-independent VAE forward pass \texttt{[x, $\varepsilon$] $\mapsto$ dec($
 
 \begin{definition}[Every activation is k]\label{atlas:architecture:activations-are}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/activations-are.md", "specializes": "architecture-is"}
-\lean{OpenTheory.Assumptions.Architecture.ActivationsAre, OpenTheory.Grammar.Arch.ActivationsAre}
+\lean{OpenTheory.Assumptions.Architecture.ActivationsAre, OpenTheory.Grammar.Arch.ActivationsAre, OpenTheory.Assumptions.Architecture.ActivationsArePack}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is}
 The architecture is the given term \texttt{t}, which uses the activation \texttt{k} and no other: a ReLU network, a GELU network. The gates of a GRU or an LSTM count as activations, so these use sigmoid and tanh. Reuses: TorchLean: Activation.Kind.
 \end{definition}
 
-\begin{definition}[Causal attention]\label{atlas:architecture:causal-attention}
-% atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/causal-attention.md", "specializes": "architecture-is"}
-\lean{OpenTheory.Assumptions.Architecture.CausalAttention, OpenTheory.Grammar.Arch.CausalAttention, OpenTheory.Grammar.Atom.NonCausal}
+\begin{definition}[Every activation is in a set]\label{atlas:architecture:activations-in}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/activations-in.md", "specializes": "architecture-is"}
+\lean{OpenTheory.Assumptions.Architecture.ActivationsIn, OpenTheory.Assumptions.Architecture.ActivationsInPack, OpenTheory.Grammar.Arch.ActivationsIn, OpenTheory.Grammar.Arch.IsActivationOutsideNode}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is}
-The architecture is the given term \texttt{t}, which uses attention, and every live self-attention atom of \texttt{t} carries TorchLean's causal mask \texttt{Spec.causalMask}: position \texttt{i} attends to the positions \texttt{j $\le$ i}. A decoder-only Transformer is causal; the encoder is not. Reuses: TorchLean: Spec.causalMask.
+The architecture is the given term \texttt{t}, and every live activation atom of \texttt{t} is of a kind in the list \texttt{ks}. A GRU and an LSTM use only sigmoid and tanh (\texttt{GRU.activationsInPack}, \texttt{LSTM.activationsInPack}). Reuses: TorchLean: Activation.Kind.
+\end{definition}
+
+\begin{definition}[Causal attention]\label{atlas:architecture:causal-attention}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/causal-attention.md", "specializes": "architecture-is"}
+\lean{OpenTheory.Assumptions.Architecture.CausalAttention, OpenTheory.Grammar.Arch.CausalAttention, OpenTheory.Grammar.Atom.NonCausal, OpenTheory.Assumptions.Architecture.CausalAttentionPack, OpenTheory.Assumptions.Architecture.TransformerEncoder.causalAttention, OpenTheory.Grammar.Zoo.encoder_causalAttention}
+\leanok
+\uses{atlas:axis:architecture, atlas:architecture:architecture-is}
+The architecture is the given term \texttt{t}, which uses attention, and every live self-attention atom of \texttt{t} carries TorchLean's causal mask \texttt{Spec.causalMask}: position \texttt{i} attends to the positions \texttt{j $\le$ i}. A decoder-only Transformer is causal; the encoder is not. The Transformer encoder stack with the causal mask is causal (\texttt{TransformerEncoder.causalAttention}): the decoder-only Transformer of language models. Reuses: TorchLean: Spec.causalMask.
 \end{definition}
 
 \begin{definition}[Residual connection]\label{atlas:architecture:has-residual}
@@ -4524,7 +4556,7 @@ The architecture is the given term \texttt{t}, which has a live residual block \
 
 \begin{definition}[Exactly H attention heads]\label{atlas:architecture:heads-eq}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/heads-eq.md", "specializes": "architecture-is"}
-\lean{OpenTheory.Assumptions.Architecture.HeadsEq, OpenTheory.Grammar.Arch.HeadsEq, OpenTheory.Grammar.Arch.HeadsGE}
+\lean{OpenTheory.Assumptions.Architecture.HeadsEq, OpenTheory.Grammar.Arch.HeadsEq, OpenTheory.Grammar.Arch.HeadsGE, OpenTheory.Assumptions.Architecture.HeadsEqPack, OpenTheory.Grammar.Zoo.encoder_headsEq, OpenTheory.Grammar.Zoo.transformer_headsEq}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is}
 The architecture is the given term \texttt{t}, which uses attention, and every live attention atom of \texttt{t} has exactly \texttt{H} heads. Reuses: TorchLean: MultiHeadAttention.forward, multiHeadCrossAttention.
@@ -4532,7 +4564,7 @@ The architecture is the given term \texttt{t}, which uses attention, and every l
 
 \begin{definition}[At most H attention heads]\label{atlas:architecture:heads-le}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/heads-le.md", "specializes": "architecture-is"}
-\lean{OpenTheory.Assumptions.Architecture.HeadsLE, OpenTheory.Grammar.Arch.HeadsLE, OpenTheory.Grammar.Atom.heads}
+\lean{OpenTheory.Assumptions.Architecture.HeadsLE, OpenTheory.Grammar.Arch.HeadsLE, OpenTheory.Grammar.Atom.heads, OpenTheory.Assumptions.Architecture.HeadsLEPack, OpenTheory.Grammar.Arch.AnySub, OpenTheory.Grammar.Arch.not_live_of_not_anySub}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is}
 The architecture is the given term \texttt{t}, and every live self- or cross-attention atom of \texttt{t} has at most \texttt{H} heads (the head count is the \texttt{H} argument of the atom). Vacuous for a term without attention. Reuses: TorchLean: MultiHeadAttention.forward, multiHeadCrossAttention.
@@ -4548,7 +4580,7 @@ The architecture is the given multi-wire term \texttt{t}, which has a live scan 
 
 \begin{definition}[Single-head attention]\label{atlas:architecture:single-head}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/single-head.md", "specializes": "heads-eq"}
-\lean{OpenTheory.Assumptions.Architecture.SingleHead}
+\lean{OpenTheory.Assumptions.Architecture.SingleHead, OpenTheory.Assumptions.Architecture.SingleHeadPack}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:heads-eq}
 \texttt{HeadsEq 1}: the term uses attention and every live attention atom has one head. Reuses: TorchLean: MultiHeadAttention.forward.
@@ -4556,7 +4588,7 @@ The architecture is the given multi-wire term \texttt{t}, which has a live scan 
 
 \begin{definition}[Uses the activation k]\label{atlas:architecture:uses-activation}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/uses-activation.md", "specializes": "architecture-is"}
-\lean{OpenTheory.Assumptions.Architecture.UsesActivation, OpenTheory.Grammar.Arch.UsesActivation, OpenTheory.Grammar.Atom.activation}
+\lean{OpenTheory.Assumptions.Architecture.UsesActivation, OpenTheory.Grammar.Arch.UsesActivation, OpenTheory.Grammar.Atom.activation, OpenTheory.Assumptions.Architecture.UsesActivationPack}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is}
 The architecture is the given term \texttt{t}, which has a live activation atom of kind \texttt{k} (ReLU, GELU, SiLU, tanh or sigmoid, TorchLean's \texttt{Activation.Kind}). Reuses: TorchLean: Activation.Kind.
@@ -4702,6 +4734,78 @@ A setting satisfying finite-class satisfies countable-class.
 In Lean.
 \end{proof}
 
+\begin{lemma}[greedy $\Rightarrow$ top-k]\label{atlas:implies:architecture:greedy:top-k}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:greedy"], "to": "atlas:architecture:top-k"}
+\lean{OpenTheory.Assumptions.Architecture.Greedy.topK}
+\leanok
+\uses{atlas:architecture:greedy, atlas:architecture:top-k}
+A setting satisfying greedy satisfies top-k.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[temperature $\Rightarrow$ top-k]\label{atlas:implies:architecture:temperature:top-k}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:temperature"], "to": "atlas:architecture:top-k"}
+\lean{OpenTheory.Assumptions.Architecture.Temperature.topK}
+\leanok
+\uses{atlas:architecture:temperature, atlas:architecture:top-k}
+A setting satisfying temperature satisfies top-k.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[temperature $\Rightarrow$ min-p]\label{atlas:implies:architecture:temperature:min-p}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:temperature"], "to": "atlas:architecture:min-p"}
+\lean{OpenTheory.Assumptions.Architecture.Temperature.minP}
+\leanok
+\uses{atlas:architecture:temperature, atlas:architecture:min-p}
+A setting satisfying temperature satisfies min-p.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[temperature $\Rightarrow$ epsilon-sampling]\label{atlas:implies:architecture:temperature:epsilon-sampling}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:temperature"], "to": "atlas:architecture:epsilon-sampling"}
+\lean{OpenTheory.Assumptions.Architecture.Temperature.epsilonSampling}
+\leanok
+\uses{atlas:architecture:temperature, atlas:architecture:epsilon-sampling}
+A setting satisfying temperature satisfies epsilon-sampling.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[deep-mlp $\Rightarrow$ activations-are]\label{atlas:implies:architecture:deep-mlp:activations-are}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:deep-mlp"], "to": "atlas:architecture:activations-are"}
+\lean{OpenTheory.Assumptions.Architecture.DeepMLP.activationsAre}
+\leanok
+\uses{atlas:architecture:deep-mlp, atlas:architecture:activations-are}
+A setting satisfying deep-mlp satisfies activations-are.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[gated-mlp $\Rightarrow$ activations-are]\label{atlas:implies:architecture:gated-mlp:activations-are}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:gated-mlp"], "to": "atlas:architecture:activations-are"}
+\lean{OpenTheory.Assumptions.Architecture.GatedMLP.activationsAre}
+\leanok
+\uses{atlas:architecture:gated-mlp, atlas:architecture:activations-are}
+A setting satisfying gated-mlp satisfies activations-are.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
 \begin{lemma}[grammar-mlp $\Rightarrow$ torch-mlp]\label{atlas:implies:architecture:grammar-mlp:torch-mlp}
 % atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:grammar-mlp"], "to": "atlas:architecture:torch-mlp"}
 \lean{OpenTheory.Assumptions.Architecture.GrammarMLP.torchMLP}
@@ -4750,6 +4854,42 @@ A setting satisfying grammar-mlp satisfies deep-mlp.
 In Lean.
 \end{proof}
 
+\begin{lemma}[grammar-mlp $\Rightarrow$ activations-are]\label{atlas:implies:architecture:grammar-mlp:activations-are}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:grammar-mlp"], "to": "atlas:architecture:activations-are"}
+\lean{OpenTheory.Assumptions.Architecture.GrammarMLP.activationsAre}
+\leanok
+\uses{atlas:architecture:grammar-mlp, atlas:architecture:activations-are}
+A setting satisfying grammar-mlp satisfies activations-are.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[gru $\Rightarrow$ activations-in]\label{atlas:implies:architecture:gru:activations-in}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:gru"], "to": "atlas:architecture:activations-in"}
+\lean{OpenTheory.Assumptions.Architecture.GRU.activationsInPack}
+\leanok
+\uses{atlas:architecture:gru, atlas:architecture:activations-in}
+A setting satisfying gru satisfies activations-in.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[lstm $\Rightarrow$ activations-in]\label{atlas:implies:architecture:lstm:activations-in}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:lstm"], "to": "atlas:architecture:activations-in"}
+\lean{OpenTheory.Assumptions.Architecture.LSTM.activationsInPack}
+\leanok
+\uses{atlas:architecture:lstm, atlas:architecture:activations-in}
+A setting satisfying lstm satisfies activations-in.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
 \begin{lemma}[residual-mlp $\Rightarrow$ has-residual]\label{atlas:implies:architecture:residual-mlp:has-residual}
 % atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:residual-mlp"], "to": "atlas:architecture:has-residual"}
 \lean{OpenTheory.Assumptions.Architecture.ResidualMLP.hasResidual}
@@ -4786,6 +4926,18 @@ A setting satisfying rnn satisfies recurrent.
 In Lean.
 \end{proof}
 
+\begin{lemma}[rnn $\Rightarrow$ activations-are]\label{atlas:implies:architecture:rnn:activations-are}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:rnn"], "to": "atlas:architecture:activations-are"}
+\lean{OpenTheory.Assumptions.Architecture.RNN.activationsArePack}
+\leanok
+\uses{atlas:architecture:rnn, atlas:architecture:activations-are}
+A setting satisfying rnn satisfies activations-are.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
 \begin{lemma}[torch-mlp $\Rightarrow$ input-lipschitz]\label{atlas:implies:architecture:torch-mlp:input-lipschitz}
 % atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:torch-mlp"], "to": "atlas:architecture:input-lipschitz"}
 \lean{OpenTheory.Assumptions.Architecture.TorchMLP.inputLipschitz}
@@ -4798,12 +4950,60 @@ A setting satisfying torch-mlp satisfies input-lipschitz.
 In Lean.
 \end{proof}
 
+\begin{lemma}[transformer $\Rightarrow$ heads-eq]\label{atlas:implies:architecture:transformer:heads-eq}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:transformer"], "to": "atlas:architecture:heads-eq"}
+\lean{OpenTheory.Assumptions.Architecture.TransformerEncoder.headsEq}
+\leanok
+\uses{atlas:architecture:transformer, atlas:architecture:heads-eq}
+A setting satisfying transformer satisfies heads-eq.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[transformer $\Rightarrow$ activations-are]\label{atlas:implies:architecture:transformer:activations-are}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:transformer"], "to": "atlas:architecture:activations-are"}
+\lean{OpenTheory.Assumptions.Architecture.TransformerEncoder.activationsAre}
+\leanok
+\uses{atlas:architecture:transformer, atlas:architecture:activations-are}
+A setting satisfying transformer satisfies activations-are.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[transformer-decoder $\Rightarrow$ heads-eq]\label{atlas:implies:architecture:transformer-decoder:heads-eq}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:transformer-decoder"], "to": "atlas:architecture:heads-eq"}
+\lean{OpenTheory.Assumptions.Architecture.TransformerEncoderDecoder.headsEqPack}
+\leanok
+\uses{atlas:architecture:transformer-decoder, atlas:architecture:heads-eq}
+A setting satisfying transformer-decoder satisfies heads-eq.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
 \begin{lemma}[activations-are $\Rightarrow$ uses-activation]\label{atlas:implies:architecture:activations-are:uses-activation}
 % atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:activations-are"], "to": "atlas:architecture:uses-activation"}
 \lean{OpenTheory.Assumptions.Architecture.ActivationsAre.usesActivation}
 \leanok
 \uses{atlas:architecture:activations-are, atlas:architecture:uses-activation}
 A setting satisfying activations-are satisfies uses-activation.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[activations-are $\Rightarrow$ activations-in]\label{atlas:implies:architecture:activations-are:activations-in}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:activations-are"], "to": "atlas:architecture:activations-in"}
+\lean{OpenTheory.Assumptions.Architecture.ActivationsAre.activationsIn}
+\leanok
+\uses{atlas:architecture:activations-are, atlas:architecture:activations-in}
+A setting satisfying activations-are satisfies activations-in.
 \end{lemma}
 \begin{proof}
 \leanok

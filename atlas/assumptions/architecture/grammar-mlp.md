@@ -5,7 +5,7 @@ family = "family"
 status = "defined"
 lean = ["OpenTheory.Assumptions.Architecture.GrammarMLP", "OpenTheory.Grammar.Zoo.mlp", "OpenTheory.Grammar.Zoo.mlp_spec_eq"]
 reuses = ["TorchLean: GraphSpec Primitive.linear, Examples.mlpForward"]
-implies = [{ id = "torch-mlp", lean = "OpenTheory.Assumptions.Architecture.GrammarMLP.torchMLP" }, { id = "input-lipschitz", lean = "OpenTheory.Assumptions.Architecture.GrammarMLP.inputLipschitz" }, { id = "piecewise-affine", lean = "OpenTheory.Assumptions.Architecture.GrammarMLP.piecewiseAffine" }, { id = "deep-mlp", lean = "OpenTheory.Assumptions.Architecture.GrammarMLP.deepMLP" }]
+implies = [{ id = "torch-mlp", lean = "OpenTheory.Assumptions.Architecture.GrammarMLP.torchMLP" }, { id = "input-lipschitz", lean = "OpenTheory.Assumptions.Architecture.GrammarMLP.inputLipschitz" }, { id = "piecewise-affine", lean = "OpenTheory.Assumptions.Architecture.GrammarMLP.piecewiseAffine" }, { id = "deep-mlp", lean = "OpenTheory.Assumptions.Architecture.GrammarMLP.deepMLP" }, { id = "activations-are", lean = "OpenTheory.Assumptions.Architecture.GrammarMLP.activationsAre" }]
 specializes = "architecture-exactly"
 references = []
 +++

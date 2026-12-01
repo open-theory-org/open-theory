@@ -459,8 +459,15 @@ paired with the model as the features above are, and two more exact families of 
 | `CausalAttention t` | the architecture is `t`, which uses attention, every live self-attention atom causally masked |
 | `UsesActivation k t` | the architecture is `t`, which has a live activation atom `k` |
 | `ActivationsAre k t` | the architecture is `t`, which uses `k` and no other activation (a ReLU network, a GELU network) |
+| `ActivationsIn ks t` | the architecture is `t`, whose activations are all in `ks` (a GRU or an LSTM: sigmoid and tanh) |
+| `…Pack` | each of the above for a multi-wire term (recurrent models, the encoder–decoder) |
 | `DeepMLP k d hs o` | exactly the MLP with hidden widths `hs` and activation `k` |
-| `GatedMLP k d h o` | exactly the gated feed-forward block (GLU, ReGLU, GeGLU, SwiGLU) | -/
+| `GatedMLP k d h o` | exactly the gated feed-forward block (GLU, ReGLU, GeGLU, SwiGLU) |
+
+The zoo is placed on them: a Transformer encoder stack has exactly `H` heads and is a ReLU network,
+and with TorchLean's causal mask it is causal (a decoder-only language model); the encoder–decoder
+has exactly `H` heads; the MLPs use exactly their activation; the Elman RNN is a tanh network; the
+GRU and the LSTM use only sigmoid and tanh. -/
 
 namespace OpenTheory.Assumptions.Architecture
 
@@ -533,6 +540,151 @@ theorem GrammarMLP.deepMLP {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tens
     (h : GrammarMLP d m o model) : DeepMLP .relu d [m] o model := by
   rw [DeepMLP, Zoo.deepMlp_relu_single]
   exact h
+
+
+/-- The architecture is `t`, whose live activation atoms are all of a kind in `ks`. -/
+def ActivationsIn (ks : List Activation.Kind) (t : Arch ps [σ] [τ])
+    (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.ActivationsIn ks
+
+theorem ActivationsAre.activationsIn {k : Activation.Kind} {t : Arch ps [σ] [τ]}
+    {model : Θ → Tensor ℝ σ → Tensor ℝ τ} (h : ActivationsAre k t model) :
+    ActivationsIn [k] t model :=
+  ⟨h.1, h.2.activationsIn⟩
+
+section ComponentsPack
+
+variable {ins outs : List Shape}
+
+/-- `HeadsLE` for a multi-wire term. -/
+def HeadsLEPack (H : ℕ) (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.HeadsLE H
+
+/-- `HeadsEq` for a multi-wire term. -/
+def HeadsEqPack (H : ℕ) (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.HeadsEq H
+
+/-- `SingleHead` for a multi-wire term. -/
+def SingleHeadPack (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  HeadsEqPack 1 t model
+
+/-- `CausalAttention` for a multi-wire term. -/
+def CausalAttentionPack (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.CausalAttention
+
+/-- `UsesActivation` for a multi-wire term. -/
+def UsesActivationPack (k : Activation.Kind) (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.UsesActivation k
+
+/-- `ActivationsAre` for a multi-wire term. -/
+def ActivationsArePack (k : Activation.Kind) (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.ActivationsAre k
+
+/-- `ActivationsIn` for a multi-wire term. -/
+def ActivationsInPack (ks : List Activation.Kind) (t : Arch ps ins outs)
+    (model : Θ → TensorPack ℝ ins → TensorPack ℝ outs) : Prop :=
+  ArchitectureIsPack t model ∧ t.ActivationsIn ks
+
+variable {t : Arch ps ins outs} {model : Θ → TensorPack ℝ ins → TensorPack ℝ outs}
+
+theorem HeadsEqPack.headsLEPack {H : ℕ} (h : HeadsEqPack H t model) : HeadsLEPack H t model :=
+  ⟨h.1, h.2.headsLE⟩
+
+theorem HeadsEqPack.usesAttentionPack {H : ℕ} (h : HeadsEqPack H t model) :
+    UsesAttentionPack t model :=
+  ⟨h.1, h.2.usesAttention⟩
+
+theorem SingleHeadPack.headsEqPack (h : SingleHeadPack t model) : HeadsEqPack 1 t model := h
+
+theorem CausalAttentionPack.usesAttentionPack (h : CausalAttentionPack t model) :
+    UsesAttentionPack t model :=
+  ⟨h.1, h.2.usesAttention⟩
+
+theorem ActivationsArePack.usesActivationPack {k : Activation.Kind}
+    (h : ActivationsArePack k t model) : UsesActivationPack k t model :=
+  ⟨h.1, h.2.usesActivation⟩
+
+theorem ActivationsArePack.activationsInPack {k : Activation.Kind}
+    (h : ActivationsArePack k t model) : ActivationsInPack [k] t model :=
+  ⟨h.1, h.2.activationsIn⟩
+
+end ComponentsPack
+
+/-! ### The zoo on these components -/
+
+/-- A Transformer encoder stack of `L > 0` layers has exactly `H` heads. -/
+theorem TransformerEncoder.headsEq {L n H d f : ℕ} {h₁ : n > 0} {h₂ : d > 0}
+    {mask : Option (Tensor Bool [n, n])} {ε : ScalarConst}
+    {model : Θ → Tensor ℝ [n, d] → Tensor ℝ [n, d]} (hL : 0 < L)
+    (h : TransformerEncoder L n H d f h₁ h₂ mask ε model) :
+    HeadsEq H (Zoo.encoder L n H d f h₁ h₂ mask ε) model :=
+  ⟨h.architectureIs, Zoo.encoder_headsEq h₁ h₂ ε hL mask⟩
+
+/-- A Transformer encoder stack of `L > 0` layers is a ReLU network. -/
+theorem TransformerEncoder.activationsAre {L n H d f : ℕ} {h₁ : n > 0} {h₂ : d > 0}
+    {mask : Option (Tensor Bool [n, n])} {ε : ScalarConst}
+    {model : Θ → Tensor ℝ [n, d] → Tensor ℝ [n, d]} (hL : 0 < L)
+    (h : TransformerEncoder L n H d f h₁ h₂ mask ε model) :
+    ActivationsAre .relu (Zoo.encoder L n H d f h₁ h₂ mask ε) model :=
+  ⟨h.architectureIs, Zoo.encoder_activationsAre_relu h₁ h₂ ε hL mask⟩
+
+/-- With TorchLean's causal mask, a Transformer encoder stack of `L > 0` layers is causal: the
+decoder-only Transformer of language models. -/
+theorem TransformerEncoder.causalAttention {L n H d f : ℕ} {h₁ : n > 0} {h₂ : d > 0}
+    {ε : ScalarConst} {model : Θ → Tensor ℝ [n, d] → Tensor ℝ [n, d]} (hL : 0 < L)
+    (h : TransformerEncoder L n H d f h₁ h₂ (some (causalMask n)) ε model) :
+    CausalAttention (Zoo.encoder L n H d f h₁ h₂ (some (causalMask n)) ε) model :=
+  ⟨h.architectureIs, Zoo.encoder_causalAttention h₁ h₂ ε hL⟩
+
+/-- The Transformer encoder–decoder over `L > 0` layers has exactly `H` heads in every attention
+(encoder and decoder self-attention, cross-attention). -/
+theorem TransformerEncoderDecoder.headsEqPack {L n H d f : ℕ} {h₁ : n > 0} {h₂ : d > 0}
+    {tm mm : Option (Tensor Bool [n, n])} {ε : ScalarConst}
+    {model : Θ → TensorPack ℝ [[n, d], [n, d]] → TensorPack ℝ [[n, d]]} (hL : 0 < L)
+    (h : TransformerEncoderDecoder L n H d f h₁ h₂ tm mm ε model) :
+    HeadsEqPack H (Zoo.transformer L n H d f h₁ h₂ tm mm ε) model :=
+  ⟨h.architectureIsPack, Zoo.transformer_headsEq h₁ h₂ ε hL tm mm⟩
+
+/-- The two-layer MLP of the zoo is a ReLU network. -/
+theorem GrammarMLP.activationsAre {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]}
+    (h : GrammarMLP d m o model) : ActivationsAre .relu (Zoo.mlp d m o) model :=
+  ⟨h.architectureIs, Zoo.mlp_activationsAre_relu d m o⟩
+
+/-- A deep MLP with at least one hidden layer uses its activation and no other. -/
+theorem DeepMLP.activationsAre {k : Activation.Kind} {d o : ℕ} {hs : List ℕ}
+    {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]} (hne : hs ≠ []) (h : DeepMLP k d hs o model) :
+    ActivationsAre k (Zoo.deepMlp k d hs o) model :=
+  ⟨h.architectureIs, Zoo.deepMlp_activationsAre k d hne o⟩
+
+/-- The gated feed-forward block uses its activation and no other. -/
+theorem GatedMLP.activationsAre {k : Activation.Kind} {d h o : ℕ}
+    {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]} (hg : GatedMLP k d h o model) :
+    ActivationsAre k (Zoo.gatedMlp k d h o) model :=
+  ⟨hg.architectureIs, Zoo.gatedMlp_activationsAre k d h o⟩
+
+/-- The Elman RNN over `T > 0` steps is a tanh network. -/
+theorem RNN.activationsArePack {T d h : ℕ}
+    {model : Θ → TensorPack ℝ [[h], [T, d]] → TensorPack ℝ [[T, h]]} (hT : 0 < T)
+    (hr : RNN T d h model) : ActivationsArePack .tanh (Zoo.rnn T d h) model :=
+  ⟨hr.architectureIsPack, Zoo.rnn_activationsAre_tanh hT d h⟩
+
+/-- The GRU uses only sigmoid and tanh. -/
+theorem GRU.activationsInPack {T d h : ℕ}
+    {model : Θ → TensorPack ℝ [[h], [T, d]] → TensorPack ℝ [[T, h]]} (hg : GRU T d h model) :
+    ActivationsInPack [.sigmoid, .tanh] (Zoo.gru T d h) model :=
+  ⟨hg.architectureIsPack, Zoo.gru_activationsIn T d h⟩
+
+/-- The LSTM uses only sigmoid and tanh. -/
+theorem LSTM.activationsInPack {T d h : ℕ}
+    {model : Θ → TensorPack ℝ [[h], [h], [T, d]] → TensorPack ℝ [[h], [h], [T, h]]}
+    (hl : LSTM T d h model) : ActivationsInPack [.sigmoid, .tanh] (Zoo.lstm T d h) model :=
+  ⟨hl.architectureIsPack, Zoo.lstm_activationsIn T d h⟩
 
 /-! ## Decoding: from the network's logits to a sampled output
 
@@ -642,6 +794,60 @@ log-likelihood), the sequence decoder outputs a beam-search sequence. Width one 
 of sequences. -/
 def BeamSearch [Fintype V] [DecidableEq V] (B L : ℕ) (dec : (List V → ℝ) → List V) : Prop :=
   ∀ score, BeamOutput B L score (dec score)
+
+section Facts
+
+variable [MeasurableSingletonClass V] [Fintype V] [Nonempty V]
+
+/-- On a finite nonempty vocabulary, `softmax (ℓ / T)` is a probability law. -/
+theorem isProbabilityMeasure_softmaxLaw (T : ℝ) (ℓ : V → ℝ) :
+    IsProbabilityMeasure (softmaxLaw T ℓ) :=
+  isProbabilityMeasure_tilted Integrable.of_finite
+
+/-- Every token has positive probability under `softmax (ℓ / T)`. -/
+theorem softmaxLaw_singleton_ne_zero (T : ℝ) (ℓ : V → ℝ) (v : V) : softmaxLaw T ℓ {v} ≠ 0 := by
+  have hZ : 0 < ∫ x, Real.exp (ℓ x / T) ∂(Measure.count : Measure V) :=
+    integral_exp_pos Integrable.of_finite
+  rw [softmaxLaw, tilted_apply' _ _ (measurableSet_singleton v), lintegral_singleton,
+    Measure.count_singleton, mul_one]
+  exact (ENNReal.ofReal_pos.2 (div_pos (Real.exp_pos _) hZ)).ne'
+
+/-- Restricting `softmax (ℓ / T)` to one token gives that token. -/
+theorem softmaxLaw_cond_singleton (T : ℝ) (ℓ : V → ℝ) (v : V) :
+    (softmaxLaw T ℓ)[|{v}] = Measure.dirac v := by
+  have := isProbabilityMeasure_softmaxLaw T ℓ
+  rw [ProbabilityTheory.cond, Measure.restrict_singleton, smul_smul,
+    ENNReal.inv_mul_cancel (softmaxLaw_singleton_ne_zero T ℓ v) (measure_ne_top _ _), one_smul]
+
+variable {T : ℝ} {dec : (V → ℝ) → Measure V}
+
+/-- Temperature sampling is top-`k` sampling with `k = |V|`. -/
+theorem Temperature.topK (h : Temperature T dec) : TopK (Fintype.card V) T dec := fun ℓ => by
+  have := isProbabilityMeasure_softmaxLaw T ℓ
+  refine ⟨Finset.univ, by simp, fun v _ w hw => absurd (Finset.mem_coe.2 (Finset.mem_univ w)) hw,
+    ?_⟩
+  rw [h ℓ, Finset.coe_univ, cond_univ]
+
+/-- Temperature sampling is min-`p` sampling with `p = 0`. -/
+theorem Temperature.minP (h : Temperature T dec) : MinP 0 T dec := fun ℓ => by
+  have := isProbabilityMeasure_softmaxLaw T ℓ
+  rw [h ℓ, show {v | ∀ w, (0 : ℝ≥0∞) * softmaxLaw T ℓ {w} ≤ softmaxLaw T ℓ {v}} = Set.univ by
+    ext; simp, cond_univ]
+
+/-- Temperature sampling is `ε`-sampling with `ε = 0`. -/
+theorem Temperature.epsilonSampling (h : Temperature T dec) : EpsilonSampling 0 T dec := fun ℓ => by
+  have := isProbabilityMeasure_softmaxLaw T ℓ
+  rw [h ℓ, show {v | (0 : ℝ≥0∞) ≤ softmaxLaw T ℓ {v}} = Set.univ by ext; simp, cond_univ]
+
+/-- Greedy decoding is top-`1` sampling, at any temperature. -/
+theorem Greedy.topK (h : Greedy dec) (T : ℝ) : TopK 1 T dec := fun ℓ => by
+  obtain ⟨v, hv, hd⟩ := h ℓ
+  refine ⟨{v}, by simp [Nat.one_le_iff_ne_zero, Fintype.card_ne_zero], fun a ha w _ => ?_, ?_⟩
+  · simp only [Finset.coe_singleton, Set.mem_singleton_iff] at ha
+    exact ha ▸ hv w
+  · rw [hd, Finset.coe_singleton, softmaxLaw_cond_singleton]
+
+end Facts
 
 end Decoding
 

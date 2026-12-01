@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T08:38:24.250624+00:00",
+  "generatedAt": "2026-12-01T09:07:54.312513+00:00",
   "toolchain": "leanprover/lean4:v4.34.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 579,
+  "nodesCount": 596,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -13161,6 +13161,62 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:implies:sampling:iid:m-dependent",
+      "kind": "lemma",
+      "title": "iid $\\Rightarrow$ m-dependent",
+      "leanName": "OpenTheory.Assumptions.Sampling.IID.mDependent",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.IID.mDependent"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:iid",
+        "atlas:sampling:m-dependent"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:iid"
+        ],
+        "to": "atlas:sampling:m-dependent"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:sampling:iid:stationary",
+      "kind": "lemma",
+      "title": "iid $\\Rightarrow$ stationary",
+      "leanName": "OpenTheory.Assumptions.Sampling.IID.stationary",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.IID.stationary"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:iid",
+        "atlas:sampling:stationary"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:iid"
+        ],
+        "to": "atlas:sampling:stationary"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:implies:sampling:stratified:independent",
       "kind": "lemma",
       "title": "stratified $\\Rightarrow$ independent",
@@ -13515,7 +13571,9 @@
       "leanName": "OpenTheory.Assumptions.Architecture.Temperature",
       "leanNames": [
         "OpenTheory.Assumptions.Architecture.Temperature",
-        "OpenTheory.Assumptions.Architecture.softmaxLaw"
+        "OpenTheory.Assumptions.Architecture.softmaxLaw",
+        "OpenTheory.Assumptions.Architecture.isProbabilityMeasure_softmaxLaw",
+        "OpenTheory.Assumptions.Architecture.softmaxLaw_cond_singleton"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -13658,7 +13716,8 @@
         "OpenTheory.Assumptions.Architecture.DeepMLP",
         "OpenTheory.Grammar.Zoo.deepMlp",
         "OpenTheory.Grammar.Zoo.deepMlpParams",
-        "OpenTheory.Grammar.Zoo.deepMlp_relu_single"
+        "OpenTheory.Grammar.Zoo.deepMlp_relu_single",
+        "OpenTheory.Grammar.Zoo.deepMlp_activationsAre"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -13688,7 +13747,8 @@
       "leanNames": [
         "OpenTheory.Assumptions.Architecture.GatedMLP",
         "OpenTheory.Grammar.Zoo.gatedMlp",
-        "OpenTheory.Grammar.Zoo.gatedMlpParams"
+        "OpenTheory.Grammar.Zoo.gatedMlpParams",
+        "OpenTheory.Grammar.Zoo.gatedMlp_activationsAre"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -14210,7 +14270,8 @@
       "leanName": "OpenTheory.Assumptions.Architecture.ActivationsAre",
       "leanNames": [
         "OpenTheory.Assumptions.Architecture.ActivationsAre",
-        "OpenTheory.Grammar.Arch.ActivationsAre"
+        "OpenTheory.Grammar.Arch.ActivationsAre",
+        "OpenTheory.Assumptions.Architecture.ActivationsArePack"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -14233,6 +14294,37 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:architecture:activations-in",
+      "kind": "definition",
+      "title": "Every activation is in a set",
+      "leanName": "OpenTheory.Assumptions.Architecture.ActivationsIn",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.ActivationsIn",
+        "OpenTheory.Assumptions.Architecture.ActivationsInPack",
+        "OpenTheory.Grammar.Arch.ActivationsIn",
+        "OpenTheory.Grammar.Arch.IsActivationOutsideNode"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture",
+        "atlas:architecture:architecture-is"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "feature",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/activations-in.md",
+        "specializes": "architecture-is"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:architecture:causal-attention",
       "kind": "definition",
       "title": "Causal attention",
@@ -14240,7 +14332,10 @@
       "leanNames": [
         "OpenTheory.Assumptions.Architecture.CausalAttention",
         "OpenTheory.Grammar.Arch.CausalAttention",
-        "OpenTheory.Grammar.Atom.NonCausal"
+        "OpenTheory.Grammar.Atom.NonCausal",
+        "OpenTheory.Assumptions.Architecture.CausalAttentionPack",
+        "OpenTheory.Assumptions.Architecture.TransformerEncoder.causalAttention",
+        "OpenTheory.Grammar.Zoo.encoder_causalAttention"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -14302,7 +14397,10 @@
       "leanNames": [
         "OpenTheory.Assumptions.Architecture.HeadsEq",
         "OpenTheory.Grammar.Arch.HeadsEq",
-        "OpenTheory.Grammar.Arch.HeadsGE"
+        "OpenTheory.Grammar.Arch.HeadsGE",
+        "OpenTheory.Assumptions.Architecture.HeadsEqPack",
+        "OpenTheory.Grammar.Zoo.encoder_headsEq",
+        "OpenTheory.Grammar.Zoo.transformer_headsEq"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -14332,7 +14430,10 @@
       "leanNames": [
         "OpenTheory.Assumptions.Architecture.HeadsLE",
         "OpenTheory.Grammar.Arch.HeadsLE",
-        "OpenTheory.Grammar.Atom.heads"
+        "OpenTheory.Grammar.Atom.heads",
+        "OpenTheory.Assumptions.Architecture.HeadsLEPack",
+        "OpenTheory.Grammar.Arch.AnySub",
+        "OpenTheory.Grammar.Arch.not_live_of_not_anySub"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -14390,7 +14491,8 @@
       "title": "Single-head attention",
       "leanName": "OpenTheory.Assumptions.Architecture.SingleHead",
       "leanNames": [
-        "OpenTheory.Assumptions.Architecture.SingleHead"
+        "OpenTheory.Assumptions.Architecture.SingleHead",
+        "OpenTheory.Assumptions.Architecture.SingleHeadPack"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -14420,7 +14522,8 @@
       "leanNames": [
         "OpenTheory.Assumptions.Architecture.UsesActivation",
         "OpenTheory.Grammar.Arch.UsesActivation",
-        "OpenTheory.Grammar.Atom.activation"
+        "OpenTheory.Grammar.Atom.activation",
+        "OpenTheory.Assumptions.Architecture.UsesActivationPack"
       ],
       "statementFormalized": true,
       "proofFormalized": false,
@@ -15035,6 +15138,174 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:implies:architecture:greedy:top-k",
+      "kind": "lemma",
+      "title": "greedy $\\Rightarrow$ top-k",
+      "leanName": "OpenTheory.Assumptions.Architecture.Greedy.topK",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.Greedy.topK"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:greedy",
+        "atlas:architecture:top-k"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:greedy"
+        ],
+        "to": "atlas:architecture:top-k"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:temperature:top-k",
+      "kind": "lemma",
+      "title": "temperature $\\Rightarrow$ top-k",
+      "leanName": "OpenTheory.Assumptions.Architecture.Temperature.topK",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.Temperature.topK"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:temperature",
+        "atlas:architecture:top-k"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:temperature"
+        ],
+        "to": "atlas:architecture:top-k"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:temperature:min-p",
+      "kind": "lemma",
+      "title": "temperature $\\Rightarrow$ min-p",
+      "leanName": "OpenTheory.Assumptions.Architecture.Temperature.minP",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.Temperature.minP"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:temperature",
+        "atlas:architecture:min-p"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:temperature"
+        ],
+        "to": "atlas:architecture:min-p"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:temperature:epsilon-sampling",
+      "kind": "lemma",
+      "title": "temperature $\\Rightarrow$ epsilon-sampling",
+      "leanName": "OpenTheory.Assumptions.Architecture.Temperature.epsilonSampling",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.Temperature.epsilonSampling"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:temperature",
+        "atlas:architecture:epsilon-sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:temperature"
+        ],
+        "to": "atlas:architecture:epsilon-sampling"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:deep-mlp:activations-are",
+      "kind": "lemma",
+      "title": "deep-mlp $\\Rightarrow$ activations-are",
+      "leanName": "OpenTheory.Assumptions.Architecture.DeepMLP.activationsAre",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.DeepMLP.activationsAre"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:deep-mlp",
+        "atlas:architecture:activations-are"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:deep-mlp"
+        ],
+        "to": "atlas:architecture:activations-are"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:gated-mlp:activations-are",
+      "kind": "lemma",
+      "title": "gated-mlp $\\Rightarrow$ activations-are",
+      "leanName": "OpenTheory.Assumptions.Architecture.GatedMLP.activationsAre",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.GatedMLP.activationsAre"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:gated-mlp",
+        "atlas:architecture:activations-are"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:gated-mlp"
+        ],
+        "to": "atlas:architecture:activations-are"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:implies:architecture:grammar-mlp:torch-mlp",
       "kind": "lemma",
       "title": "grammar-mlp $\\Rightarrow$ torch-mlp",
@@ -15147,6 +15418,90 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:implies:architecture:grammar-mlp:activations-are",
+      "kind": "lemma",
+      "title": "grammar-mlp $\\Rightarrow$ activations-are",
+      "leanName": "OpenTheory.Assumptions.Architecture.GrammarMLP.activationsAre",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.GrammarMLP.activationsAre"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:grammar-mlp",
+        "atlas:architecture:activations-are"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:grammar-mlp"
+        ],
+        "to": "atlas:architecture:activations-are"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:gru:activations-in",
+      "kind": "lemma",
+      "title": "gru $\\Rightarrow$ activations-in",
+      "leanName": "OpenTheory.Assumptions.Architecture.GRU.activationsInPack",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.GRU.activationsInPack"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:gru",
+        "atlas:architecture:activations-in"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:gru"
+        ],
+        "to": "atlas:architecture:activations-in"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:lstm:activations-in",
+      "kind": "lemma",
+      "title": "lstm $\\Rightarrow$ activations-in",
+      "leanName": "OpenTheory.Assumptions.Architecture.LSTM.activationsInPack",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.LSTM.activationsInPack"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:lstm",
+        "atlas:architecture:activations-in"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:lstm"
+        ],
+        "to": "atlas:architecture:activations-in"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:implies:architecture:residual-mlp:has-residual",
       "kind": "lemma",
       "title": "residual-mlp $\\Rightarrow$ has-residual",
@@ -15231,6 +15586,34 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:implies:architecture:rnn:activations-are",
+      "kind": "lemma",
+      "title": "rnn $\\Rightarrow$ activations-are",
+      "leanName": "OpenTheory.Assumptions.Architecture.RNN.activationsArePack",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.RNN.activationsArePack"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:rnn",
+        "atlas:architecture:activations-are"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:rnn"
+        ],
+        "to": "atlas:architecture:activations-are"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:implies:architecture:torch-mlp:input-lipschitz",
       "kind": "lemma",
       "title": "torch-mlp $\\Rightarrow$ input-lipschitz",
@@ -15259,6 +15642,90 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:implies:architecture:transformer:heads-eq",
+      "kind": "lemma",
+      "title": "transformer $\\Rightarrow$ heads-eq",
+      "leanName": "OpenTheory.Assumptions.Architecture.TransformerEncoder.headsEq",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.TransformerEncoder.headsEq"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:transformer",
+        "atlas:architecture:heads-eq"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:transformer"
+        ],
+        "to": "atlas:architecture:heads-eq"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:transformer:activations-are",
+      "kind": "lemma",
+      "title": "transformer $\\Rightarrow$ activations-are",
+      "leanName": "OpenTheory.Assumptions.Architecture.TransformerEncoder.activationsAre",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.TransformerEncoder.activationsAre"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:transformer",
+        "atlas:architecture:activations-are"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:transformer"
+        ],
+        "to": "atlas:architecture:activations-are"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:transformer-decoder:heads-eq",
+      "kind": "lemma",
+      "title": "transformer-decoder $\\Rightarrow$ heads-eq",
+      "leanName": "OpenTheory.Assumptions.Architecture.TransformerEncoderDecoder.headsEqPack",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.TransformerEncoderDecoder.headsEqPack"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:transformer-decoder",
+        "atlas:architecture:heads-eq"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:transformer-decoder"
+        ],
+        "to": "atlas:architecture:heads-eq"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:implies:architecture:activations-are:uses-activation",
       "kind": "lemma",
       "title": "activations-are $\\Rightarrow$ uses-activation",
@@ -15283,6 +15750,34 @@
           "atlas:architecture:activations-are"
         ],
         "to": "atlas:architecture:uses-activation"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:activations-are:activations-in",
+      "kind": "lemma",
+      "title": "activations-are $\\Rightarrow$ activations-in",
+      "leanName": "OpenTheory.Assumptions.Architecture.ActivationsAre.activationsIn",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.ActivationsAre.activationsIn"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:activations-are",
+        "atlas:architecture:activations-in"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:activations-are"
+        ],
+        "to": "atlas:architecture:activations-in"
       },
       "regionDependencies": []
     },

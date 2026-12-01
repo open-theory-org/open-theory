@@ -3,8 +3,9 @@ id = "deep-mlp"
 axis = "architecture"
 family = "family"
 status = "defined"
-lean = ["OpenTheory.Assumptions.Architecture.DeepMLP", "OpenTheory.Grammar.Zoo.deepMlp", "OpenTheory.Grammar.Zoo.deepMlpParams", "OpenTheory.Grammar.Zoo.deepMlp_relu_single"]
+lean = ["OpenTheory.Assumptions.Architecture.DeepMLP", "OpenTheory.Grammar.Zoo.deepMlp", "OpenTheory.Grammar.Zoo.deepMlpParams", "OpenTheory.Grammar.Zoo.deepMlp_relu_single", "OpenTheory.Grammar.Zoo.deepMlp_activationsAre"]
 reuses = ["TorchLean: GraphSpec Primitive.linear, Activation.Kind"]
+implies = [{ id = "activations-are", lean = "OpenTheory.Assumptions.Architecture.DeepMLP.activationsAre" }]
 specializes = "architecture-exactly"
 references = []
 +++
