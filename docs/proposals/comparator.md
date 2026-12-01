@@ -75,6 +75,10 @@ needed at the measured cost.)
 - A proved node or a verified catalog entry must name a theorem declared on the base. Whether a
   claimed name is a theorem is decided by the base's sources, never by the change.
 - Claims of the base and of the change are both judged. Nothing claimed is an error, not a skip.
+- Generated atlas nodes (every `\lean{…}` name under `OpenTheory.Assumptions.Generated.`) are the
+  generator's output, not credited proofs: they are not claimed (the Lean job builds and audits
+  them), the lock lets a bump or a generator change rename or drop them, and they may not carry a
+  `% proved-by:` line. A node that is not generated stays locked, even onto generated names.
 
 **D4. Comparator on every pull request**, over every claim: one `ComparatorRoot` per side
 importing the modules that declare the claimed theorems; `permitted_axioms` = the three; no
@@ -106,7 +110,7 @@ Before enforcement: one human pass over the existing `\leanok` nodes and `verifi
 | D1 control plane | `.github/CODEOWNERS`; `comparator.yml` runs base scripts on pull request data; `prepare.py` refuses toolchain and dependency changes |
 | D2 challenge from the base, no cache | `comparator.yml` job `challenge`, `export_challenge.py` |
 | Gate | `comparator.yml` job `gate`: fails unless every job succeeded |
-| D3 claims and metadata lock | `claims.py`, pinned by `tests/regression/test_comparator_claims.py` (22 cases) |
+| D3 claims and metadata lock | `claims.py`, pinned by `tests/regression/test_comparator_claims.py` (27 cases) |
 | D4 every claim on every pull request | `comparator.yml` job `judge` |
 | D5 new statements land first | `claims.py` rejects a claim that the base does not declare |
 | D6 `--paranoid` on `main` | `comparator.yml` job `judge` on `push` |
