@@ -16,7 +16,9 @@ pairs with no theorem, the *unmatched bounds* (an upper theorem on `R` and a low
 the same quantity are matched when `R ⊆ C(R')`, so both hold on both regions; matching does not
 mean the rates agree), cards not yet proved, and blueprint entries that no card reaches. Everything
 the map computes is also in [atlas/atlas.json](../atlas/atlas.json), so other tools never
-reimplement the closure, modality and access rules.
+reimplement the closure, modality and access rules. The blueprint's chapters belong to the three
+parts too: [atlas/chapters.toml](../atlas/chapters.toml) assigns each `\chapter` of the blueprint to
+one part, and `atlas.json` (`chapters`) carries the assignment.
 
 ## 1. The frame
 
