@@ -1,9 +1,21 @@
 name: Compile blueprint
 
+# Builds the leanblueprint PDF and web version of blueprint/src/content.tex and uploads them as a
+# workflow artifact. The Lean side (build, axiom audit, every \lean{} name) is checked by
+# verify.yml; this workflow only compiles the LaTeX, so it needs no Lean toolchain.
+#
+# It used leanprover-community/docgen-action before, which requires a lakefile.toml (this repo
+# has lakefile.lean), a `checkdecls` executable and a homepage folder, and deploys to GitHub Pages,
+# which is not enabled here; it failed on every run.
+
 on:
   push:
     branches:
       - main
+  pull_request:
+    paths:
+      - "blueprint/src/**"
+      - ".github/workflows/blueprint.yml"
   workflow_dispatch:
 
 concurrency:
@@ -12,41 +24,38 @@ concurrency:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-  issues: write
-  pull-requests: write
 
 jobs:
-  build_project:
+  blueprint:
     runs-on: ubuntu-latest
-    name: Build Lean, blueprint, and GitHub Pages
+    name: Compile blueprint (PDF and web)
     steps:
-      - name: Cleanup to free disk space
-        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.0
-        with:
-          tool-cache: false
-          android: true
-          dotnet: false
-          haskell: false
-          large-packages: false
-          docker-images: false
-          swap-storage: false
-
       - name: Checkout project
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Build Lean library
-        uses: leanprover/lean-action@v1
+      - name: Build blueprint PDF and web
+        uses: xu-cheng/texlive-action@f886de8159e5952a131848a5fa9c3196a2132b5d # v2
         with:
-          build: true
-          lint: false
-          mk_all-check: false
+          docker_image: ghcr.io/xu-cheng/texlive-full:20250401
+          run: |
+            apk update
+            apk add --update make py3-pip git pkgconfig graphviz graphviz-dev gcc musl-dev
+            git config --global --add safe.directory "$GITHUB_WORKSPACE"
+            git config --global --add safe.directory "$(pwd)"
+            python3 -m venv env
+            . env/bin/activate
+            pip install --upgrade pip requests wheel
+            pip install pygraphviz --config-settings="--global-option=build_ext" --config-settings="--global-option=-L/usr/lib/graphviz/" --config-settings="--global-option=-R/usr/lib/graphviz/"
+            pip install leanblueprint
+            leanblueprint pdf
+            leanblueprint web
+            mkdir -p _site
+            cp blueprint/print/print.pdf _site/blueprint.pdf
+            cp -r blueprint/web _site/blueprint
 
-      - name: Compile blueprint and documentation
-        uses: leanprover-community/docgen-action@deed0cdc44dd8e5de07a300773eb751d33e32fc8 # 2025-10-26
+      - name: Upload blueprint
+        uses: actions/upload-artifact@v4
         with:
-          blueprint: true
-          homepage: home_page
+          name: blueprint
+          path: _site
+          if-no-files-found: error

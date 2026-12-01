@@ -4,7 +4,11 @@
 1. Every Lean declaration under formal/core/ and examples/ at the base commit must still exist with
    the same statement: a theorem's or lemma's text up to `:=` (its proof may change), any other
    declaration in full. This is the rule the MCP tool commit_proof follows, applied to every pull
-   request however it was made. Adding declarations is fine.
+   request however it was made. Adding declarations is fine. Exempt: the generated atlas
+   primitives in formal/core/Assumptions/Generated/. They are a pure function of Mathlib and
+   TorchLean (tools/atlas/generate.py) and follow them on every version bump; check_atlas.py
+   fails if a generated file differs from tools/atlas/enumeration.json, so they cannot be
+   hand-edited to dodge this lock.
 2. A blueprint node that this change proves (not verified at the base, verified now) must say who
    proved it: the `% proved-by: {json}` line that commit_proof writes. Nodes generated from atlas
    cards and definitions are exempt.
@@ -37,6 +41,7 @@ from opentheory_mcp.lean_source import declarations, statement_text  # noqa: E40
 
 BLUEPRINT_JSON = "blueprint/blueprint.json"
 ROOTS = [r.relative_to(ROOT).as_posix() for r in LEAN_ROOTS]
+GENERATED = "formal/core/Assumptions/Generated/"
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
@@ -45,9 +50,12 @@ def git(*args: str) -> subprocess.CompletedProcess:
 
 def statements(files: dict[str, str]) -> dict[str, tuple[str, str, int]]:
     """Lean name → (statement, file, line), over {relative path: source}. The first file in path
-    order wins a duplicated name, as in the MCP server's index."""
+    order wins a duplicated name, as in the MCP server's index. Generated atlas primitives are
+    skipped (see the module docstring)."""
     out: dict[str, tuple[str, str, int]] = {}
     for rel in sorted(files):
+        if rel.startswith(GENERATED):
+            continue
         text = files[rel]
         for d in declarations(Path(rel), text):
             out.setdefault(d.name, (statement_text(text[d.start:d.end], d.kind), rel, d.line))
