@@ -141,50 +141,57 @@ card = "depth-separation-beyond-three"
 id = "thm-7.1"
 where = "Theorem 7.1"
 claim = "Gradient descent on a β-smooth empirical risk with step size at most 2/β decreases the risk, and the smallest gradient norm after t steps is O(1/t)."
-misfit = "primitive"
-need = "joint-condition"
+quantity = "T3"
+modality = "upper"
+region = ["gradient-descent", "smooth-risk"]
 
 [[result]]
 id = "thm-7.2"
 where = "Theorem 7.2"
 claim = "Gradient flow: the smallest squared gradient norm over [0, t] is at most (R̂(w(0)) − R̂(w(t)))/t."
-misfit = "primitive"
-need = "joint-condition"
+quantity = "T3"
+modality = "upper"
+region = ["gradient-flow"]
 
 [[result]]
 id = "thm-7.3"
 where = "Theorem 7.3"
 claim = "Gradient descent with step 1/β on a β-smooth convex empirical risk: R̂(w_t) − R̂(z) ≤ β‖w_0 − z‖²/(2t) for every reference point z."
-misfit = "primitive"
-need = "joint-condition"
+quantity = "T3"
+modality = "upper"
+region = ["gradient-descent", "smooth-risk", "convex-risk"]
 
 [[result]]
 id = "thm-7.4"
 where = "Theorem 7.4"
 claim = "Gradient flow on a convex empirical risk: t R̂(w(t)) + ‖w(t) − z‖²/2 ≤ t R̂(z) + ‖w(0) − z‖²/2."
-misfit = "primitive"
-need = "joint-condition"
+quantity = "T3"
+modality = "upper"
+region = ["gradient-flow", "convex-risk"]
 
 [[result]]
 id = "thm-7.5"
 where = "Theorem 7.5"
 claim = "Gradient descent with step 1/β on a λ-strongly convex, β-smooth empirical risk converges linearly, at rate exp(−tλ/β)."
-misfit = "primitive"
-need = "joint-condition"
+quantity = "T3"
+modality = "upper"
+region = ["gradient-descent", "smooth-risk", "strongly-convex-risk"]
 
 [[result]]
 id = "thm-7.6"
 where = "Theorem 7.6"
 claim = "Gradient flow on a λ-strongly convex empirical risk converges linearly, at rate exp(−2λt)."
-misfit = "primitive"
-need = "joint-condition"
+quantity = "T3"
+modality = "upper"
+region = ["gradient-flow", "strongly-convex-risk"]
 
 [[result]]
 id = "thm-7.7"
 where = "Theorem 7.7"
 claim = "Gradient descent with step 2/(β + λ) on a β-smooth, λ-strongly convex empirical risk contracts by (β − λ)/(β + λ) per step."
-misfit = "primitive"
-need = "joint-condition"
+quantity = "T3"
+modality = "upper"
+region = ["gradient-descent", "smooth-risk", "strongly-convex-risk"]
 
 [[result]]
 id = "thm-7.8"
@@ -198,8 +205,9 @@ outside = "a probability tool, used for stochastic gradient descent"
 id = "thm-8.1"
 where = "Theorem 8.1 (see Chizat and Bach 2019, Theorem 3.2)"
 claim = "Lazy training: with output scale α large enough relative to the extreme singular values of the Jacobian at initialization, gradient flow on α f(w) and on its linearization both drive the empirical risk to zero and stay close."
-misfit = "primitive"
-need = "joint-condition"
+quantity = "T3"
+modality = "upper"
+region = ["gradient-flow", "ntk", "ntk-conditioned"]
 
 # 10. Margin maximization and implicit bias
 
@@ -207,8 +215,9 @@ need = "joint-condition"
 id = "prop-10.1"
 where = "Proposition 10.1"
 claim = "For an L-homogeneous network with the exponential loss, if some parameter has empirical risk below ℓ(0)/n then the infimum of the empirical risk is 0 and is not attained."
-misfit = "quantity"
-need = "landscape"
+quantity = "T3"
+modality = "lower"
+region = ["positively-homogeneous", "exponential-tail-loss", "separable"]
 
 [[result]]
 id = "prop-10.2"
@@ -220,22 +229,25 @@ outside = "properties of the normalized margin, a tool for Theorems 10.1–10.3"
 id = "thm-10.1"
 where = "Theorem 10.1"
 claim = "Linear predictors on separable data with the exponential loss: the margin of the gradient iterates tends to the maximum margin, at rate O(ln n / ln t)."
-misfit = "quantity"
-need = "training-limit"
+quantity = "T3"
+modality = "exact"
+region = ["gradient-descent", "linear", "exponential-tail-loss", "separable"]
 
 [[result]]
 id = "thm-10.2"
 where = "Theorem 10.2"
 claim = "Time-rescaled flow with the logistic loss on separable data: the margin tends to the maximum margin at rate O(ln n /(t γ²))."
-misfit = "quantity"
-need = "training-limit"
+quantity = "T3"
+modality = "exact"
+region = ["gradient-flow", "linear", "exponential-tail-loss", "separable"]
 
 [[result]]
 id = "thm-10.3"
 where = "Theorem 10.3 (Lyu and Li 2019, simplified by Ji 2020)"
 claim = "For homogeneous networks, once the smoothed margin is positive along the gradient (Clarke) flow, it is nondecreasing."
-misfit = "quantity"
-need = "training-limit"
+quantity = "T3"
+modality = "exact"
+region = ["gradient-flow", "positively-homogeneous", "exponential-tail-loss", "separable"]
 
 # 12–13. Concentration and Rademacher complexity
 

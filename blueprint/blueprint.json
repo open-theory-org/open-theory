@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T14:40:12.570322+00:00",
+  "generatedAt": "2026-12-01T14:41:35.218248+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 644,
+  "nodesCount": 646,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -17517,6 +17517,30 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:objective:exponential-tail-loss",
+      "kind": "definition",
+      "title": "Exponentially tailed loss",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:objective"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "objective",
+        "family": "form",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/objective/exponential-tail-loss.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:objective:log-loss",
       "kind": "definition",
       "title": "Log loss",
@@ -17957,6 +17981,35 @@
           "architecture",
           "objective",
           "sampling"
+        ]
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:joint:separable",
+      "kind": "definition",
+      "title": "Separable data",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:joint"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "joint",
+        "family": "landscape",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/joint/separable.md",
+        "spans": [
+          "task",
+          "population",
+          "architecture"
         ]
       },
       "regionDependencies": []

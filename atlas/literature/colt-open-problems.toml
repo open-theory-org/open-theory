@@ -144,8 +144,9 @@ id = "2015-Choromanska15"
 where = "COLT 2015, PMLR 40"
 url = "https://proceedings.mlr.press/v40/Choromanska15.html"
 claim = "The landscape of the loss surfaces of multilayer networks (Anna Choromanska, Yann LeCun, Gérard Ben Arous)."
-misfit = "quantity"
-need = "landscape"
+quantity = "T3"
+modality = "upper"
+region = ["deep-mlp", "gen-torch-activation-activation-relu", "squared", "sgd"]
 
 [[result]]
 id = "2015-Guzman15"
