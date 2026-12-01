@@ -1,0 +1,103 @@
+# What the frame is missing, as measured by the literature entries that do not fit it.
+# Each `need` is named by the misfit entries of atlas/literature/*.toml (`need = "<id>"`), and
+# check_atlas.py lists them in atlas.json (`literature.needs`), most used first. A need is a
+# proposal for the frame, not a decision: changing the frame is the maintainers' call.
+#
+# kind: setting (the problem is not an Assumptions.Setting), quantity (no T1–T4 measures what the
+# claim is about), modality (the claim is not an upper bound, a lower bound or universality),
+# primitive (a hypothesis no conjunction of single-axis primitives states).
+
+[[need]]
+id = "online-stream"
+kind = "setting"
+text = """
+Data arrive one at a time and the learner is scored by its regret or its number of mistakes
+against a comparator, not by the population risk of one trained model. Assumptions.Extensions
+defines streams (StreamSampling), but no quantity is stated over them.
+"""
+proposal = "A setting over StreamSampling with a regret quantity, or regret as a fifth quantity on streams."
+
+[[need]]
+id = "adaptive-data"
+kind = "setting"
+text = """
+The learner chooses what it observes: bandits, reinforcement learning, active learning, data
+selection from a pool, adaptive reuse of a test set. Assumptions.Extensions defines
+AdaptiveProtocol, but no quantity is stated over it.
+"""
+proposal = "Quantities (regret, sample complexity to an ε-optimal policy) over AdaptiveProtocol."
+
+[[need]]
+id = "minimax-objective"
+kind = "setting"
+text = """
+Training solves a saddle problem (GANs, adversarial training, two-player games, mean-field
+descent-ascent), not the minimization of a loss of the prediction against a label.
+"""
+proposal = "An objective axis value for min-max objectives, with T3 measured as a duality or Nash gap."
+
+[[need]]
+id = "multi-distribution"
+kind = "setting"
+text = """
+The learner draws from several populations and is judged by the worst of them (multi-distribution,
+group-robust and collaborative learning). A setting has one population.
+"""
+proposal = "A setting indexed by a finite family of populations, with the worst-case risk."
+
+[[need]]
+id = "landscape"
+kind = "quantity"
+text = """
+A property of the training objective itself (critical points, spurious local minima, whether the
+infimum is attained, connectivity of minima), stated for no particular algorithm. T3 measures what
+an algorithm reaches.
+"""
+proposal = "A landscape quantity on (architecture, objective, data), or landscape facts as primitives that T3 theorems use."
+
+[[need]]
+id = "training-limit"
+kind = "quantity"
+text = """
+Which solution training reaches (its limit point, its direction, a cycle: implicit bias, margin
+maximization), not how small its error is. Two runs with the same error can differ here.
+"""
+proposal = "An implicit-bias quantity: the limit (or direction) of the parameters, compared to a named solution such as the max-margin one."
+
+[[need]]
+id = "computation"
+kind = "quantity"
+text = """
+A resource other than samples and training steps: memory, arithmetic, or the complexity of
+deciding a property of a network. T1–T4 measure risk and optimization error.
+"""
+proposal = "A resource quantity, or resource bounds as algorithm primitives (polynomial time, bounded memory)."
+
+[[need]]
+id = "learning-curve"
+kind = "modality"
+text = """
+A claim about how a quantity varies with the sample size or the training time (monotone in n,
+double descent, a scaling-law exponent), not a bound at one size.
+"""
+proposal = "A modality for the shape of a quantity as a function of n or t (monotone, power law with exponent α)."
+
+[[need]]
+id = "relative-claim"
+kind = "modality"
+text = """
+A claim relating two choices on the same region (one algorithm converges faster than another;
+one problem reduces to another), not a bound on one quantity.
+"""
+proposal = "A comparison modality between two regions that differ on one axis, or reductions as bridge-like cards."
+
+[[need]]
+id = "joint-condition"
+kind = "primitive"
+text = """
+A hypothesis on the training objective as a whole, combining the model, the loss and the data:
+smoothness, convexity, strong convexity or a Polyak–Łojasiewicz inequality of the empirical risk,
+or a lower bound on the least eigenvalue of the kernel at initialization. Region.satisfies can
+state it, but no conjunction of single-axis primitives does.
+"""
+proposal = "A family of joint primitives on (architecture, objective, data), with lemmas deriving them from single-axis ones (a linear model with a convex loss has a convex risk)."

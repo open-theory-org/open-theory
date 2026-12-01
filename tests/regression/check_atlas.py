@@ -44,6 +44,12 @@ Generated views (rewritten by --write, compared otherwise):
 - one `% atlas: {...}` metadata line in each blueprint node a theorem card points to (quantity,
   modality and region), read by blueprint/export_blueprint.py.
 
+atlas/literature/*.toml files reference sets of results and open problems as fitting the frame,
+not fitting it (with a need of atlas/literature/needs.toml) or outside the subject; atlas.json
+(`literature`) and map part V carry the fit rates and the needs. atlas/gaps.toml dismisses gaps that
+are not questions; open theorem cards are questions, never coverage, and gaps count only
+established theorems.
+
 atlas/chapters.toml assigns each \\chapter of content.tex to a part (assumptions, theorems, bridge);
 the check fails on a chapter with no part or a listed title that is not a chapter, and
 atlas/atlas.json (`chapters`) carries the assignment.
@@ -68,6 +74,9 @@ EXCLUSIONS = TOOLS / "exclusions.toml"
 MAP = ATLAS / "map.md"
 JSON_OUT = ATLAS / "atlas.json"
 CHAPTERS = ATLAS / "chapters.toml"
+LITERATURE = ATLAS / "literature"
+NEEDS = LITERATURE / "needs.toml"
+GAPS = ATLAS / "gaps.toml"
 CONTENT = ROOT / "blueprint" / "src" / "content.tex"
 for _arg in sys.argv[1:]:
     if _arg.startswith("--content="):
@@ -102,7 +111,11 @@ BRIDGE_STATUS = {"proved", "open", "published"}
 ACCESS = ["samples", "queries"]
 PARTS = ["assumptions", "theorems", "bridge"]
 UNASSIGNED_CHAPTERS = {"Introduction"}
-RELATIONS = {"implements", "adapts", "formalizes", "background", "contrasts"}
+RELATIONS = {"implements", "adapts", "formalizes", "background", "contrasts", "poses", "proves"}
+MISFIT_KINDS = ["setting", "quantity", "modality", "primitive"]
+PROBLEM_STATUS = ["open", "partial", "resolved"]
+GAP_KINDS = ["empty_pairs", "instance_pairs", "unmatched_upper", "unmatched_lower"]
+TRIAGE_KINDS = GAP_KINDS + ["unreached_blueprint"]
 FIELDS = {
     "primitive": ({"id", "axis", "family", "status", "lean", "reuses", "references"},
                   {"implies", "specializes"}),
@@ -130,6 +143,7 @@ TEX = {
     "⨆": "$\\bigsqcup$", "⨅": "$\\bigsqcap$", "𝒯": "$\\mathcal{T}$", "𝔓": "$\\mathfrak{P}$",
     "≠": "$\\neq$", "•": "$\\bullet$", "τ": "$\\tau$", "∧": "$\\wedge$", "Θ": "$\\Theta$",
     "δ": "$\\delta$", "Δ": "$\\Delta$", "π": "$\\pi$",
+    "β": "$\\beta$", "λ": "$\\lambda$", "ω": "$\\omega$", "⋯": "$\\cdots$",
 }
 
 
@@ -413,6 +427,8 @@ def main() -> int:
             errors.append(f"{where}: status {card['status']} not in {sorted(THEOREM_STATUS)}")
         if card["status"] in {"proved", "sorry"} and not card["lean"]:
             errors.append(f"{where}: a {card['status']} theorem names its Lean declaration")
+        if card["status"] == "open" and not card["references"]:
+            errors.append(f"{where}: an open theorem names the source that poses it (references)")
         if card["region_lean"] not in REGION_LEAN:
             errors.append(f"{where}: region_lean {card['region_lean']} not in {sorted(REGION_LEAN)}")
         if card.get("blueprint") and card["blueprint"] not in labels:
@@ -477,6 +493,8 @@ def main() -> int:
     new_content = render_blueprint(content, prims, insts, thms, index, errors, gen, bridge)
     chapters = chapter_parts(new_content, errors)
     data = atlas_data(prims, insts, thms, implies, gen, bridge, new_content, chapters)
+    triage_gaps(data, errors)
+    data["literature"] = literature(prims, thms, bib, errors)
     new_json = dump_json(data)
     new_map = render_map(prims, insts, thms, implies, gen, coverage, bridge, data)
     if errors:
@@ -794,11 +812,16 @@ def theorem_matrix(prims, thms, implies):
         for q in QUANTITIES:
             for m in MODALITIES:
                 downward = m in DOWNWARD
-                covering, touching = [], []
+                covering, touching, questions = [], [], []
                 formal_cov = informal_cov = partial = False
                 for tid, card, reg, reg_clos in by_qm[(q, m)]:
                     covers = (reg <= cp) if downward else (pid in reg_clos)
                     touches = (pid in reg_clos) if downward else (reg <= cp)
+                    if card["status"] == "open":
+                        # an open theorem is a question about the cell, not partial coverage
+                        if covers:
+                            questions.append(tid)
+                        continue
                     if covers:
                         covering.append(tid)
                         if card["status"] != "proved":
@@ -813,7 +836,8 @@ def theorem_matrix(prims, thms, implies):
                 state = ("covered" if formal_cov else "covered-informal" if informal_cov
                          else "touched" if partial else "open")
                 cells[(pid, q, m)] = CELL_SYMBOL[state]
-                detail[(pid, q, m)] = {"state": state, "covering": covering, "touching": touching}
+                detail[(pid, q, m)] = {"state": state, "covering": covering, "touching": touching,
+                                       **({"questions": questions} if questions else {})}
     return clos, cells, detail
 
 
@@ -1005,6 +1029,190 @@ def chapter_parts(content: str, errors: list[str]) -> dict[str, str]:
     return {t: part_of[t] for t in titles if t in part_of}
 
 
+def gap_key(kind: str, row: dict) -> tuple:
+    return {"empty_pairs": lambda r: (r["quantity"], r["modality"]),
+            "instance_pairs": lambda r: (r["instance"], r["quantity"], r["modality"]),
+            "unmatched_upper": lambda r: (r["theorem"],),
+            "unmatched_lower": lambda r: (r["theorem"],),
+            "unreached_blueprint": lambda r: (r["label"],)}[kind](row)
+
+
+def triage_gaps(data: dict, errors: list[str]) -> None:
+    """atlas/gaps.toml: the gaps that are not questions, each with a reason.
+
+    Every gap of GAP_KINDS is then addressed (an open theorem would close it: `questions`),
+    dismissed (`dismissed`, the reason) or untriaged. A dismissal that matches no current gap,
+    or a gap both addressed and dismissed, is an error: the reason no longer applies."""
+    raw = tomllib.loads(GAPS.read_text(encoding="utf-8")) if GAPS.exists() else {}
+    where = str(GAPS.relative_to(ROOT))
+    g = data["gaps"]
+    for i, d in enumerate(raw.get("dismiss", [])):
+        kind, why = d.get("gap"), d.get("why", "").strip()
+        at = f"{where}: dismiss #{i + 1} ({kind})"
+        if kind not in TRIAGE_KINDS:
+            errors.append(f"{at}: gap must be one of {TRIAGE_KINDS}")
+            continue
+        if not why:
+            errors.append(f"{at}: says why the gap is not a question")
+        fields = {k: v for k, v in d.items() if k not in {"gap", "why"}}
+        hits = [r for r in g[kind] if all(r.get(k) == v for k, v in fields.items())]
+        if not hits:
+            errors.append(f"{at}: matches no current gap {fields}; remove it")
+        for r in hits:
+            if r.get("questions"):
+                errors.append(f"{at}: {gap_key(kind, r)} is addressed by {r['questions']}, not dismissed")
+            elif "dismissed" in r:
+                errors.append(f"{at}: {gap_key(kind, r)} is already dismissed")
+            else:
+                r["dismissed"] = why
+    data["summary"]["unreached_blueprint_dismissed"] = sum(
+        1 for r in g["unreached_blueprint"] if "dismissed" in r)
+    rows = [r for kind in GAP_KINDS for r in g[kind]]
+    data["summary"]["gaps"] = {
+        "total": len(rows),
+        "addressed": sum(1 for r in rows if r.get("questions")),
+        "dismissed": sum(1 for r in rows if "dismissed" in r),
+        "untriaged": sum(1 for r in rows if not r.get("questions") and "dismissed" not in r),
+    }
+
+
+def literature(prims, thms, bib: set[str], errors: list[str]) -> dict:
+    """atlas/literature/: reference sets of deep-learning-theory results and open problems, each
+    filed as fitting the frame (region × quantity × modality), not fitting it (with the missing
+    piece, a `need` of atlas/literature/needs.toml), or outside the subject (with a reason).
+    Returns the fit rates, the needs (the frame changes the misfits ask for) and the entries."""
+    if not LITERATURE.exists():
+        return {}
+    nwhere = str(NEEDS.relative_to(ROOT))
+    needs = {}
+    for n in tomllib.loads(NEEDS.read_text(encoding="utf-8")).get("need", []):
+        if n.get("kind") not in MISFIT_KINDS:
+            errors.append(f"{nwhere}: need {n.get('id')}: kind must be one of {MISFIT_KINDS}")
+        if not n.get("text", "").strip():
+            errors.append(f"{nwhere}: need {n.get('id')}: text says what is missing")
+        if n.get("id") in needs:
+            errors.append(f"{nwhere}: need {n.get('id')} defined twice")
+        needs[n.get("id")] = n
+
+    def link_ok(item: dict, at: str) -> bool:
+        if "key" in item and item["key"] not in bib:
+            errors.append(f"{at}: reference {item['key']} not in references.bib")
+        if "url" in item and not str(item["url"]).startswith("https://"):
+            errors.append(f"{at}: url must be https")
+        return "key" in item or "url" in item
+
+    sources, entries, used = [], [], {nid: [] for nid in needs}
+    for path in sorted(LITERATURE.glob("*.toml")):
+        if path == NEEDS:
+            continue
+        sid, where = path.stem, str(path.relative_to(ROOT))
+        raw = tomllib.loads(path.read_text(encoding="utf-8"))
+        src = raw.get("source", {})
+        for f in ("title", "scope"):
+            if not str(src.get(f, "")).strip():
+                errors.append(f"{where}: [source] needs {f}")
+        src_link = link_ok(src, f"{where} [source]")
+        ids: set[str] = set()
+        counts = {"results": 0, "fits": 0, "misfits": {k: 0 for k in MISFIT_KINDS}, "outside": 0}
+        for r in raw.get("result", []):
+            rid = r.get("id", "?")
+            at = f"{where}: {rid}"
+            if rid in ids:
+                errors.append(f"{at}: id used twice")
+            ids.add(rid)
+            for f in ("where", "claim"):
+                if not str(r.get(f, "")).strip():
+                    errors.append(f"{at}: needs {f}")
+            if not link_ok(r, at) and not src_link:
+                errors.append(f"{at}: needs a key or url (or one on [source])")
+            outcomes = [o for o in ("quantity", "misfit", "outside") if o in r]
+            if len(outcomes) != 1:
+                errors.append(f"{at}: exactly one of quantity (fits), misfit, outside")
+                continue
+            entry = {"source": sid, "id": rid}
+            counts["results"] += 1
+            if "quantity" in r:
+                counts["fits"] += 1
+                if r["quantity"] not in QUANTITIES:
+                    errors.append(f"{at}: quantity {r['quantity']} not in {list(QUANTITIES)}")
+                if r.get("modality") not in MODALITIES:
+                    errors.append(f"{at}: modality {r.get('modality')} not in {MODALITIES}")
+                for pid in r.get("region", []):
+                    if pid not in prims:
+                        errors.append(f"{at}: unknown primitive {pid}")
+                entry.update(outcome="fits", quantity=r["quantity"], modality=r.get("modality"),
+                             region=r.get("region", []))
+                if "card" in r:
+                    card = thms.get(r["card"], (None, None))[1]
+                    if card is None:
+                        errors.append(f"{at}: card {r['card']} is not a theorem card")
+                    elif (card["quantity"], card["modality"]) != (r["quantity"], r.get("modality")):
+                        errors.append(f"{at}: card {r['card']} is {card['quantity']} "
+                                      f"{card['modality']}, the entry {r['quantity']} {r.get('modality')}")
+                    entry["card"] = r["card"]
+            elif "misfit" in r:
+                kind, need = r["misfit"], r.get("need")
+                if kind not in MISFIT_KINDS:
+                    errors.append(f"{at}: misfit {kind} not in {MISFIT_KINDS}")
+                elif need not in needs:
+                    errors.append(f"{at}: need {need} not in {nwhere}")
+                elif needs[need]["kind"] != kind:
+                    errors.append(f"{at}: need {need} is a missing {needs[need]['kind']}, not {kind}")
+                else:
+                    counts["misfits"][kind] += 1
+                    used[need].append(f"{sid}/{rid}")
+                entry.update(outcome="misfit", misfit=kind, need=need)
+            else:
+                counts["outside"] += 1
+                if not str(r["outside"]).strip():
+                    errors.append(f"{at}: outside says why")
+                entry.update(outcome="outside")
+            if "problem" in r:
+                if r["problem"] not in PROBLEM_STATUS:
+                    errors.append(f"{at}: problem {r['problem']} not in {PROBLEM_STATUS}")
+                by = r.get("resolved_by", [])
+                if r["problem"] != "open" and not by:
+                    errors.append(f"{at}: a {r['problem']} problem names resolved_by")
+                for b in by:
+                    if not link_ok(b, f"{at} resolved_by"):
+                        errors.append(f"{at}: resolved_by entries need a key or url")
+                card = thms.get(r.get("card"), (None, None))[1]
+                # a partly resolved problem keeps an open card: what remains is still open
+                if card is not None and (card["status"] == "open") != (r["problem"] in {"open", "partial"}):
+                    errors.append(f"{at}: problem is {r['problem']}, card {r['card']} is {card['status']}")
+                entry["problem"] = r["problem"]
+            entries.append(entry)
+        decided = counts["fits"] + sum(counts["misfits"].values())
+        sources.append({"id": sid, "title": src.get("title", ""), "scope": src.get("scope", ""),
+                        **counts, "fit_rate": round(counts["fits"] / decided, 3) if decided else None})
+    for nid, n in needs.items():
+        if not used[nid]:
+            errors.append(f"{nwhere}: need {nid} is used by no entry; remove it")
+    total = {"results": sum(x["results"] for x in sources), "fits": sum(x["fits"] for x in sources),
+             "misfits": {k: sum(x["misfits"][k] for x in sources) for k in MISFIT_KINDS},
+             "outside": sum(x["outside"] for x in sources)}
+    decided = total["fits"] + sum(total["misfits"].values())
+    total["fit_rate"] = round(total["fits"] / decided, 3) if decided else None
+    named = {e["card"] for e in entries if "card" in e}
+    for tid, (path, card, _, _) in thms.items():
+        if card["status"] == "open" and tid not in named and not any(
+                ref.get("relation") == "poses" for ref in card["references"]):
+            errors.append(f"{path.relative_to(ROOT)}: an open theorem is named by a literature "
+                          f"entry or cites the source that poses it (relation poses)")
+    probs = [e for e in entries if "problem" in e]
+    return {
+        "sources": sources,
+        "total": total,
+        "needs": [{"id": nid, "kind": n["kind"], "text": n["text"].strip(), "results": used[nid]}
+                  for nid, n in sorted(needs.items(), key=lambda kv: (-len(used[kv[0]]), kv[0]))],
+        "problems": {**{st: sum(1 for e in probs if e["problem"] == st) for st in PROBLEM_STATUS},
+                     "open_fitting_uncarded": [f"{e['source']}/{e['id']}" for e in probs
+                                               if e["problem"] == "open" and e["outcome"] == "fits"
+                                               and "card" not in e]},
+        "entries": entries,
+    }
+
+
 def dump_json(data: dict) -> str:
     """JSON with one record per line inside lists, so that diffs stay readable."""
     def dump(v, depth: int) -> str:
@@ -1031,28 +1239,48 @@ def atlas_data(prims, insts, thms, implies, gen, bridge, content, chapters) -> d
     theorems = [{"id": tid, "quantity": c["quantity"], "modality": c["modality"],
                  "status": c["status"], "region": c["region"], "region_lean": c["region_lean"]}
                 for tid, (_, c, _, _) in sorted(thms.items())]
-    instances = [{"instance": iid, "quantity": q, "modality": m,
-                  "theorems": [tid for tid, (_, t, _, _) in sorted(thms.items())
-                               if t["quantity"] == q and t["modality"] == m
-                               and applies(icard, t, prims, implies)]}
-                 for iid, (_, icard, _, _) in sorted(insts.items()) for q, m in pairs]
+    # Gaps count established theorems (proved, sorry, published). An open theorem names a gap,
+    # it does not fill one: it is listed under `questions`.
+    known = {tid: c for tid, (_, c, _, _) in thms.items() if c["status"] != "open"}
+    asked = {tid: c for tid, (_, c, _, _) in thms.items() if c["status"] == "open"}
+
+    def applying(group: dict, icard: dict, q: str, m: str) -> list[str]:
+        return [tid for tid, t in sorted(group.items())
+                if t["quantity"] == q and t["modality"] == m and applies(icard, t, prims, implies)]
+
+    instances = []
+    for iid, (_, icard, _, _) in sorted(insts.items()):
+        for q, m in pairs:
+            row = {"instance": iid, "quantity": q, "modality": m,
+                   "theorems": applying(known, icard, q, m)}
+            if applying(asked, icard, q, m):
+                row["questions"] = applying(asked, icard, q, m)
+            instances.append(row)
     bridge_rows = [{"primitive": pid, "axis": prims[pid][1]["axis"], "access": acc, **braw[pid][acc]}
                    for pid in sorted(braw) for acc in ACCESS]
     matched, unmatched_upper, unmatched_lower = [], [], []
-    for q in QUANTITIES:
+
+    def side(group: dict, q: str, m: str) -> list[tuple[str, set[str]]]:
         # theorems on all settings are kept apart, as in the cells
-        ups = [(tid, set(c["region"])) for tid, (_, c, _, _) in sorted(thms.items())
-               if c["quantity"] == q and c["modality"] == "upper" and c["region"]]
-        lows = [(tid, set(c["region"])) for tid, (_, c, _, _) in sorted(thms.items())
-                if c["quantity"] == q and c["modality"] == "lower" and c["region"]]
+        return [(tid, set(c["region"])) for tid, c in sorted(group.items())
+                if c["quantity"] == q and c["modality"] == m and c["region"]]
+
+    for q in QUANTITIES:
+        ups, lows = side(known, q, "upper"), side(known, q, "lower")
         for u, ru in ups:
             for l, rl in lows:
                 if ru <= closure(rl, implies):
                     matched.append({"quantity": q, "upper": u, "lower": l})
-        unmatched_upper += [{"quantity": q, "theorem": u} for u, _ in ups
-                            if not any(x["upper"] == u for x in matched)]
-        unmatched_lower += [{"quantity": q, "theorem": l} for l, _ in lows
-                            if not any(x["lower"] == l for x in matched)]
+        for u, ru in ups:
+            if not any(x["upper"] == u for x in matched):
+                row = {"quantity": q, "theorem": u}
+                ask = [l for l, rl in side(asked, q, "lower") if ru <= closure(rl, implies)]
+                unmatched_upper.append({**row, "questions": ask} if ask else row)
+        for l, rl in lows:
+            if not any(x["lower"] == l for x in matched):
+                row = {"quantity": q, "theorem": l}
+                ask = [u for u, ru in side(asked, q, "upper") if ru <= closure(rl, implies)]
+                unmatched_lower.append({**row, "questions": ask} if ask else row)
     open_cards = ([{"id": tid, "part": "theorem", "status": c["status"]}
                    for tid, (_, c, _, _) in sorted(thms.items()) if c["status"] != "proved"]
                   + [{"id": bid, "part": "bridge", "status": c["status"]}
@@ -1068,7 +1296,8 @@ def atlas_data(prims, insts, thms, implies, gen, bridge, content, chapters) -> d
             "instances": len(insts), "theorems": len(thms), "bridge_cards": len(bridge),
             "cells": {st: count(st) for st in CELL_SYMBOL},
             "pairs_with_a_theorem": sum(1 for q, m in pairs if any(
-                t["quantity"] == q and t["modality"] == m for t in theorems)),
+                t["quantity"] == q and t["modality"] == m for t in known.values())),
+            "open_theorems": len(asked),
             "world_primitives": len(braw),
             "bridge_known": {acc: sum(1 for r in braw.values() if r[acc]["status"] != "open")
                              for acc in ACCESS},
@@ -1081,10 +1310,17 @@ def atlas_data(prims, insts, thms, implies, gen, bridge, content, chapters) -> d
         "instances": instances,
         "bridge": bridge_rows,
         "gaps": {
-            "empty_pairs": [{"quantity": q, "modality": m} for q, m in pairs if not any(
-                t["quantity"] == q and t["modality"] == m for t in theorems)],
+            "empty_pairs": [
+                {"quantity": q, "modality": m,
+                 **({"questions": ask} if (ask := sorted(
+                     tid for tid, t in asked.items() if t["quantity"] == q and t["modality"] == m))
+                    else {})}
+                for q, m in pairs
+                if not any(t["quantity"] == q and t["modality"] == m for t in known.values())],
             "instance_pairs": [{"instance": r["instance"], "quantity": r["quantity"],
-                                "modality": r["modality"]} for r in instances if not r["theorems"]],
+                                "modality": r["modality"],
+                                **({"questions": r["questions"]} if r.get("questions") else {})}
+                               for r in instances if not r["theorems"]],
             "matched_bounds": matched,
             "unmatched_upper": unmatched_upper,
             "unmatched_lower": unmatched_lower,
@@ -1098,15 +1334,28 @@ def render_questions(data: dict, insts, thms, link) -> list[str]:
     """Part IV: the open questions, from the gap views of atlas.json."""
     g = data["gaps"]
     tl = lambda tid: link(tid, thms[tid][0])
+    def mark(r: dict) -> str:
+        if r.get("questions"):
+            return " (asked: " + ", ".join(tl(t) for t in r["questions"]) + ")"
+        if "dismissed" in r:
+            return " (dismissed: " + r["dismissed"] + ")"
+        return ""
+
     by_inst: dict[str, list[str]] = {}
     for r in g["instance_pairs"]:
-        by_inst.setdefault(r["instance"], []).append(f"{r['quantity']} {r['modality']}")
+        by_inst.setdefault(r["instance"], []).append(f"{r['quantity']} {r['modality']}{mark(r)}")
     out = [
         "", "## IV. Open questions", "",
         "The units of open work, as opposed to the cells of II.2 and III.2, which index coverage.",
         "Machine-readable: [atlas.json](atlas.json) (`gaps`).", "",
+        "Gaps count established theorems (proved, sorry, published). An open theorem does not fill a",
+        "gap: it is listed as *asked* on the gap it would close. A gap that is not a question is",
+        "*dismissed* with a reason in [gaps.toml](gaps.toml). "
+        + "Triage: {total} gaps, {addressed} asked, {dismissed} dismissed, {untriaged} untriaged.".format(
+            **data["summary"]["gaps"]),
+        "",
         "**Empty (quantity, modality) pairs.** "
-        + (", ".join(f"{r['quantity']} {r['modality']}" for r in g["empty_pairs"]) or "none") + ".",
+        + (", ".join(f"{r['quantity']} {r['modality']}{mark(r)}" for r in g["empty_pairs"]) or "none") + ".",
         "",
         "**Instances × (quantity, modality) with no theorem that applies.**", "",
     ]
@@ -1122,9 +1371,9 @@ def render_questions(data: dict, insts, thms, link) -> list[str]:
         "- Matched: " + (", ".join(f"{tl(x['upper'])} ↔ {tl(x['lower'])} ({x['quantity']})"
                                    for x in g["matched_bounds"]) or "none") + ".",
         "- Upper bounds with no matching lower bound: "
-        + (", ".join(f"{tl(x['theorem'])} ({x['quantity']})" for x in g["unmatched_upper"]) or "none") + ".",
+        + (", ".join(f"{tl(x['theorem'])} ({x['quantity']}){mark(x)}" for x in g["unmatched_upper"]) or "none") + ".",
         "- Lower bounds with no matching upper bound: "
-        + (", ".join(f"{tl(x['theorem'])} ({x['quantity']})" for x in g["unmatched_lower"]) or "none") + ".",
+        + (", ".join(f"{tl(x['theorem'])} ({x['quantity']}){mark(x)}" for x in g["unmatched_lower"]) or "none") + ".",
         "",
         "**Cards not proved** (open, sorry or published): "
         + (", ".join(f"`{c['id']}` ({c['status']})" for c in g["open_cards"]) or "none") + ".",
@@ -1142,6 +1391,41 @@ def render_questions(data: dict, insts, thms, link) -> list[str]:
     ]
     for k in sorted(kinds):
         out.append(f"- {k} ({len(kinds[k])}): " + ", ".join(kinds[k]) + ".")
+    return out
+
+
+def render_literature(lit: dict, thms, link) -> list[str]:
+    """Part V: how much of a reference literature the frame can state, and what it is missing."""
+    if not lit:
+        return []
+    pct = lambda x: "–" if x is None else f"{round(100 * x)}%"
+    out = [
+        "", "## V. Literature", "",
+        "Reference sets of deep-learning-theory results and open problems ([literature/](literature/)),",
+        "each filed as fitting the frame (a region, a quantity and a modality), not fitting it (with",
+        "what is missing), or outside the subject. The fit rate is fits / (fits + misfits).",
+        "Machine-readable: [atlas.json](atlas.json) (`literature`).", "",
+        "| Source | Filed | Fit | Misfit (setting, quantity, modality, primitive) | Outside | Fit rate |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for x in lit["sources"] + [{"id": "**total**", **lit["total"]}]:
+        name = x["id"] if x["id"].startswith("**") else f"[{x['title']}](literature/{x['id']}.toml)"
+        m = x["misfits"]
+        out.append(f"| {name} | {x['results']} | {x['fits']} | {sum(m.values())} "
+                   f"({m['setting']}, {m['quantity']}, {m['modality']}, {m['primitive']}) | "
+                   f"{x['outside']} | {pct(x['fit_rate'])} |")
+    out += ["", "**What the misfits ask of the frame** ([literature/needs.toml](literature/needs.toml)),",
+            "most needed first:", ""]
+    for n in lit["needs"]:
+        out.append(f"- `{n['id']}` ({n['kind']}, {len(n['results'])}): " + " ".join(n["text"].split()))
+    pr = lit["problems"]
+    carded = sorted({e["card"] for e in lit["entries"] if e.get("problem") and "card" in e})
+    out += ["", f"**Open problems filed:** {pr['open']} open, {pr['partial']} partly resolved, "
+            f"{pr['resolved']} resolved. Theorem cards: "
+            + (", ".join(link(c, thms[c][0]) for c in carded) or "none") + "."]
+    if pr["open_fitting_uncarded"]:
+        out.append("Open problems that fit the frame but have no card yet: "
+                   + ", ".join(f"`{e}`" for e in pr["open_fitting_uncarded"]) + ".")
     return out
 
 
@@ -1203,6 +1487,7 @@ def render_map(prims, insts, thms, implies, gen, coverage, bridge, data) -> str:
     out += render_theorems(prims, insts, thms, implies, gen, by_axis, cells, link)
     out += render_bridge(bridge, by_axis, brows, link)
     out += render_questions(data, insts, thms, link)
+    out += render_literature(data.get("literature", {}), thms, link)
     out.append("")
     return "\n".join(out)
 

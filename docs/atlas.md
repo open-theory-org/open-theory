@@ -10,11 +10,16 @@ OpenTheory organizes the mathematics of deep learning in three parts.
 
 The first two say what is true where. The bridge says how a real task, whose structure nobody
 gives us, gets a theorem. The generated map, [atlas/map.md](../atlas/map.md), has the same three
-parts, each with its gaps, and a fourth, **open questions**: the units of open work, as opposed
+parts, each with its gaps, a fourth, **open questions**: the units of open work, as opposed
 to the cells, which index coverage. They are the empty (quantity, modality) pairs, the instances ×
 pairs with no theorem, the *unmatched bounds* (an upper theorem on `R` and a lower one on `R'` of
 the same quantity are matched when `R ⊆ C(R')`, so both hold on both regions; matching does not
-mean the rates agree), cards not yet proved, and blueprint entries that no card reaches. Everything
+mean the rates agree), cards not yet proved, and blueprint entries that no card reaches, and a fifth,
+**literature**: how much of a reference literature the frame can state (fit rate) and what the
+results that do not fit ask of it ([atlas/literature/](../atlas/literature/)). An *open* theorem card
+is a sourced question (a precise claim nobody has proved); it is listed on the gap it would close
+and never counts as coverage. Gaps that are not questions are dismissed with a reason in
+[atlas/gaps.toml](../atlas/gaps.toml). Everything
 the map computes is also in [atlas/atlas.json](../atlas/atlas.json), so other tools never
 reimplement the closure, modality and access rules. The blueprint's chapters belong to the three
 parts too: [atlas/chapters.toml](../atlas/chapters.toml) assigns each `\chapter` of the blueprint to
@@ -312,6 +317,11 @@ Card formats are in [atlas/README.md](../atlas/README.md).
   `"queries"` on every `local-to-global`, `tester` and `limit` card with non-empty `primitives`).
 - **A paper.** Extract its definitions into primitive cards and its results into theorem cards.
   A result that is published but not yet in Lean has status `published`.
+- **An open problem.** File it in `atlas/literature/` (fits, misfit with its need, or outside). If
+  it fits and is still open, add a theorem card with status `open`, the region it is posed on, and
+  the source that poses it (`relation = "poses"`).
+- **A reference set.** File every result of a book, notes or survey in `atlas/literature/` with a
+  `scope` saying what was filed: its fit rate measures the frame.
 
 Run `python3 tests/regression/check_atlas.py --write` to regenerate the views: `atlas/map.md`, `atlas/atlas.json`, and
 the generated block of `blueprint/src/content.tex` with one blueprint node per axis, primitive,

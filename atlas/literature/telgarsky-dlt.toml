@@ -1,0 +1,390 @@
+[source]
+title = "Telgarsky, Deep learning theory lecture notes (2021)"
+key = "telgarsky2021dlt"
+url = "https://mjt.cs.illinois.edu/dlt/"
+scope = """
+Every numbered Theorem and Proposition of the notes (version 2021-10-27): approximation
+(sections 2–5), optimization (7–10) and generalization (12–17), and the two questions the notes
+leave open (remarks in sections 5 and 17). Lemmas and corollaries are proof steps and are not
+filed. Probability and analysis tools (Markov, Chernoff, Hoeffding, Azuma, McDiarmid, Massart,
+Dudley, Stone–Weierstrass, Warren) are filed as outside: they are not claims about a learning
+problem. Capacity bounds (Rademacher complexity, covering numbers, VC dimension of a class) are
+filed as T4 upper bounds, which they give through the uniform deviation theorem (13.1, 17.1).
+"""
+
+# 2. Classical approximations and universal approximation
+
+[[result]]
+id = "prop-2.1"
+where = "Proposition 2.1"
+claim = "A ρ-Lipschitz g : ℝ → ℝ is approximated within ε, uniformly on [0, 1], by a two-layer network of ⌈ρ/ε⌉ threshold units."
+quantity = "T2"
+modality = "upper"
+region = ["lipschitz", "two-layer", "activations-are", "width-le", "bounded-support"]
+
+[[result]]
+id = "thm-2.1"
+where = "Theorem 2.1"
+claim = "A continuous g on [0, 1]^d with modulus δ at scale ε is approximated within 2ε in L1 by a three-layer ReLU network with O(1/δ^d) units."
+quantity = "T2"
+modality = "upper"
+region = ["continuous", "deep-mlp", "gen-torch-activation-activation-relu", "width-le", "continuous-uniform"]
+
+[[result]]
+id = "thm-2.2"
+where = "Theorem 2.2 (Stone–Weierstrass)"
+claim = "A point-separating algebra of continuous functions is dense in the continuous functions on a compact set."
+outside = "an analysis tool, used to prove universal approximation"
+
+[[result]]
+id = "thm-2.3"
+where = "Theorem 2.3 (Hornik, Stinchcombe, White 1989)"
+claim = "Two-layer networks with a continuous sigmoidal activation are universal approximators: they approximate every continuous function uniformly on compact sets."
+quantity = "T2"
+modality = "upper"
+region = ["continuous", "two-layer", "gen-torch-activation-activation-sigmoid", "bounded-support"]
+card = "universal-approximation"
+
+# 3. Infinite-width Fourier representations and the Barron norm
+
+[[result]]
+id = "prop-3.1"
+where = "Proposition 3.1"
+claim = "A differentiable g with g(0) = 0 is an integral of threshold units on [0, 1]: g(x) = ∫ 1[x ≥ b] g′(b) db."
+outside = "an identity (fundamental theorem of calculus), used for infinite-width representations"
+
+[[result]]
+id = "thm-3.1"
+where = "Theorem 3.1 (after Barron 1993)"
+claim = "A function with finite Barron constant is an infinite-width two-layer cosine network on the unit ball; sampling it (Maurey) gives width-m networks with error O(1/√m), free of the dimension."
+quantity = "T2"
+modality = "upper"
+region = ["barron", "two-layer", "width-le", "bounded-support"]
+
+# 4. Approximation near initialization and the neural tangent kernel
+
+[[result]]
+id = "prop-4.1"
+where = "Proposition 4.1"
+claim = "With a β-smooth activation, a two-layer network is within β‖W − V‖²_F / (2√m) of its linearization at V."
+outside = "a bound on a network's distance to its linearization, a tool for the NTK analysis of sections 4 and 8"
+
+[[result]]
+id = "thm-4.1"
+where = "Theorem 4.1"
+claim = "The linearized (NTK) features of a wide two-layer network at a random initialization are a universal approximator over a compact domain."
+quantity = "T2"
+modality = "upper"
+region = ["continuous", "two-layer", "ntk", "gaussian-init", "bounded-support"]
+
+# 5. Benefits of depth
+
+[[result]]
+id = "prop-5.1"
+where = "Proposition 5.1"
+claim = "The L-fold composition of the tent map Δ is Δ applied to the fractional part of 2^(L−1) x."
+outside = "an identity about the tent map, used for the depth separation (Theorem 5.1)"
+
+[[result]]
+id = "thm-5.1"
+where = "Theorem 5.1 (Telgarsky 2015, 2016)"
+claim = "Depth separation: Δ composed L² + 2 times is a ReLU network with O(L²) layers and units, but every ReLU network with at most 2^L units and L layers is at L1 distance at least 1/32 from it on [0, 1]."
+quantity = "T2"
+modality = "lower"
+region = ["lipschitz", "continuous-uniform", "deep-mlp", "gen-torch-activation-activation-relu", "depth-le", "width-le"]
+
+[[result]]
+id = "thm-5.2-upper"
+where = "Theorem 5.2, items 1–3 (after Yarotsky 2016)"
+claim = "x ↦ x² on [0, 1] is approximated within 4^(−i−1) by a ReLU network with O(i) layers and units."
+quantity = "T2"
+modality = "upper"
+region = ["smooth", "deep-mlp", "gen-torch-activation-activation-relu", "depth-le", "width-le", "continuous-uniform"]
+
+[[result]]
+id = "thm-5.2-lower"
+where = "Theorem 5.2, item 4"
+claim = "Every ReLU network f with at most L layers and N units has ∫₀¹ (f(x) − x²)² dx ≥ 1/(5760 (2N/L)^(4L)): approximating x² to accuracy ε with O(ln(1/ε)) units needs Ω(ln(1/ε)) layers."
+quantity = "T2"
+modality = "lower"
+region = ["smooth", "deep-mlp", "gen-torch-activation-activation-relu", "depth-le", "width-le", "continuous-uniform"]
+
+[[result]]
+id = "thm-5.3"
+where = "Theorem 5.3 (sketch, after Yarotsky 2016 and Schmidt-Hieber 2017)"
+claim = "A function on [0, 1]^d with bounded derivatives up to order r is approximated within ε uniformly by a ReLU network of depth Õ(ln(1/ε)) and width Õ(ε^(−d/r))."
+quantity = "T2"
+modality = "upper"
+region = ["smooth", "deep-mlp", "gen-torch-activation-activation-relu", "depth-le", "width-le", "continuous-uniform"]
+
+[[result]]
+id = "thm-5.4"
+where = "Theorem 5.4"
+claim = "An explicit ReLU construction for functions with bounded derivatives up to order r, with error M r d^r (s^(−r) + 4d 2^d 4^(−k)) at O(k(r + d)) layers."
+quantity = "T2"
+modality = "upper"
+region = ["smooth", "deep-mlp", "gen-torch-activation-activation-relu", "depth-le", "width-le", "continuous-uniform"]
+
+[[result]]
+id = "depth-separation-open"
+where = "Section 5, remarks after Theorem 5.1"
+claim = "The notes separate depth O(L²) from depth L (Theorem 5.1) and cite the separation of two hidden layers from one (Eldan and Shamir); “other variants of this problem are open”, with evidence that separating constant depths is hard (Vardi and Shamir 2020). Open: a function that polynomial-size ReLU networks of some constant depth k′ approximate and polynomial-size networks of a smaller constant depth k ≥ 3 do not."
+quantity = "T2"
+modality = "lower"
+region = ["lipschitz", "continuous-uniform", "deep-mlp", "gen-torch-activation-activation-relu", "depth-le", "width-le"]
+problem = "open"
+card = "depth-separation-beyond-three"
+
+# 7. Smooth and convex optimization
+
+[[result]]
+id = "thm-7.1"
+where = "Theorem 7.1"
+claim = "Gradient descent on a β-smooth empirical risk with step size at most 2/β decreases the risk, and the smallest gradient norm after t steps is O(1/t)."
+misfit = "primitive"
+need = "joint-condition"
+
+[[result]]
+id = "thm-7.2"
+where = "Theorem 7.2"
+claim = "Gradient flow: the smallest squared gradient norm over [0, t] is at most (R̂(w(0)) − R̂(w(t)))/t."
+misfit = "primitive"
+need = "joint-condition"
+
+[[result]]
+id = "thm-7.3"
+where = "Theorem 7.3"
+claim = "Gradient descent with step 1/β on a β-smooth convex empirical risk: R̂(w_t) − R̂(z) ≤ β‖w_0 − z‖²/(2t) for every reference point z."
+misfit = "primitive"
+need = "joint-condition"
+
+[[result]]
+id = "thm-7.4"
+where = "Theorem 7.4"
+claim = "Gradient flow on a convex empirical risk: t R̂(w(t)) + ‖w(t) − z‖²/2 ≤ t R̂(z) + ‖w(0) − z‖²/2."
+misfit = "primitive"
+need = "joint-condition"
+
+[[result]]
+id = "thm-7.5"
+where = "Theorem 7.5"
+claim = "Gradient descent with step 1/β on a λ-strongly convex, β-smooth empirical risk converges linearly, at rate exp(−tλ/β)."
+misfit = "primitive"
+need = "joint-condition"
+
+[[result]]
+id = "thm-7.6"
+where = "Theorem 7.6"
+claim = "Gradient flow on a λ-strongly convex empirical risk converges linearly, at rate exp(−2λt)."
+misfit = "primitive"
+need = "joint-condition"
+
+[[result]]
+id = "thm-7.7"
+where = "Theorem 7.7"
+claim = "Gradient descent with step 2/(β + λ) on a β-smooth, λ-strongly convex empirical risk contracts by (β − λ)/(β + λ) per step."
+misfit = "primitive"
+need = "joint-condition"
+
+[[result]]
+id = "thm-7.8"
+where = "Theorem 7.8 (Azuma–Hoeffding)"
+claim = "A sum of t martingale differences bounded by R is at most R √(2t ln(1/δ)) with probability 1 − δ."
+outside = "a probability tool, used for stochastic gradient descent"
+
+# 8. Two NTK-based optimization proofs near initialization
+
+[[result]]
+id = "thm-8.1"
+where = "Theorem 8.1 (see Chizat and Bach 2019, Theorem 3.2)"
+claim = "Lazy training: with output scale α large enough relative to the extreme singular values of the Jacobian at initialization, gradient flow on α f(w) and on its linearization both drive the empirical risk to zero and stay close."
+misfit = "primitive"
+need = "joint-condition"
+
+# 10. Margin maximization and implicit bias
+
+[[result]]
+id = "prop-10.1"
+where = "Proposition 10.1"
+claim = "For an L-homogeneous network with the exponential loss, if some parameter has empirical risk below ℓ(0)/n then the infimum of the empirical risk is 0 and is not attained."
+misfit = "quantity"
+need = "landscape"
+
+[[result]]
+id = "prop-10.2"
+where = "Proposition 10.2"
+claim = "On separable data the maximum normalized margin is attained, and the smoothed margin of c w tends to the margin of w as c → ∞."
+outside = "properties of the normalized margin, a tool for Theorems 10.1–10.3"
+
+[[result]]
+id = "thm-10.1"
+where = "Theorem 10.1"
+claim = "Linear predictors on separable data with the exponential loss: the margin of the gradient iterates tends to the maximum margin, at rate O(ln n / ln t)."
+misfit = "quantity"
+need = "training-limit"
+
+[[result]]
+id = "thm-10.2"
+where = "Theorem 10.2"
+claim = "Time-rescaled flow with the logistic loss on separable data: the margin tends to the maximum margin at rate O(ln n /(t γ²))."
+misfit = "quantity"
+need = "training-limit"
+
+[[result]]
+id = "thm-10.3"
+where = "Theorem 10.3 (Lyu and Li 2019, simplified by Ji 2020)"
+claim = "For homogeneous networks, once the smoothed margin is positive along the gradient (Clarke) flow, it is nondecreasing."
+misfit = "quantity"
+need = "training-limit"
+
+# 12–13. Concentration and Rademacher complexity
+
+[[result]]
+id = "thm-12.1"
+where = "Theorem 12.1 (Markov)"
+claim = "Markov's inequality."
+outside = "a probability tool"
+
+[[result]]
+id = "thm-12.2"
+where = "Theorem 12.2 (Chernoff)"
+claim = "Chernoff bound for sums of independent subgaussian variables."
+outside = "a probability tool"
+
+[[result]]
+id = "thm-12.3"
+where = "Theorem 12.3 (Hoeffding)"
+claim = "Hoeffding's inequality for sums of independent bounded variables."
+outside = "a probability tool"
+
+[[result]]
+id = "thm-13.1"
+where = "Theorem 13.1"
+claim = "For a class of [a, b]-valued functions, the uniform deviation between population and empirical means is at most twice the Rademacher complexity plus (b − a)√(ln(1/δ)/(2n)), with probability 1 − δ."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "bounded01"]
+
+[[result]]
+id = "thm-13.2"
+where = "Theorem 13.2 (McDiarmid)"
+claim = "Bounded-difference concentration."
+outside = "a probability tool"
+
+[[result]]
+id = "thm-13.3"
+where = "Theorem 13.3"
+claim = "Linear predictors with ‖w‖₂ ≤ B have empirical Rademacher complexity at most B‖X‖_F; with Theorem 13.1 this bounds their generalization gap."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "linear", "norm-bounded", "bounded-support"]
+
+[[result]]
+id = "thm-13.4"
+where = "Theorem 13.4"
+claim = "Margin bound: for every margin γ, the zero-one risk is at most the empirical γ-margin risk plus 2 Rad/(nγ) plus 3√(ln(2/δ)/(2n))."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "zero-one"]
+
+[[result]]
+id = "thm-13.5"
+where = "Theorem 13.5 (Massart's finite lemma)"
+claim = "The Rademacher complexity of a finite set of vectors."
+outside = "a probability tool"
+
+# 14–16. Rademacher and covering bounds for networks
+
+[[result]]
+id = "thm-14.1"
+where = "Theorem 14.1"
+claim = "Deep networks with ρ-Lipschitz activations vanishing at 0 and ‖Wᵢᵀ‖₁,∞ ≤ B have Rademacher complexity at most ‖X‖₂,∞ (2ρB)^L √(2 ln d)."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "deep-mlp", "norm-bounded", "bounded-support"]
+
+[[result]]
+id = "thm-14.2"
+where = "Theorem 14.2 (Golowich, Rakhlin, Shamir 2018)"
+claim = "Deep networks with 1-Lipschitz positively homogeneous activations and ‖Wᵢ‖_F ≤ B have Rademacher complexity at most B^L ‖X‖_F (1 + √(2L ln 2)): depth enters only through a square root."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "deep-mlp", "norm-bounded", "positively-homogeneous", "bounded-support"]
+
+[[result]]
+id = "thm-15.1"
+where = "Theorem 15.1"
+claim = "A one-step discretization bound on the Rademacher complexity of a set through its covering numbers."
+outside = "a chaining tool"
+
+[[result]]
+id = "thm-15.2"
+where = "Theorem 15.2 (Dudley)"
+claim = "Dudley's entropy integral bound on Rademacher complexity."
+outside = "a chaining tool"
+
+[[result]]
+id = "thm-16.1"
+where = "Theorem 16.1"
+claim = "The class of ρ-Lipschitz functions from [−R, R]^d to [−B, B] has log covering number of order (ρR/ε)^d: Lipschitz classes generalize, with a rate cursed by the dimension."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "input-lipschitz", "bounded-support"]
+
+[[result]]
+id = "thm-16.2"
+where = "Theorem 16.2 (Bartlett, Foster, Telgarsky 2017)"
+claim = "Spectrally normalized bound: the log covering number of deep networks is at most ‖X‖²_F ∏ ρⱼ² sⱼ² / ε² (Σ (bᵢ/sᵢ)^(2/3))³ ln(2m²), with sᵢ spectral and bᵢ (2,1) norm bounds."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "deep-mlp", "norm-bounded", "bounded-support"]
+
+# 17. VC dimension
+
+[[result]]
+id = "thm-17.1"
+where = "Theorem 17.1 (VC theorem)"
+claim = "The zero-one risk of every sign classifier of a class is at most its empirical risk plus O(√(ln Sh(F; n)/n)) plus 3√(ln(2/δ)/(2n))."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "zero-one", "finite-vc"]
+
+[[result]]
+id = "thm-17.2"
+where = "Theorem 17.2"
+claim = "Affine classifiers on ℝ^d have VC dimension d + 1; with Theorem 17.1 they generalize at rate O(√(d ln n / n))."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "zero-one", "linear"]
+
+[[result]]
+id = "thm-17.3"
+where = "Theorem 17.3"
+claim = "A network of linear threshold units with p parameters has shatter coefficient at most (n + 1)^p, so VC dimension at most 6p ln p."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "zero-one", "deep-mlp", "activations-are"]
+
+[[result]]
+id = "thm-17.4"
+where = "Theorem 17.4 (Bartlett et al. 2017, Theorem 6)"
+claim = "A ReLU network with p parameters and L layers has shatter coefficient at most (12nL)^(pL), so VC dimension O(pL ln(pL))."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "zero-one", "deep-mlp", "gen-torch-activation-activation-relu", "piecewise-affine"]
+
+[[result]]
+id = "thm-17.5"
+where = "Theorem 17.5 (Warren 1968)"
+claim = "Functions that are degree-r polynomials in p parameters have shatter coefficient at most 2(2enr/p)^p for n ≥ p."
+outside = "a tool from real algebraic geometry (counting sign patterns of polynomials)"
+
+[[result]]
+id = "vc-piecewise-polynomial-open"
+where = "Remark 17.9"
+claim = "For piecewise-polynomial activations of degree r ≥ 2, the VC upper bound scales with L² while the lower bound scales with L; “it's not known where the looseness is”."
+quantity = "T4"
+modality = "upper"
+region = ["iid", "zero-one", "deep-mlp"]
+problem = "open"
+card = "vc-piecewise-polynomial-depth"
