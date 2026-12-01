@@ -1,6 +1,7 @@
 +++
 id = "binomial-test-set"
-pillar = "T4"
+quantity = "T4"
+modality = "upper"
 status = "proved"
 region = ["iid"]
 region_lean = "statement"

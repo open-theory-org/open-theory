@@ -2,6 +2,7 @@
 id = "bridge-linearity"
 kind = "local-to-global"
 axis = "task"
+access = "queries"
 primitives = ["add-hom"]
 check = "OpenTheory.Bridge.linearityCheck"
 query = "(x, y) uniform on V × V"

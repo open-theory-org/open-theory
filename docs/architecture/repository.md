@@ -7,7 +7,7 @@ methods/     PRODUCE     untrusted evidence producers, one catalog manifest each
 verifier/    CHECK       thin layer over the Lean kernel: verify engine (ot verify), axiom audit; attestations planned
 interfaces/  ACCESS      ot CLI, Python SDK, MCP (stdio)
 catalog/     DISCOVER    method and guarantee manifests with levels (CI-enforced)
-atlas/       MAP         assumptions × theorems × bridge: primitives, instances, theorems by pillar, bridge cards (CI-enforced)
+atlas/       MAP         assumptions × theorems × bridge: primitives, instances, theorems by quantity × modality, bridge cards (CI-enforced)
 research/    ADVANCE     experiments, literature, open hypotheses: experimental by definition
 examples/    DEMONSTRATE certified_accuracy (verified) and other examples (planned)
 tests/       QUALITY     conformance, integration, adversarial, regression

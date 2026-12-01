@@ -1,6 +1,7 @@
 +++
 id = "trained-ridge-tail"
-pillar = "T4"
+quantity = "T4"
+modality = "upper"
 status = "proved"
 region = ["iid", "bounded-support", "squared", "linear", "gradient-descent"]
 region_lean = "informal"

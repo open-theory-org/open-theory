@@ -1,6 +1,7 @@
 +++
 id = "risk-exponential-approach"
-pillar = "T3"
+quantity = "T3"
+modality = "upper"
 status = "proved"
 region = ["gradient-flow", "two-layer"]
 region_lean = "informal"

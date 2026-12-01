@@ -6,7 +6,7 @@ Layout: [docs/architecture/repository.md](docs/architecture/repository.md).
 ## Source of truth
 
 - Mathematics: `formal/core/**/*.lean` (layers `Checks.…` → `Foundations.…` → `Models.…` → `Assumptions.…` → `Properties.…` → `Theory.…` → `Scopes.…` → `Specs.…`, each importing only earlier layers, `Checks` only Lean's core; declarations in `OpenTheory.`) and `blueprint/src/content.tex`
-- Research map: `atlas/` in three parts, assumptions × theorems × bridge ([docs/atlas.md](docs/atlas.md)). A learning problem is an `Assumptions.Setting` on six axes; primitives live in `formal/core/Assumptions/<Axis>.lean` and reuse Mathlib, StatLean and TorchLean; every theorem card names its pillar (T1–T6) and region; bridge cards (`formal/core/Bridge/`) locate real tasks near regions. `atlas/map.md` is generated
+- Research map: `atlas/` in three parts, assumptions × theorems × bridge ([docs/atlas.md](docs/atlas.md)). A learning problem is an `Assumptions.Setting` on six axes; primitives live in `formal/core/Assumptions/<Axis>.lean` and reuse Mathlib, StatLean and TorchLean; every theorem card names its quantity (T1–T4), its modality (upper, lower, universal) and its region; bridge cards (`formal/core/Bridge/`) locate real tasks near regions, each under an access model (samples or queries). `atlas/map.md` is generated
 - Assurance levels: `specs/protocols/assurance-levels.md`, with one manifest per method in `catalog/methods/`
 - Platform feed: `blueprint/blueprint.json` (regenerate with `python3 blueprint/export_blueprint.py`)
 - Local agents: `interfaces/mcp/` (stdio). Do not add an HTTP API on this repo.

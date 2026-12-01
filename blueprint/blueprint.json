@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T01:19:02.378631+00:00",
+  "generatedAt": "2026-12-01T08:38:19.835361+00:00",
   "toolchain": "leanprover/lean4:v4.34.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 544,
+  "nodesCount": 542,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -565,7 +565,7 @@
     {
       "id": "def:pillars",
       "kind": "definition",
-      "title": "The six pillars",
+      "title": "The four quantities and three modalities",
       "leanName": "OpenTheory.Pillars.Pillar",
       "leanNames": [
         "OpenTheory.Pillars.Pillar",
@@ -612,6 +612,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
         "status": "proved",
@@ -687,6 +689,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T1",
+        "modality": "upper",
         "pillar": "T1",
         "pillarNode": "atlas:pillar:T1",
         "status": "proved",
@@ -721,6 +725,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T1",
+        "modality": "upper",
         "pillar": "T1",
         "pillarNode": "atlas:pillar:T1",
         "status": "proved",
@@ -739,7 +745,7 @@
     {
       "id": "thm:regions_t5_two_point",
       "kind": "theorem",
-      "title": "T5: Le Cam's two-point method, indistinguishable case",
+      "title": "T4 lower bound: Le Cam's two-point method, indistinguishable case",
       "leanName": "OpenTheory.Regions.learningLaw_withAlgorithm_eq",
       "leanNames": [
         "OpenTheory.Regions.learningLaw_withAlgorithm_eq",
@@ -756,8 +762,10 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
-        "pillar": "T5",
-        "pillarNode": "atlas:pillar:T5",
+        "quantity": "T4",
+        "modality": "lower",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
         "status": "proved",
         "region": [],
         "regionLean": "statement",
@@ -768,7 +776,7 @@
     {
       "id": "thm:regions_t5_extrapolation",
       "kind": "theorem",
-      "title": "T5: no learner extrapolates",
+      "title": "T4 lower bound: no learner extrapolates",
       "leanName": "OpenTheory.Regions.minimaxExcess_ge_extrapolation",
       "leanNames": [
         "OpenTheory.Regions.minimaxExcess_ge_extrapolation"
@@ -785,8 +793,10 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
-        "pillar": "T5",
-        "pillarNode": "atlas:pillar:T5",
+        "quantity": "T4",
+        "modality": "lower",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
         "status": "proved",
         "region": [
           "atlas:sampling:shifted",
@@ -805,7 +815,7 @@
     {
       "id": "thm:regions_t6_heldout",
       "kind": "theorem",
-      "title": "T6: the held-out error law is universal",
+      "title": "T4 universality: the held-out error law is universal",
       "leanName": "OpenTheory.Regions.sampling_numErrors_le",
       "leanNames": [
         "OpenTheory.Regions.sampling_numErrors_le",
@@ -822,8 +832,10 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
-        "pillar": "T6",
-        "pillarNode": "atlas:pillar:T6",
+        "quantity": "T4",
+        "modality": "universal",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
         "status": "proved",
         "region": [
           "atlas:sampling:iid",
@@ -15350,6 +15362,7 @@
           "invariant-law"
         ],
         "card": "atlas/bridge/bridge-invariance.md",
+        "access": "queries",
         "constant": "1"
       },
       "regionDependencies": []
@@ -15385,6 +15398,7 @@
           "junta"
         ],
         "card": "atlas/bridge/bridge-junta.md",
+        "access": "queries",
         "constant": "half the number of coordinates outside J"
       },
       "regionDependencies": []
@@ -15418,6 +15432,7 @@
           "add-hom"
         ],
         "card": "atlas/bridge/bridge-linearity.md",
+        "access": "queries",
         "constant": "1"
       },
       "regionDependencies": []
@@ -15451,6 +15466,7 @@
           "lipschitz"
         ],
         "card": "atlas/bridge/bridge-lipschitz.md",
+        "access": "samples",
         "constant": "N"
       },
       "regionDependencies": []
@@ -15487,6 +15503,7 @@
           "invariant-law"
         ],
         "card": "atlas/bridge/bridge-symmetry.md",
+        "access": "queries",
         "constant": "1"
       },
       "regionDependencies": []
@@ -15558,7 +15575,8 @@
           "iid",
           "shifted"
         ],
-        "card": "atlas/bridge/bridge-two-sample.md"
+        "card": "atlas/bridge/bridge-two-sample.md",
+        "access": "samples"
       },
       "regionDependencies": []
     },
@@ -15627,6 +15645,7 @@
           "lipschitz"
         ],
         "card": "atlas/bridge/bridge-limit-ae-version.md",
+        "access": "samples",
         "downward": true
       },
       "regionDependencies": []
@@ -15659,6 +15678,7 @@
           "iid"
         ],
         "card": "atlas/bridge/bridge-limit-mixture.md",
+        "access": "samples",
         "against": [
           "mixture-of-iid"
         ],
@@ -15683,6 +15703,7 @@
       "atlas": {
         "space": "theorem",
         "role": "pillar",
+        "quantity": "T1",
         "pillar": "T1"
       },
       "regionDependencies": []
@@ -15704,6 +15725,7 @@
       "atlas": {
         "space": "theorem",
         "role": "pillar",
+        "quantity": "T2",
         "pillar": "T2"
       },
       "regionDependencies": []
@@ -15711,7 +15733,7 @@
     {
       "id": "atlas:pillar:T3",
       "kind": "definition",
-      "title": "T3 Training",
+      "title": "T3 Optimization",
       "leanName": null,
       "leanNames": [],
       "statementFormalized": false,
@@ -15725,6 +15747,7 @@
       "atlas": {
         "space": "theorem",
         "role": "pillar",
+        "quantity": "T3",
         "pillar": "T3"
       },
       "regionDependencies": []
@@ -15746,49 +15769,8 @@
       "atlas": {
         "space": "theorem",
         "role": "pillar",
+        "quantity": "T4",
         "pillar": "T4"
-      },
-      "regionDependencies": []
-    },
-    {
-      "id": "atlas:pillar:T5",
-      "kind": "definition",
-      "title": "T5 Limits",
-      "leanName": null,
-      "leanNames": [],
-      "statementFormalized": false,
-      "proofFormalized": false,
-      "isVerified": false,
-      "dependencies": [
-        "def:pillars"
-      ],
-      "bountyUsd": null,
-      "informalSketch": null,
-      "atlas": {
-        "space": "theorem",
-        "role": "pillar",
-        "pillar": "T5"
-      },
-      "regionDependencies": []
-    },
-    {
-      "id": "atlas:pillar:T6",
-      "kind": "definition",
-      "title": "T6 Universality",
-      "leanName": null,
-      "leanNames": [],
-      "statementFormalized": false,
-      "proofFormalized": false,
-      "isVerified": false,
-      "dependencies": [
-        "def:pillars"
-      ],
-      "bountyUsd": null,
-      "informalSketch": null,
-      "atlas": {
-        "space": "theorem",
-        "role": "pillar",
-        "pillar": "T6"
       },
       "regionDependencies": []
     },
@@ -15954,6 +15936,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T2",
+        "modality": "lower",
         "pillar": "T2",
         "pillarNode": "atlas:pillar:T2",
         "status": "proved",
@@ -16175,6 +16159,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T3",
+        "modality": "upper",
         "pillar": "T3",
         "pillarNode": "atlas:pillar:T3",
         "status": "proved",
@@ -16522,6 +16508,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
         "status": "proved",
@@ -16647,6 +16635,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
         "status": "proved",
@@ -16694,6 +16684,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
         "status": "proved",
@@ -17100,6 +17092,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T3",
+        "modality": "upper",
         "pillar": "T3",
         "pillarNode": "atlas:pillar:T3",
         "status": "proved",
@@ -17253,6 +17247,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
         "status": "proved",
@@ -17321,6 +17317,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
         "status": "proved",
@@ -17382,6 +17380,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
         "status": "proved",
@@ -17653,6 +17653,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T3",
+        "modality": "upper",
         "pillar": "T3",
         "pillarNode": "atlas:pillar:T3",
         "status": "proved",
@@ -18090,6 +18092,8 @@
       "atlas": {
         "space": "theorem",
         "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
         "status": "proved",

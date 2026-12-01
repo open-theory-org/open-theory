@@ -2,8 +2,10 @@
 
 The registry of the assumption space, the theorem space and the bridge between real tasks and
 regions ([docs/atlas.md](../docs/atlas.md)).
-The generated overview is [map.md](map.md). `tests/regression/check_atlas.py` checks every card and
-regenerates the map (`--write`).
+The generated overview is [map.md](map.md), and its machine-readable form [atlas.json](atlas.json) (cells
+with their covering and touching theorems, instances × pairs, bridge status per access model, gap
+views, unreached blueprint entries). `tests/regression/check_atlas.py` checks every card and
+regenerates both (`--write`).
 
 Each card is Markdown with a TOML header between `+++` lines, then a `#` title and a short text.
 Ids are unique across the atlas. Every hand-written card becomes a node of the blueprint graph;
@@ -42,7 +44,8 @@ references = [{ key = "power2022grokking", relation = "background" }]
 
 ```toml
 id = "catoni-pac-bayes"
-pillar = "T4"                # T1 identifiability … T6 universality
+quantity = "T4"              # T1 identifiability … T4 statistics
+modality = "upper"           # upper | lower | universal
 status = "proved"            # proved | sorry | open | published (in a paper, not in Lean)
 region = ["iid", "bounded01", "finite-class"]
 region_lean = "informal"     # statement: the Lean statement uses these primitives (checked); informal: mapped by reading
@@ -50,6 +53,9 @@ lean = ["OpenTheory.PACBayes.catoni_pacBayes"]
 blueprint = "thm:catoni_pac_bayes"   # optional
 references = [{ key = "catoni2007pac", relation = "formalizes" }]
 ```
+
+Upper bounds and universality transfer down to every subregion (`Holds.mono`); lower bounds transfer
+up to every larger family (`minimaxExcess_mono`).
 
 ## bridge/&lt;id&gt;.md: from real tasks to regions
 

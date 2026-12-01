@@ -1,34 +1,44 @@
 import Assumptions.Basic
 import Mathlib.Probability.Decision.Risk.Defs
 
-/-! # The theorem space: six pillars
+/-! # The theorem space: 4 quantities × 3 modalities
 
-Every theorem of the library is a guarantee of one of six kinds about the settings of a region
-(`Assumptions.Region`). This file fixes the quantity each kind is about, so that a theorem's
-pillar can be read off its statement.
+Every theorem of the library concerns one of four quantities (T1–T4) about the settings of a
+region (`Assumptions.Region`), proved in one of three modalities (`upper`, `lower`, `universal`).
+This file fixes the Lean quantities and modalities so that a theorem's classification can be read
+off its statement.
 
-| Pillar | Question | Quantity |
+| Quantity | Question | Lean |
 | --- | --- | --- |
 | T1 identifiability | does the data determine what must be learned? | `Identifiable` |
 | T2 approximation | can the architecture represent it? | `approxError` |
-| T3 training | does the algorithm fit the data? | `optError`, `TrainsTo` |
-| T4 statistics | does the trained model perform on the population? | `excessTail`, `Generalizes` |
-| T5 limits | what can no algorithm of a class beat? | `minimaxExcess`; `informationLimit` (Mathlib `minimaxRisk`) |
-| T6 universality | which quantities do not depend on the details of the region? | `Universal` |
+| T3 optimization | does the algorithm fit the data? | `optError`, `TrainsTo` |
+| T4 statistics | does the trained model perform on the population? | `excessTail`, `Generalizes`; lower: `minimaxExcess`, `informationLimit` |
+
+| Modality | Meaning | Transfer between regions |
+| --- | --- | --- |
+| `upper` | the quantity is controlled on the region (a guarantee) | to every subregion (`Holds.mono`) |
+| `lower` | no method of the class does better on the region (a limit) | to every larger family (`minimaxExcess_mono`) |
+| `universal` | the quantity does not depend on the details of the region (`Universal`) | to every subregion |
+
+Legacy names. The `Pillar` inductive and existing declaration names are kept unchanged: the former
+T5 (`limits`) is the `lower` modality of T4 (`minimaxExcess`, `informationLimit`), and the former
+T6 (`universality`) is the `universal` modality (`Universal`).
 
 `excessRisk_le` is the bookkeeping that ties T2, T3 and T4 together: excess risk is at most
 approximation + optimization + two generalization gaps. It is an identity, not an explanation;
 the content is in bounding each term from the primitives of a region.
 
-Direction of transfer. Guarantees of T1–T4 and T6 are universal statements over a region, so
-they pass to every subregion (`Holds.mono`, `Identifiable.mono`, `Universal.mono`). Lower bounds
-of T5 pass the other way: a lower bound on a subregion (one hard instance) is a lower bound on
-every family that contains it (`minimaxExcess_mono`).
+Direction of transfer. Transfer follows the modality. Results in the `upper` and `universal`
+modalities are universal statements over a region, so they pass to every subregion (`Holds.mono`,
+`Identifiable.mono`, `Universal.mono`). Results in the `lower` modality pass the other way: a
+lower bound on a subregion (one hard instance) is a lower bound on every family that contains it
+(`minimaxExcess_mono`).
 
-T5 has nested benchmarks. `informationLimit` is Mathlib's minimax risk of a statistical
-experiment over *all* estimators; `minimaxExcess R 𝒜` restricts to an algorithm class `𝒜`, and is
-antitone in `𝒜` (`minimaxExcess_anti`): the information limit is below the computational one,
-which is below the limit of a given architecture and optimizer.
+The lower modality of T4 has nested benchmarks. `informationLimit` is Mathlib's minimax risk of a
+statistical experiment over *all* estimators; `minimaxExcess R 𝒜` restricts to an algorithm class
+`𝒜`, and is antitone in `𝒜` (`minimaxExcess_anti`): the information limit is below the
+computational one, which is below the limit of a given architecture and optimizer.
 
 Expected and minimax excess risks are `ℝ≥0∞`-valued (negative parts truncated), so that `⨆` and
 `⨅` over unbounded families are the true suprema and infima, not junk values. -/
@@ -41,7 +51,8 @@ namespace OpenTheory.Pillars
 
 open Assumptions
 
-/-- The six kinds of theorem. -/
+/-- Legacy six-way tag kept for compatibility: T1–T4 are quantities, `limits` is the lower
+modality of T4, and `universality` is the universal modality. -/
 inductive Pillar
   | identifiability
   | approximation
@@ -59,7 +70,7 @@ def Identifiable {α : Type*} (R : Region X Y O Θ U n) (target : Setting X Y O 
     Prop :=
   ∀ s ∈ R, ∀ s' ∈ R, s.sampling = s'.sampling → target s = target s'
 
-/-- T6. On the region `R`, the quantity `Q` varies by at most `ε`. -/
+/-- Universal modality. On the region `R`, the quantity `Q` varies by at most `ε`. -/
 def Universal (R : Region X Y O Θ U n) (Q : Setting X Y O Θ U n → ℝ) (ε : ℝ) : Prop :=
   ∀ s ∈ R, ∀ s' ∈ R, |Q s - Q s'| ≤ ε
 
@@ -125,13 +136,13 @@ open Assumptions
 variable {X Y O Θ U : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace U]
   {n : ℕ}
 
-/-- T5. Minimax expected excess risk over the region `R`, for the algorithms in `𝒜`. -/
+/-- T4, lower modality. Minimax expected excess risk over the region `R`, for the algorithms in `𝒜`. -/
 def minimaxExcess [MeasurableSpace O] [MeasurableSpace Θ] (R : Region X Y O Θ U n)
     (𝒜 : Set (Algorithm (Fin n → X × Y) U Θ)) (t : ℕ) : ℝ≥0∞ :=
   ⨅ A ∈ 𝒜, ⨆ s ∈ R, (s.withAlgorithm A).expectedExcess t
 
-/-- T5, information-theoretic benchmark: Mathlib's minimax risk of the experiment `P` (a kernel
-from a parameter `ϑ` of the family to the law of the data) over all estimators. -/
+/-- T4, lower modality (information-theoretic benchmark): Mathlib's minimax risk of the experiment
+`P` (a kernel from a parameter `ϑ` of the family to the law of the data) over all estimators. -/
 def informationLimit {Φ 𝓧 𝓨 : Type*} [MeasurableSpace Φ] [MeasurableSpace 𝓧]
     [MeasurableSpace 𝓨] (ℓ : Φ → 𝓨 → ℝ≥0∞) (P : Kernel Φ 𝓧) : ℝ≥0∞ :=
   ProbabilityTheory.minimaxRisk ℓ P

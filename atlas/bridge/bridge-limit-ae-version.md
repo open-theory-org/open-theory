@@ -2,6 +2,7 @@
 id = "bridge-limit-ae-version"
 kind = "limit"
 axis = "task"
+access = "samples"
 primitives = ["continuous", "lipschitz"]
 against = []
 downward = true

@@ -1,6 +1,7 @@
 +++
 id = "t1-uniform-identifies-task"
-pillar = "T1"
+quantity = "T1"
+modality = "upper"
 status = "proved"
 region = ["iid", "uniform"]
 region_lean = "statement"

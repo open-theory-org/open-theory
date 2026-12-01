@@ -1,6 +1,7 @@
 +++
 id = "occam-binomial"
-pillar = "T4"
+quantity = "T4"
+modality = "upper"
 status = "proved"
 region = ["iid", "zero-one", "countable-class"]
 region_lean = "statement"

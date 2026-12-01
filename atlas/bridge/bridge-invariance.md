@@ -2,6 +2,7 @@
 id = "bridge-invariance"
 kind = "local-to-global"
 axis = "task"
+access = "queries"
 primitives = ["invariant", "invariant-law"]
 check = "OpenTheory.Bridge.invarianceCheck"
 query = "(x, g): x from the population, g uniform on the finite group G"

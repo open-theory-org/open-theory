@@ -1,6 +1,7 @@
 +++
 id = "demo-heldout-certificate"
-pillar = "T4"
+quantity = "T4"
+modality = "upper"
 status = "proved"
 region = ["iid"]
 region_lean = "statement"

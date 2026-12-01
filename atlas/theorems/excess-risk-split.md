@@ -1,6 +1,7 @@
 +++
 id = "excess-risk-split"
-pillar = "T4"
+quantity = "T4"
+modality = "upper"
 status = "proved"
 region = []
 region_lean = "statement"
