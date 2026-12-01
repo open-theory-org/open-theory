@@ -1,6 +1,7 @@
 +++
 id = "analytic-rlct"
-pillar = "T4"
+quantity = "T4"
+modality = "upper"
 status = "proved"
 region = ["iid", "bayes-posterior"]
 region_lean = "informal"

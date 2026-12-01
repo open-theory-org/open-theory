@@ -1,6 +1,7 @@
 +++
 id = "catoni-pac-bayes"
-pillar = "T4"
+quantity = "T4"
+modality = "upper"
 status = "proved"
 region = ["iid", "bounded01", "finite-class"]
 region_lean = "statement"

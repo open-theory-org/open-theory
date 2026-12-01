@@ -2,6 +2,7 @@
 id = "bridge-two-sample"
 kind = "tester"
 axis = "sampling"
+access = "samples"
 primitives = ["iid", "shifted"]
 hypotheses = ["two independent samples of equal positive size, each IID from its own law", "a fixed finite class of measurable tests valued in [0,1]", "nonnegative threshold and tolerance"]
 status = "proved"

@@ -1,6 +1,7 @@
 +++
 id = "fixed-design-ridge"
-pillar = "T4"
+quantity = "T4"
+modality = "upper"
 status = "proved"
 region = ["fixed-design", "additive-noise", "squared", "linear"]
 region_lean = "informal"

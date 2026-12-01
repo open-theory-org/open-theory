@@ -2,6 +2,7 @@
 id = "bridge-junta"
 kind = "local-to-global"
 axis = "task"
+access = "queries"
 primitives = ["junta"]
 check = "OpenTheory.Bridge.flipCheck"
 query = "(x, i): x uniform on ι → ZMod 2, i uniform among the coordinates outside J; flip coordinate i"

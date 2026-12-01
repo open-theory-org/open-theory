@@ -1,6 +1,7 @@
 +++
 id = "mlp-global-pl-convergence"
-pillar = "T3"
+quantity = "T3"
+modality = "upper"
 status = "proved"
 region = ["gradient-descent", "squared", "two-layer"]
 region_lean = "informal"

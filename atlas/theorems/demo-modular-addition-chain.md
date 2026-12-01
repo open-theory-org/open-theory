@@ -1,6 +1,7 @@
 +++
 id = "demo-modular-addition-chain"
-pillar = "T4"
+quantity = "T4"
+modality = "upper"
 status = "proved"
 region = ["uniform", "deterministic", "iid", "zero-one", "add-hom"]
 region_lean = "statement"

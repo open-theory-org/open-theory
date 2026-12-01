@@ -28,8 +28,9 @@ header between `+++` lines, a `#` title, a short text.
 id = "bridge-linearity"
 kind = "local-to-global"     # distance | local-to-global | tester | transfer | limit
 axis = "task"                # the axis whose region is located (task | population | sampling)
+access = "queries"           # samples | queries; required on local-to-global, tester and limit with non-empty primitives
 primitives = ["add-hom"]     # atlas primitive ids of the region R (atlas/assumptions/<axis>/)
-against = []                 # limit: primitive ids of the alternative it cannot be separated from (may be empty)
+against = []                 # limit | tester: primitive ids of the alternative (may be empty)
 downward = true              # limit only: obstruction holds for every subregion (primitives implying one of `primitives`)
 check = "OpenTheory.Bridge.linearityCheck"        # local-to-global: the local check
 query = "(x, y) uniform on V × V"                 # local-to-global: the query law Q
@@ -41,6 +42,14 @@ lean = ["OpenTheory.Bridge.linearity_localToGlobal", "OpenTheory.Bridge.locate_l
 blueprint = "thm:bridge-linearity"                # optional
 references = []
 ```
+
+`access` records how the task or data law is accessed: `samples` (passive labelled examples
+`(x, f x)` drawn from the population) or `queries` (membership queries at inputs chosen by the
+tester). It is required on `local-to-global`, `tester` and `limit` cards with non-empty
+`primitives`, and optional otherwise. Queries simulate samples whenever the tester can draw inputs
+from the population: testable from `samples` implies testable from `queries`, and untestable from
+`queries` implies untestable from `samples`. `against` is allowed on both `limit` and `tester`
+cards to name the alternative primitives.
 
 Fields that do not apply to a kind are omitted. A local-to-global card with `status = "open"` has
 a local check and its completeness in Lean but no proved constant; these are the gaps of the

@@ -4,7 +4,7 @@ Modern analyses of deep networks mix high-dimensional probability, gradient-flow
 
 OpenTheory is a dual-track project in the sense of Massot's Lean blueprints~\cite{tao2023pfr}: every claim below is written for humans in \LaTeX{} and, when a Lean name is given, mapped to a declaration in the \texttt{OpenTheory} library. Border colour on the dependency graph records whether the \emph{statement} is in Lean (\texttt{\textbackslash leanok} on the environment). Fill colour records whether the \emph{proof} is kernel-checked (\texttt{\textbackslash leanok} inside \texttt{proof}).
 
-The first two chapters set out the frame: the assumption space (what a learning problem is, and the primitives that cut out families of problems) and the theorem space (the six kinds of guarantee). The chapters after them follow the dependency order of the library. Data states the hypotheses. Architectures define the network and what it can represent. Parameterization fixes how width enters initialization and learning rates. Representation defines features, the data Gram matrix, and alignment. Optimization is the training dynamics of the loss. Generalization passes from empirical risk to population risk. Dynamics describes how representations move.
+The first two chapters set out the frame: the assumption space (what a learning problem is, and the primitives that cut out families of problems) and the theorem space (four quantities, each bounded in three modalities). The chapters after them follow the dependency order of the library. Data states the hypotheses. Architectures define the network and what it can represent. Parameterization fixes how width enters initialization and learning rates. Representation defines features, the data Gram matrix, and alignment. Optimization is the training dynamics of the loss. Generalization passes from empirical risk to population risk. Dynamics describes how representations move.
 
 The only axioms permitted besides Mathlib's \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} are \texttt{sorryAx} on explicitly open targets. Custom axioms fail CI.
 
@@ -385,17 +385,17 @@ written from the enumeration.
 
 \chapter{The theorem space}
 
-Every theorem is a guarantee of one of six kinds on a region: identifiability (T1), approximation (T2), training (T3), statistics (T4), limits (T5) and universality (T6). Guarantees of T1--T4 and T6 pass to subregions; lower bounds of T5 pass to superregions.
+Every theorem is about one of four quantities on a region, identifiability (T1), approximation (T2), optimization (T3) and statistics (T4), in one of three modalities: an upper bound (the quantity is controlled on the region), a lower bound (no method of the class does better on the region) or universality (the quantity does not depend on the details of the region). Upper bounds and universality pass to subregions; lower bounds pass to superregions.
 
-\begin{definition}[The six pillars]\label{def:pillars}
+\begin{definition}[The four quantities and three modalities]\label{def:pillars}
 \lean{OpenTheory.Pillars.Pillar, OpenTheory.Pillars.Identifiable, OpenTheory.Assumptions.Setting.approxError, OpenTheory.Assumptions.Setting.optError, OpenTheory.Assumptions.Setting.TrainsTo, OpenTheory.Assumptions.Setting.excessRisk, OpenTheory.Assumptions.Setting.learningLaw, OpenTheory.Assumptions.Setting.excessTail, OpenTheory.Assumptions.Setting.Generalizes, OpenTheory.Assumptions.Setting.expectedExcess, OpenTheory.Pillars.minimaxExcess, OpenTheory.Pillars.informationLimit, OpenTheory.Pillars.Universal}
 \leanok
 \uses{def:space_region, def:space_risks}
-T1: on $R$, the dataset law determines a target quantity. T2: the approximation error, class risk minus Bayes risk. T3: the optimization error after $t$ steps exceeds $\varepsilon$ with probability at most $\delta$. T4: the excess risk after $t$ steps exceeds $\varepsilon$ with probability at most $\delta$, under the joint law of the data and the trained parameters. T5: the minimax expected excess risk over $R$ for a class of algorithms, and the information limit, Mathlib's minimax risk of the statistical experiment over all estimators. T6: a quantity varies by at most $\varepsilon$ over $R$.
+T1: on $R$, the dataset law determines a target quantity. T2: the approximation error, class risk minus Bayes risk. T3: the optimization error after $t$ steps exceeds $\varepsilon$ with probability at most $\delta$. T4: the excess risk after $t$ steps exceeds $\varepsilon$ with probability at most $\delta$, under the joint law of the data and the trained parameters. Lower modality of T4: the minimax expected excess risk over $R$ for a class of algorithms, and the information limit, Mathlib's minimax risk of the statistical experiment over all estimators. Universal modality: a quantity varies by at most $\varepsilon$ over $R$.
 \end{definition}
 
 \begin{lemma}[Approximation, optimization and generalization]\label{lem:pillars_split}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": [], "regionLean": "statement", "card": "atlas/theorems/excess-risk-split.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": [], "regionLean": "statement", "card": "atlas/theorems/excess-risk-split.md"}
 \lean{OpenTheory.Assumptions.Setting.excessRisk_eq_split, OpenTheory.Assumptions.Setting.excessRisk_le}
 \leanok
 \uses{def:pillars}
@@ -429,7 +429,7 @@ Mathlib's \texttt{Measure.compProd\_deterministic} and a change of variables; th
 \end{proof}
 
 \begin{theorem}[T1: IID data identify the law, the population and the task]\label{thm:regions_t1_iid}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T1", "pillarNode": "atlas:pillar:T1", "status": "proved", "region": ["atlas:sampling:iid", "atlas:population:probability"], "regionLean": "statement", "card": "atlas/theorems/t1-iid-identifies.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T1", "modality": "upper", "pillar": "T1", "pillarNode": "atlas:pillar:T1", "status": "proved", "region": ["atlas:sampling:iid", "atlas:population:probability"], "regionLean": "statement", "card": "atlas/theorems/t1-iid-identifies.md"}
 \lean{OpenTheory.Regions.law_eq_of_sampling_eq, OpenTheory.Regions.identifiable_law, OpenTheory.Regions.identifiable_population, OpenTheory.Regions.task_ae_eq_of_sampling_eq}
 \leanok
 \uses{def:pillars}
@@ -441,7 +441,7 @@ The first coordinate of a product law is its factor; the input marginal of $P_X\
 \end{proof}
 
 \begin{corollary}[T1 on the uniform region]\label{thm:regions_t1_uniform}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T1", "pillarNode": "atlas:pillar:T1", "status": "proved", "region": ["atlas:sampling:iid", "atlas:population:uniform"], "regionLean": "statement", "card": "atlas/theorems/t1-uniform-identifies-task.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T1", "modality": "upper", "pillar": "T1", "pillarNode": "atlas:pillar:T1", "status": "proved", "region": ["atlas:sampling:iid", "atlas:population:uniform"], "regionLean": "statement", "card": "atlas/theorems/t1-uniform-identifies-task.md"}
 \lean{OpenTheory.Regions.identifiable_task_of_uniform}
 \leanok
 \uses{thm:regions_t1_iid}
@@ -452,8 +452,8 @@ With a uniform population on a finite input space and $n\ge1$ IID examples, the 
 Every input has positive mass, so almost-everywhere equality is equality.
 \end{proof}
 
-\begin{theorem}[T5: Le Cam's two-point method, indistinguishable case]\label{thm:regions_t5_two_point}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T5", "pillarNode": "atlas:pillar:T5", "status": "proved", "region": [], "regionLean": "statement", "card": "atlas/theorems/t5-two-point.md"}
+\begin{theorem}[T4 lower bound: Le Cam's two-point method, indistinguishable case]\label{thm:regions_t5_two_point}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "lower", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": [], "regionLean": "statement", "card": "atlas/theorems/t5-two-point.md"}
 \lean{OpenTheory.Regions.learningLaw_withAlgorithm_eq, OpenTheory.Regions.minimaxExcess_ge_of_sampling_eq}
 \leanok
 \uses{def:pillars}
@@ -464,8 +464,8 @@ Let $s_1,s_2\in R$ have the same dataset law, and let their excess risks satisfy
 With the same dataset law, a given algorithm induces the same joint law $L$ of data and parameters on $s_1$ and $s_2$. Then $2\max(\E_L\mathcal E_1,\E_L\mathcal E_2)\ge\E_L(\mathcal E_1+\mathcal E_2)\ge\Delta$.
 \end{proof}
 
-\begin{theorem}[T5: no learner extrapolates]\label{thm:regions_t5_extrapolation}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T5", "pillarNode": "atlas:pillar:T5", "status": "proved", "region": ["atlas:sampling:shifted", "atlas:task:deterministic", "atlas:objective:zero-one"], "regionLean": "statement", "card": "atlas/theorems/t5-no-extrapolation.md"}
+\begin{theorem}[T4 lower bound: no learner extrapolates]\label{thm:regions_t5_extrapolation}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "lower", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:shifted", "atlas:task:deterministic", "atlas:objective:zero-one"], "regionLean": "statement", "card": "atlas/theorems/t5-no-extrapolation.md"}
 \lean{OpenTheory.Regions.minimaxExcess_ge_extrapolation}
 \leanok
 \uses{thm:regions_t5_two_point, lem:regions_zero_one}
@@ -476,8 +476,8 @@ Training inputs are drawn IID from $Q$ with labels from a noiseless task, the ri
 The two dataset laws coincide. The excess risks are at least the disagreement rates $P\{f_\theta\ne f_i\}$, whose sum is at least $P\{f_1\ne f_2\}$ by the triangle inequality. Apply the two-point bound.
 \end{proof}
 
-\begin{theorem}[T6: the held-out error law is universal]\label{thm:regions_t6_heldout}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T6", "pillarNode": "atlas:pillar:T6", "status": "proved", "region": ["atlas:sampling:iid", "atlas:population:probability", "atlas:objective:zero-one"], "regionLean": "statement", "card": "atlas/theorems/t6-heldout-law.md"}
+\begin{theorem}[T4 universality: the held-out error law is universal]\label{thm:regions_t6_heldout}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "universal", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:population:probability", "atlas:objective:zero-one"], "regionLean": "statement", "card": "atlas/theorems/t6-heldout-law.md"}
 \lean{OpenTheory.Regions.sampling_numErrors_le, OpenTheory.Regions.universal_heldout_errors}
 \leanok
 \uses{def:pillars}
@@ -4337,7 +4337,7 @@ The exact parameterization \texttt{architecture-exactly} for multi-wire terms.
 \lean{OpenTheory.Assumptions.Architecture.ArchitectureIs, OpenTheory.Grammar.Arch, OpenTheory.Grammar.Atom, OpenTheory.Grammar.Arch.eval, OpenTheory.Grammar.Arch.apply}
 \leanok
 \uses{atlas:axis:architecture}
-\texttt{f\_$\theta$ = t.apply (decode $\theta$)} for a term \texttt{t} of the model grammar \texttt{Grammar.Arch}: atoms from a closed set (\texttt{Grammar.Atom}: GraphSpec primitives, GraphSpec DAG primitives and named TorchLean \texttt{Spec} functions, each with exactly that function as meaning) composed with \texttt{seq}, \texttt{par}, \texttt{copy}, \texttt{drop}, \texttt{swap}, a closed set of parameter reindexings and \texttt{scan}. This is an inclusion: every network is an instance of \texttt{t}, but not every instance need be reached, so it also holds for \texttt{$\Theta$ = Empty} or a constant model. Statements about the whole family of predictors (T2 approximation, T5 lower bounds) use \texttt{architecture-exactly}. Training statements (T3) need more: a surjective decoding preserves the predictors, not the gradients or the effect of an update in \texttt{$\Theta$}, so transferring a training theorem needs conditions on the decoding and the update rule. Reuses: TorchLean: GraphSpec Primitive and DAG.PrimOp semantics, TensorPack, Spec layers.
+\texttt{f\_$\theta$ = t.apply (decode $\theta$)} for a term \texttt{t} of the model grammar \texttt{Grammar.Arch}: atoms from a closed set (\texttt{Grammar.Atom}: GraphSpec primitives, GraphSpec DAG primitives and named TorchLean \texttt{Spec} functions, each with exactly that function as meaning) composed with \texttt{seq}, \texttt{par}, \texttt{copy}, \texttt{drop}, \texttt{swap}, a closed set of parameter reindexings and \texttt{scan}. This is an inclusion: every network is an instance of \texttt{t}, but not every instance need be reached, so it also holds for \texttt{$\Theta$ = Empty} or a constant model. Statements about the whole family of predictors (T2 approximation, lower bounds) use \texttt{architecture-exactly}. Training statements (T3) need more: a surjective decoding preserves the predictors, not the gradients or the effect of an update in \texttt{$\Theta$}, so transferring a training theorem needs conditions on the decoding and the update rule. Reuses: TorchLean: GraphSpec Primitive and DAG.PrimOp semantics, TensorPack, Spec layers.
 \end{definition}
 
 \begin{definition}[Every network is a multi-wire grammar term]\label{atlas:architecture:architecture-is-pack}
@@ -4861,7 +4861,7 @@ every \texttt{$\varepsilon$' > $\varepsilon$}), and \texttt{Near $\infty$ T} con
 \end{definition}
 
 \begin{theorem}[invariance under a finite group, constant 1]\label{atlas:bridge:bridge-invariance}
-% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["invariant", "invariant-law"], "card": "atlas/bridge/bridge-invariance.md", "constant": "1"}
+% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["invariant", "invariant-law"], "card": "atlas/bridge/bridge-invariance.md", "access": "queries", "constant": "1"}
 \lean{OpenTheory.Bridge.Invariance.distToSet_le_rej, OpenTheory.Bridge.Invariance.invariance_localToGlobal, OpenTheory.Bridge.Invariance.locate_invariance}
 \leanok
 \uses{atlas:task:invariant, atlas:population:invariant-law, thm:bridge-invariance}
@@ -4875,7 +4875,7 @@ In Lean.
 \end{proof}
 
 \begin{theorem}[juntas on the Boolean cube]\label{atlas:bridge:bridge-junta}
-% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["junta"], "card": "atlas/bridge/bridge-junta.md", "constant": "half the number of coordinates outside J"}
+% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["junta"], "card": "atlas/bridge/bridge-junta.md", "access": "queries", "constant": "half the number of coordinates outside J"}
 \lean{OpenTheory.Bridge.Junta.exists_junta_dist_le, OpenTheory.Bridge.rej_flipCheck, OpenTheory.Bridge.junta_localToGlobal, OpenTheory.Bridge.locate_junta, OpenTheory.Bridge.juntaCheck, OpenTheory.Bridge.juntaCheck_of_junta}
 \leanok
 \uses{atlas:task:junta}
@@ -4892,7 +4892,7 @@ In Lean.
 \end{proof}
 
 \begin{theorem}[linearity over F2 (BLR), constant 1]\label{atlas:bridge:bridge-linearity}
-% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["add-hom"], "card": "atlas/bridge/bridge-linearity.md", "constant": "1"}
+% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["add-hom"], "card": "atlas/bridge/bridge-linearity.md", "access": "queries", "constant": "1"}
 \lean{OpenTheory.Bridge.Linearity.blr, OpenTheory.Bridge.linearity_localToGlobal, OpenTheory.Bridge.locate_linearity}
 \leanok
 \uses{atlas:task:add-hom, thm:bridge-linearity}
@@ -4906,16 +4906,16 @@ In Lean.
 \end{proof}
 
 \begin{theorem}[Lipschitz real targets, constant N]\label{atlas:bridge:bridge-lipschitz}
-% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["lipschitz"], "card": "atlas/bridge/bridge-lipschitz.md", "constant": "N"}
+% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["lipschitz"], "card": "atlas/bridge/bridge-lipschitz.md", "access": "samples", "constant": "N"}
 \lean{OpenTheory.Bridge.Lipschitz.exists_lipschitz_card_le, OpenTheory.Bridge.Lipschitz.lipschitz_localToGlobal, OpenTheory.Bridge.Lipschitz.locate_lipschitz, OpenTheory.Bridge.lipschitzCheck_of_lipschitz}
 \leanok
 \uses{atlas:task:lipschitz}
-Check \texttt{|f x - f x'| $\le$ L $\cdot$ dist x x'} on uniform pairs. Off the inputs that belong to a violated
-pair, \texttt{f} is \texttt{L}-Lipschitz. Mathlib's McShane extension (\texttt{LipschitzOnWith.extend\_real}) extends it
-to the whole space, and each such input is the first coordinate of its own violated pair. So the
-distance is at most \texttt{N} times the rejection rate. The constant grows with the space. The
-dimension-free constants of the property-testing literature, for particular domains and query laws,
-are open here.
+Check \texttt{|f x - f x'| $\le$ L $\cdot$ dist x x'} on pairs of independent draws from the uniform population
+(passive samples). Off the inputs that belong to a violated pair, \texttt{f} is \texttt{L}-Lipschitz. Mathlib's
+McShane extension (\texttt{LipschitzOnWith.extend\_real}) extends it to the whole space, and each such
+input is the first coordinate of its own violated pair. So the distance is at most \texttt{N} times the
+rejection rate. The constant grows with the space. The dimension-free constants of the
+property-testing literature, for particular domains and query laws, are open here.
 \end{theorem}
 
 \begin{proof}
@@ -4924,7 +4924,7 @@ In Lean.
 \end{proof}
 
 \begin{theorem}[coordinate symmetry, constant 1]\label{atlas:bridge:bridge-symmetry}
-% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["invariant", "invariant-law"], "card": "atlas/bridge/bridge-symmetry.md", "constant": "1"}
+% atlas: {"part": "bridge", "role": "bridge", "kind": "local-to-global", "axis": "task", "status": "proved", "primitives": ["invariant", "invariant-law"], "card": "atlas/bridge/bridge-symmetry.md", "access": "queries", "constant": "1"}
 \lean{OpenTheory.Bridge.symmetry_distToSet_le_rej, OpenTheory.Bridge.symmetry_localToGlobal, OpenTheory.Bridge.locate_symmetry, OpenTheory.Bridge.smulInvariantMeasure_domMulAct_perm_pi, OpenTheory.Bridge.symmetryCheck_of_invariant}
 \leanok
 \uses{atlas:task:invariant, atlas:population:invariant-law}
@@ -4954,7 +4954,7 @@ In Lean.
 \end{proof}
 
 \begin{theorem}[Two-sample tester for distribution shift]\label{atlas:bridge:bridge-two-sample}
-% atlas: {"part": "bridge", "role": "bridge", "kind": "tester", "axis": "sampling", "status": "proved", "primitives": ["iid", "shifted"], "card": "atlas/bridge/bridge-two-sample.md"}
+% atlas: {"part": "bridge", "role": "bridge", "kind": "tester", "axis": "sampling", "status": "proved", "primitives": ["iid", "shifted"], "card": "atlas/bridge/bridge-two-sample.md", "access": "samples"}
 \lean{OpenTheory.Bridge.Sampling.statistic, OpenTheory.Bridge.Sampling.Accepts, OpenTheory.Bridge.Sampling.twoSampleLaw, OpenTheory.Bridge.Sampling.soundness, OpenTheory.Bridge.Sampling.completeness, OpenTheory.Bridge.Sampling.risk_transfer}
 \leanok
 \uses{atlas:sampling:iid, atlas:sampling:shifted, thm:w16-two-sample-soundness}
@@ -4987,7 +4987,7 @@ In Lean.
 \end{proof}
 
 \begin{theorem}[continuity and Lipschitzness from samples]\label{atlas:bridge:bridge-limit-ae-version}
-% atlas: {"part": "bridge", "role": "bridge", "kind": "limit", "axis": "task", "status": "proved", "primitives": ["continuous", "lipschitz"], "card": "atlas/bridge/bridge-limit-ae-version.md", "downward": true}
+% atlas: {"part": "bridge", "role": "bridge", "kind": "limit", "axis": "task", "status": "proved", "primitives": ["continuous", "lipschitz"], "card": "atlas/bridge/bridge-limit-ae-version.md", "access": "samples", "downward": true}
 \lean{OpenTheory.Bridge.Limits.untestable_of_ae_eq, OpenTheory.Bridge.Limits.exists_ae_eq_not_continuous, OpenTheory.Bridge.Limits.exists_ae_eq_not_lipschitz}
 \leanok
 \uses{atlas:task:continuous, atlas:task:lipschitz}
@@ -5005,7 +5005,7 @@ In Lean.
 \end{proof}
 
 \begin{theorem}[IID against mixtures of IID]\label{atlas:bridge:bridge-limit-mixture}
-% atlas: {"part": "bridge", "role": "bridge", "kind": "limit", "axis": "sampling", "status": "proved", "primitives": ["iid"], "card": "atlas/bridge/bridge-limit-mixture.md", "against": ["mixture-of-iid"], "downward": true}
+% atlas: {"part": "bridge", "role": "bridge", "kind": "limit", "axis": "sampling", "status": "proved", "primitives": ["iid"], "card": "atlas/bridge/bridge-limit-mixture.md", "access": "samples", "against": ["mixture-of-iid"], "downward": true}
 \lean{OpenTheory.Bridge.Limits.mixtureOfIID_undetectable, OpenTheory.Bridge.Limits.mixtureOfIID_undetectable'}
 \leanok
 \uses{atlas:sampling:iid, atlas:sampling:mixture-of-iid}
@@ -5020,42 +5020,30 @@ family of laws, the obstruction passes to every subregion of IID.
 In Lean.
 \end{proof}
 
-\section{Pillars}
+\section{Quantities}
 
 \begin{definition}[T1 Identifiability]\label{atlas:pillar:T1}
-% atlas: {"space": "theorem", "role": "pillar", "pillar": "T1"}
+% atlas: {"space": "theorem", "role": "pillar", "quantity": "T1", "pillar": "T1"}
 \uses{def:pillars}
 Does the data determine what must be learned? (\texttt{Identifiable})
 \end{definition}
 
 \begin{definition}[T2 Approximation]\label{atlas:pillar:T2}
-% atlas: {"space": "theorem", "role": "pillar", "pillar": "T2"}
+% atlas: {"space": "theorem", "role": "pillar", "quantity": "T2", "pillar": "T2"}
 \uses{def:pillars}
 Can the architecture represent it? (\texttt{approxError})
 \end{definition}
 
-\begin{definition}[T3 Training]\label{atlas:pillar:T3}
-% atlas: {"space": "theorem", "role": "pillar", "pillar": "T3"}
+\begin{definition}[T3 Optimization]\label{atlas:pillar:T3}
+% atlas: {"space": "theorem", "role": "pillar", "quantity": "T3", "pillar": "T3"}
 \uses{def:pillars}
 Does the algorithm fit the data? (\texttt{optError}, \texttt{TrainsTo})
 \end{definition}
 
 \begin{definition}[T4 Statistics]\label{atlas:pillar:T4}
-% atlas: {"space": "theorem", "role": "pillar", "pillar": "T4"}
+% atlas: {"space": "theorem", "role": "pillar", "quantity": "T4", "pillar": "T4"}
 \uses{def:pillars}
-Does the trained model perform on the population? (\texttt{excessTail}, \texttt{Generalizes})
-\end{definition}
-
-\begin{definition}[T5 Limits]\label{atlas:pillar:T5}
-% atlas: {"space": "theorem", "role": "pillar", "pillar": "T5"}
-\uses{def:pillars}
-What can no algorithm of a class beat? (\texttt{minimaxExcess}, \texttt{informationLimit})
-\end{definition}
-
-\begin{definition}[T6 Universality]\label{atlas:pillar:T6}
-% atlas: {"space": "theorem", "role": "pillar", "pillar": "T6"}
-\uses{def:pillars}
-Which quantities do not depend on the details of the region? (\texttt{Universal})
+Does the trained model perform on the population? (\texttt{excessTail}, \texttt{Generalizes}; lower: \texttt{minimaxExcess}, \texttt{informationLimit})
 \end{definition}
 
 % END ATLAS
@@ -5146,7 +5134,7 @@ The average of numbers each at most $\varepsilon$ is at most $\varepsilon$. Mult
 \end{proof}
 
 \begin{lemma}[Finite-sample expressivity on the spike]\label{lem:expressivity_subspace}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T2", "pillarNode": "atlas:pillar:T2", "status": "proved", "region": ["atlas:architecture:two-layer", "atlas:population:spiked-covariance"], "regionLean": "informal", "card": "atlas/theorems/zero-sample-obstruction.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T2", "modality": "lower", "pillar": "T2", "pillarNode": "atlas:pillar:T2", "status": "proved", "region": ["atlas:architecture:two-layer", "atlas:population:spiked-covariance"], "regionLean": "informal", "card": "atlas/theorems/zero-sample-obstruction.md"}
 \lean{OpenTheory.forward_zero_of_act_zero, OpenTheory.biasless_zero_sample_obstruction, OpenTheory.subspaceLiftNet, OpenTheory.subspaceLiftNet_forward_eq, OpenTheory.empiricalApproxError_subspaceLiftNet, OpenTheory.exists_exact_sample_interpolator_of_anchor, OpenTheory.exists_subspace_approximation_of_signal_net}
 \leanok
 \uses{def:spiked_model, def:approx_error, def:activation}
@@ -5269,7 +5257,7 @@ A descent path is a trajectory $t\mapsto \theta_t$ of two-layer nets whose empir
 \end{definition}
 
 \begin{lemma}[Exponential approach under a descent rate]\label{lem:risk_exponential}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T3", "pillarNode": "atlas:pillar:T3", "status": "proved", "region": ["atlas:algorithm:gradient-flow", "atlas:architecture:two-layer"], "regionLean": "informal", "card": "atlas/theorems/risk-exponential-approach.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T3", "modality": "upper", "pillar": "T3", "pillarNode": "atlas:pillar:T3", "status": "proved", "region": ["atlas:algorithm:gradient-flow", "atlas:architecture:two-layer"], "regionLean": "informal", "card": "atlas/theorems/risk-exponential-approach.md"}
 \lean{OpenTheory.risk_exponential_approach}
 \leanok
 \uses{def:descent, def:mup_scaling}
@@ -5527,7 +5515,7 @@ approximate-ERM oracle inequality. Integrability follows by bounded domination.
 \end{proof}
 
 \begin{lemma}[Finite-class uniform deviation]\label{lem:reuse_finite_class}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:architecture:finite-class"], "regionLean": "statement", "card": "atlas/theorems/finite-class-deviation.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:architecture:finite-class"], "regionLean": "statement", "card": "atlas/theorems/finite-class-deviation.md"}
 \lean{OpenTheory.Population.finiteClass_deviation_le, OpenTheory.Regions.uniformDeviation_le}
 \leanok
 \uses{def:reuse_data, lem:reuse_erm_bridge}
@@ -5621,7 +5609,7 @@ gives the iterate radius. Bound mean squared labels by $T^2$.
 \end{proof}
 
 \begin{lemma}[Trained ridge excess risk]\label{lem:trained_ridge}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:population:bounded-support", "atlas:objective:squared", "atlas:architecture:linear", "atlas:algorithm:gradient-descent"], "regionLean": "informal", "card": "atlas/theorems/trained-ridge-tail.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:population:bounded-support", "atlas:objective:squared", "atlas:architecture:linear", "atlas:algorithm:gradient-descent"], "regionLean": "informal", "card": "atlas/theorems/trained-ridge-tail.md"}
 \lean{OpenTheory.TrainedRidge.trained_ridge_tail, OpenTheory.Dataset.uniformStep, OpenTheory.Dataset.uniformFactor, OpenTheory.Dataset.uniformStep_admissible, OpenTheory.Dataset.data_q_le_uniformFactor, OpenTheory.BallCover.euclideanBall_net, OpenTheory.Ridge.minimizer_grad_eq_zero}
 \leanok
 \uses{lem:ridge_radius, lem:loss_cover, lem:reuse_ridge_objective}
@@ -5655,7 +5643,7 @@ samples that leave the bounded set have measure zero.
 \end{proof}
 
 \begin{lemma}[Fixed-design ridge degrees of freedom]\label{lem:ridge_risk}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:fixed-design", "atlas:task:additive-noise", "atlas:objective:squared", "atlas:architecture:linear"], "regionLean": "informal", "card": "atlas/theorems/fixed-design-ridge.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:fixed-design", "atlas:task:additive-noise", "atlas:objective:squared", "atlas:architecture:linear"], "regionLean": "informal", "card": "atlas/theorems/fixed-design-ridge.md"}
 \lean{OpenTheory.RidgeRisk.fixed_design_mse, OpenTheory.RidgeRisk.fixed_design_mse_of_rank, OpenTheory.RidgeRisk.degreesOfFreedom, OpenTheory.RidgeRisk.degreesOfFreedom_le_rank, OpenTheory.RidgeRisk.gd_approaches_ridgeSolution, OpenTheory.RidgeRisk.LabelNoise, OpenTheory.RidgeRisk.design_rank_le_input, OpenTheory.RidgeRisk.design_rank_le_output}
 \leanok
 \uses{lem:reuse_ridge_objective}
@@ -5939,7 +5927,7 @@ Complete the square coordinate by coordinate to establish $\sum_i g_i^2/(2S_i) -
 \end{proof}
 
 \begin{lemma}[Nonlinear global PL convergence to zero training loss and $\mup$ acceleration]\label{lem:joint_pl_convergence}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T3", "pillarNode": "atlas:pillar:T3", "status": "proved", "region": ["atlas:algorithm:gradient-descent", "atlas:objective:squared", "atlas:architecture:two-layer"], "regionLean": "informal", "card": "atlas/theorems/mlp-global-pl-convergence.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T3", "modality": "upper", "pillar": "T3", "pillarNode": "atlas:pillar:T3", "status": "proved", "region": ["atlas:algorithm:gradient-descent", "atlas:objective:squared", "atlas:architecture:two-layer"], "regionLean": "informal", "card": "atlas/theorems/mlp-global-pl-convergence.md"}
 \lean{OpenTheory.JointPLConvergence.unregMSE_eq, OpenTheory.JointPLConvergence.mlp_unreg_step_descent, OpenTheory.JointPLConvergence.jacobian_coercive_implies_pl, OpenTheory.JointPLConvergence.joint_two_layer_pl_inequality, OpenTheory.JointPLConvergence.joint_jacobian_coercive_implies_pl, OpenTheory.JointPLConvergence.mlp_unreg_adaptive_pl_step, OpenTheory.JointPLConvergence.mlp_global_geometric_convergence_to_zero_loss, OpenTheory.JointPLConvergence.mlp_global_residual_sq_geometric_decay, OpenTheory.JointPLConvergence.feature_learning_contraction_rate_strict_improvement, OpenTheory.JointPLConvergence.joint_vs_single_layer_contraction_strict_improvement, OpenTheory.JointPLConvergence.spectral_amplification_strict_pl_acceleration}
 \leanok
 \uses{lem:mlp_derived_sharpness, lem:spectral_bias_mup}
@@ -6047,7 +6035,7 @@ count with the empirical mean appearing in the probability theorem.
 \end{proof}
 
 \begin{theorem}[Catoni's PAC-Bayes bound on a finite hypothesis space]\label{thm:catoni_pac_bayes}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:architecture:finite-class"], "regionLean": "statement", "card": "atlas/theorems/catoni-pac-bayes.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:architecture:finite-class"], "regionLean": "statement", "card": "atlas/theorems/catoni-pac-bayes.md"}
 \lean{OpenTheory.PACBayes.catoni_pacBayes, OpenTheory.Regions.catoni_pacBayes, OpenTheory.PACBayes.catoni_grid, OpenTheory.PACBayes.occam_catoni, OpenTheory.PACBayes.exp_moment_le, OpenTheory.PACBayes.expect_le_kl_add_log, OpenTheory.PACBayes.catoni_convexOn, OpenTheory.PACBayes.catoni_le_iff, OpenTheory.PACBayes.kl_prodDist, OpenTheory.PACBayes.kl_uniformOn}
 \leanok
 Let $D$ be any probability law, let $\ell$ be a measurable loss in $[0,1]$ on a
@@ -6102,7 +6090,7 @@ $\Phi_t$.
 \end{proof}
 
 \begin{theorem}[Exact binomial test-set bound (Clopper--Pearson)]\label{thm:binomial_test_set}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid"], "regionLean": "statement", "card": "atlas/theorems/binomial-test-set.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid"], "regionLean": "statement", "card": "atlas/theorems/binomial-test-set.md"}
 \lean{OpenTheory.BinomialTail.sampleLaw_count_le, OpenTheory.Regions.sampling_count_le, OpenTheory.BinomialTail.derivative_sum_bernstein, OpenTheory.BinomialTail.binomCdf_antitoneOn, OpenTheory.BinomialTail.count_testSet_bound, OpenTheory.BinomialTail.count_clopperPearson, OpenTheory.BinomialTail.testSet_bound, OpenTheory.BinomialTail.clopperPearson, OpenTheory.BinomialTail.mem_clopperPearson_event, OpenTheory.BinomialTail.binomCdf_div_eq}
 \leanok
 Let $D$ be any probability law and $\ell(h,\cdot)\in\{0,1\}$ a measurable loss
@@ -6146,7 +6134,7 @@ linear-time binomial coefficients.
 \end{proof}
 
 \begin{theorem}[Binomial Occam bound for countable hypothesis spaces]\label{thm:occam_binomial}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:zero-one", "atlas:architecture:countable-class"], "regionLean": "statement", "card": "atlas/theorems/occam-binomial.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:zero-one", "atlas:architecture:countable-class"], "regionLean": "statement", "card": "atlas/theorems/occam-binomial.md"}
 \lean{OpenTheory.BinomialTail.occam_binomial, OpenTheory.Regions.occam_binomial, OpenTheory.Regions.pointLoss_zero_or_one, OpenTheory.BinomialTail.mem_occamEvent, OpenTheory.BinomialTail.tsum_sigma_mul_le_one, OpenTheory.BinomialTail.tsum_uniformWeight}
 \leanok
 \uses{thm:binomial_test_set}
@@ -6366,7 +6354,7 @@ monotone in $t$ on the window.
 \end{proof}
 
 \begin{theorem}[Mode decoupling for a two-layer linear network]\label{thm:plateau_flow}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T3", "pillarNode": "atlas:pillar:T3", "status": "proved", "region": ["atlas:algorithm:gradient-flow", "atlas:objective:squared"], "regionLean": "informal", "card": "atlas/theorems/plateau-flow.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T3", "modality": "upper", "pillar": "T3", "pillarNode": "atlas:pillar:T3", "status": "proved", "region": ["atlas:algorithm:gradient-flow", "atlas:objective:squared"], "regionLean": "informal", "card": "atlas/theorems/plateau-flow.md"}
 \lean{OpenTheory.Plateau.unique_of_contDiff, OpenTheory.Plateau.gradField_eq_matrix, OpenTheory.Plateau.gradField_contDiff, OpenTheory.Plateau.diagSol_solves, OpenTheory.Plateau.flow_exists, OpenTheory.Plateau.flow_decouples, OpenTheory.Plateau.flow_plateau, OpenTheory.Plateau.gradField_rotate, OpenTheory.Plateau.rotate_solves}
 \leanok
 \uses{thm:plateau_modes}
@@ -6678,7 +6666,7 @@ interval avoiding $0$; every factor is positive.
 \end{proof}
 
 \begin{theorem}[Every analytic model has a rational learning coefficient]\label{thm:analytic_rlct}
-% atlas-theorem: {"space": "theorem", "role": "theorem", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:algorithm:bayes-posterior"], "regionLean": "informal", "card": "atlas/theorems/analytic-rlct.md"}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:algorithm:bayes-posterior"], "regionLean": "informal", "card": "atlas/theorems/analytic-rlct.md"}
 \lean{OpenTheory.Singular.chartMap, OpenTheory.Singular.LocalBox, OpenTheory.Singular.localBox_nonempty, OpenTheory.Singular.surjective_of_resolution, OpenTheory.Singular.abs_monomial_mul_rpow, OpenTheory.Singular.exists_isRLCT}
 \leanok
 \uses{def:rlct, thm:hironaka_monomial_bounds, lem:monomial_box}

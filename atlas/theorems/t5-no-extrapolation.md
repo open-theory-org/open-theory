@@ -1,6 +1,7 @@
 +++
 id = "t5-no-extrapolation"
-pillar = "T5"
+quantity = "T4"
+modality = "lower"
 status = "proved"
 region = ["shifted", "deterministic", "zero-one"]
 region_lean = "statement"
@@ -8,7 +9,7 @@ lean = ["OpenTheory.Regions.minimaxExcess_ge_extrapolation"]
 blueprint = "thm:regions_t5_extrapolation"
 references = [{ key = "lecam1973convergence", relation = "adapts" }]
 +++
-# T5: no learner extrapolates beyond the training inputs
+# T4 lower bound: no learner extrapolates beyond the training inputs
 
 Training inputs are drawn from `Q`, the risk is measured on the population `P`, tasks are
 noiseless and the loss is `0-1`. Two targets that agree `Q`-almost everywhere produce the same data.

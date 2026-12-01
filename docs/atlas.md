@@ -5,12 +5,18 @@ OpenTheory organizes the mathematics of deep learning in three parts.
 | Part | Holds | Organized by | Lean |
 | --- | --- | --- | --- |
 | **Assumption space** | learning problems | six axes | `Assumptions.Setting`, `Assumptions.<Axis>` |
-| **Theorem space** | guarantees proved about regions of problems | six pillars T1–T6 | `Theory.Pillars` |
-| **Bridge** | how to decide from data that a real task lies near a region, what survives, and what no test can detect | five kinds of card | `Assumptions.Near`, `Bridge.*` |
+| **Theorem space** | theorems proved about regions of problems | 4 quantities × 3 modalities | `Theory.Pillars` |
+| **Bridge** | how to decide from samples or queries that a real task lies near a region, what survives, and what no test can detect | five kinds of card, two access models | `Assumptions.Near`, `Bridge.*` |
 
 The first two say what is true where. The bridge says how a real task, whose structure nobody
 gives us, gets a theorem. The generated map, [atlas/map.md](../atlas/map.md), has the same three
-parts, each with its gaps.
+parts, each with its gaps, and a fourth, **open questions**: the units of open work, as opposed
+to the cells, which index coverage. They are the empty (quantity, modality) pairs, the instances ×
+pairs with no theorem, the *unmatched bounds* (an upper theorem on `R` and a lower one on `R'` of
+the same quantity are matched when `R ⊆ C(R')`, so both hold on both regions; matching does not
+mean the rates agree), cards not yet proved, and blueprint entries that no card reaches. Everything
+the map computes is also in [atlas/atlas.json](../atlas/atlas.json), so other tools never
+reimplement the closure, modality and access rules.
 
 ## 1. The frame
 
@@ -20,8 +26,8 @@ parts, each with its gaps.
 | primitive | a condition on one axis (IID, junta, squared loss…) | a `Prop` in `Assumptions.<Axis>` |
 | region (family) | the settings satisfying some primitives | `Assumptions.Region` (a `Set` of settings) |
 | instance | a named point or region, such as modular addition | `Assumptions.Instances.*` |
-| theorem | a guarantee of one pillar on one region | `Holds R G`, or a statement with those hypotheses |
-| generalization | the same guarantee on a larger region | `Holds.mono` read backwards |
+| theorem | one quantity (T1–T4) in one modality (`upper`, `lower`, `universal`) on one region | `Holds R G`, or a statement with those hypotheses |
+| generalization | the same `upper` or `universal` result on a larger region | `Holds.mono` read backwards |
 
 Benchmarks are not a separate category: a benchmark is an instance. A real-world task such as
 MNIST is an instance whose task and population structure is *unknown*, so only theorems that
@@ -65,7 +71,7 @@ laws (`Chain.IdenticalSteps`; IID is "ignores the past + identical steps",
 
 **Scope.** `Setting` covers supervised learning, regression, generative modelling (`X = Unit`)
 and conditional generation with a fixed sample size. `Assumptions.Extensions` defines the data
-laws beyond it, as separate types that are not yet fields of `Setting` (no region or pillar
+laws beyond it, as separate types that are not yet fields of `Setting` (no region or theorem
 quantity is stated over them yet): streams for online learning (`StreamSampling`, Ionescu–Tulcea
 `Kernel.traj`), random sample sizes (`RandomSizeSampling`, including stopping a stream at a stopping
 time), and learner-dependent data for active learning, bandits and RL (`AdaptiveProtocol`: the next
@@ -109,84 +115,133 @@ What "systematic" means:
 - A region is any conjunction of primitives.
 - Every primitive's status is explicit: *defined*, *informal* or *planned*.
 - Every relation between primitives is a proved lemma.
-- Every cell of the space has an explicit status: each primitive × pillar cell is *covered*,
-  *partial* or *open* (guarantees pass down and lower bounds pass up through proved implications),
-  and each world-axis primitive (task, population, sampling) has bridge status *testable*,
-  *untestable* (or *both*, under different hypotheses or alternatives) or *open*.
+- Every cell of the space has an explicit status: each primitive × quantity × modality cell is
+  *covered*, *partial* or *open* (`upper` and `universal` results pass down and `lower` bounds pass
+  up through proved implications), and each world-axis primitive (task, population, sampling) has,
+  under each access model (`samples`, `queries`), bridge status *testable*, *untestable*, *split*
+  (both a tester and a limit, under different hypotheses or alternatives) or *open*.
 
 Structures Mathlib does not have (Sobolev and Barron spaces, RKHS norms, curved manifolds)
 are planned primitives.
 
-## 3. The theorem space: six pillars
+## 3. The theorem space: 4 quantities × 3 modalities
 
-| Pillar | Question | Quantity (`Theory.Pillars`) |
+Every theorem card names a **quantity** (`T1`–`T4`, what is measured) and a **modality**
+(`upper`, `lower`, `universal`, what is proved about it on the region).
+
+| Quantity | Question | Lean (`Theory.Pillars`) |
 | --- | --- | --- |
 | T1 identifiability | does the data determine what must be learned? | `Identifiable` |
 | T2 approximation | can the architecture represent it? | `approxError` |
-| T3 training | does the algorithm fit the data? | `optError`, `TrainsTo` |
-| T4 statistics | does the trained model perform on the population? | `excessTail`, `Generalizes` |
-| T5 limits | what can no algorithm of a class beat? | `minimaxExcess` |
-| T6 universality | what does not depend on the details of the region? | `Universal` |
+| T3 optimization | does the algorithm fit the data? | `optError`, `TrainsTo` |
+| T4 statistics | does the trained model perform on the population? | `excessTail`, `Generalizes`; lower: `minimaxExcess`, `informationLimit` |
+
+| Modality | Meaning | Transfer between regions |
+| --- | --- | --- |
+| `upper` | the quantity is controlled on the region (a guarantee) | to every subregion (`Holds.mono`) |
+| `lower` | no method of the class does better on the region (a limit) | to every larger family (`minimaxExcess_mono`) |
+| `universal` | the quantity does not depend on the details of the region (`Universal`) | to every subregion |
 
 `excessRisk_le` ties T2–T4 together: excess risk is at most approximation plus optimization plus
 two generalization gaps. It is bookkeeping, not an explanation. The research is in bounding each
 term from the primitives of a region.
 
-**Transfer between regions.** Upper bounds, identifiability and universality pass *down* to
-subregions (`Holds.mono`). Lower bounds pass *up*: one hard instance gives a lower bound for every
-family that contains it (`minimaxExcess_mono`).
+**Transfer between regions.** Transfer follows the modality, not the quantity. Every `upper` or
+`universal` result passes *down* to subregions (`Holds.mono`, `Identifiable.mono`,
+`Universal.mono`). Every `lower` bound — on any quantity — passes *up*: one hard instance gives
+a lower bound for every family that contains it (`minimaxExcess_mono`).
 
-**Coverage matrix (map II.2).** The map scores every hand-written primitive against all six pillars
+**Coverage matrix (map II.2).** Map II.1 arranges theorems on the 4 × 3 quantity × modality grid.
+Map II.2 scores every hand-written primitive against all 12 `(quantity, modality)` pairs — four
+quantity columns (`T1`–`T4`), each showing three symbols for `upper`, `lower` and `universal`
 (theorems with empty region, holding on all settings, are listed apart above the table). Through
-proved implications, a theorem with region `R` *covers* a primitive `p` on T1–T4 and T6 when `p`
-implies every primitive in `R`, and *touches* `p` when `R` implies `p`; on T5 the two directions
-reverse. Each cell is covered (`●` with the region in Lean, `●ⁱ` informal), partial (`◐`, touched
-or only non-proved) or open (`·`), with summary counts by axis and for generated primitives.
+proved implications, a theorem with region `R` *covers* a primitive `p` on downward modalities
+(`upper`, `universal`) when `p` implies every primitive in `R`, and *touches* `p` when `R`
+implies `p`; on the upward modality (`lower`) the two directions reverse. Each cell is covered
+(`●` with the region in Lean, `●ⁱ` informal), partial (`◐`, touched or only non-proved) or open
+(`·`), with summary counts by `(quantity, modality)` pair and axis and for generated primitives.
+In map II.3, theorems applying to each instance are grouped by quantity and suffixed by `↑`
+(`upper`), `↓` (`lower`) or `≈` (`universal`).
 
 ## 4. The bridge: from a real task to a region
 
-A theorem on a region `R` says nothing about a real task until we know the task is in `R`, and
+A theorem on a region `R` says nothing about a real task until the task is known to lie in `R`, and
 real tasks are at best *near* a region. The bridge makes "near" precise and checkable.
 
 | Kind | Says | Lean |
 | --- | --- | --- |
 | distance | how far two tasks (or populations) are, so `Near ε R` is a region | `Assumptions.taskDist`, `Near` |
 | local-to-global | if a local check rarely fails on `f`, then `f` is within `c · rej` of `R` | `Bridge.LocalToGlobal` |
-| tester | `m` queries estimate the rejection rate: accept ⇒ `Near (c (τ + t)) R`, except with probability `exp (-2 m t²)` | `Bridge.locate` |
+| tester | `m` draws estimate the rejection rate: accept ⇒ `Near (c (τ + t)) R`, except with probability `exp (-2 m t²)` (optionally `against` an alternative) | `Bridge.locate` |
 | transfer | a guarantee on `R` holds on `Near ε R` at a stated price in `ε` | `Bridge.Transfer` |
-| limit | no sample-based test can locate `R` (optionally `against` an alternative, with `downward` propagation to subregions) | `Bridge.Limits` |
+| limit | no test under its `access` model can locate `R` (optionally `against` an alternative, with `downward` propagation to subregions) | `Bridge.Limits` |
+
+**Access model (`access` field).** Testability depends on how the task is accessed:
+
+| Access | What the tester sees |
+| --- | --- |
+| `samples` | labelled examples `(x, f x)` drawn passively from the population |
+| `queries` | evaluations of `f` at inputs chosen by the tester (membership queries) |
+
+Whenever the tester can draw inputs from the population, queries simulate samples. This gives the
+**simulation rule**:
+
+- testable from `samples` ⇒ testable from `queries`;
+- untestable from `queries` ⇒ untestable from `samples`.
+
+Every `local-to-global`, `tester` and `limit` card with non-empty `primitives` must set
+`access = "samples"` or `access = "queries"` (generic cards without primitives, such as
+`bridge-tester`, omit it). Both `tester` and `limit` cards may also set `against` to name the
+alternative primitive ids being separated or shown inseparable.
 
 One generic tester (`Bridge.Tester`: soundness and completeness by Hoeffding) serves every
 primitive with a local check; each primitive then needs only its local-to-global constant:
 
-| Primitive | Local check | Constant | Lean |
-| --- | --- | --- | --- |
-| additive over `F₂ᵈ` (parity) | `f x + f y = f (x + y)` | 1 (BLR, Fourier) | `Bridge.Linearity.blr` |
-| additive, from a finite abelian group into any abelian group (modular addition) | same | `(3 − √5)/2`, when `rej < 1/6` (majority vote) | `Bridge.LinearityZMod.blr` |
-| invariant under a finite group (invariant population) | `f (g • x) = f x` | 1 | `Bridge.Invariance.distToSet_le_rej` |
-| symmetric under permutations of coordinates | same, `g` a permutation | 1 | `Bridge.locate_symmetry` |
-| `J`-junta | flip a coordinate outside `J` | `|Jᶜ|/2` (hybrid argument) | `Bridge.Junta.exists_junta_dist_le` |
-| `L`-Lipschitz, real-valued, finite input space of `N` points | `\|f x − f x'\| ≤ L·d(x, x')` on uniform pairs | `N` (McShane extension; only informative with ≳ `N²` queries, more than reading `f` at all `N` points) | `Bridge.Lipschitz.lipschitz_localToGlobal` |
-| sampling: no shift between two laws | two-sample gap on a finite test class | IPM, `4·|𝒯|·exp(−2ms²)` | `Bridge.Sampling.soundness` |
+| Primitive | Access | Local check | Constant | Lean |
+| --- | --- | --- | --- | --- |
+| additive over `F₂ᵈ` (parity) | `queries` | `f x + f y = f (x + y)` | 1 (BLR, Fourier) | `Bridge.Linearity.blr` |
+| additive, from a finite abelian group into any abelian group (modular addition) | `queries` | same | `(3 − √5)/2`, when `rej < 1/6` (majority vote) | `Bridge.LinearityZMod.blr` |
+| invariant under a finite group (invariant population) | `queries` | `f (g • x) = f x` | 1 | `Bridge.Invariance.distToSet_le_rej` |
+| symmetric under permutations of coordinates | `queries` | same, `g` a permutation | 1 | `Bridge.locate_symmetry` |
+| `J`-junta | `queries` | flip a coordinate outside `J` | `|Jᶜ|/2` (hybrid argument) | `Bridge.Junta.exists_junta_dist_le` |
+| `L`-Lipschitz, real-valued, finite input space of `N` points (uniform population) | `samples` | `\|f x − f x'\| ≤ L·d(x, x')` on uniform pairs | `N` (McShane extension; only informative with ≳ `N²` pairs, more than reading `f` at all `N` points) | `Bridge.Lipschitz.lipschitz_localToGlobal` |
+| sampling: no shift between two laws (against `shifted`) | `samples` | two-sample gap on a finite test class | IPM, `4·|𝒯|·exp(−2ms²)` | `Bridge.Sampling.soundness` |
 
 **What no test can detect** (`limit` cards, `Bridge.Limits`, proved). A `limit` card records a
-proved no-go result: no sample-based test can locate the listed primitives, optionally `against` an
-alternative, with `downward = true` propagating untestability to every subregion that implies them.
-A test of level α for "IID" has power at most α against every mixture of IID laws
-(`mixtureOfIID_undetectable'`, card `bridge-limit-mixture`, `iid` against `mixture-of-iid`,
-downward), so IID cannot be told apart from mixtures of IID (de Finetti exchangeability) with one
-dataset; finite exchangeable laws outside that class can be detected. And tasks equal almost
-everywhere give the same dataset law (`untestable_of_ae_eq`, card `bridge-limit-ae-version`,
-`continuous` and `lipschitz`, downward), so whether a real task `f : ℝ → ℝ` is continuous or
-Lipschitz (for any constant) is not testable from samples of a population giving singletons zero
-mass (`exists_ae_eq_not_continuous`, `exists_ae_eq_not_lipschitz`).
+proved no-go result: no test under its `access` model can locate the listed primitives, optionally
+`against` an alternative, with `downward = true` propagating untestability to every subregion that
+implies them. Both current limit cards have `access = "samples"`. A test of level α for "IID" has
+power at most α against every mixture of IID laws (`mixtureOfIID_undetectable'`, card
+`bridge-limit-mixture`, `iid` against `mixture-of-iid`, downward), so IID cannot be told apart
+from mixtures of IID (de Finetti exchangeability) with one dataset; finite exchangeable laws
+outside that class can be detected. And tasks equal almost everywhere give the same dataset law
+(`untestable_of_ae_eq`, card `bridge-limit-ae-version`, `continuous` and `lipschitz`, downward),
+so whether a real task `f : ℝ → ℝ` is continuous or Lipschitz (for any constant) is not testable
+from samples of a population giving singletons zero mass (`exists_ae_eq_not_continuous`,
+`exists_ae_eq_not_lipschitz`).
 
 **World primitives × bridge (map III.2).** Every hand-written primitive on the world axes (task,
-population, sampling) has a row with status *testable* (a proved `local-to-global` or `tester`
-card), *untestable* (a proved `limit` card, directly or via `downward` propagation through proved
-implications), *both* (under different hypotheses or alternatives), or *open*. Architecture, algorithm and
-objective primitives are choices of the learner, known by construction, so they carry no bridge
-status.
+population, sampling) has a row with one column per access model (`Samples` and `Queries`). Under
+each access model, a cell is:
+
+- *testable*: a proved `local-to-global` or `tester` card covers the primitive under that access
+  model (under `Queries`, this includes every primitive testable from `samples`, marked *via
+  samples* by the simulation rule);
+- *untestable*: a proved `limit` card covers the primitive under that access model, directly or
+  via `downward` propagation through proved implications (under `Samples`, this includes every
+  primitive untestable from `queries`, marked *via queries*);
+- *split*: both a tester/`local-to-global` card and a `limit` card apply under the same access
+  model;
+- *open*: neither applies under that access model.
+
+*Split* replaces the earlier label "both", which sounded contradictory. Under one access model, a
+positive tester and a no-go limit coexist only because their cards differ in hypotheses or in the
+alternative `against`: under `samples`, `lipschitz` is testable on a finite space with uniform
+population (`bridge-lipschitz`) yet untestable on `ℝ` under an atomless population
+(`bridge-limit-ae-version`), while `iid` is testable against `shifted` (`bridge-two-sample`) yet
+untestable against `mixture-of-iid` (`bridge-limit-mixture`). The cell lists all matching cards
+and their `against` ids so the reader can compare them. Architecture, algorithm and objective
+primitives are choices of the learner, known by construction, so they carry no bridge status.
 
 The first four kinds compose into a chain, data → certified region → theorem → guarantee
 (`Bridge.Demo`). `sparseParity_chain` and `modularAddition_chain` are proved end to end: over the
@@ -210,7 +265,7 @@ generator votes are checked one at a time (`generator_accept_le`), not as the jo
 total-variation distance between measures). Transfer covers the risk of fixed parameters, not of
 trained ones. Both chains assume IID training samples (the grokking protocol draws without
 replacement). A local-to-global card with no proved constant, and every world primitive with status
-*open*, is a gap of the bridge (map III.3). Card format:
+*open* under either access model, is a gap of the bridge (map III.3). Card format:
 [atlas/bridge/README.md](../atlas/bridge/README.md).
 
 **Specs and the atlas.** Verification claims ([docs/specs.md](specs.md)) connect to the atlas
@@ -225,14 +280,16 @@ state the same guarantee on a setting (such as `heldout-error` → `demo-heldout
 ## 5. The roadmap this gives
 
 1. **Start at a point.** Pick an instance, for example modular addition or sparse parity, fix an
-   architecture and an algorithm, and prove the pillars there.
+   architecture and an algorithm, and prove the four quantities (T1–T4) there.
 2. **Widen the region.** Drop or weaken one primitive at a time: from a fixed prime to all
    primes, from without replacement to exchangeable, from one MLP to a family. Each widening is
    a new theorem card with a larger region.
 3. **Close gaps.** Gaps are tracked over the whole space, not only over existing cards: planned
-   and informal primitives (I.4), open primitive × pillar cells and informal-region theorems
-   (II.4), and open world primitives and unproved bridge constants (III.3).
-4. **Lift lower bounds.** A T5 lower bound on an instance holds for every family containing it.
+   and informal primitives (I.4), empty `(quantity, modality)` cells, open primitive × quantity ×
+   modality cells and informal-region theorems (II.4), and open world primitives per access model
+   and unproved bridge constants (III.3).
+4. **Lift lower bounds.** A `lower`-modality bound on an instance — for any quantity T1–T4 — holds
+   for every family containing it.
 5. **Bridge to real tasks.** Give a primitive a local check and a local-to-global constant; every
    theorem on its region then reaches the tasks that pass the check.
 
@@ -244,16 +301,18 @@ Card formats are in [atlas/README.md](../atlas/README.md).
   StatLean or TorchLean, and add a card.
 - **New instance.** Define its region in `Assumptions/Instances/`, prove the primitives it
   satisfies, and add a card.
-- **New theorem.** Add a card with its pillar and region. Mark `region_lean = "statement"` only
-  when the Lean statement is phrased through the `Assumptions` primitives; the checker verifies
-  that the statement mentions them. Otherwise it is `informal`.
+- **New theorem.** Add a card with its `quantity` (`T1`–`T4`), `modality` (`upper`, `lower`,
+  `universal`) and `region`. Mark `region_lean = "statement"` only when the Lean statement is
+  phrased through the `Assumptions` primitives; the checker verifies that the statement mentions
+  them. Otherwise it is `informal`.
 - **New bridge card.** A distance, local-to-global, tester, transfer or limit result, in
-  `formal/core/Bridge/`, with a card in `atlas/bridge/`.
+  `formal/core/Bridge/`, with a card in `atlas/bridge/` (setting `access = "samples"` or
+  `"queries"` on every `local-to-global`, `tester` and `limit` card with non-empty `primitives`).
 - **A paper.** Extract its definitions into primitive cards and its results into theorem cards.
   A result that is published but not yet in Lean has status `published`.
 
-Run `python3 tests/regression/check_atlas.py --write` to regenerate the views: `atlas/map.md`, and
+Run `python3 tests/regression/check_atlas.py --write` to regenerate the views: `atlas/map.md`, `atlas/atlas.json`, and
 the generated block of `blueprint/src/content.tex` with one blueprint node per axis, primitive,
-relation, instance and pillar. `blueprint/export_blueprint.py` then gives each node its `atlas`
-metadata (axis, family, status; pillar and `regionDependencies` for theorems), which the platform
-graph uses. CI fails when any view is stale.
+relation, instance and quantity. `blueprint/export_blueprint.py` then gives each node its `atlas`
+metadata (axis, family, status; `quantity`, `modality` and `regionDependencies` for theorems),
+which the platform graph uses. CI fails when any view is stale.

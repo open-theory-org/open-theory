@@ -2,6 +2,7 @@
 id = "bridge-symmetry"
 kind = "local-to-global"
 axis = "task"
+access = "queries"
 primitives = ["invariant", "invariant-law"]
 check = "OpenTheory.Bridge.symmetryCheck"
 query = "(x, s): x from the population, s uniform on Equiv.Perm ι; compare f (x ∘ s) with f x"

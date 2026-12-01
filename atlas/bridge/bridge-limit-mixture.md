@@ -2,6 +2,7 @@
 id = "bridge-limit-mixture"
 kind = "limit"
 axis = "sampling"
+access = "samples"
 primitives = ["iid"]
 against = ["mixture-of-iid"]
 downward = true

@@ -1,6 +1,7 @@
 +++
 id = "t1-iid-identifies"
-pillar = "T1"
+quantity = "T1"
+modality = "upper"
 status = "proved"
 region = ["iid", "probability"]
 region_lean = "statement"

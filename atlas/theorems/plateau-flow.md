@@ -1,6 +1,7 @@
 +++
 id = "plateau-flow"
-pillar = "T3"
+quantity = "T3"
+modality = "upper"
 status = "proved"
 region = ["gradient-flow", "squared"]
 region_lean = "informal"

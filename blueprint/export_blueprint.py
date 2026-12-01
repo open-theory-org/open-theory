@@ -92,12 +92,17 @@ def blueprint_payload() -> dict:
             is_verified = proof_ok
 
         # Atlas metadata (tests/regression/check_atlas.py): axis, family and status of a
-        # primitive, pillar and region of a theorem. `regionDependencies` are the primitive nodes
-        # of the region the theorem holds on, distinct from its mathematical `dependencies`.
+        # primitive, quantity, modality and region of a theorem (`pillar` is kept equal to
+        # `quantity` for consumers). `regionDependencies` are the primitive nodes of the region
+        # the theorem holds on, distinct from its mathematical `dependencies`.
         atlas = None
         atlas_match = re.search(r"^% atlas(?:-theorem)?: (\{.*\})\s*$", body, re.M)
         if atlas_match:
             atlas = json.loads(atlas_match.group(1))
+            if "quantity" in atlas and "pillar" not in atlas:
+                atlas["pillar"] = atlas["quantity"]
+            elif "pillar" in atlas and "quantity" not in atlas and atlas.get("space") == "theorem":
+                atlas["quantity"] = atlas["pillar"]
 
         node = {
             "id": label,
