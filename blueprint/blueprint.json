@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T14:35:35.652888+00:00",
+  "generatedAt": "2026-12-01T14:36:02.798854+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 627,
+  "nodesCount": 628,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -18254,6 +18254,40 @@
         ],
         "card": "atlas/bridge/bridge-two-sample.md",
         "access": "samples"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:bridge:bridge-attention-ablation",
+      "kind": "theorem",
+      "title": "a risk bound survives ablating attention heads",
+      "leanName": "OpenTheory.AttentionAblation.ablation_population_mse_le",
+      "leanNames": [
+        "OpenTheory.AttentionAblation.ablation_population_mse_le",
+        "OpenTheory.AttentionAblation.single_head_ablation_population_mse_le",
+        "OpenTheory.AttentionAblation.ablation_pointwise_sq_error_le",
+        "OpenTheory.AttentionAblation.multilayer_residual_perturbation"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:uses-attention",
+        "lem:attention_ablation"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "part": "bridge",
+        "role": "bridge",
+        "kind": "transfer",
+        "axis": "architecture",
+        "status": "proved",
+        "primitives": [
+          "uses-attention"
+        ],
+        "card": "atlas/bridge/bridge-attention-ablation.md",
+        "constant": "R(ablated) \u2264 2 R(full) + 2 B\u00b2, with B the sum over the ablated heads of \u2016W_O,h\u2016 times the value bound B_V,h"
       },
       "regionDependencies": []
     },

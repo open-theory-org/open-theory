@@ -192,7 +192,7 @@ real tasks are at best *near* a region. The bridge makes "near" precise and chec
 | distance | how far two tasks (or populations) are, so `Near ε R` is a region | `Assumptions.taskDist`, `Near` |
 | local-to-global | if a local check rarely fails on `f`, then `f` is within `c · rej` of `R` | `Bridge.LocalToGlobal` |
 | tester | `m` draws estimate the rejection rate: accept ⇒ `Near (c (τ + t)) R`, except with probability `exp (-2 m t²)` (optionally `against` an alternative) | `Bridge.locate` |
-| transfer | a guarantee on `R` holds on `Near ε R` at a stated price in `ε` | `Bridge.Transfer` |
+| transfer | a guarantee on `R` holds on `Near ε R` at a stated price in `ε`; along the architecture axis, a guarantee for a model holds for an edited model (heads ablated, a circuit changed) at a stated price in the edit | `Bridge.Transfer`, `AttentionAblation` |
 | limit | no test under its `access` model can locate `R` (optionally `against` an alternative, with `downward` propagation to subregions) | `Bridge.Limits` |
 
 **Access model (`access` field).** Testability depends on how the task is accessed:
