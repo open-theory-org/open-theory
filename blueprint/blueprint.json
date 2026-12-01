@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T14:37:17.361193+00:00",
+  "generatedAt": "2026-12-01T14:40:12.570322+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 628,
+  "nodesCount": 644,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -2450,7 +2450,32 @@
         "thm:w15-locate-group-law"
       ],
       "bountyUsd": null,
-      "informalSketch": "For a target farther than $\\eta$, apply the three-test location bound.\n  For a target within $\\eta$, apply the finite-class ERM theorem with\n  the group law as the singleton comparison region. The triangle\n  inequality adds at most $\\eta$ to the risk bound."
+      "informalSketch": "For a target farther than $\\eta$, apply the three-test location bound.\n  For a target within $\\eta$, apply the finite-class ERM theorem with\n  the group law as the singleton comparison region. The triangle\n  inequality adds at most $\\eta$ to the risk bound.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "proved",
+        "region": [
+          "atlas:population:uniform",
+          "atlas:task:deterministic",
+          "atlas:sampling:iid",
+          "atlas:objective:zero-one",
+          "atlas:task:group-law"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/demo-modular-addition-chain-exact.md"
+      },
+      "regionDependencies": [
+        "atlas:population:uniform",
+        "atlas:task:deterministic",
+        "atlas:sampling:iid",
+        "atlas:objective:zero-one",
+        "atlas:task:group-law"
+      ]
     },
     {
       "id": "atlas:axis:task",
@@ -3092,6 +3117,30 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:task:bounded-noise",
+      "kind": "definition",
+      "title": "Bounded label noise",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:task"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "task",
+        "family": "noise",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/task/bounded-noise.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:task:deterministic",
       "kind": "definition",
       "title": "Noiseless target",
@@ -3114,6 +3163,30 @@
         "role": "primitive",
         "status": "defined",
         "card": "atlas/assumptions/task/deterministic.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:task:gaussian-noise",
+      "kind": "definition",
+      "title": "Gaussian label noise",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:task"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "task",
+        "family": "noise",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/task/gaussian-noise.md"
       },
       "regionDependencies": []
     },
@@ -3424,6 +3497,30 @@
         "role": "primitive",
         "status": "defined",
         "card": "atlas/assumptions/task/smooth.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:task:associative-retrieval",
+      "kind": "definition",
+      "title": "Associative retrieval",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:task"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "task",
+        "family": "structure",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/task/associative-retrieval.md"
       },
       "regionDependencies": []
     },
@@ -15357,6 +15454,30 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:architecture:bias-free",
+      "kind": "definition",
+      "title": "No biases",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "regularity",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/architecture/bias-free.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:architecture:convex-in-params",
       "kind": "definition",
       "title": "Convex in the parameters",
@@ -15483,6 +15604,30 @@
         "role": "primitive",
         "status": "defined",
         "card": "atlas/assumptions/architecture/positively-homogeneous.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:smooth-activation",
+      "kind": "definition",
+      "title": "Activation with a bounded, Lipschitz derivative",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "regularity",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/architecture/smooth-activation.md"
       },
       "regionDependencies": []
     },
@@ -16391,6 +16536,36 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:implies:architecture:torch-mlp-bias-free:positively-homogeneous",
+      "kind": "lemma",
+      "title": "torch-mlp + bias-free $\\Rightarrow$ positively-homogeneous",
+      "leanName": "OpenTheory.Grammar.Properties.grammarMlp_positivelyHomogeneous",
+      "leanNames": [
+        "OpenTheory.Grammar.Properties.grammarMlp_positivelyHomogeneous"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:torch-mlp",
+        "atlas:architecture:bias-free",
+        "atlas:architecture:positively-homogeneous"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:torch-mlp",
+          "atlas:architecture:bias-free"
+        ],
+        "to": "atlas:architecture:positively-homogeneous"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:implies:architecture:transformer:heads-eq",
       "kind": "lemma",
       "title": "transformer $\\Rightarrow$ heads-eq",
@@ -16852,6 +17027,54 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:algorithm:diagonal-preconditioned",
+      "kind": "definition",
+      "title": "Diagonal preconditioning",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:algorithm"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "algorithm",
+        "family": "dynamics",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/algorithm/diagonal-preconditioned.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:algorithm:early-stopping",
+      "kind": "definition",
+      "title": "Stop at a training-loss threshold",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:algorithm"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "algorithm",
+        "family": "dynamics",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/algorithm/early-stopping.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:algorithm:gradient-descent",
       "kind": "definition",
       "title": "Gradient descent",
@@ -16904,6 +17127,30 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:algorithm:scale-invariant-prior",
+      "kind": "definition",
+      "title": "Bayes posterior under a scale-invariant prior",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:algorithm"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "algorithm",
+        "family": "dynamics",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/algorithm/scale-invariant-prior.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:algorithm:sgd",
       "kind": "definition",
       "title": "Single-example SGD",
@@ -16926,6 +17173,78 @@
         "role": "primitive",
         "status": "defined",
         "card": "atlas/assumptions/algorithm/sgd.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:algorithm:svd-truncation",
+      "kind": "definition",
+      "title": "Truncated SVD",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:algorithm"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "algorithm",
+        "family": "estimator",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/algorithm/svd-truncation.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:algorithm:aligned-init",
+      "kind": "definition",
+      "title": "Data-aligned initialization",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:algorithm"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "algorithm",
+        "family": "initialization",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/algorithm/aligned-init.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:algorithm:balanced-init",
+      "kind": "definition",
+      "title": "Balanced initialization",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:algorithm"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "algorithm",
+        "family": "initialization",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/algorithm/balanced-init.md"
       },
       "regionDependencies": []
     },
@@ -17008,6 +17327,30 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:algorithm:small-init",
+      "kind": "definition",
+      "title": "Vanishing initialization scale",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:algorithm"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "algorithm",
+        "family": "initialization",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/algorithm/small-init.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:algorithm:mup",
       "kind": "definition",
       "title": "$\\mu$P scaling",
@@ -17056,6 +17399,30 @@
         "role": "primitive",
         "status": "informal",
         "card": "atlas/assumptions/algorithm/ntk.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:algorithm:weight-decay",
+      "kind": "definition",
+      "title": "Weight decay",
+      "leanName": null,
+      "leanNames": [],
+      "statementFormalized": false,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "atlas:axis:algorithm"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "algorithm",
+        "family": "regularization",
+        "role": "primitive",
+        "status": "planned",
+        "card": "atlas/assumptions/algorithm/weight-decay.md"
       },
       "regionDependencies": []
     },
@@ -18007,6 +18374,43 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:bridge:bridge-additivity-finite-group",
+      "kind": "theorem",
+      "title": "additivity on a finite abelian group",
+      "leanName": "OpenTheory.Bridge.LinearityZMod.blr",
+      "leanNames": [
+        "OpenTheory.Bridge.LinearityZMod.blr",
+        "OpenTheory.Bridge.LinearityZMod.rej_eq_zero_of_isAddHom",
+        "OpenTheory.Bridge.rej_linearityCheck_eq_zmod",
+        "OpenTheory.Bridge.localToGlobal_zmod_of_lt",
+        "OpenTheory.Bridge.locate_of_lt",
+        "OpenTheory.Bridge.locate_zmod"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:task:add-hom",
+        "thm:bridge-zmod"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "part": "bridge",
+        "role": "bridge",
+        "kind": "local-to-global",
+        "axis": "task",
+        "status": "proved",
+        "primitives": [
+          "add-hom"
+        ],
+        "card": "atlas/bridge/bridge-additivity-finite-group.md",
+        "access": "queries",
+        "constant": "(3 \u2212 \u221a5)/2, valid when the rejection rate is below 1/6"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:bridge:bridge-invariance",
       "kind": "theorem",
       "title": "invariance under a finite group, constant 1",
@@ -18182,6 +18586,44 @@
         "card": "atlas/bridge/bridge-symmetry.md",
         "access": "queries",
         "constant": "1"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:bridge:bridge-group-law",
+      "kind": "theorem",
+      "title": "the exact modular-addition law from queries",
+      "leanName": "OpenTheory.Bridge.LinearityZMod.modularAddition_complete",
+      "leanNames": [
+        "OpenTheory.Bridge.LinearityZMod.modularAddition_complete",
+        "OpenTheory.Bridge.LinearityZMod.modularAddition_sound",
+        "OpenTheory.Bridge.modularAddition_localToGlobal_of_lt",
+        "OpenTheory.Bridge.locate_modularAddition",
+        "OpenTheory.Bridge.Demo.generatorCheck",
+        "OpenTheory.Bridge.Demo.groupLawQueryLaw",
+        "OpenTheory.Bridge.Demo.generator_accept_le",
+        "OpenTheory.Bridge.Demo.locate_groupLaw"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:task:group-law",
+        "thm:w15-locate-group-law"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "part": "bridge",
+        "role": "bridge",
+        "kind": "tester",
+        "axis": "task",
+        "status": "proved",
+        "primitives": [
+          "group-law"
+        ],
+        "card": "atlas/bridge/bridge-group-law.md",
+        "access": "queries"
       },
       "regionDependencies": []
     },
@@ -19583,7 +20025,38 @@
         "lem:mlp_batch_risk"
       ],
       "bountyUsd": null,
-      "informalSketch": "Combine the operator-norm bound on the shifted Jacobian with the output-change bound to establish the one-step affine norm recurrence $\\|u_{t+1}\\|_2 \\le q_{\\mathrm{nl}}\\|u_t\\|_2 + c_{\\mathrm{nl}}S$. Induct on $t$ using $q_{\\mathrm{nl}}<1$ to obtain the geometric fixed-point bound $U_\\infty$, and deduce the time-uniform shift and residual envelopes $D_\\infty$ and $R_\\infty$. Use strict contraction of the strongly convex ridge GD step (\\texttt{Optim.GD.step\\_norm\\_sq\\_le} and \\texttt{Optim.GD.q\\_lt\\_one\\_of\\_mul\\_sq\\_lt}) to sum the one-step defects as a convergent geometric series bounded by $\\delta_{\\mathrm{step}}/(1-q_{\\mathrm{gd}})$. Combine with geometric convergence to the ridge solution and integrate via \\texttt{PredictionGap.sq\\_norm\\_le\\_double} and \\texttt{MLPFixedDesign.ridge\\_expected\\_mse}."
+      "informalSketch": "Combine the operator-norm bound on the shifted Jacobian with the output-change bound to establish the one-step affine norm recurrence $\\|u_{t+1}\\|_2 \\le q_{\\mathrm{nl}}\\|u_t\\|_2 + c_{\\mathrm{nl}}S$. Induct on $t$ using $q_{\\mathrm{nl}}<1$ to obtain the geometric fixed-point bound $U_\\infty$, and deduce the time-uniform shift and residual envelopes $D_\\infty$ and $R_\\infty$. Use strict contraction of the strongly convex ridge GD step (\\texttt{Optim.GD.step\\_norm\\_sq\\_le} and \\texttt{Optim.GD.q\\_lt\\_one\\_of\\_mul\\_sq\\_lt}) to sum the one-step defects as a convergent geometric series bounded by $\\delta_{\\mathrm{step}}/(1-q_{\\mathrm{gd}})$. Combine with geometric convergence to the ridge solution and integrate via \\texttt{PredictionGap.sq\\_norm\\_le\\_double} and \\texttt{MLPFixedDesign.ridge\\_expected\\_mse}.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "proved",
+        "region": [
+          "atlas:sampling:fixed-design",
+          "atlas:task:additive-noise",
+          "atlas:task:bounded-noise",
+          "atlas:objective:squared",
+          "atlas:architecture:two-layer",
+          "atlas:architecture:smooth-activation",
+          "atlas:algorithm:gradient-descent",
+          "atlas:algorithm:weight-decay"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/mlp-contractive-fixed-design.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:fixed-design",
+        "atlas:task:additive-noise",
+        "atlas:task:bounded-noise",
+        "atlas:objective:squared",
+        "atlas:architecture:two-layer",
+        "atlas:architecture:smooth-activation",
+        "atlas:algorithm:gradient-descent",
+        "atlas:algorithm:weight-decay"
+      ]
     },
     {
       "id": "lem:feature_learning_advantage",
@@ -19700,7 +20173,32 @@
         "lem:forward_lipschitz"
       ],
       "bountyUsd": null,
-      "informalSketch": "Write $f_u(x) - f_v(x)$ as the forward change from base network $\\mathrm{atDisplacement}(\\mathrm{net}, v)$ under displacement $u-v$, bound preactivation shifts by $\\|u-v\\|_2\\sqrt{E}$, and apply \\texttt{MLPResidual.forward\\_change\\_le} to obtain $|f_u(x)-f_v(x)| \\le m A L\\sqrt{E}\\|u-v\\|_2$. Combine with \\texttt{BallCover.euclideanBall\\_net} to construct the finite loss cover of $B_{md}(R)$ and apply \\texttt{Covering.uniform\\_deviation\\_tail} and \\texttt{Covering.approx\\_learner\\_tail}."
+      "informalSketch": "Write $f_u(x) - f_v(x)$ as the forward change from base network $\\mathrm{atDisplacement}(\\mathrm{net}, v)$ under displacement $u-v$, bound preactivation shifts by $\\|u-v\\|_2\\sqrt{E}$, and apply \\texttt{MLPResidual.forward\\_change\\_le} to obtain $|f_u(x)-f_v(x)| \\le m A L\\sqrt{E}\\|u-v\\|_2$. Combine with \\texttt{BallCover.euclideanBall\\_net} to construct the finite loss cover of $B_{md}(R)$ and apply \\texttt{Covering.uniform\\_deviation\\_tail} and \\texttt{Covering.approx\\_learner\\_tail}.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "proved",
+        "region": [
+          "atlas:sampling:iid",
+          "atlas:objective:bounded01",
+          "atlas:objective:lipschitz-in-output",
+          "atlas:architecture:lipschitz-in-params",
+          "atlas:architecture:norm-bounded"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/param-ball-cover.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:iid",
+        "atlas:objective:bounded01",
+        "atlas:objective:lipschitz-in-output",
+        "atlas:architecture:lipschitz-in-params",
+        "atlas:architecture:norm-bounded"
+      ]
     },
     {
       "id": "lem:attention_logit_stability",
@@ -19785,7 +20283,26 @@
         "lem:local_sharpness_descent"
       ],
       "bountyUsd": null,
-      "informalSketch": "Complete the square coordinate by coordinate to establish $\\sum_i g_i^2/(2S_i) - \\mathrm{coordProgress}(\\eta,S,g) = \\sum_i \\frac{S_i}{2}(\\eta_i - 1/S_i)^2 g_i^2 \\ge 0$. Combine fractions over $2 S_i S_{\\max}$ for the scalar SGD comparison and apply \\texttt{Finset.sum\\_pos'} when an active coordinate has $S_{i_0} < S_{\\max}$. For SignGD, use $\\mathrm{sign}(x)x = |x|$ and $\\mathrm{sign}(x)^2 \\le 1$ to obtain the quadratic bound in $\\eta$ and substitute $\\eta_{\\mathrm{sign}} = \\|g\\|_1/\\|S\\|_1$."
+      "informalSketch": "Complete the square coordinate by coordinate to establish $\\sum_i g_i^2/(2S_i) - \\mathrm{coordProgress}(\\eta,S,g) = \\sum_i \\frac{S_i}{2}(\\eta_i - 1/S_i)^2 g_i^2 \\ge 0$. Combine fractions over $2 S_i S_{\\max}$ for the scalar SGD comparison and apply \\texttt{Finset.sum\\_pos'} when an active coordinate has $S_{i_0} < S_{\\max}$. For SignGD, use $\\mathrm{sign}(x)x = |x|$ and $\\mathrm{sign}(x)^2 \\le 1$ to obtain the quadratic bound in $\\eta$ and substitute $\\eta_{\\mathrm{sign}} = \\|g\\|_1/\\|S\\|_1$.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T3",
+        "modality": "upper",
+        "pillar": "T3",
+        "pillarNode": "atlas:pillar:T3",
+        "status": "proved",
+        "region": [
+          "atlas:joint:preconditioned-pl-risk",
+          "atlas:algorithm:diagonal-preconditioned"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/preconditioned-pl-convergence.md"
+      },
+      "regionDependencies": [
+        "atlas:joint:preconditioned-pl-risk",
+        "atlas:algorithm:diagonal-preconditioned"
+      ]
     },
     {
       "id": "lem:joint_pl_convergence",
@@ -19861,7 +20378,30 @@
         "lem:reuse_risk_envelopes"
       ],
       "bountyUsd": null,
-      "informalSketch": "Induct on $T$ to show $s_{T,j} \\le s_{T,i_\\star} - (\\gamma_0 + T\\eta\\Delta_g)$ on unmasked keys $j\\ne i_\\star$. Apply \\cref{lem:attention_logit_stability} with margin $\\gamma_T = \\gamma_0 + T\\eta\\Delta_g$ to bound the tail weight and output retrieval error, solve $(n-1)D_V e^{-\\gamma_0 - T\\eta\\Delta_g} \\le \\varepsilon$ via $\\log$, and integrate the pointwise Young inequality $\\|\\hat{y} - y\\|^2 \\le 2\\|v_{i_\\star} - y\\|^2 + 2\\|\\hat{y} - v_{i_\\star}\\|^2$."
+      "informalSketch": "Induct on $T$ to show $s_{T,j} \\le s_{T,i_\\star} - (\\gamma_0 + T\\eta\\Delta_g)$ on unmasked keys $j\\ne i_\\star$. Apply \\cref{lem:attention_logit_stability} with margin $\\gamma_T = \\gamma_0 + T\\eta\\Delta_g$ to bound the tail weight and output retrieval error, solve $(n-1)D_V e^{-\\gamma_0 - T\\eta\\Delta_g} \\le \\varepsilon$ via $\\log$, and integrate the pointwise Young inequality $\\|\\hat{y} - y\\|^2 \\le 2\\|v_{i_\\star} - y\\|^2 + 2\\|\\hat{y} - v_{i_\\star}\\|^2$.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T3",
+        "modality": "upper",
+        "pillar": "T3",
+        "pillarNode": "atlas:pillar:T3",
+        "status": "proved",
+        "region": [
+          "atlas:task:associative-retrieval",
+          "atlas:architecture:single-head",
+          "atlas:algorithm:gradient-descent",
+          "atlas:objective:squared"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/in-context-retrieval.md"
+      },
+      "regionDependencies": [
+        "atlas:task:associative-retrieval",
+        "atlas:architecture:single-head",
+        "atlas:algorithm:gradient-descent",
+        "atlas:objective:squared"
+      ]
     },
     {
       "id": "lem:transformer_generalization",
@@ -20188,7 +20728,24 @@
         "thm:binomial_test_set"
       ],
       "bountyUsd": null,
-      "informalSketch": "Each index has at most $\\lfloor 2^b/N\\rfloor+1$ preimages under reduction\nmodulo $N$, so a set $A$ of index tuples has at most\n$|A|(\\lfloor 2^b/N\\rfloor+1)^n$ preimage seeds. A bad seed maps into the\nClopper--Pearson event $F_{n,R}(K)\\le\\delta$. Under $n$ uniform indices this\nevent is the event of Theorem~\\ref{thm:binomial_test_set} for the uniform law\non the pool, whose probability of $e$ is $R$, so it has at most $\\delta N^n$\nelements. Dividing by $2^{bn}$ gives the bound."
+      "informalSketch": "Each index has at most $\\lfloor 2^b/N\\rfloor+1$ preimages under reduction\nmodulo $N$, so a set $A$ of index tuples has at most\n$|A|(\\lfloor 2^b/N\\rfloor+1)^n$ preimage seeds. A bad seed maps into the\nClopper--Pearson event $F_{n,R}(K)\\le\\delta$. Under $n$ uniform indices this\nevent is the event of Theorem~\\ref{thm:binomial_test_set} for the uniform law\non the pool, whose probability of $e$ is $R$, so it has at most $\\delta N^n$\nelements. Dividing by $2^{bn}$ gives the bound.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "proved",
+        "region": [
+          "atlas:sampling:design-based"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/design-pool-rate.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:design-based"
+      ]
     },
     {
       "id": "cor:selective_publication",
@@ -20308,7 +20865,24 @@
         "def:pool_rate_claim"
       ],
       "bountyUsd": null,
-      "informalSketch": "Apply Theorem~\\ref{thm:pool_rate_sound} to each part, on the seed or its prefix, and take a union\nbound; outside the bad set the rectifier identity combines the three bounds."
+      "informalSketch": "Apply Theorem~\\ref{thm:pool_rate_sound} to each part, on the seed or its prefix, and take a union\nbound; outside the bad set the rectifier identity combines the three bounds.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "proved",
+        "region": [
+          "atlas:sampling:design-based"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/design-judged-rate.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:design-based"
+      ]
     },
     {
       "id": "thm:rate_gap",
@@ -20421,7 +20995,30 @@
       "isVerified": true,
       "dependencies": [],
       "bountyUsd": null,
-      "informalSketch": "With $q=\\int|u|^{\\alpha-1}e^{-(z-u)^2/2}du$, differentiation under the integral sign\nand integration by parts in $u$ (split at $0$) give $q''+zq'=(\\alpha-1)q$. With\n$L=\\log q$, $m=z+L'$ and $L'^2=(\\alpha-1)-zL'-L''$; a posterior Cauchy--Schwarz\ninequality and the equation give $|L'|\\le|z|+\\sqrt\\alpha$, and Gaussian integration by\nparts gives $\\mathbb E[L'']=\\mathbb E[zL']$ and $\\mathbb E[z^2]=1$, hence\n$\\mathbb E[m^2]=\\alpha$."
+      "informalSketch": "With $q=\\int|u|^{\\alpha-1}e^{-(z-u)^2/2}du$, differentiation under the integral sign\nand integration by parts in $u$ (split at $0$) give $q''+zq'=(\\alpha-1)q$. With\n$L=\\log q$, $m=z+L'$ and $L'^2=(\\alpha-1)-zL'-L''$; a posterior Cauchy--Schwarz\ninequality and the equation give $|L'|\\le|z|+\\sqrt\\alpha$, and Gaussian integration by\nparts gives $\\mathbb E[L'']=\\mathbb E[zL']$ and $\\mathbb E[z^2]=1$, hence\n$\\mathbb E[m^2]=\\alpha$.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "exact",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "proved",
+        "region": [
+          "atlas:task:additive-noise",
+          "atlas:task:gaussian-noise",
+          "atlas:algorithm:scale-invariant-prior",
+          "atlas:objective:squared"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/bayes-scale-invariant-prior.md"
+      },
+      "regionDependencies": [
+        "atlas:task:additive-noise",
+        "atlas:task:gaussian-noise",
+        "atlas:algorithm:scale-invariant-prior",
+        "atlas:objective:squared"
+      ]
     },
     {
       "id": "lem:rrr_rlct_gain",
@@ -20496,7 +21093,34 @@
         "lem:gaussian_trace"
       ],
       "bountyUsd": null,
-      "informalSketch": "Lemma~\\ref{lem:truncation_second_order} with $D=n^{-1/2}Z$ gives\n$|\\sqrt n(\\widehat W_n-W)-P_T(Z)|_{HS}\\le K(\\|Z\\|)/\\sqrt n$ with $K$ a polynomial;\nsqueeze between two integrals with an integrable envelope $c(1+\\|Z\\|)^8$; the limit\n$\\mathbb E\\|P_TZ\\|^2=\\sum_{k,l}(1-\\|P^\\perp f_k\\|^2\\|Q^\\perp e_l\\|^2)=NM-(N-r)(M-r)$\nby Lemma~\\ref{lem:gaussian_trace} and the trace of spectral projections."
+      "informalSketch": "Lemma~\\ref{lem:truncation_second_order} with $D=n^{-1/2}Z$ gives\n$|\\sqrt n(\\widehat W_n-W)-P_T(Z)|_{HS}\\le K(\\|Z\\|)/\\sqrt n$ with $K$ a polynomial;\nsqueeze between two integrals with an integrable envelope $c(1+\\|Z\\|)^8$; the limit\n$\\mathbb E\\|P_TZ\\|^2=\\sum_{k,l}(1-\\|P^\\perp f_k\\|^2\\|Q^\\perp e_l\\|^2)=NM-(N-r)(M-r)$\nby Lemma~\\ref{lem:gaussian_trace} and the trace of spectral projections.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "exact",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "proved",
+        "region": [
+          "atlas:sampling:fixed-design",
+          "atlas:task:linear-map",
+          "atlas:task:additive-noise",
+          "atlas:task:gaussian-noise",
+          "atlas:algorithm:svd-truncation",
+          "atlas:objective:squared"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/truncated-svd-risk.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:fixed-design",
+        "atlas:task:linear-map",
+        "atlas:task:additive-noise",
+        "atlas:task:gaussian-noise",
+        "atlas:algorithm:svd-truncation",
+        "atlas:objective:squared"
+      ]
     },
     {
       "id": "lem:truncation_good_event",
@@ -20538,7 +21162,40 @@
         "lem:rrr_rlct_gain"
       ],
       "bountyUsd": null,
-      "informalSketch": "In SVD coordinates the spectral projection keeps exactly the columns with $\\sigma_k^2\\ge\\tau$,\nso $\\mathrm{trunc}_\\tau\\widehat C=U\\,\\mathrm{diag}(\\sigma\\mathbf 1_{\\sigma^2\\ge\\tau})V^\\top$;\nrotate the plateau theorem by $(U,V)$; on the good event the signal modes satisfy\n$\\sigma_k^2\\ge3s_2/4$ and the noise modes $\\sigma_k^2\\le s_2/4$, and no mode beyond $H$ passes\nthe threshold (too many orthonormal vectors in an $r$-dimensional subspace). Chebyshev for\nthe good event; Theorem~\\ref{thm:truncation_risk} for the risk; Lemma~\\ref{lem:rrr_rlct_gain}."
+      "informalSketch": "In SVD coordinates the spectral projection keeps exactly the columns with $\\sigma_k^2\\ge\\tau$,\nso $\\mathrm{trunc}_\\tau\\widehat C=U\\,\\mathrm{diag}(\\sigma\\mathbf 1_{\\sigma^2\\ge\\tau})V^\\top$;\nrotate the plateau theorem by $(U,V)$; on the good event the signal modes satisfy\n$\\sigma_k^2\\ge3s_2/4$ and the noise modes $\\sigma_k^2\\le s_2/4$, and no mode beyond $H$ passes\nthe threshold (too many orthonormal vectors in an $r$-dimensional subspace). Chebyshev for\nthe good event; Theorem~\\ref{thm:truncation_risk} for the risk; Lemma~\\ref{lem:rrr_rlct_gain}.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "exact",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "proved",
+        "region": [
+          "atlas:sampling:fixed-design",
+          "atlas:task:linear-map",
+          "atlas:task:additive-noise",
+          "atlas:task:gaussian-noise",
+          "atlas:architecture:deep-linear",
+          "atlas:algorithm:gradient-flow",
+          "atlas:algorithm:small-init",
+          "atlas:algorithm:aligned-init",
+          "atlas:objective:squared"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/gd-plateau-end-to-end.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:fixed-design",
+        "atlas:task:linear-map",
+        "atlas:task:additive-noise",
+        "atlas:task:gaussian-noise",
+        "atlas:architecture:deep-linear",
+        "atlas:algorithm:gradient-flow",
+        "atlas:algorithm:small-init",
+        "atlas:algorithm:aligned-init",
+        "atlas:objective:squared"
+      ]
     },
     {
       "id": "thm:stopping_rule",
@@ -20562,7 +21219,42 @@
         "thm:gd_plateau_end_to_end"
       ],
       "bountyUsd": null,
-      "informalSketch": "The loss is rotation invariant, so it can be computed in SVD coordinates, where the network\nproduct is explicit. Before $0.9\\log(1/\\varepsilon)/\\sigma_*$ the weakest signal mode is still off\nand the loss exceeds $\\tfrac12(7\\sigma_*/8)^2>\\rho$. At $1.1\\log(1/\\varepsilon)/\\sigma_*$ the loss is\nat most $\\tfrac N2(\\sqrt h+\\eta)^2<\\rho$. Hence $\\tfrac32\\hat t\\in[1.35,1.65]\\log(1/\\varepsilon)/\\sigma_*$,\nwhich lies inside the plateau window because the noise singular values are below $\\sigma_*/\\sqrt7$."
+      "informalSketch": "The loss is rotation invariant, so it can be computed in SVD coordinates, where the network\nproduct is explicit. Before $0.9\\log(1/\\varepsilon)/\\sigma_*$ the weakest signal mode is still off\nand the loss exceeds $\\tfrac12(7\\sigma_*/8)^2>\\rho$. At $1.1\\log(1/\\varepsilon)/\\sigma_*$ the loss is\nat most $\\tfrac N2(\\sqrt h+\\eta)^2<\\rho$. Hence $\\tfrac32\\hat t\\in[1.35,1.65]\\log(1/\\varepsilon)/\\sigma_*$,\nwhich lies inside the plateau window because the noise singular values are below $\\sigma_*/\\sqrt7$.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T3",
+        "modality": "exact",
+        "pillar": "T3",
+        "pillarNode": "atlas:pillar:T3",
+        "status": "proved",
+        "region": [
+          "atlas:sampling:fixed-design",
+          "atlas:task:linear-map",
+          "atlas:task:additive-noise",
+          "atlas:task:gaussian-noise",
+          "atlas:architecture:deep-linear",
+          "atlas:algorithm:gradient-flow",
+          "atlas:algorithm:small-init",
+          "atlas:algorithm:aligned-init",
+          "atlas:algorithm:early-stopping",
+          "atlas:objective:squared"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/plateau-stopping-rule.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:fixed-design",
+        "atlas:task:linear-map",
+        "atlas:task:additive-noise",
+        "atlas:task:gaussian-noise",
+        "atlas:architecture:deep-linear",
+        "atlas:algorithm:gradient-flow",
+        "atlas:algorithm:small-init",
+        "atlas:algorithm:aligned-init",
+        "atlas:algorithm:early-stopping",
+        "atlas:objective:squared"
+      ]
     },
     {
       "id": "lem:riccati_closed_form",
@@ -20633,7 +21325,40 @@
         "thm:gd_plateau_end_to_end"
       ],
       "bountyUsd": null,
-      "informalSketch": "Balance is conserved, so $Z=[A^\\top;B]$ satisfies $\\dot Z=SZ-\\tfrac12ZZ^\\top Z$ with $S$ the dilation of\n$C$, and $P=ZZ^\\top$ solves the Riccati equation; $BA$ is its off-diagonal block. The dilation of\ndiagonal data has an explicit eigenbasis; Lemma~\\ref{lem:riccati_window} gives the limit; rotate by\nthe SVD and identify with the truncated SVD."
+      "informalSketch": "Balance is conserved, so $Z=[A^\\top;B]$ satisfies $\\dot Z=SZ-\\tfrac12ZZ^\\top Z$ with $S$ the dilation of\n$C$, and $P=ZZ^\\top$ solves the Riccati equation; $BA$ is its off-diagonal block. The dilation of\ndiagonal data has an explicit eigenbasis; Lemma~\\ref{lem:riccati_window} gives the limit; rotate by\nthe SVD and identify with the truncated SVD.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T3",
+        "modality": "exact",
+        "pillar": "T3",
+        "pillarNode": "atlas:pillar:T3",
+        "status": "proved",
+        "region": [
+          "atlas:sampling:fixed-design",
+          "atlas:task:linear-map",
+          "atlas:task:additive-noise",
+          "atlas:task:gaussian-noise",
+          "atlas:architecture:deep-linear",
+          "atlas:algorithm:gradient-flow",
+          "atlas:algorithm:small-init",
+          "atlas:algorithm:balanced-init",
+          "atlas:objective:squared"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/balanced-plateau.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:fixed-design",
+        "atlas:task:linear-map",
+        "atlas:task:additive-noise",
+        "atlas:task:gaussian-noise",
+        "atlas:architecture:deep-linear",
+        "atlas:algorithm:gradient-flow",
+        "atlas:algorithm:small-init",
+        "atlas:algorithm:balanced-init",
+        "atlas:objective:squared"
+      ]
     },
     {
       "id": "def:rlct",
@@ -20708,7 +21433,32 @@
         "lem:lintegral_fin_prod"
       ],
       "bountyUsd": null,
-      "informalSketch": "$K^{-s}\\varphi=\\prod_iy_i^{h_i-2k_is}$ factorizes; each factor $\\int_0^1y^{a}dy$ is positive and\nfinite iff $a>-1$."
+      "informalSketch": "$K^{-s}\\varphi=\\prod_iy_i^{h_i-2k_is}$ factorizes; each factor $\\int_0^1y^{a}dy$ is positive and\nfinite iff $a>-1$.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "exact",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "proved",
+        "region": [
+          "atlas:sampling:iid",
+          "atlas:architecture:realizes",
+          "atlas:algorithm:bayes-posterior",
+          "atlas:objective:log-loss",
+          "atlas:joint:normal-crossing-loss"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/normal-crossing-rlct.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:iid",
+        "atlas:architecture:realizes",
+        "atlas:algorithm:bayes-posterior",
+        "atlas:objective:log-loss",
+        "atlas:joint:normal-crossing-loss"
+      ]
     },
     {
       "id": "thm:normal_crossing_zeta",
@@ -20749,7 +21499,32 @@
         "lem:lintegral_fin_prod"
       ],
       "bountyUsd": null,
-      "informalSketch": "On the box where $y_{i_0}<n^{-1/(2k_{i_0})}$, $nK\\le1$; integrate $\\varphi$ over the box."
+      "informalSketch": "On the box where $y_{i_0}<n^{-1/(2k_{i_0})}$, $nK\\le1$; integrate $\\varphi$ over the box.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "proved",
+        "region": [
+          "atlas:sampling:iid",
+          "atlas:architecture:realizes",
+          "atlas:algorithm:bayes-posterior",
+          "atlas:objective:log-loss",
+          "atlas:joint:normal-crossing-loss"
+        ],
+        "regionLean": "informal",
+        "card": "atlas/theorems/normal-crossing-free-energy.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:iid",
+        "atlas:architecture:realizes",
+        "atlas:algorithm:bayes-posterior",
+        "atlas:objective:log-loss",
+        "atlas:joint:normal-crossing-loss"
+      ]
     },
     {
       "id": "cor:toy_rlct",

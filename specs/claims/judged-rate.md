@@ -11,7 +11,7 @@ methods = ["judged-rate-certificate"]
 assumptions = ["A5-beacon", "A6-timestamp", "A7-issuer-identity", "A9-gold-labels"]
 region = ["design-based"]
 region_lean = "informal"
-atlas = []
+atlas = ["design-judged-rate"]
 references = [{ key = "clopper1934use", relation = "implements" }]
 +++
 # Claim: judged rate (`judged-rate`, v0.1)

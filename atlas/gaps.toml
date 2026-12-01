@@ -12,3 +12,46 @@
 #   quantity = "T1"             # theorem (unmatched bounds) or label (unreached blueprint entries);
 #   modality = "lower"          # fields left out match every value
 #   why = "..."
+
+# Blueprint entries that are foundations, not claims (approved decision E7): the platform shows
+# them in their part's Foundations.
+
+[[dismiss]]
+gap = "unreached_blueprint"
+label = "def:logic_random_size"
+why = "Defines data laws of random size (sequential testing, optional stopping); no quantity is stated over them until the frame extends beyond a fixed sample size (literature need online-stream)."
+
+[[dismiss]]
+gap = "unreached_blueprint"
+label = "lem:logic_random_size"
+why = "Bookkeeping for random-size data laws (size marginals of fixed and stopped designs), waiting for the same scope extension."
+
+[[dismiss]]
+gap = "unreached_blueprint"
+label = "lem:bounded_mean"
+why = "Deterministic inequality on empirical means, a step towards a Rademacher bound that is not yet a theorem of the theorem space."
+
+[[dismiss]]
+gap = "unreached_blueprint"
+label = "lem:rademacher_bound"
+why = "Deterministic ghost-sample and Rademacher-average inequalities; the probabilistic step that would make them a T4 upper bound is not proved."
+
+[[dismiss]]
+gap = "unreached_blueprint"
+label = "lem:gaussian_operator_norm"
+why = "Deterministic Frobenius bounds on weight matrices (despite the title, no Gaussian law): a tool, not a claim about a learning problem."
+
+[[dismiss]]
+gap = "unreached_blueprint"
+label = "lem:kronecker_dot"
+why = "Arithmetic of Kronecker packing (several small dot products in one integer product), a foundation of packed inference."
+
+[[dismiss]]
+gap = "unreached_blueprint"
+label = "thm:packed_mlp_inference"
+why = "Packed integer inference computes the same scores and error counts as the reference decoder: an implementation fact under the certificates, not a guarantee about a learning problem."
+
+[[dismiss]]
+gap = "unreached_blueprint"
+label = "thm:exact_agrees"
+why = "The integer runner of an exact network agrees with its real-valued TorchLean form: the foundation of exact checking, which spec claims use through the region certificate."

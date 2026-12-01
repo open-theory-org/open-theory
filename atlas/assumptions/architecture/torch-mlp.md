@@ -5,7 +5,7 @@ family = "family"
 status = "defined"
 lean = ["OpenTheory.Assumptions.Architecture.TorchMLP", "OpenTheory.Torch.MLP"]
 reuses = ["TorchLean: LinearSpec, reluSpec"]
-implies = [{ id = "input-lipschitz", lean = "OpenTheory.Assumptions.Architecture.TorchMLP.inputLipschitz" }]
+implies = [{ id = "input-lipschitz", lean = "OpenTheory.Assumptions.Architecture.TorchMLP.inputLipschitz" }, { id = "positively-homogeneous", lean = "OpenTheory.Grammar.Properties.grammarMlp_positivelyHomogeneous", with = ["bias-free"] }]
 anchors = ["lem:reuse_mlp"]
 references = []
 +++
