@@ -3978,6 +3978,30 @@ The sampling axis of a setting. Families: corrupted, dependent, finite, independ
 IID from \texttt{(1 - $\varepsilon$) $\rho$ + $\varepsilon$ Q}; IID at \texttt{$\varepsilon$ = 0}.
 \end{definition}
 
+\begin{definition}[Covariate shift]\label{atlas:sampling:covariate-shift}
+% atlas: {"space": "assumption", "axis": "sampling", "family": "corrupted", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/covariate-shift.md"}
+\lean{OpenTheory.Assumptions.Sampling.CovariateShift}
+\leanok
+\uses{atlas:axis:sampling}
+IID examples whose inputs follow a law \texttt{Q} other than the population, labelled by the task \texttt{$\kappa$}: the inputs move, the labelling rule does not. Reuses: Mathlib: Measure.compProd.
+\end{definition}
+
+\begin{definition}[Importance sampling]\label{atlas:sampling:importance-weighted}
+% atlas: {"space": "assumption", "axis": "sampling", "family": "corrupted", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/importance-weighted.md"}
+\lean{OpenTheory.Assumptions.Sampling.ImportanceWeighted}
+\leanok
+\uses{atlas:axis:sampling}
+IID draws from a proposal law \texttt{Q} that dominates the example law (\texttt{$\rho$ $\ll$ Q}), so the learner can reweight each example by the density \texttt{d$\rho$/dQ}. Reuses: Mathlib: Measure.AbsolutelyContinuous, Measure.rnDeriv.
+\end{definition}
+
+\begin{definition}[Selection bias]\label{atlas:sampling:selection-biased}
+% atlas: {"space": "assumption", "axis": "sampling", "family": "corrupted", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/selection-biased.md"}
+\lean{OpenTheory.Assumptions.Sampling.SelectionBiased}
+\leanok
+\uses{atlas:axis:sampling}
+IID draws from the example law reweighted by the probability \texttt{sel z} that the example \texttt{z} is kept and normalized: missing data, not at random when \texttt{sel} depends on the label. Reuses: Mathlib: Measure.withDensity, lintegral.
+\end{definition}
+
 \begin{definition}[Distribution shift]\label{atlas:sampling:shifted}
 % atlas: {"space": "assumption", "axis": "sampling", "family": "corrupted", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/shifted.md"}
 \lean{OpenTheory.Assumptions.Sampling.Shifted}
@@ -3987,17 +4011,51 @@ IID from a law other than the one the risk is measured on.
 \end{definition}
 
 \begin{definition}[Adaptive or active]\label{atlas:sampling:adaptive}
-% atlas: {"space": "assumption", "axis": "sampling", "family": "dependent", "role": "primitive", "status": "planned", "card": "atlas/assumptions/sampling/adaptive.md"}
-\notready
+% atlas: {"space": "assumption", "axis": "sampling", "family": "dependent", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/adaptive.md"}
+\lean{OpenTheory.Assumptions.Sampling.Adaptive, OpenTheory.Assumptions.Sampling.firstValues}
+\leanok
 \uses{atlas:axis:sampling}
-The next input depends on the previous examples.
+The next input depends on the previous examples: the first input is drawn from an initial law, input \texttt{k + 1} from a policy kernel \texttt{$\pi$ k} given the examples so far, and every input is labelled by the task \texttt{$\kappa$} (active learning, sequential design). Reuses: Mathlib: Kernel.trajMeasure (Ionescu-Tulcea), Kernel.compProd, Measure.compProd.
+\end{definition}
+
+\begin{definition}[Cluster]\label{atlas:sampling:cluster}
+% atlas: {"space": "assumption", "axis": "sampling", "family": "dependent", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/cluster.md"}
+\lean{OpenTheory.Assumptions.Sampling.ClusterSampled}
+\leanok
+\uses{atlas:axis:sampling}
+\texttt{k} independent clusters of \texttt{m} examples, each cluster drawn from a law \texttt{C} on \texttt{m}-tuples: examples of one cluster may depend on each other (users, documents, patients). Reuses: Mathlib: Measure.pi, finProdFinEquiv.
+\end{definition}
+
+\begin{definition}[m-dependent]\label{atlas:sampling:m-dependent}
+% atlas: {"space": "assumption", "axis": "sampling", "family": "dependent", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/m-dependent.md"}
+\lean{OpenTheory.Assumptions.Sampling.MDependent}
+\leanok
+\uses{atlas:axis:sampling}
+For every \texttt{k}, the examples at positions \texttt{$\le$ k} are independent of those at positions \texttt{> k + m} (Mathlib \texttt{IndepFun}): dependence has range at most \texttt{m}. Reuses: Mathlib: ProbabilityTheory.IndepFun.
 \end{definition}
 
 \begin{definition}[Markov chain]\label{atlas:sampling:markov-chain}
-% atlas: {"space": "assumption", "axis": "sampling", "family": "dependent", "role": "primitive", "status": "planned", "card": "atlas/assumptions/sampling/markov-chain.md"}
-\notready
+% atlas: {"space": "assumption", "axis": "sampling", "family": "dependent", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/markov-chain.md"}
+\lean{OpenTheory.Assumptions.Sampling.MarkovChain, OpenTheory.Assumptions.Sampling.firstValues}
+\leanok
 \uses{atlas:axis:sampling}
-Examples form a Markov chain. Reuses: Mathlib: Kernel.traj (Ionescu-Tulcea).
+The examples are the first \texttt{n} states of a Markov chain on \texttt{X $\times$ Y}, from an initial law and a transition kernel \texttt{K}: example \texttt{k + 1} is drawn from \texttt{K} at example \texttt{k} (the process is built by Mathlib's Ionescu-Tulcea theorem, \texttt{Kernel.trajMeasure}). Reuses: Mathlib: Kernel.trajMeasure (Ionescu-Tulcea), Kernel.comap.
+\end{definition}
+
+\begin{definition}[Stationary process]\label{atlas:sampling:stationary}
+% atlas: {"space": "assumption", "axis": "sampling", "family": "dependent", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/stationary.md"}
+\lean{OpenTheory.Assumptions.Sampling.Stationary}
+\leanok
+\uses{atlas:axis:sampling}
+The examples are \texttt{n} consecutive values of a stationary process: a probability law on sequences that the shift preserves (Mathlib \texttt{MeasurePreserving}). Time series without independence. Reuses: Mathlib: MeasurePreserving.
+\end{definition}
+
+\begin{definition}[Bootstrap]\label{atlas:sampling:bootstrap}
+% atlas: {"space": "assumption", "axis": "sampling", "family": "finite", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/bootstrap.md"}
+\lean{OpenTheory.Assumptions.Sampling.Bootstrap, OpenTheory.Assumptions.Sampling.empirical}
+\leanok
+\uses{atlas:axis:sampling}
+IID draws from the empirical law of a fixed pool of \texttt{m} examples: resampling with replacement. Reuses: Mathlib: uniformOn, Measure.map, StatLean: sampleLaw.
 \end{definition}
 
 \begin{definition}[Design-based from a public seed]\label{atlas:sampling:design-based}
@@ -4039,6 +4097,14 @@ Fixed inputs, independent labels. Reuses: Mathlib: Measure.pi.
 Example \texttt{i} from its own law: stratified or heterogeneous data. Reuses: Mathlib: Measure.pi.
 \end{definition}
 
+\begin{definition}[Stratified]\label{atlas:sampling:stratified}
+% atlas: {"space": "assumption", "axis": "sampling", "family": "independent", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/stratified.md"}
+\lean{OpenTheory.Assumptions.Sampling.Stratified}
+\leanok
+\uses{atlas:axis:sampling}
+Example \texttt{i} is drawn from the example law conditioned on its stratum \texttt{A (stratum i)} (Mathlib \texttt{$\mu$[|s]}), independently of the others: a fixed number of draws per stratum. Reuses: Mathlib: ProbabilityTheory.cond, Measure.pi.
+\end{definition}
+
 \begin{definition}[Exchangeable]\label{atlas:sampling:exchangeable}
 % atlas: {"space": "assumption", "axis": "sampling", "family": "symmetric", "role": "primitive", "status": "defined", "card": "atlas/assumptions/sampling/exchangeable.md"}
 \lean{OpenTheory.Assumptions.Sampling.Exchangeable}
@@ -4054,6 +4120,54 @@ Invariant under reordering the examples.
 \uses{atlas:axis:sampling}
 IID given a random law: the de Finetti form of exchangeability. Reuses: Mathlib: Measure.bind, StatLean: sampleLaw.
 \end{definition}
+
+\begin{lemma}[covariate-shift $\Rightarrow$ shifted]\label{atlas:implies:sampling:covariate-shift:shifted}
+% atlas: {"space": "assumption", "axis": "sampling", "role": "relation", "from": ["atlas:sampling:covariate-shift"], "to": "atlas:sampling:shifted"}
+\lean{OpenTheory.Assumptions.Sampling.CovariateShift.shifted}
+\leanok
+\uses{atlas:sampling:covariate-shift, atlas:sampling:shifted}
+A setting satisfying covariate-shift satisfies shifted.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[importance-weighted $\Rightarrow$ shifted]\label{atlas:implies:sampling:importance-weighted:shifted}
+% atlas: {"space": "assumption", "axis": "sampling", "role": "relation", "from": ["atlas:sampling:importance-weighted"], "to": "atlas:sampling:shifted"}
+\lean{OpenTheory.Assumptions.Sampling.ImportanceWeighted.shifted}
+\leanok
+\uses{atlas:sampling:importance-weighted, atlas:sampling:shifted}
+A setting satisfying importance-weighted satisfies shifted.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[selection-biased $\Rightarrow$ shifted]\label{atlas:implies:sampling:selection-biased:shifted}
+% atlas: {"space": "assumption", "axis": "sampling", "role": "relation", "from": ["atlas:sampling:selection-biased"], "to": "atlas:sampling:shifted"}
+\lean{OpenTheory.Assumptions.Sampling.SelectionBiased.shifted}
+\leanok
+\uses{atlas:sampling:selection-biased, atlas:sampling:shifted}
+A setting satisfying selection-biased satisfies shifted.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[bootstrap $\Rightarrow$ shifted]\label{atlas:implies:sampling:bootstrap:shifted}
+% atlas: {"space": "assumption", "axis": "sampling", "role": "relation", "from": ["atlas:sampling:bootstrap"], "to": "atlas:sampling:shifted"}
+\lean{OpenTheory.Assumptions.Sampling.Bootstrap.shifted}
+\leanok
+\uses{atlas:sampling:bootstrap, atlas:sampling:shifted}
+A setting satisfying bootstrap satisfies shifted.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
 
 \begin{lemma}[iid $\Rightarrow$ exchangeable]\label{atlas:implies:sampling:iid:exchangeable}
 % atlas: {"space": "assumption", "axis": "sampling", "role": "relation", "from": ["atlas:sampling:iid"], "to": "atlas:sampling:exchangeable"}
@@ -4091,12 +4205,24 @@ A setting satisfying iid satisfies contaminated.
 In Lean.
 \end{proof}
 
+\begin{lemma}[stratified $\Rightarrow$ independent]\label{atlas:implies:sampling:stratified:independent}
+% atlas: {"space": "assumption", "axis": "sampling", "role": "relation", "from": ["atlas:sampling:stratified"], "to": "atlas:sampling:independent"}
+\lean{OpenTheory.Assumptions.Sampling.Stratified.independent}
+\leanok
+\uses{atlas:sampling:stratified, atlas:sampling:independent}
+A setting satisfying stratified satisfies independent.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
 \section{Architecture}
 
 \begin{definition}[Architecture axis]\label{atlas:axis:architecture}
 % atlas: {"space": "assumption", "axis": "architecture", "role": "axis"}
 \uses{def:space_setting}
-The architecture axis of a setting. Families: capacity, family, feature, grammar, regularity, symmetry.
+The architecture axis of a setting. Families: capacity, decoding, family, feature, grammar, regularity, symmetry.
 \end{definition}
 
 \begin{definition}[Countable class]\label{atlas:architecture:countable-class}
@@ -4141,6 +4267,78 @@ Some parameter computes the target exactly.
 The architecture is the given term \texttt{t}, no stage of which carries more than \texttt{w} scalars on its wires. Intermediate tensors inside a layer-level atom (for example the attention scores) are not wires and are not counted, and neither is the cell of a zero-step scan, which never runs. \texttt{WidthLEPack} is the multi-wire version.
 \end{definition}
 
+\begin{definition}[Autoregressive generation]\label{atlas:architecture:autoregressive}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "decoding", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/autoregressive.md"}
+\lean{OpenTheory.Assumptions.Architecture.Autoregressive, OpenTheory.Assumptions.Architecture.rollout}
+\leanok
+\uses{atlas:axis:architecture}
+The model outputs \texttt{L} tokens one at a time: token \texttt{k} is drawn by the decoder \texttt{dec} from the network's logits given the input and the first \texttt{k} tokens (\texttt{rollout}, iterated \texttt{Measure.bind}). Any token decoder above can be the step. Reuses: Mathlib: Measure.bind, Fin.snoc.
+\end{definition}
+
+\begin{definition}[Beam search]\label{atlas:architecture:beam-search}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "decoding", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/beam-search.md"}
+\lean{OpenTheory.Assumptions.Architecture.BeamSearch, OpenTheory.Assumptions.Architecture.BeamOutput, OpenTheory.Assumptions.Architecture.IsBest, OpenTheory.Assumptions.Architecture.extendAll}
+\leanok
+\uses{atlas:axis:architecture}
+Given the model's score of every prefix (its log-likelihood), the sequence decoder keeps \texttt{B} best one-token extensions of its beam for \texttt{L} steps and outputs a best sequence of the final beam, with any tie-breaking. Width \texttt{B = 1} is greedy decoding of sequences. Reuses: Mathlib: Finset.
+\end{definition}
+
+\begin{definition}[The output law is a decoder of the logits]\label{atlas:architecture:decoded-by}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "decoding", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/decoded-by.md"}
+\lean{OpenTheory.Assumptions.Architecture.DecodedBy}
+\leanok
+\uses{atlas:axis:architecture}
+The network computes logits over a finite vocabulary \texttt{V}; the model's output is the law \texttt{dec (logits $\theta$ x)} of the emitted token, for a decoder \texttt{dec} from logits to laws on \texttt{V}. The decoding primitives below constrain \texttt{dec}. Reuses: Mathlib: Measure.
+\end{definition}
+
+\begin{definition}[Epsilon sampling]\label{atlas:architecture:epsilon-sampling}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "decoding", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/epsilon-sampling.md"}
+\lean{OpenTheory.Assumptions.Architecture.EpsilonSampling}
+\leanok
+\uses{atlas:axis:architecture}
+\texttt{softmax(logits / T)} conditioned on the tokens of probability at least \texttt{$\varepsilon$} (truncation at an absolute threshold). Reuses: Mathlib: Measure.tilted, ProbabilityTheory.cond.
+\end{definition}
+
+\begin{definition}[Greedy]\label{atlas:architecture:greedy}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "decoding", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/greedy.md"}
+\lean{OpenTheory.Assumptions.Architecture.Greedy}
+\leanok
+\uses{atlas:axis:architecture}
+The emitted token is a maximizer of the logits (a Dirac mass; any maximizer when there are ties). Reuses: Mathlib: Measure.dirac.
+\end{definition}
+
+\begin{definition}[Min-p sampling]\label{atlas:architecture:min-p}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "decoding", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/min-p.md"}
+\lean{OpenTheory.Assumptions.Architecture.MinP}
+\leanok
+\uses{atlas:axis:architecture}
+\texttt{softmax(logits / T)} conditioned on the tokens whose probability is at least \texttt{p} times the largest probability. Reuses: Mathlib: Measure.tilted, ProbabilityTheory.cond.
+\end{definition}
+
+\begin{definition}[Temperature sampling]\label{atlas:architecture:temperature}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "decoding", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/temperature.md"}
+\lean{OpenTheory.Assumptions.Architecture.Temperature, OpenTheory.Assumptions.Architecture.softmaxLaw}
+\leanok
+\uses{atlas:axis:architecture}
+The token is drawn from \texttt{softmax(logits / T)}: the counting measure on \texttt{V} exponentially tilted by \texttt{logits / T} (Mathlib \texttt{Measure.tilted}). \texttt{T = 1} is plain sampling from the model; greedy decoding is the limit \texttt{T $\to$ 0}. Reuses: Mathlib: Measure.tilted, Measure.count.
+\end{definition}
+
+\begin{definition}[Top-k sampling]\label{atlas:architecture:top-k}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "decoding", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/top-k.md"}
+\lean{OpenTheory.Assumptions.Architecture.TopK, OpenTheory.Assumptions.Architecture.IsTopSet}
+\leanok
+\uses{atlas:axis:architecture}
+\texttt{softmax(logits / T)} conditioned on a set of \texttt{min k |V|} tokens of largest logit (Mathlib conditioning \texttt{$\mu$[|s]}, which renormalizes). Reuses: Mathlib: Measure.tilted, ProbabilityTheory.cond.
+\end{definition}
+
+\begin{definition}[Nucleus (top-p) sampling]\label{atlas:architecture:top-p}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "decoding", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/top-p.md"}
+\lean{OpenTheory.Assumptions.Architecture.TopP, OpenTheory.Assumptions.Architecture.IsTopSet}
+\leanok
+\uses{atlas:axis:architecture}
+\texttt{softmax(logits / T)} conditioned on a smallest set of tokens of largest logit whose probability is at least \texttt{p}. Reuses: Mathlib: Measure.tilted, ProbabilityTheory.cond.
+\end{definition}
+
 \begin{definition}[Autoencoder]\label{atlas:architecture:autoencoder}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "family", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/autoencoder.md", "specializes": "architecture-exactly"}
 \lean{OpenTheory.Assumptions.Architecture.Autoencoder, OpenTheory.Grammar.Zoo.autoencoder, OpenTheory.Grammar.Zoo.autoencoder_spec_eq}
@@ -4155,6 +4353,22 @@ Exactly the family \texttt{Linear $\to$ activation $\to$ Linear}; equal to Torch
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-exactly}
 Exactly the family \texttt{(Conv $\to$ ReLU $\to$ MaxPool)$^2$ $\to$ Flatten $\to$ Linear} at any spatial rank, from GraphSpec's primitives; equal to TorchLean's \texttt{TwoBlockCnn.Model.forward} (\texttt{cnn\_spec\_eq}). Reuses: TorchLean: GraphSpec Primitive.conv, maxPool, flatten, linear; TwoBlockCnn.Model.forward.
+\end{definition}
+
+\begin{definition}[MLP of any depth]\label{atlas:architecture:deep-mlp}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "family", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/deep-mlp.md", "specializes": "architecture-exactly"}
+\lean{OpenTheory.Assumptions.Architecture.DeepMLP, OpenTheory.Grammar.Zoo.deepMlp, OpenTheory.Grammar.Zoo.deepMlpParams, OpenTheory.Grammar.Zoo.deepMlp_relu_single}
+\leanok
+\uses{atlas:axis:architecture, atlas:architecture:architecture-exactly}
+Exactly the family \texttt{Linear(d, h$_1$) $\to$ k $\to$ Linear(h$_1$, h$_2$) $\to$ k $\to$ \ldots{} $\to$ Linear(h$_l$, o)} with hidden widths \texttt{hs = [h$_1$, \ldots{}, h$_l$]} and activation \texttt{k}, any depth. With ReLU and one hidden layer it is the two-layer MLP of the zoo (\texttt{deepMlp\_relu\_single}, so \texttt{grammar-mlp} implies it). Reuses: TorchLean: GraphSpec Primitive.linear, Activation.Kind.
+\end{definition}
+
+\begin{definition}[Gated feed-forward block]\label{atlas:architecture:gated-mlp}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "family", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/gated-mlp.md", "specializes": "architecture-exactly"}
+\lean{OpenTheory.Assumptions.Architecture.GatedMLP, OpenTheory.Grammar.Zoo.gatedMlp, OpenTheory.Grammar.Zoo.gatedMlpParams}
+\leanok
+\uses{atlas:axis:architecture, atlas:architecture:architecture-exactly}
+Exactly the family \texttt{x $\mapsto$ W$_2$ (k(W$_1$ x + b$_1$) * (V x + c)) + b$_2$}, the product taken entrywise: GLU for the sigmoid, and ReGLU, GeGLU and SwiGLU for ReLU, GELU and SiLU (the feed-forward block of many current Transformers). Reuses: TorchLean: GraphSpec Primitive.linear, Activation.Kind, DAG.PrimOp.mul.
 \end{definition}
 
 \begin{definition}[Graph convolutional network]\label{atlas:architecture:gcn}
@@ -4284,6 +4498,22 @@ Post-norm Transformer decoder layer (masked self-attention $\to$ layer norm $\to
 Backbone-independent VAE forward pass \texttt{[x, $\varepsilon$] $\mapsto$ dec($\mu$(x) + exp(logvar(x)/2) * $\varepsilon$)} with explicit reparameterization noise \texttt{$\varepsilon$}, plus a two-layer ReLU MLP instantiation (\texttt{mlpVae}); proved equal to TorchLean's \texttt{Generative.Latent.reparameterizeDiag} and \texttt{Generative.VAE.forward}. Reuses: TorchLean: Generative.Latent.reparameterizeDiag, Generative.VAE.forward.
 \end{definition}
 
+\begin{definition}[Every activation is k]\label{atlas:architecture:activations-are}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/activations-are.md", "specializes": "architecture-is"}
+\lean{OpenTheory.Assumptions.Architecture.ActivationsAre, OpenTheory.Grammar.Arch.ActivationsAre}
+\leanok
+\uses{atlas:axis:architecture, atlas:architecture:architecture-is}
+The architecture is the given term \texttt{t}, which uses the activation \texttt{k} and no other: a ReLU network, a GELU network. The gates of a GRU or an LSTM count as activations, so these use sigmoid and tanh. Reuses: TorchLean: Activation.Kind.
+\end{definition}
+
+\begin{definition}[Causal attention]\label{atlas:architecture:causal-attention}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/causal-attention.md", "specializes": "architecture-is"}
+\lean{OpenTheory.Assumptions.Architecture.CausalAttention, OpenTheory.Grammar.Arch.CausalAttention, OpenTheory.Grammar.Atom.NonCausal}
+\leanok
+\uses{atlas:axis:architecture, atlas:architecture:architecture-is}
+The architecture is the given term \texttt{t}, which uses attention, and every live self-attention atom of \texttt{t} carries TorchLean's causal mask \texttt{Spec.causalMask}: position \texttt{i} attends to the positions \texttt{j $\le$ i}. A decoder-only Transformer is causal; the encoder is not. Reuses: TorchLean: Spec.causalMask.
+\end{definition}
+
 \begin{definition}[Residual connection]\label{atlas:architecture:has-residual}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/has-residual.md", "specializes": "architecture-is"}
 \lean{OpenTheory.Assumptions.Architecture.HasResidual, OpenTheory.Assumptions.Architecture.HasResidualPack, OpenTheory.Grammar.Arch.HasResidual, OpenTheory.Grammar.Arch.residual, OpenTheory.Grammar.Arch.residualCtx}
@@ -4292,12 +4522,44 @@ Backbone-independent VAE forward pass \texttt{[x, $\varepsilon$] $\mapsto$ dec($
 The architecture is the given term \texttt{t}, which has a live residual block \texttt{x $\mapsto$ x + f x} (He et al. 2016) or \texttt{(x, m) $\mapsto$ x + f(x, m)}. Live: some output of \texttt{t} depends on it through the wiring, so a discarded branch does not count; semantic cancellations are not detected. Reuses: TorchLean: DAG.PrimOp.add.
 \end{definition}
 
+\begin{definition}[Exactly H attention heads]\label{atlas:architecture:heads-eq}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/heads-eq.md", "specializes": "architecture-is"}
+\lean{OpenTheory.Assumptions.Architecture.HeadsEq, OpenTheory.Grammar.Arch.HeadsEq, OpenTheory.Grammar.Arch.HeadsGE}
+\leanok
+\uses{atlas:axis:architecture, atlas:architecture:architecture-is}
+The architecture is the given term \texttt{t}, which uses attention, and every live attention atom of \texttt{t} has exactly \texttt{H} heads. Reuses: TorchLean: MultiHeadAttention.forward, multiHeadCrossAttention.
+\end{definition}
+
+\begin{definition}[At most H attention heads]\label{atlas:architecture:heads-le}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/heads-le.md", "specializes": "architecture-is"}
+\lean{OpenTheory.Assumptions.Architecture.HeadsLE, OpenTheory.Grammar.Arch.HeadsLE, OpenTheory.Grammar.Atom.heads}
+\leanok
+\uses{atlas:axis:architecture, atlas:architecture:architecture-is}
+The architecture is the given term \texttt{t}, and every live self- or cross-attention atom of \texttt{t} has at most \texttt{H} heads (the head count is the \texttt{H} argument of the atom). Vacuous for a term without attention. Reuses: TorchLean: MultiHeadAttention.forward, multiHeadCrossAttention.
+\end{definition}
+
 \begin{definition}[Recurrent]\label{atlas:architecture:recurrent}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/recurrent.md", "specializes": "architecture-is-pack"}
 \lean{OpenTheory.Assumptions.Architecture.Recurrent, OpenTheory.Grammar.Arch.IsRecurrent, OpenTheory.Grammar.Arch.eval_scan}
 \leanok
 \uses{atlas:axis:architecture, atlas:architecture:architecture-is-pack}
 The architecture is the given multi-wire term \texttt{t}, which has a live scan over \texttt{T > 0} steps whose state carries at least one scalar. A scan with an empty state is a map over the sequence and is not recurrent (\texttt{not\_isRecurrent\_map}), and a zero-step scan runs no cell. Reuses: TorchLean: Sequence.mapAccum.
+\end{definition}
+
+\begin{definition}[Single-head attention]\label{atlas:architecture:single-head}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/single-head.md", "specializes": "heads-eq"}
+\lean{OpenTheory.Assumptions.Architecture.SingleHead}
+\leanok
+\uses{atlas:axis:architecture, atlas:architecture:heads-eq}
+\texttt{HeadsEq 1}: the term uses attention and every live attention atom has one head. Reuses: TorchLean: MultiHeadAttention.forward.
+\end{definition}
+
+\begin{definition}[Uses the activation k]\label{atlas:architecture:uses-activation}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "feature", "role": "primitive", "status": "defined", "card": "atlas/assumptions/architecture/uses-activation.md", "specializes": "architecture-is"}
+\lean{OpenTheory.Assumptions.Architecture.UsesActivation, OpenTheory.Grammar.Arch.UsesActivation, OpenTheory.Grammar.Atom.activation}
+\leanok
+\uses{atlas:axis:architecture, atlas:architecture:architecture-is}
+The architecture is the given term \texttt{t}, which has a live activation atom of kind \texttt{k} (ReLU, GELU, SiLU, tanh or sigmoid, TorchLean's \texttt{Activation.Kind}). Reuses: TorchLean: Activation.Kind.
 \end{definition}
 
 \begin{definition}[Uses attention]\label{atlas:architecture:uses-attention}
@@ -4412,6 +4674,14 @@ The task generator \texttt{Respects s} applied to each \texttt{f\_$\theta$}; for
 5 primitives generated by \texttt{tools/atlas/generate.py}, one per case of Mathlib or TorchLean found by the enumerator (source \texttt{torch-activation}); their cards are in \texttt{atlas/assumptions/architecture/generated/torch-activation-torch-lean.toml}.
 \end{definition}
 
+\begin{definition}[Generated architecture primitives: torch-layer-torch-lean (73)]\label{atlas:architecture:gen:torch-layer-torch-lean}
+% atlas: {"space": "assumption", "axis": "architecture", "family": "torch-layer-torch-lean", "role": "generated-family", "status": "defined", "generated": true, "source": "torch-layer", "count": 73, "card": "atlas/assumptions/architecture/generated/torch-layer-torch-lean.toml"}
+\lean{OpenTheory.Assumptions.Generated.Architecture.IsLayerAdaptiveAvgPool, OpenTheory.Assumptions.Generated.Architecture.IsLayerAdaptiveMaxPool, OpenTheory.Assumptions.Generated.Architecture.IsLayerAddPositionalEncoding, OpenTheory.Assumptions.Generated.Architecture.IsLayerAddSinusoidalPositionalEncoding, OpenTheory.Assumptions.Generated.Architecture.IsLayerAvgPool, OpenTheory.Assumptions.Generated.Architecture.IsLayerAvgPoolSpatial, OpenTheory.Assumptions.Generated.Architecture.IsLayerBatchNorm, OpenTheory.Assumptions.Generated.Architecture.IsLayerBatchNormInference, OpenTheory.Assumptions.Generated.Architecture.IsLayerBroadcastChannel, OpenTheory.Assumptions.Generated.Architecture.IsLayerCombineHeads, OpenTheory.Assumptions.Generated.Architecture.IsLayerConv, OpenTheory.Assumptions.Generated.Architecture.IsLayerConvBiasBroadcast, OpenTheory.Assumptions.Generated.Architecture.IsLayerConvBiasBroadcastDilated, OpenTheory.Assumptions.Generated.Architecture.IsLayerConvCore, OpenTheory.Assumptions.Generated.Architecture.IsLayerConvTranspose, OpenTheory.Assumptions.Generated.Architecture.IsLayerDiagonalTransitionApply, OpenTheory.Assumptions.Generated.Architecture.IsLayerDiagonalTransitionCompose, OpenTheory.Assumptions.Generated.Architecture.IsLayerDropoutInference, OpenTheory.Assumptions.Generated.Architecture.IsLayerDropoutMasked, OpenTheory.Assumptions.Generated.Architecture.IsLayerElu, OpenTheory.Assumptions.Generated.Architecture.IsLayerEmbeddingOneHot, OpenTheory.Assumptions.Generated.Architecture.IsLayerFlashAttention, OpenTheory.Assumptions.Generated.Architecture.IsLayerGcnLayer, OpenTheory.Assumptions.Generated.Architecture.IsLayerGelu, OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupNorm, OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConv, OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvCore, OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvDenseWeights, OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvPacked, OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvPackedCore, OpenTheory.Assumptions.Generated.Architecture.IsLayerGruCell, OpenTheory.Assumptions.Generated.Architecture.IsLayerGruResetAfterCell, OpenTheory.Assumptions.Generated.Architecture.IsLayerGruResetAfterSequence, OpenTheory.Assumptions.Generated.Architecture.IsLayerGRUResetAfterSpecOfPyTorch, OpenTheory.Assumptions.Generated.Architecture.IsLayerGruSequence, OpenTheory.Assumptions.Generated.Architecture.IsLayerHardMaskedMax, OpenTheory.Assumptions.Generated.Architecture.IsLayerHardMaskedSoftmax, OpenTheory.Assumptions.Generated.Architecture.IsLayerHardMaskedSoftmaxVec, OpenTheory.Assumptions.Generated.Architecture.IsLayerLayerNorm, OpenTheory.Assumptions.Generated.Architecture.IsLayerLeakyRelu, OpenTheory.Assumptions.Generated.Architecture.IsLayerLinear, OpenTheory.Assumptions.Generated.Architecture.IsLayerLogSoftmax, OpenTheory.Assumptions.Generated.Architecture.IsLayerLogSoftmaxVec, OpenTheory.Assumptions.Generated.Architecture.IsLayerLstmCell, OpenTheory.Assumptions.Generated.Architecture.IsLayerLstmSequence, OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxPool, OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxPoolSpatial, OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxShiftedExpVec, OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxVec, OpenTheory.Assumptions.Generated.Architecture.IsLayerMultiHeadAttentionForward, OpenTheory.Assumptions.Generated.Architecture.IsLayerNormalizeCore, OpenTheory.Assumptions.Generated.Architecture.IsLayerRelu, OpenTheory.Assumptions.Generated.Architecture.IsLayerRmsNorm, OpenTheory.Assumptions.Generated.Architecture.IsLayerRnnCell, OpenTheory.Assumptions.Generated.Architecture.IsLayerRnnSequence, OpenTheory.Assumptions.Generated.Architecture.IsLayerRopeApply, OpenTheory.Assumptions.Generated.Architecture.IsLayerRopeApplyHeads, OpenTheory.Assumptions.Generated.Architecture.IsLayerRopeRotatePairs, OpenTheory.Assumptions.Generated.Architecture.IsLayerRunDiagonalTransitions, OpenTheory.Assumptions.Generated.Architecture.IsLayerSafeLog, OpenTheory.Assumptions.Generated.Architecture.IsLayerScalarAffineTransitionCompose, OpenTheory.Assumptions.Generated.Architecture.IsLayerScaledDotProductAttention, OpenTheory.Assumptions.Generated.Architecture.IsLayerSelfAttention, OpenTheory.Assumptions.Generated.Architecture.IsLayerSigmoid, OpenTheory.Assumptions.Generated.Architecture.IsLayerSmoothAbs, OpenTheory.Assumptions.Generated.Architecture.IsLayerSmoothMaxPool, OpenTheory.Assumptions.Generated.Architecture.IsLayerSmoothMaxPoolSpatial, OpenTheory.Assumptions.Generated.Architecture.IsLayerSoftmax, OpenTheory.Assumptions.Generated.Architecture.IsLayerSoftmaxVec, OpenTheory.Assumptions.Generated.Architecture.IsLayerSoftplus, OpenTheory.Assumptions.Generated.Architecture.IsLayerSplitHeads, OpenTheory.Assumptions.Generated.Architecture.IsLayerSwish, OpenTheory.Assumptions.Generated.Architecture.IsLayerTanh}
+\leanok
+\uses{atlas:axis:architecture}
+73 primitives generated by \texttt{tools/atlas/generate.py}, one per case of Mathlib or TorchLean found by the enumerator (source \texttt{torch-layer}); their cards are in \texttt{atlas/assumptions/architecture/generated/torch-layer-torch-lean.toml}.
+\end{definition}
+
 \begin{definition}[Generated architecture primitives: torch-op-torch-lean (42)]\label{atlas:architecture:gen:torch-op-torch-lean}
 % atlas: {"space": "assumption", "axis": "architecture", "family": "torch-op-torch-lean", "role": "generated-family", "status": "defined", "generated": true, "source": "torch-op", "count": 42, "card": "atlas/assumptions/architecture/generated/torch-op-torch-lean.toml"}
 \lean{OpenTheory.Assumptions.Generated.Architecture.UsesOpAbs, OpenTheory.Assumptions.Generated.Architecture.UsesOpAdd, OpenTheory.Assumptions.Generated.Architecture.UsesOpAvgPool, OpenTheory.Assumptions.Generated.Architecture.UsesOpBatchNormEval, OpenTheory.Assumptions.Generated.Architecture.UsesOpBernoulliMask, OpenTheory.Assumptions.Generated.Architecture.UsesOpBroadcastTo, OpenTheory.Assumptions.Generated.Architecture.UsesOpConcat, OpenTheory.Assumptions.Generated.Architecture.UsesOpConst, OpenTheory.Assumptions.Generated.Architecture.UsesOpConv, OpenTheory.Assumptions.Generated.Architecture.UsesOpCos, OpenTheory.Assumptions.Generated.Architecture.UsesOpCustom, OpenTheory.Assumptions.Generated.Architecture.UsesOpDetach, OpenTheory.Assumptions.Generated.Architecture.UsesOpExp, OpenTheory.Assumptions.Generated.Architecture.UsesOpFlatten, OpenTheory.Assumptions.Generated.Architecture.UsesOpHardMaskedSoftmax, OpenTheory.Assumptions.Generated.Architecture.UsesOpInput, OpenTheory.Assumptions.Generated.Architecture.UsesOpInv, OpenTheory.Assumptions.Generated.Architecture.UsesOpLayernorm, OpenTheory.Assumptions.Generated.Architecture.UsesOpLinear, OpenTheory.Assumptions.Generated.Architecture.UsesOpLog, OpenTheory.Assumptions.Generated.Architecture.UsesOpMatmul, OpenTheory.Assumptions.Generated.Architecture.UsesOpMaxElem, OpenTheory.Assumptions.Generated.Architecture.UsesOpMaxPool, OpenTheory.Assumptions.Generated.Architecture.UsesOpMinElem, OpenTheory.Assumptions.Generated.Architecture.UsesOpMseLoss, OpenTheory.Assumptions.Generated.Architecture.UsesOpMulElem, OpenTheory.Assumptions.Generated.Architecture.UsesOpPermute, OpenTheory.Assumptions.Generated.Architecture.UsesOpRandUniform, OpenTheory.Assumptions.Generated.Architecture.UsesOpReduceMean, OpenTheory.Assumptions.Generated.Architecture.UsesOpReduceSum, OpenTheory.Assumptions.Generated.Architecture.UsesOpRelu, OpenTheory.Assumptions.Generated.Architecture.UsesOpReshape, OpenTheory.Assumptions.Generated.Architecture.UsesOpSafeLog, OpenTheory.Assumptions.Generated.Architecture.UsesOpSigmoid, OpenTheory.Assumptions.Generated.Architecture.UsesOpSin, OpenTheory.Assumptions.Generated.Architecture.UsesOpSoftmax, OpenTheory.Assumptions.Generated.Architecture.UsesOpSoftplus, OpenTheory.Assumptions.Generated.Architecture.UsesOpSqrt, OpenTheory.Assumptions.Generated.Architecture.UsesOpSub, OpenTheory.Assumptions.Generated.Architecture.UsesOpSum, OpenTheory.Assumptions.Generated.Architecture.UsesOpTanh, OpenTheory.Assumptions.Generated.Architecture.UsesOpTranspose}
@@ -4468,6 +4738,18 @@ A setting satisfying grammar-mlp satisfies piecewise-affine.
 In Lean.
 \end{proof}
 
+\begin{lemma}[grammar-mlp $\Rightarrow$ deep-mlp]\label{atlas:implies:architecture:grammar-mlp:deep-mlp}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:grammar-mlp"], "to": "atlas:architecture:deep-mlp"}
+\lean{OpenTheory.Assumptions.Architecture.GrammarMLP.deepMLP}
+\leanok
+\uses{atlas:architecture:grammar-mlp, atlas:architecture:deep-mlp}
+A setting satisfying grammar-mlp satisfies deep-mlp.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
 \begin{lemma}[residual-mlp $\Rightarrow$ has-residual]\label{atlas:implies:architecture:residual-mlp:has-residual}
 % atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:residual-mlp"], "to": "atlas:architecture:has-residual"}
 \lean{OpenTheory.Assumptions.Architecture.ResidualMLP.hasResidual}
@@ -4510,6 +4792,66 @@ In Lean.
 \leanok
 \uses{atlas:architecture:torch-mlp, atlas:architecture:input-lipschitz}
 A setting satisfying torch-mlp satisfies input-lipschitz.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[activations-are $\Rightarrow$ uses-activation]\label{atlas:implies:architecture:activations-are:uses-activation}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:activations-are"], "to": "atlas:architecture:uses-activation"}
+\lean{OpenTheory.Assumptions.Architecture.ActivationsAre.usesActivation}
+\leanok
+\uses{atlas:architecture:activations-are, atlas:architecture:uses-activation}
+A setting satisfying activations-are satisfies uses-activation.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[causal-attention $\Rightarrow$ uses-attention]\label{atlas:implies:architecture:causal-attention:uses-attention}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:causal-attention"], "to": "atlas:architecture:uses-attention"}
+\lean{OpenTheory.Assumptions.Architecture.CausalAttention.usesAttention}
+\leanok
+\uses{atlas:architecture:causal-attention, atlas:architecture:uses-attention}
+A setting satisfying causal-attention satisfies uses-attention.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[heads-eq $\Rightarrow$ heads-le]\label{atlas:implies:architecture:heads-eq:heads-le}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:heads-eq"], "to": "atlas:architecture:heads-le"}
+\lean{OpenTheory.Assumptions.Architecture.HeadsEq.headsLE}
+\leanok
+\uses{atlas:architecture:heads-eq, atlas:architecture:heads-le}
+A setting satisfying heads-eq satisfies heads-le.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[heads-eq $\Rightarrow$ uses-attention]\label{atlas:implies:architecture:heads-eq:uses-attention}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:heads-eq"], "to": "atlas:architecture:uses-attention"}
+\lean{OpenTheory.Assumptions.Architecture.HeadsEq.usesAttention}
+\leanok
+\uses{atlas:architecture:heads-eq, atlas:architecture:uses-attention}
+A setting satisfying heads-eq satisfies uses-attention.
+\end{lemma}
+\begin{proof}
+\leanok
+In Lean.
+\end{proof}
+
+\begin{lemma}[single-head $\Rightarrow$ heads-eq]\label{atlas:implies:architecture:single-head:heads-eq}
+% atlas: {"space": "assumption", "axis": "architecture", "role": "relation", "from": ["atlas:architecture:single-head"], "to": "atlas:architecture:heads-eq"}
+\lean{OpenTheory.Assumptions.Architecture.SingleHead.headsEq}
+\leanok
+\uses{atlas:architecture:single-head, atlas:architecture:heads-eq}
+A setting satisfying single-head satisfies heads-eq.
 \end{lemma}
 \begin{proof}
 \leanok

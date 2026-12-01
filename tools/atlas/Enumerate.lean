@@ -20,7 +20,9 @@ generators of the assumption space (docs/atlas.md):
   `def Is<law> … (P : Measure α) : Prop := P = law …`.
 * `kernel`: every `Kernel`-valued definition under `Mathlib.Probability`. Each becomes
   `def Is<kernel> … (κ : Kernel α β) : Prop := κ = kernel …`.
-* `torchlean`: the constructors of TorchLean's operator, activation and optimizer types.
+* `torchlean`: the constructors of TorchLean's operator, activation and optimizer types, and
+  TorchLean's neural-network layers: every public definition of a `NN.Spec.Layers` module (losses
+  excluded) that maps data over the scalar type to data over the scalar type (`torch-layer`).
 
 Each candidate declaration is printed with the delaborator and then **elaborated from its text**
 in the loaded environment (four printing variants, from notation to fully explicit, until one
@@ -418,7 +420,21 @@ def prepareValue (env : Environment) (c : Cand) (name : Name) : MetaM Cand := do
           s!"  P = {appTxt}"
         return { c with name, decl, tel, doc := s!"The input law is `{appTxt}`." }
 
-/-! ### TorchLean: operators, activations, optimizer updates -/
+/-! ### TorchLean: operators, activations, optimizer updates, layers -/
+
+/-- A candidate layer of TorchLean: a public definition of a `NN.Spec.Layers` module that is not a
+structure projection, losses (`NN.Spec.Layers.Loss`, objectives rather than layers) excluded, outside the `Internal` namespaces
+and the activation kinds (the `torch-activation` source), that is not a derivative, a backward or
+JVP pass, a linearization or a pass exposing intermediates. Whether it maps data to data is
+checked on its type (`isLayerType`). -/
+def isLayerCandidate (env : Environment) (n : Name) : Bool :=
+  let m := moduleOf env n
+  let s := n.toString.toLower
+  m.startsWith "NN.Spec.Layers." && m != "NN.Spec.Layers.Loss" && isPublicDecl n &&
+    !env.isProjectionFn n &&
+    !(n.components.any (· == `Internal)) && !(`Activation.Kind).isPrefixOf n &&
+    !(["backward", "jvp", "vjp", "deriv", "grad", "linearization", "intermediate"].any
+      fun b => (s.splitOn b).length > 1)
 
 def torchCandidates (env : Environment) : Array Cand := Id.run do
   let mut out := #[]
@@ -434,14 +450,58 @@ def torchCandidates (env : Environment) : Array Cand := Id.run do
     | .str _ s => if s == "update" || s == "step" then
         out := out.push { source := "torch-optimizer", key := n }
     | _ => pure ()
+  for (n, ci) in env.constants.map₁.toList do
+    if ci.isDefinition && isLayerCandidate env n then
+      out := out.push { source := "torch-layer", key := n }
   return out
+
+/-- Data over a scalar type: a type whose head is applied to one of the `scalars` first (a
+`Tensor α s`, a `TensorPack α ss`, a parameter or state structure `LSTMSpec α …`), or a product
+of data. A tensor of naturals (a shape) or of booleans (a mask) is not data. -/
+partial def isDataType (scalars : Array Expr) (e : Expr) : Bool :=
+  let e := e.consumeTypeAnnotations
+  if e.isAppOfArity ``Prod 2 then isDataType scalars e.appFn!.appArg! && isDataType scalars e.appArg!
+  else match e.getAppFn, e.getAppArgs with
+    | .const _ _, args => args.size > 0 && scalars.contains args[0]!
+    | _, _ => false
+
+/-- A layer maps data to data: some explicit argument and the result are data over a scalar type
+variable of the declaration (a binder `α : Type`). -/
+def isLayerType (ty : Expr) : MetaM Bool :=
+  forallTelescope ty fun xs body => do
+    let mut scalars := #[]
+    let mut hasInput := false
+    for x in xs do
+      let d ← x.fvarId!.getDecl
+      if d.type.isType then scalars := scalars.push x
+      if d.binderInfo == .default && isDataType scalars d.type then hasInput := true
+    return hasInput && isDataType scalars body
+
+/-- `Spec.MultiHeadAttention.forward` ↦ `MultiHeadAttentionForward`, `Activation.leakyReluSpec` ↦
+`LeakyRelu`: the name without TorchLean's `Spec`/`Activation` namespaces and `Spec` suffix. -/
+def layerCamel (n : Name) : String :=
+  let parts := n.components.filterMap fun c => match c with
+    | .str _ s => if s == "Spec" || s == "Activation" then none else some s
+    | _ => none
+  let parts := match parts.reverse with
+    | last :: rest =>
+      let last := if last.endsWith "Spec" && last.length > 4 then
+        String.ofList (last.toList.take (last.length - 4)) else last
+      (last :: rest).reverse
+    | [] => []
+  String.join (parts.map fun s => capitalize (String.ofList (s.toList.filter identChar)))
+
+/-- Binder types without `optParam`/`autoParam` (a default argument becomes a parameter). -/
+def stripDefaults : Expr → Expr
+  | .forallE n d b bi => .forallE n d.consumeTypeAnnotations (stripDefaults b) bi
+  | e => e
 
 /-- A primitive "the object `v` is `const` applied to its leading implicit parameters" (and, for
 an activation, to the constructor): `def name {params} (v : rest) : Prop := v = const …`. -/
 def prepareFixed (env : Environment) (c : Cand) (name : Name) (const : Name) (ctor : Option Name)
-    (var : String) (what : String) : MetaM Cand := do
+    (var : String) (what : String) (strip : Bool := false) (bare : Bool := false) : MetaM Cand := do
   let some ci := env.find? const | return { c with status := "failed", reason := s!"missing {const}" }
-  let (us, ty, lvls) := normalizeLevels ci.levelParams ci.type
+  let (us, ty, lvls) := normalizeLevels ci.levelParams (if strip then stripDefaults ci.type else ci.type)
   withCleanTelescope ty [var] fun xs body => do
     -- split at the constructor argument (activation) or at the first explicit binder
     let mut j := xs.size
@@ -463,10 +523,14 @@ def prepareFixed (env : Environment) (c : Cand) (name : Name) (const : Name) (ct
       | some k => mkApp head (.const k [])
       | none => head
     let tel ← mkTelescope us params (fun x => fnTy.containsFVar x.fvarId!) #[fnTy, app]
-    let appTxt ← ppStr app
+    -- `bare`: the constant with a hole per leading parameter, elaborated from the type of `var`
+    -- (`@` keeps default and automatic arguments unfilled: they stay arguments of `var`)
+    let appTxt ← if bare then pure const.toString else ppStr app
+    let rhs := if bare then "@" ++ const.toString ++ String.join (List.replicate params.size " _")
+      else appTxt
     let decl := s!"/-- {what} is `{appTxt}` (generated from `{c.key}`). -/\n" ++
       s!"def {name}{univText tel.universes} {bindersStr tel.binders} ({var} : {← ppStr fnTy}) : Prop :=\n" ++
-      s!"  {var} = {appTxt}"
+      s!"  {var} = {rhs}"
     return { c with name, decl, tel, doc := s!"{what} is `{appTxt}`." }
 
 def prepareTorch (env : Environment) (c : Cand) (name : Name) : MetaM Cand := do
@@ -479,14 +543,13 @@ def prepareTorch (env : Environment) (c : Cand) (name : Name) : MetaM Cand := do
     return { c with name, decl, doc := s!"The IR graph has a `{c.key.getString!}` node." }
   | "torch-activation" =>
     prepareFixed env c name `Activation.Kind.applySpec c.key "σ" "The activation"
+  | "torch-layer" =>
+    let some ci := env.find? c.key | return { c with status := "failed", reason := "missing" }
+    unless ← isLayerType ci.type do return { c with status := "failed", reason := "not a layer" }
+    prepareFixed env c name c.key none "f" "The layer" (strip := true) (bare := true)
   | _ => prepareFixed env c name c.key none "u" "The update map"
 
 /-! ### Unbundled predicates on a function, a measure or a kernel -/
-
-/-- Binder types without `optParam`/`autoParam` (a default argument becomes a parameter). -/
-def stripDefaults : Expr → Expr
-  | .forallE n d b bi => .forallE n d.consumeTypeAnnotations (stripDefaults b) bi
-  | e => e
 
 /-- The source of a `Prop`-valued declaration with an explicit argument (without a default value)
 that is a map `α → β` (`predicate`), a measure (`measure-predicate`) or a kernel
@@ -818,7 +881,7 @@ unsafe def main (args : List String) : IO UInt32 := do
     (a.key.toString < b.key.toString || (a.key == b.key && a.inst.toString < b.inst.toString)))
   if let some lim := (← IO.getEnv "ATLAS_LIMIT").bind String.toNat? then
     let srcs := ["hom", "quotient", "law", "kernel", "torch-op", "torch-activation",
-      "torch-optimizer", "predicate", "measure-predicate", "kernel-predicate"]
+      "torch-optimizer", "torch-layer", "predicate", "measure-predicate", "kernel-predicate"]
     cands := srcs.foldl (fun acc s => acc ++ ((cands.filter (·.source == s)).extract 0 lim)) #[]
   IO.eprintln s!"[atlas] {cands.size} candidates"
   -- 2. name and print
@@ -835,6 +898,7 @@ unsafe def main (args : List String) : IO UInt32 := do
       | "kernel" => genNs ++ `Task ++ Name.mkSimple ("Is" ++ camel c.key)
       | "torch-op" => genNs ++ `Architecture ++ Name.mkSimple ("UsesOp" ++ capitalize c.key.getString!)
       | "torch-activation" => genNs ++ `Architecture ++ Name.mkSimple ("IsActivation" ++ capitalize c.key.getString!)
+      | "torch-layer" => genNs ++ `Architecture ++ Name.mkSimple ("IsLayer" ++ layerCamel c.key)
       | "torch-optimizer" => genNs ++ `Algorithm ++ Name.mkSimple ("Is" ++ camel c.key)
       | "predicate" | "kernel-predicate" => genNs ++ `Task ++ Name.mkSimple ("Sat" ++ camel c.key)
       | "measure-predicate" => genNs ++ `Population ++ Name.mkSimple ("Sat" ++ camel c.key)
@@ -858,8 +922,10 @@ unsafe def main (args : List String) : IO UInt32 := do
           (c'.decl.contains '✝' || (c'.decl.splitOn "?m.").length > 1) then
         { c' with status := "failed", reason := "inaccessible or metavariable in printed term" } else c'
       variants := variants.push { c' with variant }
-    -- an alias without a `FunLike`/`EquivLike` instance is not a bundled-map type: not a case
-    unless variants.all (·.reason == "no FunLike or EquivLike instance") do
+    -- an alias without a `FunLike`/`EquivLike` instance is not a bundled-map type, and a
+    -- definition that does not map data to data is not a layer: not a case
+    unless variants.all (fun v => v.reason == "no FunLike or EquivLike instance" ||
+        v.reason == "not a layer") do
       prepared := prepared.push variants
   -- 3. elaborate the printed text
   let mut env := env0

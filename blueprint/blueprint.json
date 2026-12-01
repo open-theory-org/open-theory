@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T08:38:19.835361+00:00",
+  "generatedAt": "2026-12-01T08:38:24.250624+00:00",
   "toolchain": "leanprover/lean4:v4.34.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 542,
+  "nodesCount": 579,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -12493,6 +12493,84 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:sampling:covariate-shift",
+      "kind": "definition",
+      "title": "Covariate shift",
+      "leanName": "OpenTheory.Assumptions.Sampling.CovariateShift",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.CovariateShift"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "corrupted",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/sampling/covariate-shift.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:sampling:importance-weighted",
+      "kind": "definition",
+      "title": "Importance sampling",
+      "leanName": "OpenTheory.Assumptions.Sampling.ImportanceWeighted",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.ImportanceWeighted"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "corrupted",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/sampling/importance-weighted.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:sampling:selection-biased",
+      "kind": "definition",
+      "title": "Selection bias",
+      "leanName": "OpenTheory.Assumptions.Sampling.SelectionBiased",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.SelectionBiased"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "corrupted",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/sampling/selection-biased.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:sampling:shifted",
       "kind": "definition",
       "title": "Distribution shift",
@@ -12522,11 +12600,14 @@
       "id": "atlas:sampling:adaptive",
       "kind": "definition",
       "title": "Adaptive or active",
-      "leanName": null,
-      "leanNames": [],
-      "statementFormalized": false,
+      "leanName": "OpenTheory.Assumptions.Sampling.Adaptive",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.Adaptive",
+        "OpenTheory.Assumptions.Sampling.firstValues"
+      ],
+      "statementFormalized": true,
       "proofFormalized": false,
-      "isVerified": false,
+      "isVerified": true,
       "dependencies": [
         "atlas:axis:sampling"
       ],
@@ -12537,8 +12618,60 @@
         "axis": "sampling",
         "family": "dependent",
         "role": "primitive",
-        "status": "planned",
+        "status": "defined",
         "card": "atlas/assumptions/sampling/adaptive.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:sampling:cluster",
+      "kind": "definition",
+      "title": "Cluster",
+      "leanName": "OpenTheory.Assumptions.Sampling.ClusterSampled",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.ClusterSampled"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "dependent",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/sampling/cluster.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:sampling:m-dependent",
+      "kind": "definition",
+      "title": "m-dependent",
+      "leanName": "OpenTheory.Assumptions.Sampling.MDependent",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.MDependent"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "dependent",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/sampling/m-dependent.md"
       },
       "regionDependencies": []
     },
@@ -12546,11 +12679,14 @@
       "id": "atlas:sampling:markov-chain",
       "kind": "definition",
       "title": "Markov chain",
-      "leanName": null,
-      "leanNames": [],
-      "statementFormalized": false,
+      "leanName": "OpenTheory.Assumptions.Sampling.MarkovChain",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.MarkovChain",
+        "OpenTheory.Assumptions.Sampling.firstValues"
+      ],
+      "statementFormalized": true,
       "proofFormalized": false,
-      "isVerified": false,
+      "isVerified": true,
       "dependencies": [
         "atlas:axis:sampling"
       ],
@@ -12561,8 +12697,61 @@
         "axis": "sampling",
         "family": "dependent",
         "role": "primitive",
-        "status": "planned",
+        "status": "defined",
         "card": "atlas/assumptions/sampling/markov-chain.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:sampling:stationary",
+      "kind": "definition",
+      "title": "Stationary process",
+      "leanName": "OpenTheory.Assumptions.Sampling.Stationary",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.Stationary"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "dependent",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/sampling/stationary.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:sampling:bootstrap",
+      "kind": "definition",
+      "title": "Bootstrap",
+      "leanName": "OpenTheory.Assumptions.Sampling.Bootstrap",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.Bootstrap",
+        "OpenTheory.Assumptions.Sampling.empirical"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "finite",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/sampling/bootstrap.md"
       },
       "regionDependencies": []
     },
@@ -12698,6 +12887,32 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:sampling:stratified",
+      "kind": "definition",
+      "title": "Stratified",
+      "leanName": "OpenTheory.Assumptions.Sampling.Stratified",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.Stratified"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:sampling"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "family": "independent",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/sampling/stratified.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:sampling:exchangeable",
       "kind": "definition",
       "title": "Exchangeable",
@@ -12746,6 +12961,118 @@
         "role": "primitive",
         "status": "defined",
         "card": "atlas/assumptions/sampling/mixture-of-iid.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:sampling:covariate-shift:shifted",
+      "kind": "lemma",
+      "title": "covariate-shift $\\Rightarrow$ shifted",
+      "leanName": "OpenTheory.Assumptions.Sampling.CovariateShift.shifted",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.CovariateShift.shifted"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:covariate-shift",
+        "atlas:sampling:shifted"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:covariate-shift"
+        ],
+        "to": "atlas:sampling:shifted"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:sampling:importance-weighted:shifted",
+      "kind": "lemma",
+      "title": "importance-weighted $\\Rightarrow$ shifted",
+      "leanName": "OpenTheory.Assumptions.Sampling.ImportanceWeighted.shifted",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.ImportanceWeighted.shifted"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:importance-weighted",
+        "atlas:sampling:shifted"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:importance-weighted"
+        ],
+        "to": "atlas:sampling:shifted"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:sampling:selection-biased:shifted",
+      "kind": "lemma",
+      "title": "selection-biased $\\Rightarrow$ shifted",
+      "leanName": "OpenTheory.Assumptions.Sampling.SelectionBiased.shifted",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.SelectionBiased.shifted"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:selection-biased",
+        "atlas:sampling:shifted"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:selection-biased"
+        ],
+        "to": "atlas:sampling:shifted"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:sampling:bootstrap:shifted",
+      "kind": "lemma",
+      "title": "bootstrap $\\Rightarrow$ shifted",
+      "leanName": "OpenTheory.Assumptions.Sampling.Bootstrap.shifted",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.Bootstrap.shifted"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:bootstrap",
+        "atlas:sampling:shifted"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:bootstrap"
+        ],
+        "to": "atlas:sampling:shifted"
       },
       "regionDependencies": []
     },
@@ -12830,6 +13157,34 @@
           "atlas:sampling:iid"
         ],
         "to": "atlas:sampling:contaminated"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:sampling:stratified:independent",
+      "kind": "lemma",
+      "title": "stratified $\\Rightarrow$ independent",
+      "leanName": "OpenTheory.Assumptions.Sampling.Stratified.independent",
+      "leanNames": [
+        "OpenTheory.Assumptions.Sampling.Stratified.independent"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:sampling:stratified",
+        "atlas:sampling:independent"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "sampling",
+        "role": "relation",
+        "from": [
+          "atlas:sampling:stratified"
+        ],
+        "to": "atlas:sampling:independent"
       },
       "regionDependencies": []
     },
@@ -12994,6 +13349,247 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:architecture:autoregressive",
+      "kind": "definition",
+      "title": "Autoregressive generation",
+      "leanName": "OpenTheory.Assumptions.Architecture.Autoregressive",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.Autoregressive",
+        "OpenTheory.Assumptions.Architecture.rollout"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "decoding",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/autoregressive.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:beam-search",
+      "kind": "definition",
+      "title": "Beam search",
+      "leanName": "OpenTheory.Assumptions.Architecture.BeamSearch",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.BeamSearch",
+        "OpenTheory.Assumptions.Architecture.BeamOutput",
+        "OpenTheory.Assumptions.Architecture.IsBest",
+        "OpenTheory.Assumptions.Architecture.extendAll"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "decoding",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/beam-search.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:decoded-by",
+      "kind": "definition",
+      "title": "The output law is a decoder of the logits",
+      "leanName": "OpenTheory.Assumptions.Architecture.DecodedBy",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.DecodedBy"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "decoding",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/decoded-by.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:epsilon-sampling",
+      "kind": "definition",
+      "title": "Epsilon sampling",
+      "leanName": "OpenTheory.Assumptions.Architecture.EpsilonSampling",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.EpsilonSampling"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "decoding",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/epsilon-sampling.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:greedy",
+      "kind": "definition",
+      "title": "Greedy",
+      "leanName": "OpenTheory.Assumptions.Architecture.Greedy",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.Greedy"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "decoding",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/greedy.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:min-p",
+      "kind": "definition",
+      "title": "Min-p sampling",
+      "leanName": "OpenTheory.Assumptions.Architecture.MinP",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.MinP"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "decoding",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/min-p.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:temperature",
+      "kind": "definition",
+      "title": "Temperature sampling",
+      "leanName": "OpenTheory.Assumptions.Architecture.Temperature",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.Temperature",
+        "OpenTheory.Assumptions.Architecture.softmaxLaw"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "decoding",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/temperature.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:top-k",
+      "kind": "definition",
+      "title": "Top-k sampling",
+      "leanName": "OpenTheory.Assumptions.Architecture.TopK",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.TopK",
+        "OpenTheory.Assumptions.Architecture.IsTopSet"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "decoding",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/top-k.md"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:top-p",
+      "kind": "definition",
+      "title": "Nucleus (top-p) sampling",
+      "leanName": "OpenTheory.Assumptions.Architecture.TopP",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.TopP",
+        "OpenTheory.Assumptions.Architecture.IsTopSet"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "decoding",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/top-p.md"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:architecture:autoencoder",
       "kind": "definition",
       "title": "Autoencoder",
@@ -13049,6 +13645,67 @@
         "role": "primitive",
         "status": "defined",
         "card": "atlas/assumptions/architecture/cnn.md",
+        "specializes": "architecture-exactly"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:deep-mlp",
+      "kind": "definition",
+      "title": "MLP of any depth",
+      "leanName": "OpenTheory.Assumptions.Architecture.DeepMLP",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.DeepMLP",
+        "OpenTheory.Grammar.Zoo.deepMlp",
+        "OpenTheory.Grammar.Zoo.deepMlpParams",
+        "OpenTheory.Grammar.Zoo.deepMlp_relu_single"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture",
+        "atlas:architecture:architecture-exactly"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "family",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/deep-mlp.md",
+        "specializes": "architecture-exactly"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:gated-mlp",
+      "kind": "definition",
+      "title": "Gated feed-forward block",
+      "leanName": "OpenTheory.Assumptions.Architecture.GatedMLP",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.GatedMLP",
+        "OpenTheory.Grammar.Zoo.gatedMlp",
+        "OpenTheory.Grammar.Zoo.gatedMlpParams"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture",
+        "atlas:architecture:architecture-exactly"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "family",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/gated-mlp.md",
         "specializes": "architecture-exactly"
       },
       "regionDependencies": []
@@ -13547,6 +14204,65 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:architecture:activations-are",
+      "kind": "definition",
+      "title": "Every activation is k",
+      "leanName": "OpenTheory.Assumptions.Architecture.ActivationsAre",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.ActivationsAre",
+        "OpenTheory.Grammar.Arch.ActivationsAre"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture",
+        "atlas:architecture:architecture-is"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "feature",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/activations-are.md",
+        "specializes": "architecture-is"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:causal-attention",
+      "kind": "definition",
+      "title": "Causal attention",
+      "leanName": "OpenTheory.Assumptions.Architecture.CausalAttention",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.CausalAttention",
+        "OpenTheory.Grammar.Arch.CausalAttention",
+        "OpenTheory.Grammar.Atom.NonCausal"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture",
+        "atlas:architecture:architecture-is"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "feature",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/causal-attention.md",
+        "specializes": "architecture-is"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:architecture:has-residual",
       "kind": "definition",
       "title": "Residual connection",
@@ -13579,6 +14295,66 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:architecture:heads-eq",
+      "kind": "definition",
+      "title": "Exactly H attention heads",
+      "leanName": "OpenTheory.Assumptions.Architecture.HeadsEq",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.HeadsEq",
+        "OpenTheory.Grammar.Arch.HeadsEq",
+        "OpenTheory.Grammar.Arch.HeadsGE"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture",
+        "atlas:architecture:architecture-is"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "feature",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/heads-eq.md",
+        "specializes": "architecture-is"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:heads-le",
+      "kind": "definition",
+      "title": "At most H attention heads",
+      "leanName": "OpenTheory.Assumptions.Architecture.HeadsLE",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.HeadsLE",
+        "OpenTheory.Grammar.Arch.HeadsLE",
+        "OpenTheory.Grammar.Atom.heads"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture",
+        "atlas:architecture:architecture-is"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "feature",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/heads-le.md",
+        "specializes": "architecture-is"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:architecture:recurrent",
       "kind": "definition",
       "title": "Recurrent",
@@ -13605,6 +14381,64 @@
         "status": "defined",
         "card": "atlas/assumptions/architecture/recurrent.md",
         "specializes": "architecture-is-pack"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:single-head",
+      "kind": "definition",
+      "title": "Single-head attention",
+      "leanName": "OpenTheory.Assumptions.Architecture.SingleHead",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.SingleHead"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture",
+        "atlas:architecture:heads-eq"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "feature",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/single-head.md",
+        "specializes": "heads-eq"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:architecture:uses-activation",
+      "kind": "definition",
+      "title": "Uses the activation k",
+      "leanName": "OpenTheory.Assumptions.Architecture.UsesActivation",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.UsesActivation",
+        "OpenTheory.Grammar.Arch.UsesActivation",
+        "OpenTheory.Grammar.Atom.activation"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture",
+        "atlas:architecture:architecture-is"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "feature",
+        "role": "primitive",
+        "status": "defined",
+        "card": "atlas/assumptions/architecture/uses-activation.md",
+        "specializes": "architecture-is"
       },
       "regionDependencies": []
     },
@@ -14002,6 +14836,107 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:architecture:gen:torch-layer-torch-lean",
+      "kind": "definition",
+      "title": "Generated architecture primitives: torch-layer-torch-lean (73)",
+      "leanName": "OpenTheory.Assumptions.Generated.Architecture.IsLayerAdaptiveAvgPool",
+      "leanNames": [
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerAdaptiveAvgPool",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerAdaptiveMaxPool",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerAddPositionalEncoding",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerAddSinusoidalPositionalEncoding",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerAvgPool",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerAvgPoolSpatial",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerBatchNorm",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerBatchNormInference",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerBroadcastChannel",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerCombineHeads",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerConv",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerConvBiasBroadcast",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerConvBiasBroadcastDilated",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerConvCore",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerConvTranspose",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerDiagonalTransitionApply",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerDiagonalTransitionCompose",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerDropoutInference",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerDropoutMasked",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerElu",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerEmbeddingOneHot",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerFlashAttention",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGcnLayer",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGelu",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupNorm",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConv",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvCore",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvDenseWeights",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvPacked",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGroupedConvPackedCore",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGruCell",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGruResetAfterCell",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGruResetAfterSequence",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGRUResetAfterSpecOfPyTorch",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerGruSequence",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerHardMaskedMax",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerHardMaskedSoftmax",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerHardMaskedSoftmaxVec",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerLayerNorm",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerLeakyRelu",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerLinear",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerLogSoftmax",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerLogSoftmaxVec",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerLstmCell",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerLstmSequence",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxPool",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxPoolSpatial",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxShiftedExpVec",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerMaxVec",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerMultiHeadAttentionForward",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerNormalizeCore",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerRelu",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerRmsNorm",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerRnnCell",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerRnnSequence",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerRopeApply",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerRopeApplyHeads",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerRopeRotatePairs",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerRunDiagonalTransitions",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSafeLog",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerScalarAffineTransitionCompose",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerScaledDotProductAttention",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSelfAttention",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSigmoid",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSmoothAbs",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSmoothMaxPool",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSmoothMaxPoolSpatial",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSoftmax",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSoftmaxVec",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSoftplus",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSplitHeads",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerSwish",
+        "OpenTheory.Assumptions.Generated.Architecture.IsLayerTanh"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:axis:architecture"
+      ],
+      "bountyUsd": null,
+      "informalSketch": null,
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "family": "torch-layer-torch-lean",
+        "role": "generated-family",
+        "status": "defined",
+        "generated": true,
+        "source": "torch-layer",
+        "count": 73,
+        "card": "atlas/assumptions/architecture/generated/torch-layer-torch-lean.toml"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:architecture:gen:torch-op-torch-lean",
       "kind": "definition",
       "title": "Generated architecture primitives: torch-op-torch-lean (42)",
@@ -14184,6 +15119,34 @@
       "regionDependencies": []
     },
     {
+      "id": "atlas:implies:architecture:grammar-mlp:deep-mlp",
+      "kind": "lemma",
+      "title": "grammar-mlp $\\Rightarrow$ deep-mlp",
+      "leanName": "OpenTheory.Assumptions.Architecture.GrammarMLP.deepMLP",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.GrammarMLP.deepMLP"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:grammar-mlp",
+        "atlas:architecture:deep-mlp"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:grammar-mlp"
+        ],
+        "to": "atlas:architecture:deep-mlp"
+      },
+      "regionDependencies": []
+    },
+    {
       "id": "atlas:implies:architecture:residual-mlp:has-residual",
       "kind": "lemma",
       "title": "residual-mlp $\\Rightarrow$ has-residual",
@@ -14292,6 +15255,146 @@
           "atlas:architecture:torch-mlp"
         ],
         "to": "atlas:architecture:input-lipschitz"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:activations-are:uses-activation",
+      "kind": "lemma",
+      "title": "activations-are $\\Rightarrow$ uses-activation",
+      "leanName": "OpenTheory.Assumptions.Architecture.ActivationsAre.usesActivation",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.ActivationsAre.usesActivation"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:activations-are",
+        "atlas:architecture:uses-activation"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:activations-are"
+        ],
+        "to": "atlas:architecture:uses-activation"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:causal-attention:uses-attention",
+      "kind": "lemma",
+      "title": "causal-attention $\\Rightarrow$ uses-attention",
+      "leanName": "OpenTheory.Assumptions.Architecture.CausalAttention.usesAttention",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.CausalAttention.usesAttention"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:causal-attention",
+        "atlas:architecture:uses-attention"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:causal-attention"
+        ],
+        "to": "atlas:architecture:uses-attention"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:heads-eq:heads-le",
+      "kind": "lemma",
+      "title": "heads-eq $\\Rightarrow$ heads-le",
+      "leanName": "OpenTheory.Assumptions.Architecture.HeadsEq.headsLE",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.HeadsEq.headsLE"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:heads-eq",
+        "atlas:architecture:heads-le"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:heads-eq"
+        ],
+        "to": "atlas:architecture:heads-le"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:heads-eq:uses-attention",
+      "kind": "lemma",
+      "title": "heads-eq $\\Rightarrow$ uses-attention",
+      "leanName": "OpenTheory.Assumptions.Architecture.HeadsEq.usesAttention",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.HeadsEq.usesAttention"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:heads-eq",
+        "atlas:architecture:uses-attention"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:heads-eq"
+        ],
+        "to": "atlas:architecture:uses-attention"
+      },
+      "regionDependencies": []
+    },
+    {
+      "id": "atlas:implies:architecture:single-head:heads-eq",
+      "kind": "lemma",
+      "title": "single-head $\\Rightarrow$ heads-eq",
+      "leanName": "OpenTheory.Assumptions.Architecture.SingleHead.headsEq",
+      "leanNames": [
+        "OpenTheory.Assumptions.Architecture.SingleHead.headsEq"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "atlas:architecture:single-head",
+        "atlas:architecture:heads-eq"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "In Lean.",
+      "atlas": {
+        "space": "assumption",
+        "axis": "architecture",
+        "role": "relation",
+        "from": [
+          "atlas:architecture:single-head"
+        ],
+        "to": "atlas:architecture:heads-eq"
       },
       "regionDependencies": []
     },

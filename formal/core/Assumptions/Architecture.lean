@@ -6,7 +6,10 @@ import Models.Grammar.Graph
 import Models.Grammar.StateSpace
 import Models.Grammar.Zoo2
 import Models.Grammar.Properties
+import Models.Grammar.Components
 import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+import Mathlib.MeasureTheory.Measure.Tilted
+import Mathlib.Probability.ConditionalProbability
 
 /-! # Architecture axis: the parameterization `θ ↦ f_θ`
 
@@ -441,5 +444,205 @@ theorem ModelIsHom.positivelyHomogeneous [AddCommMonoid X] [Module ℝ X] [AddCo
   intro θ c x _
   obtain ⟨φ, hφ⟩ := h θ
   rw [← hφ, φ.map_smul]
+
+end OpenTheory.Assumptions.Architecture
+
+/-! ## Components of the term: attention heads, masks, activations, MLP shapes
+
+Properties of the given grammar term read at its live atoms (`Models/Grammar/Components.lean`),
+paired with the model as the features above are, and two more exact families of the zoo.
+
+| Primitive | Meaning |
+| --- | --- |
+| `HeadsLE H t` | the architecture is `t`, whose live attention atoms have at most `H` heads |
+| `HeadsEq H t`, `SingleHead t` | the architecture is `t`, which uses attention, every live attention atom with exactly `H` heads (one) |
+| `CausalAttention t` | the architecture is `t`, which uses attention, every live self-attention atom causally masked |
+| `UsesActivation k t` | the architecture is `t`, which has a live activation atom `k` |
+| `ActivationsAre k t` | the architecture is `t`, which uses `k` and no other activation (a ReLU network, a GELU network) |
+| `DeepMLP k d hs o` | exactly the MLP with hidden widths `hs` and activation `k` |
+| `GatedMLP k d h o` | exactly the gated feed-forward block (GLU, ReGLU, GeGLU, SwiGLU) | -/
+
+namespace OpenTheory.Assumptions.Architecture
+
+open Grammar
+
+variable {X O Θ : Type*} {ps : List Shape} {σ τ : Shape}
+
+/-- The architecture is `t`, whose live attention atoms have at most `H` heads each. -/
+def HeadsLE (H : ℕ) (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.HeadsLE H
+
+/-- The architecture is `t`, which uses attention, and every live attention atom of `t` has
+exactly `H` heads. -/
+def HeadsEq (H : ℕ) (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.HeadsEq H
+
+/-- The architecture is `t`, whose attention is single-head: `HeadsEq 1`. -/
+def SingleHead (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  HeadsEq 1 t model
+
+/-- The architecture is `t`, which uses attention, and every live self-attention atom of `t`
+carries TorchLean's causal mask. -/
+def CausalAttention (t : Arch ps [σ] [τ]) (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.CausalAttention
+
+/-- The architecture is `t`, which has a live activation atom of kind `k`. -/
+def UsesActivation (k : Activation.Kind) (t : Arch ps [σ] [τ])
+    (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.UsesActivation k
+
+/-- The architecture is `t`, which uses the activation `k` and no other. -/
+def ActivationsAre (k : Activation.Kind) (t : Arch ps [σ] [τ])
+    (model : Θ → Tensor ℝ σ → Tensor ℝ τ) : Prop :=
+  ArchitectureIs t model ∧ t.ActivationsAre k
+
+/-- Exactly the MLP with hidden widths `hs` and activation `k` (`Zoo.deepMlp`). -/
+def DeepMLP (k : Activation.Kind) (d : ℕ) (hs : List ℕ) (o : ℕ)
+    (model : Θ → Tensor ℝ [d] → Tensor ℝ [o]) : Prop :=
+  ArchitectureExactly (Zoo.deepMlp k d hs o) model
+
+/-- Exactly the gated feed-forward block `x ↦ W₂ (k(W₁ x + b₁) ⊙ (V x + c)) + b₂`
+(`Zoo.gatedMlp`). -/
+def GatedMLP (k : Activation.Kind) (d h o : ℕ) (model : Θ → Tensor ℝ [d] → Tensor ℝ [o]) :
+    Prop :=
+  ArchitectureExactly (Zoo.gatedMlp k d h o) model
+
+theorem HeadsEq.headsLE {H : ℕ} {t : Arch ps [σ] [τ]} {model : Θ → Tensor ℝ σ → Tensor ℝ τ}
+    (h : HeadsEq H t model) : HeadsLE H t model :=
+  ⟨h.1, h.2.headsLE⟩
+
+theorem HeadsEq.usesAttention {H : ℕ} {t : Arch ps [σ] [τ]}
+    {model : Θ → Tensor ℝ σ → Tensor ℝ τ} (h : HeadsEq H t model) : UsesAttention t model :=
+  ⟨h.1, h.2.usesAttention⟩
+
+theorem SingleHead.headsEq {t : Arch ps [σ] [τ]} {model : Θ → Tensor ℝ σ → Tensor ℝ τ}
+    (h : SingleHead t model) : HeadsEq 1 t model := h
+
+theorem CausalAttention.usesAttention {t : Arch ps [σ] [τ]}
+    {model : Θ → Tensor ℝ σ → Tensor ℝ τ} (h : CausalAttention t model) :
+    UsesAttention t model :=
+  ⟨h.1, h.2.usesAttention⟩
+
+theorem ActivationsAre.usesActivation {k : Activation.Kind} {t : Arch ps [σ] [τ]}
+    {model : Θ → Tensor ℝ σ → Tensor ℝ τ} (h : ActivationsAre k t model) :
+    UsesActivation k t model :=
+  ⟨h.1, h.2.usesActivation⟩
+
+/-- The two-layer ReLU MLP is the deep MLP with ReLU and one hidden layer. -/
+theorem GrammarMLP.deepMLP {d m o : ℕ} {model : Θ → Tensor ℝ [d] → Tensor ℝ [o]}
+    (h : GrammarMLP d m o model) : DeepMLP .relu d [m] o model := by
+  rw [DeepMLP, Zoo.deepMlp_relu_single]
+  exact h
+
+/-! ## Decoding: from the network's logits to a sampled output
+
+A language model's network computes logits `ℓ : V → ℝ` over a finite vocabulary `V`; a decoder
+turns them into the law of the emitted token, and the model's output is that law (`O = Measure V`,
+`DecodedBy`). Each decoder is a primitive on `dec : (V → ℝ) → Measure V`, built from Mathlib:
+`softmax (ℓ / T)` is the counting measure exponentially tilted by `ℓ / T` (`Measure.tilted`), a
+truncation keeps a set of tokens and renormalizes (conditioning `μ[|s]`), and greedy decoding is a
+Dirac mass at a maximizer. Ties are left to the decoder (any maximizer, any top set).
+
+| Primitive | Decoder |
+| --- | --- |
+| `DecodedBy dec logits` | the model's output law is `dec` applied to its logits |
+| `Temperature T` | sample from `softmax (ℓ / T)` (`T = 1`: plain sampling) |
+| `Greedy` | emit a token of largest logit |
+| `TopK k T` | sample from `softmax (ℓ / T)` restricted to `k` tokens of largest logit |
+| `TopP p T` | nucleus: restricted to a smallest top set of mass at least `p` |
+| `MinP p T` | restricted to the tokens of probability at least `p` times the largest |
+| `EpsilonSampling ε T` | restricted to the tokens of probability at least `ε` |
+| `Autoregressive dec L logits` | `L` tokens, each drawn by `dec` from the logits of the prefix |
+| `BeamSearch B L dec` | the sequence decoder keeps the `B` best prefixes for `L` steps and outputs a best one |
+-/
+
+section Decoding
+
+open MeasureTheory ProbabilityTheory
+open scoped ENNReal
+
+variable {V : Type*} [MeasurableSpace V]
+
+/-- The law of a token drawn from `softmax (ℓ / T)`: the counting measure tilted by `ℓ / T`
+(Mathlib `Measure.tilted`). -/
+noncomputable def softmaxLaw (T : ℝ) (ℓ : V → ℝ) : Measure V :=
+  Measure.count.tilted fun v => ℓ v / T
+
+/-- Every token outside `s` has a logit at most that of every token in `s`. -/
+def IsTopSet (ℓ : V → ℝ) (s : Set V) : Prop := ∀ v ∈ s, ∀ w ∉ s, ℓ w ≤ ℓ v
+
+/-- The model's output law is the decoder `dec` applied to the network's logits. -/
+def DecodedBy (dec : (V → ℝ) → Measure V) (logits : Θ → X → V → ℝ)
+    (model : Θ → X → Measure V) : Prop :=
+  ∀ θ x, model θ x = dec (logits θ x)
+
+/-- Temperature sampling: the token is drawn from `softmax (ℓ / T)`. -/
+def Temperature (T : ℝ) (dec : (V → ℝ) → Measure V) : Prop :=
+  ∀ ℓ, dec ℓ = softmaxLaw T ℓ
+
+/-- Greedy decoding: the token is a maximizer of the logits. -/
+def Greedy (dec : (V → ℝ) → Measure V) : Prop :=
+  ∀ ℓ, ∃ v, (∀ w, ℓ w ≤ ℓ v) ∧ dec ℓ = Measure.dirac v
+
+/-- Top-`k` sampling: `softmax (ℓ / T)` restricted to `k` tokens of largest logit (all tokens
+when `k ≥ |V|`). -/
+def TopK [Fintype V] (k : ℕ) (T : ℝ) (dec : (V → ℝ) → Measure V) : Prop :=
+  ∀ ℓ, ∃ s : Finset V, s.card = min k (Fintype.card V) ∧ IsTopSet ℓ s ∧
+    dec ℓ = (softmaxLaw T ℓ)[|(s : Set V)]
+
+/-- Nucleus (top-`p`) sampling: `softmax (ℓ / T)` restricted to a smallest set of tokens of
+largest logit whose probability is at least `p`. -/
+def TopP [Fintype V] (p : ℝ≥0∞) (T : ℝ) (dec : (V → ℝ) → Measure V) : Prop :=
+  ∀ ℓ, ∃ s : Finset V, IsTopSet ℓ s ∧ p ≤ softmaxLaw T ℓ s ∧
+    (∀ s' : Finset V, IsTopSet ℓ s' → p ≤ softmaxLaw T ℓ s' → s.card ≤ s'.card) ∧
+    dec ℓ = (softmaxLaw T ℓ)[|(s : Set V)]
+
+/-- Min-`p` sampling: `softmax (ℓ / T)` restricted to the tokens whose probability is at least
+`p` times the largest. -/
+def MinP (p : ℝ≥0∞) (T : ℝ) (dec : (V → ℝ) → Measure V) : Prop :=
+  ∀ ℓ, dec ℓ =
+    (softmaxLaw T ℓ)[|{v | ∀ w, p * softmaxLaw T ℓ {w} ≤ softmaxLaw T ℓ {v}}]
+
+/-- `ε`-sampling: `softmax (ℓ / T)` restricted to the tokens of probability at least `ε`. -/
+def EpsilonSampling (ε : ℝ≥0∞) (T : ℝ) (dec : (V → ℝ) → Measure V) : Prop :=
+  ∀ ℓ, dec ℓ = (softmaxLaw T ℓ)[|{v | ε ≤ softmaxLaw T ℓ {v}}]
+
+/-- The law of `L` tokens generated one at a time: token `k` is drawn from `next k` given the
+first `k` tokens. -/
+noncomputable def rollout (next : (k : ℕ) → (Fin k → V) → Measure V) :
+    (L : ℕ) → Measure (Fin L → V)
+  | 0 => Measure.dirac (fun i => i.elim0)
+  | L + 1 => (rollout next L).bind fun pre => (next L pre).map (Fin.snoc (α := fun _ => V) pre)
+
+/-- Autoregressive generation: the model outputs `L` tokens, each drawn by the decoder `dec` from
+the network's logits given the input and the tokens so far. -/
+def Autoregressive (dec : (V → ℝ) → Measure V) (L : ℕ)
+    (logits : Θ → X → (k : ℕ) → (Fin k → V) → V → ℝ)
+    (model : Θ → X → Measure (Fin L → V)) : Prop :=
+  ∀ θ x, model θ x = rollout (fun k pre => dec (logits θ x k pre)) L
+
+/-- `s` holds `min B |c|` elements of `c` of highest score. -/
+def IsBest {α : Type*} (B : ℕ) (score : α → ℝ) (c s : Finset α) : Prop :=
+  s ⊆ c ∧ s.card = min B c.card ∧ ∀ a ∈ s, ∀ b ∈ c, b ∉ s → score b ≤ score a
+
+/-- Every one-token extension of the prefixes in `s`. -/
+def extendAll [Fintype V] [DecidableEq V] (s : Finset (List V)) : Finset (List V) :=
+  s.biUnion fun y => Finset.univ.image fun v => y ++ [v]
+
+/-- `y` is an output of beam search of width `B` over `L` steps for the prefix score `score`:
+some run that keeps `B` best extensions at each step (any tie-breaking) ends with `y` best in its
+final beam. -/
+def BeamOutput [Fintype V] [DecidableEq V] (B L : ℕ) (score : List V → ℝ) (y : List V) : Prop :=
+  ∃ beams : ℕ → Finset (List V), beams 0 = {[]} ∧
+    (∀ t < L, IsBest B score (extendAll (beams t)) (beams (t + 1))) ∧
+    y ∈ beams L ∧ ∀ y' ∈ beams L, score y' ≤ score y
+
+/-- Beam search of width `B` over `L` steps: given the model's score of every prefix (its
+log-likelihood), the sequence decoder outputs a beam-search sequence. Width one is greedy decoding
+of sequences. -/
+def BeamSearch [Fintype V] [DecidableEq V] (B L : ℕ) (dec : (List V → ℝ) → List V) : Prop :=
+  ∀ score, BeamOutput B L score (dec score)
+
+end Decoding
 
 end OpenTheory.Assumptions.Architecture

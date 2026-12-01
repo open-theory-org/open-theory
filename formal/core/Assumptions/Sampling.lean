@@ -1,6 +1,11 @@
 import Assumptions.Basic
 import Mathlib.Probability.UniformOn
 import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.Probability.ConditionalProbability
+import Mathlib.Probability.Independence.Basic
+import Mathlib.Dynamics.Ergodic.MeasurePreserving
+import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! # Sampling axis: how the dataset reaches the learner
 
@@ -90,5 +95,127 @@ theorem IID.exchangeable {ρ : Measure (X × Y)} [IsProbabilityMeasure ρ]
     rfl
   rw [hσ]
   exact hp.map_eq
+
+end OpenTheory.Assumptions.Sampling
+
+/-! ## Dependent, designed and biased sampling
+
+More ways the dataset reaches the learner, each built from Mathlib:
+
+| Primitive | The dataset is |
+| --- | --- |
+| `MarkovChain` | the first `n` states of a Markov chain on `X × Y` (Ionescu-Tulcea, `Kernel.trajMeasure`) |
+| `Adaptive` | inputs chosen one at a time by a policy given the examples so far (active learning), labelled by the task |
+| `Stationary` | `n` consecutive values of a shift-invariant process (`MeasurePreserving` shift) |
+| `MDependent` | examples more than `m` apart are independent (`IndepFun`) |
+| `Stratified` | example `i` drawn from `ρ` conditioned on its stratum (`μ[|s]`), independently |
+| `ClusterSampled` | `k` independent clusters of `m` examples, each cluster from a law `C` |
+| `Bootstrap` | IID from the empirical law of a fixed pool (resampling with replacement) |
+| `CovariateShift` | IID with inputs from `Q` and labels from the task |
+| `ImportanceWeighted` | IID from a proposal `Q` with `ρ ≪ Q`, so the weights `dρ/dQ` exist |
+| `SelectionBiased` | IID from `ρ` reweighted by the probability `sel` that an example is kept |
+
+Poisson sampling (each example of a pool kept independently) gives a dataset of random size and
+is outside the fixed-`n` setting. -/
+
+namespace OpenTheory.Assumptions.Sampling
+
+section Process
+
+variable {Z : Type*} [MeasurableSpace Z]
+
+/-- The first `n` values of the process started from `μ₀` whose value `k + 1` is drawn from
+`κ k` given the values `0, …, k` (Ionescu-Tulcea, Mathlib `Kernel.trajMeasure`). -/
+noncomputable def firstValues (μ₀ : Measure Z) (κ : (k : ℕ) → Kernel (Π _ : Finset.Iic k, Z) Z)
+    [∀ k, IsMarkovKernel (κ k)] (n : ℕ) : Measure (Fin n → Z) :=
+  (Kernel.trajMeasure (X := fun _ => Z) μ₀ κ).map fun ω i => ω i.val
+
+end Process
+
+variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {n : ℕ}
+
+/-- The examples are the first `n` states of a Markov chain on `X × Y` with initial law `μ₀`
+and transition kernel `K`. -/
+def MarkovChain (μ₀ : Measure (X × Y)) (K : Kernel (X × Y) (X × Y)) [IsMarkovKernel K]
+    (S : Measure (Fin n → X × Y)) : Prop :=
+  S = firstValues μ₀
+    (fun k => K.comap (fun h => h ⟨k, Finset.mem_Iic.2 le_rfl⟩) (measurable_pi_apply _)) n
+
+/-- Adaptive (active) sampling: the first input is drawn from `μ₀`, input `k + 1` from the policy
+`π k` given the examples so far, and every input is labelled by the task `κ`. -/
+def Adaptive (μ₀ : Measure X) (π : (k : ℕ) → Kernel (Π _ : Finset.Iic k, X × Y) X)
+    [∀ k, IsMarkovKernel (π k)] (κ : Kernel X Y) [IsMarkovKernel κ]
+    (S : Measure (Fin n → X × Y)) : Prop :=
+  S = firstValues (μ₀ ⊗ₘ κ) (fun k => π k ⊗ₖ Kernel.prodMkLeft _ κ) n
+
+/-- The examples are `n` consecutive values of a stationary process: a law on sequences that the
+shift preserves. -/
+def Stationary (S : Measure (Fin n → X × Y)) : Prop :=
+  ∃ P : Measure (ℕ → X × Y), IsProbabilityMeasure P ∧
+    MeasurePreserving (fun ω k => ω (k + 1)) P P ∧ S = P.map fun ω i => ω i.val
+
+/-- `m`-dependence: for every `k`, the examples at positions `≤ k` are independent of those at
+positions `> k + m` (`m = 0`: the examples are independent). -/
+def MDependent (m : ℕ) (S : Measure (Fin n → X × Y)) : Prop :=
+  ∀ k : ℕ, IndepFun (fun d (i : {i : Fin n // i.val ≤ k}) => d i)
+    (fun d (i : {i : Fin n // k + m < i.val}) => d i) S
+
+/-- Stratified sampling: example `i` is drawn from `ρ` conditioned on its stratum
+`A (stratum i)`, independently of the others. -/
+def Stratified {r : ℕ} (ρ : Measure (X × Y)) [IsFiniteMeasure ρ] (A : Fin r → Set (X × Y))
+    (stratum : Fin n → Fin r) (S : Measure (Fin n → X × Y)) : Prop :=
+  Independent (fun i => ρ[|A (stratum i)]) S
+
+/-- Cluster sampling: `k` independent clusters of `m` examples, each cluster drawn from `C`;
+example `(j, l)` of the dataset is example `l` of cluster `j`. -/
+def ClusterSampled {k m : ℕ} (C : Measure (Fin m → X × Y)) [SigmaFinite C]
+    (S : Measure (Fin (k * m) → X × Y)) : Prop :=
+  S = (Measure.pi fun _ : Fin k => C).map
+    fun d i => d (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2
+
+/-- The empirical law of a pool of `m` examples. -/
+noncomputable def empirical {m : ℕ} (pool : Fin m → X × Y) : Measure (X × Y) :=
+  (uniformOn (Set.univ : Set (Fin m))).map pool
+
+/-- Bootstrap: IID draws from the empirical law of the pool (resampling with replacement). -/
+def Bootstrap {m : ℕ} (pool : Fin m → X × Y) (S : Measure (Fin n → X × Y)) : Prop :=
+  IID (empirical pool) S
+
+/-- Covariate shift: IID examples whose inputs follow `Q` and whose labels follow the task `κ`. -/
+def CovariateShift (Q : Measure X) (κ : Kernel X Y) (S : Measure (Fin n → X × Y)) : Prop :=
+  IID (dataLaw Q κ) S
+
+/-- Importance sampling: IID draws from a proposal `Q` that dominates `ρ`, so that the learner can
+reweight by `dρ/dQ` (Mathlib `Measure.rnDeriv`). -/
+def ImportanceWeighted (ρ Q : Measure (X × Y)) (S : Measure (Fin n → X × Y)) : Prop :=
+  ρ ≪ Q ∧ Shifted Q S
+
+/-- Selection bias: IID draws from `ρ` reweighted by the probability `sel z` that the example `z`
+is kept (missing data not at random when `sel` depends on the label). -/
+def SelectionBiased (ρ : Measure (X × Y)) (sel : X × Y → ℝ≥0∞)
+    (S : Measure (Fin n → X × Y)) : Prop :=
+  IID ((∫⁻ z, sel z ∂ρ)⁻¹ • ρ.withDensity sel) S
+
+/-- Stratified sampling is independent sampling. -/
+theorem Stratified.independent {r : ℕ} {ρ : Measure (X × Y)} [IsFiniteMeasure ρ]
+    {A : Fin r → Set (X × Y)} {stratum : Fin n → Fin r} {S : Measure (Fin n → X × Y)}
+    (h : Stratified ρ A stratum S) : Independent (fun i => ρ[|A (stratum i)]) S := h
+
+/-- The bootstrap is IID sampling from another law (shifted). -/
+theorem Bootstrap.shifted {m : ℕ} {pool : Fin m → X × Y} {S : Measure (Fin n → X × Y)}
+    (h : Bootstrap pool S) : Shifted (empirical pool) S := h
+
+/-- Covariate shift is IID sampling from another law (shifted). -/
+theorem CovariateShift.shifted {Q : Measure X} {κ : Kernel X Y} {S : Measure (Fin n → X × Y)}
+    (h : CovariateShift Q κ S) : Shifted (dataLaw Q κ) S := h
+
+/-- Importance sampling draws from the proposal (shifted). -/
+theorem ImportanceWeighted.shifted {ρ Q : Measure (X × Y)} {S : Measure (Fin n → X × Y)}
+    (h : ImportanceWeighted ρ Q S) : Shifted Q S := h.2
+
+/-- Selection bias is IID sampling from another law (shifted). -/
+theorem SelectionBiased.shifted {ρ : Measure (X × Y)} {sel : X × Y → ℝ≥0∞}
+    {S : Measure (Fin n → X × Y)} (h : SelectionBiased ρ sel S) :
+    Shifted ((∫⁻ z, sel z ∂ρ)⁻¹ • ρ.withDensity sel) S := h
 
 end OpenTheory.Assumptions.Sampling
