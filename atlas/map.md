@@ -630,6 +630,18 @@ downward limit propagation (`via q`).
 - World axes with no distance card: none.
 - Kinds with no card: none.
 
+### III.4 Certificates
+
+Guarantees about one saved artifact (a trained network, a committed pool), checked after
+the fact: each instantiates a theorem card or a spec claim with numbers the kernel checks,
+under the assumptions it lists ([certificates/](certificates/)).
+
+| Certificate | Instantiates | Claim | Assumes |
+| --- | --- | --- | --- |
+| [`digits-binomial-mlp`](certificates/digits-binomial-mlp.md) | [`binomial-test-set`](theorems/binomial-test-set.md) | the saved network's population zero-one error is at most 303/5000 (6.06%) with probability at least 95% | the 397 held-out rows are an IID sample of the deployment law; the held-out rows are independent of the training of the network |
+| [`digits-pacbayes-mlp`](certificates/digits-pacbayes-mlp.md) | [`catoni-pac-bayes`](theorems/catoni-pac-bayes.md) | the saved network's population zero-one error is at most 799/10000 (7.99%) with probability at least 95% | the 397 held-out rows are an IID sample of the deployment law; the held-out rows are independent of the training of the network and of the prior's centre |
+| [`digits-quantized-mlp`](certificates/digits-quantized-mlp.md) | [`finite-class-deviation`](theorems/finite-class-deviation.md) | the saved network's population zero-one error is at most 27/56 (about 48%) with probability at least 95% | the 1400 training rows are an IID sample of the deployment law |
+
 ## IV. Open questions
 
 The units of open work, as opposed to the cells of II.2 and III.2, which index coverage.
@@ -659,13 +671,13 @@ family, not that the rates agree. Theorems on all settings are left out, as in I
 
 **Cards not proved** (open, sorry or published): `deep-linear-gd-exponential-time` (published), `depth-separation-beyond-three` (open), `finite-class-minimax-lower` (published), `sgd-last-iterate-constant-dimension` (open), `sgd-leap-complexity` (open), `universal-approximation` (published), `vc-piecewise-polynomial-depth` (open).
 
-**Blueprint entries no atlas card reaches** (47): not an atlas node, not named by a
+**Blueprint entries no atlas card reaches** (44): not an atlas node, not named by a
 card's `blueprint` field, sharing no Lean name with a card, and not a dependency of an
 entry that is reached. Each needs a card, a link to an axis or quantity node, or a reason.
 
 - corollary (2): `cor:selective_publication`, `cor:toy_rlct`.
 - definition (3): `def:logic_random_size`, `def:w15-generator-test`, `def:residual`.
-- lemma (25): `lem:logic_random_size`, `lem:lipschitz_gelu`, `lem:layer_lipschitz`, `lem:forward_lipschitz`, `lem:bounded_mean`, `lem:rademacher_bound`, `lem:gaussian_operator_norm`, `lem:representation_contraction`, `lem:mlp_contractive`, `lem:trajectory_generalization`, `lem:attention_logit_stability`, `lem:preconditioned_descent`, `lem:in_context_retrieval`, `lem:transformer_generalization`, `lem:convolutional_generalization`, `lem:quantized_mlp_certificate`, `lem:pacbayes_mlp_certificate`, `lem:binomial_mlp_certificate`, `lem:kronecker_dot`, `lem:rrr_rlct_gain`, `lem:truncation_second_order`, `lem:gaussian_trace`, `lem:truncation_good_event`, `lem:riccati_closed_form`, `lem:riccati_window`.
+- lemma (22): `lem:logic_random_size`, `lem:lipschitz_gelu`, `lem:layer_lipschitz`, `lem:forward_lipschitz`, `lem:bounded_mean`, `lem:rademacher_bound`, `lem:gaussian_operator_norm`, `lem:representation_contraction`, `lem:mlp_contractive`, `lem:trajectory_generalization`, `lem:attention_logit_stability`, `lem:preconditioned_descent`, `lem:in_context_retrieval`, `lem:transformer_generalization`, `lem:convolutional_generalization`, `lem:kronecker_dot`, `lem:rrr_rlct_gain`, `lem:truncation_second_order`, `lem:gaussian_trace`, `lem:truncation_good_event`, `lem:riccati_closed_form`, `lem:riccati_window`.
 - theorem (17): `thm:relu-mlp-pos-hom`, `thm:w11-blr-complete`, `thm:w11-modular-complete`, `thm:w11-modular-sound`, `thm:bridge-modular-addition`, `thm:w15-generator-tail`, `thm:w15-locate-group-law`, `thm:w15-group-law-chain`, `thm:packed_mlp_inference`, `thm:bayes_scale_invariant`, `thm:truncation_risk`, `thm:gd_plateau_end_to_end`, `thm:stopping_rule`, `thm:balanced_plateau`, `thm:normal_crossing_zeta`, `thm:normal_crossing_free_energy`, `thm:exact_agrees`.
 
 ## V. Literature

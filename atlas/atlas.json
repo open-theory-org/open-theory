@@ -21,7 +21,7 @@
   "open_theorems": 4,
   "world_primitives": 95,
   "bridge_known": {"samples": 4, "queries": 7},
-  "unreached_blueprint_entries": 47,
+  "unreached_blueprint_entries": 44,
   "unreached_blueprint_dismissed": 0,
   "gaps": {"total": 73, "addressed": 0, "dismissed": 0, "untriaged": 73}
  },
@@ -585,7 +585,7 @@
   "lem:reuse_attention": {"part": [], "used": ["bridge:bridge-attention-ablation"]},
   "def:reuse_transformer": {"part": ["primitive:transformer"], "used": []},
   "lem:reuse_risk_envelopes": {"part": [], "used": ["bridge:bridge-attention-ablation"]},
-  "lem:reuse_erm_bridge": {"part": [], "used": ["theorem:demo-modular-addition-chain", "theorem:demo-sparse-parity-chain", "theorem:finite-class-deviation", "theorem:trained-ridge-tail"]},
+  "lem:reuse_erm_bridge": {"part": [], "used": ["certificate:digits-quantized-mlp", "theorem:demo-modular-addition-chain", "theorem:demo-sparse-parity-chain", "theorem:finite-class-deviation", "theorem:trained-ridge-tail"]},
   "lem:reuse_finite_class": {"part": ["theorem:finite-class-deviation"], "used": []},
   "lem:reuse_ridge_objective": {"part": [], "used": ["bridge:bridge-attention-ablation", "primitive:additive-noise", "theorem:fixed-design-ridge", "theorem:mlp-global-pl-convergence", "theorem:trained-ridge-tail"]},
   "lem:finite_learning": {"part": [], "used": ["theorem:trained-ridge-tail"]},
@@ -603,8 +603,11 @@
   "lem:local_sharpness_descent": {"part": [], "used": ["theorem:mlp-global-pl-convergence"]},
   "lem:mlp_derived_sharpness": {"part": [], "used": ["theorem:mlp-global-pl-convergence"]},
   "lem:joint_pl_convergence": {"part": ["theorem:mlp-global-pl-convergence"], "used": []},
+  "lem:quantized_mlp_certificate": {"part": ["certificate:digits-quantized-mlp"], "used": []},
   "thm:catoni_pac_bayes": {"part": ["spec:pacbayes-error", "theorem:catoni-pac-bayes"], "used": []},
+  "lem:pacbayes_mlp_certificate": {"part": ["certificate:digits-pacbayes-mlp"], "used": []},
   "thm:binomial_test_set": {"part": ["theorem:binomial-test-set"], "used": []},
+  "lem:binomial_mlp_certificate": {"part": ["certificate:digits-binomial-mlp"], "used": []},
   "thm:occam_binomial": {"part": ["theorem:occam-binomial"], "used": []},
   "thm:pool_rate_sound": {"part": [], "used": ["spec:judged-rate", "spec:pool-rate", "spec:rate-gap", "spec:rate-ratio"]},
   "lem:chernoff_witness": {"part": [], "used": ["spec:judged-rate", "spec:pool-rate", "spec:rate-gap", "spec:rate-ratio"]},
@@ -630,6 +633,11 @@
   "thm:sound_exact": {"part": [], "used": ["spec:heldout-error", "spec:judged-rate", "spec:pool-rate", "spec:robust-region"]},
   "thm:spec_instances": {"part": ["spec:heldout-error", "spec:judged-rate", "spec:pool-rate", "spec:robust-region"], "used": []}
  },
+ "certificates": [
+  {"id": "digits-binomial-mlp", "claim": "the saved network's population zero-one error is at most 303/5000 (6.06%) with probability at least 95%", "artifact": "formal/certificates/CertifiedDigits/BinomialMLPDigits.lean", "assumes": ["the 397 held-out rows are an IID sample of the deployment law", "the held-out rows are independent of the training of the network"], "status": "proved", "theorem": "binomial-test-set"},
+  {"id": "digits-pacbayes-mlp", "claim": "the saved network's population zero-one error is at most 799/10000 (7.99%) with probability at least 95%", "artifact": "formal/certificates/CertifiedDigits/PACBayesMLPDigits.lean", "assumes": ["the 397 held-out rows are an IID sample of the deployment law", "the held-out rows are independent of the training of the network and of the prior's centre"], "status": "proved", "theorem": "catoni-pac-bayes"},
+  {"id": "digits-quantized-mlp", "claim": "the saved network's population zero-one error is at most 27/56 (about 48%) with probability at least 95%", "artifact": "formal/certificates/CertifiedDigits/QuantizedMLPDigits.lean", "assumes": ["the 1400 training rows are an IID sample of the deployment law"], "status": "proved", "theorem": "finite-class-deviation"}
+ ],
  "theorems": [
   {"id": "analytic-rlct", "quantity": "T4", "modality": "upper", "status": "proved", "region": ["iid", "bayes-posterior"], "region_lean": "informal"},
   {"id": "binomial-test-set", "quantity": "T4", "modality": "upper", "status": "proved", "region": ["iid"], "region_lean": "statement"},
@@ -3989,9 +3997,6 @@
    {"label": "lem:in_context_retrieval", "kind": "lemma", "title": "In-context associative retrieval dynamics and step complexity", "proved": true, "lean": ["OpenTheory.InContextRetrieval.logitMargin_after_step", "OpenTheory.InContextRetrieval.logitMargin_trajectory_ge", "OpenTheory.InContextRetrieval.bilinearScore_step_eq", "OpenTheory.InContextRetrieval.queryStep_score_separation", "OpenTheory.InContextRetrieval.bilinearQueryStep_margin_growth", "OpenTheory.InContextRetrieval.icl_attention_weight_convergence_real_sub", "OpenTheory.InContextRetrieval.icl_retrieval_error_exponential_decay", "OpenTheory.InContextRetrieval.icl_step_complexity_certificate", "OpenTheory.InContextRetrieval.icl_population_risk_bound"], "spec_claims": []},
    {"label": "lem:transformer_generalization", "kind": "lemma", "title": "Multilayer Transformer generalization, in-context excess risk, and safety intervention control", "proved": true, "lean": ["OpenTheory.TransformerGeneralization.transformerPerturbationEnvelope_smul", "OpenTheory.TransformerGeneralization.transformer_stack_param_perturbation_le", "OpenTheory.TransformerGeneralization.transformer_depth_scaled_lip_bound", "OpenTheory.TransformerGeneralization.transformerParamLoss_lipschitz", "OpenTheory.TransformerGeneralization.transformerBall_loss_cover", "OpenTheory.TransformerGeneralization.transformer_uniform_deviation_tail", "OpenTheory.TransformerGeneralization.transformer_approx_erm_excess_risk_tail", "OpenTheory.TransformerGeneralization.icl_end_to_end_excess_risk_bound", "OpenTheory.TransformerGeneralization.icl_total_risk_monotone_in_steps", "OpenTheory.TransformerGeneralization.icl_end_to_end_target_accuracy", "OpenTheory.TransformerGeneralization.safety_intervention_tradeoff_bound", "OpenTheory.TransformerGeneralization.orthogonal_circuit_ablation_zero_unsafe_and_risk_bound"], "spec_claims": []},
    {"label": "lem:convolutional_generalization", "kind": "lemma", "title": "Convolutional translation equivariance, receptive-field locality, and a comparison of CNN vs.\\ MLP covering upper bounds", "proved": true, "lean": ["OpenTheory.ConvolutionalGeneralization.cyclicPatch_shift", "OpenTheory.ConvolutionalGeneralization.convPreactivation_shift_equivariant", "OpenTheory.ConvolutionalGeneralization.convFeatureMap_shift_equivariant", "OpenTheory.ConvolutionalGeneralization.convForward_shift_invariant", "OpenTheory.ConvolutionalGeneralization.patchEnergy_le_inputEnergy", "OpenTheory.ConvolutionalGeneralization.conv_param_diff_le", "OpenTheory.ConvolutionalGeneralization.convParamLoss_lipschitz", "OpenTheory.ConvolutionalGeneralization.convBall_loss_cover", "OpenTheory.ConvolutionalGeneralization.conv_uniform_deviation_tail", "OpenTheory.ConvolutionalGeneralization.conv_approx_erm_excess_risk_tail", "OpenTheory.ConvolutionalGeneralization.cnn_lip_le_mlp_lip", "OpenTheory.ConvolutionalGeneralization.cnn_lip_lt_mlp_lip", "OpenTheory.ConvolutionalGeneralization.cnn_covering_strictly_smaller_than_mlp", "OpenTheory.ConvolutionalGeneralization.cnn_vs_mlp_sample_complexity_ratio"], "spec_claims": []},
-   {"label": "lem:quantized_mlp_certificate", "kind": "lemma", "title": "Finite-code generalization for a trained quantized MLP", "proved": true, "lean": ["OpenTheory.QuantizedMLP.uniform_code_tail", "OpenTheory.QuantizedMLP.selected_code_tail", "OpenTheory.QuantizedMLP.mlp_tail", "OpenTheory.QuantizedMLP.numerical_tail_le", "OpenTheory.QuantizedMLP.digits_certificate", "OpenTheory.QuantizedMLP.empiricalRisk_eq_errorCount", "OpenTheory.QuantizedMLPDigits.training_errors", "OpenTheory.QuantizedMLPDigits.empirical_error"], "spec_claims": []},
-   {"label": "lem:pacbayes_mlp_certificate", "kind": "lemma", "title": "PAC-Bayes certificate for a trained MLP with a learned prior", "proved": true, "lean": ["OpenTheory.QuantizedMLP.mlp_pacBayes", "OpenTheory.QuantizedMLP.kl_dirac_centre_le", "OpenTheory.QuantizedMLP.dirac_certificate", "OpenTheory.QuantizedMLP.errorCount_codeOfList", "OpenTheory.PACBayesMLPDigits.heldout_errors", "OpenTheory.PACBayesMLPDigits.heldout_empirical_error", "OpenTheory.PACBayesMLPDigits.heldout_pacBayes", "OpenTheory.PACBayesMLPDigits.heldout_certificate", "OpenTheory.PACBayesMLPDigits.heldoutSample_fails_iff"], "spec_claims": []},
-   {"label": "lem:binomial_mlp_certificate", "kind": "lemma", "title": "Exact binomial certificate for the trained MLP", "proved": true, "lean": ["OpenTheory.BinomialMLPDigits.tailNumerator_le", "OpenTheory.BinomialMLPDigits.binomCdf_le", "OpenTheory.BinomialMLPDigits.heldout_numErrors", "OpenTheory.BinomialMLPDigits.heldout_testSet_certificate", "OpenTheory.BinomialMLPDigits.heldoutSample_fails_iff", "OpenTheory.BinomialMLPDigits.heldout_clopperPearson", "OpenTheory.BinomialMLPDigits.heldoutSample_fails_of_risk_gt"], "spec_claims": []},
    {"label": "lem:kronecker_dot", "kind": "lemma", "title": "Exact dot products by Kronecker substitution", "proved": true, "lean": ["OpenTheory.Kronecker.ofDigits_conv", "OpenTheory.Kronecker.getD_conv", "OpenTheory.Kronecker.getD_conv_le", "OpenTheory.Kronecker.ofDigits_div_pow_mod", "OpenTheory.Kronecker.kronecker_dot", "OpenTheory.Kronecker.pack_slots", "OpenTheory.Kronecker.slot_lt_of_land_eq_zero", "OpenTheory.Kronecker.slots_lt_of_land_eq_zero"], "spec_claims": []},
    {"label": "thm:packed_mlp_inference", "kind": "theorem", "title": "Packed inference equals the reference decoder", "proved": true, "lean": ["OpenTheory.QuantizedMLP.dot_packed", "OpenTheory.QuantizedMLP.scoresPacked_eq", "OpenTheory.QuantizedMLP.errorCount_packed"], "spec_claims": []},
    {"label": "cor:selective_publication", "kind": "corollary", "title": "Selective publication", "proved": true, "lean": ["OpenTheory.DesignSampling.selective_sound"], "spec_claims": []},

@@ -74,6 +74,8 @@ EXCLUSIONS = TOOLS / "exclusions.toml"
 MAP = ATLAS / "map.md"
 JSON_OUT = ATLAS / "atlas.json"
 CHAPTERS = ATLAS / "chapters.toml"
+CERTIFICATES = ATLAS / "certificates"
+CERTIFICATE_STATUS = {"proved", "sorry"}
 LITERATURE = ATLAS / "literature"
 NEEDS = LITERATURE / "needs.toml"
 GAPS = ATLAS / "gaps.toml"
@@ -135,6 +137,8 @@ FIELDS = {
                   "references"}, set()),
     "theorem": ({"id", "quantity", "modality", "status", "region", "region_lean", "lean",
                  "references"}, {"blueprint", "anchors"}),
+    "certificate": ({"id", "claim", "artifact", "assumes", "status", "lean", "references"},
+                    {"theorem", "spec", "blueprint", "anchors", "evidence"}),
     "bridge": ({"id", "kind", "axis", "status", "lean", "references"},
                {"primitives", "access", "check", "query", "population", "constant", "hypotheses",
                 "blueprint", "against", "downward", "anchors"}),
@@ -505,6 +509,29 @@ def main() -> int:
             errors.append(f"{where}: check {card['check']} not declared in formal/core")
         if card.get("blueprint") and card["blueprint"] not in labels:
             print(f"[WARN] {where}: blueprint label {card['blueprint']} not in content.tex yet")
+        check_common(where, card, card["lean"])
+
+    specs = {c["id"] for c, _, _ in (read_card(q) for q in sorted((ROOT / "specs" / "claims").glob("*.md"))) if c}
+    for cid, (path, card, _, _) in certificate_cards().items():
+        where = str(path.relative_to(ROOT))
+        if not check_fields("certificate", where, card, errors):
+            continue
+        if card["id"] != cid:
+            errors.append(f"{where}: id {card['id']} differs from the file name")
+        if "theorem" not in card and "spec" not in card:
+            errors.append(f"{where}: a certificate names the theorem card or spec claim it instantiates")
+        if "theorem" in card and card["theorem"] not in thms:
+            errors.append(f"{where}: theorem {card['theorem']} is not a theorem card")
+        if "spec" in card and card["spec"] not in specs:
+            errors.append(f"{where}: spec {card['spec']} is not a claim of specs/claims")
+        if card["status"] not in CERTIFICATE_STATUS:
+            errors.append(f"{where}: status {card['status']} not in {sorted(CERTIFICATE_STATUS)}")
+        if not card["lean"]:
+            errors.append(f"{where}: a certificate names the Lean declarations that check it")
+        if not (ROOT / card["artifact"]).exists():
+            errors.append(f"{where}: artifact {card['artifact']} does not exist")
+        if card.get("blueprint") and card["blueprint"] not in labels:
+            errors.append(f"{where}: blueprint label {card['blueprint']} not in content.tex")
         check_common(where, card, card["lean"])
 
     if errors:
@@ -993,6 +1020,12 @@ def card_lean_names(card: dict) -> set[str]:
     return names
 
 
+def certificate_cards() -> dict[str, tuple[Path, dict, str, str]]:
+    """atlas/certificates/<id>.md: a guarantee about one saved artifact (a trained network, a
+    committed pool), checked after the fact, instantiating a theorem card or a spec claim."""
+    return cards(CERTIFICATES) if CERTIFICATES.exists() else {}
+
+
 def blueprint_reach(content, prims, insts, thms, bridge, gen) -> dict[str, dict[str, list[str]]]:
     """Which atlas nodes reach each blueprint entry (atlas.json `reach`).
 
@@ -1000,7 +1033,7 @@ def blueprint_reach(content, prims, insts, thms, bridge, gen) -> dict[str, dict[
     Lean names (lean, facts, implies[].lean, check) share a name with its \\lean, or the entry is
     itself an atlas node. `used` (listed only when `part` is empty): the reachers whose part
     entries reach it through statement-level \\uses. A reacher is `<kind>:<id>` for a card
-    (primitive, instance, theorem, bridge, spec: a claim of specs/claims, whose lean and sound
+    (primitive, instance, theorem, bridge, certificate, spec: a claim of specs/claims, whose lean and sound
     names count) and the blueprint label for a generated node that is not a card. Generated
     primitive cards do not seed: their family node does."""
     entries = blueprint_entries(content)
@@ -1011,7 +1044,7 @@ def blueprint_reach(content, prims, insts, thms, bridge, gen) -> dict[str, dict[
             by_name.setdefault(n, set()).add(e["label"])
     part: dict[str, set[str]] = {}
     for kind, group in (("primitive", prims), ("instance", insts), ("theorem", thms),
-                        ("bridge", bridge)):
+                        ("bridge", bridge), ("certificate", certificate_cards())):
         for cid, (_, card, _, _) in group.items():
             if cid in gen:
                 continue
@@ -1378,6 +1411,10 @@ def atlas_data(prims, insts, thms, implies, gen, bridge, content, chapters) -> d
         },
         "chapters": chapters,
         "reach": blueprint_reach(content, prims, insts, thms, bridge, gen),
+        "certificates": [{"id": cid, "claim": c["claim"], "artifact": c["artifact"],
+                          "assumes": c["assumes"], "status": c["status"],
+                          **{k: c[k] for k in ("theorem", "spec") if k in c}}
+                         for cid, (_, c, _, _) in sorted(certificate_cards().items())],
         "theorems": theorems,
         "all_settings": [t["id"] for t in theorems if not t["region"]],
         "cells": cells,
@@ -1560,6 +1597,7 @@ def render_map(prims, insts, thms, implies, gen, coverage, bridge, data) -> str:
     out += render_assumptions(by_axis, gen_axis, gen, insts, implies, coverage, link)
     out += render_theorems(prims, insts, thms, implies, gen, by_axis, cells, link)
     out += render_bridge(bridge, by_axis, brows, link)
+    out += render_certificates(thms, link)
     out += render_questions(data, insts, thms, link)
     out += render_literature(data.get("literature", {}), thms, link)
     out.append("")
@@ -1801,6 +1839,22 @@ def render_theorems(prims, insts, thms, implies, gen, by_axis, cells, link) -> l
         f"({len(untouched)} of {len(hand_ids)}): "
         + (", ".join(f"`{u}`" for u in untouched) or "none") + ".",
     ]
+    return out
+
+
+def render_certificates(thms, link) -> list[str]:
+    """Part III.4: guarantees about one saved artifact, each instantiating a theorem or a claim."""
+    certs = certificate_cards()
+    if not certs:
+        return []
+    out = ["", "### III.4 Certificates", "",
+           "Guarantees about one saved artifact (a trained network, a committed pool), checked after",
+           "the fact: each instantiates a theorem card or a spec claim with numbers the kernel checks,",
+           "under the assumptions it lists ([certificates/](certificates/)).", "",
+           "| Certificate | Instantiates | Claim | Assumes |", "| --- | --- | --- | --- |"]
+    for cid, (path, c, _, _) in sorted(certs.items()):
+        inst = link(c["theorem"], thms[c["theorem"]][0]) if c.get("theorem") in thms else f"`{c.get('spec', '')}` (spec)"
+        out.append(f"| {link(cid, path)} | {inst} | {c['claim']} | {'; '.join(c['assumes'])} |")
     return out
 
 
