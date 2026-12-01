@@ -18,7 +18,10 @@ everything the repository credits. CI: [`.github/workflows/comparator.yml`](../.
 
 A claim is a Lean theorem behind a blueprint node whose proof carries `\leanok` (read as the
 exporter reads it), or behind a `verified` catalog entry; claims of the base and of the change are
-both judged, and whether a name is a theorem is decided by the base. On a push to `main` the judge
+both judged, and whether a name is a theorem is decided by the base. A generated atlas node (every
+`\lean{…}` name under `OpenTheory.Assumptions.Generated.`) is not a claim: it is the generator's
+output, a pure function of Mathlib and the generator, built and axiom-audited by the Lean job. A
+Mathlib bump may rename or drop it, and it may not carry a `% proved-by:` line. On a push to `main` the judge
 runs with `--paranoid`: every checker bundled with Lean must accept too. Branch protection requires
 the one check `Comparator gate`, which fails unless every job succeeded.
 

@@ -112,6 +112,38 @@ class ClaimsTests(unittest.TestCase):
         self.assertRefused(self.claims(tex=TEX.replace("\\lean{OpenTheory.open_target}", "\\lean{OpenTheory.done}")),
                            "changed its Lean names")
 
+    GEN_DEF = (r"\begin{definition}[G]\label{atlas:task:gen:%s}\lean{OpenTheory.Assumptions.Generated.Task.%s}\leanok"
+               "\nGenerated.\n" r"\end{definition}" "\n")
+    GEN_LEMMA = (r"\begin{lemma}[G]\label{atlas:implies:task:gen:%s}\lean{OpenTheory.Assumptions.Generated.Task.%s}\leanok"
+                 "\n%sInclusions.\n" r"\end{lemma}" "\n" r"\begin{proof}\leanok" "\nIn Lean.\n" r"\end{proof}" "\n")
+
+    def test_regenerated_atlas_nodes_are_not_judged(self):
+        # A Mathlib bump or a generator change renames and drops generated primitives and inclusions,
+        # whose names need not be declared on the base: the generator's output is not claimed.
+        self.base = repo(self.tmp / "gbase", tex=TEX + self.GEN_DEF % ("a", "A") + self.GEN_DEF % ("b", "B")
+                         + self.GEN_LEMMA % ("a", "A.c", ""))
+        res = self.claims(tex=TEX + self.GEN_DEF % ("a", "A2") + self.GEN_LEMMA % ("a", "A2.c2", "")
+                          + self.GEN_LEMMA % ("d", "D.e", ""))
+        self.assertEqual(res.returncode, 0, res.stdout)
+        self.assertEqual(self.names(), ["OpenTheory.done"])
+
+    def test_generated_node_credits_no_one(self):
+        res = self.claims(tex=TEX + self.GEN_LEMMA % ("a", "A.c", '% proved-by: {"author": "Eve"}\n'))
+        self.assertRefused(res, "it is not judged, so it credits no one")
+
+    def test_generated_node_rebound_to_a_proof_is_locked(self):
+        self.base = repo(self.tmp / "gbase", tex=TEX + self.GEN_LEMMA % ("a", "A.c", ""))
+        tex = TEX + (self.GEN_LEMMA % ("a", "A.c", "")).replace("OpenTheory.Assumptions.Generated.Task.A.c", "OpenTheory.done")
+        self.assertRefused(self.claims(tex=tex), "changed its Lean names")
+
+    def test_generated_names_do_not_unlock_a_definition(self):
+        tex = TEX.replace("\\lean{OpenTheory.Spec}", "\\lean{OpenTheory.Assumptions.Generated.Task.A}")
+        self.assertRefused(self.claims(tex=tex), "changed its Lean names")
+
+    def test_generated_names_do_not_unlock_a_theorem(self):
+        tex = TEX.replace("\\lean{OpenTheory.open_target}", "\\lean{OpenTheory.Assumptions.Generated.Task.A}")
+        self.assertRefused(self.claims(tex=tex), "changed its Lean names")
+
     def test_relabelling_kind(self):
         tex = TEX.replace("\\begin{theorem}[Open]", "\\begin{definition}[Open]", 1)
         tex = tex.replace("Open.\n\\end{theorem}", "Open.\n\\end{definition}", 1)

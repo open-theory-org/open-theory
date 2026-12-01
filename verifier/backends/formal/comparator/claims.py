@@ -9,12 +9,16 @@ or runs their code.
 A claim is a Lean name behind a proved blueprint node (a non-definition whose proof contains
 `\\leanok`, read exactly as blueprint/export_blueprint.py reads it, so anything the exporter credits
 is judged) or behind a `verified` catalog entry (`lean.correctness` of a method, `lean.instances` of
-a guarantee). Claims of the base and of the head are both judged. Whether a claimed name is a
+a guarantee). Claims of the base and of the head are both judged. A generated atlas node (every
+`\\lean{...}` name under `OpenTheory.Assumptions.Generated.`) is the generator's output, a pure
+function of Mathlib and the generator, not a credited proof: it is not claimed (the Lean job builds
+it and audits its axioms), and on both sides it may change its names or disappear. Whether a claimed name is a
 theorem is decided by the base's sources, never by the pull request.
 
 Fails (exit 1), before any Lean runs, when:
 - a blueprint node of the base is removed, changes kind or `\\lean{...}` names, stops being proved,
-  or has its `% proved-by:` line changed; a node has `% proved-by:` without being proved;
+  or has its `% proved-by:` line changed (unless it is a generated atlas node on both sides); a
+  node has `% proved-by:` without being proved; a generated node has `% proved-by:` at all;
 - a label is used twice, `\\proves` is used, or a theorem-like environment cannot be parsed;
 - `blueprint/blueprint.json` of the head does not match its `content.tex`;
 - a catalog manifest of the base is removed or changes its level or its `[lean]` table;
@@ -45,6 +49,7 @@ ROOT_MODULE = "ComparatorRoot"
 CONTENT = "blueprint/src/content.tex"
 BLUEPRINT_JSON = "blueprint/blueprint.json"
 THEOREM_KINDS = {"theorem", "lemma"}
+GENERATED = "OpenTheory.Assumptions.Generated."  # formal/core/Assumptions/Generated/, as in the statement lock
 
 # Source directories of the Lean libraries in lakefile.lean, longest first: a file's module name
 # is its path below the first one that contains it.
@@ -150,9 +155,16 @@ def check_exported(head: Path, nodes: dict[str, dict], errors: list[str]) -> Non
             errors.append(f"{BLUEPRINT_JSON}: node {label} is verified but its proof is not \\leanok")
 
 
+def generated(node: dict) -> bool:
+    """A generated atlas node: every Lean name it names lies in formal/core/Assumptions/Generated/."""
+    return bool(node["lean"]) and all(n.startswith(GENERATED) for n in node["lean"])
+
+
 def lock(base: dict, head: dict, base_cat: dict, head_cat: dict, errors: list[str]) -> None:
     for label, old in sorted(base.items()):
         new = head.get(label)
+        if generated(old) and (new is None or generated(new)):
+            continue  # regenerated: a Mathlib bump or a generator change renames and drops these
         if new is None:
             errors.append(f"blueprint node {label} was removed or relabelled")
             continue
@@ -165,6 +177,8 @@ def lock(base: dict, head: dict, base_cat: dict, head_cat: dict, errors: list[st
         if old["proved_by"] and new["proved_by"] != old["proved_by"]:
             errors.append(f"blueprint node {label}: its proved-by line changed")
     for label, node in sorted(head.items()):
+        if node["proved_by"] and generated(node):
+            errors.append(f"blueprint node {label} is generated: it is not judged, so it credits no one")
         if node["proved_by"] and not node["proved"]:
             errors.append(f"blueprint node {label} has a proved-by line but its proof is not \\leanok")
     for where, old in sorted(base_cat.items()):
@@ -191,7 +205,7 @@ def main() -> int:
     claimed: dict[str, list[str]] = {}  # where → names, for the "names a theorem" rule
     for side in (base, head):
         for label, node in side.items():
-            if node["proved"]:
+            if node["proved"] and not generated(node):
                 claimed.setdefault(f"blueprint node {label}", []).extend(node["lean"])
     for side in (base_cat, head_cat):
         for where, entry in side.items():
