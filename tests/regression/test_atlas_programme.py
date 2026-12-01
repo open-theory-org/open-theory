@@ -26,6 +26,7 @@ class ProgrammeTest(unittest.TestCase):
             ],
             "source": [{"id": "paper", "title": "A paper", "url": "https://example.org/paper",
                         "scope": "Theorem 1"}],
+            "literature_gap": [],
         }
         self.assumptions = {"assumption": [
             {"id": "bounded", "facet": "task", "description": "The label law is bounded"},
@@ -50,7 +51,7 @@ class ProgrammeTest(unittest.TestCase):
             ],
         }
         self.literature = {"sources": [{"id": "notes", "fits": 1, "outside": 0, "misfits": {}}],
-                           "entries": [{"id": "thm-1", "source": "notes"}], "needs": []}
+                           "entries": [{"id": "thm-1", "source": "notes", "outcome": "fits"}]}
         self.existing_card = {
             "quantity": "T3", "modality": "upper", "status": "proved", "region_lean": "informal",
             "region": ["fixed"], "lean": ["Example.rate"],
@@ -101,6 +102,11 @@ class ProgrammeTest(unittest.TestCase):
     def test_missing_reference_is_rejected(self):
         self.scope["profile"][0]["assumptions"] = ["unknown"]
         with self.assertRaisesRegex(ValueError, "assumptions requires distinct known ids"):
+            self.compile()
+
+    def test_each_literature_misfit_category_gets_a_disposition(self):
+        self.literature["entries"][0].update(outcome="misfit", need="relative-claim")
+        with self.assertRaisesRegex(ValueError, "misfit categories require one disposition each"):
             self.compile()
 
 

@@ -8,7 +8,7 @@ Coverage is exhaustive for the declared profile × claim-form product and record
 
 [Assumption map](assumptions.md)
 
-73 compatible slots out of 253 pairs. 75 targets: 1 conjecture, 9 lean-proved, 4 published, 1 sourced-open, 60 target.
+74 compatible slots out of 264 pairs. 76 targets: 1 conjecture, 9 lean-proved, 5 published, 1 sourced-open, 60 target.
 
 A profile gives the background ingredients. The statement and its listed conditions give the
 actual quantifiers and hypotheses. An atlas alias retains its original statement and region.
@@ -40,6 +40,7 @@ Applicability describes the statement forms selected for the profile. It implies
 - **internal-intervention** (Interventions and comparisons, comparison; an original network and an edited network; prediction change caused by a local edit). Relate a local intervention to the change in a shared output on the same inputs.
 - **calibration** (Model behavior and generalization, upper; fixed confidence predictor and validation law; conditional accuracy minus mean confidence). Quantify confidence calibration at the declared resolution, with explicit validation dependence.
 - **dataset-stability** (Training stability, upper; paired training trajectories on neighboring data; parameter or prediction sensitivity to one training example). Control the influence of one changed example using coupled runs.
+- **sample-scaling** (Statistical scaling, scaling; sample-indexed class of predictors; uniform population-to-empirical gap as sample size varies). State how a bound or limit varies with sample size, including whether model complexity grows.
 
 ## Targets by profile
 
@@ -107,7 +108,7 @@ Additional conditions: [`matched-comparison`](assumptions.md#matched-comparison)
 
 For whitened matrix regression with target rank r<min(din,dout), fixed nonzero signal singular values and noise matrix n⁻¹ᐟ²Z with independent standard Gaussian entries, compare the rank-r plateau estimator and the full-rank interpolation estimator on the same observations. Show that n times their expected Frobenius errors tends to r(din+dout−r) and din·dout, respectively, in the limit of n→∞ with dimensions fixed.
 
-Outside this profile (missing capabilities): `recover-law` (observational); `separation` (separation); `feature-learning` (features); `risk-lower` (hardness); `heldout-law` (holdout); `robustness` (perturbations); `width-limit` (width-limit); `compute-frontier` (compute); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability).
+Outside this profile (missing capabilities): `recover-law` (observational); `separation` (separation); `feature-learning` (features); `risk-lower` (hardness); `heldout-law` (holdout); `robustness` (perturbations); `width-limit` (width-limit); `compute-frontier` (compute); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability); `sample-scaling` (sample-scale).
 
 ### Finite-width nonlinear MLPs
 
@@ -233,6 +234,12 @@ Additional conditions: [`neighbor-dataset-coupling`](assumptions.md#neighbor-dat
 
 For two runs of single-example SGD on datasets differing at one of n positions, share initialization and independent uniform per-step indices. If every loss gradient is L-Lipschitz and bounded in norm by G on the relevant trajectories and segments, then E‖θ_T−θ′_T‖≤(2G/n)Σₜ< T ηₜ∏ₛ>ₜ, s<T(1+Lηₛ) for nonnegative deterministic step sizes. The expectation is over the shared sampled indices and initialization.
 
+#### mlp-growing-class-uniform-gap
+
+`sample-scaling` · **target**
+
+For each n≥2, let H_n be a deterministic finite nonempty class of bounded-loss MLPs, with losses in [0,1], and use the first n observations of one IID stream. Almost surely for all sufficiently large n, the uniform absolute generalization gap over H_n is at most sqrt((log(2|H_n|)+2log n)/(2n)). Consequently the gap tends to zero when log|H_n|=o(n).
+
 Outside this profile (missing capabilities): `recover-law` (observational); `endpoint` (endpoint); `feature-learning` (features); `risk-limit` (risk-limit); `width-limit` (width-limit); `compute-frontier` (compute); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `initialization-scale` (init-scale); `internal-intervention` (intervention).
 
 ### Convolutional and residual networks
@@ -291,7 +298,7 @@ Additional conditions: [`neighbor-dataset-coupling`](assumptions.md#neighbor-dat
 
 For two full-batch GD runs fitting the same shared-weight convolutional graph from a common initialization on datasets of size n differing at one point, suppose all per-example losses are G-gradient-bounded and L-smooth on all iterate segments. At constant step η≥0, the parameter separation after T steps is at most (2Gη/n)Σₖ₌₀^{T−1}(1+ηL)^k. Converting this to function stability additionally requires a weight-to-output Lipschitz bound.
 
-Outside this profile (missing capabilities): `recover-law` (observational); `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `comparison` (comparison); `width-limit` (width-limit); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `internal-intervention` (intervention); `calibration` (calibration).
+Outside this profile (missing capabilities): `recover-law` (observational); `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `comparison` (comparison); `width-limit` (width-limit); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `internal-intervention` (intervention); `calibration` (calibration); `sample-scaling` (sample-scale).
 
 ### Autoregressive attention and sequence models
 
@@ -339,11 +346,11 @@ For any finite-vocabulary joint law and fixed prediction position, the differenc
 
 #### language-model-compute-allocation
 
-`compute-frontier` · **target**
+`compute-frontier` · **published**
 
-Assume the loss model L(N,D)=L∞+aN⁻ᵅ+bD⁻ᵝ for positive a,b,α,β and continuous N,D>0, and compute cND≤C. Show the optimum uses cND=C and satisfies αaN⁻ᵅ=βbD⁻ᵝ. Consequently N scales as C^(β/(α+β)) and D as C^(α/(α+β)). The asserted optimization is conditional on the fitted law.
+Assume the loss model L(N,D)=L∞+aN⁻ᵅ+bD⁻ᵝ with positive a,b,α,β and continuous N,D>0. Under cND≤C for positive c,C, the optimum uses cND=C and satisfies αaN⁻ᵅ=βbD⁻ᵝ. Consequently N scales as C^(β/(α+β)) and D as C^(α/(α+β)). The optimization result is conditional on the fitted loss model.
 
-Source (background). [Hoffmann et al., An Empirical Analysis of Compute-Optimal Large Language Model Training](https://proceedings.neurips.cc/paper_files/paper/2022/hash/c1e2faff6f588870935f114ebe04a3e5-Abstract-Conference.html), Sections 2–3, empirical motivating comparison.
+Source (proof). [Hoffmann et al., An Empirical Analysis of Compute-Optimal Large Language Model Training](https://proceedings.neurips.cc/paper_files/paper/2022/hash/c1e2faff6f588870935f114ebe04a3e5-Abstract-Conference.html), Section 3.3, equations (2) and (4), with a continuous positive compute budget.
 
 #### autoregressive-rollout-tv
 
@@ -375,7 +382,7 @@ Additional conditions: [`heldout-calibration`](assumptions.md#heldout-calibratio
 
 For a fixed decoder choose one prediction position from each of n independent held-out sequences using independent prespecified position draws. In any fixed confidence bin with conditional probability p>0, the empirical mean of correctness minus confidence converges in probability to the bin's population calibration gap as n→∞. The randomness is over complete sequences and position draws.
 
-Outside this profile (missing capabilities): `recover-law` (observational); `endpoint` (endpoint); `feature-learning` (features); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `width-limit` (width-limit); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `initialization-scale` (init-scale); `dataset-stability` (dataset-stability).
+Outside this profile (missing capabilities): `recover-law` (observational); `endpoint` (endpoint); `feature-learning` (features); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `width-limit` (width-limit); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `initialization-scale` (init-scale); `dataset-stability` (dataset-stability); `sample-scaling` (sample-scale).
 
 ### Recurrent and state-space sequence models
 
@@ -417,7 +424,7 @@ For a dense linear recurrence with d-dimensional state, p-dimensional inputs and
 
 For every pair of state trajectories in a ρ-contractive recurrence, if their last K inputs coincide and their states before that suffix are at metric distance at most D, their final readouts differ by at most LDρ^K for any L-Lipschitz readout. State the bound at every horizon H≥K.
 
-Outside this profile (missing capabilities): `recover-law` (observational); `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `comparison` (comparison); `width-limit` (width-limit); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability).
+Outside this profile (missing capabilities): `recover-law` (observational); `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `comparison` (comparison); `width-limit` (width-limit); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability); `sample-scaling` (sample-scale).
 
 ### Width limits and feature learning
 
@@ -469,7 +476,7 @@ Source (background). [Yang and Hu, Feature Learning in Infinite-Width Neural Net
 
 For a two-layer network at a fixed input x, assume readout weights aⱼ are independent centered variables of common variance σ², independent of hidden features hⱼ(x) identically distributed with finite second moment q(x). The variance of m⁻ᵅΣⱼaⱼhⱼ(x) is σ²q(x)m^(1−2α) for every m≥1 and real α.
 
-Outside this profile (missing capabilities): `recover-law` (observational); `approximation` (expressivity); `separation` (separation); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `robustness` (perturbations); `compute-frontier` (compute); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability).
+Outside this profile (missing capabilities): `recover-law` (observational); `approximation` (expressivity); `separation` (separation); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `robustness` (perturbations); `compute-frontier` (compute); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability); `sample-scaling` (sample-scale).
 
 ### Latent-variable generative models
 
@@ -505,9 +512,9 @@ Take two latent models with the same observation law but latent target matrices 
 
 For an observation x with finite log marginal and an approximate posterior q absolutely continuous with respect to the model posterior, under integrability permitting the decomposition, log pθ(x) equals the evidence lower bound plus KL(q(·|x) || pθ(·|x)). A zero posterior KL gives equality with the lower bound.
 
-Source (proof). [Kingma and Welling, Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114v11), Section 2.1, equations (1) and (2).
+Source (proof). [Kingma and Welling, Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114v11), Section 2.2, equations (1) and (2).
 
-Outside this profile (missing capabilities): `approximation` (expressivity); `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk-limit` (risk-limit); `heldout-law` (holdout); `robustness` (perturbations); `comparison` (comparison); `width-limit` (width-limit); `compute-frontier` (compute); `horizon` (horizon); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability).
+Outside this profile (missing capabilities): `approximation` (expressivity); `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk-limit` (risk-limit); `heldout-law` (holdout); `robustness` (perturbations); `comparison` (comparison); `width-limit` (width-limit); `compute-frontier` (compute); `horizon` (horizon); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability); `sample-scaling` (sample-scale).
 
 ### Neural score and diffusion models
 
@@ -539,7 +546,7 @@ For a K-step reverse chain, suppose its starting law differs from the ideal star
 
 Source (background). [Ho, Jain and Abbeel, Denoising Diffusion Probabilistic Models](https://proceedings.neurips.cc/paper_files/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html), Section 2, forward and reverse chains.
 
-Outside this profile (missing capabilities): `approximation` (expressivity); `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk` (population-risk); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `robustness` (perturbations); `comparison` (comparison); `width-limit` (width-limit); `horizon` (horizon); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability).
+Outside this profile (missing capabilities): `approximation` (expressivity); `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk` (population-risk); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `robustness` (perturbations); `comparison` (comparison); `width-limit` (width-limit); `horizon` (horizon); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability); `sample-scaling` (sample-scale).
 
 ### Neural policies with interactive feedback
 
@@ -565,7 +572,7 @@ For a fixed neural policy and deterministic episode length H≥1, with independe
 
 Consider a finite-action contextual bandit with a frozen neural feature map φ, ‖φ(x,a)‖₂≤1, and conditional mean reward θ*·φ(x,a) for ‖θ*‖₂≤S, with conditionally R-sub-Gaussian reward noise. With ridge λ≥1 and the usual ellipsoidal confidence radius β_T=√λ S+R sqrt(2 log(1/δ)+d log(1+T/(λd))), the policy that maximizes its upper confidence prediction has T-round cumulative pseudo-regret at most 2β_T sqrt(2Td log(1+T/(λd))) with probability at least 1−δ. Compare with the best action per observed context.
 
-Outside this profile (missing capabilities): `recover-law` (observational); `approximation` (expressivity); `separation` (separation); `training-rate` (descent); `endpoint` (endpoint); `feature-learning` (features); `risk` (population-risk); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `robustness` (perturbations); `width-limit` (width-limit); `horizon` (horizon); `generation` (distribution); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability).
+Outside this profile (missing capabilities): `recover-law` (observational); `approximation` (expressivity); `separation` (separation); `training-rate` (descent); `endpoint` (endpoint); `feature-learning` (features); `risk` (population-risk); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `robustness` (perturbations); `width-limit` (width-limit); `horizon` (horizon); `generation` (distribution); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability); `sample-scaling` (sample-scale).
 
 ### Structured synthetic learning problems
 
@@ -637,7 +644,7 @@ held-out certificate needs no structural assumption on the task.
 
 For f:{0,1}^d→{0,1} at distance at least ε in uniform disagreement from every parity, sample x,y independently uniformly and query f at x,y,x⊕y. Show the XOR consistency check rejects with probability at least ε, and accepts surely if f is a parity. Repeating the independent triplets q times amplifies acceptance of a far function to at most (1−ε)^q.
 
-Outside this profile (missing capabilities): `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk-limit` (risk-limit); `robustness` (perturbations); `comparison` (comparison); `width-limit` (width-limit); `compute-frontier` (compute); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability).
+Outside this profile (missing capabilities): `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk-limit` (risk-limit); `robustness` (perturbations); `comparison` (comparison); `width-limit` (width-limit); `compute-frontier` (compute); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability); `sample-scaling` (sample-scale).
 
 ### Pretrained neural networks and low-rank adaptation
 
@@ -675,7 +682,7 @@ For any differentiable loss of W=W₀+UV, compare full-batch GD at (U,V)=(0,0) a
 
 For an output-by-input weight of dimensions o×d and adapter factors U∈ℝ^(o×r), V∈ℝ^(r×d), computing the unfused residual U(Vx) uses at most r(d+o) multiply-accumulates and stores r(d+o) adapter scalars. It equals the residual computed by multiplying with the dense product UV over exact real arithmetic.
 
-Outside this profile (missing capabilities): `recover-law` (observational); `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `robustness` (perturbations); `width-limit` (width-limit); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability).
+Outside this profile (missing capabilities): `recover-law` (observational); `separation` (separation); `endpoint` (endpoint); `feature-learning` (features); `risk-lower` (hardness); `risk-limit` (risk-limit); `heldout-law` (holdout); `robustness` (perturbations); `width-limit` (width-limit); `horizon` (horizon); `generation` (distribution); `regret` (feedback); `structure-test` (testing); `shift-risk` (shift); `initialization-scale` (init-scale); `internal-intervention` (intervention); `calibration` (calibration); `dataset-stability` (dataset-stability); `sample-scaling` (sample-scale).
 
 ## Existing atlas cards
 
@@ -733,16 +740,17 @@ literature to the original atlas grammar, separately from proof-target coverage 
 - [Telgarsky, Deep learning theory lecture notes (2021)](../literature/telgarsky-dlt.toml): 35 fit, 0 misfit, 14 outside.
 - [COLT open problems, 2012–2026](../literature/colt-open-problems.toml): 4 fit, 37 misfit, 34 outside.
 
-The original audit records the following structural gaps. Its per-claim
-dispositions and stable source IDs are included in [the JSON export](map.json).
+The following review accounts for every original misfit category in the census.
+A form can be available while individual statements still need their exact regions.
+The [JSON export](map.json) includes the original per-claim dispositions and IDs.
 
-- **adaptive-data** (setting, 17 reference entries). The learner chooses what it observes: bandits, reinforcement learning, active learning, data selection from a pool, adaptive reuse of a test set. Assumptions.Extensions defines AdaptiveProtocol, but no quantity is stated over it.
-- **online-stream** (setting, 13 reference entries). Data arrive one at a time and the learner is scored by its regret or its number of mistakes against a comparator, not by the population risk of one trained model. Assumptions.Extensions defines streams (StreamSampling), but no quantity is stated over them.
-- **minimax-objective** (setting, 2 reference entries). Training solves a saddle problem (GANs, adversarial training, two-player games, mean-field descent-ascent), not the minimization of a loss of the prediction against a label.
-- **relative-claim** (modality, 2 reference entries). A claim relating two choices on the same region (one algorithm converges faster than another; one problem reduces to another), not a bound on one quantity.
-- **computation** (quantity, 1 reference entries). A resource other than samples and training steps: memory, arithmetic, or the complexity of deciding a property of a network. T1–T4 measure risk and optimization error.
-- **learning-curve** (modality, 1 reference entries). A claim about how a quantity varies with the sample size or the training time (monotone in n, double descent, a scaling-law exponent), not a bound at one size.
-- **multi-distribution** (setting, 1 reference entries). The learner draws from several populations and is judged by the worst of them (multi-distribution, group-robust and collaborative learning). A setting has one population.
+- **adaptive-data** (partial, 17 reference entries). Neural policies and fixed-horizon feedback have targets. General active acquisition, adaptive holdout and all original interactive protocols still require a mapping of their own. Forms: `regret`, `comparison`.
+- **online-stream** (partial, 13 reference entries). The map distinguishes growing sequence horizons from adaptive policy regret. Fully adversarial streams with arbitrary restart or stopping rules are outside these profiles. Forms: `regret`, `horizon`.
+- **minimax-objective** (deferred, 2 reference entries). Two-player saddle training and adversarial min-max objectives need a game-valued objective and a duality or equilibrium observable. The current worst-case risk form expresses a statistical limit.
+- **relative-claim** (expressible, 2 reference entries). Paired claims have a shared task, metric and budget, or an intervention on a fixed model. An individual reduction still needs its exact simulation and comparison. Forms: `comparison`, `internal-intervention`.
+- **computation** (partial, 1 reference entries). The covered targets specify operation, memory or interaction budgets. Complexity classes for deciding neural-network properties are deferred. Forms: `compute-frontier`.
+- **learning-curve** (expressible, 1 reference entries). The map can quantify over a scale, compare orders of limits and state a normalized rate. Each curve or scaling law remains a separate claim. Forms: `sample-scaling`, `width-limit`, `horizon`, `compute-frontier`.
+- **multi-distribution** (partial, 1 reference entries). Source-to-deployment transfer has explicit two-law claims. Worst-group training across a family of populations needs its own objective and quantifier over populations. Forms: `shift-risk`.
 
 Additional primary-source checks cover the following explicitly selected claims.
 

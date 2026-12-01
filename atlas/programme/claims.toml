@@ -366,11 +366,11 @@ statement = "For any finite-vocabulary joint law and fixed prediction position, 
 id = "language-model-compute-allocation"
 profile = "transformer-sequence"
 form = "compute-frontier"
-status = "target"
+status = "published"
 source = "compute-optimal"
-source_role = "background"
-locator = "Sections 2–3, empirical motivating comparison"
-statement = "Assume the loss model L(N,D)=L∞+aN⁻ᵅ+bD⁻ᵝ for positive a,b,α,β and continuous N,D>0, and compute cND≤C. Show the optimum uses cND=C and satisfies αaN⁻ᵅ=βbD⁻ᵝ. Consequently N scales as C^(β/(α+β)) and D as C^(α/(α+β)). The asserted optimization is conditional on the fitted law."
+source_role = "proof"
+locator = "Section 3.3, equations (2) and (4), with a continuous positive compute budget"
+statement = "Assume the loss model L(N,D)=L∞+aN⁻ᵅ+bD⁻ᵝ with positive a,b,α,β and continuous N,D>0. Under cND≤C for positive c,C, the optimum uses cND=C and satisfies αaN⁻ᵅ=βbD⁻ᵝ. Consequently N scales as C^(β/(α+β)) and D as C^(α/(α+β)). The optimization result is conditional on the fitted loss model."
 
 [[target]]
 id = "autoregressive-rollout-tv"
@@ -489,7 +489,7 @@ form = "generation"
 status = "published"
 source = "variational"
 source_role = "proof"
-locator = "Section 2.1, equations (1) and (2)"
+locator = "Section 2.2, equations (1) and (2)"
 statement = "For an observation x with finite log marginal and an approximate posterior q absolutely continuous with respect to the model posterior, under integrability permitting the decomposition, log pθ(x) equals the evidence lower bound plus KL(q(·|x) || pθ(·|x)). A zero posterior KL gives equality with the lower bound."
 
 # Neural score and diffusion models
@@ -783,3 +783,19 @@ profile = "pretrained-adaptation"
 form = "compute-frontier"
 status = "target"
 statement = "For an output-by-input weight of dimensions o×d and adapter factors U∈ℝ^(o×r), V∈ℝ^(r×d), computing the unfused residual U(Vx) uses at most r(d+o) multiply-accumulates and stores r(d+o) adapter scalars. It equals the residual computed by multiplying with the dense product UV over exact real arithmetic."
+
+[[form]]
+id = "sample-scaling"
+area = "Statistical scaling"
+subject = "sample-indexed class of predictors"
+observable = "uniform population-to-empirical gap as sample size varies"
+mode = "scaling"
+description = "State how a bound or limit varies with sample size, including whether model complexity grows."
+capabilities = ["sample-scale"]
+
+[[target]]
+id = "mlp-growing-class-uniform-gap"
+profile = "finite-mlp"
+form = "sample-scaling"
+status = "target"
+statement = "For each n≥2, let H_n be a deterministic finite nonempty class of bounded-loss MLPs, with losses in [0,1], and use the first n observations of one IID stream. Almost surely for all sufficiently large n, the uniform absolute generalization gap over H_n is at most sqrt((log(2|H_n|)+2log n)/(2n)). Consequently the gap tends to zero when log|H_n|=o(n)."
