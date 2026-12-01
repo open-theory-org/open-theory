@@ -16,11 +16,11 @@ and CI enforces them:
 | --- | --- |
 | **verified** | A Lean specification plus a kernel-checked correctness theorem. Either the kernel runs the algorithm, or it checks the output of untrusted code. **A wrong result cannot be accepted.** |
 | **specified** | The intended result is defined in Lean, but the code that runs (for example in floating point) is not proved to compute it. |
-| **experimental** | Evidence, not a guarantee. Everything in `research/`. |
+| **experimental** | Evidence, not a guarantee. Everything in the research repository, `open-theory-research`. |
 
 The current methods and their levels are listed in [catalog/](catalog/README.md).
 
-**Flagship:** [examples/certified_accuracy](examples/certified_accuracy/README.md). It is a
+**Flagship:** [examples/certified_accuracy](https://github.com/open-theory-org/open-theory-methods/tree/main/examples/certified_accuracy) in open-theory-methods. It is a
 population-error certificate for a trained network, and the Lean kernel accepts it only if it is true.
 It accepts the honest claim and rejects four forgeries (`tests/conformance/certified_accuracy.sh`).
 
@@ -30,16 +30,17 @@ It accepts the honest claim and rejects four forgeries (`tests/conformance/certi
 specs/       DEFINE      claim types, assumptions, evidence, certificate formats, assurance levels, protocols
 formal/      PROVE       Lean (`formal/core/<Area>/`): Foundations, LearningTheory, Representations,
                          Interpretability, CausalInference, DecisionTheory, Alignment, AgentSystems, Verification
-methods/     PRODUCE     untrusted evidence producers (statistical, neural, whitebox, evaluations, causal, runtime, zk_proving)
 verifier/    CHECK       verify engine (`ot verify`), axiom audit; attestations planned
 interfaces/  ACCESS      `ot` CLI, Python SDK, MCP (local stdio)
 catalog/     DISCOVER    method and guarantee manifests with levels
-research/    ADVANCE     experiments, literature, hypotheses (experimental by definition)
-examples/    DEMONSTRATE certified_accuracy; interpretability, agent safety, causal, private (planned)
 tests/       QUALITY     conformance, integration, adversarial, regression
 docs/        EXPLAIN     concepts, tutorials, architecture, contributing, PLAN
 blueprint/   leanblueprint source (content.tex) and blueprint.json
 ```
+
+Two repositories sit next to this one. [open-theory-methods](https://github.com/open-theory-org/open-theory-methods) holds the untrusted evidence
+producers and the examples, and `open-theory-research` holds experiments, literature and hypotheses
+(experimental by definition).
 
 Details: [docs/architecture/repository.md](docs/architecture/repository.md). Roadmap: [docs/PLAN.md](docs/PLAN.md).
 
@@ -52,6 +53,7 @@ lake build
 lake env lean --run verifier/backends/formal/audit_axioms.lean   # no sorry, standard axioms only
 python3 tests/regression/check_lean_decls.py                     # blueprint names are real
 python3 tests/regression/check_catalog.py                        # assurance levels hold
+git clone https://github.com/open-theory-org/open-theory-methods ../open-theory-methods   # the producers that certify and the conformance tests run
 tests/conformance/certified_accuracy.sh                          # 1 accept, 4 rejects (~2 min)
 python3 tests/conformance/heldout_verify.py                      # ot verify: 1 accept, 14 rejects (~3 min)
 ```
@@ -59,7 +61,7 @@ python3 tests/conformance/heldout_verify.py                      # ot verify: 1 
 ## Check a certificate
 
 ```bash
-interfaces/cli/ot certify heldout examples/certified_accuracy/model/pacbayes_digits64.json --out /tmp/cert
+interfaces/cli/ot certify heldout ../open-theory-methods/examples/certified_accuracy/model/pacbayes_digits64.json --out /tmp/cert
 interfaces/cli/ot verify /tmp/cert      # ACCEPTED, the claim, its level, assumptions, trusted base, scope
 ```
 

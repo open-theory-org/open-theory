@@ -4,7 +4,7 @@ level = "verified"
 claim = "pool-rate"
 uses = ["pool-rate-certificate"]
 assumptions = ["A5-beacon", "A6-timestamp", "A7-issuer-identity"]
-example = "examples/pool_rate/"
+example = "https://github.com/open-theory-org/open-theory-methods/tree/main/examples/pool_rate"
 
 [lean]
 template = "OpenTheory.PoolRate.Claim"

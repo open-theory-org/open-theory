@@ -6,10 +6,10 @@ OpenTheory distinguishes **verified** methods (a wrong result cannot be accepted
 **specified** and **experimental** ones. Definitions are in
 [specs/protocols/assurance-levels.md](../../specs/protocols/assurance-levels.md). In short:
 
-- A new method goes in `methods/<kind>/` **with** a manifest in `catalog/methods/`. CI fails otherwise.
+- A new method goes in `methods/<kind>/` of [open-theory-methods](https://github.com/open-theory-org/open-theory-methods) **with** a manifest in `catalog/methods/` here. CI fails otherwise.
 - To claim `verified`, give the Lean specification, the correctness theorem, the mode (`verified-implementation` or `verified-checker`) and a conformance test that rejects a forgery.
 - A floating-point implementation of a theorem about `ℝ` is `specified`, not `verified`.
-- Research code goes in `research/` and is experimental by definition.
+- Research code goes in the research repository, `open-theory-research`, and is experimental by definition.
 
 ## Honesty rules (Lean)
 

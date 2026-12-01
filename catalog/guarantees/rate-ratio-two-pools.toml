@@ -4,7 +4,7 @@ level = "verified"
 claim = "rate-ratio"
 uses = ["rate-gap-certificate"]
 assumptions = ["A5-beacon", "A6-timestamp", "A7-issuer-identity", "A10-group-membership"]
-example = "examples/rate_gap/"
+example = "https://github.com/open-theory-org/open-theory-methods/tree/main/examples/rate_gap"
 
 [lean]
 template = "OpenTheory.RateGap.Claim"

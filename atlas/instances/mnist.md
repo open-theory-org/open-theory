@@ -6,7 +6,7 @@ fixes = { sampling = ["iid"] }
 unknown = ["task", "population"]
 lean = []
 facts = []
-evidence = ["research/experiments/mnist_feasibility"]
+evidence = ["https://github.com/open-theory-org/open-theory-research/tree/main/experiments/mnist_feasibility"]
 references = []
 +++
 # Instance: MNIST digits

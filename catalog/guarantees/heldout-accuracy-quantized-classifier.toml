@@ -4,7 +4,7 @@ level = "verified"
 claim = "heldout-error"
 uses = ["quantized-mlp-kernel-inference", "heldout-binomial-bound"]
 assumptions = ["A1-iid", "A2-heldout-independent", "A3-model-binding", "A4-labels"]
-example = "examples/certified_accuracy/"
+example = "https://github.com/open-theory-org/open-theory-methods/tree/main/examples/certified_accuracy"
 
 [lean]
 template = "OpenTheory.HeldOut.Claim"

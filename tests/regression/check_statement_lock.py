@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Statements are locked: a pull request may prove things, not change what they say.
 
-1. Every Lean declaration under formal/core/ and examples/ at the base commit must still exist with
+1. Every Lean declaration under formal/core/ and formal/certificates/ at the base commit must still exist with
    the same statement: a theorem's or lemma's text up to `:=` (its proof may change), any other
    declaration in full. This is the rule the MCP tool commit_proof follows, applied to every pull
    request however it was made. Adding declarations is fine. Exempt: the generated atlas

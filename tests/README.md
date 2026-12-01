@@ -11,6 +11,12 @@
 | [adversarial/](adversarial/) | Attacks on the verifier | see its README |
 | [regression/](regression/) | Honesty gates: blueprint names, axiom audit, catalog levels, Lean smoke tests | see below |
 
+Conformance and integration tests run the untrusted producers of
+[open-theory-methods](https://github.com/open-theory-org/open-theory-methods). They find a checkout at
+`../open-theory-methods`, or at `$OPENTHEORY_METHODS`; CI checks out the commit pinned in
+`.github/workflows/verify.yml`. Bump that pin when a test needs newer producers.
+`tests/regression/check_catalog.py` also checks the catalog's implementation paths against that checkout.
+
 ```bash
 python3 tests/regression/check_lean_decls.py
 python3 tests/regression/check_catalog.py

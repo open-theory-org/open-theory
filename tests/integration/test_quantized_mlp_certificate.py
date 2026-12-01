@@ -1,9 +1,12 @@
 """Exact arithmetic regressions for the classifier that receives the certificate."""
 import importlib.util
+import os
 from pathlib import Path
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "methods/statistical/quantized_mlp_certificate.py"
+# The producer lives in open-theory-org/open-theory-methods: $OPENTHEORY_METHODS, else a sibling checkout.
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = Path(os.environ.get("OPENTHEORY_METHODS") or ROOT.parent / "open-theory-methods") / "methods/statistical/quantized_mlp_certificate.py"
 spec = importlib.util.spec_from_file_location("certificate", SCRIPT)
 certificate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(certificate)

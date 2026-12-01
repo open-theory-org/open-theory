@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Enforce the assurance levels of specs/protocols/assurance-levels.md on catalog/.
 
-Checks every manifest's fields, that its Lean references exist, that every file in
-methods/ is covered by a manifest, and that no guarantee claims more than its methods.
+Checks every manifest's fields, that its Lean references exist, and that no guarantee claims more
+than its methods. Producers live in other repositories (a method's `repository`): where a checkout
+is at hand ($OPENTHEORY_METHODS / $OPENTHEORY_RESEARCH, else a sibling of this repository), also
+that the implementation paths exist and that every file in open-theory-methods' methods/ is covered
+by a manifest.
 Sorry-freedom and axioms are enforced separately by verifier/backends/formal/audit_axioms.lean,
 which audits every OpenTheory declaration.
 
   python3 tests/regression/check_catalog.py            # check
   python3 tests/regression/check_catalog.py --write    # also regenerate the table in catalog/README.md
 """
+import os
 import re
 import sys
 import tomllib
@@ -20,13 +24,24 @@ from check_lean_decls import declared_names  # noqa: E402
 
 LEVELS = ["experimental", "specified", "verified"]
 MODES = {"verified-implementation", "verified-checker"}
-METHOD_KEYS = {"id", "name", "level", "kind", "summary", "implementation", "assumptions", "trusted", "conformance"}
+METHOD_KEYS = {"id", "name", "level", "kind", "summary", "repository", "implementation", "assumptions", "trusted",
+               "conformance"}
+# Where producers live, and the variable naming a local checkout (default: a sibling of this repository).
+REPOSITORIES = {"open-theory-org/open-theory-methods": "OPENTHEORY_METHODS",
+                "open-theory-org/open-theory-research": "OPENTHEORY_RESEARCH"}
+METHODS_REPO = "open-theory-org/open-theory-methods"
 GUARANTEE_KEYS = {"id", "name", "level", "claim", "uses", "assumptions"}
 TABLE_START, TABLE_END = "<!-- catalog:start -->", "<!-- catalog:end -->"
 
 
 def load(kind):
     return {p: tomllib.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "catalog" / kind).glob("*.toml"))}
+
+
+def checkout(repo):
+    """A local checkout of `repo`, or None."""
+    path = Path(os.environ.get(REPOSITORIES[repo]) or ROOT.parent / repo.split("/")[1])
+    return path if path.is_dir() else None
 
 
 def assumption_ids():
@@ -59,17 +74,28 @@ def check():
                 err(path, f"unknown assumption '{a}' (see specs/assumptions/README.md)")
 
     covered = set()
+    unchecked = set()
     by_id = {}
+    producers = checkout(METHODS_REPO)
     for path, m in methods.items():
         check_common(path, m, METHOD_KEYS)
         by_id[m.get("id")] = m
         lean = m.get("lean", {})
-        for f in m.get("implementation", []) + m.get("conformance", []):
+        repo = m.get("repository")
+        if repo not in REPOSITORIES:
+            err(path, f"repository must be one of {sorted(REPOSITORIES)}")
+        elif (home := checkout(repo)) is None:
+            unchecked.add(repo)
+        else:
+            for f in m.get("implementation", []):
+                if not (home / f).exists():
+                    err(path, f"path does not exist in {repo}: {f}")
+            covered |= {(home / f).resolve() for f in m.get("implementation", [])}
+        for f in m.get("conformance", []):
             if not (ROOT / f).exists():
                 err(path, f"path does not exist: {f}")
-        covered |= {(ROOT / f).resolve() for f in m.get("implementation", [])}
-        if m.get("kind") and not (ROOT / "methods" / m["kind"]).is_dir():
-            err(path, f"kind '{m['kind']}' has no methods/{m['kind']}/ folder")
+        if m.get("kind") and producers and not (producers / "methods" / m["kind"]).is_dir():
+            err(path, f"kind '{m['kind']}' has no methods/{m['kind']}/ folder in {METHODS_REPO}")
         level = m.get("level")
         if level == "verified":
             if m.get("mode") not in MODES:
@@ -105,10 +131,11 @@ def check():
             err(path, f"claim type '{g.get('claim')}' is not in specs/claims/README.md")
         check_lean(path, g.get("lean", {}).get("instances", []))
 
-    for f in sorted((ROOT / "methods").rglob("*")):
+    for f in sorted((producers / "methods").rglob("*") if producers else []):
         if f.suffix in {".py", ".lean", ".ts", ".rs"} and f.resolve() not in covered:
-            errors.append(f"{f.relative_to(ROOT)}: not covered by any catalog/methods manifest (every method needs a level)")
-    return errors, methods, guarantees
+            errors.append(f"{METHODS_REPO}: {f.relative_to(producers)}: not covered by any catalog/methods manifest "
+                          "(every method needs a level)")
+    return errors, methods, guarantees, unchecked
 
 
 def table(methods, guarantees):
@@ -124,7 +151,7 @@ def table(methods, guarantees):
 
 
 def main():
-    errors, methods, guarantees = check()
+    errors, methods, guarantees, unchecked = check()
     readme = ROOT / "catalog/README.md"
     text = readme.read_text(encoding="utf-8")
     start, end = text.index(TABLE_START) + len(TABLE_START), text.index(TABLE_END)
@@ -137,6 +164,8 @@ def main():
         print(f"[FAIL] {e}")
     if errors:
         return 1
+    for repo in sorted(unchecked):
+        print(f"[SKIP] implementation paths in {repo}: no checkout (set {REPOSITORIES[repo]})")
     counts = {lvl: sum(m["level"] == lvl for m in methods.values()) for lvl in reversed(LEVELS)}
     print(f"[OK] {len(methods)} methods ({counts}), {len(guarantees)} guarantees")
     return 0

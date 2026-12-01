@@ -1,6 +1,7 @@
 # catalog/: methods and guarantees, each with an assurance level
 
-Every method in `methods/` has a manifest here, and CI rejects a method without one.
+Every producer in [open-theory-methods](https://github.com/open-theory-org/open-theory-methods) has a manifest here, naming its `repository` and its
+paths there, and CI rejects a producer without one (`tests/regression/check_catalog.py`).
 Levels are defined in [specs/protocols/assurance-levels.md](../specs/protocols/assurance-levels.md):
 **verified** (gold standard: a wrong result cannot be accepted), **specified** (formal specification,
 implementation unproved), **experimental** (evidence only).

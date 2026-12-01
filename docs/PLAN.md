@@ -60,7 +60,7 @@ and the commitment.
 
 | # | Certificate | Level | Method | Lean status | Scale |
 | --- | --- | --- | --- | --- | --- |
-| C1 | Held-out accuracy | L1 | Clopper–Pearson on error count | **done** (`examples/certified_accuracy`) | kernel: small; harness: any |
+| C1 | Held-out accuracy | L1 | Clopper–Pearson on error count | **done** (`examples/certified_accuracy`, open-theory-methods) | kernel: small; harness: any |
 | C2 | Local robustness of one prediction | L2 | integer interval bound propagation (IBP) on the quantized MLP | soundness lemma to write; checking by `decide +kernel` | kernel |
 | C3 | **Certified robust accuracy in the population** | L1∘L2 | C2 as the event `E` in the binomial theorem | C1 + C2 | kernel |
 | C4 | Bounded influence of a protected feature | L2/L3 | zero weights give exact independence; otherwise IBP over the feature's range | C2 machinery | kernel |
@@ -104,11 +104,11 @@ Layout: [architecture/repository.md](architecture/repository.md). In one line ea
 
 - `specs/` defines the claims;
 - `formal/` proves them;
-- `methods/` produces evidence (untrusted);
+- `open-theory-methods` produces evidence (untrusted) and holds the examples;
 - `verifier/` checks it;
 - `interfaces/` exposes it;
 - `catalog/` labels every method;
-- `research/` and `examples/` hold experiments and demonstrations;
+- `open-theory-research` holds experiments;
 - `tests/` holds the conformance, integration, adversarial and regression suites.
 
 **Assurance levels are the differentiator.** Every method is **verified**, **specified** or
@@ -137,7 +137,7 @@ Barclays) that wants to check the reliability and robustness of production model
 result to regulators, auditors and counterparties. The milestone below comes first. Phases 3
 (white-box LLM certificates) and 4 (global white-box bounds) are paused until it ships. The rungs
 phases A–G (sampling, label audit, agent gate, …) continue and feed it. Landscape and sources:
-`research/literature/verifiable-traditional-ml.md`.
+`literature/verifiable-traditional-ml.md` in `open-theory-research`.
 
 ### Milestone: certified credit-model report
 
@@ -226,11 +226,11 @@ Done when a stranger can verify a certificate offline and every tampering case f
 - Template `RobustAccuracy`: binomial bound on the event "correct and certified".
 - C4 on the same network: the "pixel block j has bounded influence" certificate.
 
-Done when `examples/robust_accuracy` produces a certificate the kernel accepts and the conformance
+Done when `examples/robust_accuracy` (open-theory-methods) produces a certificate the kernel accepts and the conformance
 tests include a tampered witness.
 
 **Phase 3 (weeks 5–11): white-box LLM certificates (C7, C8, C10).**
-- `methods/whitebox/` and `methods/evaluations/`: deterministic activation patching and probing on TransformerLens/nnsight with
+- `methods/whitebox/` and `methods/evaluations/` (open-theory-methods): deterministic activation patching and probing on TransformerLens/nnsight with
   pinned versions, seeded from a drand beacon round, emitting per-example bits plus commitments.
 - Generic template `RateClaim`: "for the committed procedure and distribution, the event rate is
   ≥ 1−p with confidence 1−δ". It is the C1 theorem with `E` abstract.
@@ -265,7 +265,7 @@ accepts the certificates.
   shrink PAC-Bayes and compression bounds. This connects the plateau results (effective dimension)
   to certificates.
 - Guarantees under bounded distribution shift.
-- Port the four `research/hypotheses/unported_lean/` modules; reopen the five deleted targets as honest open problems.
+- Port the four `hypotheses/unported_lean/` modules of `open-theory-research`; reopen the five deleted targets as honest open problems.
 
 Deprioritised until a customer pays for verification: economics, trading, tokens, escrow,
 "universal" atlases.

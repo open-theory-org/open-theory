@@ -9,6 +9,7 @@ Kernel cases run in parallel (about 3 minutes in total). Requires `lake build`.
 """
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -18,7 +19,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OT = ROOT / "interfaces/cli/ot"
-ARTIFACT = ROOT / "examples/certified_accuracy/model/pacbayes_digits64.json"
+# The untrusted producers: a checkout of open-theory-org/open-theory-methods ($OPENTHEORY_METHODS, else a
+# sibling of this repository). They read this core through $OPENTHEORY_CORE.
+METHODS = Path(os.environ.get("OPENTHEORY_METHODS") or ROOT.parent / "open-theory-methods")
+os.environ["OPENTHEORY_CORE"] = str(ROOT)
+if not (METHODS / "methods").is_dir():
+    print(f"needs a checkout of open-theory-org/open-theory-methods at {METHODS} (or set OPENTHEORY_METHODS). Not run.")
+    sys.exit(2)
+ARTIFACT = METHODS / "examples/certified_accuracy/model/pacbayes_digits64.json"
 
 
 def rehash(bundle, ref):
