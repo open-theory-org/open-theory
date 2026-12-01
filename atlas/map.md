@@ -13,7 +13,7 @@ near a region, and what survives the move to that neighbourhood.
 | --- | --- | --- | --- |
 | [I. Assumptions](#i-assumption-space) | 6 axes | 184 primitives (155 defined), 1454 generated, 4 instances | [I.4](#i4-gaps) |
 | [II. Theorems](#ii-theorem-space) | 4 quantities × 4 modalities | 27 theorems (13 with the region in the statement), 8 of 16 pairs, covered cells 9 of 2944 | [II.4](#ii4-gaps) |
-| [III. Bridge](#iii-bridge) | 5 kinds | 13 cards (0 open); located or proved untestable: samples 4 of 95, queries 7 of 95 | [III.3](#iii3-gaps) |
+| [III. Bridge](#iii-bridge) | 5 kinds | 14 cards (0 open); located or proved untestable: samples 4 of 95, queries 7 of 95 | [III.3](#iii3-gaps) |
 
 ## I. Assumption space
 
@@ -505,6 +505,7 @@ saying a region cannot be separated under the access model).
 | [`bridge-symmetry`](bridge/bridge-symmetry.md) | local-to-global | task | queries | `invariant`, `invariant-law` | 1 | proved |
 | [`bridge-tester`](bridge/bridge-tester.md) | tester | task | — | — | — | proved |
 | [`bridge-two-sample`](bridge/bridge-two-sample.md) | tester | sampling | samples | `iid`, `shifted` | — | proved |
+| [`bridge-attention-ablation`](bridge/bridge-attention-ablation.md) | transfer | architecture | — | `uses-attention` | R(ablated) ≤ 2 R(full) + 2 B², with B the sum over the ablated heads of ‖W_O,h‖ times the value bound B_V,h | proved |
 | [`bridge-risk-transfer`](bridge/bridge-risk-transfer.md) | transfer | task | — | — | B ε for a risk bound; 2 B ε for a comparison of two parameters | proved |
 | [`bridge-limit-ae-version`](bridge/bridge-limit-ae-version.md) | limit | task | samples | `continuous`, `lipschitz` | — | proved |
 | [`bridge-limit-mixture`](bridge/bridge-limit-mixture.md) | limit | sampling | samples | `iid` vs `mixture-of-iid` | — | proved |
@@ -658,13 +659,13 @@ family, not that the rates agree. Theorems on all settings are left out, as in I
 
 **Cards not proved** (open, sorry or published): `deep-linear-gd-exponential-time` (published), `depth-separation-beyond-three` (open), `finite-class-minimax-lower` (published), `sgd-last-iterate-constant-dimension` (open), `sgd-leap-complexity` (open), `universal-approximation` (published), `vc-piecewise-polynomial-depth` (open).
 
-**Blueprint entries no atlas card reaches** (50): not an atlas node, not named by a
+**Blueprint entries no atlas card reaches** (47): not an atlas node, not named by a
 card's `blueprint` field, sharing no Lean name with a card, and not a dependency of an
 entry that is reached. Each needs a card, a link to an axis or quantity node, or a reason.
 
 - corollary (2): `cor:selective_publication`, `cor:toy_rlct`.
 - definition (3): `def:logic_random_size`, `def:w15-generator-test`, `def:residual`.
-- lemma (28): `lem:logic_random_size`, `lem:lipschitz_gelu`, `lem:layer_lipschitz`, `lem:forward_lipschitz`, `lem:bounded_mean`, `lem:rademacher_bound`, `lem:gaussian_operator_norm`, `lem:representation_contraction`, `lem:reuse_attention`, `lem:reuse_risk_envelopes`, `lem:mlp_contractive`, `lem:attention_ablation`, `lem:trajectory_generalization`, `lem:attention_logit_stability`, `lem:preconditioned_descent`, `lem:in_context_retrieval`, `lem:transformer_generalization`, `lem:convolutional_generalization`, `lem:quantized_mlp_certificate`, `lem:pacbayes_mlp_certificate`, `lem:binomial_mlp_certificate`, `lem:kronecker_dot`, `lem:rrr_rlct_gain`, `lem:truncation_second_order`, `lem:gaussian_trace`, `lem:truncation_good_event`, `lem:riccati_closed_form`, `lem:riccati_window`.
+- lemma (25): `lem:logic_random_size`, `lem:lipschitz_gelu`, `lem:layer_lipschitz`, `lem:forward_lipschitz`, `lem:bounded_mean`, `lem:rademacher_bound`, `lem:gaussian_operator_norm`, `lem:representation_contraction`, `lem:mlp_contractive`, `lem:trajectory_generalization`, `lem:attention_logit_stability`, `lem:preconditioned_descent`, `lem:in_context_retrieval`, `lem:transformer_generalization`, `lem:convolutional_generalization`, `lem:quantized_mlp_certificate`, `lem:pacbayes_mlp_certificate`, `lem:binomial_mlp_certificate`, `lem:kronecker_dot`, `lem:rrr_rlct_gain`, `lem:truncation_second_order`, `lem:gaussian_trace`, `lem:truncation_good_event`, `lem:riccati_closed_form`, `lem:riccati_window`.
 - theorem (17): `thm:relu-mlp-pos-hom`, `thm:w11-blr-complete`, `thm:w11-modular-complete`, `thm:w11-modular-sound`, `thm:bridge-modular-addition`, `thm:w15-generator-tail`, `thm:w15-locate-group-law`, `thm:w15-group-law-chain`, `thm:packed_mlp_inference`, `thm:bayes_scale_invariant`, `thm:truncation_risk`, `thm:gd_plateau_end_to_end`, `thm:stopping_rule`, `thm:balanced_plateau`, `thm:normal_crossing_zeta`, `thm:normal_crossing_free_energy`, `thm:exact_agrees`.
 
 ## V. Literature
