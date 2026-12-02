@@ -30,6 +30,10 @@ METHOD_KEYS = {"id", "name", "level", "kind", "summary", "repository", "implemen
 REPOSITORIES = {"open-theory-org/open-theory-methods": "OPENTHEORY_METHODS",
                 "open-theory-org/open-theory-research": "OPENTHEORY_RESEARCH"}
 METHODS_REPO = "open-theory-org/open-theory-methods"
+RESEARCH_REPO = "open-theory-org/open-theory-research"
+# Legacy methods whose Lean proofs live in open-theory while their scripts await migration
+# out of open-theory-research (see specs/protocols/assurance-levels.md, AUDIT.md B4).
+LEGACY_RESEARCH_MIGRATION = {"packed-mlp-kernel-inference", "plateau-stopping-rule"}
 GUARANTEE_KEYS = {"id", "name", "level", "claim", "uses", "assumptions"}
 TABLE_START, TABLE_END = "<!-- catalog:start -->", "<!-- catalog:end -->"
 
@@ -97,6 +101,8 @@ def check():
         if m.get("kind") and producers and not (producers / "methods" / m["kind"]).is_dir():
             err(path, f"kind '{m['kind']}' has no methods/{m['kind']}/ folder in {METHODS_REPO}")
         level = m.get("level")
+        if repo == RESEARCH_REPO and level != "experimental" and m.get("id") not in LEGACY_RESEARCH_MIGRATION:
+            err(path, f"methods in {RESEARCH_REPO} must be experimental (migrate to {METHODS_REPO} for {level})")
         if level == "verified":
             if m.get("mode") not in MODES:
                 err(path, f"verified methods need mode in {sorted(MODES)}")

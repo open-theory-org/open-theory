@@ -1,0 +1,574 @@
+{
+  "schema_version": "1.0",
+  "kind": "assumptions-treemap",
+  "source_graph_schema": "1.0",
+  "spanning_tree_rule": "lowest_canonical_closure_class_id_among_immediate_hasse_upper_covers",
+  "total_contexts": 8,
+  "total_closure_classes": 18,
+  "root": {
+    "id": "root:assumptions",
+    "kind": "root",
+    "label": "OpenTheory Assumption Space (sig0)",
+    "children": [
+      {
+        "id": "ctx:ctx_bare",
+        "kind": "context",
+        "context_id": "ctx_bare",
+        "label": "ctx_bare",
+        "parent_context_ids": [],
+        "active_structs": [],
+        "enum_counts": {
+          "k4_b0": 5,
+          "k3_b0": 5,
+          "k2_b1": 2
+        },
+        "value": 1,
+        "children": []
+      },
+      {
+        "id": "ctx:ctx_top",
+        "kind": "context",
+        "context_id": "ctx_top",
+        "label": "ctx_top",
+        "parent_context_ids": [
+          "ctx_bare"
+        ],
+        "active_structs": [
+          "TopologicalSpace[X]",
+          "TopologicalSpace[Y]",
+          "TopologicalSpace[Z]"
+        ],
+        "enum_counts": {
+          "k4_b0": 8,
+          "k3_b0": 7,
+          "k2_b1": 4
+        },
+        "value": 1,
+        "children": []
+      },
+      {
+        "id": "ctx:ctx_metric",
+        "kind": "context",
+        "context_id": "ctx_metric",
+        "label": "ctx_metric",
+        "parent_context_ids": [
+          "ctx_top"
+        ],
+        "active_structs": [
+          "TopologicalSpace[X]",
+          "TopologicalSpace[Y]",
+          "TopologicalSpace[Z]",
+          "PseudoEMetricSpace[X]",
+          "PseudoEMetricSpace[Y]",
+          "PseudoEMetricSpace[Z]"
+        ],
+        "enum_counts": {
+          "k4_b0": 12,
+          "k3_b0": 11,
+          "k2_b1": 4
+        },
+        "value": 1,
+        "children": []
+      },
+      {
+        "id": "ctx:ctx_meas",
+        "kind": "context",
+        "context_id": "ctx_meas",
+        "label": "ctx_meas",
+        "parent_context_ids": [
+          "ctx_bare"
+        ],
+        "active_structs": [
+          "MeasurableSpace[X]",
+          "MeasurableSpace[Y]",
+          "MeasurableSpace[Z]"
+        ],
+        "enum_counts": {
+          "k4_b0": 8,
+          "k3_b0": 7,
+          "k2_b1": 4
+        },
+        "value": 1,
+        "children": []
+      },
+      {
+        "id": "ctx:ctx_prob",
+        "kind": "context",
+        "context_id": "ctx_prob",
+        "label": "ctx_prob",
+        "parent_context_ids": [
+          "ctx_meas"
+        ],
+        "active_structs": [
+          "MeasurableSpace[X]",
+          "MeasurableSpace[Y]",
+          "MeasurableSpace[Z]",
+          "IsProbabilityMeasure[X]"
+        ],
+        "enum_counts": {
+          "k4_b0": 16,
+          "k3_b0": 11,
+          "k2_b1": 4
+        },
+        "value": 1,
+        "children": []
+      },
+      {
+        "id": "ctx:ctx_cost",
+        "kind": "context",
+        "context_id": "ctx_cost",
+        "label": "ctx_cost",
+        "parent_context_ids": [
+          "ctx_bare"
+        ],
+        "active_structs": [
+          "SubadditiveCost[X, Y, Z]"
+        ],
+        "enum_counts": {
+          "k4_b0": 21,
+          "k3_b0": 9,
+          "k2_b1": 2
+        },
+        "value": 1,
+        "children": []
+      },
+      {
+        "id": "ctx:ctx_borel_prob",
+        "kind": "context",
+        "context_id": "ctx_borel_prob",
+        "label": "ctx_borel_prob",
+        "parent_context_ids": [
+          "ctx_metric",
+          "ctx_prob"
+        ],
+        "active_structs": [
+          "TopologicalSpace[X]",
+          "TopologicalSpace[Y]",
+          "TopologicalSpace[Z]",
+          "PseudoEMetricSpace[X]",
+          "PseudoEMetricSpace[Y]",
+          "PseudoEMetricSpace[Z]",
+          "MeasurableSpace[X]",
+          "MeasurableSpace[Y]",
+          "MeasurableSpace[Z]",
+          "IsProbabilityMeasure[X]",
+          "BorelSpace[X]",
+          "BorelSpace[Y]",
+          "BorelSpace[Z]"
+        ],
+        "enum_counts": {
+          "k4_b0": 23,
+          "k3_b0": 17,
+          "k2_b1": 6
+        },
+        "value": 1,
+        "children": []
+      },
+      {
+        "id": "ctx:ctx_full",
+        "kind": "context",
+        "context_id": "ctx_full",
+        "label": "ctx_full",
+        "parent_context_ids": [
+          "ctx_borel_prob",
+          "ctx_cost"
+        ],
+        "active_structs": [
+          "TopologicalSpace[X]",
+          "TopologicalSpace[Y]",
+          "TopologicalSpace[Z]",
+          "PseudoEMetricSpace[X]",
+          "PseudoEMetricSpace[Y]",
+          "PseudoEMetricSpace[Z]",
+          "MeasurableSpace[X]",
+          "MeasurableSpace[Y]",
+          "MeasurableSpace[Z]",
+          "IsProbabilityMeasure[X]",
+          "BorelSpace[X]",
+          "BorelSpace[Y]",
+          "BorelSpace[Z]",
+          "SubadditiveCost[X, Y, Z]"
+        ],
+        "enum_counts": {
+          "k4_b0": 39,
+          "k3_b0": 21,
+          "k2_b1": 6
+        },
+        "value": 18,
+        "children": [
+          {
+            "id": "class:cls:ctx_full:aa7a050c04e6f590",
+            "kind": "closure_class",
+            "closure_class_id": "cls:ctx_full:aa7a050c04e6f590",
+            "context_id": "ctx_full",
+            "label": "⊤ (empty assumptions)",
+            "representative_prop_ids": [],
+            "closure_size": 1,
+            "consistency_status": "witnessed",
+            "consistency_lean": "OpenTheory.Generative.witness_lipF",
+            "member_assumption_set_ids": [
+              "aset:ctx_full:d8b4b3f5001657e8"
+            ],
+            "bridge_status": [],
+            "value": 1,
+            "children": [
+              {
+                "id": "class:cls:ctx_full:1444ea427bca42b3",
+                "kind": "closure_class",
+                "closure_class_id": "cls:ctx_full:1444ea427bca42b3",
+                "context_id": "ctx_full",
+                "label": "MeasurableXY(f)",
+                "representative_prop_ids": [
+                  "prop:sig0:ctx_meas:b7a3e6f61b0f34a7736fc843b06e514bb8c66c3bf91340f8a12d7e292fdfea96"
+                ],
+                "closure_size": 2,
+                "consistency_status": "unknown",
+                "consistency_lean": null,
+                "member_assumption_set_ids": [
+                  "aset:ctx_full:ac3a177a30f89963"
+                ],
+                "bridge_status": [],
+                "value": 2,
+                "children": [
+                  {
+                    "id": "class:cls:ctx_full:6d6d380425e036fe",
+                    "kind": "closure_class",
+                    "closure_class_id": "cls:ctx_full:6d6d380425e036fe",
+                    "context_id": "ctx_full",
+                    "label": "ContinuousXY(f)",
+                    "representative_prop_ids": [
+                      "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+                    ],
+                    "closure_size": 3,
+                    "consistency_status": "witnessed",
+                    "consistency_lean": "OpenTheory.Generative.witness_contF",
+                    "member_assumption_set_ids": [
+                      "aset:ctx_full:74696364ce68738b"
+                    ],
+                    "bridge_status": [
+                      {
+                        "access_model": "samples",
+                        "bridge_status": "provably-untestable"
+                      }
+                    ],
+                    "value": 3,
+                    "children": [
+                      {
+                        "id": "class:cls:ctx_full:0d6786e3ab035787",
+                        "kind": "closure_class",
+                        "closure_class_id": "cls:ctx_full:0d6786e3ab035787",
+                        "context_id": "ctx_full",
+                        "label": "LipschitzXY(L₁, f)",
+                        "representative_prop_ids": [
+                          "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904"
+                        ],
+                        "closure_size": 4,
+                        "consistency_status": "witnessed",
+                        "consistency_lean": "OpenTheory.Generative.witness_lipF",
+                        "member_assumption_set_ids": [
+                          "aset:ctx_full:ff06ee88cb8d5102"
+                        ],
+                        "bridge_status": [
+                          {
+                            "access_model": "queries",
+                            "bridge_status": "black-box-testable"
+                          },
+                          {
+                            "access_model": "samples",
+                            "bridge_status": "provably-untestable"
+                          }
+                        ],
+                        "value": 4,
+                        "children": [
+                          {
+                            "id": "class:cls:ctx_full:0792fc717b4d9538",
+                            "kind": "closure_class",
+                            "closure_class_id": "cls:ctx_full:0792fc717b4d9538",
+                            "context_id": "ctx_full",
+                            "label": "LipschitzXY(L₁, f) ∧ ¬(LipschitzXY(L₁, f))",
+                            "representative_prop_ids": [
+                              "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904",
+                              "prop:sig0:ctx_metric:2f2b94b7cc113c6644a0f53c4522f358735b5de1a747d380386d714c4bfe0beb"
+                            ],
+                            "closure_size": 5,
+                            "consistency_status": "refuted-inconsistent",
+                            "consistency_lean": "OpenTheory.Generative.inconsistent_lip_contra",
+                            "member_assumption_set_ids": [
+                              "aset:ctx_full:99fb31074712e566"
+                            ],
+                            "bridge_status": [],
+                            "value": 5,
+                            "children": []
+                          },
+                          {
+                            "id": "class:cls:ctx_full:683693791f1b4afb",
+                            "kind": "closure_class",
+                            "closure_class_id": "cls:ctx_full:683693791f1b4afb",
+                            "context_id": "ctx_full",
+                            "label": "LipschitzXY(L₁, f) ∧ LipschitzYZ(L₂, g)",
+                            "representative_prop_ids": [
+                              "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904",
+                              "prop:sig0:ctx_metric:3a92aa1939ff72d67d315161cbb95e3a6c228afd294627516dc9009411bba371"
+                            ],
+                            "closure_size": 8,
+                            "consistency_status": "witnessed",
+                            "consistency_lean": "OpenTheory.Generative.witness_lipF_lipG",
+                            "member_assumption_set_ids": [
+                              "aset:ctx_full:993d80a557ff61e5"
+                            ],
+                            "bridge_status": [],
+                            "value": 8,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "class:cls:ctx_full:36b89c4a0004b728",
+                "kind": "closure_class",
+                "closure_class_id": "cls:ctx_full:36b89c4a0004b728",
+                "context_id": "ctx_full",
+                "label": "ContinuousXZ(compXYZ(g, f))",
+                "representative_prop_ids": [
+                  "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd"
+                ],
+                "closure_size": 3,
+                "consistency_status": "witnessed",
+                "consistency_lean": "OpenTheory.Generative.witness_contGF",
+                "member_assumption_set_ids": [
+                  "aset:ctx_full:ac58c02c774951eb"
+                ],
+                "bridge_status": [],
+                "value": 3,
+                "children": [
+                  {
+                    "id": "class:cls:ctx_full:0c0b38a8f61aa92b",
+                    "kind": "closure_class",
+                    "closure_class_id": "cls:ctx_full:0c0b38a8f61aa92b",
+                    "context_id": "ctx_full",
+                    "label": "ContinuousYZ(g) ∧ ContinuousXY(f)",
+                    "representative_prop_ids": [
+                      "prop:sig0:ctx_top:38067578cc88f715c05fa1cf97a04bf678474c7a9eba037f32047b6433806ebd",
+                      "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+                    ],
+                    "closure_size": 6,
+                    "consistency_status": "witnessed",
+                    "consistency_lean": "OpenTheory.Generative.witness_contF_contG",
+                    "member_assumption_set_ids": [
+                      "aset:ctx_full:91359e0795aaa950"
+                    ],
+                    "bridge_status": [],
+                    "value": 6,
+                    "children": []
+                  },
+                  {
+                    "id": "class:cls:ctx_full:19828e5e1bc752cd",
+                    "kind": "closure_class",
+                    "closure_class_id": "cls:ctx_full:19828e5e1bc752cd",
+                    "context_id": "ctx_full",
+                    "label": "⊥",
+                    "representative_prop_ids": [
+                      "prop:sig0:ctx_bare:41e35ba1a1fd8b4cdc7f899b3b8f9442a7542f445170e8782e219732cc25c10f"
+                    ],
+                    "closure_size": 4,
+                    "consistency_status": "refuted-inconsistent",
+                    "consistency_lean": "OpenTheory.Generative.inconsistent_bot",
+                    "member_assumption_set_ids": [
+                      "aset:ctx_full:3c7dd198101bdfe5"
+                    ],
+                    "bridge_status": [],
+                    "value": 4,
+                    "children": []
+                  },
+                  {
+                    "id": "class:cls:ctx_full:53efb0bf2b454ffd",
+                    "kind": "closure_class",
+                    "closure_class_id": "cls:ctx_full:53efb0bf2b454ffd",
+                    "context_id": "ctx_full",
+                    "label": "LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f))",
+                    "representative_prop_ids": [
+                      "prop:sig0:ctx_metric:ecb543cea262f38e281fe7b2a9016d250fab40b128517b78c8995f6fc49a23cd"
+                    ],
+                    "closure_size": 4,
+                    "consistency_status": "witnessed",
+                    "consistency_lean": "OpenTheory.Generative.witness_lipGF",
+                    "member_assumption_set_ids": [
+                      "aset:ctx_full:8849f584487cac15"
+                    ],
+                    "bridge_status": [],
+                    "value": 4,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "class:cls:ctx_full:43254643123d00bc",
+                "kind": "closure_class",
+                "closure_class_id": "cls:ctx_full:43254643123d00bc",
+                "context_id": "ctx_full",
+                "label": "ProbLeX(E₂, δ₂)",
+                "representative_prop_ids": [
+                  "prop:sig0:ctx_prob:d52f2740738798e7bd06b0a3ae277886a8edf6c6d012f2954f1dc33ece58c7fb"
+                ],
+                "closure_size": 2,
+                "consistency_status": "witnessed",
+                "consistency_lean": "OpenTheory.Generative.disproved_probUnion_drop_e1",
+                "member_assumption_set_ids": [
+                  "aset:ctx_full:63025a01789d36dc"
+                ],
+                "bridge_status": [],
+                "value": 2,
+                "children": [
+                  {
+                    "id": "class:cls:ctx_full:6946748024cf4bad",
+                    "kind": "closure_class",
+                    "closure_class_id": "cls:ctx_full:6946748024cf4bad",
+                    "context_id": "ctx_full",
+                    "label": "ProbLeX(E₁, δ₁) ∧ ProbLeX(E₂, δ₂)",
+                    "representative_prop_ids": [
+                      "prop:sig0:ctx_prob:1831017da460fbfe3b27c4bc2b1ff438fdac012749643ea1a760164ceaae0243",
+                      "prop:sig0:ctx_prob:d52f2740738798e7bd06b0a3ae277886a8edf6c6d012f2954f1dc33ece58c7fb"
+                    ],
+                    "closure_size": 4,
+                    "consistency_status": "witnessed",
+                    "consistency_lean": "OpenTheory.Generative.witness_probE1_probE2",
+                    "member_assumption_set_ids": [
+                      "aset:ctx_full:9ff2b0a29a6800a4"
+                    ],
+                    "bridge_status": [],
+                    "value": 4,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "class:cls:ctx_full:501298a9e209c851",
+                "kind": "closure_class",
+                "closure_class_id": "cls:ctx_full:501298a9e209c851",
+                "context_id": "ctx_full",
+                "label": "CostLeYZ(g, B₂)",
+                "representative_prop_ids": [
+                  "prop:sig0:ctx_cost:0a421b2c86d7d2da8d2a0ab6243481679226993b3de32296404018531bebd08c"
+                ],
+                "closure_size": 2,
+                "consistency_status": "witnessed",
+                "consistency_lean": "OpenTheory.Generative.disproved_costComp_drop_f",
+                "member_assumption_set_ids": [
+                  "aset:ctx_full:507ed572cc0f4b18"
+                ],
+                "bridge_status": [],
+                "value": 2,
+                "children": [
+                  {
+                    "id": "class:cls:ctx_full:5b97b19a9ecb5b18",
+                    "kind": "closure_class",
+                    "closure_class_id": "cls:ctx_full:5b97b19a9ecb5b18",
+                    "context_id": "ctx_full",
+                    "label": "CostLeYZ(g, B₂) ∧ CostLeXY(f, B₁)",
+                    "representative_prop_ids": [
+                      "prop:sig0:ctx_cost:0a421b2c86d7d2da8d2a0ab6243481679226993b3de32296404018531bebd08c",
+                      "prop:sig0:ctx_cost:f8067167155dce28614017c3c34842a0a2e04e4b264c70073191e813a65322aa"
+                    ],
+                    "closure_size": 4,
+                    "consistency_status": "witnessed",
+                    "consistency_lean": "OpenTheory.Generative.witness_costF_costG",
+                    "member_assumption_set_ids": [
+                      "aset:ctx_full:9167bdbe77e9308e"
+                    ],
+                    "bridge_status": [
+                      {
+                        "access_model": "white-box",
+                        "bridge_status": "white-box-checkable"
+                      }
+                    ],
+                    "value": 4,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "class:cls:ctx_full:74af092a60e8789e",
+                "kind": "closure_class",
+                "closure_class_id": "cls:ctx_full:74af092a60e8789e",
+                "context_id": "ctx_full",
+                "label": "LipschitzYZ(L₂, g)",
+                "representative_prop_ids": [
+                  "prop:sig0:ctx_metric:3a92aa1939ff72d67d315161cbb95e3a6c228afd294627516dc9009411bba371"
+                ],
+                "closure_size": 2,
+                "consistency_status": "witnessed",
+                "consistency_lean": "OpenTheory.Generative.disproved_lipComp_drop_f",
+                "member_assumption_set_ids": [
+                  "aset:ctx_full:c5eaea078b6ac5ac"
+                ],
+                "bridge_status": [],
+                "value": 2,
+                "children": []
+              },
+              {
+                "id": "class:cls:ctx_full:762e6eac44f78818",
+                "kind": "closure_class",
+                "closure_class_id": "cls:ctx_full:762e6eac44f78818",
+                "context_id": "ctx_full",
+                "label": "CostLeXY(f, B₁)",
+                "representative_prop_ids": [
+                  "prop:sig0:ctx_cost:f8067167155dce28614017c3c34842a0a2e04e4b264c70073191e813a65322aa"
+                ],
+                "closure_size": 2,
+                "consistency_status": "witnessed",
+                "consistency_lean": "OpenTheory.Generative.disproved_costComp_drop_g",
+                "member_assumption_set_ids": [
+                  "aset:ctx_full:b388f9cf9247e638"
+                ],
+                "bridge_status": [],
+                "value": 2,
+                "children": []
+              },
+              {
+                "id": "class:cls:ctx_full:8c088caa630c55a7",
+                "kind": "closure_class",
+                "closure_class_id": "cls:ctx_full:8c088caa630c55a7",
+                "context_id": "ctx_full",
+                "label": "(LipschitzXY(L₁, f) ∧ ¬(LipschitzXY(L₁, f)))",
+                "representative_prop_ids": [
+                  "prop:sig0:ctx_metric:5e055f0b415be704be6be69e8f28b6a1a17866e05be75057e467b71e47c821d1"
+                ],
+                "closure_size": 2,
+                "consistency_status": "refuted-inconsistent",
+                "consistency_lean": "OpenTheory.Generative.inconsistent_and_contra",
+                "member_assumption_set_ids": [
+                  "aset:ctx_full:706f96d77279ecc7"
+                ],
+                "bridge_status": [],
+                "value": 2,
+                "children": []
+              },
+              {
+                "id": "class:cls:ctx_full:f31c3e00c8892a89",
+                "kind": "closure_class",
+                "closure_class_id": "cls:ctx_full:f31c3e00c8892a89",
+                "context_id": "ctx_full",
+                "label": "ProbLeX(E₁, δ₁)",
+                "representative_prop_ids": [
+                  "prop:sig0:ctx_prob:1831017da460fbfe3b27c4bc2b1ff438fdac012749643ea1a760164ceaae0243"
+                ],
+                "closure_size": 2,
+                "consistency_status": "witnessed",
+                "consistency_lean": "OpenTheory.Generative.disproved_probUnion_drop_e2",
+                "member_assumption_set_ids": [
+                  "aset:ctx_full:e66aff2f3a7fd217"
+                ],
+                "bridge_status": [],
+                "value": 2,
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -5,7 +5,7 @@ OpenTheory organizes the mathematics of deep learning in three parts.
 | Part | Holds | Organized by | Lean |
 | --- | --- | --- | --- |
 | **Assumption space** | learning problems | six axes | `Assumptions.Setting`, `Assumptions.<Axis>` |
-| **Theorem space** | theorems proved about regions of problems | 4 quantities × 4 modalities | `Theory.Pillars` |
+| **Theorem space (legacy projection)** | theorems proved about regions of problems | 4 quantities × 4 modalities *(legacy descriptive overlay; see `docs/design/FOUNDATIONS.md`)* | `Theory.Pillars` |
 | **Bridge** | how to decide from samples or queries that a real task lies near a region, what survives, and what no test can detect | five kinds of card, two access models | `Assumptions.Near`, `Bridge.*` |
 
 The first two say what is true where. The bridge says how a real task, whose structure nobody
@@ -147,10 +147,10 @@ What "systematic" means:
 Structures Mathlib does not have (Sobolev and Barron spaces, RKHS norms, curved manifolds)
 are planned primitives.
 
-## 3. The theorem space: 4 quantities × 4 modalities
+## 3. The legacy theorem-card projection: 4 quantities × 4 modalities
 
-Every theorem card names a **quantity** (`T1`–`T4`, what is measured) and a **modality**
-(`upper`, `lower`, `universal`, `exact`, what is proved about it on the region).
+Every legacy theorem card names a descriptive **quantity** (`T1`–`T4`, what is measured) and a **modality**
+(`upper`, `lower`, `universal`, `exact`, what is proved about it on the region). Per [`docs/design/FOUNDATIONS.md`](design/FOUNDATIONS.md), these labels are strictly a descriptive overlay for legacy atlas cards and never define, partition, or restrict the formal generative theorem space.
 
 | Quantity | Question | Lean (`Theory.Pillars`) |
 | --- | --- | --- |
@@ -175,10 +175,10 @@ term from the primitives of a region.
 `Universal.mono`). Every `lower` bound — on any quantity — passes *up*: one hard instance gives
 a lower bound for every family that contains it (`minimaxExcess_mono`).
 
-**Coverage matrix (map II.2).** Map II.1 arranges theorems on the 4 × 3 quantity × modality grid.
-Map II.2 scores every hand-written primitive against all 12 `(quantity, modality)` pairs — four
+**Coverage matrix (map II.2 — legacy descriptive projection).** Map II.1 arranges legacy theorem cards on the 4 × 4 quantity × modality grid.
+Map II.2 scores every hand-written primitive against all 16 `(quantity, modality)` pairs — four
 quantity columns (`T1`–`T4`), each showing four symbols for `upper`, `lower`, `universal` and `exact`
-(theorems with empty region, holding on all settings, are listed apart above the table). Through
+(theorems with empty region, holding on all settings, are listed apart above the table). Note: per [`docs/design/FOUNDATIONS.md`](design/FOUNDATIONS.md), `T1`–`T4` and the four modalities are strictly a legacy descriptive overlay, not a partition or completeness criterion for the formal theorem space. Through
 proved implications, a theorem with region `R` *covers* a primitive `p` on downward modalities
 (`upper`, `universal`) when `p` implies every primitive in `R`, and *touches* `p` when `R`
 implies `p`; on the upward modality (`lower`) the two directions reverse. Each cell is covered
@@ -286,12 +286,7 @@ all 65,536 functions `F₂⁴ → F₂`) and on planted pools otherwise (`Z₅²
 generator votes are checked one at a time (`generator_accept_le`), not as the joint event of
 `locate_groupLaw`.
 
-**Limits of the bridge today.** Task distance is for noiseless tasks (the pinned Mathlib has no
-total-variation distance between measures). Transfer covers the risk of fixed parameters, not of
-trained ones. Both chains assume IID training samples (the grokking protocol draws without
-replacement). A local-to-global card with no proved constant, and every world primitive with status
-*open* under either access model, is a gap of the bridge (map III.3). Card format:
-[atlas/bridge/README.md](../atlas/bridge/README.md).
+**Limits of the legacy bridge today.** Legacy `Assumptions.taskDist` is formulated for noiseless tasks (pinned Mathlib `56a00585` now provides both `SignedMeasure.totalVariation` and `InformationTheory.klDiv` for stochastic/distributional extensions in the systematic Bridge layer). Legacy transfer covers the risk of fixed parameters, not of trained ones. Both legacy chains assume IID training samples (the grokking protocol draws without replacement). A local-to-global card with no proved constant, and every world primitive with status *open* under either access model, is a gap of the legacy bridge (map III.3). Card format: [atlas/bridge/README.md](../atlas/bridge/README.md).
 
 **Specs and the atlas.** Verification claims ([docs/specs.md](specs.md)) connect to the atlas
 through their statistical assumptions: a spec assumption of kind `region` names an atlas primitive,
@@ -305,7 +300,7 @@ state the same guarantee on a setting (such as `heldout-error` → `demo-heldout
 ## 5. The roadmap this gives
 
 1. **Start at a point.** Pick an instance, for example modular addition or sparse parity, fix an
-   architecture and an algorithm, and prove the four quantities (T1–T4) there.
+   architecture and an algorithm, and prove theorems across the relevant quantities (legacy labels T1–T4).
 2. **Widen the region.** Drop or weaken one primitive at a time: from a fixed prime to all
    primes, from without replacement to exchangeable, from one MLP to a family. Each widening is
    a new theorem card with a larger region.

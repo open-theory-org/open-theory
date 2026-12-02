@@ -31,7 +31,7 @@ Only the kernel and the Lean statements are trusted. Producers are not.
 
 **Lean layout.**
 
-- `lakefile.lean` builds the root module `OpenTheory` (`formal/OpenTheory.lean`), the layer modules (`Checks.…`, `Foundations.…`, `Models.…`, `Properties.…`, `Theory.…`, `Scopes.…`, `Specs.…`) from `formal/core/`, the executables `audit_axioms` and `ot_kernel`, and `CertifiedDigits` from `formal/certificates/` (kernel-checked instances the producers write).
-- `formal/core/` is layered bottom-up: Checks → Foundations → Models → Assumptions → Properties → Theory → Scopes → Specs. `Checks` imports only Lean's core, so certificate checks run in a tiny kernel environment. A module imports only its own layer and earlier ones. See [formal/README.md](../../formal/README.md).
+- `lakefile.lean` builds the root module `OpenTheory` (`formal/OpenTheory.lean`), the layer modules (`Checks.…`, `Foundations.…`, `Models.…`, `Assumptions.…`, `Properties.…`, `Theory.…`, `Bridge.…`, `Scopes.…`, `Specs.…`) from `formal/core/`, the executables `audit_axioms` and `ot_kernel`, and `CertifiedDigits` from `formal/certificates/` (kernel-checked instances the producers write).
+- `formal/core/` is layered bottom-up: Checks → Foundations → Models → Assumptions → Properties → Theory → Bridge → Scopes → Specs. `Checks` imports only Lean's core, so certificate checks run in a tiny kernel environment. A module imports only its own layer and earlier ones, and every module in `formal/core/` must be transitively imported by `formal/OpenTheory.lean`. See [formal/README.md](../../formal/README.md).
 - The vendored ports are in `formal/vendors/`.
 - The axiom-audit executable is `verifier/backends/formal/audit_axioms.lean`.

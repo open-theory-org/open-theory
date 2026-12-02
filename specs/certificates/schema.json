@@ -11,7 +11,20 @@
       "type": "object",
       "required": ["type", "version"],
       "properties": {
-        "type": {"enum": ["heldout-error", "pool-rate"]},
+        "type": {
+          "enum": [
+            "heldout-error",
+            "pool-rate",
+            "judged-rate",
+            "rate-gap",
+            "rate-ratio",
+            "mlp-exact",
+            "occam-code-error",
+            "pacbayes-error",
+            "robust-region"
+          ],
+          "description": "All 9 claim types in specs/claims/. Active `ot verify` handlers currently implement heldout-error, pool-rate, judged-rate, rate-gap, and rate-ratio; mlp-exact, occam-code-error, pacbayes-error, and robust-region are specified claim schemas pending verifier handlers."
+        },
         "version": {"const": "0.1"},
         "errors": {"type": "integer", "minimum": 0, "description": "claimed held-out error count k"},
         "count": {"type": "integer", "minimum": 0, "description": "pool-rate: claimed number of sampled failures k"},

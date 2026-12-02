@@ -1,0 +1,741 @@
+{
+  "schema_version": "1.0",
+  "kind": "theorems-treemap",
+  "source_graph_schema": "1.0",
+  "single_occurrence_invariant": true,
+  "total_sequents": 20,
+  "root": {
+    "id": "root:theorems",
+    "kind": "root",
+    "label": "OpenTheory Theorem Space (sig0)",
+    "children": [
+      {
+        "id": "ctx:ctx_full",
+        "kind": "context",
+        "context_id": "ctx_full",
+        "label": "ctx_full",
+        "value": 20,
+        "children": [
+          {
+            "id": "region:cls:ctx_full:aa7a050c04e6f590",
+            "kind": "assumption_region",
+            "closure_class_id": "cls:ctx_full:aa7a050c04e6f590",
+            "context_id": "ctx_full",
+            "label": "⊤ (empty assumptions)",
+            "consistency_status": "witnessed",
+            "value": 20,
+            "children": [
+              {
+                "id": "head:ctx_full:cls:ctx_full:aa7a050c04e6f590:imp",
+                "kind": "conclusion_head",
+                "head": "imp",
+                "label": "imp",
+                "value": 1,
+                "children": [
+                  {
+                    "id": "seq:seq_vacuous_imp_contra",
+                    "kind": "sequent_leaf",
+                    "sequent_id": "seq_vacuous_imp_contra",
+                    "label": "∅ ⊢ ((LipschitzXY(L₁, f) ∧ ¬(LipschitzXY(L₁, f))) → ContinuousXZ(compXYZ(g, f)))",
+                    "status": "proved-antecedent-vacuous",
+                    "tier": "tier1-logical",
+                    "certified_by_lean": true,
+                    "currently_subset_minimal_in_R": true,
+                    "currently_weakest_class_in_R": true,
+                    "proved_subset_minimal": false,
+                    "tags": [
+                      "vacuity-guard"
+                    ],
+                    "value": 1,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "region:cls:ctx_full:1444ea427bca42b3",
+                "kind": "assumption_region",
+                "closure_class_id": "cls:ctx_full:1444ea427bca42b3",
+                "context_id": "ctx_full",
+                "label": "MeasurableXY(f)",
+                "consistency_status": "unknown",
+                "value": 8,
+                "children": [
+                  {
+                    "id": "head:ctx_full:cls:ctx_full:1444ea427bca42b3:pred:ContinuousXY",
+                    "kind": "conclusion_head",
+                    "head": "pred:ContinuousXY",
+                    "label": "pred:ContinuousXY",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "seq:seq_unresolved_meas_imp_cont",
+                        "kind": "sequent_leaf",
+                        "sequent_id": "seq_unresolved_meas_imp_cont",
+                        "label": "MeasurableXY(f) ⊢ ContinuousXY(f)",
+                        "status": "unresolved",
+                        "tier": "none",
+                        "certified_by_lean": false,
+                        "currently_subset_minimal_in_R": false,
+                        "currently_weakest_class_in_R": false,
+                        "proved_subset_minimal": false,
+                        "tags": [
+                          "open"
+                        ],
+                        "value": 1,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "region:cls:ctx_full:6d6d380425e036fe",
+                    "kind": "assumption_region",
+                    "closure_class_id": "cls:ctx_full:6d6d380425e036fe",
+                    "context_id": "ctx_full",
+                    "label": "ContinuousXY(f)",
+                    "consistency_status": "witnessed",
+                    "value": 7,
+                    "children": [
+                      {
+                        "id": "head:ctx_full:cls:ctx_full:6d6d380425e036fe:pred:LipschitzXY",
+                        "kind": "conclusion_head",
+                        "head": "pred:LipschitzXY",
+                        "label": "pred:LipschitzXY",
+                        "value": 1,
+                        "children": [
+                          {
+                            "id": "seq:seq_disproved_cont_imp_lip",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "seq_disproved_cont_imp_lip",
+                            "label": "ContinuousXY(f) ⊢ LipschitzXY(L₁, f)",
+                            "status": "disproved",
+                            "tier": "none",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": false,
+                            "currently_weakest_class_in_R": false,
+                            "proved_subset_minimal": false,
+                            "tags": [
+                              "countermodel",
+                              "metric"
+                            ],
+                            "value": 1,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "head:ctx_full:cls:ctx_full:6d6d380425e036fe:pred:MeasurableXY",
+                        "kind": "conclusion_head",
+                        "head": "pred:MeasurableXY",
+                        "label": "pred:MeasurableXY",
+                        "value": 1,
+                        "children": [
+                          {
+                            "id": "seq:seq_cont_meas_f",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "seq_cont_meas_f",
+                            "label": "ContinuousXY(f) ⊢ MeasurableXY(f)",
+                            "status": "proved-nonvacuous",
+                            "tier": "tier2-substantive",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": true,
+                            "currently_weakest_class_in_R": false,
+                            "proved_subset_minimal": false,
+                            "tags": [
+                              "topology",
+                              "borel",
+                              "measure"
+                            ],
+                            "value": 1,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "region:cls:ctx_full:0d6786e3ab035787",
+                        "kind": "assumption_region",
+                        "closure_class_id": "cls:ctx_full:0d6786e3ab035787",
+                        "context_id": "ctx_full",
+                        "label": "LipschitzXY(L₁, f)",
+                        "consistency_status": "witnessed",
+                        "value": 5,
+                        "children": [
+                          {
+                            "id": "head:ctx_full:cls:ctx_full:0d6786e3ab035787:pred:ContinuousXY",
+                            "kind": "conclusion_head",
+                            "head": "pred:ContinuousXY",
+                            "label": "pred:ContinuousXY",
+                            "value": 1,
+                            "children": [
+                              {
+                                "id": "seq:seq_lip_cont_f",
+                                "kind": "sequent_leaf",
+                                "sequent_id": "seq_lip_cont_f",
+                                "label": "LipschitzXY(L₁, f) ⊢ ContinuousXY(f)",
+                                "status": "proved-nonvacuous",
+                                "tier": "tier2-substantive",
+                                "certified_by_lean": true,
+                                "currently_subset_minimal_in_R": true,
+                                "currently_weakest_class_in_R": false,
+                                "proved_subset_minimal": false,
+                                "tags": [
+                                  "metric",
+                                  "topology",
+                                  "T1"
+                                ],
+                                "value": 1,
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "id": "head:ctx_full:cls:ctx_full:0d6786e3ab035787:pred:CostLeXY",
+                            "kind": "conclusion_head",
+                            "head": "pred:CostLeXY",
+                            "label": "pred:CostLeXY",
+                            "value": 1,
+                            "children": [
+                              {
+                                "id": "seq:seq_uninvestigated_lip_imp_cost",
+                                "kind": "sequent_leaf",
+                                "sequent_id": "seq_uninvestigated_lip_imp_cost",
+                                "label": "LipschitzXY(L₁, f) ⊢ CostLeXY(f, B₁)",
+                                "status": "uninvestigated",
+                                "tier": "none",
+                                "certified_by_lean": false,
+                                "currently_subset_minimal_in_R": false,
+                                "currently_weakest_class_in_R": false,
+                                "proved_subset_minimal": false,
+                                "tags": [
+                                  "orthogonal-branches"
+                                ],
+                                "value": 1,
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "id": "head:ctx_full:cls:ctx_full:0d6786e3ab035787:pred:LipschitzXZ",
+                            "kind": "conclusion_head",
+                            "head": "pred:LipschitzXZ",
+                            "label": "pred:LipschitzXZ",
+                            "value": 1,
+                            "children": [
+                              {
+                                "id": "seq:seq_disproved_lip_comp_drop_g",
+                                "kind": "sequent_leaf",
+                                "sequent_id": "seq_disproved_lip_comp_drop_g",
+                                "label": "LipschitzXY(L₁, f) ⊢ LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f))",
+                                "status": "disproved",
+                                "tier": "none",
+                                "certified_by_lean": true,
+                                "currently_subset_minimal_in_R": false,
+                                "currently_weakest_class_in_R": false,
+                                "proved_subset_minimal": false,
+                                "tags": [
+                                  "countermodel",
+                                  "minimality"
+                                ],
+                                "value": 1,
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "id": "region:cls:ctx_full:683693791f1b4afb",
+                            "kind": "assumption_region",
+                            "closure_class_id": "cls:ctx_full:683693791f1b4afb",
+                            "context_id": "ctx_full",
+                            "label": "LipschitzXY(L₁, f) ∧ LipschitzYZ(L₂, g)",
+                            "consistency_status": "witnessed",
+                            "value": 2,
+                            "children": [
+                              {
+                                "id": "head:ctx_full:cls:ctx_full:683693791f1b4afb:pred:LipschitzXZ",
+                                "kind": "conclusion_head",
+                                "head": "pred:LipschitzXZ",
+                                "label": "pred:LipschitzXZ",
+                                "value": 1,
+                                "children": [
+                                  {
+                                    "id": "seq:seq_lip_comp",
+                                    "kind": "sequent_leaf",
+                                    "sequent_id": "seq_lip_comp",
+                                    "label": "LipschitzXY(L₁, f), LipschitzYZ(L₂, g) ⊢ LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f))",
+                                    "status": "proved-nonvacuous",
+                                    "tier": "tier2-substantive",
+                                    "certified_by_lean": true,
+                                    "currently_subset_minimal_in_R": true,
+                                    "currently_weakest_class_in_R": false,
+                                    "proved_subset_minimal": true,
+                                    "tags": [
+                                      "metric",
+                                      "composition",
+                                      "T1"
+                                    ],
+                                    "value": 1,
+                                    "children": []
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "head:ctx_full:cls:ctx_full:683693791f1b4afb:pred:MeasurableXZ",
+                                "kind": "conclusion_head",
+                                "head": "pred:MeasurableXZ",
+                                "label": "pred:MeasurableXZ",
+                                "value": 1,
+                                "children": [
+                                  {
+                                    "id": "seq:seq_lip_to_meas_gf",
+                                    "kind": "sequent_leaf",
+                                    "sequent_id": "seq_lip_to_meas_gf",
+                                    "label": "LipschitzXY(L₁, f), LipschitzYZ(L₂, g) ⊢ MeasurableXZ(compXYZ(g, f))",
+                                    "status": "proved-nonvacuous",
+                                    "tier": "tier2-substantive",
+                                    "certified_by_lean": true,
+                                    "currently_subset_minimal_in_R": true,
+                                    "currently_weakest_class_in_R": false,
+                                    "proved_subset_minimal": false,
+                                    "tags": [
+                                      "metric",
+                                      "borel",
+                                      "composed-chain"
+                                    ],
+                                    "value": 1,
+                                    "children": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "region:cls:ctx_full:36b89c4a0004b728",
+                "kind": "assumption_region",
+                "closure_class_id": "cls:ctx_full:36b89c4a0004b728",
+                "context_id": "ctx_full",
+                "label": "ContinuousXZ(compXYZ(g, f))",
+                "consistency_status": "witnessed",
+                "value": 4,
+                "children": [
+                  {
+                    "id": "head:ctx_full:cls:ctx_full:36b89c4a0004b728:pred:MeasurableXZ",
+                    "kind": "conclusion_head",
+                    "head": "pred:MeasurableXZ",
+                    "label": "pred:MeasurableXZ",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "seq:seq_cont_meas_gf",
+                        "kind": "sequent_leaf",
+                        "sequent_id": "seq_cont_meas_gf",
+                        "label": "ContinuousXZ(compXYZ(g, f)) ⊢ MeasurableXZ(compXYZ(g, f))",
+                        "status": "proved-nonvacuous",
+                        "tier": "tier2-substantive",
+                        "certified_by_lean": true,
+                        "currently_subset_minimal_in_R": true,
+                        "currently_weakest_class_in_R": true,
+                        "proved_subset_minimal": false,
+                        "tags": [
+                          "topology",
+                          "borel",
+                          "shared-prop"
+                        ],
+                        "value": 1,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "region:cls:ctx_full:0c0b38a8f61aa92b",
+                    "kind": "assumption_region",
+                    "closure_class_id": "cls:ctx_full:0c0b38a8f61aa92b",
+                    "context_id": "ctx_full",
+                    "label": "ContinuousYZ(g) ∧ ContinuousXY(f)",
+                    "consistency_status": "witnessed",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "head:ctx_full:cls:ctx_full:0c0b38a8f61aa92b:pred:ContinuousXZ",
+                        "kind": "conclusion_head",
+                        "head": "pred:ContinuousXZ",
+                        "label": "pred:ContinuousXZ",
+                        "value": 1,
+                        "children": [
+                          {
+                            "id": "seq:seq_cont_comp",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "seq_cont_comp",
+                            "label": "ContinuousYZ(g), ContinuousXY(f) ⊢ ContinuousXZ(compXYZ(g, f))",
+                            "status": "proved-nonvacuous",
+                            "tier": "tier2-substantive",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": true,
+                            "currently_weakest_class_in_R": false,
+                            "proved_subset_minimal": false,
+                            "tags": [
+                              "topology",
+                              "composition"
+                            ],
+                            "value": 1,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "region:cls:ctx_full:19828e5e1bc752cd",
+                    "kind": "assumption_region",
+                    "closure_class_id": "cls:ctx_full:19828e5e1bc752cd",
+                    "context_id": "ctx_full",
+                    "label": "⊥",
+                    "consistency_status": "refuted-inconsistent",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "head:ctx_full:cls:ctx_full:19828e5e1bc752cd:pred:ContinuousXZ",
+                        "kind": "conclusion_head",
+                        "head": "pred:ContinuousXZ",
+                        "label": "pred:ContinuousXZ",
+                        "value": 1,
+                        "children": [
+                          {
+                            "id": "seq:seq_vacuous_bot",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "seq_vacuous_bot",
+                            "label": "⊥ ⊢ ContinuousXZ(compXYZ(g, f))",
+                            "status": "proved-vacuous",
+                            "tier": "tier1-logical",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": true,
+                            "currently_weakest_class_in_R": false,
+                            "proved_subset_minimal": false,
+                            "tags": [
+                              "vacuity-guard"
+                            ],
+                            "value": 1,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "region:cls:ctx_full:53efb0bf2b454ffd",
+                    "kind": "assumption_region",
+                    "closure_class_id": "cls:ctx_full:53efb0bf2b454ffd",
+                    "context_id": "ctx_full",
+                    "label": "LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f))",
+                    "consistency_status": "witnessed",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "head:ctx_full:cls:ctx_full:53efb0bf2b454ffd:pred:ContinuousXZ",
+                        "kind": "conclusion_head",
+                        "head": "pred:ContinuousXZ",
+                        "label": "pred:ContinuousXZ",
+                        "value": 1,
+                        "children": [
+                          {
+                            "id": "seq:seq_lip_cont_gf",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "seq_lip_cont_gf",
+                            "label": "LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f)) ⊢ ContinuousXZ(compXYZ(g, f))",
+                            "status": "proved-nonvacuous",
+                            "tier": "tier2-substantive",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": true,
+                            "currently_weakest_class_in_R": false,
+                            "proved_subset_minimal": false,
+                            "tags": [
+                              "metric",
+                              "topology",
+                              "shared-prop"
+                            ],
+                            "value": 1,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "region:cls:ctx_full:43254643123d00bc",
+                "kind": "assumption_region",
+                "closure_class_id": "cls:ctx_full:43254643123d00bc",
+                "context_id": "ctx_full",
+                "label": "ProbLeX(E₂, δ₂)",
+                "consistency_status": "witnessed",
+                "value": 2,
+                "children": [
+                  {
+                    "id": "head:ctx_full:cls:ctx_full:43254643123d00bc:pred:ProbLeX",
+                    "kind": "conclusion_head",
+                    "head": "pred:ProbLeX",
+                    "label": "pred:ProbLeX",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "seq:seq_disproved_prob_union_drop_e1",
+                        "kind": "sequent_leaf",
+                        "sequent_id": "seq_disproved_prob_union_drop_e1",
+                        "label": "ProbLeX(E₂, δ₂) ⊢ ProbLeX(unionX(E₁, E₂), ennrealAdd(δ₁, δ₂))",
+                        "status": "disproved",
+                        "tier": "none",
+                        "certified_by_lean": true,
+                        "currently_subset_minimal_in_R": false,
+                        "currently_weakest_class_in_R": false,
+                        "proved_subset_minimal": false,
+                        "tags": [
+                          "countermodel",
+                          "minimality"
+                        ],
+                        "value": 1,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "region:cls:ctx_full:6946748024cf4bad",
+                    "kind": "assumption_region",
+                    "closure_class_id": "cls:ctx_full:6946748024cf4bad",
+                    "context_id": "ctx_full",
+                    "label": "ProbLeX(E₁, δ₁) ∧ ProbLeX(E₂, δ₂)",
+                    "consistency_status": "witnessed",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "head:ctx_full:cls:ctx_full:6946748024cf4bad:pred:ProbLeX",
+                        "kind": "conclusion_head",
+                        "head": "pred:ProbLeX",
+                        "label": "pred:ProbLeX",
+                        "value": 1,
+                        "children": [
+                          {
+                            "id": "seq:seq_prob_union",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "seq_prob_union",
+                            "label": "ProbLeX(E₁, δ₁), ProbLeX(E₂, δ₂) ⊢ ProbLeX(unionX(E₁, E₂), ennrealAdd(δ₁, δ₂))",
+                            "status": "proved-nonvacuous",
+                            "tier": "tier2-substantive",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": true,
+                            "currently_weakest_class_in_R": true,
+                            "proved_subset_minimal": true,
+                            "tags": [
+                              "probability",
+                              "T2"
+                            ],
+                            "value": 1,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "region:cls:ctx_full:501298a9e209c851",
+                "kind": "assumption_region",
+                "closure_class_id": "cls:ctx_full:501298a9e209c851",
+                "context_id": "ctx_full",
+                "label": "CostLeYZ(g, B₂)",
+                "consistency_status": "witnessed",
+                "value": 2,
+                "children": [
+                  {
+                    "id": "head:ctx_full:cls:ctx_full:501298a9e209c851:pred:CostLeXZ",
+                    "kind": "conclusion_head",
+                    "head": "pred:CostLeXZ",
+                    "label": "pred:CostLeXZ",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "seq:seq_disproved_cost_comp_drop_f",
+                        "kind": "sequent_leaf",
+                        "sequent_id": "seq_disproved_cost_comp_drop_f",
+                        "label": "CostLeYZ(g, B₂) ⊢ CostLeXZ(compXYZ(g, f), natAdd(B₂, B₁))",
+                        "status": "disproved",
+                        "tier": "none",
+                        "certified_by_lean": true,
+                        "currently_subset_minimal_in_R": false,
+                        "currently_weakest_class_in_R": false,
+                        "proved_subset_minimal": false,
+                        "tags": [
+                          "countermodel",
+                          "minimality"
+                        ],
+                        "value": 1,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "region:cls:ctx_full:5b97b19a9ecb5b18",
+                    "kind": "assumption_region",
+                    "closure_class_id": "cls:ctx_full:5b97b19a9ecb5b18",
+                    "context_id": "ctx_full",
+                    "label": "CostLeYZ(g, B₂) ∧ CostLeXY(f, B₁)",
+                    "consistency_status": "witnessed",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "head:ctx_full:cls:ctx_full:5b97b19a9ecb5b18:pred:CostLeXZ",
+                        "kind": "conclusion_head",
+                        "head": "pred:CostLeXZ",
+                        "label": "pred:CostLeXZ",
+                        "value": 1,
+                        "children": [
+                          {
+                            "id": "seq:seq_cost_comp",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "seq_cost_comp",
+                            "label": "CostLeYZ(g, B₂), CostLeXY(f, B₁) ⊢ CostLeXZ(compXYZ(g, f), natAdd(B₂, B₁))",
+                            "status": "proved-nonvacuous",
+                            "tier": "tier2-substantive",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": true,
+                            "currently_weakest_class_in_R": true,
+                            "proved_subset_minimal": true,
+                            "tags": [
+                              "cost",
+                              "T4"
+                            ],
+                            "value": 1,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "region:cls:ctx_full:74af092a60e8789e",
+                "kind": "assumption_region",
+                "closure_class_id": "cls:ctx_full:74af092a60e8789e",
+                "context_id": "ctx_full",
+                "label": "LipschitzYZ(L₂, g)",
+                "consistency_status": "witnessed",
+                "value": 1,
+                "children": [
+                  {
+                    "id": "head:ctx_full:cls:ctx_full:74af092a60e8789e:pred:LipschitzXZ",
+                    "kind": "conclusion_head",
+                    "head": "pred:LipschitzXZ",
+                    "label": "pred:LipschitzXZ",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "seq:seq_disproved_lip_comp_drop_f",
+                        "kind": "sequent_leaf",
+                        "sequent_id": "seq_disproved_lip_comp_drop_f",
+                        "label": "LipschitzYZ(L₂, g) ⊢ LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f))",
+                        "status": "disproved",
+                        "tier": "none",
+                        "certified_by_lean": true,
+                        "currently_subset_minimal_in_R": false,
+                        "currently_weakest_class_in_R": false,
+                        "proved_subset_minimal": false,
+                        "tags": [
+                          "countermodel",
+                          "minimality"
+                        ],
+                        "value": 1,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "region:cls:ctx_full:762e6eac44f78818",
+                "kind": "assumption_region",
+                "closure_class_id": "cls:ctx_full:762e6eac44f78818",
+                "context_id": "ctx_full",
+                "label": "CostLeXY(f, B₁)",
+                "consistency_status": "witnessed",
+                "value": 1,
+                "children": [
+                  {
+                    "id": "head:ctx_full:cls:ctx_full:762e6eac44f78818:pred:CostLeXZ",
+                    "kind": "conclusion_head",
+                    "head": "pred:CostLeXZ",
+                    "label": "pred:CostLeXZ",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "seq:seq_disproved_cost_comp_drop_g",
+                        "kind": "sequent_leaf",
+                        "sequent_id": "seq_disproved_cost_comp_drop_g",
+                        "label": "CostLeXY(f, B₁) ⊢ CostLeXZ(compXYZ(g, f), natAdd(B₂, B₁))",
+                        "status": "disproved",
+                        "tier": "none",
+                        "certified_by_lean": true,
+                        "currently_subset_minimal_in_R": false,
+                        "currently_weakest_class_in_R": false,
+                        "proved_subset_minimal": false,
+                        "tags": [
+                          "countermodel",
+                          "minimality"
+                        ],
+                        "value": 1,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "region:cls:ctx_full:f31c3e00c8892a89",
+                "kind": "assumption_region",
+                "closure_class_id": "cls:ctx_full:f31c3e00c8892a89",
+                "context_id": "ctx_full",
+                "label": "ProbLeX(E₁, δ₁)",
+                "consistency_status": "witnessed",
+                "value": 1,
+                "children": [
+                  {
+                    "id": "head:ctx_full:cls:ctx_full:f31c3e00c8892a89:pred:ProbLeX",
+                    "kind": "conclusion_head",
+                    "head": "pred:ProbLeX",
+                    "label": "pred:ProbLeX",
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "seq:seq_disproved_prob_union_drop_e2",
+                        "kind": "sequent_leaf",
+                        "sequent_id": "seq_disproved_prob_union_drop_e2",
+                        "label": "ProbLeX(E₁, δ₁) ⊢ ProbLeX(unionX(E₁, E₂), ennrealAdd(δ₁, δ₂))",
+                        "status": "disproved",
+                        "tier": "none",
+                        "certified_by_lean": true,
+                        "currently_subset_minimal_in_R": false,
+                        "currently_weakest_class_in_R": false,
+                        "proved_subset_minimal": false,
+                        "tags": [
+                          "countermodel",
+                          "minimality"
+                        ],
+                        "value": 1,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

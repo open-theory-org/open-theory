@@ -1,3 +1,4 @@
+import Checks.Budget
 import Foundations.Data.Sample
 import Foundations.Data.Foundation
 import Foundations.Data.Spectrum
@@ -161,3 +162,4 @@ import Bridge.Demo.ModularAddition
 import Bridge.Demo.RealWorld
 import Bridge.Demo.Thresholds
 import Bridge.Demo.GroupLaw
+import Specs.Generative.SeedTheory

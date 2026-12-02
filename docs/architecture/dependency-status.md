@@ -5,10 +5,8 @@ compatible or that every theorem in it satisfies our axiom policy.
 
 ## Common environment
 
-Lean `v4.34.0`, Mathlib `5ed2965256430c3649e86755f9576b54eca72435`.
-The root configuration and Lake manifest pin the actual dependency graph.
-The existing OpenTheory library builds on this pair after replacing the removed
-`BigOperators.Group.Finset` import and explicitly importing `Fintype.Fin`.
+Current pinned toolchain in `lean-toolchain` and `lake-manifest.json`: **Lean `v4.35.0`** (Mathlib `56a00585`, TorchLean `1c08e752`, Hironaka `044d89c9`).
+The historical inspection table below records the earlier `v4.34.0` / Mathlib `5ed29652` evaluation pass that selected and vendored upstream subsets; `lake-manifest.json` is the source of truth for current pinned revisions.
 
 | Repository | Inspected commit | Declared Lean | Integration |
 |---|---|---|---|
@@ -17,7 +15,7 @@ The existing OpenTheory library builds on this pair after replacing the removed
 | Optlib | `5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3` | 4.13.0 | Source inspected; not built on the common toolchain |
 | FoML / lean-rademacher | `db9f18714b0b9934553c37db1b41250462dc7faa` | 4.32.0 | Four unmodified deterministic-ERM modules vendored; confidence-theorem compatibility probe failed |
 | StatLean | `d41b0bb4c68a36721b8bf8ad191af47a44670b9c` | 4.29.1 | Eight-module finite-class PAC subset vendored; one definitional compatibility patch |
-| SLT / lean-stat-learning-theory | `d0f506f0a695018265dccb33bcb05e2f5ca1c876` | 4.32.0 | Four-module matrix perturbation subset (Courant–Fischer, Eckart–Young–Mirsky, Weyl, Davis–Kahan) vendored in `vendor/SLT`; one `simp` compatibility patch |
+| SLT / lean-stat-learning-theory | `d0f506f0a695018265dccb33bcb05e2f5ca1c876` | 4.32.0 | Four-module matrix perturbation subset (Courant–Fischer, Eckart–Young–Mirsky, Weyl, Davis–Kahan) vendored in `formal/vendors/SLT`; one `simp` compatibility patch |
 | Arlib | `6262f60ad7556be62e94e87f6b5811cf299e7d94` | 4.33.0 | Source inspected; compatibility pending |
 | ProbabilityApproximation | `a2fc5bda874d9b69186c0ba165bf79f3b9897662` | 4.32.0 | Source inspected; compatibility pending |
 | ArtificialTheorems | `0cc7308db111442198cdb6b5ee09be28fb6b56a3` | 4.27.0 | Source inspected; SafeVerify/lean4checker dependencies need evaluation |
@@ -34,15 +32,15 @@ older moving-branch version observations should not override this pinned record.
 
 ## Trust and acceptance
 
-The FoML subset is recorded in `vendor/FoML/README.md`, with its MIT license.
-`Generalization/StatisticalBridge.lean` connects empirical/population risks,
+The FoML subset is recorded in `formal/vendors/FoML/README.md`, with its MIT license.
+`formal/core/Theory/Learning/StatisticalBridge.lean` connects empirical/population risks,
 proves bounded-loss integrability, and reuses the deterministic approximate-ERM
 oracle inequality. Its optimization and uniform-deviation premises are explicit.
 The larger FoML confidence-theorem probe fails in set simplification,
 symmetrization and McDiarmid APIs on 4.34; no FoML high-probability theorem is
 integrated.
 
-The alternative narrow StatLean path is recorded in `vendor/StatLean/README.md`
+The alternative narrow StatLean path is recorded in `formal/vendors/StatLean/README.md`
 with its Apache-2.0 license. It reuses the project's sub-Gaussian Hoeffding,
 finite-union, uniform-convergence and agnostic-PAC proofs. One compatibility
 change unfolds a local measure abbreviation and function composition; the

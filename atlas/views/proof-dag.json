@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.0",
+  "kind": "proof-dag",
+  "nodes": [
+    {
+      "sequent_id": "seq_cont_comp",
+      "context_id": "ctx_full",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "ruleContComp",
+      "lean_decl": "OpenTheory.Generative.valid_contComp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivContComp",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivContComp",
+        "OpenTheory.Generative.formContF",
+        "OpenTheory.Generative.formContG",
+        "OpenTheory.Generative.formContGF",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    },
+    {
+      "sequent_id": "seq_cont_meas_f",
+      "context_id": "ctx_full",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "ruleContMeasF",
+      "lean_decl": "OpenTheory.Generative.valid_contMeasF",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivContMeasF",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivContMeasF",
+        "OpenTheory.Generative.formContF",
+        "OpenTheory.Generative.formMeasF",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    },
+    {
+      "sequent_id": "seq_cont_meas_gf",
+      "context_id": "ctx_full",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "ruleContMeasGF",
+      "lean_decl": "OpenTheory.Generative.valid_contMeasGF",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivContMeasGF",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivContMeasGF",
+        "OpenTheory.Generative.formContGF",
+        "OpenTheory.Generative.formMeasGF",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    },
+    {
+      "sequent_id": "seq_cost_comp",
+      "context_id": "ctx_full",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "ruleCostComp",
+      "lean_decl": "OpenTheory.Generative.valid_costComp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivCostComp",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivCostComp",
+        "OpenTheory.Generative.formCostF",
+        "OpenTheory.Generative.formCostG",
+        "OpenTheory.Generative.formCostGF",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    },
+    {
+      "sequent_id": "seq_disproved_cont_imp_lip",
+      "context_id": "ctx_full",
+      "status": "disproved",
+      "tier": "none",
+      "proof_kind": null,
+      "rule_id": null,
+      "lean_decl": null,
+      "axioms": [],
+      "certified_by_lean": false,
+      "used_library_decls": []
+    },
+    {
+      "sequent_id": "seq_disproved_cost_comp_drop_f",
+      "context_id": "ctx_full",
+      "status": "disproved",
+      "tier": "none",
+      "proof_kind": null,
+      "rule_id": null,
+      "lean_decl": null,
+      "axioms": [],
+      "certified_by_lean": false,
+      "used_library_decls": []
+    },
+    {
+      "sequent_id": "seq_disproved_cost_comp_drop_g",
+      "context_id": "ctx_full",
+      "status": "disproved",
+      "tier": "none",
+      "proof_kind": null,
+      "rule_id": null,
+      "lean_decl": null,
+      "axioms": [],
+      "certified_by_lean": false,
+      "used_library_decls": []
+    },
+    {
+      "sequent_id": "seq_disproved_lip_comp_drop_f",
+      "context_id": "ctx_full",
+      "status": "disproved",
+      "tier": "none",
+      "proof_kind": null,
+      "rule_id": null,
+      "lean_decl": null,
+      "axioms": [],
+      "certified_by_lean": false,
+      "used_library_decls": []
+    },
+    {
+      "sequent_id": "seq_disproved_lip_comp_drop_g",
+      "context_id": "ctx_full",
+      "status": "disproved",
+      "tier": "none",
+      "proof_kind": null,
+      "rule_id": null,
+      "lean_decl": null,
+      "axioms": [],
+      "certified_by_lean": false,
+      "used_library_decls": []
+    },
+    {
+      "sequent_id": "seq_disproved_prob_union_drop_e1",
+      "context_id": "ctx_full",
+      "status": "disproved",
+      "tier": "none",
+      "proof_kind": null,
+      "rule_id": null,
+      "lean_decl": null,
+      "axioms": [],
+      "certified_by_lean": false,
+      "used_library_decls": []
+    },
+    {
+      "sequent_id": "seq_disproved_prob_union_drop_e2",
+      "context_id": "ctx_full",
+      "status": "disproved",
+      "tier": "none",
+      "proof_kind": null,
+      "rule_id": null,
+      "lean_decl": null,
+      "axioms": [],
+      "certified_by_lean": false,
+      "used_library_decls": []
+    },
+    {
+      "sequent_id": "seq_lip_comp",
+      "context_id": "ctx_full",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "ruleLipComp",
+      "lean_decl": "OpenTheory.Generative.valid_lipComp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivLipComp",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivLipComp",
+        "OpenTheory.Generative.formLipF",
+        "OpenTheory.Generative.formLipG",
+        "OpenTheory.Generative.formLipGF",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    },
+    {
+      "sequent_id": "seq_lip_cont_f",
+      "context_id": "ctx_full",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "ruleLipContF",
+      "lean_decl": "OpenTheory.Generative.valid_lipContF",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivLipContF",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivLipContF",
+        "OpenTheory.Generative.formContF",
+        "OpenTheory.Generative.formLipF",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    },
+    {
+      "sequent_id": "seq_lip_cont_gf",
+      "context_id": "ctx_full",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "ruleLipContGF",
+      "lean_decl": "OpenTheory.Generative.valid_lipContGF",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivLipContGF",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivLipContGF",
+        "OpenTheory.Generative.formContGF",
+        "OpenTheory.Generative.formLipGF",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    },
+    {
+      "sequent_id": "seq_lip_to_meas_gf",
+      "context_id": "ctx_full",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "cut(ruleLipComp,ruleLipContGF,ruleContMeasGF)",
+      "lean_decl": "OpenTheory.Generative.valid_lipToMeasGF",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivLipToMeasGF",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivLipToMeasGF",
+        "OpenTheory.Generative.formLipF",
+        "OpenTheory.Generative.formLipG",
+        "OpenTheory.Generative.formMeasGF",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    },
+    {
+      "sequent_id": "seq_prob_union",
+      "context_id": "ctx_full",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "ruleProbUnion",
+      "lean_decl": "OpenTheory.Generative.valid_probUnion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivProbUnion",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivProbUnion",
+        "OpenTheory.Generative.formProbE1",
+        "OpenTheory.Generative.formProbE2",
+        "OpenTheory.Generative.formProbUnion",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    },
+    {
+      "sequent_id": "seq_uninvestigated_lip_imp_cost",
+      "context_id": "ctx_full",
+      "status": "uninvestigated",
+      "tier": "none",
+      "proof_kind": null,
+      "rule_id": null,
+      "lean_decl": null,
+      "axioms": [],
+      "certified_by_lean": false,
+      "used_library_decls": []
+    },
+    {
+      "sequent_id": "seq_unresolved_meas_imp_cont",
+      "context_id": "ctx_full",
+      "status": "unresolved",
+      "tier": "none",
+      "proof_kind": null,
+      "rule_id": null,
+      "lean_decl": null,
+      "axioms": [],
+      "certified_by_lean": false,
+      "used_library_decls": []
+    },
+    {
+      "sequent_id": "seq_vacuous_bot",
+      "context_id": "ctx_full",
+      "status": "proved-vacuous",
+      "tier": "tier1-logical",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "tier1:botElim",
+      "lean_decl": "OpenTheory.Generative.valid_vacuousBot",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.RawNode.bot",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivVacuousBot",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivVacuousBot",
+        "OpenTheory.Generative.formContGF",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    },
+    {
+      "sequent_id": "seq_vacuous_imp_contra",
+      "context_id": "ctx_full",
+      "status": "proved-antecedent-vacuous",
+      "tier": "tier1-logical",
+      "proof_kind": "reflective-deriv",
+      "rule_id": "tier1:impIntro",
+      "lean_decl": "OpenTheory.Generative.valid_vacuousImp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "used_library_decls": [
+        "OpenTheory.Generative.Ctx.activeStructs",
+        "OpenTheory.Generative.Ctx.freeTys",
+        "OpenTheory.Generative.RawNode",
+        "OpenTheory.Generative.RawNode.and",
+        "OpenTheory.Generative.RawNode.imp",
+        "OpenTheory.Generative.RawNode.not",
+        "OpenTheory.Generative.SequentValid",
+        "OpenTheory.Generative.Sig.nSorts",
+        "OpenTheory.Generative.checkDeriv_sound",
+        "OpenTheory.Generative.check_derivVacuousImp",
+        "OpenTheory.Generative.ctxFull",
+        "OpenTheory.Generative.derivVacuousImp",
+        "OpenTheory.Generative.formContGF",
+        "OpenTheory.Generative.formLipF",
+        "OpenTheory.Generative.fullModelFamily",
+        "OpenTheory.Generative.m1Rules",
+        "OpenTheory.Generative.m1Rules_sound",
+        "OpenTheory.Generative.sig₀"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from_sequent_id": "seq_cont_meas_gf",
+      "to_sequent_id": "seq_lip_to_meas_gf"
+    },
+    {
+      "from_sequent_id": "seq_lip_comp",
+      "to_sequent_id": "seq_lip_to_meas_gf"
+    },
+    {
+      "from_sequent_id": "seq_lip_cont_gf",
+      "to_sequent_id": "seq_lip_to_meas_gf"
+    }
+  ]
+}

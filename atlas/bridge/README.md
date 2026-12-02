@@ -27,7 +27,7 @@ header between `+++` lines, a `#` title, a short text.
 ```toml
 id = "bridge-linearity"
 kind = "local-to-global"     # distance | local-to-global | tester | transfer | limit
-axis = "task"                # the axis whose region is located (task | population | sampling)
+axis = "task"                # the axis whose region is located (task | population | sampling | architecture)
 access = "queries"           # samples | queries; required on local-to-global, tester and limit with non-empty primitives
 primitives = ["add-hom"]     # atlas primitive ids of the region R (atlas/assumptions/<axis>/)
 against = []                 # limit | tester: primitive ids of the alternative (may be empty)

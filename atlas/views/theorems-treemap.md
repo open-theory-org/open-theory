@@ -1,0 +1,62 @@
+# OpenTheory Theorem-Space Treemap
+
+<!-- Generated deterministically from atlas/graph.json by tools/generative/views.py -->
+
+- **[root]** OpenTheory Theorem Space (sig0)
+  - **[context]** ctx_full
+    - **[assumption_region]** ⊤ (empty assumptions) (consistency=`witnessed`)
+      - **[conclusion_head]** imp
+        - **[sequent_leaf]** ∅ ⊢ ((LipschitzXY(L₁, f) ∧ ¬(LipschitzXY(L₁, f))) → ContinuousXZ(compXYZ(g, f))) (status=`proved-antecedent-vacuous`, tier=`tier1-logical`, `lean-certified`)
+      - **[assumption_region]** MeasurableXY(f) (consistency=`unknown`)
+        - **[conclusion_head]** pred:ContinuousXY
+          - **[sequent_leaf]** MeasurableXY(f) ⊢ ContinuousXY(f) (status=`unresolved`, tier=`none`)
+        - **[assumption_region]** ContinuousXY(f) (consistency=`witnessed`)
+          - **[conclusion_head]** pred:LipschitzXY
+            - **[sequent_leaf]** ContinuousXY(f) ⊢ LipschitzXY(L₁, f) (status=`disproved`, tier=`none`, `lean-certified`)
+          - **[conclusion_head]** pred:MeasurableXY
+            - **[sequent_leaf]** ContinuousXY(f) ⊢ MeasurableXY(f) (status=`proved-nonvacuous`, tier=`tier2-substantive`, `lean-certified`)
+          - **[assumption_region]** LipschitzXY(L₁, f) (consistency=`witnessed`)
+            - **[conclusion_head]** pred:ContinuousXY
+              - **[sequent_leaf]** LipschitzXY(L₁, f) ⊢ ContinuousXY(f) (status=`proved-nonvacuous`, tier=`tier2-substantive`, `lean-certified`)
+            - **[conclusion_head]** pred:CostLeXY
+              - **[sequent_leaf]** LipschitzXY(L₁, f) ⊢ CostLeXY(f, B₁) (status=`uninvestigated`, tier=`none`)
+            - **[conclusion_head]** pred:LipschitzXZ
+              - **[sequent_leaf]** LipschitzXY(L₁, f) ⊢ LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f)) (status=`disproved`, tier=`none`, `lean-certified`)
+            - **[assumption_region]** LipschitzXY(L₁, f) ∧ LipschitzYZ(L₂, g) (consistency=`witnessed`)
+              - **[conclusion_head]** pred:LipschitzXZ
+                - **[sequent_leaf]** LipschitzXY(L₁, f), LipschitzYZ(L₂, g) ⊢ LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f)) (status=`proved-nonvacuous`, tier=`tier2-substantive`, `proved_subset_minimal`, `lean-certified`)
+              - **[conclusion_head]** pred:MeasurableXZ
+                - **[sequent_leaf]** LipschitzXY(L₁, f), LipschitzYZ(L₂, g) ⊢ MeasurableXZ(compXYZ(g, f)) (status=`proved-nonvacuous`, tier=`tier2-substantive`, `lean-certified`)
+      - **[assumption_region]** ContinuousXZ(compXYZ(g, f)) (consistency=`witnessed`)
+        - **[conclusion_head]** pred:MeasurableXZ
+          - **[sequent_leaf]** ContinuousXZ(compXYZ(g, f)) ⊢ MeasurableXZ(compXYZ(g, f)) (status=`proved-nonvacuous`, tier=`tier2-substantive`, `lean-certified`)
+        - **[assumption_region]** ContinuousYZ(g) ∧ ContinuousXY(f) (consistency=`witnessed`)
+          - **[conclusion_head]** pred:ContinuousXZ
+            - **[sequent_leaf]** ContinuousYZ(g), ContinuousXY(f) ⊢ ContinuousXZ(compXYZ(g, f)) (status=`proved-nonvacuous`, tier=`tier2-substantive`, `lean-certified`)
+        - **[assumption_region]** ⊥ (consistency=`refuted-inconsistent`)
+          - **[conclusion_head]** pred:ContinuousXZ
+            - **[sequent_leaf]** ⊥ ⊢ ContinuousXZ(compXYZ(g, f)) (status=`proved-vacuous`, tier=`tier1-logical`, `lean-certified`)
+        - **[assumption_region]** LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f)) (consistency=`witnessed`)
+          - **[conclusion_head]** pred:ContinuousXZ
+            - **[sequent_leaf]** LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f)) ⊢ ContinuousXZ(compXYZ(g, f)) (status=`proved-nonvacuous`, tier=`tier2-substantive`, `lean-certified`)
+      - **[assumption_region]** ProbLeX(E₂, δ₂) (consistency=`witnessed`)
+        - **[conclusion_head]** pred:ProbLeX
+          - **[sequent_leaf]** ProbLeX(E₂, δ₂) ⊢ ProbLeX(unionX(E₁, E₂), ennrealAdd(δ₁, δ₂)) (status=`disproved`, tier=`none`, `lean-certified`)
+        - **[assumption_region]** ProbLeX(E₁, δ₁) ∧ ProbLeX(E₂, δ₂) (consistency=`witnessed`)
+          - **[conclusion_head]** pred:ProbLeX
+            - **[sequent_leaf]** ProbLeX(E₁, δ₁), ProbLeX(E₂, δ₂) ⊢ ProbLeX(unionX(E₁, E₂), ennrealAdd(δ₁, δ₂)) (status=`proved-nonvacuous`, tier=`tier2-substantive`, `proved_subset_minimal`, `lean-certified`)
+      - **[assumption_region]** CostLeYZ(g, B₂) (consistency=`witnessed`)
+        - **[conclusion_head]** pred:CostLeXZ
+          - **[sequent_leaf]** CostLeYZ(g, B₂) ⊢ CostLeXZ(compXYZ(g, f), natAdd(B₂, B₁)) (status=`disproved`, tier=`none`, `lean-certified`)
+        - **[assumption_region]** CostLeYZ(g, B₂) ∧ CostLeXY(f, B₁) (consistency=`witnessed`)
+          - **[conclusion_head]** pred:CostLeXZ
+            - **[sequent_leaf]** CostLeYZ(g, B₂), CostLeXY(f, B₁) ⊢ CostLeXZ(compXYZ(g, f), natAdd(B₂, B₁)) (status=`proved-nonvacuous`, tier=`tier2-substantive`, `proved_subset_minimal`, `lean-certified`)
+      - **[assumption_region]** LipschitzYZ(L₂, g) (consistency=`witnessed`)
+        - **[conclusion_head]** pred:LipschitzXZ
+          - **[sequent_leaf]** LipschitzYZ(L₂, g) ⊢ LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f)) (status=`disproved`, tier=`none`, `lean-certified`)
+      - **[assumption_region]** CostLeXY(f, B₁) (consistency=`witnessed`)
+        - **[conclusion_head]** pred:CostLeXZ
+          - **[sequent_leaf]** CostLeXY(f, B₁) ⊢ CostLeXZ(compXYZ(g, f), natAdd(B₂, B₁)) (status=`disproved`, tier=`none`, `lean-certified`)
+      - **[assumption_region]** ProbLeX(E₁, δ₁) (consistency=`witnessed`)
+        - **[conclusion_head]** pred:ProbLeX
+          - **[sequent_leaf]** ProbLeX(E₁, δ₁) ⊢ ProbLeX(unionX(E₁, E₂), ennrealAdd(δ₁, δ₂)) (status=`disproved`, tier=`none`, `lean-certified`)

@@ -1,0 +1,832 @@
+{
+  "schema_version": "1.0",
+  "kind": "assumption-lattice-dag",
+  "nodes": [
+    {
+      "closure_class_id": "cls:ctx_full:0792fc717b4d9538",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_meas:b7a3e6f61b0f34a7736fc843b06e514bb8c66c3bf91340f8a12d7e292fdfea96",
+        "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904",
+        "prop:sig0:ctx_metric:2f2b94b7cc113c6644a0f53c4522f358735b5de1a747d380386d714c4bfe0beb",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904",
+        "prop:sig0:ctx_metric:2f2b94b7cc113c6644a0f53c4522f358735b5de1a747d380386d714c4bfe0beb"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:99fb31074712e566"
+      ],
+      "consistency_status": "refuted-inconsistent",
+      "consistency_lean": "OpenTheory.Generative.inconsistent_lip_contra",
+      "immediate_upper_covers": [
+        "cls:ctx_full:0d6786e3ab035787"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:0d6786e3ab035787"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:0c0b38a8f61aa92b",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_meas:8c0b94f9e9ce47050d3e3577ac427be331096db7df5dcf3deb7c484f5d14ce58",
+        "prop:sig0:ctx_meas:b7a3e6f61b0f34a7736fc843b06e514bb8c66c3bf91340f8a12d7e292fdfea96",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_top:38067578cc88f715c05fa1cf97a04bf678474c7a9eba037f32047b6433806ebd",
+        "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd",
+        "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_top:38067578cc88f715c05fa1cf97a04bf678474c7a9eba037f32047b6433806ebd",
+        "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:91359e0795aaa950"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.witness_contF_contG",
+      "immediate_upper_covers": [
+        "cls:ctx_full:36b89c4a0004b728",
+        "cls:ctx_full:6d6d380425e036fe"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:36b89c4a0004b728"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:0d6786e3ab035787",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_meas:b7a3e6f61b0f34a7736fc843b06e514bb8c66c3bf91340f8a12d7e292fdfea96",
+        "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:ff06ee88cb8d5102"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.witness_lipF",
+      "immediate_upper_covers": [
+        "cls:ctx_full:6d6d380425e036fe"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:6d6d380425e036fe"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:1444ea427bca42b3",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_meas:b7a3e6f61b0f34a7736fc843b06e514bb8c66c3bf91340f8a12d7e292fdfea96",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_meas:b7a3e6f61b0f34a7736fc843b06e514bb8c66c3bf91340f8a12d7e292fdfea96"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:ac3a177a30f89963"
+      ],
+      "consistency_status": "unknown",
+      "consistency_lean": null,
+      "immediate_upper_covers": [
+        "cls:ctx_full:aa7a050c04e6f590"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:aa7a050c04e6f590"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:19828e5e1bc752cd",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_bare:41e35ba1a1fd8b4cdc7f899b3b8f9442a7542f445170e8782e219732cc25c10f",
+        "prop:sig0:ctx_meas:8c0b94f9e9ce47050d3e3577ac427be331096db7df5dcf3deb7c484f5d14ce58",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_bare:41e35ba1a1fd8b4cdc7f899b3b8f9442a7542f445170e8782e219732cc25c10f"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:3c7dd198101bdfe5"
+      ],
+      "consistency_status": "refuted-inconsistent",
+      "consistency_lean": "OpenTheory.Generative.inconsistent_bot",
+      "immediate_upper_covers": [
+        "cls:ctx_full:36b89c4a0004b728"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:36b89c4a0004b728"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:36b89c4a0004b728",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_meas:8c0b94f9e9ce47050d3e3577ac427be331096db7df5dcf3deb7c484f5d14ce58",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:ac58c02c774951eb"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.witness_contGF",
+      "immediate_upper_covers": [
+        "cls:ctx_full:aa7a050c04e6f590"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:aa7a050c04e6f590"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:43254643123d00bc",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_prob:d52f2740738798e7bd06b0a3ae277886a8edf6c6d012f2954f1dc33ece58c7fb"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_prob:d52f2740738798e7bd06b0a3ae277886a8edf6c6d012f2954f1dc33ece58c7fb"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:63025a01789d36dc"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.disproved_probUnion_drop_e1",
+      "immediate_upper_covers": [
+        "cls:ctx_full:aa7a050c04e6f590"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:aa7a050c04e6f590"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:501298a9e209c851",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_cost:0a421b2c86d7d2da8d2a0ab6243481679226993b3de32296404018531bebd08c",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_cost:0a421b2c86d7d2da8d2a0ab6243481679226993b3de32296404018531bebd08c"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:507ed572cc0f4b18"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.disproved_costComp_drop_f",
+      "immediate_upper_covers": [
+        "cls:ctx_full:aa7a050c04e6f590"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:aa7a050c04e6f590"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:53efb0bf2b454ffd",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_meas:8c0b94f9e9ce47050d3e3577ac427be331096db7df5dcf3deb7c484f5d14ce58",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_metric:ecb543cea262f38e281fe7b2a9016d250fab40b128517b78c8995f6fc49a23cd",
+        "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_metric:ecb543cea262f38e281fe7b2a9016d250fab40b128517b78c8995f6fc49a23cd"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:8849f584487cac15"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.witness_lipGF",
+      "immediate_upper_covers": [
+        "cls:ctx_full:36b89c4a0004b728"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:36b89c4a0004b728"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:5b97b19a9ecb5b18",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_cost:0a421b2c86d7d2da8d2a0ab6243481679226993b3de32296404018531bebd08c",
+        "prop:sig0:ctx_cost:f23a29c2ac58b2e411dce8ec545d31f1a53f7ec29f557be5fd51e6ee4f7496af",
+        "prop:sig0:ctx_cost:f8067167155dce28614017c3c34842a0a2e04e4b264c70073191e813a65322aa",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_cost:0a421b2c86d7d2da8d2a0ab6243481679226993b3de32296404018531bebd08c",
+        "prop:sig0:ctx_cost:f8067167155dce28614017c3c34842a0a2e04e4b264c70073191e813a65322aa"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:9167bdbe77e9308e"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.witness_costF_costG",
+      "immediate_upper_covers": [
+        "cls:ctx_full:501298a9e209c851",
+        "cls:ctx_full:762e6eac44f78818"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:501298a9e209c851"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:683693791f1b4afb",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_meas:8c0b94f9e9ce47050d3e3577ac427be331096db7df5dcf3deb7c484f5d14ce58",
+        "prop:sig0:ctx_meas:b7a3e6f61b0f34a7736fc843b06e514bb8c66c3bf91340f8a12d7e292fdfea96",
+        "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904",
+        "prop:sig0:ctx_metric:3a92aa1939ff72d67d315161cbb95e3a6c228afd294627516dc9009411bba371",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_metric:ecb543cea262f38e281fe7b2a9016d250fab40b128517b78c8995f6fc49a23cd",
+        "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd",
+        "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904",
+        "prop:sig0:ctx_metric:3a92aa1939ff72d67d315161cbb95e3a6c228afd294627516dc9009411bba371"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:993d80a557ff61e5"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.witness_lipF_lipG",
+      "immediate_upper_covers": [
+        "cls:ctx_full:0d6786e3ab035787",
+        "cls:ctx_full:53efb0bf2b454ffd",
+        "cls:ctx_full:74af092a60e8789e"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:0d6786e3ab035787"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:6946748024cf4bad",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_prob:0dea8dad15fadead26a21feba441404423ea392b5a826e058521371001a4923a",
+        "prop:sig0:ctx_prob:1831017da460fbfe3b27c4bc2b1ff438fdac012749643ea1a760164ceaae0243",
+        "prop:sig0:ctx_prob:d52f2740738798e7bd06b0a3ae277886a8edf6c6d012f2954f1dc33ece58c7fb"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_prob:1831017da460fbfe3b27c4bc2b1ff438fdac012749643ea1a760164ceaae0243",
+        "prop:sig0:ctx_prob:d52f2740738798e7bd06b0a3ae277886a8edf6c6d012f2954f1dc33ece58c7fb"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:9ff2b0a29a6800a4"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.witness_probE1_probE2",
+      "immediate_upper_covers": [
+        "cls:ctx_full:43254643123d00bc",
+        "cls:ctx_full:f31c3e00c8892a89"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:43254643123d00bc"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:6d6d380425e036fe",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_meas:b7a3e6f61b0f34a7736fc843b06e514bb8c66c3bf91340f8a12d7e292fdfea96",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:74696364ce68738b"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.witness_contF",
+      "immediate_upper_covers": [
+        "cls:ctx_full:1444ea427bca42b3"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:1444ea427bca42b3"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:74af092a60e8789e",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_metric:3a92aa1939ff72d67d315161cbb95e3a6c228afd294627516dc9009411bba371",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_metric:3a92aa1939ff72d67d315161cbb95e3a6c228afd294627516dc9009411bba371"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:c5eaea078b6ac5ac"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.disproved_lipComp_drop_f",
+      "immediate_upper_covers": [
+        "cls:ctx_full:aa7a050c04e6f590"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:aa7a050c04e6f590"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:762e6eac44f78818",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_cost:f8067167155dce28614017c3c34842a0a2e04e4b264c70073191e813a65322aa",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_cost:f8067167155dce28614017c3c34842a0a2e04e4b264c70073191e813a65322aa"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:b388f9cf9247e638"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.disproved_costComp_drop_g",
+      "immediate_upper_covers": [
+        "cls:ctx_full:aa7a050c04e6f590"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:aa7a050c04e6f590"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:8c088caa630c55a7",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_metric:5e055f0b415be704be6be69e8f28b6a1a17866e05be75057e467b71e47c821d1",
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_metric:5e055f0b415be704be6be69e8f28b6a1a17866e05be75057e467b71e47c821d1"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:706f96d77279ecc7"
+      ],
+      "consistency_status": "refuted-inconsistent",
+      "consistency_lean": "OpenTheory.Generative.inconsistent_and_contra",
+      "immediate_upper_covers": [
+        "cls:ctx_full:aa7a050c04e6f590"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:aa7a050c04e6f590"
+    },
+    {
+      "closure_class_id": "cls:ctx_full:aa7a050c04e6f590",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb"
+      ],
+      "representative_prop_ids": [],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:d8b4b3f5001657e8"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.witness_lipF",
+      "immediate_upper_covers": [],
+      "canonical_tree_parent": null
+    },
+    {
+      "closure_class_id": "cls:ctx_full:f31c3e00c8892a89",
+      "context_id": "ctx_full",
+      "closure_prop_ids": [
+        "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+        "prop:sig0:ctx_prob:1831017da460fbfe3b27c4bc2b1ff438fdac012749643ea1a760164ceaae0243"
+      ],
+      "representative_prop_ids": [
+        "prop:sig0:ctx_prob:1831017da460fbfe3b27c4bc2b1ff438fdac012749643ea1a760164ceaae0243"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_full:e66aff2f3a7fd217"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Generative.disproved_probUnion_drop_e2",
+      "immediate_upper_covers": [
+        "cls:ctx_full:aa7a050c04e6f590"
+      ],
+      "canonical_tree_parent": "cls:ctx_full:aa7a050c04e6f590"
+    }
+  ],
+  "hasse_edges": [
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:0d6786e3ab035787",
+      "child_class_id": "cls:ctx_full:0792fc717b4d9538",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:0d6786e3ab035787",
+      "child_class_id": "cls:ctx_full:683693791f1b4afb",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:1444ea427bca42b3",
+      "child_class_id": "cls:ctx_full:6d6d380425e036fe",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:36b89c4a0004b728",
+      "child_class_id": "cls:ctx_full:0c0b38a8f61aa92b",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:36b89c4a0004b728",
+      "child_class_id": "cls:ctx_full:19828e5e1bc752cd",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:36b89c4a0004b728",
+      "child_class_id": "cls:ctx_full:53efb0bf2b454ffd",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:43254643123d00bc",
+      "child_class_id": "cls:ctx_full:6946748024cf4bad",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:501298a9e209c851",
+      "child_class_id": "cls:ctx_full:5b97b19a9ecb5b18",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:53efb0bf2b454ffd",
+      "child_class_id": "cls:ctx_full:683693791f1b4afb",
+      "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:6d6d380425e036fe",
+      "child_class_id": "cls:ctx_full:0c0b38a8f61aa92b",
+      "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:6d6d380425e036fe",
+      "child_class_id": "cls:ctx_full:0d6786e3ab035787",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:74af092a60e8789e",
+      "child_class_id": "cls:ctx_full:683693791f1b4afb",
+      "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:762e6eac44f78818",
+      "child_class_id": "cls:ctx_full:5b97b19a9ecb5b18",
+      "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:aa7a050c04e6f590",
+      "child_class_id": "cls:ctx_full:1444ea427bca42b3",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:aa7a050c04e6f590",
+      "child_class_id": "cls:ctx_full:36b89c4a0004b728",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:aa7a050c04e6f590",
+      "child_class_id": "cls:ctx_full:43254643123d00bc",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:aa7a050c04e6f590",
+      "child_class_id": "cls:ctx_full:501298a9e209c851",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:aa7a050c04e6f590",
+      "child_class_id": "cls:ctx_full:74af092a60e8789e",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:aa7a050c04e6f590",
+      "child_class_id": "cls:ctx_full:762e6eac44f78818",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:aa7a050c04e6f590",
+      "child_class_id": "cls:ctx_full:8c088caa630c55a7",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:aa7a050c04e6f590",
+      "child_class_id": "cls:ctx_full:f31c3e00c8892a89",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_full",
+      "parent_class_id": "cls:ctx_full:f31c3e00c8892a89",
+      "child_class_id": "cls:ctx_full:6946748024cf4bad",
+      "is_tree_edge": false
+    }
+  ],
+  "guarded_hyperedges": [
+    {
+      "sequent_id": "seq_cont_comp",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [
+        "prop:sig0:ctx_top:38067578cc88f715c05fa1cf97a04bf678474c7a9eba037f32047b6433806ebd",
+        "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+      ],
+      "conclusion_id": "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true
+    },
+    {
+      "sequent_id": "seq_cont_meas_f",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [
+        "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02"
+      ],
+      "conclusion_id": "prop:sig0:ctx_meas:b7a3e6f61b0f34a7736fc843b06e514bb8c66c3bf91340f8a12d7e292fdfea96",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true
+    },
+    {
+      "sequent_id": "seq_cont_meas_gf",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [
+        "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd"
+      ],
+      "conclusion_id": "prop:sig0:ctx_meas:8c0b94f9e9ce47050d3e3577ac427be331096db7df5dcf3deb7c484f5d14ce58",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true
+    },
+    {
+      "sequent_id": "seq_cost_comp",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [
+        "prop:sig0:ctx_cost:0a421b2c86d7d2da8d2a0ab6243481679226993b3de32296404018531bebd08c",
+        "prop:sig0:ctx_cost:f8067167155dce28614017c3c34842a0a2e04e4b264c70073191e813a65322aa"
+      ],
+      "conclusion_id": "prop:sig0:ctx_cost:f23a29c2ac58b2e411dce8ec545d31f1a53f7ec29f557be5fd51e6ee4f7496af",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true
+    },
+    {
+      "sequent_id": "seq_lip_comp",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [
+        "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904",
+        "prop:sig0:ctx_metric:3a92aa1939ff72d67d315161cbb95e3a6c228afd294627516dc9009411bba371"
+      ],
+      "conclusion_id": "prop:sig0:ctx_metric:ecb543cea262f38e281fe7b2a9016d250fab40b128517b78c8995f6fc49a23cd",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true
+    },
+    {
+      "sequent_id": "seq_lip_cont_f",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [
+        "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904"
+      ],
+      "conclusion_id": "prop:sig0:ctx_top:cd5e6afbfb208109b288daf8f56d756c5e101a876e2c782df54ffc1eacdaed02",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true
+    },
+    {
+      "sequent_id": "seq_lip_cont_gf",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [
+        "prop:sig0:ctx_metric:ecb543cea262f38e281fe7b2a9016d250fab40b128517b78c8995f6fc49a23cd"
+      ],
+      "conclusion_id": "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true
+    },
+    {
+      "sequent_id": "seq_lip_to_meas_gf",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [
+        "prop:sig0:ctx_metric:2407411d7e7b45862d631e0548ec27e44496eb3e50eeca31bdb79d11ad376904",
+        "prop:sig0:ctx_metric:3a92aa1939ff72d67d315161cbb95e3a6c228afd294627516dc9009411bba371"
+      ],
+      "conclusion_id": "prop:sig0:ctx_meas:8c0b94f9e9ce47050d3e3577ac427be331096db7df5dcf3deb7c484f5d14ce58",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true
+    },
+    {
+      "sequent_id": "seq_prob_union",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [
+        "prop:sig0:ctx_prob:1831017da460fbfe3b27c4bc2b1ff438fdac012749643ea1a760164ceaae0243",
+        "prop:sig0:ctx_prob:d52f2740738798e7bd06b0a3ae277886a8edf6c6d012f2954f1dc33ece58c7fb"
+      ],
+      "conclusion_id": "prop:sig0:ctx_prob:0dea8dad15fadead26a21feba441404423ea392b5a826e058521371001a4923a",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true
+    },
+    {
+      "sequent_id": "seq_vacuous_bot",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [
+        "prop:sig0:ctx_bare:41e35ba1a1fd8b4cdc7f899b3b8f9442a7542f445170e8782e219732cc25c10f"
+      ],
+      "conclusion_id": "prop:sig0:ctx_top:92cd7dd45a52fab77e69b76667d7323e50085494b688495ebca92029b27f28fd",
+      "status": "proved-vacuous",
+      "tier": "tier1-logical",
+      "certified_by_lean": true
+    },
+    {
+      "sequent_id": "seq_vacuous_imp_contra",
+      "context_id": "ctx_full",
+      "req_structs": [
+        "TopologicalSpace[X]",
+        "TopologicalSpace[Y]",
+        "TopologicalSpace[Z]",
+        "PseudoEMetricSpace[X]",
+        "PseudoEMetricSpace[Y]",
+        "PseudoEMetricSpace[Z]",
+        "MeasurableSpace[X]",
+        "MeasurableSpace[Y]",
+        "MeasurableSpace[Z]",
+        "IsProbabilityMeasure[X]",
+        "BorelSpace[X]",
+        "BorelSpace[Y]",
+        "BorelSpace[Z]",
+        "SubadditiveCost[X, Y, Z]"
+      ],
+      "premise_ids": [],
+      "conclusion_id": "prop:sig0:ctx_metric:e758c4797cc8ba419d6a52c86d73885a8121c2a37dc20f3142e11bc3c4ffdacb",
+      "status": "proved-antecedent-vacuous",
+      "tier": "tier1-logical",
+      "certified_by_lean": true
+    }
+  ]
+}

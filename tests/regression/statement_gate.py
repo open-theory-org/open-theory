@@ -30,6 +30,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LEAN_ROOT = ROOT / "formal" / "core"
+sys.path.insert(0, str(ROOT / "interfaces" / "mcp"))
+from opentheory_mcp.lean_source import mask as mask_lean, top_level_assign  # noqa: E402
 
 THM = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private |protected )*(?:theorem|lemma)\s+(\S+)")
 DEF = re.compile(r"^\s*(?:noncomputable |private |protected )*(?:def|abbrev)\s+(\S+)")
@@ -40,8 +42,16 @@ BOUNDARY = re.compile(
 SCALAR = re.compile(r"^(?:ℝ|ℕ|ℚ|ℤ|Bool|NNReal|ℝ≥0)$")
 RELATION = re.compile(r"[<>≤≥=≠↔→∀∃¬∧∨]|Lipschitz|Integrable|Measurable|Is[A-Z]")
 FLAG_FN = re.compile(r"^(?:prescribe|classify|compile|dispatch|select|synthesize|verify)[A-Z]")
-BUNDLE_NAME = re.compile(r"grand|master|unification|synthesis|atlas|ultimate|closure|universal_")
+BUNDLE_NAME = re.compile(r"grand|master|unification|synthesis|atlas|ultimate|universal_")
 SHORT_PROOF = re.compile(r"^\s*(?:by\s+)?(?:rfl|decide|native_decide|norm_num|simp|trivial)\s*$")
+# Legitimate formal non-vacuity / countermodel witness and computable AST checker patterns (LT-10).
+WITNESS_STATEMENT = re.compile(
+    r"\b(?:AssumptionsWitnessed|SequentDisproved|SequentNonVacuous|CtxModel|ModelFamily)\b"
+)
+TRIVIAL_TRUE_BODY = re.compile(
+    r",\s*(?:\(\s*)?(?:True(?:\s*∧\s*True)*|0\s*=\s*0|1\s*=\s*1|([A-Za-z_][A-Za-z0-9_']*)\s*=\s*\1)(?:\s*\))?\s*$"
+)
+CHECKER_SYMBOL = re.compile(r"\b(?:checkTerm|checkArgs|checkForm|checkDeriv|enumForm|enumTerm|enumArgs)\b")
 # Scalar defs whose meaning is a proved theorem, not an invented formula: `binomCdf` is the law of
 # the error count (`BinomialTail.sampleLaw_count_le`), `tailNumerator` its integer numerator
 # (`BinomialTail.tailNumerator_eq`). The `Checks` decision-procedure parts are pinned to their
@@ -104,7 +114,7 @@ def scan(paths: list[Path]):
     const_defs: list[tuple[Path, int, str]] = []
     theorems = []
     for path in paths:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        lines = mask_lean(path.read_text(encoding="utf-8")).splitlines()
         for i, line in enumerate(lines):
             if m := DEF.match(line):
                 body, _ = blocks(lines, i)
@@ -122,8 +132,8 @@ def scan(paths: list[Path]):
                     const_defs.append((path, i + 1, name))
             elif m := THM.match(line):
                 body, _ = blocks(lines, i)
-                k = split_top(body, ":=")
-                stmt, proof = (body[:k], body[k + 2:]) if k >= 0 else (body, "")
+                k = top_level_assign(body)
+                stmt, proof = (body[:k], body[k + 2:]) if k is not None else (body, "")
                 theorems.append((path, i + 1, m.group(1), stmt[m.end():], proof))
     return scalar_defs, flag_defs, const_defs, theorems
 
@@ -135,11 +145,15 @@ def flags_for(name, header, proof, scalar_defs, flag_defs):
     out = []
     if variables and all(SCALAR.match(t) for _, t in variables) and used & (scalar_defs - VETTED_DEFS):
         out.append("toy-formula")
-    if used & flag_defs or SHORT_PROOF.match(proof.strip().split("\n")[0]) and "Bool" in header:
+    flat_proof = re.sub(r"\s+", " ", proof.strip())
+    if used & flag_defs or (
+        SHORT_PROOF.match(flat_proof) and "Bool" in header and not CHECKER_SYMBOL.search(header)
+    ):
         out.append("flag-compiler")
     proof_lines = len([l for l in proof.splitlines() if l.strip()])
     if concl.startswith("∃") and proof_lines <= 4:
-        out.append("trivial-exists")
+        if TRIVIAL_TRUE_BODY.search(concl) or not WITNESS_STATEMENT.search(header):
+            out.append("trivial-exists")
     if BUNDLE_NAME.search(name) or concl.count("∧") >= 8:
         out.append("bundle")
     if any(n.startswith("_h") for n, _ in params):
@@ -155,8 +169,20 @@ def main() -> int:
     args = ap.parse_args()
 
     all_paths = sorted(LEAN_ROOT.rglob("*.lean"))
+    if args.files:
+        targets: set[Path] = set()
+        for p in args.files:
+            rp = p.resolve()
+            if rp.is_dir():
+                targets.update(f.resolve() for f in rp.rglob("*.lean"))
+            else:
+                targets.add(rp)
+        known = {p.resolve() for p in all_paths}
+        extra = sorted(p for p in targets if p not in known and p.exists())
+        all_paths = sorted(all_paths + extra)
+    else:
+        targets = {p.resolve() for p in all_paths}
     scalar_defs, flag_defs, const_defs, theorems = scan(all_paths)
-    targets = {p.resolve() for p in args.files} or {p.resolve() for p in all_paths}
 
     per_file: dict[str, list[int]] = defaultdict(lambda: [0, 0])
     kinds: Counter[str] = Counter()
@@ -164,7 +190,10 @@ def main() -> int:
     for path, line, name, header, proof in theorems:
         if path.resolve() not in targets:
             continue
-        rel = str(path.relative_to(LEAN_ROOT)).removesuffix(".lean")
+        try:
+            rel = str(path.resolve().relative_to(LEAN_ROOT.resolve())).removesuffix(".lean")
+        except ValueError:
+            rel = str(path.resolve().relative_to(ROOT.resolve())).removesuffix(".lean")
         f = flags_for(name, header, proof, scalar_defs, flag_defs)
         per_file[rel][1] += 1
         if f:

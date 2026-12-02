@@ -11,24 +11,122 @@ def isAllowedForCompleted (n : Name) : Bool :=
 /-- Existing research targets only. New declarations are strict by default. -/
 def openTargets : List Name := []
 
-/-- Memoized DAG traversal over the environment so every Mathlib/OpenTheory constant
-is visited at most once (O(E) instead of O(N * E)). -/
-partial def getAxioms (env : Environment) (n : Name) :
-    StateM (Std.HashMap Name (Array Name)) (Array Name) := do
-  if let some axs := (← get).get? n then
-    return axs
-  modify fun m => m.insert n #[]
-  let mut acc : Array Name := #[]
-  if let some cinfo := env.find? n then
+/-- Local project module roots owned by OpenTheory (closed against the `"OpenTheory"`-prefix bypass). -/
+def localModuleRoots : List Name :=
+  [`OpenTheory, `CertifiedDigits, `Checks, `Foundations, `Models, `Assumptions,
+   `Properties, `Theory, `Bridge, `Scopes, `Specs, `FoML, `StatLean, `SLT]
+
+def coreModuleRoots : List Name :=
+  [`Checks, `Foundations, `Models, `Assumptions, `Properties, `Theory, `Bridge, `Scopes, `Specs]
+
+def isLocalModule (modName : Name) : Bool :=
+  localModuleRoots.contains modName.getRoot
+
+def isCoreModule (modName : Name) : Bool :=
+  coreModuleRoots.contains modName.getRoot
+
+structure TarjanState where
+  nextIdx : Nat := 0
+  index : Std.HashMap Name Nat := {}
+  lowlink : Std.HashMap Name Nat := {}
+  stack : Array Name := #[]
+  onStack : Std.HashSet Name := {}
+  memo : Std.HashMap Name (Array Name) := {}
+
+/-- Exact O(V + E) cycle-safe axiom collector via Tarjan's SCC algorithm: mutual/cyclic
+definitions are popped together as one SCC and receive the exact union of reachable axioms
+without ever caching incomplete `#[]` entries or re-traversing subtrees. -/
+partial def tarjanAxioms (env : Environment) (v : Name) : StateM TarjanState Unit := do
+  let st ← get
+  if st.memo.contains v || st.index.contains v then
+    return
+  let idx := st.nextIdx
+  set { st with
+    nextIdx := idx + 1
+    index := st.index.insert v idx
+    lowlink := st.lowlink.insert v idx
+    stack := st.stack.push v
+    onStack := st.onStack.insert v }
+  if let some cinfo := env.find? v then
     match cinfo with
-    | .axiomInfo _ => acc := #[n]
+    | .axiomInfo _ => pure ()
     | _ =>
-      for dep in cinfo.getUsedConstantsAsSet do
-        for ax in ← getAxioms env dep do
-          unless acc.contains ax do
-            acc := acc.push ax
-  modify fun m => m.insert n acc
-  return acc
+      for w in cinfo.getUsedConstantsAsSet do
+        let st' ← get
+        if st'.memo.contains w then
+          pure ()
+        else if !st'.index.contains w then
+          tarjanAxioms env w
+          let st'' ← get
+          let lw := st''.lowlink.getD w idx
+          let lv := st''.lowlink.getD v idx
+          if lw < lv then
+            set { st'' with lowlink := st''.lowlink.insert v lw }
+        else if st'.onStack.contains w then
+          let iw := st'.index.getD w idx
+          let lv := st'.lowlink.getD v idx
+          if iw < lv then
+            set { st' with lowlink := st'.lowlink.insert v iw }
+  let stEnd ← get
+  if stEnd.lowlink.getD v 0 == stEnd.index.getD v 1 then
+    let mut scc : Array Name := #[]
+    let mut curStack := stEnd.stack
+    let mut curOn := stEnd.onStack
+    while !curStack.isEmpty do
+      let u := curStack.back!
+      curStack := curStack.pop
+      curOn := curOn.erase u
+      scc := scc.push u
+      if u == v then break
+    let mut acc : Array Name := #[]
+    for u in scc do
+      if let some cinfo := env.find? u then
+        match cinfo with
+        | .axiomInfo _ =>
+          unless acc.contains u do acc := acc.push u
+        | _ =>
+          for w in cinfo.getUsedConstantsAsSet do
+            if let some wAxs := stEnd.memo.get? w then
+              for ax in wAxs do
+                unless acc.contains ax do acc := acc.push ax
+    let mut newMemo := stEnd.memo
+    for u in scc do
+      newMemo := newMemo.insert u acc
+    set { stEnd with stack := curStack, onStack := curOn, memo := newMemo }
+
+def getAxiomsTarjan (env : Environment) (n : Name) : StateM TarjanState (Array Name) := do
+  tarjanAxioms env n
+  return (← get).memo.getD n #[]
+
+/-- True iff `declName` is a legitimate Lean compiler-generated auxiliary artifact of an existing
+safe declaration in `env` (blocks name-spoofing like `unsafe def OpenTheory.evil._boxed` AND
+explicitly rejects `._unsafe_rec` produced by `partial def` in `formal/core/`!). -/
+def isLegitCompilerUnsafeAux (env : Environment) (declName : Name) (allowUnsafeRec : Bool) : Bool :=
+  let s := declName.toString
+  if s.endsWith "._unsafe_rec" then
+    allowUnsafeRec &&
+      match declName with
+      | .str parent "_unsafe_rec" =>
+          match env.find? parent with
+          | some pinfo => !pinfo.isUnsafe
+          | none => false
+      | _ => false
+  else
+    -- Only allow internal compiler artifacts (e.g. `_cstage1`/`_cstage2`/`_boxed`/`_closed_`/`_lambda_`/`_jp_`)
+    -- when they are genuinely internal or attached to an existing safe parent declaration!
+    match declName with
+    | .str parent suffix =>
+        let okSuffix :=
+          suffix == "_cstage1" || suffix == "_cstage2" || suffix == "_boxed" ||
+          suffix == "_rarg" || suffix == "_redArg" || suffix == "_impl" ||
+          suffix.startsWith "_closed_" || suffix.startsWith "_lambda_" || suffix.startsWith "_jp_"
+        if okSuffix then
+          match env.find? parent with
+          | some pinfo => !pinfo.isUnsafe
+          | none => declName.isInternalDetail
+        else
+          declName.isInternalDetail
+    | _ => declName.isInternalDetail
 
 /-- Resolve blueprint references against the actual imported Lean environment. -/
 def blueprintNames (source : String) : List Name :=
@@ -44,19 +142,48 @@ def main : IO UInt32 := do
       return 1
   IO.println s!"[VERIFIED] {names.length} blueprint references resolve in Lean (including imports)."
 
-  let mut memo : Std.HashMap Name (Array Name) := {}
+  let mut tState : TarjanState := {}
   let mut violations : List (Name × Name) := []
+  let mut unsafeUserDecls : List (Name × Name) := []
+  let mut forbiddenCoreAttrs : List (Name × String × Name) := []
   let mut sorryDecls : List Name := []
+  let mut auditedCount : Nat := 0
 
   for (declName, info) in env.constants.toList do
-    unless declName.toString.startsWith "OpenTheory" do
+    let inLocalMod :=
+      match env.getModuleIdxFor? declName with
+      | some idx =>
+        match env.header.moduleNames[idx.toNat]? with
+        | some modName => some modName
+        | none => none
+      | none => none
+    let isTarget :=
+      declName.toString.startsWith "OpenTheory" ||
+      (inLocalMod.map isLocalModule |>.getD false)
+    unless isTarget do
       continue
-    -- Unsafe compiler intermediates may contain erased proofs such as lcProof.
-    -- They cannot be used in kernel proofs; audit the safe declarations instead.
+
+    -- Reject `@[implemented_by]` and `@[extern]` anywhere in `formal/core/`.
+    if let some modName := inLocalMod then
+      if isCoreModule modName then
+        if (Compiler.getImplementedBy? env declName).isSome then
+          forbiddenCoreAttrs := (declName, "@[implemented_by]", modName) :: forbiddenCoreAttrs
+        if isExtern env declName then
+          forbiddenCoreAttrs := (declName, "@[extern]", modName) :: forbiddenCoreAttrs
+
+    -- Reject user-defined `unsafe` declarations in local modules AND `partial` (`._unsafe_rec`)
+    -- in `formal/core/` (AGENTS.md Rule 6).
     if info.isUnsafe then
+      if let some modName := inLocalMod then
+        if isLocalModule modName then
+          let allowPartial := !isCoreModule modName
+          if !isLegitCompilerUnsafeAux env declName allowPartial then
+            unsafeUserDecls := (declName, modName) :: unsafeUserDecls
       continue
-    let (axs, memo') := (getAxioms env declName).run memo
-    memo := memo'
+
+    auditedCount := auditedCount + 1
+    let (axs, tState') := (getAxiomsTarjan env declName).run tState
+    tState := tState'
     for ax in axs do
       if ax == ``sorryAx then
         sorryDecls := declName :: sorryDecls
@@ -64,9 +191,22 @@ def main : IO UInt32 := do
         violations := (declName, ax) :: violations
 
   let sorryUnique := sorryDecls.eraseDups
-  IO.println s!"[INFO] OpenTheory declarations using sorryAx: {sorryUnique.length}"
+  IO.println s!"[INFO] Audited {auditedCount} safe declarations across all local OpenTheory modules."
+  IO.println s!"[INFO] Local declarations using sorryAx: {sorryUnique.length}"
   for decl in sorryUnique do
     IO.println s!"  sorry: {decl}"
+
+  if !forbiddenCoreAttrs.isEmpty then
+    IO.println "[FATAL] Forbidden runtime-override attributes detected in formal/core/:"
+    for (decl, attr, modName) in forbiddenCoreAttrs do
+      IO.println s!"  Declaration: {decl} ({attr} in {modName})"
+    return 1
+
+  if !unsafeUserDecls.isEmpty then
+    IO.println "[FATAL] User-defined unsafe/partial declarations detected in local modules:"
+    for (decl, modName) in unsafeUserDecls do
+      IO.println s!"  Declaration: {decl} (module {modName})"
+    return 1
 
   if !violations.isEmpty then
     IO.println "[FATAL] Unauthorized axioms detected:"
@@ -74,5 +214,5 @@ def main : IO UInt32 := do
       IO.println s!"  Declaration: {decl} -> Illegal Axiom: {ax}"
     return 1
 
-  IO.println "[VERIFIED] Safe OpenTheory declarations use only standard axioms; sorryAx is confined to named open targets."
+  IO.println "[VERIFIED] All safe local declarations use only standard axioms; zero user unsafe/partial/implemented_by/extern in formal/core/; sorryAx is confined to named open targets."
   return 0

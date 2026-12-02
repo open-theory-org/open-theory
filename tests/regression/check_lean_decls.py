@@ -15,9 +15,12 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / "blueprint" / "src" / "content.tex"
 LEAN_ROOTS = (ROOT / "formal" / "core", ROOT / "formal" / "certificates")
 
+sys.path.insert(0, str(ROOT / "interfaces" / "mcp"))
+from opentheory_mcp.lean_source import mask as mask_lean  # noqa: E402
+
 LEAN_MACRO = re.compile(r"\\lean\{([^}]+)\}")
 DECL = re.compile(
-    r"^\s*(?:(?:protected|noncomputable|scoped|private)\s+)*"
+    r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:protected|noncomputable|scoped|local|private)\s+)*"
     r"(?:theorem|lemma|def|structure|inductive|class|instance|abbrev)\s+"
     r"([^\s:({\[\n]+)",
     re.MULTILINE,
@@ -27,12 +30,12 @@ DECL = re.compile(
 def declared_names() -> set[str]:
     names: set[str] = set()
     for path in (p for r in LEAN_ROOTS for p in r.rglob("*.lean")):
-        text = path.read_text(encoding="utf-8")
+        text = mask_lean(path.read_text(encoding="utf-8"))
         # This is only a source index; audit_axioms.lean resolves the references
-        # against Lean itself. Track namespaces/sections for qualified local names.
+        # against Lean itself. Track namespaces/sections/mutual blocks for qualified local names.
         scopes: list[str] = []
         scope_events = iter(re.finditer(
-            r"^\s*(?:noncomputable\s+)?(namespace|section|end)\b(?:[ \t]+([A-Za-z0-9_'.]+))?",
+            r"^\s*(?:noncomputable\s+)?(namespace|section|mutual|end)\b(?:[ \t]+([A-Za-z0-9_'.]+))?",
             text, re.MULTILINE,
         ))
         event = next(scope_events, None)

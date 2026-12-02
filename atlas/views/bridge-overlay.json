@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "kind": "bridge-overlay",
+  "bridge_regions": [
+    {
+      "tester_lean_decl": "OpenTheory.Bridge.Generative.bridge_cost_whitebox_checkable",
+      "sample_query_complexity": "O(1) deterministic check",
+      "distance_metric": "exact-nat-budget",
+      "closure_class_id": "cls:ctx_full:5b97b19a9ecb5b18",
+      "certified_by_lean": true,
+      "bridge_status": "white-box-checkable",
+      "axioms": [
+        "propext"
+      ],
+      "access_model": "white-box"
+    },
+    {
+      "tester_lean_decl": "OpenTheory.Bridge.Generative.bridge_lipschitz_query_testable",
+      "sample_query_complexity": "exp(-2 * m * t^2) at radius N*(tau + t) under uniform pair queries",
+      "distance_metric": "taskDist_uniformOn",
+      "closure_class_id": "cls:ctx_full:0d6786e3ab035787",
+      "certified_by_lean": true,
+      "bridge_status": "black-box-testable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "access_model": "queries"
+    },
+    {
+      "sample_query_complexity": "impossible at any finite n (identical IID dataset laws)",
+      "nogo_lean_decl": "OpenTheory.Bridge.Generative.bridge_lipschitz_iid_untestable",
+      "distance_metric": "ae_eq_NullSingletonClass",
+      "closure_class_id": "cls:ctx_full:0d6786e3ab035787",
+      "certified_by_lean": true,
+      "bridge_status": "provably-untestable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "access_model": "samples"
+    },
+    {
+      "sample_query_complexity": "impossible at any finite n (identical IID dataset laws)",
+      "nogo_lean_decl": "OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable",
+      "distance_metric": "ae_eq_NullSingletonClass",
+      "closure_class_id": "cls:ctx_full:6d6d380425e036fe",
+      "certified_by_lean": true,
+      "bridge_status": "provably-untestable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "access_model": "samples"
+    }
+  ],
+  "bridge_transfers": [
+    {
+      "transfer_scope": "fixed-param",
+      "sequent_id": "seq_lip_cont_f",
+      "regularity_lemmas": [
+        "Bridge.RiskRegular",
+        "Bridge.RetaskBound"
+      ],
+      "penalty_formula": "b + B * eps.toReal",
+      "lean_decl": "OpenTheory.Bridge.Generative.rule_near_transfer_fixedParam",
+      "id": "transfer_near_fixed_param",
+      "distance_metric": "Assumptions.taskDist",
+      "certified_by_lean": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "transfer_scope": "fixed-param",
+      "sequent_id": "seq_lip_comp",
+      "regularity_lemmas": [
+        "Bridge.RiskRegular",
+        "Bridge.RetaskBound",
+        "BorelSpace"
+      ],
+      "penalty_formula": "b + B * eps.toReal",
+      "lean_decl": "OpenTheory.Bridge.Generative.bridge_near_lipschitz_transfer",
+      "id": "transfer_near_lipschitz_fixed_param",
+      "distance_metric": "Assumptions.taskDist",
+      "certified_by_lean": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "summary_counts": {
+    "white_box_checkable": 1,
+    "black_box_testable": 1,
+    "provably_untestable": 2,
+    "bridge_open": 0,
+    "certified_transfers": 2
+  }
+}
