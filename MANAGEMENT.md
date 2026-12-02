@@ -1,7 +1,7 @@
 # OpenTheory Swarm Management & Mac Mini Launch Runbook
 
 **Full handover, change transcript, and architecture pivot specification:** [`docs/design/MACMINI_HANDOVER.md`](docs/design/MACMINI_HANDOVER.md)  
-**Branch:** `main` (merged from `feat/generative-handover`)
+**Active handover branch (pushed):** `feat/generative-handover` *(direct push to `origin/main` requires PR + 3 CI checks via branch protection)*
 
 ---
 
@@ -20,8 +20,8 @@
 
 ```bash
 git fetch origin
-git checkout main
-git pull origin main
+git checkout feat/generative-handover
+git pull origin feat/generative-handover
 
 # Verify Lean v4.35.0 build, hardened axiom audit, and refresh M1 certified graph
 lake build
@@ -48,7 +48,7 @@ python3 -m unittest discover -s tests/unit -p 'test_*.py'
 
 ## 3. Coordinator Phase 0 (Complete Before Dispatching Swarm)
 
-1. Confirm `lake build`, `audit_axioms.lean`, `CertifyGraph.lean`, `views.py`, and `check_generative.py` all pass green on Mac Mini (`v4.35.0`).
+1. Confirm `lake build`, `audit_axioms.lean`, `CertifyGraph.lean`, `views.py`, and `check_generative.py` all pass green on Mac Mini (`v4.35.0`), then push and open the PR `feat/generative-handover` → `main` (satisfying branch protection's 3 required CI checks + `CODEOWNERS` review).
 2. Update `AGENTS.md`, `docs/design/FOUNDATIONS.md`, `docs/design/SPEC.md`, and `docs/design/ROADMAP.md` to **Native Lean + Systematic Templates** for M2–M5 while explicitly **keeping M1 `Generative/` frozen and intact**.
 3. Dispatch Tracks A–E below with disjoint file ownership.
 

@@ -1,8 +1,8 @@
 # Mac Mini Agent Swarm Handover (`MACMINI_HANDOVER.md`)
 
 **Date:** 2026-12-02  
-**Previous `origin/main` commit:** `bd30030411a0117330877a3a969c22c57395a845`  
-**Branch:** `main` (merged from `feat/generative-handover`)  
+**Base commit on `origin/main`:** `bd30030411a0117330877a3a969c22c57395a845`  
+**Active handover branch (pushed):** `feat/generative-handover` *(direct push to `origin/main` is blocked by `GH006` branch protection: PR + 3 required CI checks)*  
 **Companion runbook:** [`MANAGEMENT.md`](../../MANAGEMENT.md)  
 **Design archive:** [`AUDIT.md`](AUDIT.md), [`FOUNDATIONS.md`](FOUNDATIONS.md), [`SPEC.md`](SPEC.md), [`ROADMAP.md`](ROADMAP.md), [`RECONCILIATION.md`](RECONCILIATION.md)
 
@@ -12,13 +12,15 @@
 
 ```bash
 git fetch origin
-git checkout main
-git pull origin main
+git checkout feat/generative-handover
+git pull origin feat/generative-handover
 
-# 1. Verify Lean v4.35.0 toolchain and full project build (blocked on source MacBook by local elan SSL CA error)
+# 1. Verify Lean v4.35.0 toolchain, full build, axiom audit, and refresh M1 certified graph
 elan toolchain list
 lake build
 lake env lean --run verifier/backends/formal/audit_axioms.lean
+lake env lean --run tools/generative/CertifyGraph.lean atlas/graph.json
+python3 tools/generative/views.py
 
 # 2. Verify Python regression & unit suites
 python3 tests/regression/check_layers.py
@@ -28,9 +30,12 @@ python3 tests/regression/check_atlas.py
 python3 tests/regression/check_specs.py
 python3 tests/regression/check_references.py
 python3 tests/regression/check_statement_lock.py
+python3 tests/regression/check_generative.py
 python3 -m unittest discover -s tests/regression -p 'test_*.py'
 python3 -m unittest discover -s tests/unit -p 'test_*.py'
 ```
+
+> **Merging to `main`:** Once step 1 & 2 pass green on the Mac Mini (refreshing `atlas/graph.json` and `atlas/views/` on Lean `v4.35.0`), push the refreshed snapshot and open a PR from `feat/generative-handover` → `main` (`https://github.com/open-theory-org/open-theory/pull/new/feat/generative-handover`) so all 3 required CI checks + `CODEOWNERS` review pass cleanly.
 
 ---
 
