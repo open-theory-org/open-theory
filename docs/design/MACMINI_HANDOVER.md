@@ -1,15 +1,10 @@
 # Mac Mini Agent Swarm Handover (`MACMINI_HANDOVER.md`)
 
 **Date:** 2026-12-02  
-**Base commit on `origin/main`:** `bd30030411a0117330877a3a969c22c57395a845`  
-**Handover branch:** `feat/generative-handover`  
+**Previous `origin/main` commit:** `bd30030411a0117330877a3a969c22c57395a845`  
+**Branch:** `main` (merged from `feat/generative-handover`)  
 **Companion runbook:** [`MANAGEMENT.md`](../../MANAGEMENT.md)  
 **Design archive:** [`AUDIT.md`](AUDIT.md), [`FOUNDATIONS.md`](FOUNDATIONS.md), [`SPEC.md`](SPEC.md), [`ROADMAP.md`](ROADMAP.md), [`RECONCILIATION.md`](RECONCILIATION.md)
-
-> **Why this is on `feat/generative-handover` (not `main`):**  
-> 1. `main` enforces `CODEOWNERS` review, `check_statement_lock.py`, and sandboxed `lake comparator` against `origin/main`.  
-> 2. Pushing the experimental Milestone 1 `RawNode` modules straight to `origin/main` would lock their statements against `origin/main` right before the Mac Mini swarm pivots to the **Native-Lean-First** architecture documented below.  
-> 3. Keeping `origin/main` clean lets the Mac Mini pull every single change, verify Lean `v4.35.0` builds, split out the Milestone 0 hygiene PR cleanly, and execute the Native-Lean-First pivot without statement-lock friction.
 
 ---
 
@@ -17,8 +12,8 @@
 
 ```bash
 git fetch origin
-git checkout feat/generative-handover
-git pull origin feat/generative-handover
+git checkout main
+git pull origin main
 
 # 1. Verify Lean v4.35.0 toolchain and full project build (blocked on source MacBook by local elan SSL CA error)
 elan toolchain list
@@ -43,7 +38,25 @@ python3 -m unittest discover -s tests/unit -p 'test_*.py'
 
 After completing Milestone 0 fixes and implementing the Milestone 1 deep-embedded generative prototype, we audited whether the deep-embedded mini-logic (`RawNode` + `enumFormExact` + `checkDeriv` + `InterpretedSig`) is the right level of abstraction for proving **all relevant deep learning claims**.
 
-### Key Conclusions Agreed Before Handover
+### Key Conclusions Agreed Across Sessions Before Handover
+
+#### Verbatim Excerpt from Prior Session (2026-12-02 — "Native Lean + Systematic Templates")
+
+> **User:** *"i mean by abstractions making it a bit simpler, via using predefined stuff ? But i'm not sure, not super knowledgeable if our approach is right or too complicated ?"*
+>
+> **Summary agreed:**
+> - **Why M1 feels complicated:** Following the Codex handover PDF (Exchanges 41–48), we built a mini-logic inside Lean (`RawNode`, de Bruijn indices, custom typechecker, custom enumerator with 1,076 lines of completeness proofs, custom proof checker `checkDeriv`). What that buys is a proved completeness theorem ($G_{k,b} = \mathcal{P}_{k,b}$) saying no tiny logic formula of AST size $\le k$ was missed. The hidden tax: every time you add a real DL concept (Transformers, SGD, Rademacher complexity, KL/TV distance, covering-number testers), you have to encode it twice—once in real Lean/Mathlib, and again as integer-indexed AST codes in `RawNode`. Dependent types and real analysis (`Fin n → ℝ`, `∫⁻`, `Kernel`, RLCT) get painful fast inside a custom mini-AST.
+> - **The Simpler, Better-Fit Alternative ("Native Lean + Systematic Templates"):** Instead of re-implementing logic inside Lean, let Lean + Mathlib **be** the language, and generate the systematic map directly at the Lean level (closer to what `tools/atlas/Enumerate.lean` started doing, just fixed & generalized):
+>   - **Predefined formal building blocks (no double-encoding):**
+>     - **Assumptions:** Real Lean predicates on each axis (`Task`, `Population`, `Sampling`, `Architecture`, `Algorithm`, `Objective`), directly reusing Mathlib, TorchLean, `StatLean`, `SLT`, `Hironaka`, and `Assumptions.Setting` + `WellPosedSetting`.
+>     - **Claim space:** Systematic predefined Lean claim templates over core observables (`risk`, `approxError`, `optError`, `genGap`, `Identifiable`, `minimaxLower`, `Bridge.Testable`, `Bridge.Untestable`, `Bridge.NearTransfer`) crossed with assumption regions—not raw AST brute-forcing.
+>   - **Keep ALL the rigor we just built:**
+>     - **Zero-Python TCB:** Lean's `MetaM` + `CertifyGraph` inspects the real `.olean` theorem statements, checks axioms (`audit_axioms.lean`), checks non-vacuity (`∃ s, s ∈ R`), checks unconditional vs. conditional edges (no silent typeclass injection), and emits `atlas/graph.json`.
+>     - **Exact same map & UI:** Moore-closure equivalence classes, Hasse lattice, linked Assumption + Theorem treemaps, Bridge Overlay, and `proved` / `disproved` / `open` / `bridge-open` statuses (`views.py`), with zero hard-coded `T1`–`T6` taxonomy limits.
+> - **Binding Recommendation:**
+>   1. **Don't delete M1** — keep the M1 `Generative/` core intact as the clean formal logic/isolation foundation (it is already built and passing).
+>   2. **Do NOT translate all of Deep Learning into `RawNode` de Bruijn ASTs.** For the full Assumption + Theorem + Bridge landscape on the Mac Mini, switch to **Native Lean + Predefined Mathlib/TorchLean/StatLean blocks + Systematic Claim Templates + Lean `MetaM` graph extraction** into the exact same `atlas/graph.json` + linked treemaps.
+>   3. **Payoff:** All 4,682 existing Lean theorems plug straight into the map immediately, parallel agents write normal Mathlib Lean proofs instead of fighting `RawNode` plumbing, and the full formal map (including open claims & Bridge slots) comes online rapidly so agents can fill in tight proofs at full speed.
 
 1. **The previous spec bundled two very different layers together:**
    - **Layer A — Systematic Knowledge-Graph, Lattice, TCB & Bridge Architecture (ESSENTIAL — KEEP):**
@@ -52,28 +65,27 @@ After completing Milestone 0 fixes and implementing the Milestone 1 deep-embedde
      - **Junk-value fencing** (`WellPosedSetting` / `ennRisk`), **hereditary non-vacuity** (blocking `impIntro` vacuity laundering), and **drop-one countermodels** (`proved_subset_minimal`).
      - **Zero-Python TCB** (Lean kernel via `env.addDeclCore` is the sole verification authority for `atlas/graph.json`).
      - **Systematic Quantitative Bridge** classifying every assumption region as `white-box-checkable`, `black-box-testable`, `provably-untestable`, or `bridge-open`, with quantitative `NearTransfer` bounds.
-   - **Layer B — Deep-Embedded Mini-FOL Inside Lean (`RawNode`, two-sided de Bruijn `Subst`, `enumFormExact`, `checkDeriv`, `InterpretedSig`) (OVER-ABSTRACTED — DROP/FREEZE BEFORE M2):**
-     - Imposes a **triple-encoding tax**: every ML concept must be mirrored across (1) real Lean/Mathlib, (2) monomorphic `Sig` / `RawNode` / `StructDecl` / `RuleSpec` + soundness wrappers (e.g., duplicating `LipschitzXY`/`YZ`/`XZ`, `ContinuousXY`/`YZ`/`XZ`, `MeasurableXY`/`YZ`/`XZ` in `InitialSig.lean`), and (3) numeric JSON AST mirrors in `deduce.py`.
-     - Gives **illusory exhaustiveness** for deep learning: $G_{k,b} = \mathcal{P}_{k,b}$ is 100% exhaustive inside a tiny toy syntactic box ($k \le 5$), while real deep-learning theorems (Catoni PAC-Bayes, Watanabe RLCT, algorithmic stability, scaling filters, Milestone 3 relabelled modular addition with `Equiv.Perm (ZMod p)` and distance-stratified hypergeometric bounds) require AST size 30–100+ and rich dependent types, `Finset` sums, filters, and measure kernels.
-     - Rebuilds first-order unification, typing, and proof checking inside Lean when **Lean 4 already is a dependent type theory with a trusted kernel**.
+   - **Layer B — Deep-Embedded Mini-FOL Inside Lean (`RawNode`, two-sided de Bruijn `Subst`, `enumFormExact`, `checkDeriv`, `InterpretedSig`) (KEEP FROZEN AS M1 FOUNDATION — DO NOT EXTEND TO DL):**
+     - Already built and clean as a self-contained formal-logic & isolation foundation—**do not delete it**.
+     - **Do not expand `RawNode` for M2–M5 deep learning:** every ML concept would suffer a triple-encoding tax across (1) real Lean/Mathlib, (2) monomorphic `Sig`/`RawNode`/`StructDecl`/`RuleSpec` wrappers, and (3) JSON AST mirrors in `deduce.py`, while dependent types and real analysis (`Fin n → ℝ`, `∫⁻`, `Kernel`, RLCT, `Equiv.Perm (ZMod p)`) belong directly in native Lean.
 
-2. **Target Architecture: Native-Lean-First**
-   - **Logic, type system, & proof checker:** **Lean 4 itself** (zero custom `RawNode` or `checkDeriv` for M2–M5).
+2. **Target Architecture for M2–M5: Native Lean + Systematic Templates**
+   - **Logic, type system, & proof checker:** **Lean 4 itself** (zero new `RawNode` or `checkDeriv` wrappers for M2–M5).
    - **Mathematical vocabulary & library:** **Mathlib** (`InformationTheory.klDiv`, `SignedMeasure.totalVariation`, probability kernels, topology/analysis), **TorchLean**, **Hironaka**, **`StatLean`**, **`SLT`**, and OpenTheory's existing **4,682 proved theorems** used *directly* as native Lean `Prop`s and lemmas.
    - **Four thin, high-leverage OpenTheory layers on top:**
-     1. **Clean ML Contexts (native Lean):** `WellPosedSetting` / `ennRisk` + streaming, adversarial online, coupled stability, sequence/ICL, generative, multi-distribution, adaptation/LoRA, saddle, paired, and `Filter`-indexed scaling contexts.
-     2. **Lean `MetaM` Extractor (`tools/generative/SpecializeSig.lean`):** inspects real Lean `Expr` directly (`forallMetaTelescope`, `isDefEq`, `synthInstance?`, `Meta.check`) to index propositions, multi-premise rules, and their *exact* Lean typeclass/hypothesis guards—automatically covering all 4,682 existing theorems plus Mathlib/TorchLean/StatLean/SLT without manual `StructDecl` mirroring.
-     3. **Untrusted Lattice/Composition Search + Direct Kernel Certification (`deduce.py` + `CertifyGraph.lean`):** computes the Moore-closure lattice $\mathcal{L}_{\mathcal{R}}$, searches combinations ($|A| \le m$) and rule chains over canonical Lean proposition IDs, checks hereditary non-vacuity & drop-one countermodels, and submits **real Lean proof terms** directly to `env.addDeclCore` (keeping **0% Python in the TCB**).
-     4. **Systematic Bridge & Single-Source Views (`views.py` + `atlas/graph.json`):** classifies every region's testability/untestability and renders deterministic treemaps, Hasse spanning trees, lattice DAGs, proof DAGs, and Bridge overlays.
-   - **Exception where deep syntax *is* kept:** domain-specific ASTs where syntax is the mathematical object itself (such as `Models.Grammar.Arch` for neural architectures and `ot_kernel` certificates).
+     1. **Predefined Lean Assumption Blocks & Clean ML Contexts:** Real Lean predicates on each axis (`Task`, `Population`, `Sampling`, `Architecture`, `Algorithm`, `Objective`) + `WellPosedSetting` / `ennRisk` + sibling L3 contexts (streaming, adversarial online, coupled stability, sequence/ICL, generative, multi-distribution, adaptation/LoRA, saddle, paired, and `Filter`-indexed scaling).
+     2. **Systematic Predefined Claim Templates & Lean `MetaM` Extractor (`tools/generative/SpecializeSig.lean`):** Crosses assumption regions with predefined Lean claim templates over core observables (`risk`, `approxError`, `optError`, `genGap`, `Identifiable`, `minimaxLower`, `Bridge.Testable`, `Bridge.Untestable`, `Bridge.NearTransfer`), while `MetaM` inspects real Lean `Expr` directly (`forallMetaTelescope`, `isDefEq`, `synthInstance?`, `Meta.check`) to capture exact typeclass and hypothesis guards across all 4,682 existing theorems plus Mathlib/TorchLean/StatLean/SLT.
+     3. **Untrusted Lattice/Composition Search + Direct Kernel Certification (`deduce.py` + `CertifyGraph.lean`):** Computes the Moore-closure lattice $\mathcal{L}_{\mathcal{R}}$, searches combinations ($|A| \le m$) and rule chains over canonical Lean proposition IDs, checks hereditary non-vacuity (`∃ s, s ∈ R`) & drop-one countermodels, and submits **real Lean proof terms** directly to `env.addDeclCore` (keeping **0% Python in the TCB**).
+     4. **Systematic Bridge & Single-Source Views (`views.py` + `atlas/graph.json`):** Classifies every region's testability/untestability and renders deterministic linked treemaps, Hasse spanning trees, lattice DAGs, proof DAGs, and Bridge overlays with zero hard-coded `T1`–`T6` taxonomy limits.
+   - **Domain-specific syntax exception:** Deep ASTs remain where syntax *is* the mathematical object itself (such as `Models.Grammar.Arch` for neural architectures and `ot_kernel` certificates).
 
 ### Reuse Matrix for Current Working Tree
 
 | Category | Share | Files | Disposition |
 | --- | --- | --- | --- |
-| **Keep as-is (high-value)** | ~65–70% | All Milestone 0 fixes (18 modified files + `test_milestone0_fixes.py`), `Assumptions/Generative/WellPosed.lean`, `atlas/graph.json` schema concepts, `tools/generative/views.py`, `tests/regression/check_generative.py`, `docs/design/{AUDIT,FOUNDATIONS §2 & §5.4,ROADMAP M3–M5}.md` | **Keep & land M0 PR first** |
-| **Keep & adapt** | ~10–15% | `tools/generative/CertifyGraph.lean` (keep `env.addDeclCore`, axiom audit, SHA-256, Moore closure, JSON export; point at native Lean `Expr`/theorems instead of `checkDeriv`); `tools/generative/deduce.py` + `test_generative_deduce.py` (keep `sublists_len_le`, Horn closure, subset-minimality, budgeted chaining; target native Lean prop IDs + `MetaM`-extracted rules); `Bridge/Generative/Rules.lean` & `Specs/Generative/SeedTheory.lean` | **Refactor in Track A & D** |
-| **Drop or freeze/archive** | ~20–25% | `formal/core/Foundations/Generative/{Signature,Context,Syntax,Typing,Size,Subst,Enumerate,Soundness,CheckDeriv}.lean`, `formal/core/Assumptions/Generative/{Semantics,Isolation,Tier1Sound,InitialSig}.lean`, `RawNode`-wrapper parts of `Theory/Generative/{Rules,Milestone1}.lean`, `tests/regression/test_generative_foundation.py` | **Remove from `formal/OpenTheory.lean` (or archive outside `formal/core/`) before M2 so nothing locks `RawNode` statements on `main`** |
+| **Keep as-is (high-value)** | ~65–70% | All Milestone 0 fixes (18 modified files + `test_milestone0_fixes.py`), `Assumptions/Generative/WellPosed.lean`, `atlas/graph.json` schema concepts, `tools/generative/views.py`, `tests/regression/check_generative.py`, `docs/design/{AUDIT,FOUNDATIONS §2 & §5.4,ROADMAP M3–M5}.md` | **Keep & verify on `v4.35.0`** |
+| **Keep frozen as M1 foundation (do NOT delete, do NOT extend into DL)** | ~20–25% | `formal/core/Foundations/Generative/{Signature,Context,Syntax,Typing,Size,Subst,Enumerate,Soundness,CheckDeriv}.lean`, `formal/core/Assumptions/Generative/{Semantics,Isolation,Tier1Sound,InitialSig}.lean`, `Theory/Generative/{Rules,Milestone1}.lean`, `tests/regression/test_generative_foundation.py` | **Keep intact as formal logic/isolation foundation; do NOT translate M2–M5 DL concepts into `RawNode`** |
+| **Keep & extend for Native Lean + Templates** | ~10–15% | `tools/generative/CertifyGraph.lean` (keep `env.addDeclCore`, axiom audit, SHA-256, Moore closure, JSON export; add native Lean `Expr` / template certification alongside M1); `tools/generative/deduce.py` + `test_generative_deduce.py` (keep `sublists_len_le`, Horn closure, subset-minimality, budgeted chaining; target native Lean prop IDs + `MetaM`-extracted rules); `Bridge/Generative/Rules.lean` & `Specs/Generative/SeedTheory.lean` | **Extend in Track A & D** |
 
 ---
 
@@ -101,12 +113,12 @@ After completing Milestone 0 fixes and implementing the Milestone 1 deep-embedde
 - **Design specs & adversarial reviews (`docs/design/`):**
   - `FOUNDATIONS.md`, `SPEC.md`, `AUDIT.md`, `ROADMAP.md`, `RECONCILIATION.md`, `AGENTS.reconciled.md`, `MACMINI_HANDOVER.md` (this file), plus `reviews/{review-dl-theory,review-lean-architecture,review-math-structures,review-mathematical-logic}.md`.
 - **Root swarm runbook:** `MANAGEMENT.md`.
-- **Milestone 1 Lean modules (`formal/core/*/Generative/`):**
-  - `Foundations/Generative/{Signature,Context,Syntax,Typing,Size,Subst,Enumerate,Soundness,CheckDeriv}.lean` *(candidate to drop/archive on pivot)*
-  - `Assumptions/Generative/WellPosed.lean` *(KEEP — `WellPosedSetting` / `ennRisk` junk-value fencing)*
-  - `Assumptions/Generative/{Semantics,Isolation,Tier1Sound,InitialSig}.lean` *(candidate to drop/archive on pivot)*
-  - `Theory/Generative/{Rules,Milestone1}.lean` *(keep mathematical rule ideas / countermodel patterns; drop `RawNode` wrappers on pivot)*
-  - `Bridge/Generative/Rules.lean` & `Specs/Generative/SeedTheory.lean` *(adapt to native Lean `SeedTheory` + Bridge registry)*
+- **Milestone 1 Lean modules (`formal/core/*/Generative/` — KEEP FROZEN AS FORMAL LOGIC/ISOLATION FOUNDATION):**
+  - `Foundations/Generative/{Signature,Context,Syntax,Typing,Size,Subst,Enumerate,Soundness,CheckDeriv}.lean` *(keep frozen — do NOT delete, do NOT extend for DL)*
+  - `Assumptions/Generative/WellPosed.lean` *(KEEP & extend — `WellPosedSetting` / `ennRisk` junk-value fencing)*
+  - `Assumptions/Generative/{Semantics,Isolation,Tier1Sound,InitialSig}.lean` *(keep frozen — do NOT delete, do NOT extend for DL)*
+  - `Theory/Generative/{Rules,Milestone1}.lean` *(keep frozen as M1 certified demo; write M2–M5 ML theorems in native Lean)*
+  - `Bridge/Generative/Rules.lean` & `Specs/Generative/SeedTheory.lean` *(extend to native Lean `SeedTheory` + Bridge registry)*
 - **Generative tooling (`tools/generative/`):**
   - `CertifyGraph.lean` (1,258L — pure Lean SHA-256, axiom audit, `env.addDeclCore` verification, Moore closure, JSON emitter)
   - `deduce.py` (889L — untrusted bounded subset enumeration `sublists_len_le`, forward/backward chaining, Horn closure, subset-minimality)
@@ -144,18 +156,15 @@ After completing Milestone 0 fixes and implementing the Milestone 1 deep-embedde
 
 Do **not** launch parallel workers until Phase 0 is green; otherwise agents will obey the old `AGENTS.md`/`SPEC.md` and keep building `RawNode` wrappers.
 
-1. **Verify Lean `v4.35.0` Build on Mac Mini:**
+1. **Verify Lean `v4.35.0` Build & Regenerate M1 Snapshot on Mac Mini:**
    - Run `lake build` and `lake env lean --run verifier/backends/formal/audit_axioms.lean`.
-   - Fix any Lean `v4.35.0` compilation issues in `WellPosed.lean` or `audit_axioms.lean` immediately.
-2. **Split Out a Clean Milestone 0 PR to `main` (Recommended):**
-   - Cherry-pick/extract the 18 Milestone 0 modified files + `tests/regression/test_milestone0_fixes.py` (without `import Specs.Generative.SeedTheory` in `formal/OpenTheory.lean`) into a small PR `fix/milestone-0-hygiene` so `B1`, `B3`, `B4`, `B5`, `B6` land on `main` cleanly with `CODEOWNERS` review.
-3. **Lock Down Native-Lean-First in Docs & `AGENTS.md`:**
-   - Update `AGENTS.md`, `docs/design/FOUNDATIONS.md` (§3–§4), `docs/design/SPEC.md` (§1–§4), and `docs/design/ROADMAP.md` (M1/M2) to specify **Native-Lean-First**:
-     - Propositions are **native Lean `Prop`s** over clean L3 contexts (no `RawNode`, `Sig`, `InterpretedSig`, `enumFormExact`, or `checkDeriv` for M2–M5).
-     - Structural isolation & guarded edges come from **Lean `MetaM` inspecting real Lean `Expr` typeclasses and binders** (`SpecializeSig.lean`).
-     - Bulk composition proofs are **real Lean proof terms** verified directly by Lean's kernel (`env.addDeclCore`) in `CertifyGraph.lean` (still 0% Python TCB).
-   - Remove the deep-embedded `RawNode` modules (`Foundations/Generative/*.lean`, `Assumptions/Generative/{Semantics,Isolation,Tier1Sound,InitialSig}.lean`, `Theory/Generative/Milestone1.lean`) from `formal/core/` and `formal/OpenTheory.lean` (or move to an explicit non-core archive) so `check_layers.py` stays 100% reachable and zero `RawNode` boilerplate accumulates.
-   - Keep `Assumptions/Generative/WellPosed.lean` (native Lean `WellPosedSetting` / `ennRisk`).
+   - Re-run `lake env lean --run tools/generative/CertifyGraph.lean atlas/graph.json && python3 tools/generative/views.py && python3 tests/regression/check_generative.py` so the frozen M1 baseline is 100% green on `v4.35.0`.
+2. **Lock Down "Native Lean + Systematic Templates" in Docs & `AGENTS.md` (Keep M1 Frozen!):**
+   - Update `AGENTS.md`, `docs/design/FOUNDATIONS.md` (§3–§4), `docs/design/SPEC.md` (§1–§4), and `docs/design/ROADMAP.md` (M2–M5) to specify **Native Lean + Systematic Templates**:
+     - **Keep M1 `Generative/` intact and frozen** as the formal-logic/isolation foundation (do **not** delete it and do **not** translate M2–M5 deep learning into `RawNode` de Bruijn ASTs!).
+     - M2–M5 assumptions are **real Lean predicates** on each axis (`Task`, `Population`, `Sampling`, `Architecture`, `Algorithm`, `Objective`) reusing Mathlib, TorchLean, `StatLean`, `SLT`, `Hironaka`, `Assumptions.Setting` + `WellPosedSetting`.
+     - M2–M5 claims come from **systematic predefined Lean claim templates** over core observables (`risk`, `approxError`, `optError`, `genGap`, `Identifiable`, `minimaxLower`, `Bridge.Testable`, `Bridge.Untestable`, `Bridge.NearTransfer`) crossed with assumption regions.
+     - Structural isolation & guarded edges come from **Lean `MetaM` inspecting real Lean `Expr` typeclasses and binders** (`SpecializeSig.lean`), and certification goes directly through Lean's kernel (`env.addDeclCore`) in `CertifyGraph.lean` into the exact same `atlas/graph.json` + linked treemaps (`views.py`).
 
 ---
 

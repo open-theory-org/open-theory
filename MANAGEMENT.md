@@ -1,21 +1,18 @@
 # OpenTheory Swarm Management & Mac Mini Launch Runbook
 
 **Full handover, change transcript, and architecture pivot specification:** [`docs/design/MACMINI_HANDOVER.md`](docs/design/MACMINI_HANDOVER.md)  
-**Handover branch:** `feat/generative-handover` (branched off `origin/main` @ `bd300304`)
+**Branch:** `main` (merged from `feat/generative-handover`)
 
 ---
 
-## 1. Strategic Direction (Locked Before Launch)
+## 1. Strategic Direction (Locked Across Sessions Before Launch)
 
-We are pivoting from the Milestone 1 deep-embedded mini-FOL (`RawNode` + `enumFormExact` + `checkDeriv`) to **Native-Lean-First**:
+**Keep M1 intact (do NOT delete `formal/core/*/Generative/`)** as the clean formal-logic/isolation foundation, and switch **M2–M5** to **Native Lean + Systematic Templates**:
 
-- **Logic & checker:** Lean 4 itself (zero custom `RawNode` / `checkDeriv` for M2–M5).
-- **Vocabulary & theorems:** Mathlib (`InformationTheory.klDiv`, `SignedMeasure.totalVariation`), TorchLean, Hironaka, `StatLean`, `SLT`, and OpenTheory's 4,682 proved theorems used *directly* as native Lean `Prop`s and lemmas.
-- **OpenTheory's systematic layer on top:**
-  1. Native L3 ML contexts & junk-value fencing (`WellPosedSetting` / `ennRisk`).
-  2. Lean `MetaM` extractor (`SpecializeSig.lean`) reading exact typeclass & hypothesis guards straight from Lean `Expr`.
-  3. Untrusted lattice/chaining search (`deduce.py`) + direct Lean kernel certification (`CertifyGraph.lean` via `env.addDeclCore`, 0% Python TCB).
-  4. Systematic Bridge testability/transfer registry + single-source treemap/DAG views (`views.py`).
+- **Logic & checker:** Lean 4 itself (do NOT translate Deep Learning into `RawNode` de Bruijn ASTs).
+- **Predefined formal building blocks:** Real Lean predicates on each axis (`Task`, `Population`, `Sampling`, `Architecture`, `Algorithm`, `Objective`), reusing Mathlib (`InformationTheory.klDiv`, `SignedMeasure.totalVariation`), TorchLean, Hironaka, `StatLean`, `SLT`, `Assumptions.Setting` + `WellPosedSetting`, and all 4,682 existing OpenTheory theorems directly.
+- **Systematic claim space:** Predefined Lean claim templates over core observables (`risk`, `approxError`, `optError`, `genGap`, `Identifiable`, `minimaxLower`, `Bridge.Testable`, `Bridge.Untestable`, `Bridge.NearTransfer`) crossed with assumption regions.
+- **Same rigor & UI:** Lean `MetaM` (`SpecializeSig.lean`) + `CertifyGraph.lean` (`env.addDeclCore`, 0% Python TCB) → exact same `atlas/graph.json`, Moore-closure lattice, Hasse treemaps, Bridge Overlay (`views.py`), and zero hard-coded `T1`–`T6` taxonomy limits.
 
 ---
 
@@ -23,12 +20,14 @@ We are pivoting from the Milestone 1 deep-embedded mini-FOL (`RawNode` + `enumFo
 
 ```bash
 git fetch origin
-git checkout feat/generative-handover
-git pull origin feat/generative-handover
+git checkout main
+git pull origin main
 
-# Verify Lean v4.35.0 build & hardened axiom audit
+# Verify Lean v4.35.0 build, hardened axiom audit, and refresh M1 certified graph
 lake build
 lake env lean --run verifier/backends/formal/audit_axioms.lean
+lake env lean --run tools/generative/CertifyGraph.lean atlas/graph.json
+python3 tools/generative/views.py
 
 # Verify all Python regression & unit suites
 python3 tests/regression/check_layers.py
@@ -38,19 +37,20 @@ python3 tests/regression/check_atlas.py
 python3 tests/regression/check_specs.py
 python3 tests/regression/check_references.py
 python3 tests/regression/check_statement_lock.py
+python3 tests/regression/check_generative.py
 python3 -m unittest discover -s tests/regression -p 'test_*.py'
 python3 -m unittest discover -s tests/unit -p 'test_*.py'
 ```
 
-> **Note on `check_generative.py`:** Expected to fail on initial checkout because `atlas/graph.json` (15:43) and `atlas/views/` (15:46) predate the 16:05–16:34 hardening of `CertifyGraph.lean` / `views.py` / `check_generative.py` (source MacBook could not run Lean `v4.35.0` due to local `elan` SSL cert error).
+> **Note on `check_generative.py`:** Before re-running `CertifyGraph.lean` + `views.py` above on `v4.35.0`, `atlas/graph.json` (15:43) and `atlas/views/` (15:46) are slightly behind the 16:05–16:34 hardening of `CertifyGraph.lean` / `views.py` / `check_generative.py` (source MacBook lacked `v4.35.0` due to local `elan` SSL cert error).
 
 ---
 
 ## 3. Coordinator Phase 0 (Complete Before Dispatching Swarm)
 
-1. Confirm `lake build` and `audit_axioms.lean` pass cleanly on Mac Mini (`v4.35.0`).
-2. Extract the 18 Milestone 0 hygiene fixes + `tests/regression/test_milestone0_fixes.py` into a clean PR (`fix/milestone-0-hygiene`) targeting `main` (requires `CODEOWNERS` review).
-3. Update `AGENTS.md`, `docs/design/FOUNDATIONS.md`, `docs/design/SPEC.md`, and `docs/design/ROADMAP.md` to Native-Lean-First, and remove/archive the deep-embedded `RawNode` modules (`Foundations/Generative/*.lean`, `Assumptions/Generative/{Semantics,Isolation,Tier1Sound,InitialSig}.lean`, `Theory/Generative/Milestone1.lean`) while keeping `Assumptions/Generative/WellPosed.lean`.
+1. Confirm `lake build`, `audit_axioms.lean`, `CertifyGraph.lean`, `views.py`, and `check_generative.py` all pass green on Mac Mini (`v4.35.0`).
+2. Update `AGENTS.md`, `docs/design/FOUNDATIONS.md`, `docs/design/SPEC.md`, and `docs/design/ROADMAP.md` to **Native Lean + Systematic Templates** for M2–M5 while explicitly **keeping M1 `Generative/` frozen and intact**.
+3. Dispatch Tracks A–E below with disjoint file ownership.
 
 ---
 
