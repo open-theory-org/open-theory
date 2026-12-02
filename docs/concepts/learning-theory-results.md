@@ -7,10 +7,10 @@ and population laws, finite-dimensional ridge regression with exact-GD bounds,
 biased ReLU MLP/residual Lipschitz bounds, exact masked attention bounds,
 masked/causal transformer inference, finite-second-moment population-risk envelopes,
 and upstream SGD/momentum/Adam/AdamW state machines. Risk envelopes are not
-generalization-gap or transformer-training guarantees. A narrow FoML subset now
-supplies a conditional empirical-risk oracle bridge; its high-probability
-generalization modules did not port directly. A narrow StatLean subset supplies
-the first checked high-probability finite-class bound. Continuous neural-class
+generalization-gap or transformer-training guarantees. StatsMLlib (successor of
+FoML) supplies a conditional empirical-risk oracle bridge and high-probability
+bounds through Rademacher complexity and Dudley's entropy integral. A narrow
+StatLean subset supplies the first checked high-probability finite-class bound. Continuous neural-class
 generalization remains the next statistical target.
 Finite-model selection now has a proved empirical minimizer and an excess-risk
 tail bound, including an approximate-selection variant; see

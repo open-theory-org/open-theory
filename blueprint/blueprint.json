@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T14:51:57.314064+00:00",
+  "generatedAt": "2026-12-01T23:19:09.802381+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 646,
+  "nodesCount": 649,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -19700,7 +19700,7 @@
         "def:reuse_data"
       ],
       "bountyUsd": null,
-      "informalSketch": "Identify the risk normalizations and apply FoML's deterministic\napproximate-ERM oracle inequality. Integrability follows by bounded domination."
+      "informalSketch": "Identify the risk normalizations and apply StatsMLlib's deterministic\napproximate-ERM oracle inequality (from FoML). Integrability follows by bounded domination."
     },
     {
       "id": "lem:reuse_finite_class",
@@ -19740,6 +19740,118 @@
         "atlas:sampling:iid",
         "atlas:objective:bounded01",
         "atlas:architecture:finite-class"
+      ]
+    },
+    {
+      "id": "lem:statsmllib_rademacher",
+      "kind": "lemma",
+      "title": "Uniform deviation through Rademacher complexity",
+      "leanName": "OpenTheory.Regions.rademacher_uniformDeviation_tail",
+      "leanNames": [
+        "OpenTheory.Regions.rademacher_uniformDeviation_tail"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [],
+      "bountyUsd": null,
+      "informalSketch": "StatsMLlib's \\texttt{uniform\\_deviation\\_tail\\_bound\\_countable\\_of\\_empirical\\_le\\_delta}\nwith the law of one example, the loss class and the identity observation\n(bound $b=1$). The supremum over parameters dominates each of them because\nevery deviation lies in $[-1,1]$.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "sorry",
+        "region": [
+          "atlas:sampling:iid",
+          "atlas:objective:bounded01",
+          "atlas:architecture:countable-class"
+        ],
+        "regionLean": "statement",
+        "card": "atlas/theorems/rademacher-uniform-deviation.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:iid",
+        "atlas:objective:bounded01",
+        "atlas:architecture:countable-class"
+      ]
+    },
+    {
+      "id": "lem:statsmllib_dudley",
+      "kind": "lemma",
+      "title": "Uniform deviation through Dudley's entropy integral",
+      "leanName": "OpenTheory.Regions.dudley_uniformDeviation_tail",
+      "leanNames": [
+        "OpenTheory.Regions.dudley_uniformDeviation_tail"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "lem:statsmllib_rademacher"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "StatsMLlib's\n\\texttt{uniform\\_deviation\\_tail\\_bound\\_pointwiseSeparable\\_of\\_dudley\\_delta}\nwith $b=c=1$. A countable class is pointwise separable (enumerate it), and a\nclass bounded by $1$ is totally bounded in every empirical metric: its\nevaluations lie in the compact box $[-1,1]^n$, whose sup distance dominates the\nempirical one.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "sorry",
+        "region": [
+          "atlas:sampling:iid",
+          "atlas:objective:bounded01",
+          "atlas:architecture:countable-class"
+        ],
+        "regionLean": "statement",
+        "card": "atlas/theorems/dudley-uniform-deviation.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:iid",
+        "atlas:objective:bounded01",
+        "atlas:architecture:countable-class"
+      ]
+    },
+    {
+      "id": "lem:statsmllib_approx_erm",
+      "kind": "lemma",
+      "title": "Excess risk of an approximate empirical risk minimizer",
+      "leanName": "OpenTheory.Regions.approxERM_excessRisk_tail",
+      "leanNames": [
+        "OpenTheory.Regions.approxERM_excessRisk_tail"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": false,
+      "isVerified": false,
+      "dependencies": [
+        "lem:statsmllib_rademacher"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "StatsMLlib's\n\\texttt{approxERM\\_excessRisk\\_tail\\_bound\\_pointwiseSeparable\\_of\\_sample\\_empirical\\_le\\_delta}\nwith $b=1$; its risks and empirical risks are OpenTheory's.",
+      "atlas": {
+        "space": "theorem",
+        "role": "theorem",
+        "quantity": "T4",
+        "modality": "upper",
+        "pillar": "T4",
+        "pillarNode": "atlas:pillar:T4",
+        "status": "sorry",
+        "region": [
+          "atlas:sampling:iid",
+          "atlas:objective:bounded01",
+          "atlas:architecture:countable-class"
+        ],
+        "regionLean": "statement",
+        "card": "atlas/theorems/approx-erm-excess-risk.md"
+      },
+      "regionDependencies": [
+        "atlas:sampling:iid",
+        "atlas:objective:bounded01",
+        "atlas:architecture:countable-class"
       ]
     },
     {

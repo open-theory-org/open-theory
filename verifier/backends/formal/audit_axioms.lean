@@ -8,8 +8,14 @@ def isAllowedAxiom (n : Name) : Bool :=
 def isAllowedForCompleted (n : Name) : Bool :=
   isAllowedAxiom n && n != ``sorryAx
 
-/-- Existing research targets only. New declarations are strict by default. -/
-def openTargets : List Name := []
+/-- Existing research targets only. New declarations are strict by default. A statement that lands
+before its proof (AGENTS.md) is listed here until the pull request that proves it. -/
+def openTargets : List Name := [
+  -- StatsMLlib wrappers (formal/core/Theory/Regions/Complexity.lean): proved in the next pull request.
+  `OpenTheory.Regions.rademacher_uniformDeviation_tail,
+  `OpenTheory.Regions.dudley_uniformDeviation_tail,
+  `OpenTheory.Regions.approxERM_excessRisk_tail
+]
 
 /-- Memoized DAG traversal over the environment so every Mathlib/OpenTheory constant
 is visited at most once (O(E) instead of O(N * E)). -/

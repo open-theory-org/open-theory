@@ -691,6 +691,7 @@ The full atlas card catalogue retains its original regions and proof status.
 | Card | Quantity | Modality | Status |
 | --- | --- | --- | --- |
 | [`analytic-rlct`](../theorems/analytic-rlct.md) | T4 | upper | lean-proved |
+| [`approx-erm-excess-risk`](../theorems/approx-erm-excess-risk.md) | T4 | upper | lean-stated |
 | [`balanced-plateau`](../theorems/balanced-plateau.md) | T3 | exact | lean-proved |
 | [`bayes-scale-invariant-prior`](../theorems/bayes-scale-invariant-prior.md) | T4 | exact | lean-proved |
 | [`binomial-test-set`](../theorems/binomial-test-set.md) | T4 | upper | lean-proved |
@@ -703,6 +704,7 @@ The full atlas card catalogue retains its original regions and proof status.
 | [`depth-separation-beyond-three`](../theorems/depth-separation-beyond-three.md) | T2 | lower | sourced-open |
 | [`design-judged-rate`](../theorems/design-judged-rate.md) | T4 | upper | lean-proved |
 | [`design-pool-rate`](../theorems/design-pool-rate.md) | T4 | upper | lean-proved |
+| [`dudley-uniform-deviation`](../theorems/dudley-uniform-deviation.md) | T4 | upper | lean-stated |
 | [`excess-risk-split`](../theorems/excess-risk-split.md) | T4 | upper | lean-proved |
 | [`finite-class-deviation`](../theorems/finite-class-deviation.md) | T4 | upper | lean-proved |
 | [`finite-class-minimax-lower`](../theorems/finite-class-minimax-lower.md) | T4 | lower | published |
@@ -718,6 +720,7 @@ The full atlas card catalogue retains its original regions and proof status.
 | [`plateau-flow`](../theorems/plateau-flow.md) | T3 | upper | lean-proved |
 | [`plateau-stopping-rule`](../theorems/plateau-stopping-rule.md) | T3 | exact | lean-proved |
 | [`preconditioned-pl-convergence`](../theorems/preconditioned-pl-convergence.md) | T3 | upper | lean-proved |
+| [`rademacher-uniform-deviation`](../theorems/rademacher-uniform-deviation.md) | T4 | upper | lean-stated |
 | [`risk-exponential-approach`](../theorems/risk-exponential-approach.md) | T3 | upper | lean-proved |
 | [`sgd-last-iterate-constant-dimension`](../theorems/sgd-last-iterate-constant-dimension.md) | T3 | upper | sourced-open |
 | [`sgd-leap-complexity`](../theorems/sgd-leap-complexity.md) | T4 | upper | sourced-open |
