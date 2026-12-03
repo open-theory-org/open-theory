@@ -2609,6 +2609,543 @@ def search_dag_recipes(
     }
 
 
+# ---------------------------------------------------------------------------
+# Rule-Driven Multi-Step Compositional DAG Discovery (Phase 2A, 0% Python TCB)
+# ---------------------------------------------------------------------------
+
+GENERIC_CONNECTOR_HEADS: frozenset[str] = frozenset({
+    "LE.le", "LT.lt", "GE.ge", "GT.gt", "Eq", "Ne",
+    "FVar", "Forall", "Exists", "And", "Or", "Iff", "True", "False",
+    "Membership.mem", "Set.Mem", "Set.mem", "Set.Subset", "HasSubset.Subset",
+    "Function.Injective", "Function.Surjective", "Function.Bijective", "Nonempty",
+})
+
+_TRIVIAL_LOGICAL_DECLS: frozenset[str] = frozenset({
+    "And.left", "And.right", "id", "Iff.mp", "Iff.mpr",
+    "Or.inl", "Or.inr", "Eq.refl", "Eq.symm", "Eq.trans",
+    "Not.elim", "False.elim", "False.rec", "True.intro", "absurd",
+    "OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv_refl",
+    "OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv_symm",
+    "OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv_trans",
+})
+
+_ARITH_FILLER_DECLS: frozenset[str] = frozenset({
+    "OpenTheory.Specs.Generative.folded_ge17_implies_ge5",
+    "OpenTheory.Specs.Generative.folded_ge5_implies_ge2",
+    "OpenTheory.Specs.Generative.ge17_implies_ge5",
+    "OpenTheory.Specs.Generative.ge5_implies_ge2",
+    "OpenTheory.Specs.Generative.ge2_implies_ge1",
+    "OpenTheory.Specs.Generative.ge1_implies_pos",
+    "OpenTheory.Specs.Generative.pos_real_implies_nonneg",
+    "OpenTheory.Specs.Generative.prime_implies_ge2",
+})
+
+_BOILERPLATE_SUFFIXES: tuple[str, ...] = (
+    ".congr_simp", ".inj", ".injEq", ".inj_iff", ".sizeOf_spec",
+    ".below", ".brecOn", ".binductionOn", ".noConfusion", ".noConfusionType",
+    ".rec", ".recOn", ".casesOn", ".ofNat_ctorIdx", ".mk", ".eq_def", ".eq_unfold",
+)
+
+_WEAK_M1_CONTEXT_IDS: frozenset[str] = frozenset({
+    "ctx_bare", "ctx_top", "ctx_metric", "ctx_meas", "ctx_prob", "ctx_cost",
+})
+
+_VAR_TAG_RE = re.compile(r"^v\d+:([A-Za-z0-9_]+)$")
+
+
+def _is_boilerplate_native_decl(decl: str) -> bool:
+    if decl in _TRIVIAL_LOGICAL_DECLS or decl in _ARITH_FILLER_DECLS:
+        return True
+    # Exclude pure propositional/set-algebra region calculus `Assumptions.Holds.*`
+    # (substantive `OpenTheory.Bridge.Holds.near` lives under `OpenTheory.Bridge.` and stays allowed!)
+    if decl.startswith("OpenTheory.Assumptions.Holds."):
+        return True
+    if any(decl.endswith(suf) for suf in _BOILERPLATE_SUFFIXES):
+        return True
+    parts = decl.split(".")
+    if any(p.startswith("inst") or p.startswith("_") or p.startswith("match_") or p.startswith("proof_") for p in parts):
+        return True
+    return False
+
+
+def _parse_canonical_top_args(canon: str) -> tuple[str, list[str]] | None:
+    """Parse `Head(arg0,arg1,...)` respecting nested parentheses; returns `(head, args)` or `None`."""
+    idx = canon.find("(")
+    if idx <= 0 or not canon.endswith(")"):
+        return None
+    head = canon[:idx].strip()
+    inner = canon[idx + 1 : -1]
+    args: list[str] = []
+    depth = 0
+    cur: list[str] = []
+    for ch in inner:
+        if ch == "(":
+            depth += 1
+            cur.append(ch)
+        elif ch == ")":
+            depth -= 1
+            cur.append(ch)
+            if depth < 0:
+                return None
+        elif ch == "," and depth == 0:
+            args.append("".join(cur).strip())
+            cur = []
+        else:
+            cur.append(ch)
+    if depth != 0:
+        return None
+    tail = "".join(cur).strip()
+    if tail:
+        args.append(tail)
+    return head, args
+
+
+def _generic_var_pattern(canon: str) -> tuple[str, list[str]] | None:
+    """Return `(head, [type_tags])` iff `canon` is a generic schematic atom `Head(v0:T0, ...)`."""
+    parsed = _parse_canonical_top_args(canon)
+    if parsed is None:
+        return None
+    head, args = parsed
+    if not args:
+        return None
+    tags: list[str] = []
+    for a in args:
+        m = _VAR_TAG_RE.match(a)
+        if not m:
+            return None
+        tags.append(m.group(1))
+    return head, tags
+
+
+def _concl_specializes_premise(concl_prop: dict[str, Any], prem_prop: dict[str, Any]) -> bool:
+    """Return True iff `concl_prop` is a structured instance of generic schematic `prem_prop`."""
+    if concl_prop["id"] == prem_prop["id"]:
+        return False
+    p_head = str(prem_prop.get("head_const") or (prem_prop.get("ast") or {}).get("head") or "")
+    c_head = str(concl_prop.get("head_const") or (concl_prop.get("ast") or {}).get("head") or "")
+    if not p_head or p_head != c_head or p_head in GENERIC_CONNECTOR_HEADS:
+        return False
+    pat = _generic_var_pattern(str(prem_prop.get("canonical_ast") or ""))
+    if pat is None:
+        return False
+    _, prem_tags = pat
+    parsed_c = _parse_canonical_top_args(str(concl_prop.get("canonical_ast") or ""))
+    if parsed_c is None:
+        return False
+    c_top_head, c_args = parsed_c
+    if c_top_head != pat[0] or len(c_args) != len(prem_tags):
+        return False
+    has_structured = False
+    for carg, ptag in zip(c_args, prem_tags):
+        m = _VAR_TAG_RE.match(carg)
+        if m:
+            if m.group(1) != ptag:
+                return False
+        else:
+            has_structured = True
+    return has_structured
+
+
+def discover_compositional_dags(
+    catalog: dict[str, Any],
+    max_depth: int = 4,
+    max_proposals: int | None = None,
+    max_variants_per_target: int = 3,
+    allow_schematic_head_matching: bool = True,
+) -> dict[str, Any]:
+    """Rule-driven multi-step compositional DAG discovery over a `SpecializeSig.lean` catalog.
+
+    Handles arbitrary target premise arity (1..12+ premises) and both exact canonical-ID chaining
+    and semantic-head schematic specialization, while blocking generic arithmetic/equality bridges
+    (`LE.le`, `LT.lt`, `Eq`, etc.), compiler boilerplate, and reflexive/vacuous loops.
+
+    ZERO-PYTHON TCB:
+      - Always sets `trusted = False` and `certified_by_lean = False`.
+      - NEVER emits `axioms` or `nonvacuous_lean_decl` anywhere.
+      - Strictly tag-independent (never reads `tags` for ranking or selection).
+      - Records exact `total_dags_discovered`, `selected_count`, and `unselected_count` honestly
+        (`AGENTS.md` Rule 4) so bounded selection is never misrepresented as exhaustive.
+    """
+    calculus_id = "D_native_compositional_dag_v2"
+    signature_id = str(catalog.get("signature_id", "sig_native_ml"))
+    contexts_list = sorted(
+        (native_context_from_dict(c) for c in catalog.get("contexts", [])),
+        key=lambda c: c.id,
+    )
+    contexts_by_id = {c.id: c for c in contexts_list}
+    propositions = sorted(catalog.get("propositions", []), key=lambda p: p["id"])
+    props_by_id = {p["id"]: p for p in propositions}
+
+    # Build parent -> descendant lookup for honest context admissibility resolution
+    children_by_ctx: dict[str, list[str]] = defaultdict(list)
+    for c in contexts_list:
+        for par in c.parent_ids:
+            children_by_ctx[par].append(c.id)
+
+    def descendants_of(start_id: str) -> list[str]:
+        seen: list[str] = [start_id]
+        queue: list[str] = [start_id]
+        while queue:
+            cur = queue.pop(0)
+            for ch in sorted(children_by_ctx.get(cur, [])):
+                if ch not in seen:
+                    seen.append(ch)
+                    queue.append(ch)
+        return seen
+
+    # Parse clean, non-vacuous, non-boilerplate rules along with module & template metadata
+    raw_rules = catalog.get("rules", [])
+    clean_rules: list[NativeRule] = []
+    rule_module: dict[str, str] = {}
+    rule_template: dict[str, str] = {}
+    blocked_rules: list[dict[str, Any]] = []
+
+    for rd in raw_rules:
+        rule = native_rule_from_dict(rd)
+        if _is_boilerplate_native_decl(rule.lean_decl):
+            blocked_rules.append({"rule_id": rule.rule_id, "lean_decl": rule.lean_decl, "reason": "boilerplate_or_trivial"})
+            continue
+        if rule.tier == "tier1-logical":
+            blocked_rules.append({"rule_id": rule.rule_id, "lean_decl": rule.lean_decl, "reason": "tier1_logical_excluded"})
+            continue
+        if rule.vacuous or _is_vacuous_bot_rule(rule, props_by_id=props_by_id):
+            blocked_rules.append({"rule_id": rule.rule_id, "lean_decl": rule.lean_decl, "reason": "vacuous_rule"})
+            continue
+        prem_set = set(rule.premise_ids)
+        missing_sc = sorted({sc for sc in _non_empty_side_conditions(rule) if sc not in prem_set})
+        if missing_sc:
+            blocked_rules.append({"rule_id": rule.rule_id, "lean_decl": rule.lean_decl, "reason": f"collapsed_side_conditions:{','.join(missing_sc)}"})
+            continue
+        if rule.is_conditional and not prem_set:
+            blocked_rules.append({"rule_id": rule.rule_id, "lean_decl": rule.lean_decl, "reason": "conditional_without_premises"})
+            continue
+        clean_rules.append(rule)
+        rule_module[rule.lean_decl] = str(rd.get("module") or rule.lean_decl.split(".")[0])
+        rule_template[rule.lean_decl] = str(rd.get("claim_template") or "risk_upper")
+
+    clean_rules.sort(key=lambda r: (r.lean_decl, r.rule_id, r.premise_ids, r.conclusion_id))
+
+    # Index semantic producers (non-generic head, non-self-loop, non-witness)
+    exact_producers: dict[str, list[NativeRule]] = defaultdict(list)
+    head_producers: dict[str, list[NativeRule]] = defaultdict(list)
+    for r in clean_rules:
+        if "witness" in r.lean_decl.lower():
+            continue
+        if not r.premise_ids or r.conclusion_id in r.premise_ids:
+            continue
+        cprop = props_by_id.get(r.conclusion_id)
+        if cprop is None:
+            continue
+        chead = str(cprop.get("head_const") or (cprop.get("ast") or {}).get("head") or "")
+        if not chead or chead in GENERIC_CONNECTOR_HEADS:
+            continue
+        exact_producers[r.conclusion_id].append(r)
+        head_producers[chead].append(r)
+
+    def producers_for_premise(prem_id: str, consumer_decl: str) -> list[tuple[NativeRule, bool]]:
+        """Return deterministic list of `(producer_rule, is_exact_match)` for semantic `prem_id`."""
+        pprop = props_by_id.get(prem_id)
+        if pprop is None:
+            return []
+        phead = str(pprop.get("head_const") or (pprop.get("ast") or {}).get("head") or "")
+        if not phead or phead in GENERIC_CONNECTOR_HEADS:
+            return []
+        out: list[tuple[NativeRule, bool]] = []
+        seen_decls: set[str] = set()
+        for u in exact_producers.get(prem_id, []):
+            if u.lean_decl != consumer_decl and u.lean_decl not in seen_decls:
+                seen_decls.add(u.lean_decl)
+                out.append((u, True))
+        if allow_schematic_head_matching:
+            for u in head_producers.get(phead, []):
+                if u.lean_decl == consumer_decl or u.lean_decl in seen_decls:
+                    continue
+                cprop = props_by_id.get(u.conclusion_id)
+                if cprop is not None and _concl_specializes_premise(cprop, pprop):
+                    seen_decls.add(u.lean_decl)
+                    out.append((u, False))
+        return out
+
+    def expand_premise(
+        prem_id: str,
+        consumer_decl: str,
+        depth_left: int,
+        visiting_decls: frozenset[str],
+        visiting_props: frozenset[str],
+    ) -> list[tuple[list[dict[str, Any]], set[str], bool]]:
+        """Return candidate upstream `(steps, open_leaf_prems, all_exact)` deriving `prem_id`."""
+        if depth_left <= 0 or prem_id in visiting_props:
+            return []
+        results: list[tuple[list[dict[str, Any]], set[str], bool]] = []
+        next_props = visiting_props | {prem_id}
+        for u, is_exact in producers_for_premise(prem_id, consumer_decl):
+            if u.lean_decl in visiting_decls:
+                continue
+            step_u = _make_native_step(u)
+            base_open = set(u.premise_ids)
+            results.append(([step_u], base_open, is_exact))
+            if depth_left > 1:
+                next_decls = visiting_decls | {u.lean_decl}
+                # Single-premise recursive extension (linear chains up to max_depth)
+                for up_pid in u.premise_ids:
+                    sub_chains = expand_premise(up_pid, u.lean_decl, depth_left - 1, next_decls, next_props)
+                    for sub_steps, sub_open, sub_exact in sub_chains[:4]:
+                        merged = _merge_step_chains([sub_steps], step_u)
+                        if len({s["lean_decl"] for s in merged}) == len(merged):
+                            new_open = (base_open - {up_pid}) | sub_open
+                            results.append((merged, new_open, is_exact and sub_exact))
+                # Two-premise fan-in extension (e.g. Uniform + Deterministic -> isProbabilityMeasure_law)
+                if len(u.premise_ids) >= 2:
+                    exp_per_prem: list[tuple[str, list[tuple[list[dict[str, Any]], set[str], bool]]]] = []
+                    for up_pid in u.premise_ids:
+                        sc = expand_premise(up_pid, u.lean_decl, depth_left - 1, next_decls, next_props)
+                        if sc:
+                            exp_per_prem.append((up_pid, sc[:2]))
+                    if len(exp_per_prem) >= 2:
+                        (p1, c1s), (p2, c2s) = exp_per_prem[0], exp_per_prem[1]
+                        for s1, o1, e1 in c1s:
+                            for s2, o2, e2 in c2s:
+                                merged = _merge_step_chains([s1, s2], step_u)
+                                if len({s["lean_decl"] for s in merged}) == len(merged):
+                                    new_open = (base_open - {p1, p2}) | o1 | o2
+                                    results.append((merged, new_open, is_exact and e1 and e2))
+        # Deduplicate by decl tuple, preferring deeper/exact upstream chains
+        dedup: dict[tuple[str, ...], tuple[list[dict[str, Any]], set[str], bool]] = {}
+        for steps, opens, ex in results:
+            key = tuple(s["lean_decl"] for s in steps)
+            if key not in dedup:
+                dedup[key] = (steps, opens, ex)
+        ordered = sorted(
+            dedup.values(),
+            key=lambda item: (-int(item[2]), -len(item[0]), tuple(s["lean_decl"] for s in item[0])),
+        )
+        return ordered[:8]
+
+    def resolve_target_context(base_ctx_id: str, required_tcs: set[str], involved_pids: set[str]) -> str | None:
+        """Choose the most specific admissible context covering `required_tcs` without leaking into weak M1 contexts."""
+        req = set(required_tcs)
+        for pid in involved_pids:
+            p = props_by_id.get(pid)
+            if p is not None:
+                req |= _prop_req_typeclasses(p)
+        # Try base_ctx_id first, then its strict descendants, then other native contexts
+        ordered_candidates: list[str] = []
+        if base_ctx_id in contexts_by_id:
+            ordered_candidates.extend(descendants_of(base_ctx_id))
+        for c in contexts_list:
+            if c.id not in ordered_candidates:
+                ordered_candidates.append(c.id)
+        for cid in ordered_candidates:
+            if cid in _WEAK_M1_CONTEXT_IDS:
+                continue
+            ctx = contexts_by_id.get(cid)
+            if ctx is None:
+                continue
+            if req <= _normalize_str_set(ctx.active_structs):
+                return cid
+        return None
+
+    discovered_by_decls: dict[tuple[str, ...], dict[str, Any]] = {}
+    steps_explored = 0
+
+    for r_final in clean_rules:
+        if "witness" in r_final.lean_decl.lower():
+            continue
+        if not r_final.premise_ids or r_final.conclusion_id in r_final.premise_ids:
+            continue
+        base_ctx = r_final.context_id if r_final.context_id in contexts_by_id else ""
+        if not base_ctx:
+            continue
+
+        # Collect expandable semantic premises of r_final
+        branch_expansions: list[tuple[str, list[tuple[list[dict[str, Any]], set[str], bool]]]] = []
+        for pid in r_final.premise_ids:
+            steps_explored += 1
+            exps = expand_premise(
+                pid,
+                r_final.lean_decl,
+                max(1, max_depth - 1),
+                frozenset({r_final.lean_decl}),
+                frozenset({r_final.conclusion_id}),
+            )
+            if exps:
+                branch_expansions.append((pid, exps))
+
+        if not branch_expansions:
+            continue
+
+        final_step = _make_native_step(r_final)
+        candidate_dags: list[tuple[list[dict[str, Any]], set[str], int, bool]] = []
+
+        # 1. Single-branch expansions (linear chains & upstream fan-ins)
+        for pid, exps in branch_expansions:
+            for sub_steps, sub_open, sub_exact in exps:
+                merged = _merge_step_chains([sub_steps], final_step)
+                if len(merged) >= 2 and len({s["lean_decl"] for s in merged}) == len(merged):
+                    open_prems = (set(r_final.premise_ids) - {pid}) | sub_open
+                    candidate_dags.append((merged, open_prems, 1, sub_exact))
+
+        # 2. Multi-branch fan-in DAGs (expanding 2 distinct premises of r_final simultaneously)
+        if len(branch_expansions) >= 2:
+            for i in range(len(branch_expansions)):
+                for j in range(i + 1, len(branch_expansions)):
+                    p1, e1s = branch_expansions[i]
+                    p2, e2s = branch_expansions[j]
+                    for s1, o1, ex1 in e1s[:3]:
+                        for s2, o2, ex2 in e2s[:3]:
+                            merged = _merge_step_chains([s1, s2], final_step)
+                            if len(merged) >= 3 and len({s["lean_decl"] for s in merged}) == len(merged):
+                                open_prems = (set(r_final.premise_ids) - {p1, p2}) | o1 | o2
+                                candidate_dags.append((merged, open_prems, 2, ex1 and ex2))
+
+        target_records: list[dict[str, Any]] = []
+        for merged_steps, open_prems, n_branches, all_exact in candidate_dags:
+            if r_final.conclusion_id in open_prems:
+                continue
+            step_tcs: set[str] = set()
+            involved_pids: set[str] = set(open_prems) | {r_final.conclusion_id}
+            for st in merged_steps:
+                step_tcs |= _normalize_str_set(st["req_typeclasses"])
+                involved_pids.update(st["premise_ids"])
+                involved_pids.add(st["conclusion_id"])
+            ctx_id = resolve_target_context(base_ctx, step_tcs, involved_pids)
+            if ctx_id is None:
+                continue
+            decls = tuple(st["lean_decl"] for st in merged_steps)
+            mods = sorted({rule_module.get(d, d.split(".")[0]) for d in decls})
+            sorted_prems = sorted(open_prems)
+            tmpl = rule_template.get(r_final.lean_decl, "risk_upper")
+            # Purely structural, 100% tag-independent ranking tuple:
+            # prioritize 100% exact canonical-ID chains & cross-module multi-branch DAGs
+            rank_key = (
+                int(all_exact),
+                int(len(mods) >= 2),
+                int(n_branches >= 2),
+                min(len(mods), 4),
+                min(len(merged_steps), 5),
+                -len(sorted_prems),
+            )
+            prop_id = _native_proposal_id(signature_id, ctx_id, sorted_prems, r_final.conclusion_id)
+            dag_hash = hashlib.sha256(f"{ctx_id}|{'->'.join(decls)}".encode("utf-8")).hexdigest()[:16]
+            rec = {
+                "id": f"auto_dag_{dag_hash}",
+                "proposal_id": prop_id,
+                "signature_id": signature_id,
+                "context_id": ctx_id,
+                "claim_template": tmpl,
+                "premise_ids": sorted_prems,
+                "conclusion_id": r_final.conclusion_id,
+                "proof_kind": "native-composed",
+                "certified_by_lean": False,
+                "req_typeclasses": sorted(step_tcs),
+                "steps": merged_steps,
+                "used_rules": sorted({st["rule_id"] for st in merged_steps}),
+                "used_lean_decls": sorted(set(decls)),
+                "distinct_modules": mods,
+                "expanded_branches": n_branches,
+                "all_exact_edges": all_exact,
+                "structural_rank": list(rank_key),
+                "search_budget": {
+                    "calculus_id": calculus_id,
+                    "max_depth": max_depth,
+                    "steps_explored": steps_explored,
+                },
+            }
+            target_records.append(rec)
+
+        # Keep top `max_variants_per_target` distinct step tuples per target rule
+        target_records.sort(
+            key=lambda r: (
+                tuple(-x for x in r["structural_rank"]),
+                tuple(st["lean_decl"] for st in r["steps"]),
+            )
+        )
+        kept = 0
+        for rec in target_records:
+            dkey = tuple(st["lean_decl"] for st in rec["steps"])
+            if dkey not in discovered_by_decls:
+                discovered_by_decls[dkey] = rec
+                kept += 1
+                if kept >= max_variants_per_target:
+                    break
+
+    # Deduplicate by `(context_id, premise_ids, conclusion_id)` keeping best structural rank
+    by_sequent_key: dict[tuple[str, tuple[str, ...], str], dict[str, Any]] = {}
+    for rec in discovered_by_decls.values():
+        skey = (rec["context_id"], tuple(rec["premise_ids"]), rec["conclusion_id"])
+        prev = by_sequent_key.get(skey)
+        if prev is None or (
+            tuple(rec["structural_rank"]),
+            -len(rec["steps"]),
+        ) > (
+            tuple(prev["structural_rank"]),
+            -len(prev["steps"]),
+        ):
+            by_sequent_key[skey] = rec
+
+    all_discovered = sorted(
+        by_sequent_key.values(),
+        key=lambda r: (
+            tuple(-x for x in r["structural_rank"]),
+            r["context_id"],
+            r["conclusion_id"],
+            r["id"],
+        ),
+    )
+
+    if max_proposals is None or len(all_discovered) <= max_proposals:
+        selected = all_discovered
+    else:
+        # Deterministic tag-independent round-robin across `(context_id, claim_template)` buckets
+        # so multi-step derivations span all mathematical domains without silent tag bias
+        buckets: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+        for rec in all_discovered:
+            buckets[(rec["context_id"], rec["claim_template"])].append(rec)
+        bucket_keys = sorted(
+            buckets.keys(),
+            key=lambda k: (
+                tuple(-x for x in buckets[k][0]["structural_rank"]),
+                k,
+            ),
+        )
+        selected = []
+        idx = 0
+        while len(selected) < max_proposals:
+            added_in_round = False
+            for bk in bucket_keys:
+                if idx < len(buckets[bk]):
+                    selected.append(buckets[bk][idx])
+                    added_in_round = True
+                    if len(selected) >= max_proposals:
+                        break
+            if not added_in_round:
+                break
+            idx += 1
+
+    return {
+        "schema_version": "1.0",
+        "trusted": False,
+        "certified_by_lean": False,
+        "tool": "tools/generative/deduce.py",
+        "mode": "native-compositional-dag-proposals",
+        "signature_id": signature_id,
+        "selection_policy": "deterministic_tag_independent_structural_diversity",
+        "total_dags_discovered": len(all_discovered),
+        "selected_count": len(selected),
+        "unselected_count": len(all_discovered) - len(selected),
+        "blocked_rules_count": len(blocked_rules),
+        "search_budget": {
+            "calculus_id": calculus_id,
+            "max_depth": max_depth,
+            "max_proposals": max_proposals,
+            "max_variants_per_target": max_variants_per_target,
+            "allow_schematic_head_matching": allow_schematic_head_matching,
+            "steps_explored": steps_explored,
+        },
+        "proposals": selected,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Untrusted bounded conjecture, schematic & native-Lean deduction engine (0% TCB)."
@@ -2627,6 +3164,14 @@ def main() -> int:
         default=None,
         help="Destination path for deterministic Lean composition plan JSON (certified_by_lean=false).",
     )
+    ap.add_argument(
+        "--compose-dags",
+        action="store_true",
+        help="Run rule-driven multi-step compositional DAG discovery over --native-catalog (zero-Python TCB).",
+    )
+    ap.add_argument("--max-depth", type=int, default=4)
+    ap.add_argument("--max-proposals", type=int, default=None)
+    ap.add_argument("--max-variants-per-target", type=int, default=3)
     ap.add_argument("--max-premises", type=int, default=2)
     ap.add_argument("--max-steps", type=int, default=256)
     ap.add_argument("--max-candidates-per-ctx", type=int, default=None)
@@ -2634,6 +3179,25 @@ def main() -> int:
 
     if args.native_catalog is not None:
         catalog = json.loads(args.native_catalog.read_text(encoding="utf-8"))
+        if args.compose_dags:
+            result = discover_compositional_dags(
+                catalog,
+                max_depth=args.max_depth,
+                max_proposals=args.max_proposals,
+                max_variants_per_target=args.max_variants_per_target,
+            )
+            out_path = args.out_proposals if args.out_proposals is not None else args.out
+            rendered = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+            if out_path is not None:
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(rendered, encoding="utf-8")
+                print(
+                    f"[OK] Wrote {result['selected_count']}/{result['total_dags_discovered']} untrusted "
+                    f"multi-step native DAG proposals ({result['unselected_count']} unselected) to {out_path}"
+                )
+            else:
+                sys.stdout.write(rendered)
+            return 0
         result = propose_native_derivations(
             catalog,
             max_premise_size=args.max_premises,

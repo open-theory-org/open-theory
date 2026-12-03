@@ -759,44 +759,158 @@ def isPropTypeclassPremiseHeadNative (head : String) : Bool :=
   head == "ProbabilityTheory.IsMarkovKernel" ||
   head == "MeasureTheory.NullSingletonClass"
 
-def shortTypeTagNative (ty : Expr) : String :=
-  let ty := peelMDataAndLetHeadNative ty
-  match ty.getAppFn with
-  | .const n _ =>
-      match n.toString with
-      | "OpenTheory.Assumptions.Setting" => "Setting"
-      | "MeasureTheory.Measure" =>
-          match ty.getAppArgs[0]? with
-          | some arg =>
-              match (peelMDataAndLetHeadNative arg).getAppFn with
-              | .const m _ =>
-                  if m.toString == "MeasureTheory.Measure" then "MeasureOfMeasure"
-                  else if m.toString == "Prod" then "MeasureProd"
-                  else "Measure"
-              | .forallE _ _ _ _ => "MeasureDataset"
-              | _ => "Measure"
-          | none => "Measure"
-      | "ProbabilityTheory.Kernel" => "Kernel"
-      | "Equiv.Perm" => "Perm"
-      | "ZMod" => "ZMod"
-      | "Nat" => "Nat"
-      | "Real" => "Real"
-      | "NNReal" => "NNReal"
-      | "ENNReal" => "ENNReal"
-      | "Bool" => "Bool"
-      | "Set" => "Set"
-      | s =>
-          match n.componentsRev.head? with
-          | some (.str _ last) => last
-          | _ => s
-  | .forallE _ _ _ _ => "Fn"
-  | .sort u => if u.isZero then "Prop" else "Type"
-  | .fvar _ => "Elem"
-  | _ => "Val"
+/-- Collect `FVarId`s playing structural modulus (`ZMod p`) or sample-size (`Setting`/`Sample`/`sampleLaw`/
+`CoupledContext`/`Measure (Fin n → ...)`) roles directly from Lean `Expr`s. -/
+partial def collectRoleFVarsNative (e : Expr) (modS sampleS : Std.HashSet FVarId) :
+    Std.HashSet FVarId × Std.HashSet FVarId :=
+  let e := e.consumeMData
+  match e with
+  | .app .. =>
+      e.withApp fun fn args =>
+        let (m0, s0) :=
+          match fn.consumeMData with
+          | .const n _ =>
+              let ns := n.toString
+              if ns == "ZMod" then
+                match (args[0]? : Option Expr).map Expr.consumeMData with
+                | some (Expr.fvar fid) => (modS.insert fid, sampleS)
+                | _ => (modS, sampleS)
+              else if ns == "OpenTheory.Assumptions.Setting" then
+                match (args[5]? : Option Expr).map Expr.consumeMData with
+                | some (Expr.fvar fid) => (modS, sampleS.insert fid)
+                | _ => (modS, sampleS)
+              else if ns == "StatLean.StatisticalLearning.Sample" ||
+                      ns == "StatLean.StatisticalLearning.sampleLaw" ||
+                      ns == "OpenTheory.Generative.CoupledContext" then
+                match (args[args.size - 1]? : Option Expr).map Expr.consumeMData with
+                | some (Expr.fvar fid) => (modS, sampleS.insert fid)
+                | _ => (modS, sampleS)
+              else if ns == "MeasureTheory.Measure" then
+                match (args[0]? : Option Expr) with
+                | some arg =>
+                    match arg.consumeMData with
+                    | .forallE _ dom _ _ =>
+                        let domC := dom.consumeMData
+                        match domC.getAppFn, (domC.getAppArgs[0]? : Option Expr).map Expr.consumeMData with
+                        | Expr.const ``Fin _, some (Expr.fvar fid) => (modS, sampleS.insert fid)
+                        | _, _ => (modS, sampleS)
+                    | _ => (modS, sampleS)
+                | none => (modS, sampleS)
+              else (modS, sampleS)
+          | _ => (modS, sampleS)
+        args.foldl (fun (accM, accS) a => collectRoleFVarsNative a accM accS)
+          (collectRoleFVarsNative fn m0 s0)
+  | .lam _ d b _ =>
+      let (m1, s1) := collectRoleFVarsNative d modS sampleS
+      collectRoleFVarsNative b m1 s1
+  | .forallE _ d b _ =>
+      let (m1, s1) := collectRoleFVarsNative d modS sampleS
+      collectRoleFVarsNative b m1 s1
+  | .letE _ t v b _ =>
+      let (m1, s1) := collectRoleFVarsNative t modS sampleS
+      let (m2, s2) := collectRoleFVarsNative v m1 s1
+      collectRoleFVarsNative b m2 s2
+  | .proj _ _ inner => collectRoleFVarsNative inner modS sampleS
+  | _ => (modS, sampleS)
+
+def isSampleDomainExprNative (sampleNFVars : Std.HashSet FVarId) (dom : Expr) : Bool :=
+  let dom := peelMDataAndLetHeadNative dom
+  match dom.getAppFn with
+  | .const n _ => n.toString == "StatLean.StatisticalLearning.Sample"
+  | .forallE _ d _ _ =>
+      let dC := d.consumeMData
+      match dC.getAppFn, (dC.getAppArgs[0]? : Option Expr) with
+      | Expr.const ``Fin _, some (Expr.fvar fid) => sampleNFVars.contains fid
+      | _, _ => false
+  | _ => false
+
+def isLossCodomainExprNative (body : Expr) : Bool :=
+  match (peelMDataAndLetHeadNative body) with
+  | .forallE _ _ ret _ =>
+      match (peelMDataAndLetHeadNative ret).getAppFn with
+      | .const n _ => n.toString == "Real" || n.toString == "ENNReal"
+      | _ => false
+  | _ => false
+
+def shortTypeTagNative (modFVars sampleNFVars : Std.HashSet FVarId) (eOpt : Option Expr) (ty : Expr) : String :=
+  match eOpt with
+  | some (.fvar fid) =>
+      if modFVars.contains fid then "Mod"
+      else if sampleNFVars.contains fid then "SampleN"
+      else shortTypeTagNative modFVars sampleNFVars none ty
+  | _ =>
+      let ty := peelMDataAndLetHeadNative ty
+      match ty.getAppFn with
+      | .const n _ =>
+          match n.toString with
+          | "OpenTheory.Assumptions.Setting" => "Setting"
+          | "MeasureTheory.Measure" =>
+              match ty.getAppArgs[0]? with
+              | some arg =>
+                  match (peelMDataAndLetHeadNative arg).getAppFn with
+                  | .const m _ =>
+                      if m.toString == "MeasureTheory.Measure" then "MeasureOfMeasure"
+                      else if m.toString == "Prod" then "MeasureProd"
+                      else "Measure"
+                  | .forallE _ _ _ _ => "MeasureDataset"
+                  | _ => "Measure"
+              | none => "Measure"
+          | "ProbabilityTheory.Kernel" => "Kernel"
+          | "Equiv.Perm" => "Perm"
+          | "ZMod" => "ZMod"
+          | "Nat" => "Nat"
+          | "Real" => "Real"
+          | "NNReal" => "NNReal"
+          | "ENNReal" => "ENNReal"
+          | "Bool" => "Bool"
+          | "Set" => "Set"
+          | s =>
+              match n.componentsRev.head? with
+              | some (.str _ last) => last
+              | _ => s
+      | .forallE _ dom body _ =>
+          if isSampleDomainExprNative sampleNFVars dom then "Learner"
+          else if isLossCodomainExprNative body then "LossFn"
+          else "Fn"
+      | .sort u => if u.isZero then "Prop" else "Type"
+      | .fvar _ => "Elem"
+      | _ => "Val"
+
+def canonicalPrettyNameNative (tag : String) (idx : Nat) : String :=
+  match tag with
+  | "Setting" => if idx == 0 then "s" else s!"s_{idx}"
+  | "Measure" => if idx == 0 then "μ" else s!"μ_{idx}"
+  | "MeasureProd" => if idx == 0 then "P" else if idx == 1 then "Q" else s!"P_{idx}"
+  | "MeasureDataset" => if idx == 0 then "S" else s!"S_{idx}"
+  | "MeasureOfMeasure" => if idx == 0 then "M" else s!"M_{idx}"
+  | "Kernel" => if idx == 0 then "κ" else s!"κ_{idx}"
+  | "Perm" => if idx == 0 then "π" else s!"π_{idx}"
+  | "Mod" => if idx == 0 then "p" else if idx == 1 then "q" else s!"p_{idx}"
+  | "SampleN" => if idx == 0 then "n" else s!"n_{idx}"
+  | "Nat" => if idx == 0 then "k" else s!"k_{idx}"
+  | "Real" => if idx == 0 then "r" else s!"r_{idx}"
+  | "NNReal" => if idx == 0 then "c" else s!"c_{idx}"
+  | "ENNReal" => if idx == 0 then "e" else s!"e_{idx}"
+  | "Learner" => if idx == 0 then "A" else s!"A_{idx}"
+  | "LossFn" => if idx == 0 then "ℓ" else s!"ℓ_{idx}"
+  | "Fn" => if idx == 0 then "f" else if idx == 1 then "g" else s!"f_{idx}"
+  | "Type" => if idx == 0 then "α" else if idx == 1 then "β" else if idx == 2 then "γ" else s!"α_{idx}"
+  | "ZMod" => if idx == 0 then "z" else s!"z_{idx}"
+  | "Bool" => if idx == 0 then "u" else s!"u_{idx}"
+  | "Set" => if idx == 0 then "E" else s!"E_{idx}"
+  | "Elem" => if idx == 0 then "x" else if idx == 1 then "y" else s!"x_{idx}"
+  | "CoupledContext" | "StreamContext" | "AdvOnlineContext" | "RandomSizeContext" |
+    "AdaptiveFactoredContext" | "SeqContext" | "ICLContext" | "GenMeasContext" |
+    "GenMetricContext" | "GenDiffContext" | "GenLatentContext" | "MultiDistContext" |
+    "AdaptContext" | "SaddleContext" | "PairedContext" | "ScaleContext" =>
+      if idx == 0 then "ctx" else s!"ctx_{idx}"
+  | _ => if idx == 0 then s!"v_{tag}" else s!"v_{tag}_{idx}"
 
 structure AlphaStateNative where
   fvarMap : Std.HashMap FVarId String := {}
-  nextIdx : Nat := 0
+  byTag : Std.HashMap String Nat := {}
+  modFVars : Std.HashSet FVarId := {}
+  sampleNFVars : Std.HashSet FVarId := {}
 
 def projFieldNameNative (env : Environment) (sName : Name) (idx : Nat) : String :=
   let fields := Lean.getStructureFields env sName
@@ -804,9 +918,9 @@ def projFieldNameNative (env : Environment) (sName : Name) (idx : Nat) : String 
   | some fn => s!"{sName}.{fn}"
   | none => s!"{sName}.proj{idx}"
 
-/-- Argument-preserving, α-normalized canonical `Expr` serializer (bit-for-bit identical to
-`tools/generative/SpecializeSig.lean`). Preserves which object/field is constrained
-(`Setting.population` vs `Setting.sampling` vs `Setting.law`) and distinguishes distinct targets. -/
+/-- Argument-preserving, context-scoped α-normalized canonical `Expr` serializer (bit-for-bit
+identical to `tools/generative/SpecializeSig.lean`). Shares ONE `AlphaStateNative` across all
+premises and conclusion of a sequent so distinct variables NEVER collide. -/
 partial def canonicalExprGoNative (env : Environment) (e : Expr) (depth : Nat) :
     StateT AlphaStateNative MetaM String := do
   if depth > 24 then
@@ -822,11 +936,14 @@ partial def canonicalExprGoNative (env : Environment) (e : Expr) (depth : Nat) :
       | none =>
           let tyTag ← try
             let ty ← inferType e
-            pure (shortTypeTagNative (← instantiateMVars ty))
+            pure (shortTypeTagNative st.modFVars st.sampleNFVars (some e) (← instantiateMVars ty))
           catch _ =>
             pure "Var"
-          let lbl := s!"v{st.nextIdx}:{tyTag}"
-          set ({ fvarMap := st.fvarMap.insert fid lbl, nextIdx := st.nextIdx + 1 } : AlphaStateNative)
+          let idx := st.byTag.getD tyTag 0
+          let lbl := s!"v{idx}:{tyTag}"
+          set ({ st with
+            fvarMap := st.fvarMap.insert fid lbl
+            byTag := st.byTag.insert tyTag (idx + 1) } : AlphaStateNative)
           return lbl
   | .mvar mid => return s!"m({mid.name})"
   | .sort u => return if u.isZero then "Prop" else "Type"
@@ -895,8 +1012,13 @@ partial def canonicalExprGoNative (env : Environment) (e : Expr) (depth : Nat) :
               rendered := rendered ++ [s]
             return s!"app({fnStr},{",".intercalate rendered})"
 
+def canonicalExprWithStateNative (env : Environment) (st : AlphaStateNative) (e : Expr) :
+    MetaM (String × AlphaStateNative) := do
+  (canonicalExprGoNative env (← instantiateMVars e) 0).run st
+
 def canonicalExprStrNative (env : Environment) (e : Expr) : MetaM String := do
-  let (s, _) ← (canonicalExprGoNative env (← instantiateMVars e) 0).run {}
+  let (modS, sampleS) := collectRoleFVarsNative (← instantiateMVars e) {} {}
+  let (s, _) ← canonicalExprWithStateNative env { modFVars := modS, sampleNFVars := sampleS } e
   return s
 
 partial def collectFVarIdsNative (e : Expr) (acc : Std.HashSet FVarId := {}) : Std.HashSet FVarId :=
@@ -909,6 +1031,58 @@ partial def collectFVarIdsNative (e : Expr) (acc : Std.HashSet FVarId := {}) : S
   | .mdata _ inner => collectFVarIdsNative inner acc
   | .proj _ _ inner => collectFVarIdsNative inner acc
   | _ => acc
+
+/-- Build ONE shared sequent-wide `AlphaStateNative` and canonicalized `LocalContext` across all
+premises and conclusion of a theorem telescope `xs` (bit-for-bit identical to `SpecializeSig.lean`). -/
+def initSequentAlphaNative (xs : Array Expr) (propExprs : Array Expr) :
+    MetaM (AlphaStateNative × LocalContext) := do
+  let mut modS : Std.HashSet FVarId := {}
+  let mut sampleS : Std.HashSet FVarId := {}
+  for x in xs do
+    let d ← x.fvarId!.getDecl
+    let ty ← instantiateMVars d.type
+    (modS, sampleS) := collectRoleFVarsNative ty modS sampleS
+  for pe in propExprs do
+    (modS, sampleS) := collectRoleFVarsNative (← instantiateMVars pe) modS sampleS
+  let mut usedFVars : Std.HashSet FVarId := {}
+  for pe in propExprs do
+    usedFVars := collectFVarIdsNative (← instantiateMVars pe) usedFVars
+  let mut worklist := usedFVars.toList
+  while !worklist.isEmpty do
+    match worklist with
+    | [] => break
+    | fid :: rest =>
+        worklist := rest
+        if let some ldecl := (← getLCtx).find? fid then
+          let tyFVars := collectFVarIdsNative (← instantiateMVars ldecl.type)
+          for nf in tyFVars do
+            unless usedFVars.contains nf do
+              usedFVars := usedFVars.insert nf
+              worklist := nf :: worklist
+  let mut st : AlphaStateNative := { modFVars := modS, sampleNFVars := sampleS }
+  let mut canonLCtx ← getLCtx
+  let mut usedNames : Std.HashSet String := {}
+  for x in xs do
+    let fid := x.fvarId!
+    let d ← fid.getDecl
+    if !d.binderInfo.isInstImplicit then
+      let xTy ← instantiateMVars d.type
+      if !(← isProp xTy) && usedFVars.contains fid then
+        let tag := shortTypeTagNative modS sampleS (some x) xTy
+        let idx := st.byTag.getD tag 0
+        let canonLbl := s!"v{idx}:{tag}"
+        let baseName := canonicalPrettyNameNative tag idx
+        let mut pname := baseName
+        let mut bump := 1
+        while usedNames.contains pname do
+          pname := s!"{baseName}_{bump}"
+          bump := bump + 1
+        usedNames := usedNames.insert pname
+        st := { st with
+          fvarMap := st.fvarMap.insert fid canonLbl
+          byTag := st.byTag.insert tag (idx + 1) }
+        canonLCtx := canonLCtx.setUserName fid (Name.mkSimple pname)
+  return (st, canonLCtx)
 
 def extractExprReqTypeclassesNative (xs : Array Expr) (e : Expr) : MetaM (List String) := do
   let mut closure := collectFVarIdsNative (← instantiateMVars e)
@@ -1071,12 +1245,13 @@ def extractTargetHeadForDeclNative (env : Environment) (declName : Name) (xs : A
   | some hit => return hit
   | none => return declName.toString
 
-/-- Argument-preserving canonical native atom info (bit-for-bit identical to `SpecializeSig.lean`).
-Assigns a canonical minimal introducing context determined strictly by the proposition's own
-formal symbols so identical Lean propositions share ONE `prop_id` across the entire theorem DAG. -/
-def canonicalNativeAtomInfoMeta (env : Environment) (fallbackCtx : String) (e : Expr)
-    (headConst : String) (pretty : String) : MetaM (String × String × String) := do
-  let canon ← canonicalExprStrNative env e
+/-- Argument-preserving, context-scoped canonical native atom info (bit-for-bit identical to
+`SpecializeSig.lean`). Threads ONE shared `AlphaStateNative` across all premises and conclusion
+so distinct variables NEVER collide, while preserving canonical minimal introducing contexts. -/
+def canonicalNativeAtomInfoWithStateMeta (env : Environment) (fallbackCtx : String)
+    (st : AlphaStateNative) (e : Expr) (headConst : String) (pretty : String) :
+    MetaM (String × String × String × AlphaStateNative) := do
+  let (canon, st') ← canonicalExprWithStateNative env st e
   let has (sub : String) : Bool := (canon.splitOn sub).length > 1
   let minCtx :=
     match headConst with
@@ -1159,7 +1334,7 @@ def canonicalNativeAtomInfoMeta (env : Environment) (fallbackCtx : String) (e : 
           "ctx_info_theory"
         else
           fallbackCtx
-  return (minCtx, canon, pretty)
+  return (minCtx, canon, pretty, st')
 
 def canonicalNativePropId (minCtx : String) (canonAst : String) : String :=
   s!"prop:sig_native_ml:{minCtx}:{sha256Hex canonAst}"
@@ -1670,7 +1845,124 @@ def verifyProposalWitnessAlignmentMeta (env : Environment) (composedTy : Expr)
     let bodyInst ← instantiateMVars body
     let zBounds ← extractZModParamLowerBounds xs bodyInst
     return (pConsts, zBounds)
-  verifyWitnessAlignmentCore env tConsts tPremConsts tZMods proposalId witnessOpt
+  match ← verifyWitnessAlignmentCore env tConsts tPremConsts tZMods proposalId witnessOpt with
+  | .error err => return .error err
+  | .ok (false, note) => return .ok (false, note)
+  | .ok (true, _) =>
+      match witnessOpt with
+      | none => return .ok (false, some "no-witness-registered")
+      | some wDecl =>
+          let some (.thmInfo wti) := env.find? wDecl
+            | return .error s!"Witness {wDecl} is not a theorem!"
+          let mut wConsts := collectExprConstNames wti.type
+          for c in wConsts.toList do
+            if c.toString.startsWith "OpenTheory." && Lean.isStructure env c then
+              if let some cInfo := env.find? c then
+                let cIsPropStruct ← forallTelescope cInfo.type fun _ b =>
+                  pure (match b with | .sort u => u.isZero | _ => false)
+                if cIsPropStruct then
+                  for field in Lean.getStructureFields env c do
+                    if let some fInfo := env.find? (c ++ field) then
+                      wConsts := collectExprConstNames fInfo.type wConsts
+          let wHasExpanded :=
+            wConsts.contains ``OpenTheory.Specs.Generative.ModArithExpandedMaster.ExpandedModArithPredictiveCert ||
+            wConsts.contains ``OpenTheory.Specs.Generative.PredictiveTheoryMaster.FullPredictiveDLWitness
+          -- Extra proposal-only strict domain checks so no generic witness rubber-stamps a composed chain
+          if tPremConsts.contains ``OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable &&
+             !(wConsts.contains ``OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable ||
+               wDecl == ``OpenTheory.Specs.Generative.nativeMeasureStabilityWitness ||
+               wDecl == ``OpenTheory.Generative.ExpandedWitnesses.witness_uniformStability_and_near_transfer ||
+               wHasExpanded) then
+            return .ok (false, some s!"witness {wDecl} does not instantiate UniformLossStable for proposal {proposalId}")
+          if tPremConsts.contains ``OpenTheory.Generative.MeasureStabilityTransfer.PureDPKernel &&
+             !(wConsts.contains ``OpenTheory.Generative.MeasureStabilityTransfer.PureDPKernel ||
+               wDecl == ``OpenTheory.Specs.Generative.nativeMeasurePureDPWitness ||
+               wDecl == ``OpenTheory.Generative.MeasureStabilityTransfer.continuous_real_pureDP_witness ||
+               wHasExpanded) then
+            return .ok (false, some s!"witness {wDecl} does not instantiate PureDPKernel for proposal {proposalId}")
+          if tPremConsts.contains ``OpenTheory.Generative.GuardedWithoutReplacement &&
+             !(wConsts.contains ``OpenTheory.Generative.GuardedWithoutReplacement ||
+               wConsts.contains ``OpenTheory.Assumptions.Sampling.WithoutReplacement ||
+               wDecl == ``OpenTheory.Specs.Generative.nativeL3ContextsWitness ||
+               wHasExpanded) then
+            return .ok (false, some s!"witness {wDecl} does not instantiate GuardedWithoutReplacement for proposal {proposalId}")
+          if tPremConsts.contains ``OpenTheory.Bridge.LocalToGlobal &&
+             !(wConsts.contains ``OpenTheory.Bridge.LocalToGlobal ||
+               wDecl == ``OpenTheory.Specs.Generative.nativeBridgeNearWitness ||
+               wDecl == ``OpenTheory.Specs.Generative.ModArithMaster.task1_and_task2_nonvacuous_p67_witness ||
+               wHasExpanded) then
+            return .ok (false, some s!"witness {wDecl} does not instantiate Bridge.LocalToGlobal for proposal {proposalId}")
+          let wHasT12 :=
+            wConsts.contains ``OpenTheory.Specs.Generative.ModArithMaster.Task1PredictiveCert ||
+            wConsts.contains ``OpenTheory.Specs.Generative.ModArithMaster.Task2PredictiveCert
+          if tPremConsts.contains ``OpenTheory.Assumptions.Sampling.IID &&
+             !(wConsts.contains ``OpenTheory.Assumptions.Sampling.IID || wHasT12 || wHasExpanded) then
+            return .ok (false, some s!"witness {wDecl} does not instantiate Sampling.IID for proposal {proposalId}")
+          if tPremConsts.contains ``OpenTheory.Assumptions.Objective.ZeroOne &&
+             !(wConsts.contains ``OpenTheory.Assumptions.Objective.ZeroOne || wHasT12 || wHasExpanded) then
+            return .ok (false, some s!"witness {wDecl} does not instantiate Objective.ZeroOne for proposal {proposalId}")
+          if tConsts.contains ``OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAddSetting then
+            let wZMods := extractZModConcreteModuli wti.type
+            if wZMods.length < 2 && !wHasExpanded then
+              return .ok (false, some s!"witness {wDecl} does not instantiate 2-modulus FoldedModularAddition setting for proposal {proposalId}")
+          if tConsts.contains ``InformationTheory.klDiv &&
+             !(wConsts.contains ``InformationTheory.klDiv ||
+               wDecl == ``OpenTheory.Specs.Generative.nativeInfoTheoryWitness ||
+               wDecl == ``OpenTheory.Generative.GenerativeModelingTheory.witness_genLatent_elbo_pinsker_zmod2 ||
+               wHasExpanded) then
+            return .ok (false, some s!"witness {wDecl} does not instantiate InformationTheory.klDiv for proposal {proposalId}")
+          if tConsts.contains ``OpenTheory.Probability.wasserstein1 &&
+             !(wConsts.contains ``OpenTheory.Probability.wasserstein1 ||
+               wDecl == ``OpenTheory.Generative.GenerativeModelingTheory.witness_metric_reverseChain_diffusion_zmod2 ||
+               wDecl == ``OpenTheory.Specs.Generative.nativeMeasureStabilityWitness ||
+               wHasExpanded) then
+            return .ok (false, some s!"witness {wDecl} does not instantiate Probability.wasserstein1 for proposal {proposalId}")
+          -- SOTA ScaledResNet layer-feature witness alignment (closing P1: no pre-SOTA witness!)
+          if tConsts.contains ``OpenTheory.Generative.ModArithSOTAArchs.scaledResNetLayerFeatures &&
+             !(wConsts.contains ``OpenTheory.Generative.ModArithSOTAArchs.ScaledResNet ||
+               wConsts.contains ``OpenTheory.Generative.ModArithSOTAArchs.scaledResNetLayerFeatures ||
+               wDecl == ``OpenTheory.Generative.ExpandedWitnesses.witness_sota_scaledResNet ||
+               wHasExpanded) then
+            return .ok (false, some s!"witness {wDecl} does not instantiate ScaledResNet / scaledResNetLayerFeatures for proposal {proposalId}")
+          -- Joint-regime collision guards (NO wHasExpanded wildcard bypass!):
+          if tPremConsts.contains ``OpenTheory.Assumptions.Task.Deterministic &&
+             tPremConsts.contains ``OpenTheory.Generative.MeasureStabilityTransfer.PureDPKernel &&
+             !(wConsts.contains ``OpenTheory.Assumptions.Task.Deterministic &&
+               wConsts.contains ``OpenTheory.Generative.MeasureStabilityTransfer.PureDPKernel) then
+            return .ok (false, some s!"witness {wDecl} does not jointly instantiate Task.Deterministic + PureDPKernel for proposal {proposalId}")
+          if tPremConsts.contains ``OpenTheory.Generative.GuardedWithoutReplacement &&
+             tPremConsts.contains ``OpenTheory.Assumptions.Sampling.MDependent &&
+             !(wConsts.contains ``OpenTheory.Generative.GuardedWithoutReplacement &&
+               wConsts.contains ``OpenTheory.Assumptions.Sampling.MDependent) then
+            return .ok (false, some s!"witness {wDecl} does not jointly instantiate GuardedWithoutReplacement + Sampling.MDependent for proposal {proposalId}")
+          -- bernZMod2 / bernZMod2Kernel & IsCoupling witness alignment (closing #31 P1)
+          if (tConsts.contains ``OpenTheory.Generative.GenerativeModelingTheory.bernZMod2 ||
+              tConsts.contains ``OpenTheory.Generative.GenerativeModelingTheory.bernZMod2Kernel) &&
+             !(wConsts.contains ``OpenTheory.Generative.GenerativeModelingTheory.bernZMod2 ||
+               wConsts.contains ``OpenTheory.Generative.GenerativeModelingTheory.bernZMod2Kernel ||
+               wDecl == ``OpenTheory.Generative.GenerativeModelingTheory.witness_genLatent_elbo_pinsker_zmod2 ||
+               wDecl == ``OpenTheory.Generative.GenerativeModelingTheory.witness_metric_reverseChain_diffusion_zmod2 ||
+               wDecl == ``OpenTheory.Generative.GenerativeModelingTheory.witness_multiDist_groupDRO_pac_fin2) then
+            return .ok (false, some s!"witness {wDecl} does not instantiate bernZMod2/bernZMod2Kernel for proposal {proposalId}")
+          if (tPremConsts.contains ``OpenTheory.Probability.IsCoupling ||
+              tConsts.contains ``OpenTheory.Probability.isCoupling_prod) &&
+             !wConsts.contains ``OpenTheory.Probability.IsCoupling then
+            return .ok (false, some s!"witness {wDecl} does not instantiate Probability.IsCoupling for proposal {proposalId}")
+          if tConsts.contains ``OpenTheory.Generative.ExpandedAssumptionsTheory.blockSubsample &&
+             !wConsts.contains ``OpenTheory.Generative.ExpandedAssumptionsTheory.blockSubsample then
+            return .ok (false, some s!"witness {wDecl} does not instantiate blockSubsample for proposal {proposalId}")
+          if tConsts.contains ``OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAddSetting &&
+             tPremConsts.contains ``OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable &&
+             !(wConsts.contains ``OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAddSetting &&
+               wConsts.contains ``OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable) then
+            return .ok (false, some s!"witness {wDecl} does not jointly instantiate foldedModAddSetting + UniformLossStable for proposal {proposalId}")
+          if (tConsts.contains ``OpenTheory.Generative.GenerativeModelingTheory.bernZMod2 ||
+              tConsts.contains ``OpenTheory.Generative.GenerativeModelingTheory.bernZMod2Kernel) &&
+             tConsts.contains ``OpenTheory.Generative.FoldedModAdd.foldedWithoutReplacementLaw &&
+             !(wConsts.contains ``OpenTheory.Generative.GenerativeModelingTheory.bernZMod2 &&
+               wConsts.contains ``OpenTheory.Generative.FoldedModAdd.foldedWithoutReplacementLaw) then
+            return .ok (false, some s!"witness {wDecl} does not jointly instantiate bernZMod2 + foldedWithoutReplacementLaw for proposal {proposalId}")
+          return .ok (true, none)
 
 /-- Verify genuine `MetaM` alignment between a native sequent specification, its declared
 Lean theorem `leanDecl`, and its optional witness theorem `nonVacuousDecl`. -/
@@ -1761,7 +2053,9 @@ def verifyOpenFrontierPropMeta (env : Environment) (declName : Name) :
       return .error s!"Open frontier {declName} must be a Prop-valued `def` (zero sorry), not a theorem/axiom"
 
 /-- Inspect a native Lean theorem `Expr` (`ty`) directly in `MetaM` to extract its canonical
-argument-preserving premises, conclusion, `targetHead`, and `[instImplicit]` typeclass guards. -/
+context-scoped premises, conclusion, `targetHead`, and `[instImplicit]` typeclass guards.
+Shares ONE `AlphaStateNative` and canonicalized `LocalContext` across all premises and the
+conclusion so distinct variables NEVER collide, while retaining original `leanProp` text per premise. -/
 def inspectNativeExprMeta (env : Environment) (ty : Expr) (ctxId : String)
     (declNameForTarget : Name := `composed_chain) :
     MetaM (Option (List String × List NativePropRec × NativePropRec × String)) := do
@@ -1773,21 +2067,63 @@ def inspectNativeExprMeta (env : Environment) (ty : Expr) (ctxId : String)
   withCleanTelescopeNative ty fun xs body => do
     unless ← isProp body do
       return none
-    let mut reqTCs : List String := []
-    let mut prems : List NativePropRec := []
+    let bodyInst ← instantiateMVars body
+    -- Preserve original clean Lean hypothesis pretty-prints (for diagnostics & dropFromTarget)
+    let mut origPremStrs : Std.HashMap FVarId String := {}
+    let mut propExprs : Array Expr := #[]
     for x in xs do
       let d ← x.fvarId!.getDecl
       let xTy ← instantiateMVars d.type
-      let xTyStr ← ppExprFlat xTy
       let head := exprHeadConstNative xTy
       if d.binderInfo.isInstImplicit then
-        unless reqTCs.contains xTyStr do
-          reqTCs := reqTCs ++ [xTyStr]
         if (← isProp xTy) && isPropTypeclassPremiseHeadNative head then
-          let (mctx, canon, cleanP) ← canonicalNativeAtomInfoMeta env ctxId xTy head xTyStr
+          origPremStrs := origPremStrs.insert x.fvarId! (← ppExprFlat xTy)
+          propExprs := propExprs.push xTy
+      else if ← isProp xTy then
+        origPremStrs := origPremStrs.insert x.fvarId! (← ppExprFlat xTy)
+        propExprs := propExprs.push xTy
+    propExprs := propExprs.push bodyInst
+    let (initSt, canonLCtx) ← initSequentAlphaNative xs propExprs
+    withLCtx canonLCtx (← getLocalInstances) do
+      let mut alphaSt := initSt
+      let mut reqTCs : List String := []
+      let mut prems : List NativePropRec := []
+      for x in xs do
+        let d ← x.fvarId!.getDecl
+        let xTy ← instantiateMVars d.type
+        let xTyCanonStr ← ppExprFlat xTy
+        let head := exprHeadConstNative xTy
+        if d.binderInfo.isInstImplicit then
+          unless reqTCs.contains xTyCanonStr do
+            reqTCs := reqTCs ++ [xTyCanonStr]
+          if (← isProp xTy) && isPropTypeclassPremiseHeadNative head then
+            let (mctx, canon, cleanP, stNext) ←
+              canonicalNativeAtomInfoWithStateMeta env ctxId alphaSt xTy head xTyCanonStr
+            alphaSt := stNext
+            let pid := canonicalNativePropId mctx canon
+            let pReqTCs ← extractExprReqTypeclassesNative xs xTy
+            let pTarget := extractTargetHeadNative env xTy
+            let origP := origPremStrs.getD x.fvarId! xTyCanonStr
+            let prec : NativePropRec := {
+              id := pid
+              minCtx := mctx
+              headConst := head
+              targetHead := pTarget
+              canonicalAst := canon
+              pretty := cleanP
+              leanProp := origP
+              reqTypeclasses := pReqTCs
+            }
+            unless prems.any (·.id == pid) do
+              prems := prems ++ [prec]
+        else if ← isProp xTy then
+          let (mctx, canon, cleanP, stNext) ←
+            canonicalNativeAtomInfoWithStateMeta env ctxId alphaSt xTy head xTyCanonStr
+          alphaSt := stNext
           let pid := canonicalNativePropId mctx canon
           let pReqTCs ← extractExprReqTypeclassesNative xs xTy
           let pTarget := extractTargetHeadNative env xTy
+          let origP := origPremStrs.getD x.fvarId! xTyCanonStr
           let prec : NativePropRec := {
             id := pid
             minCtx := mctx
@@ -1795,45 +2131,28 @@ def inspectNativeExprMeta (env : Environment) (ty : Expr) (ctxId : String)
             targetHead := pTarget
             canonicalAst := canon
             pretty := cleanP
-            leanProp := xTyStr
+            leanProp := origP
             reqTypeclasses := pReqTCs
           }
           unless prems.any (·.id == pid) do
             prems := prems ++ [prec]
-      else if ← isProp xTy then
-        let (mctx, canon, cleanP) ← canonicalNativeAtomInfoMeta env ctxId xTy head xTyStr
-        let pid := canonicalNativePropId mctx canon
-        let pReqTCs ← extractExprReqTypeclassesNative xs xTy
-        let pTarget := extractTargetHeadNative env xTy
-        let prec : NativePropRec := {
-          id := pid
-          minCtx := mctx
-          headConst := head
-          targetHead := pTarget
-          canonicalAst := canon
-          pretty := cleanP
-          leanProp := xTyStr
-          reqTypeclasses := pReqTCs
-        }
-        unless prems.any (·.id == pid) do
-          prems := prems ++ [prec]
-    let bodyInst ← instantiateMVars body
-    let bodyStr ← ppExprFlat bodyInst
-    let bodyHead := exprHeadConstNative bodyInst
-    let bodyTarget ← extractTargetHeadForDeclNative env declNameForTarget xs bodyInst
-    let bodyReqTCs ← extractExprReqTypeclassesNative xs bodyInst
-    let (cMinCtx, cCanon, cCleanP) ← canonicalNativeAtomInfoMeta env ctxId bodyInst bodyHead bodyStr
-    let cRec : NativePropRec := {
-      id := canonicalNativePropId cMinCtx cCanon
-      minCtx := cMinCtx
-      headConst := bodyHead
-      targetHead := bodyTarget
-      canonicalAst := cCanon
-      pretty := cCleanP
-      leanProp := bodyStr
-      reqTypeclasses := bodyReqTCs
-    }
-    return some (reqTCs.mergeSort (· ≤ ·), prems, cRec, fullPretty)
+      let bodyCanonStr ← ppExprFlat bodyInst
+      let bodyHead := exprHeadConstNative bodyInst
+      let bodyTarget ← extractTargetHeadForDeclNative env declNameForTarget xs bodyInst
+      let bodyReqTCs ← extractExprReqTypeclassesNative xs bodyInst
+      let (cMinCtx, cCanon, cCleanP, _) ←
+        canonicalNativeAtomInfoWithStateMeta env ctxId alphaSt bodyInst bodyHead bodyCanonStr
+      let cRec : NativePropRec := {
+        id := canonicalNativePropId cMinCtx cCanon
+        minCtx := cMinCtx
+        headConst := bodyHead
+        targetHead := bodyTarget
+        canonicalAst := cCanon
+        pretty := cCleanP
+        leanProp := bodyCanonStr
+        reqTypeclasses := bodyReqTCs
+      }
+      return some (reqTCs.mergeSort (· ≤ ·), prems, cRec, fullPretty)
 
 /-- Mechanically extract `(reqTypeclasses, prems, concl, fullTypePretty)` directly from a
 compiled Lean theorem declaration in `env` via `MetaM` (zero manual `"NativeAtom"` strings!). -/
@@ -1854,22 +2173,25 @@ def inspectDisprovedTargetMeta (env : Environment) (ceDecl : Name) (ctxId : Stri
       match bodyInst.consumeMData with
       | .app (.const ``Not _) inner => inner
       | _ => mkApp (mkConst ``Not) bodyInst
-    let innerStr ← ppExprFlat innerBody
-    let innerHead := exprHeadConstNative innerBody
-    let innerTarget ← extractTargetHeadForDeclNative env ceDecl xs innerBody
-    let innerTCs ← extractExprReqTypeclassesNative xs innerBody
-    let (mctx, canon, cleanP) ← canonicalNativeAtomInfoMeta env ctxId innerBody innerHead innerStr
-    let cRec : NativePropRec := {
-      id := canonicalNativePropId mctx canon
-      minCtx := mctx
-      headConst := innerHead
-      targetHead := innerTarget
-      canonicalAst := canon
-      pretty := cleanP
-      leanProp := innerStr
-      reqTypeclasses := innerTCs
-    }
-    return some ([], cRec)
+    let (initSt, canonLCtx) ← initSequentAlphaNative xs #[innerBody]
+    withLCtx canonLCtx (← getLocalInstances) do
+      let innerStr ← ppExprFlat innerBody
+      let innerHead := exprHeadConstNative innerBody
+      let innerTarget ← extractTargetHeadForDeclNative env ceDecl xs innerBody
+      let innerTCs ← extractExprReqTypeclassesNative xs innerBody
+      let (mctx, canon, cleanP, _) ←
+        canonicalNativeAtomInfoWithStateMeta env ctxId initSt innerBody innerHead innerStr
+      let cRec : NativePropRec := {
+        id := canonicalNativePropId mctx canon
+        minCtx := mctx
+        headConst := innerHead
+        targetHead := innerTarget
+        canonicalAst := canon
+        pretty := cleanP
+        leanProp := innerStr
+        reqTypeclasses := innerTCs
+      }
+      return some ([], cRec)
 
 structure SynthesizedChain where
   levelParams : List Name
@@ -1894,7 +2216,9 @@ def synthesizeNativeChainMeta (env : Environment) (steps : List Name) :
     let stepTy := ci.type.instantiateLevelParams ci.levelParams lvls
     let (mvars, bis, nextTy) ← forallMetaTelescope stepTy
     -- Match ALL `Prop`-typed premise mvars against earlier derived nodes in `pool`
-    -- (preferring unconsumed nodes newest-to-oldest first, then allowing diamond reuse).
+    -- (preferring unconsumed nodes newest-to-oldest first, then allowing diamond reuse across
+    -- distinct steps while forbidding two premises of the SAME step from aliasing one pool node).
+    let mut usedInThisStep : Std.HashSet Nat := {}
     for h : i in [0:mvars.size] do
       let mv := mvars[i]
       if !(← instantiateMVars mv).isMVar then
@@ -1906,7 +2230,7 @@ def synthesizeNativeChainMeta (env : Environment) (steps : List Name) :
         let mut idx := pool.size
         while idx > 0 && matchedIdx.isNone do
           idx := idx - 1
-          if !consumed[idx]! then
+          if !consumed[idx]! && !usedInThisStep.contains idx then
             let (candPrf, candTyRaw) := pool[idx]!
             let candTy ← instantiateMVars candTyRaw
             let ok ← withoutModifyingState do
@@ -1918,12 +2242,12 @@ def synthesizeNativeChainMeta (env : Environment) (steps : List Name) :
               let _ ← isDefEq mvTy candTy
               let _ ← isDefEq mv candPrf
               matchedIdx := some idx
-        -- Pass 2: allow diamond reuse of an already-consumed pool node
+        -- Pass 2: allow diamond reuse of an already-consumed pool node (never twice in one step)
         if matchedIdx.isNone then
           let mut idx2 := pool.size
           while idx2 > 0 && matchedIdx.isNone do
             idx2 := idx2 - 1
-            if consumed[idx2]! then
+            if consumed[idx2]! && !usedInThisStep.contains idx2 then
               let (candPrf, candTyRaw) := pool[idx2]!
               let candTy ← instantiateMVars candTyRaw
               let ok ← withoutModifyingState do
@@ -1937,6 +2261,7 @@ def synthesizeNativeChainMeta (env : Environment) (steps : List Name) :
                 matchedIdx := some idx2
         if let some midx := matchedIdx then
           consumed := consumed.set! midx true
+          usedInThisStep := usedInThisStep.insert midx
     -- Opportunistically resolve fully-ground instance mvars via typeclass synthesis
     for h : i in [0:mvars.size] do
       let mv := mvars[i]
@@ -2116,18 +2441,88 @@ private def buildSpecClaimsJson (env : Environment) (validSeqIds : Std.HashSet S
     ]]
   return out
 
+/-- Untrusted candidate hint parsed from `--proposals` JSON (0% Python TCB: ONLY reads
+`(id, contextId, steps)` hints; ignores any JSON `certified_by_lean`, `axioms`, `tier`,
+`nonvacuous_lean_decl`, `claim_template`, or `tags`!). -/
 structure ProposalEntry where
   id : String
   contextId : String
   steps : List Name
-  nonVacuousDecl : Option Name := none
-  claimTemplate : String := "risk_upper"
-  tags : List String := []
+
+def isProposalStepClean (env : Environment) (n : Name) : Bool :=
+  let s := n.toString
+  let trivialLogical : List String := [
+    "And.left", "And.right", "id", "Iff.mp", "Iff.mpr",
+    "Or.inl", "Or.inr", "Eq.refl", "Eq.symm", "Eq.trans",
+    "Not.elim", "False.elim", "False.rec", "True.intro", "absurd",
+    "OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv_refl",
+    "OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv_symm",
+    "OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv_trans"
+  ]
+  if trivialLogical.contains s || s.startsWith "OpenTheory.Assumptions.Holds." then
+    false
+  else if n.isInternalDetail || n.isInternal || env.isProjectionFn n || Lean.isAuxRecursor env n then
+    false
+  else
+    let isStructField :=
+      match n with
+      | .str parent field =>
+          Lean.isStructure env parent &&
+          (Lean.getStructureFieldsFlattened env parent (includeSubobjectFields := true)).contains
+            (Name.mkSimple field)
+      | _ => false
+    if isStructField then
+      false
+    else
+      !(n.components.any fun c => match c with
+        | .str _ comp =>
+            comp.startsWith "match_" || comp.startsWith "proof_" || comp.startsWith "eq_" ||
+            comp.startsWith "_" || comp.startsWith "inst" || comp == "rec" || comp == "recOn" ||
+            comp == "casesOn" || comp == "noConfusion" || comp == "noConfusionType" ||
+            comp == "congr_simp" || comp == "inj" || comp == "injEq" || comp == "inj_iff" ||
+            comp == "sizeOf_spec" || comp == "below" || comp == "brecOn" ||
+            comp == "binductionOn" || comp == "ctorIdx" || comp == "ofNat_ctorIdx" ||
+            comp == "eq_def" || comp == "eq_unfold" || comp == "mk"
+        | _ => true)
+
+def inferProposalClaimTemplate (finalDecl : String) (conclHead : String) (conclPretty : String) : String :=
+  let hasSub (h sub : String) : Bool := (h.splitOn sub).length > 1
+  if hasSub finalDecl "untestable" || hasSub finalDecl "undetectable" || hasSub finalDecl "Bridge.Limits." then
+    "bridge_untestable"
+  else if hasSub finalDecl "near_transfer" || hasSub finalDecl "risk_transfer" ||
+          hasSub finalDecl "sampling_transfer" || hasSub finalDecl "tv_transfer" ||
+          hasSub finalDecl "ipm_event_transfer" || hasSub finalDecl "Near" then
+    "bridge_near_transfer"
+  else if hasSub finalDecl "locate" || hasSub finalDecl "Bridge.Sampling.soundness" ||
+          hasSub finalDecl "Bridge.Lipschitz." || hasSub finalDecl "Bridge.Invariance." ||
+          hasSub finalDecl "heldout_" then
+    "bridge_testable"
+  else if hasSub finalDecl "minimax" || hasSub conclPretty "minimaxExcess" ||
+          hasSub finalDecl "klDiv" || hasSub finalDecl "tvDist" || hasSub finalDecl "leCam" ||
+          hasSub finalDecl "cannot_fit" || hasSub finalDecl "lower_bound" then
+    "minimax_lower"
+  else if hasSub finalDecl "identifiable" || hasSub conclHead "Identifiable" ||
+          hasSub finalDecl "isProbabilityMeasure_law" || hasSub finalDecl "isMarkovKernel" ||
+          hasSub finalDecl "canonical" || hasSub finalDecl "aperiodic" || hasSub finalDecl "distinct" then
+    "identifiable"
+  else if hasSub finalDecl "RLCT" || hasSub finalDecl "lip_bound" || hasSub finalDecl "wasserstein1" ||
+          hasSub finalDecl "aemeasurable" || hasSub finalDecl "PiecewiseAffine" then
+    "approx_error"
+  else if hasSub finalDecl "plateau" || hasSub finalDecl "phase_diagram" ||
+          hasSub finalDecl "spectral" || hasSub finalDecl "convergence" then
+    "opt_error"
+  else if hasSub finalDecl "Deviation" || hasSub finalDecl "pacBayes" || hasSub finalDecl "occam" ||
+          hasSub finalDecl "genGap" || hasSub finalDecl "numErrors" || hasSub finalDecl "sampling_count" ||
+          hasSub finalDecl "uniformLossStable" || hasSub finalDecl "expect_le_kl" then
+    "gen_gap"
+  else
+    "risk_upper"
 
 def parseCliArgs (argv : List String) : IO (String × Option String) := do
   let mut outPath : String := "atlas/graph.json"
   let mut hasOut : Bool := false
   let mut proposalsPath : Option String := none
+  let mut disableProposals : Bool := false
   let mut rest := argv
   while !rest.isEmpty do
     match rest with
@@ -2136,12 +2531,18 @@ def parseCliArgs (argv : List String) : IO (String × Option String) := do
         rest := tl
     | ["--proposals"] =>
         throw (IO.userError "[FATAL] Missing path after --proposals")
+    | "--no-proposals" :: tl =>
+        disableProposals := true
+        rest := tl
     | arg :: tl =>
         if !hasOut then
           outPath := arg
           hasOut := true
         rest := tl
     | [] => break
+  if proposalsPath.isNone && !disableProposals then
+    if ← System.FilePath.pathExists "atlas/proposals.json" then
+      proposalsPath := some "atlas/proposals.json"
   return (outPath, proposalsPath)
 
 def parseProposalsFile (path : String) : IO (List ProposalEntry) := do
@@ -2177,17 +2578,8 @@ def parseProposalsFile (path : String) : IO (List ProposalEntry) := do
               | .ok (.str s) => some s.toName
               | _ => none
       | _ => []
-    let nvOpt : Option Name :=
-      match item.getObjVal? "nonvacuous_lean_decl" with
-      | .ok (.str s) => if s.isEmpty then none else some s.toName
-      | _ => none
-    let tmpl := match item.getObjVal? "claim_template" with | .ok (.str s) => s | _ => "risk_upper"
-    let tags : List String :=
-      match item.getObjVal? "tags" with
-      | .ok (.arr ta) => ta.toList.filterMap fun x => match x with | .str s => some s | _ => none
-      | _ => ["deduce-proposed"]
     if !id.isEmpty && !steps.isEmpty then
-      out := out ++ [{ id, contextId := ctxId, steps, nonVacuousDecl := nvOpt, claimTemplate := tmpl, tags }]
+      out := out ++ [{ id, contextId := ctxId, steps }]
   return out
 
 structure FrontierSeqInfo where
@@ -3188,7 +3580,14 @@ private def runM1Section (env : Environment) :
 
     -- 8. Systematic Quantitative Bridge Layer (`bridge_regions[]` covering ALL classes & honest `bridge_transfers[]`)
     let cidLipF := closureClassId "ctx_full" (hornClosure hornRules [canonicalPropId formLipF])
+    let cidLipG := closureClassId "ctx_full" (hornClosure hornRules [canonicalPropId formLipG])
+    let cidLipGF := closureClassId "ctx_full" (hornClosure hornRules [canonicalPropId formLipGF])
+    let cidLipFG := closureClassId "ctx_full" (hornClosure hornRules [canonicalPropId formLipF, canonicalPropId formLipG])
     let cidContF := closureClassId "ctx_full" (hornClosure hornRules [canonicalPropId formContF])
+    let cidContFG := closureClassId "ctx_full" (hornClosure hornRules [canonicalPropId formContF, canonicalPropId formContG])
+    let cidContGF := closureClassId "ctx_full" (hornClosure hornRules [canonicalPropId formContGF])
+    let cidCostF := closureClassId "ctx_full" (hornClosure hornRules [canonicalPropId formCostF])
+    let cidCostG := closureClassId "ctx_full" (hornClosure hornRules [canonicalPropId formCostG])
     let cidCostFG := closureClassId "ctx_full" (hornClosure hornRules [canonicalPropId formCostF, canonicalPropId formCostG])
 
     let (axCostWB, _) ← auditDecl env ``OpenTheory.Bridge.Generative.bridge_cost_whitebox_checkable
@@ -3252,9 +3651,121 @@ private def runM1Section (env : Environment) :
         ("sample_query_complexity", "impossible at any finite n (identical IID dataset laws)"),
         ("axioms", Json.arr (axContUntest.map Json.str).toArray),
         ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidCostF),
+        ("access_model", "white-box"),
+        ("distance_metric", "exact-nat-budget"),
+        ("bridge_status", "white-box-checkable"),
+        ("region_alignment", "exact-context-model"),
+        ("domain_specialization", "arbitrary SubadditiveCost X Y Z with decidable Nat budget on f"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Generative.bridge_cost_whitebox_checkable"),
+        ("sample_query_complexity", "O(1) deterministic check"),
+        ("axioms", Json.arr (axCostWB.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidCostG),
+        ("access_model", "white-box"),
+        ("distance_metric", "exact-nat-budget"),
+        ("bridge_status", "white-box-checkable"),
+        ("region_alignment", "exact-context-model"),
+        ("domain_specialization", "arbitrary SubadditiveCost X Y Z with decidable Nat budget on g"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Generative.bridge_cost_whitebox_checkable"),
+        ("sample_query_complexity", "O(1) deterministic check"),
+        ("axioms", Json.arr (axCostWB.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidLipG),
+        ("access_model", "queries"),
+        ("distance_metric", "taskDist_uniformOn"),
+        ("bridge_status", "black-box-testable"),
+        ("region_alignment", "specialized-fiber"),
+        ("domain_specialization", "Fintype Y, PseudoMetricSpace Y, MeasurableSingletonClass Y, Nonempty Y, Z = Real, uniformOn pair queries on g"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Generative.bridge_lipschitz_query_testable"),
+        ("sample_query_complexity", "exp(-2 * m * t^2) at radius N*(tau + t) under uniform pair queries"),
+        ("axioms", Json.arr (axLipQ.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidLipG),
+        ("access_model", "samples"),
+        ("distance_metric", "ae_eq_NullSingletonClass"),
+        ("bridge_status", "provably-untestable"),
+        ("region_alignment", "specialized-fiber"),
+        ("domain_specialization", "Y = Z = Real with atomless [NullSingletonClass P] IID sample law on g"),
+        ("nogo_lean_decl", "OpenTheory.Bridge.Generative.bridge_lipschitz_iid_untestable"),
+        ("sample_query_complexity", "impossible at any finite n (identical IID dataset laws)"),
+        ("axioms", Json.arr (axLipUntest.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidLipGF),
+        ("access_model", "queries"),
+        ("distance_metric", "taskDist_uniformOn"),
+        ("bridge_status", "black-box-testable"),
+        ("region_alignment", "specialized-fiber"),
+        ("domain_specialization", "Fintype X, PseudoMetricSpace X, MeasurableSingletonClass X, Nonempty X, Z = Real, uniformOn pair queries on g o f"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Generative.bridge_lipschitz_query_testable"),
+        ("sample_query_complexity", "exp(-2 * m * t^2) at radius N*(tau + t) under uniform pair queries"),
+        ("axioms", Json.arr (axLipQ.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidLipGF),
+        ("access_model", "samples"),
+        ("distance_metric", "ae_eq_NullSingletonClass"),
+        ("bridge_status", "provably-untestable"),
+        ("region_alignment", "specialized-fiber"),
+        ("domain_specialization", "X = Z = Real with atomless [NullSingletonClass P] IID sample law on g o f"),
+        ("nogo_lean_decl", "OpenTheory.Bridge.Generative.bridge_lipschitz_iid_untestable"),
+        ("sample_query_complexity", "impossible at any finite n (identical IID dataset laws)"),
+        ("axioms", Json.arr (axLipUntest.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidLipFG),
+        ("access_model", "samples"),
+        ("distance_metric", "ae_eq_NullSingletonClass"),
+        ("bridge_status", "provably-untestable"),
+        ("region_alignment", "specialized-fiber"),
+        ("domain_specialization", "X = Y = Z = Real with atomless [NullSingletonClass P] IID sample law on (f, g)"),
+        ("nogo_lean_decl", "OpenTheory.Bridge.Generative.bridge_lipschitz_iid_untestable"),
+        ("sample_query_complexity", "impossible at any finite n (identical IID dataset laws)"),
+        ("axioms", Json.arr (axLipUntest.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidContFG),
+        ("access_model", "samples"),
+        ("distance_metric", "ae_eq_NullSingletonClass"),
+        ("bridge_status", "provably-untestable"),
+        ("region_alignment", "specialized-fiber"),
+        ("domain_specialization", "X = Y = Z = Real with atomless [NullSingletonClass P] IID sample law on (f, g)"),
+        ("nogo_lean_decl", "OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable"),
+        ("sample_query_complexity", "impossible at any finite n (identical IID dataset laws)"),
+        ("axioms", Json.arr (axContUntest.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidContGF),
+        ("access_model", "samples"),
+        ("distance_metric", "ae_eq_NullSingletonClass"),
+        ("bridge_status", "provably-untestable"),
+        ("region_alignment", "specialized-fiber"),
+        ("domain_specialization", "X = Z = Real with atomless [NullSingletonClass P] IID sample law on g o f"),
+        ("nogo_lean_decl", "OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable"),
+        ("sample_query_complexity", "impossible at any finite n (identical IID dataset laws)"),
+        ("axioms", Json.arr (axContUntest.map Json.str).toArray),
+        ("certified_by_lean", true)
       ]
     ]
-    let coveredBridgeClasses : List String := [cidCostFG, cidLipF, cidContF]
+    let coveredBridgeClasses : List String := [
+      cidCostFG, cidCostF, cidCostG,
+      cidLipF, cidLipG, cidLipGF, cidLipFG,
+      cidContF, cidContFG, cidContGF
+    ]
     let uniqueClassIds : List String :=
       (allClosureInfo.map fun (cid, _, _, _) => cid).eraseDups.mergeSort (· ≤ ·)
     let openBridgeRegions : List Json :=
@@ -3704,7 +4215,8 @@ unsafe def main (argv : List String) : IO UInt32 := do
       ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_shift_invariance,
       ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_ae_noninvariant,
       ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_fixedDesign_offSupport,
-      ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_wb_bb_coupled
+      ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_wb_bb_coupled,
+      ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_extended_whitebox
     ]
     for wn in nativeWitnessNames do
       let (wAx, _) ← auditDecl env wn
@@ -3821,32 +4333,72 @@ unsafe def main (argv : List String) : IO UInt32 := do
       )]
 
     -- Optional `--proposals <proposals.json>`: reconstruct & kernel-verify untrusted `deduce.py` chains/DAGs!
+    -- ZERO-PYTHON TCB: ignores any JSON axioms/tier/witness/tags; enforces ≥ 2 distinct clean theorems,
+    -- MetaM DAG synthesis + `env.addDeclCore`, anti-tautology/dedup, and Lean-side audited witness alignment!
     let mut proposalsAccepted : Nat := 0
     let mut proposalsRejected : Nat := 0
+    let validNativeCtxIds : Std.HashSet String := Id.run do
+      let mut s : Std.HashSet String := {}
+      for nc in nativeContexts do s := s.insert nc.id
+      return s
+    let seedWitnessByDecl : Std.HashMap String Name := Id.run do
+      let mut m : Std.HashMap String Name := {}
+      for entry in OpenTheory.Specs.Generative.nativeSeedEntries do
+        let witOpt : Option Name :=
+          match legacyMetaMap.get? entry.leanDeclName with
+          | some (_, _, w, _) => w
+          | none =>
+              match entry.nonVacuousDecl with
+              | some s => some s.toName
+              | none => some (defaultWitnessForCtx entry.contextId)
+        if let some wn := witOpt then
+          m := m.insert entry.leanDeclName wn
+      return m
+    let mut seenNativeSeqKeys : Std.HashSet (String × List String × String) := Id.run do
+      let mut s : Std.HashSet (String × List String × String) := {}
+      for r in certNativeRecs do
+        let pids := (r.2.2.2.1.map (·.id)).eraseDups.mergeSort (· ≤ ·)
+        s := s.insert (r.2.1, pids, r.2.2.2.2.1.id)
+      return s
     if let some propPath := proposalsPath? then
       let proposals ← liftM (m := IO) (parseProposalsFile propPath)
       for prop in proposals do
+        if prop.steps.length < 2 || prop.steps.eraseDups.length != prop.steps.length then
+          liftM (m := IO) (IO.println s!"[REJECTED PROPOSAL] {prop.id}: requires >= 2 distinct step theorems")
+          proposalsRejected := proposalsRejected + 1
+          continue
+        if !validNativeCtxIds.contains prop.contextId then
+          liftM (m := IO) (IO.println s!"[REJECTED PROPOSAL] {prop.id}: unknown or non-native context {prop.contextId}")
+          proposalsRejected := proposalsRejected + 1
+          continue
+        if certNativeById.contains prop.id then
+          liftM (m := IO) (IO.println s!"[REJECTED PROPOSAL] {prop.id}: duplicate proposal sequent id")
+          proposalsRejected := proposalsRejected + 1
+          continue
         let mut validSteps := true
         let mut stepAxs : List String := []
         let mut stepLibs : List String := []
         let mut stepTCsAll : List String := []
         for sn in prop.steps do
-          match env.find? sn with
-          | some (.thmInfo _) =>
-              try
-                let (axs, libs) ← auditDecl env sn
-                kernelVerifyIsTheorem env sn
-                let sinspOpt ← liftM (m := IO) (runMetaIO env (inspectNativeDeclMeta env sn))
-                if let some sinsp := sinspOpt then
-                  stepTCsAll := (stepTCsAll ++ sinsp.reqTypeclasses).eraseDups
-                stepAxs := (stepAxs ++ axs).eraseDups.mergeSort (· ≤ ·)
-                stepLibs := (stepLibs ++ libs ++ [sn.toString]).eraseDups.mergeSort (· ≤ ·)
-              catch _ =>
+          if !isProposalStepClean env sn then
+            validSteps := false
+          else
+            match env.find? sn with
+            | some (.thmInfo _) =>
+                try
+                  let (axs, libs) ← auditDecl env sn
+                  kernelVerifyIsTheorem env sn
+                  let sinspOpt ← liftM (m := IO) (runMetaIO env (inspectNativeDeclMeta env sn))
+                  if let some sinsp := sinspOpt then
+                    stepTCsAll := (stepTCsAll ++ sinsp.reqTypeclasses).eraseDups
+                  stepAxs := (stepAxs ++ axs).eraseDups.mergeSort (· ≤ ·)
+                  stepLibs := (stepLibs ++ libs ++ [sn.toString]).eraseDups.mergeSort (· ≤ ·)
+                catch _ =>
+                  validSteps := false
+            | _ =>
                 validSteps := false
-          | _ =>
-              validSteps := false
         if !validSteps then
-          liftM (m := IO) (IO.println s!"[REJECTED PROPOSAL] {prop.id}: invalid or uncertified step declaration")
+          liftM (m := IO) (IO.println s!"[REJECTED PROPOSAL] {prop.id}: invalid, boilerplate, or uncertified step declaration")
           proposalsRejected := proposalsRejected + 1
           continue
         let synthOpt ← liftM (m := IO) (runMetaIO env (synthesizeNativeChainMeta env prop.steps))
@@ -3866,28 +4418,81 @@ unsafe def main (argv : List String) : IO UInt32 := do
                   liftM (m := IO) (IO.println s!"[REJECTED PROPOSAL] {prop.id}: MetaM type inspection failed")
                   proposalsRejected := proposalsRejected + 1
               | some (reqTCs, pRecs, cRec, fullTyStr) =>
-                  let (statusStr, nvOpt, extraAxs) ←
-                    match prop.nonVacuousDecl with
-                    | some wn =>
-                        liftM (m := IO) (IO.println s!"[PROPOSAL WITNESS DOWNGRADED] {prop.id} ({wn}): untrusted proposal cannot self-certify non-vacuity -> proved-unwitnessed")
-                        pure ("proved-unwitnessed", none, ([] : List String))
-                    | none =>
-                        pure ("proved-unwitnessed", none, ([] : List String))
-                  let mergedTCs := (reqTCs ++ stepTCsAll).eraseDups.mergeSort (· ≤ ·)
-                  let finalAxs := (stepAxs ++ extraAxs).eraseDups.mergeSort (· ≤ ·)
-                  let conclFinal := { cRec with leanProp := fullTyStr, template := some prop.claimTemplate }
-                  for p in pRecs do
-                    nativePropMap := addNativeProp nativePropMap p
-                  nativePropMap := addNativeProp nativePropMap conclFinal
-                  certNativeById := certNativeById.insert prop.id (prop.contextId, pRecs, conclFinal)
-                  certNativeRecs := certNativeRecs ++ [(
-                    prop.id, prop.contextId, prop.claimTemplate, pRecs, conclFinal,
-                    statusStr, "tier2-substantive", "native-composed", none,
-                    prop.steps.map toString, nvOpt, mergedTCs, [], stepLibs,
-                    finalAxs, fullTyStr, prop.tags
-                  )]
-                  proposalsAccepted := proposalsAccepted + 1
-                  liftM (m := IO) (IO.println s!"[ACCEPTED PROPOSAL] {prop.id}: kernel-verified via env.addDeclCore ({prop.steps.length} steps)")
+                  let sortedPremIds := (pRecs.map (·.id)).eraseDups.mergeSort (· ≤ ·)
+                  let isTrivialOrVacuous :=
+                    cRec.headConst == "True" ||
+                    pRecs.any (fun p => p.headConst == "False") ||
+                    sortedPremIds.contains cRec.id
+                  if isTrivialOrVacuous then
+                    liftM (m := IO) (IO.println s!"[REJECTED PROPOSAL] {prop.id}: reflexive tautology or vacuous False/True chain")
+                    proposalsRejected := proposalsRejected + 1
+                    continue
+                  let seqKey := (prop.contextId, sortedPremIds, cRec.id)
+                  if seenNativeSeqKeys.contains seqKey then
+                    liftM (m := IO) (IO.println s!"[REJECTED PROPOSAL] {prop.id}: duplicate sequent key already certified in {prop.contextId}")
+                    proposalsRejected := proposalsRejected + 1
+                    continue
+                  -- Lean-side audited witness selection (NEVER trusting Python JSON!):
+                  -- Order: (1) final-step registered witness, (2) context default witness,
+                  -- (3) earlier-step registered witnesses, (4) domain-specific audited witnesses.
+                  let mut candWitnesses : List Name := []
+                  if let some finalSn := prop.steps.getLast? then
+                    if let some wn := seedWitnessByDecl.get? finalSn.toString then
+                      unless candWitnesses.contains wn do candWitnesses := candWitnesses ++ [wn]
+                  let ctxDefWit := defaultWitnessForCtx prop.contextId
+                  unless candWitnesses.contains ctxDefWit do candWitnesses := candWitnesses ++ [ctxDefWit]
+                  for sn in prop.steps.reverse do
+                    if let some wn := seedWitnessByDecl.get? sn.toString then
+                      unless candWitnesses.contains wn do candWitnesses := candWitnesses ++ [wn]
+                  for wn in [
+                    ``OpenTheory.Specs.Generative.nativeSettingWitness,
+                    ``OpenTheory.Specs.Generative.nativeWellPosedWitness,
+                    ``OpenTheory.Specs.Generative.nativeBridgeNearWitness,
+                    ``OpenTheory.Specs.Generative.nativeInfoTheoryWitness,
+                    ``OpenTheory.Specs.Generative.nativeL3ContextsWitness,
+                    ``OpenTheory.Specs.Generative.nativeMeasureStabilityWitness,
+                    ``OpenTheory.Specs.Generative.nativeMeasurePureDPWitness,
+                    ``OpenTheory.Generative.GenerativeModelingTheory.witness_genLatent_elbo_pinsker_zmod2,
+                    ``OpenTheory.Generative.GenerativeModelingTheory.witness_metric_reverseChain_diffusion_zmod2,
+                    ``OpenTheory.Generative.ExpandedWitnesses.witness_uniformStability_and_near_transfer,
+                    ``OpenTheory.Generative.ExpandedWitnesses.witness_sota_scaledResNet,
+                    ``OpenTheory.Specs.Generative.ModArithMaster.task1_and_task2_nonvacuous_p67_witness,
+                    ``OpenTheory.Specs.Generative.nativeFullPredictiveDLWitness
+                  ] do
+                    unless candWitnesses.contains wn do candWitnesses := candWitnesses ++ [wn]
+                  let mut matchedWit : Option (Name × List String) := none
+                  for wn in candWitnesses do
+                    if matchedWit.isNone && witnessAxiomsMap.contains wn then
+                      let alignRes ← liftM (m := IO) (runMetaIO env
+                        (verifyProposalWitnessAlignmentMeta env sc.type prop.id (some wn)))
+                      match alignRes with
+                      | .ok (true, _) =>
+                          matchedWit := some (wn, witnessAxiomsMap.getD wn [])
+                      | _ => pure ()
+                  match matchedWit with
+                  | none =>
+                      liftM (m := IO) (IO.println s!"[REJECTED PROPOSAL] {prop.id}: no domain-aligned Lean non-vacuity witness passed verifyProposalWitnessAlignmentMeta")
+                      proposalsRejected := proposalsRejected + 1
+                      continue
+                  | some (wn, extraAxs) =>
+                      let finalDeclStr := (prop.steps.getLast?).map toString |>.getD ""
+                      let leanTmpl := inferProposalClaimTemplate finalDeclStr cRec.headConst cRec.pretty
+                      let mergedTCs := (reqTCs ++ stepTCsAll).eraseDups.mergeSort (· ≤ ·)
+                      let finalAxs := (stepAxs ++ extraAxs).eraseDups.mergeSort (· ≤ ·)
+                      let conclFinal := { cRec with leanProp := fullTyStr, template := some leanTmpl }
+                      for p in pRecs do
+                        nativePropMap := addNativeProp nativePropMap p
+                      nativePropMap := addNativeProp nativePropMap conclFinal
+                      seenNativeSeqKeys := seenNativeSeqKeys.insert seqKey
+                      certNativeById := certNativeById.insert prop.id (prop.contextId, pRecs, conclFinal)
+                      certNativeRecs := certNativeRecs ++ [(
+                        prop.id, prop.contextId, leanTmpl, pRecs, conclFinal,
+                        "proved-nonvacuous", "tier2-substantive", "native-composed", none,
+                        prop.steps.map toString, some wn, mergedTCs, [], stepLibs,
+                        finalAxs, fullTyStr, []
+                      )]
+                      proposalsAccepted := proposalsAccepted + 1
+                      liftM (m := IO) (IO.println s!"[ACCEPTED PROPOSAL] {prop.id}: kernel-verified via env.addDeclCore ({prop.steps.length} steps, witness={wn})")
 
     -- Register & certify ALL 21 native drop-one countermodels mechanically via MetaM (zero manual atoms!)
     let hasSub (s sub : String) : Bool := (s.splitOn sub).length > 1
@@ -3895,7 +4500,8 @@ unsafe def main (argv : List String) : IO UInt32 := do
         CertM (List NativePropRec × NativePropRec) := do
       let some (_, tPrems, tConcl) := certNativeById.get? targetSid
         | throw (IO.userError s!"[FATAL] Countermodel target sequent missing: {targetSid}")
-      let kept := tPrems.filter fun p => !(hasSub p.canonicalAst dropSub || hasSub p.pretty dropSub)
+      let kept := tPrems.filter fun p =>
+        !(hasSub p.leanProp dropSub || hasSub p.canonicalAst dropSub || hasSub p.pretty dropSub)
       if kept.length == tPrems.length then
         throw (IO.userError s!"[FATAL] Countermodel drop predicate '{dropSub}' matched no premise on {targetSid}")
       return (kept, tConcl)
@@ -4048,7 +4654,218 @@ unsafe def main (argv : List String) : IO UInt32 := do
         some ("native_cnn_vs_mlp_sample_ratio", "k < d"),
         ``OpenTheory.Generative.CoreDLWitnesses.disproved_cnn_separation_drop_locality,
         "Dropping convolutional kernel locality k < d (c=1, k=d=2, rad=1, delta=1, C_axis=2) collapses archComplexity ratio to 1 and breaks coverAxis separation",
-        ["countermodel", "minimality", "cnn", "locality"])
+        ["countermodel", "minimality", "cnn", "locality"]),
+      -- MinimalityCountermodels.lean: 34 genuine drop-one countermodels certifying `proved_subset_minimal = true`
+      ("nseq_disproved_bayesRisk_drop_zeroOne", "ctx_setting_iid", "risk_upper",
+        some ("nseq_bayesRisk_le_zero", "ZeroOne"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_bayesRisk_drop_zeroOne,
+        "Dropping Objective.ZeroOne (constant-1 loss on deterministic uniform Bool setting) makes bayesRisk = 1 > 0",
+        ["countermodel", "minimality", "zero-one"]),
+      ("nseq_disproved_ennRisk_drop_nonneg", "ctx_setting_iid", "risk_upper",
+        some ("nseq_ennRisk_eq_ofReal_risk", "0 ≤"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_ennRisk_drop_nonneg,
+        "Dropping loss nonnegativity (signed loss on Bool: +1 on false, -1 on true) makes risk = 0 while ennRisk = 1/2 > 0",
+        ["countermodel", "minimality", "nonneg"]),
+      ("nseq_disproved_folded_not_isAddHom_drop_q_lt_p", "ctx_folded_modadd", "identifiable",
+        some ("nseq_folded_not_isAddHom", "q < p"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_folded_not_isAddHom_drop_q_lt_p,
+        "Dropping q < p (p=q=2, both prime) makes foldedModAdd 2 2 an additive homomorphism",
+        ["countermodel", "minimality", "task2"]),
+      ("nseq_disproved_guarded_contaminated_prob_drop_guard", "ctx_l3_contexts", "identifiable",
+        some ("nseq_guarded_contaminated_prob", "GuardedContaminated"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_guarded_contaminated_prob_drop_guard,
+        "Dropping GuardedContaminated (raw ε = 2 > 1) breaks IsProbabilityMeasure on contaminated dataset law",
+        ["countermodel", "minimality", "contaminated"]),
+      ("nseq_disproved_cnn_sample_ratio_drop_c_pos", "ctx_training_dynamics", "gen_gap",
+        some ("native_cnn_vs_mlp_sample_ratio", "0 < c"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_cnn_sample_ratio_drop_c_pos,
+        "Dropping 0 < c (c=0, k=1 < d=2, C_axis=2) makes archComplexity ratio 0/0 = 0 ≠ 1/2",
+        ["countermodel", "minimality", "cnn"]),
+      ("nseq_disproved_cnn_sample_ratio_drop_C_axis_gt_one", "ctx_training_dynamics", "gen_gap",
+        some ("native_cnn_vs_mlp_sample_ratio", "1 < C_axis"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_cnn_sample_ratio_drop_C_axis_gt_one,
+        "Dropping 1 < C_axis (C_axis=1, log 1 = 0) makes archComplexity ratio 0/0 = 0 ≠ 1/2",
+        ["countermodel", "minimality", "cnn"]),
+      ("nseq_disproved_pinsker_drop_prob_left", "ctx_info_theory", "minimax_lower",
+        some ("nseq_pinsker_ineq", "IsProbabilityMeasure(v0:Measure)"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_pinsker_drop_prob_left,
+        "Dropping IsProbabilityMeasure μ while keeping IsProbabilityMeasure ν (μ=0, ν=dirac true) gives 2*tvDist^2 = 2 > 1 = klDiv",
+        ["countermodel", "minimality", "pinsker"]),
+      ("nseq_disproved_pinsker_drop_prob_right", "ctx_info_theory", "minimax_lower",
+        some ("nseq_pinsker_ineq", "IsProbabilityMeasure(v1:Measure)"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_pinsker_drop_prob_right,
+        "Dropping IsProbabilityMeasure ν while keeping IsProbabilityMeasure μ (μ=dirac true, ν=2•dirac true) gives 2*tvDist^2 ≥ 2 > 1 - log 2 = klDiv",
+        ["countermodel", "minimality", "pinsker"]),
+      ("nseq_disproved_law_prob_drop_pop_prob", "ctx_setting_wellposed", "identifiable",
+        some ("nseq_isProbabilityMeasure_law", "Population.Probability"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_law_prob_drop_pop_prob,
+        "Dropping Population.Probability (population=0 with Markov deterministic task) makes s.law = 0, not a probability measure",
+        ["countermodel", "minimality", "well-posed"]),
+      ("nseq_disproved_law_prob_drop_markov", "ctx_setting_wellposed", "identifiable",
+        some ("nseq_isProbabilityMeasure_law", "IsMarkovKernel"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_law_prob_drop_markov,
+        "Dropping IsMarkovKernel (task=0 with probability population) makes s.law = 0, not a probability measure",
+        ["countermodel", "minimality", "well-posed"]),
+      ("nseq_disproved_identifiable_law_drop_n_pos", "ctx_setting_iid", "identifiable",
+        some ("nseq_identifiable_law", "0 < n"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_identifiable_law_drop_n_pos,
+        "Dropping 0 < n (n=0 empty sample) collapses IID sampling laws of distinct data laws to dirac Fin.elim0",
+        ["countermodel", "minimality", "identifiable"]),
+      ("nseq_disproved_identifiable_population_drop_n_pos", "ctx_setting_iid", "identifiable",
+        some ("nseq_identifiable_population", "0 < n"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_identifiable_population_drop_n_pos,
+        "Dropping 0 < n (n=0 empty sample) collapses IID sampling laws of distinct populations to dirac Fin.elim0",
+        ["countermodel", "minimality", "identifiable"]),
+      ("nseq_disproved_identifiable_task_uniform_drop_n_pos", "ctx_setting_iid", "identifiable",
+        some ("nseq_identifiable_task_of_uniform", "0 < n"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_identifiable_task_uniform_drop_n_pos,
+        "Dropping 0 < n (n=0 empty sample) makes distinct tasks on uniform Bool population indistinguishable",
+        ["countermodel", "minimality", "identifiable"]),
+      ("nseq_disproved_statBridge_excessRisk_drop_dev", "ctx_setting_iid", "gen_gap",
+        some ("native_statBridge_excessRisk", "P.risk"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_statBridge_excessRisk_drop_dev,
+        "Dropping uniform deviation bound (empirical sample misses population support) breaks ERM excess-risk bound 2*ε",
+        ["countermodel", "minimality", "stat-bridge"]),
+      ("nseq_disproved_statBridge_excessRisk_drop_erm", "ctx_setting_iid", "gen_gap",
+        some ("native_statBridge_excessRisk", "trained"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_statBridge_excessRisk_drop_erm,
+        "Dropping ERM optimality (choosing worst hypothesis despite 0 deviation) breaks excess-risk bound 2*ε",
+        ["countermodel", "minimality", "stat-bridge"]),
+      ("nseq_disproved_lipschitz_continuous_drop_lip", "ctx_setting_wellposed", "approx_error",
+        some ("native_lipschitz_implies_continuous", "LipschitzWith"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_lipschitz_continuous_drop_lip,
+        "Dropping LipschitzWith K f (step indicator function at 0) refutes Continuous f",
+        ["countermodel", "minimality", "lipschitz"]),
+      ("nseq_disproved_zeroOne_bounded01_drop_zeroOne", "ctx_setting_iid", "risk_upper",
+        some ("nseq_zeroOne_bounded01", "ZeroOne"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_zeroOne_bounded01_drop_zeroOne,
+        "Dropping Objective.ZeroOne (constant-2 loss) refutes Objective.Bounded01",
+        ["countermodel", "minimality", "zero-one"]),
+      ("nseq_disproved_bounded01_nonneg_drop_bounded01", "ctx_setting_iid", "risk_upper",
+        some ("nseq_bounded01_nonneg", "Bounded01"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_bounded01_nonneg_drop_bounded01,
+        "Dropping Objective.Bounded01 (constant -1 loss) refutes Objective.Nonneg",
+        ["countermodel", "minimality", "bounded01"]),
+      ("nseq_disproved_softmaxCE_margin_drop_lt_log2", "ctx_coupled_stability_robustness", "risk_upper",
+        some ("native_softmaxCE_controls_margin", "softmaxCELoss"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_softmaxCE_margin_drop_lt_log2,
+        "Dropping softmaxCELoss < log 2 (tied logits [0, 0] giving CE = log 2) breaks strict argmax margin and 0-1 accuracy",
+        ["countermodel", "minimality", "softmax-ce"]),
+      ("nseq_disproved_relabel_not_identifiable_perm_drop_ge3", "ctx_relabelled_modadd", "identifiable",
+        some ("nseq_relabel_not_identifiable_perm", "3 ≤ p"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_relabel_not_identifiable_perm_drop_ge3,
+        "Dropping 3 ≤ p (p = 2, |Aut(ZMod 2)| = 1) makes the permutation π uniquely identifiable from relabelTarget",
+        ["countermodel", "minimality", "m3"]),
+      ("nseq_disproved_folded_aperiodic_drop_not_dvd", "ctx_folded_modadd", "identifiable",
+        some ("nseq_folded_aperiodic", "∣"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_folded_aperiodic_drop_not_dvd,
+        "Dropping ¬(q ∣ p) (p = 6, q = 3) gives nonzero period d = 3 ≠ 0 for foldMod 6 3",
+        ["countermodel", "minimality", "task2"]),
+      ("nseq_disproved_adamW_eq_adam_drop_wd_zero", "ctx_l3_contexts", "opt_error",
+        some ("nseq_adamW_zero_wd_eq_adam", "weightDecay = 0"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_adamW_eq_adam_drop_wd_zero,
+        "Dropping weightDecay = 0 (wd = 1, lr = 1, nonzero params) strictly separates AdamW from Adam",
+        ["countermodel", "minimality", "adamw"]),
+      ("nseq_disproved_grammar_mlp_posHom_drop_bias_zero", "ctx_l3_contexts", "approx_error",
+        some ("native_grammar_mlp_posHom", "b₁ = 0"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_grammar_mlp_posHom_drop_bias_zero,
+        "Dropping b₁ = 0 (nonzero bias b₁ = 1 on 2-layer ReLU MLP) breaks positive homogeneity at x = 0",
+        ["countermodel", "minimality", "grammar"]),
+      ("nseq_disproved_mvPolynomial_parity_drop_deg_lt", "ctx_feature_learning", "minimax_lower",
+        some ("native_r2_mvPolynomial_lt_parity_lb", "totalDegree"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_mvPolynomial_parity_drop_deg_lt,
+        "Dropping totalDegree < |S| (degree-1 parity polynomial on S = {0}) achieves MSE = 0 < 1",
+        ["countermodel", "minimality", "sparse-parity"]),
+      ("nseq_disproved_degree_kernel_parity_drop_deg_lt", "ctx_feature_learning", "minimax_lower",
+        some ("native_r2_degree_lt_kernel_parity_lb", "totalDegree"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_degree_kernel_parity_drop_deg_lt,
+        "Dropping degree < |S| on kernel features (1 feature = exact parity) achieves MSE = 0 < 1",
+        ["countermodel", "minimality", "sparse-parity"]),
+      ("nseq_disproved_twoLayerAttn_causal_drop_lt", "ctx_sequence_icl", "approx_error",
+        some ("native_r3_twoLayerAttn_strictly_causal", "<"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_twoLayerAttn_causal_drop_lt,
+        "Dropping t < s (at s = t = 0) lets changing input at position s change output at position t",
+        ["countermodel", "minimality", "sequence"]),
+      ("nseq_disproved_iclPopMSE_gaussian_drop_kurtosis", "ctx_sequence_icl", "minimax_lower",
+        some ("native_r3_iclPopMSE_gaussian_min", "κ₄ = 3"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_iclPopMSE_gaussian_drop_kurtosis,
+        "Dropping Gaussian kurtosis κ₄ = 3 (Rademacher κ₄ = 1) shifts the optimal ICL MSE below the κ₄ = 3 formula",
+        ["countermodel", "minimality", "icl"]),
+      ("nseq_disproved_circularConv_relabel_drop_ge4", "ctx_sota_architectures", "approx_error",
+        some ("nseq_sota_circularConv_cannot_relabel", "4 ≤ p"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_circularConv_relabel_drop_ge4,
+        "Dropping 4 ≤ p (p = 2, all permutations affine) allows CircularConvNet to solve every relabelling on ZMod 2",
+        ["countermodel", "minimality", "sota"]),
+      ("nseq_disproved_multiDist_erm_vs_dro_drop_ge2", "ctx_generative_dro", "minimax_lower",
+        some ("native_r5_multiDist_erm_vs_dro_sep", "2 ≤"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_multiDist_erm_vs_dro_drop_ge2,
+        "Dropping 2 ≤ K (K = 1 single group) makes worst-group risk equal average risk, refuting strict ERM-vs-DRO separation",
+        ["countermodel", "minimality", "dro"]),
+      ("nseq_disproved_localSharpness_descent_drop_quad", "ctx_training_dynamics", "opt_error",
+        some ("native_localSharpness_descent", "S_loc"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_localSharpness_descent_drop_quad,
+        "Dropping quadratic local-sharpness upper bound breaks local_sharpness_descent progress inequality",
+        ["countermodel", "minimality", "sharpness"]),
+      ("nseq_disproved_precond_anisotropic_drop_quad", "ctx_training_dynamics", "opt_error",
+        some ("native_precond_anisotropic_descent", "preconditionedStep"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_precond_anisotropic_drop_quad,
+        "Dropping quadratic anisotropic upper bound breaks preconditioned anisotropic descent inequality",
+        ["countermodel", "minimality", "preconditioned"]),
+      ("nseq_disproved_precond_signGD_beats_sgd_drop_ratio", "ctx_training_dynamics", "opt_error",
+        some ("native_precond_signGD_beats_sgd", "l1Norm"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_precond_signGD_beats_sgd_drop_ratio,
+        "Dropping gradient-density ratio hypothesis (1-sparse gradient g = e_0) makes scalar SGD equal SignGD progress",
+        ["countermodel", "minimality", "preconditioned"]),
+      ("nseq_disproved_opNorm_subGaussian_mono_drop_nonneg", "ctx_training_dynamics", "gen_gap",
+        some ("native_opNorm_subGaussian_mono", "0 ≤"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_opNorm_subGaussian_mono_drop_nonneg,
+        "Dropping 0 ≤ σ₁ (σ₁ = -2 ≤ σ₂ = 1) gives σ₁² = 4 > 1 = σ₂², refuting subGaussian monotonicity",
+        ["countermodel", "minimality", "subgaussian"]),
+      ("nseq_disproved_opNorm_subGaussian_mono_drop_le", "ctx_training_dynamics", "gen_gap",
+        some ("native_opNorm_subGaussian_mono", "LE.le(v0:Real,v1:Real)"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_opNorm_subGaussian_mono_drop_le,
+        "Dropping σ₁ ≤ σ₂ (σ₁ = 2 > σ₂ = 1 ≥ 0) gives σ₁² = 4 > 1 = σ₂², refuting subGaussian monotonicity",
+        ["countermodel", "minimality", "subgaussian"]),
+      ("nseq_disproved_grammar_mlp_posHom_drop_bias2", "ctx_l3_contexts", "approx_error",
+        some ("native_grammar_mlp_posHom", "b₂ = 0"),
+        ``OpenTheory.Generative.MinimalityCountermodels.cm_grammar_mlp_posHom_drop_bias2,
+        "Dropping b₂ = 0 (nonzero second-layer bias b₂ = 1 on 2-layer ReLU MLP) breaks positive homogeneity at x = 0",
+        ["countermodel", "minimality", "grammar"]),
+      ("nseq_disproved_relabel_blr_fails_drop_ge2", "ctx_setting_bridge_near", "bridge_test",
+        some ("nseq_relabel_blr_fails", "2 ≤ p"),
+        ``OpenTheory.Bridge.Generative.BridgePropagation.cm_relabel_blr_fails_drop_ge2,
+        "Dropping 2 ≤ p (p = 1, |ZMod 1| = 1) makes every function additive, refuting BLR failure on ZMod 1",
+        ["countermodel", "minimality", "bridge"]),
+      ("nseq_disproved_folded_groupLaw_rejects_drop_q_lt_p", "ctx_setting_bridge_near", "bridge_test",
+        some ("nseq_folded_groupLawTester_rejects", "q < p"),
+        ``OpenTheory.Bridge.Generative.BridgePropagation.cm_folded_groupLawTester_rejects_drop_q_lt_p,
+        "Dropping q < p (p = q = 2) makes foldMod 2 2 identity, so group-law tester accepts with rejection probability 0",
+        ["countermodel", "minimality", "bridge"]),
+      ("nseq_disproved_bridgeProp_wb_costVector_drop_chk", "ctx_setting_bridge_near", "bridge_test",
+        some ("native_bridgeProp_wb_costVector", "checkNatCostBudget"),
+        ``OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_costVector_drop_chk,
+        "Dropping checkNatCostBudget = true (budget 0, cost 1) refutes CostVector budget satisfaction",
+        ["countermodel", "minimality", "bridge"]),
+      ("nseq_disproved_bridgeProp_wb_trajectoryBall_drop_chk", "ctx_setting_bridge_near", "bridge_test",
+        some ("native_bridgeProp_wb_trajectoryBall", "checkRatTrajectoryBall"),
+        ``OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_trajectoryBall_drop_chk,
+        "Dropping checkRatTrajectoryBall = true (eta_q = -1 < 0) refutes non-negative step-size ball condition",
+        ["countermodel", "minimality", "bridge"]),
+      ("nseq_disproved_bridgeProp_wb_precond_drop_chk", "ctx_setting_bridge_near", "bridge_test",
+        some ("native_bridgeProp_wb_precond", "checkRatAnisotropicCurvature"),
+        ``OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_precond_drop_chk,
+        "Dropping checkRatAnisotropicCurvature = true (L_q = -1 < 0) refutes positive anisotropic curvature condition",
+        ["countermodel", "minimality", "bridge"]),
+      ("nseq_disproved_bridgeProp_wb_finiteClass_drop_chk", "ctx_setting_bridge_near", "bridge_test",
+        some ("native_bridgeProp_wb_finiteClass", "Fintype.card"),
+        ``OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_finiteClass_drop_chk,
+        "Dropping decide (Fintype.card <= K) = true (Bool has card 2 > K = 1) refutes FiniteClass cardinality bound",
+        ["countermodel", "minimality", "bridge"]),
+      ("nseq_disproved_bridge_bounded01_finite_wb_drop_chk", "ctx_setting_bridge_near", "bridge_test",
+        some ("native_bridge_bounded01_finite_whitebox", "Decidable.decide"),
+        ``OpenTheory.Bridge.Generative.BridgePropagation.cm_bridge_bounded01_finite_whitebox_drop_chk,
+        "Dropping decide (forall p, 0 <= loss and loss <= 1) = true (loss = 2 on Unit x Unit) refutes Objective.Bounded01",
+        ["countermodel", "minimality", "bridge"])
     ]
     let mut certNativeDisproved : List (String × String × String × List NativePropRec × NativePropRec × Name × String × List String × List String × List String) := []
     for (sid, ctxId, tmpl, tgtOpt, ceDecl, summary, tags) in nativeDisprovedInput do
@@ -4255,6 +5072,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
     let mut nativeClosureClassIds : List (String × String) := []
     let mut classClosurePropsMap : Std.HashMap (String × String) (List String) := {}
     let mut classExplicitPropsMap : Std.HashMap (String × String) (List String) := {}
+    let mut classConsistencyMap : Std.HashMap (String × String) String := {}
     let mut seqClassMap : Std.HashMap String String := {}
 
     for ctxId in nativeCtxIds do
@@ -4335,6 +5153,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
         classClosurePropsMap := classClosurePropsMap.insert (ctxId, cid) cl
         let prevExp := classExplicitPropsMap.getD (ctxId, cid) []
         classExplicitPropsMap := classExplicitPropsMap.insert (ctxId, cid) ((prevExp ++ pids).eraseDups)
+        classConsistencyMap := classConsistencyMap.insert (ctxId, cid) st
         unless nativeClosureClassIds.any (fun (_, c) => c == cid) do
           nativeClosureClassIds := nativeClosureClassIds ++ [(ctxId, cid)]
 
@@ -4629,8 +5448,68 @@ unsafe def main (argv : List String) : IO UInt32 := do
     kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily
     let (axPropUntAe, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_ae_noninvariant_property
     kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_ae_noninvariant_property
-    let (_axPropUntFix, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_fixed_design_outside_support
+    let (axPropUntFix, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_fixed_design_outside_support
     kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_fixed_design_outside_support
+    let (axLocLin, _) ← auditDecl env ``OpenTheory.Bridge.locate_linearity
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.locate_linearity
+    let (axLocJunta, _) ← auditDecl env ``OpenTheory.Bridge.locate_junta
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.locate_junta
+    let (axLocThresh, _) ← auditDecl env ``OpenTheory.Bridge.Demo.locate_thresholds
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Demo.locate_thresholds
+    let (axDigitsCert, _) ← auditDecl env ``OpenTheory.Bridge.Generative.EmpiricalBridgeCert.digits8x8_bridge_cert_nonvacuous
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.EmpiricalBridgeCert.digits8x8_bridge_cert_nonvacuous
+    let (axOnRegCert, _) ← auditDecl env ``OpenTheory.OnRegion.certify_sound
+    kernelVerifyIsTheorem env ``OpenTheory.OnRegion.certify_sound
+    let (axArchDW, _) ← auditDecl env ``OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable
+    let (axBdd01WB, _) ← auditDecl env ``OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable
+    let (axPropWbConj, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_conjunction
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_conjunction
+    let (axMinimaxIndist, _) ← auditDecl env ``OpenTheory.Regions.minimaxExcess_ge_of_sampling_eq
+    kernelVerifyIsTheorem env ``OpenTheory.Regions.minimaxExcess_ge_of_sampling_eq
+    let (axRelabelBlind, _) ← auditDecl env ``OpenTheory.Generative.RelabelledModAddSampling.selectionBiased_blindSpot_lower_bound
+    kernelVerifyIsTheorem env ``OpenTheory.Generative.RelabelledModAddSampling.selectionBiased_blindSpot_lower_bound
+    let (axFoldedBlind, _) ← auditDecl env ``OpenTheory.Generative.FoldedModAdd.folded_selectionBiased_blindSpot_lower_bound
+    kernelVerifyIsTheorem env ``OpenTheory.Generative.FoldedModAdd.folded_selectionBiased_blindSpot_lower_bound
+    let (axPropWbNat, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_nat_arith_decidable
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_nat_arith_decidable
+    let (axPropWbFoldedRatio, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_nat_folded_sample_ratio
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_nat_folded_sample_ratio
+    let (axPropWbZModRow, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_zmod_row_agreement
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_zmod_row_agreement
+    let (axPropWbRelabelReal, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_relabel_realizable
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_relabel_realizable
+    let (axPropWbFoldedReal, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_folded_realizable
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_folded_realizable
+    let (axPropWbFinAR, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_finiteState_ar
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_finiteState_ar
+    let (axPropUntContamMix, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_contaminated_vs_mixture
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_contaminated_vs_mixture
+    let (axPropUntBlockMix, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_blockSubsampled_vs_mixture
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_blockSubsampled_vs_mixture
+    let (axPropUntWorMix, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_wor_det_vs_mixture
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_wor_det_vs_mixture
+    let (axPropUntKL, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_klDiv_finite_or_bounded
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_klDiv_finite_or_bounded
+    let (axPropUntW1, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_wasserstein1_finite
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_wasserstein1_finite
+    let (axPropUntPureDP, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_pureDPKernel_point_perturbation
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_pureDPKernel_point_perturbation
+    let (axPropUntRidgeNoise, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_ridgeRisk_labelNoise
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_ridgeRisk_labelNoise
+    let (axPropUntIso, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_isotropic_moment
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_isotropic_moment
+    let (axPropUntBddSet, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_boundedSet_support
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_boundedSet_support
+    let (axPropQAtTop, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix
+    let (axPropQAnalytic, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_analytic_and_ode
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_analytic_and_ode
+    let (axPropQBreak, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_breakpoints_cont
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_breakpoints_cont
+    let (axPropQAllNat, _) ← auditDecl env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_all_nat_traj
+    kernelVerifyIsTheorem env ``OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_all_nat_traj
 
     let cidNativeLipQ ← anchorCid "nseq_bridge_locate_lipschitz"
     let cidNativeUntest ← anchorCid "nseq_bridge_untestable_ae_eq"
@@ -4646,6 +5525,21 @@ unsafe def main (argv : List String) : IO UInt32 := do
     let cidNativeFoldedMix ← anchorCid "nseq_folded_iid_vs_mixture_untestable"
     let cidNativeSoftmaxCE ← anchorCid "nseq_bridge_softmaxCE_calibration"
     let cidNativeAdvRobust ← anchorCid "nseq_bridge_adv_robust_cert_task1"
+    let cidNativeLinQ ← anchorCid "native_bridge_locate_linearity"
+    let cidNativeJuntaQ ← anchorCid "native_bridge_locate_junta"
+    let cidNativeThreshQ ← anchorCid "native_bridgeDemo_thresholds_locate"
+    let cidNativeDigitsCert ← anchorCid "native_r5_digits8x8_bridge_cert"
+    let cidNativeCoupledHeldout ← anchorCid "native_r5_coupled_heldout_ipm_transfer"
+    let cidNativeWbBbCoupled ← anchorCid "native_bridgeProp_wb_bb_coupled"
+    let cidNativeOnRegionWB ← anchorCid "native_spec_onRegion_certify_sound"
+    let cidNativeArchDWWB ← anchorCid "native_bridge_arch_depth_width_whitebox"
+    let cidNativeBdd01WB ← anchorCid "native_bridge_bounded01_finite_whitebox"
+    let cidNativeWbConj ← anchorCid "native_bridgeProp_wb_conj"
+    let cidNativeUntIidSub ← anchorCid "native_bridgeProp_untest_iid_subfamily"
+    let cidNativeUntFixDes ← anchorCid "native_bridgeProp_untest_fixedDesign"
+    let cidNativeMinimaxIndist ← anchorCid "nseq_minimax_indistinguishable"
+    let cidNativeRelabelBlind ← anchorCid "nseq_relabel_selectionBiased_blindSpot"
+    let cidNativeFoldedBlind ← anchorCid "nseq_folded_selectionBiased_blindSpot"
 
     let certifiedNativeBridgeRegions : List Json := [
       Json.mkObj [
@@ -4801,13 +5695,183 @@ unsafe def main (argv : List String) : IO UInt32 := do
         ("sample_query_complexity", "O(1) white-box spectral margin & perturbation-norm certificate: r_cert = 1/(50*sqrt(p)) (Task 1), 1/(50*(p/q+1)*sqrt(p)) (Task 2), attack at sqrt(2)"),
         ("axioms", Json.arr ((axAdvCertT1 ++ axAdvCertT2).eraseDups.mergeSort (· ≤ ·) |>.map Json.str).toArray),
         ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeLinQ),
+        ("access_model", "queries"),
+        ("distance_metric", "taskDist_BLR_F2"),
+        ("bridge_status", "black-box-testable"),
+        ("region_alignment", "native-lean"),
+        ("tester_lean_decl", "OpenTheory.Bridge.locate_linearity"),
+        ("sample_query_complexity", "BLR 3-query linearity tester: exp(-2 * m * t^2) at radius (tau + t) under uniform pair queries"),
+        ("axioms", Json.arr (axLocLin.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeJuntaQ),
+        ("access_model", "queries"),
+        ("distance_metric", "taskDist_junta_boolean"),
+        ("bridge_status", "black-box-testable"),
+        ("region_alignment", "native-lean"),
+        ("tester_lean_decl", "OpenTheory.Bridge.locate_junta"),
+        ("sample_query_complexity", "2-query coordinate-influence junta tester: exp(-2 * m * t^2) at radius |S^c| * (tau + t)"),
+        ("axioms", Json.arr (axLocJunta.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeThreshQ),
+        ("access_model", "queries"),
+        ("distance_metric", "taskDist_threshold_family"),
+        ("bridge_status", "black-box-testable"),
+        ("region_alignment", "native-lean"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Demo.locate_thresholds"),
+        ("sample_query_complexity", "Multi-threshold union-bound query tester: K * exp(-2 * m * t^2)"),
+        ("axioms", Json.arr (axLocThresh.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeDigitsCert),
+        ("access_model", "samples"),
+        ("distance_metric", "Assumptions.ipmDist"),
+        ("bridge_status", "black-box-testable"),
+        ("region_alignment", "native-lean"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Generative.EmpiricalBridgeCert.digits8x8_bridge_cert_nonvacuous"),
+        ("sample_query_complexity", "Coupled held-out binomial + 10-witness two-sample IPM localization certificate"),
+        ("axioms", Json.arr (axDigitsCert.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeCoupledHeldout),
+        ("access_model", "samples"),
+        ("distance_metric", "Assumptions.ipmDist"),
+        ("bridge_status", "black-box-testable"),
+        ("region_alignment", "native-lean"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Generative.EmpiricalBridgeCert.coupled_heldout_binomial_and_ipm_transfer"),
+        ("sample_query_complexity", "Coupled held-out binomial tail + finite-witness two-sample IPM localization certificate"),
+        ("axioms", Json.arr (axCoupledHeldoutIPM.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeWbBbCoupled),
+        ("access_model", "queries"),
+        ("distance_metric", "taskDist_coupled_wb_bb"),
+        ("bridge_status", "black-box-testable"),
+        ("region_alignment", "native-lean"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_plus_blackbox_coupled"),
+        ("sample_query_complexity", "White-box deterministic check coupled with Hoeffding query tail exp(-2 * m * t^2)"),
+        ("axioms", Json.arr (axPropWbBbCoup.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeOnRegionWB),
+        ("access_model", "white-box"),
+        ("distance_metric", "exact-interval-certificate"),
+        ("bridge_status", "white-box-checkable"),
+        ("region_alignment", "native-lean"),
+        ("tester_lean_decl", "OpenTheory.OnRegion.certify_sound"),
+        ("sample_query_complexity", "Deterministic executable white-box interval certificate checker (OnRegion.certify = true)"),
+        ("axioms", Json.arr (axOnRegCert.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeArchDWWB),
+        ("access_model", "white-box"),
+        ("distance_metric", "exact-grammar-depth-width"),
+        ("bridge_status", "white-box-checkable"),
+        ("region_alignment", "native-lean"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable"),
+        ("sample_query_complexity", "O(1) computable syntactic depth & width check on Models.Grammar.Arch"),
+        ("axioms", Json.arr (axArchDW.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeBdd01WB),
+        ("access_model", "white-box"),
+        ("distance_metric", "exact-finite-loss-range"),
+        ("bridge_status", "white-box-checkable"),
+        ("region_alignment", "native-lean"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable"),
+        ("sample_query_complexity", "O(|O|*|Y|) exhaustive finite decidable check for Objective.Bounded01"),
+        ("axioms", Json.arr (axBdd01WB.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeWbConj),
+        ("access_model", "white-box"),
+        ("distance_metric", "exact-bool-conjunction"),
+        ("bridge_status", "white-box-checkable"),
+        ("region_alignment", "native-lean"),
+        ("tester_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_conjunction"),
+        ("sample_query_complexity", "O(1) exact conjunction of two computable white-box Bool checkers"),
+        ("axioms", Json.arr (axPropWbConj.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeUntIidSub),
+        ("access_model", "samples"),
+        ("distance_metric", "single_dataset_sampleLaw"),
+        ("bridge_status", "provably-untestable"),
+        ("region_alignment", "native-lean"),
+        ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily"),
+        ("sample_query_complexity", "impossible from a single dataset sample: IID subfamily indistinguishable from MixtureOfIID"),
+        ("axioms", Json.arr (axPropUntIid.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeUntFixDes),
+        ("access_model", "samples"),
+        ("distance_metric", "fixed_design_labelled_law"),
+        ("bridge_status", "provably-untestable"),
+        ("region_alignment", "native-lean"),
+        ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_fixed_design_outside_support"),
+        ("sample_query_complexity", "impossible from fixed-design labelled samples: functions agreeing on design have identical sample law"),
+        ("axioms", Json.arr (axPropUntFix.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeMinimaxIndist),
+        ("access_model", "samples"),
+        ("distance_metric", "equal_sampling_law"),
+        ("bridge_status", "provably-untestable"),
+        ("region_alignment", "native-lean"),
+        ("nogo_lean_decl", "OpenTheory.Regions.minimaxExcess_ge_of_sampling_eq"),
+        ("sample_query_complexity", "impossible at any sample size when s.sampling = s_1.sampling (TV = 0)"),
+        ("axioms", Json.arr (axMinimaxIndist.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeRelabelBlind),
+        ("access_model", "samples"),
+        ("distance_metric", "selectionBiased_blindSpot_tv0"),
+        ("bridge_status", "provably-untestable"),
+        ("region_alignment", "native-lean"),
+        ("nogo_lean_decl", "OpenTheory.Generative.RelabelledModAddSampling.selectionBiased_blindSpot_lower_bound"),
+        ("sample_query_complexity", "impossible at any sample size: zero selection weight on touchSet yields identical sampling law"),
+        ("axioms", Json.arr (axRelabelBlind.map Json.str).toArray),
+        ("certified_by_lean", true)
+      ],
+      Json.mkObj [
+        ("closure_class_id", cidNativeFoldedBlind),
+        ("access_model", "samples"),
+        ("distance_metric", "selectionBiased_blindSpot_tv0"),
+        ("bridge_status", "provably-untestable"),
+        ("region_alignment", "native-lean"),
+        ("nogo_lean_decl", "OpenTheory.Generative.FoldedModAdd.folded_selectionBiased_blindSpot_lower_bound"),
+        ("sample_query_complexity", "impossible at any sample size: zero selection weight on inputTouchSet yields identical sampling law"),
+        ("axioms", Json.arr (axFoldedBlind.map Json.str).toArray),
+        ("certified_by_lean", true)
       ]
     ]
     let coveredNativeBridgeCids : List String :=
       [cidNativeLipQ, cidNativeUntest, cidNativeTwoSamp, cidNativeGroupLaw,
        cidNativeRelabelGrp, cidNativeMixture, cidNativeArchWB,
        cidNativeRelabelComm, cidNativeFoldedMod, cidNativeFoldedComm,
-       cidNativeFoldedArchWB, cidNativeFoldedMix, cidNativeSoftmaxCE, cidNativeAdvRobust]
+       cidNativeFoldedArchWB, cidNativeFoldedMix, cidNativeSoftmaxCE, cidNativeAdvRobust,
+       cidNativeLinQ, cidNativeJuntaQ, cidNativeThreshQ, cidNativeDigitsCert,
+       cidNativeCoupledHeldout, cidNativeWbBbCoupled, cidNativeOnRegionWB,
+       cidNativeArchDWWB, cidNativeBdd01WB, cidNativeWbConj,
+       cidNativeUntIidSub, cidNativeUntFixDes, cidNativeMinimaxIndist,
+       cidNativeRelabelBlind, cidNativeFoldedBlind]
     let uniqueNativeCtxCids : List (String × String) := Id.run do
       let mut seen : Std.HashSet String := {}
       let mut out : List (String × String) := []
@@ -4821,14 +5885,55 @@ unsafe def main (argv : List String) : IO UInt32 := do
         (p.headConst.splitOn sub).length > 1 || (p.canonicalAst.splitOn sub).length > 1
     let premHasAny (prems : List NativePropRec) (subs : List String) : Bool :=
       prems.any fun p => premMatches p subs
+    let isAllDigits (s : String) : Bool :=
+      !s.isEmpty && s.toList.all (fun c => '0' ≤ c && c ≤ '9')
+    let isNatVarToken (tok : String) : Bool :=
+      match tok.splitOn ":" with
+      | [lhs, role] =>
+        (match lhs.toList with
+          | 'v' :: rest => !rest.isEmpty && rest.all (fun c => '0' ≤ c && c ≤ '9')
+          | _ => false) &&
+        ["Nat", "Mod", "SampleN", "Fin", "Type"].contains role
+      | _ => false
+    let allowedNatTokens : List String := [
+      "LE.le", "LT.lt", "Nat.Prime", "Not", "Dvd.dvd", "Eq", "Ne", "NeZero",
+      "OfNat", "Nat", "nat", "HAdd.hAdd", "HSub.hSub", "HMul.hMul", "HPow.hPow",
+      "HDiv.hDiv", "Fin.val", "Fintype.card", "Bool.true", "Bool.false",
+      "Nat.factorial", "And", "Or"
+    ]
+    let isStrictPureNatAst (ast : String) : Bool :=
+      if ast.isEmpty then false
+      else if ["forall(", "lam(", "Exists(", "Real", "ENNReal", "Nat.cast", "Measure", "Set.", "Setting"].any (fun b => (ast.splitOn b).length > 1) then false
+      else
+        let cleaned := (((ast.replace "(" " ").replace ")" " ").replace "," " ")
+        let toks : List String := (cleaned.splitOn " ").filter (fun t => !t.isEmpty)
+        !toks.isEmpty && toks.all fun tok =>
+          allowedNatTokens.contains tok || isNatVarToken tok || isAllDigits tok
+    let isFoldedSampleRatioAst (ast : String) : Bool :=
+      ast == "LE.le(Nat.cast(v0:SampleN),HDiv.hDiv(HMul.hMul(Nat.cast(v0:Mod),Nat.cast(v0:Mod)),HMul.hMul(OfNat(Real,nat(8)),Nat.cast(v1:Mod))))"
     -- Strict PREMISE-VERIFIED Bridge Lattice Propagation (`Bridge/Generative/BridgePropagation.lean`):
     -- Inspects each closure class's ACTUAL explicit Lean assumption premises (`classExplicitPropsMap`,
     -- i.e. `prop_ids`, NOT 0-premise global conclusions from `closure_prop_ids`) using positive allowlists.
+    -- NEVER classifies empty (`prop_ids = []`) or `refuted-inconsistent` closure classes!
     -- ONLY stamps `certified_by_lean = true` when the closure class's explicit Lean premises satisfy
     -- the cited theorem's hypotheses; all remaining / mixed-premise classes stay `bridge-open`!
     let classifyPropagatedBridge (ctxId cid : String) : Json :=
       let pids := classExplicitPropsMap.getD (ctxId, cid) []
+      let cStat := classConsistencyMap.getD (ctxId, cid) "unknown"
       let prems : List NativePropRec := pids.filterMap fun pid => nativePropMap.get? pid
+      let openJson : Json := Json.mkObj [
+        ("closure_class_id", cid),
+        ("access_model", "samples"),
+        ("distance_metric", "unspecified"),
+        ("bridge_status", "bridge-open"),
+        ("region_alignment", "open"),
+        ("axioms", Json.arr #[]),
+        ("certified_by_lean", false)
+      ]
+      if prems.isEmpty || cStat == "refuted-inconsistent" then
+        openJson
+      else
+      let asts : List String := prems.map (·.canonicalAst)
       let hasIIDPrem := premHasAny prems [
         "OpenTheory.Assumptions.Sampling.IID",
         "EmpiricalBridgeCert.ResidualAssumptions"
@@ -4842,26 +5947,117 @@ unsafe def main (argv : List String) : IO UInt32 := do
         prems.all fun p => premMatches p ["OpenTheory.Bridge.LocalToGlobal", "MeasurableSet", "IsProbabilityMeasure", "LE.le", "LT.lt"]
       let hasShiftInvPrem :=
         premHasAny prems ["SMulInvariantMeasure"] &&
+        !hasIIDPrem &&
         prems.all fun p => premMatches p ["SMulInvariantMeasure", "Measurable", "IsProbabilityMeasure", "LE.le", "LT.lt", "Task.Invariant", "Bridge.Invariance"]
-      let hasAeNonInvPrem := premHasAny prems ["NullSingletonClass"] && premHasAny prems ["Continuous", "LipschitzWith"]
+      let hasAeNonInvPrem :=
+        premHasAny prems ["NullSingletonClass"] &&
+        prems.any fun p => p.headConst == "Continuous" || p.headConst == "LipschitzWith" || premMatches p ["Continuous(", "LipschitzWith("]
       let hasCheckNatCost :=
-        !prems.isEmpty && premHasAny prems ["checkNatCostBudget"] &&
+        !hasIIDPrem && premHasAny prems ["checkNatCostBudget"] &&
         prems.all fun p => premMatches p ["checkNatCostBudget", "NatCostBudget", "CostVector"]
       let hasCheckRatMlp :=
-        !prems.isEmpty && premHasAny prems ["checkRatMLPContractive"] &&
+        !hasIIDPrem && premHasAny prems ["checkRatMLPContractive"] &&
         prems.all fun p => premMatches p ["checkRatMLPContractive", "TwoLayerNet.W₂"]
       let hasCheckRatBall :=
-        !prems.isEmpty && premHasAny prems ["checkRatTrajectoryBall"] &&
+        !hasIIDPrem && premHasAny prems ["checkRatTrajectoryBall"] &&
         prems.all fun p => premMatches p ["checkRatTrajectoryBall"]
       let hasCheckRatPrecond :=
-        !prems.isEmpty && premHasAny prems ["checkRatAnisotropicCurvature"] &&
+        !hasIIDPrem && premHasAny prems ["checkRatAnisotropicCurvature"] &&
         prems.all fun p => premMatches p ["checkRatAnisotropicCurvature"]
       let hasPureFiniteClass :=
-        !prems.isEmpty && premHasAny prems ["Fintype.card"] &&
+        !hasIIDPrem && premHasAny prems ["Fintype.card"] &&
         prems.all fun p => premMatches p ["Fintype.card", "Architecture.FiniteClass", "Architecture.CountableClass"]
       let hasPureArchIs :=
-        !prems.isEmpty && premHasAny prems ["Architecture.ArchitectureIs", "Architecture.DepthLE", "Architecture.WidthLE"] &&
+        !hasIIDPrem && premHasAny prems ["Architecture.ArchitectureIs", "Architecture.DepthLE", "Architecture.WidthLE"] &&
         prems.all fun p => premMatches p ["Architecture.ArchitectureIs", "Architecture.DepthLE", "Architecture.WidthLE", "Models.Grammar.Arch"]
+      let hasStrictPureNat :=
+        !hasIIDPrem && asts.all isStrictPureNatAst
+      let hasFoldedRatioNat :=
+        !hasIIDPrem && asts.any isFoldedSampleRatioAst &&
+        asts.all (fun a => isStrictPureNatAst a || isFoldedSampleRatioAst a)
+      let hasZModRowAgree :=
+        !hasIIDPrem && premHasAny prems ["RelabelledModularAddition.relabelTarget"] &&
+        !premHasAny prems ["Measure", "Sampling", "Guarded", "Real", "ENNReal", "sampleLaw", "empErr", "risk"] &&
+        prems.all fun p => premMatches p ["RelabelledModularAddition.relabelTarget", "Ne("] || isStrictPureNatAst p.canonicalAst
+      let hasZModRelabelReal :=
+        !hasIIDPrem && premHasAny prems ["RelabelledModularAddition.hypothesisClass"] &&
+        !premHasAny prems ["Measure", "Sampling", "Guarded", "Real", "ENNReal", "sampleLaw", "empErr", "risk"] &&
+        prems.all fun p => premMatches p ["RelabelledModularAddition.hypothesisClass"] || isStrictPureNatAst p.canonicalAst
+      let hasZModFoldedReal :=
+        !hasIIDPrem && premHasAny prems ["FoldedModularAddition.foldedHypothesisClass"] &&
+        !premHasAny prems ["Measure", "Sampling", "Guarded", "Real", "ENNReal", "sampleLaw", "empErr", "risk"] &&
+        prems.all fun p => premMatches p ["FoldedModularAddition.foldedHypothesisClass"] || isStrictPureNatAst p.canonicalAst
+      let hasFiniteStateAR :=
+        !hasIIDPrem && premHasAny prems ["causalRecurrentPred"] && premHasAny prems ["AssociativeRecallPrompt"] &&
+        !premHasAny prems ["forall(Nat", "Measure", "Real", "ENNReal"]
+      let hasContamMixGe2 :=
+        premHasAny prems ["GuardedContaminated"] &&
+        asts.any fun a =>
+          ((a.splitOn "HMul.hMul(OfNat(Real,nat(18)),HMul.hMul(Nat.cast(v0:Mod),Nat.cast(v0:Mod)))").length > 1 &&
+           (a.splitOn "Real.log").length > 1 && (a.splitOn "Nat.cast(v0:SampleN)").length > 1 &&
+           premHasAny prems ["Nat.Prime"]) ||
+          ((a.splitOn "OfNat(Real,nat(48))").length > 1 && (a.splitOn "Real.log").length > 1 &&
+           (a.splitOn "Nat.cast(v0:SampleN)").length > 1 &&
+           asts.contains "LE.le(OfNat(Nat,nat(2)),v0:Mod)" &&
+           asts.contains "LE.le(v0:Real,OfNat(Real,nat(1)))")
+      let hasBlockSubMixGe2 :=
+        premHasAny prems ["BlockSubsampledLaw"] &&
+        asts.any (fun a => (a.splitOn "OfNat(Real,nat(8))").length > 1 && (a.splitOn "Real.log").length > 1 && (a.splitOn "HDiv.hDiv(v0:SampleN").length > 1) &&
+        asts.contains "LE.le(OfNat(Nat,nat(2)),v0:Mod)" &&
+        asts.contains "LE.le(v0:Real,OfNat(Real,nat(1)))"
+      let hasWorDetMixGe1 :=
+        premHasAny prems ["Sampling.WithoutReplacement"] &&
+        !premHasAny prems ["GuardedWithoutReplacement", "forall(Equiv.Perm"] &&
+        premHasAny prems ["Task.Deterministic", "relabelTask", "relabelGroupTask", "relabelFoldedTask"] &&
+        (asts.contains "LE.le(OfNat(Nat,nat(1)),v0:SampleN)" ||
+         asts.contains "LE.le(OfNat(Nat,nat(2)),v0:SampleN)" ||
+         (asts.any (fun a => (a.splitOn "OfNat(Real,nat(8))").length > 1 && (a.splitOn "Real.log").length > 1 && (a.splitOn "Nat.cast(v0:SampleN)").length > 1) &&
+          asts.contains "LE.le(OfNat(Nat,nat(2)),v0:Mod)" &&
+          asts.contains "LE.le(v0:Real,OfNat(Real,nat(1)))"))
+      let hasKlDivBound :=
+        premHasAny prems ["MeasureTheory.IsProbabilityMeasure"] &&
+        prems.any fun p =>
+          (p.headConst == "Ne" || p.headConst == "LE.le") &&
+          premMatches p ["InformationTheory.klDiv", "Probability.klDiv"]
+      let hasW1Bound :=
+        premHasAny prems ["MeasureTheory.IsProbabilityMeasure"] &&
+        !prems.any (fun p =>
+          premMatches p ["Fintype", "ZMod"] ||
+          (premMatches p ["EDist.edist"] && premMatches p ["LE.le", "LT.lt"])) &&
+        prems.any fun p =>
+          (p.headConst == "Ne" || p.headConst == "LE.le" || p.headConst == "LT.lt") &&
+          premMatches p ["wasserstein1", "Wasserstein1"]
+      let hasPureDPGe1 :=
+        premHasAny prems ["PureDPKernel"] &&
+        asts.contains "LE.le(OfNat(Nat,nat(1)),v0:SampleN)" &&
+        !premHasAny prems ["Fintype"]
+      let hasRidgeLabelNoise :=
+        premHasAny prems ["RidgeRisk.LabelNoise"] &&
+        asts.any (fun a => (a.splitOn "LT.lt(OfNat(Nat,nat(0))").length > 1)
+      let hasIsotropicMoment :=
+        premHasAny prems ["IsIsotropicPop"] &&
+        premHasAny prems ["ContinuousFeatureLearning.vecNormSq"]
+      let hasBoundedSetSupport :=
+        premHasAny prems ["TrainedRidge.boundedSet"] &&
+        asts.contains "LE.le(OfNat(Nat,nat(1)),v0:SampleN)"
+      let hasEventuallyEq :=
+        premHasAny prems ["Filter.EventuallyEq"]
+      let hasQueryAtTop :=
+        premHasAny prems ["Filter.atTop"]
+      let hasQueryAnalytic :=
+        premHasAny prems ["AnalyticOnNhd"]
+      let hasQueryBreakpoints :=
+        prems.any fun p => p.headConst == "OpenTheory.Generative.DepthSeparationAndHierarchy.HasBreakpoints"
+      let hasQueryODE :=
+        premHasAny prems ["HasDerivAt", "DescentPath.derivL", "GradientFlow"]
+      let hasQueryAllNatTraj :=
+        !premHasAny prems ["MLPBatchTrajectory", "PseudoMetricSpace", "MetricSpace", "AssociativeRecallPrompt", "preconditionedStep"] &&
+        asts.any fun a =>
+          a.startsWith "forall(Nat," &&
+          !a.startsWith "forall(Nat,forall(app(" &&
+          (a.splitOn "LT.lt(b0,").length == 1 &&
+          (a.splitOn "LE.le(b0,").length == 1 &&
+          (a.splitOn "HAdd.hAdd(b0,OfNat(Nat,nat(1)))").length == 1
       if hasLocalToGlobalPrem then
         Json.mkObj [
           ("closure_class_id", cid),
@@ -4982,16 +6178,260 @@ unsafe def main (argv : List String) : IO UInt32 := do
           ("axioms", Json.arr (axArchWB.map Json.str).toArray),
           ("certified_by_lean", true)
         ]
-      else
+      else if hasStrictPureNat then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "white-box"),
+          ("distance_metric", "exact-nat-arithmetic"),
+          ("bridge_status", "white-box-checkable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("tester_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_nat_arith_decidable"),
+          ("sample_query_complexity", "O(1) computable Nat order/primality/divisibility check (zero statistical or Real premises)"),
+          ("axioms", Json.arr (axPropWbNat.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasFoldedRatioNat then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "white-box"),
+          ("distance_metric", "exact-nat-cross-multiplied"),
+          ("bridge_status", "white-box-checkable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("tester_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_nat_folded_sample_ratio"),
+          ("sample_query_complexity", "O(1) computable cross-multiplied Nat check (8*q*n <= p*p plus prime/order guards)"),
+          ("axioms", Json.arr (axPropWbFoldedRatio.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasZModRowAgree then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "white-box"),
+          ("distance_metric", "exact-zmod-table"),
+          ("bridge_status", "white-box-checkable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("tester_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_zmod_row_agreement"),
+          ("sample_query_complexity", "O(p) computable finite ZMod p row-agreement check (checkRelabelRowAgreement)"),
+          ("axioms", Json.arr (axPropWbZModRow.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasZModRelabelReal then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "white-box"),
+          ("distance_metric", "exact-zmod-realizability"),
+          ("bridge_status", "white-box-checkable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("tester_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_relabel_realizable"),
+          ("sample_query_complexity", "Finite computable realizability check over RelabelledModularAddition.hypothesisClass p"),
+          ("axioms", Json.arr (axPropWbRelabelReal.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasZModFoldedReal then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "white-box"),
+          ("distance_metric", "exact-zmod-realizability"),
+          ("bridge_status", "white-box-checkable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("tester_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_folded_realizable"),
+          ("sample_query_complexity", "Finite computable realizability check over FoldedModularAddition.foldedHypothesisClass p q"),
+          ("axioms", Json.arr (axPropWbFoldedReal.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasFiniteStateAR then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "white-box"),
+          ("distance_metric", "exact-finite-state-trace"),
+          ("bridge_status", "white-box-checkable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("tester_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_finiteState_ar"),
+          ("sample_query_complexity", "Finite computable rollout check over AssociativeRecallPrompt K M (checkFiniteStateAR)"),
+          ("axioms", Json.arr (axPropWbFinAR.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasContamMixGe2 then
         Json.mkObj [
           ("closure_class_id", cid),
           ("access_model", "samples"),
-          ("distance_metric", "unspecified"),
-          ("bridge_status", "bridge-open"),
-          ("region_alignment", "open"),
-          ("axioms", Json.arr #[]),
-          ("certified_by_lean", false)
+          ("distance_metric", "single_dataset_sampleLaw"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_contaminated_vs_mixture"),
+          ("sample_query_complexity", "impossible from a single dataset sample (n >= 2): GuardedContaminated IID product law is indistinguishable from MixtureOfIID"),
+          ("axioms", Json.arr (axPropUntContamMix.map Json.str).toArray),
+          ("certified_by_lean", true)
         ]
+      else if hasBlockSubMixGe2 then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "samples"),
+          ("distance_metric", "single_dataset_sampleLaw"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_blockSubsampled_vs_mixture"),
+          ("sample_query_complexity", "impossible from a single dataset sample (1 <= tau, n/tau >= 2): BlockSubsampledLaw is indistinguishable from MixtureOfIID"),
+          ("axioms", Json.arr (axPropUntBlockMix.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasWorDetMixGe1 then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "samples"),
+          ("distance_metric", "single_dataset_sampleLaw"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_wor_det_vs_mixture"),
+          ("sample_query_complexity", "impossible from a single dataset sample for any n >= 1: 50/50 mixture of two deterministic WithoutReplacement laws is indistinguishable from deterministic WithoutReplacement"),
+          ("axioms", Json.arr (axPropUntWorMix.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasKlDivBound then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "samples"),
+          ("distance_metric", "klDiv_bernoulli_contamination"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_klDiv_finite_or_bounded"),
+          ("sample_query_complexity", "impossible at any finite sample size n: arbitrarily small-mass off-support contamination makes klDiv = top while TV -> 0"),
+          ("axioms", Json.arr (axPropUntKL.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasW1Bound then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "samples"),
+          ("distance_metric", "wasserstein1_heavy_tail"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_wasserstein1_finite"),
+          ("sample_query_complexity", "impossible at any finite sample size n: heavy-tail contamination makes wasserstein1 = top while TV -> 0"),
+          ("axioms", Json.arr (axPropUntW1.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasPureDPGe1 then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "samples"),
+          ("distance_metric", "ae_eq_sampleLaw_point_perturbation"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_pureDPKernel_point_perturbation"),
+          ("sample_query_complexity", "impossible from finite IID samples (n >= 1, non-Fintype): null-set dataset perturbation breaks PureDPKernel with TV = 0"),
+          ("axioms", Json.arr (axPropUntPureDP.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasRidgeLabelNoise then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "samples"),
+          ("distance_metric", "l2_moment_heavy_tail"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_ridgeRisk_labelNoise"),
+          ("sample_query_complexity", "impossible at any finite sample size n: heavy-tail contamination destroys finite second moment / RidgeRisk.LabelNoise while TV -> 0"),
+          ("axioms", Json.arr (axPropUntRidgeNoise.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasIsotropicMoment then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "samples"),
+          ("distance_metric", "second_moment_heavy_tail"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_isotropic_moment"),
+          ("sample_query_complexity", "impossible at any finite sample size n (d >= 1 via vecNormSq = 1): heavy-tail contamination breaks IsIsotropicPop / finite 2nd moment while TV -> 0"),
+          ("axioms", Json.arr (axPropUntIso.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasBoundedSetSupport then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "samples"),
+          ("distance_metric", "support_tail_contamination"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_boundedSet_support"),
+          ("sample_query_complexity", "impossible at any finite sample size n: arbitrarily small off-box mass violates P(boundedSet^c) = 0 while TV -> 0"),
+          ("axioms", Json.arr (axPropUntBddSet.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasEventuallyEq then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "samples"),
+          ("distance_metric", "ae_eq_sampleLaw"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Limits.untestable_of_ae_eq"),
+          ("sample_query_complexity", "impossible at any finite sample size n from explicit a.e.-equality premise (identical sample laws)"),
+          ("axioms", Json.arr (axUntestAE.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasQueryAtTop then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "queries"),
+          ("distance_metric", "finite_prefix_indistinguishable"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix"),
+          ("sample_query_complexity", "impossible with finitely many oracle queries: Filter.atTop tail property is invariant to arbitrary finite prefix agreement"),
+          ("axioms", Json.arr (axPropQAtTop.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasQueryAnalytic then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "queries"),
+          ("distance_metric", "finite_query_point_agreement"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_analytic_and_ode"),
+          ("sample_query_complexity", "impossible with finitely many point queries: off-query perturbation destroys AnalyticOnNhd with identical query answers"),
+          ("axioms", Json.arr (axPropQAnalytic.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasQueryBreakpoints then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "queries"),
+          ("distance_metric", "finite_query_point_agreement"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_breakpoints_cont"),
+          ("sample_query_complexity", "impossible with finitely many point queries: off-query discontinuity breaks HasBreakpoints/Continuous with identical query answers"),
+          ("axioms", Json.arr (axPropQBreak.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasQueryODE then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "queries"),
+          ("distance_metric", "finite_query_point_agreement"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_analytic_and_ode"),
+          ("sample_query_complexity", "impossible with finitely many point queries: continuous-time HasDerivAt / gradient-flow ODE breaks off queried points"),
+          ("axioms", Json.arr (axPropQAnalytic.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else if hasQueryAllNatTraj then
+        Json.mkObj [
+          ("closure_class_id", cid),
+          ("access_model", "queries"),
+          ("distance_metric", "finite_prefix_indistinguishable"),
+          ("bridge_status", "provably-untestable"),
+          ("region_alignment", "native-lean-propagated"),
+          ("nogo_lean_decl", "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_all_nat_traj"),
+          ("sample_query_complexity", "impossible with finitely many queries: unbounded forall (t : Nat) trajectory property fails beyond max queried index"),
+          ("axioms", Json.arr (axPropQAllNat.map Json.str).toArray),
+          ("certified_by_lean", true)
+        ]
+      else
+        openJson
     let openNativeBridgeRegions : List Json :=
       (uniqueNativeCtxCids.filter fun (_, cid) => !coveredNativeBridgeCids.contains cid).map fun (ctxId, cid) =>
         classifyPropagatedBridge ctxId cid

@@ -195,6 +195,7 @@ import Theory.Generative.GenerativeModelingTheory
 import Theory.Generative.Witnesses
 import Theory.Generative.CoreDLWitnesses
 import Theory.Generative.Countermodels
+import Theory.Generative.MinimalityCountermodels
 import Bridge.Generative.GroupLawTester
 import Bridge.Generative.FoldedModTester
 import Bridge.Generative.TrainedTransferBridge

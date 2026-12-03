@@ -306,6 +306,48 @@ class TestAdversarialGraphRejection(unittest.TestCase):
         errs, _ = check_generative.validate_graph(g, known_lean_decls=self.known_decls)
         self.assertTrue(any("SHA-256 canonical ID mismatch" in e for e in errs))
 
+    def test_rejects_alpha_collision_tautology_on_substantive_sequent(self) -> None:
+        g = copy.deepcopy(self.base_graph)
+        target = next(
+            s for s in g["sequents"]
+            if s.get("tier") == "tier2-substantive" and s.get("premise_ids")
+        )
+        target["conclusion_id"] = target["premise_ids"][0]
+        errs, _ = check_generative.validate_graph(g, known_lean_decls=self.known_decls)
+        self.assertTrue(any("ALPHA-COLLISION / REFLEXIVE TAUTOLOGY" in e for e in errs))
+
+    def test_context_scoped_variable_binding_and_minimality(self) -> None:
+        seqs = {s["id"]: s for s in self.base_graph["sequents"]}
+        props = {p["id"]: p for p in self.base_graph["propositions"]}
+        mono = seqs["native_uniformLossStable_mono"]
+        self.assertNotIn(mono["conclusion_id"], mono["premise_ids"])
+        pinsker = seqs["nseq_pinsker_ineq"]
+        self.assertTrue(pinsker["proved_subset_minimal"])
+        self.assertGreaterEqual(len(pinsker["premise_ids"]), 2)
+        cnn = seqs["native_cnn_vs_mlp_sample_ratio"]
+        self.assertEqual(len(cnn["premise_ids"]), 4)
+        for pid in cnn["premise_ids"]:
+            self.assertNotIn(":Mod", props[pid]["canonical_ast"])
+        pos = seqs["native_pos_real_implies_nonneg"]
+        self.assertEqual(props[pos["premise_ids"][0]]["pretty"], "0 < r")
+        self.assertEqual(props[pos["conclusion_id"]]["pretty"], "0 ≤ r")
+        native_mins = [
+            s["id"] for s in self.base_graph["sequents"]
+            if s.get("signature_id") == "sig_native_ml" and s.get("proved_subset_minimal")
+        ]
+        self.assertGreaterEqual(len(native_mins), 25)
+
+    def test_canonical_vocabulary_audit_covers_all_theory_files(self) -> None:
+        sys.path.insert(0, str(ROOT / "tools" / "generative"))
+        import coverage_gate  # noqa: E402
+        audit = coverage_gate.audit_canonical_vocabulary()
+        by_scope = audit["by_scope"]
+        total_disk = len(list((ROOT / "formal" / "core" / "Theory").rglob("*.lean")))
+        total_counted = sum(v["files"] for v in by_scope.values())
+        self.assertEqual(total_counted, total_disk)
+        self.assertGreater(by_scope["core-canonical"]["files"], 0)
+        self.assertGreater(by_scope["case-study-lab"]["files"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

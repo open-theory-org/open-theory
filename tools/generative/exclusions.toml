@@ -170,7 +170,7 @@ reason = "Core Algorithm axis definitions (used across certified Setting and dyn
 [[file_exclusion]]
 path = "Assumptions/Basic.lean"
 category = "assumptions-defs"
-reason = "Core six-axis Setting and dataLaw definitions (used across certified Setting theorems)."
+reason = "Core Setting, Algorithm, dataLaw, risk, and logical Holds definitions (exercised across certified Setting/Bridge theorems; pure logical Holds.* helpers excluded from substantive proposals)."
 
 [[file_exclusion]]
 path = "Assumptions/Extensions.lean"

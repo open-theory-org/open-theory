@@ -2,25 +2,48 @@
   "schema_version": "1.0",
   "kind": "audit-view",
   "source_graph_schema": "1.0",
+  "scope_breakdown": {
+    "core_general_dl": {
+      "total": 595,
+      "proved_nonvacuous": 531,
+      "native_composed": 51,
+      "disproved": 59,
+      "proved_subset_minimal": 32
+    },
+    "m3_modarith_lab": {
+      "total": 156,
+      "proved_nonvacuous": 139,
+      "native_composed": 3,
+      "disproved": 11,
+      "proved_subset_minimal": 5
+    },
+    "m1_frozen_logic": {
+      "total": 20,
+      "proved_nonvacuous": 9,
+      "native_composed": 0,
+      "disproved": 7,
+      "proved_subset_minimal": 3
+    }
+  },
   "toggle_summary": {
-    "total_sequents": 675,
-    "substantive_count": 665,
+    "total_sequents": 771,
+    "substantive_count": 761,
     "audit_only_count": 10,
-    "inherited_collapsed_count": 11,
+    "inherited_collapsed_count": 10,
     "tier1_logical_count": 10,
     "vacuous_count": 2,
-    "drop_one_countermodel_count": 35,
-    "proved_subset_minimal_count": 7,
+    "drop_one_countermodel_count": 77,
+    "proved_subset_minimal_count": 40,
     "isolation_theorem_count": 10,
     "enumeration_theorem_count": 12,
-    "closure_class_count": 488
+    "closure_class_count": 563
   },
   "tier1_logical_helpers": [
     {
       "sequent_id": "native_folded_ge17_implies_ge5",
       "context_id": "ctx_folded_modadd",
       "status": "proved-nonvacuous",
-      "label": "17 ≤ p ⊢ 5 ≤ p",
+      "label": "17 ≤ k ⊢ 5 ≤ k",
       "proof_kind": "direct-lean",
       "lean_decl": "OpenTheory.Specs.Generative.folded_ge17_implies_ge5",
       "axioms": [
@@ -34,7 +57,7 @@
       "sequent_id": "native_folded_ge5_implies_ge2",
       "context_id": "ctx_folded_modadd",
       "status": "proved-nonvacuous",
-      "label": "5 ≤ p ⊢ 2 ≤ p",
+      "label": "5 ≤ k ⊢ 2 ≤ k",
       "proof_kind": "direct-lean",
       "lean_decl": "OpenTheory.Specs.Generative.folded_ge5_implies_ge2",
       "axioms": [
@@ -48,7 +71,7 @@
       "sequent_id": "native_ge17_implies_ge5",
       "context_id": "ctx_relabelled_modadd",
       "status": "proved-nonvacuous",
-      "label": "17 ≤ p ⊢ 5 ≤ p",
+      "label": "17 ≤ k ⊢ 5 ≤ k",
       "proof_kind": "direct-lean",
       "lean_decl": "OpenTheory.Specs.Generative.ge17_implies_ge5",
       "axioms": [
@@ -62,7 +85,7 @@
       "sequent_id": "native_ge1_implies_pos",
       "context_id": "ctx_setting_wellposed",
       "status": "proved-nonvacuous",
-      "label": "1 ≤ n ⊢ 0 < n",
+      "label": "1 ≤ k ⊢ 0 < k",
       "proof_kind": "direct-lean",
       "lean_decl": "OpenTheory.Specs.Generative.ge1_implies_pos",
       "axioms": [
@@ -76,7 +99,7 @@
       "sequent_id": "native_ge2_implies_ge1",
       "context_id": "ctx_relabelled_modadd",
       "status": "proved-nonvacuous",
-      "label": "2 ≤ p ⊢ 1 ≤ n",
+      "label": "2 ≤ k ⊢ 1 ≤ k",
       "proof_kind": "direct-lean",
       "lean_decl": "OpenTheory.Specs.Generative.ge2_implies_ge1",
       "axioms": [
@@ -90,7 +113,7 @@
       "sequent_id": "native_ge5_implies_ge2",
       "context_id": "ctx_relabelled_modadd",
       "status": "proved-nonvacuous",
-      "label": "5 ≤ p ⊢ 2 ≤ p",
+      "label": "5 ≤ k ⊢ 2 ≤ k",
       "proof_kind": "direct-lean",
       "lean_decl": "OpenTheory.Specs.Generative.ge5_implies_ge2",
       "axioms": [
@@ -104,7 +127,7 @@
       "sequent_id": "native_pos_real_implies_nonneg",
       "context_id": "ctx_setting_wellposed",
       "status": "proved-nonvacuous",
-      "label": "0 < ε ⊢ 0 ≤ δ",
+      "label": "0 < r ⊢ 0 ≤ r",
       "proof_kind": "direct-lean",
       "lean_decl": "OpenTheory.Specs.Generative.pos_real_implies_nonneg",
       "axioms": [
@@ -118,7 +141,7 @@
       "sequent_id": "native_prime_implies_ge2",
       "context_id": "ctx_relabelled_modadd",
       "status": "proved-nonvacuous",
-      "label": "Nat.Prime p ⊢ 2 ≤ p",
+      "label": "Nat.Prime k ⊢ 2 ≤ k",
       "proof_kind": "direct-lean",
       "lean_decl": "OpenTheory.Specs.Generative.prime_implies_ge2",
       "axioms": [
@@ -191,9 +214,27 @@
   ],
   "drop_one_minimality_countermodels": [
     {
+      "sequent_id": "nseq_disproved_adamW_eq_adam_drop_wd_zero",
+      "context_id": "ctx_l3_contexts",
+      "closure_class_id": "cls:ctx_l3_contexts:7db6a52efc9a880c",
+      "label": "∅ ⊢ (OpenTheory.Generative.adamWStep f k x v_AdamWState).parameters = (OpenTheory.Generative.adamStep f k x { optimizerState := { learningRate := v_AdamWState.optimizerState.learningRate, beta1 := v_AdamWState.optimizerState.beta1, beta2 := v_AdamWState.optimizerState.beta2, epsilon := v_AdamWState.optimizerState.epsilon, firstMoment := v_AdamWState.optimizerState.firstMoment, secondMoment := v_AdamWState.optimizerState.secondMoment, stepCount := v_AdamWState.optimizerState.stepCount }, parameters := v_AdamWState.parameters }).parameters",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_adamW_eq_adam_drop_wd_zero",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping weightDecay = 0 (wd = 1, lr = 1, nonzero params) strictly separates AdamW from Adam",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_adamW_zero_wd_eq_adam"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_arch_drop_width_ge_p",
       "context_id": "ctx_relabelled_modadd",
-      "closure_class_id": "cls:ctx_relabelled_modadd:80d8acff78732d47",
+      "closure_class_id": "cls:ctx_relabelled_modadd:8a6bc1948cb81f37",
       "label": "∅ ⊢ ¬(¬3 ≤ 2 ∧ (¬∃ (U : ZMod 3 → Fin 2 → ℝ) (h : ZMod 3 × ZMod 3 → Fin 2 → ℝ) (α : ℝ), α ≠ 0 ∧ ∀ (a b c : ZMod 3), ∑ j : Fin 2, U c j * h (a, b) j = if c = OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget 1 (a, b) then α else 0) ∧ (¬∃ (θ : OpenTheory.Generative.ModArithArchitectures.QuadMLP 3 2) (α : ℝ), α ≠ 0 ∧ ∀ (a b c : ZMod 3), OpenTheory.Generative.ModArithArchitectures.quadLogits θ (a, b) c = if c = OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget 1 (a, b) then α else 0) ∧ ¬∃ (θ : OpenTheory.Generative.ModArithArchitectures.SelectiveSSM 3 2) (α : ℝ), α ≠ 0 ∧ ∀ (a b c : ZMod 3), OpenTheory.Generative.ModArithArchitectures.selectiveSSMLogits θ (a, b) c = if c = OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget 1 (a, b) then α else 0)",
       "lean_decl": "OpenTheory.Generative.ModArithWitnesses.countermodel_arch_drop_width_ge_p",
       "model_fidelity": "exact-submodel",
@@ -207,10 +248,28 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_bayesRisk_drop_zeroOne",
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:80bf4a2b10dcabb9",
+      "label": "OpenTheory.Assumptions.Task.Deterministic s.task f ⊢ s.bayesRisk ≤ 0",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_bayesRisk_drop_zeroOne",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping Objective.ZeroOne (constant-1 loss on deterministic uniform Bool setting) makes bayesRisk = 1 > 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_bayesRisk_le_zero"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_bochner_junk_drop_wellposed",
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:5d74ef32d0096abc",
-      "label": "∀ (z : X × Y), 0 ≤ s.pointLoss θ z ⊢ OpenTheory.Generative.ennRisk s θ = ENNReal.ofReal (s.risk θ)",
+      "closure_class_id": "cls:ctx_setting_iid:7415019b254dfbbd",
+      "label": "∀ (z : α × β), 0 ≤ s.pointLoss x z ⊢ OpenTheory.Generative.ennRisk s x = ENNReal.ofReal (s.risk x)",
       "lean_decl": "OpenTheory.Generative.bochner_zero_junk_vs_ennRisk_top",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Infinite Measure.count on Nat with constant-1 Bounded01 loss gives Bochner risk=0 junk while ennRisk=top",
@@ -220,12 +279,122 @@
         "propext"
       ],
       "certified_by_lean": true,
-      "backs_minimal_sequent_ids": []
+      "backs_minimal_sequent_ids": [
+        "nseq_ennRisk_eq_ofReal_risk"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_bounded01_nonneg_drop_bounded01",
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+      "label": "∅ ⊢ OpenTheory.Assumptions.Objective.Nonneg ℓ",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_bounded01_nonneg_drop_bounded01",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping Objective.Bounded01 (constant -1 loss) refutes Objective.Nonneg",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_bounded01_nonneg"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_bridgeProp_wb_costVector_drop_chk",
+      "context_id": "ctx_setting_bridge_near",
+      "closure_class_id": "cls:ctx_setting_bridge_near:8c2a2636648fae9b",
+      "label": "∅ ⊢ v_NatCostBudget.toCostVector ≤ v_NatCostBudget_1.toCostVector",
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_costVector_drop_chk",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping checkNatCostBudget = true (budget 0, cost 1) refutes CostVector budget satisfaction",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_bridgeProp_wb_costVector"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_bridgeProp_wb_finiteClass_drop_chk",
+      "context_id": "ctx_setting_bridge_near",
+      "closure_class_id": "cls:ctx_setting_bridge_near:8c2a2636648fae9b",
+      "label": "∅ ⊢ Fintype.card α ≤ k ∧ Finite α ∧ Countable α",
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_finiteClass_drop_chk",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping decide (Fintype.card <= K) = true (Bool has card 2 > K = 1) refutes FiniteClass cardinality bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_bridgeProp_wb_finiteClass"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_bridgeProp_wb_precond_drop_chk",
+      "context_id": "ctx_setting_bridge_near",
+      "closure_class_id": "cls:ctx_setting_bridge_near:8c2a2636648fae9b",
+      "label": "∅ ⊢ 0 < ↑v_Rat ∧ (∀ (i : Fin k), 0 < ↑(f i)) ∧ ∀ (i : Fin k), ↑(f i) ≤ ↑v_Rat",
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_precond_drop_chk",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping checkRatAnisotropicCurvature = true (L_q = -1 < 0) refutes positive anisotropic curvature condition",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_bridgeProp_wb_precond"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_bridgeProp_wb_trajectoryBall_drop_chk",
+      "context_id": "ctx_setting_bridge_near",
+      "closure_class_id": "cls:ctx_setting_bridge_near:8c2a2636648fae9b",
+      "label": "∅ ⊢ (WithLp.toLp 2 fun (i : Fin k) ↦ ↑(f i)) ∈ OpenTheory.TrajectoryGeneralization.trajectoryBall k ↑v_Rat",
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_trajectoryBall_drop_chk",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping checkRatTrajectoryBall = true (eta_q = -1 < 0) refutes non-negative step-size ball condition",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_bridgeProp_wb_trajectoryBall"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_bridge_bounded01_finite_wb_drop_chk",
+      "context_id": "ctx_setting_bridge_near",
+      "closure_class_id": "cls:ctx_setting_bridge_near:8c2a2636648fae9b",
+      "label": "∅ ⊢ OpenTheory.Assumptions.Objective.Bounded01 ℓ",
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_bridge_bounded01_finite_whitebox_drop_chk",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping decide (forall p, 0 <= loss and loss <= 1) = true (loss = 2 on Unit x Unit) refutes Objective.Bounded01",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_bridge_bounded01_finite_whitebox"
+      ]
     },
     {
       "sequent_id": "nseq_disproved_circularConv_arbitrary_relabel",
       "context_id": "ctx_sota_architectures",
-      "closure_class_id": "cls:ctx_sota_architectures:bee142278596a258",
+      "closure_class_id": "cls:ctx_sota_architectures:66d5bb3adfff2ea3",
       "label": "∅ ⊢ ¬∃ (π : Equiv.Perm (ZMod 5)), π = Equiv.swap 0 1 ∧ π ≠ 1 ∧ (∀ (a b c : ZMod 5), OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits (OpenTheory.Generative.ModArithSOTAArchs.canonicalConvNet 5) (a, b) c = if c = OpenTheory.Assumptions.Instances.FoldedModularAddition.addMod 5 (a, b) then 1 else 0) ∧ ∀ (θ : OpenTheory.Generative.ModArithSOTAArchs.CircularConvNet 5), ¬∀ (a b c : ZMod 5), c ≠ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b) → OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits θ (a, b) c < OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits θ (a, b) (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b))",
       "lean_decl": "OpenTheory.Generative.ExpandedWitnesses.countermodel_drop_known_group_circularConv",
       "model_fidelity": "exact-submodel",
@@ -239,10 +408,28 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_circularConv_relabel_drop_ge4",
+      "context_id": "ctx_sota_architectures",
+      "closure_class_id": "cls:ctx_sota_architectures:66d5bb3adfff2ea3",
+      "label": "∅ ⊢ ∃ (π : Equiv.Perm (ZMod p)), ∀ (θ : OpenTheory.Generative.ModArithSOTAArchs.CircularConvNet p), ¬∀ (a b c : ZMod p), c ≠ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b) → OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits θ (a, b) c < OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits θ (a, b) (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b))",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_circularConv_relabel_drop_ge4",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping 4 ≤ p (p = 2, all permutations affine) allows CircularConvNet to solve every relabelling on ZMod 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_sota_circularConv_cannot_relabel"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_cnn_drop_locality",
       "context_id": "ctx_training_dynamics",
-      "closure_class_id": "cls:ctx_training_dynamics:54015fd9f67abd0a",
-      "label": "0 < n, 1 < C_axis ⊢ OpenTheory.ConvolutionalGeneralization.archComplexity (c * k) C_axis / OpenTheory.ConvolutionalGeneralization.archComplexity (c * d) C_axis = ↑k / ↑d ∧ ↑k / ↑d < 1",
+      "closure_class_id": "cls:ctx_training_dynamics:2b5a9798d879c8d6",
+      "label": "0 < k, 0 < k_1, 1 < r ⊢ OpenTheory.ConvolutionalGeneralization.archComplexity (k * k_1) r / OpenTheory.ConvolutionalGeneralization.archComplexity (k * k_2) r = ↑k_1 / ↑k_2 ∧ ↑k_1 / ↑k_2 < 1",
       "lean_decl": "OpenTheory.Generative.CoreDLWitnesses.disproved_cnn_separation_drop_locality",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping convolutional kernel locality k < d (c=1, k=d=2, rad=1, delta=1, C_axis=2) collapses archComplexity ratio to 1 and breaks coverAxis separation",
@@ -255,10 +442,42 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_cnn_sample_ratio_drop_C_axis_gt_one",
+      "context_id": "ctx_training_dynamics",
+      "closure_class_id": "cls:ctx_training_dynamics:b297420aa3c9cf73",
+      "label": "0 < k, 0 < k_1, k_1 < k_2 ⊢ OpenTheory.ConvolutionalGeneralization.archComplexity (k * k_1) r / OpenTheory.ConvolutionalGeneralization.archComplexity (k * k_2) r = ↑k_1 / ↑k_2 ∧ ↑k_1 / ↑k_2 < 1",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_cnn_sample_ratio_drop_C_axis_gt_one",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping 1 < C_axis (C_axis=1, log 1 = 0) makes archComplexity ratio 0/0 = 0 ≠ 1/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": []
+    },
+    {
+      "sequent_id": "nseq_disproved_cnn_sample_ratio_drop_c_pos",
+      "context_id": "ctx_training_dynamics",
+      "closure_class_id": "cls:ctx_training_dynamics:04b80207cb18e334",
+      "label": "0 < k_1, k_1 < k_2, 1 < r ⊢ OpenTheory.ConvolutionalGeneralization.archComplexity (k * k_1) r / OpenTheory.ConvolutionalGeneralization.archComplexity (k * k_2) r = ↑k_1 / ↑k_2 ∧ ↑k_1 / ↑k_2 < 1",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_cnn_sample_ratio_drop_c_pos",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping 0 < c (c=0, k=1 < d=2, C_axis=2) makes archComplexity ratio 0/0 = 0 ≠ 1/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": []
+    },
+    {
       "sequent_id": "nseq_disproved_covering_drop_bounded01",
       "context_id": "ctx_training_dynamics",
-      "closure_class_id": "cls:ctx_training_dynamics:e6e0698da98786d8",
-      "label": "0 < ε, 1 ≤ n, ∀ h ∈ K, ∃ g ∈ models, ∀ (z : Z), |loss h z - loss g z| ≤ ρ, ∀ h ∈ K, Measurable (loss h), ∀ g ∈ models, g ∈ K ⊢ (StatLean.StatisticalLearning.sampleLaw P.law n) {s : StatLean.StatisticalLearning.Sample Z n | ∃ h ∈ K, ε + 2 * ρ < |StatLean.StatisticalLearning.empRisk loss s h - P.risk (loss h)|} ≤ ENNReal.ofReal (2 * ↑models.card * Real.exp (-2 * ↑n * ε ^ 2))",
+      "closure_class_id": "cls:ctx_training_dynamics:4e099ff44b9c3cd4",
+      "label": "0 < r_1, 1 ≤ n, ∀ g ∈ v_Finset, g ∈ E, ∀ h ∈ E, Measurable (ℓ h), ∀ h ∈ E, ∃ g ∈ v_Finset, ∀ (z : α), |ℓ h z - ℓ g z| ≤ r ⊢ (StatLean.StatisticalLearning.sampleLaw v_Population.law n) {s : StatLean.StatisticalLearning.Sample α n | ∃ h ∈ E, r_1 + 2 * r < |StatLean.StatisticalLearning.empRisk ℓ s h - v_Population.risk (ℓ h)|} ≤ ENNReal.ofReal (2 * ↑v_Finset.card * Real.exp (-2 * ↑n * r_1 ^ 2))",
       "lean_decl": "OpenTheory.Generative.CoreDLWitnesses.disproved_covering_drop_bounded01",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping [0, 1] loss boundedness on a single-element covering net breaks the Hoeffding uniform-deviation tail",
@@ -271,10 +490,28 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_degree_kernel_parity_drop_deg_lt",
+      "context_id": "ctx_feature_learning",
+      "closure_class_id": "cls:ctx_feature_learning:0cb8c7d5a3aea0bc",
+      "label": "∅ ⊢ 1 ≤ OpenTheory.Generative.SparseParityFeatureLearning.popMSE (fun (x : Fin k → ZMod 2) ↦ ∑ u ∈ v_Finset_1, f u * (MvPolynomial.eval (OpenTheory.Generative.SparseParityFeatureLearning.embedBool x)) (g u)) (OpenTheory.Generative.SparseParityFeatureLearning.walshChar v_Finset)",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_degree_kernel_parity_drop_deg_lt",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping degree < |S| on kernel features (1 feature = exact parity) achieves MSE = 0 < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_r2_degree_lt_kernel_parity_lb"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_descent_drop_safe_step",
       "context_id": "ctx_training_dynamics",
-      "closure_class_id": "cls:ctx_training_dynamics:14dff061a45e023e",
-      "label": "0 < n, 0 ≤ δ, ∀ (v : ℝ), |deriv net.act.σ v| ≤ L, ∀ (r : Fin n), OpenTheory.FeatureStep.inputEnergy (X r) ≤ E, ‖OpenTheory.MLPFixedDesign.initialOutput net X - y‖ ≤ S, 0 < OpenTheory.MLPLocalSharpness.mlpLocalSharpness m n lam A L M E S, ∀ (i : Fin m), |net.W₂ 0 i| ≤ A, ∀ (a b : ℝ), |deriv net.act.σ a - deriv net.act.σ b| ≤ M * |a - b| ⊢ have u := OpenTheory.MLPBatchTrajectory.nonlinearBatchTrajectory net X y η lam; have S_safe := OpenTheory.MLPLocalSharpness.mlpLocalSharpness m n lam A L M E S; OpenTheory.LocalSharpnessDescent.batchRegularizedObjective net X y lam (u t) ≤ OpenTheory.LocalSharpnessDescent.batchRegularizedObjective net X y lam 0 ∧ OpenTheory.LocalSharpnessDescent.batchRegularizedObjective net X y lam (u (t + 1)) ≤ OpenTheory.LocalSharpnessDescent.batchRegularizedObjective net X y lam (u t) - OpenTheory.LocalSharpnessDescent.stepProgress η S_safe (‖OpenTheory.MLPLocalSharpness.batchGrad net X y lam (u t)‖ ^ 2)",
+      "closure_class_id": "cls:ctx_training_dynamics:4ae5ff295b35009f",
+      "label": "0 < k_2, 0 ≤ r_5, 0 ≤ r_3, 0 ≤ r, 0 ≤ r_2, 0 ≤ r_1, 0 ≤ r_6, 0 ≤ r_4, 0 < OpenTheory.MLPLocalSharpness.mlpLocalSharpness k_1 k_2 r_1 r_2 r_3 r_4 r_5 r_6, ∀ (a b : ℝ), |deriv v_TwoLayerNet.act.σ a - deriv v_TwoLayerNet.act.σ b| ≤ r_4 * |a - b|, ∀ (r : Fin k_2), OpenTheory.FeatureStep.inputEnergy (ℓ r) ≤ r_5, ‖OpenTheory.MLPFixedDesign.initialOutput v_TwoLayerNet ℓ - v_Parameters‖ ≤ r_6, ∀ (i : Fin k_1), |v_TwoLayerNet.W₂ 0 i| ≤ r_2, ∀ (u : ℝ), |deriv v_TwoLayerNet.act.σ u| ≤ r_3 ⊢ have u := OpenTheory.MLPBatchTrajectory.nonlinearBatchTrajectory v_TwoLayerNet ℓ v_Parameters r r_1; have S_safe := OpenTheory.MLPLocalSharpness.mlpLocalSharpness k_1 k_2 r_1 r_2 r_3 r_4 r_5 r_6; OpenTheory.LocalSharpnessDescent.batchRegularizedObjective v_TwoLayerNet ℓ v_Parameters r_1 (u k_3) ≤ OpenTheory.LocalSharpnessDescent.batchRegularizedObjective v_TwoLayerNet ℓ v_Parameters r_1 0 ∧ OpenTheory.LocalSharpnessDescent.batchRegularizedObjective v_TwoLayerNet ℓ v_Parameters r_1 (u (k_3 + 1)) ≤ OpenTheory.LocalSharpnessDescent.batchRegularizedObjective v_TwoLayerNet ℓ v_Parameters r_1 (u k_3) - OpenTheory.LocalSharpnessDescent.stepProgress r S_safe (‖OpenTheory.MLPLocalSharpness.batchGrad v_TwoLayerNet ℓ v_Parameters r_1 (u k_3)‖ ^ 2)",
       "lean_decl": "OpenTheory.Generative.CoreDLWitnesses.disproved_descent_drop_safe_step",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping eta <= 2 / S_safe on unitMLP1 (TwoLayerNet 1 1, S_safe = 2, eta = 2 > 1) drives batchRegularizedObjective from 1/2 to 5/2 on step 1",
@@ -289,8 +526,8 @@
     {
       "sequent_id": "nseq_disproved_drop_certified_robust_radius",
       "context_id": "ctx_coupled_stability_robustness",
-      "closure_class_id": "cls:ctx_coupled_stability_robustness:697a01342582ffd0",
-      "label": "∅ ⊢ (∀ (c : ZMod p), c ≠ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b) → OpenTheory.Generative.CoupledStabilityAndRobustness.quadLogitsVec (OpenTheory.Generative.ModArithArchitectures.fourierQuadMLP π) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot a i + δ_a i) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot b i + δ_b i) c < OpenTheory.Generative.CoupledStabilityAndRobustness.quadLogitsVec (OpenTheory.Generative.ModArithArchitectures.fourierQuadMLP π) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot a i + δ_a i) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot b i + δ_b i) (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b))) ∧ OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss (OpenTheory.Generative.CoupledStabilityAndRobustness.quadLogitsVec (OpenTheory.Generative.ModArithArchitectures.fourierQuadMLP π) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot a i + δ_a i) fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot b i + δ_b i) (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b)) = 0",
+      "closure_class_id": "cls:ctx_coupled_stability_robustness:23d8780fc7f84bbd",
+      "label": "∅ ⊢ (∀ (c : ZMod p), c ≠ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (z, z_1) → OpenTheory.Generative.CoupledStabilityAndRobustness.quadLogitsVec (OpenTheory.Generative.ModArithArchitectures.fourierQuadMLP π) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot z i + f i) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot z_1 i + g i) c < OpenTheory.Generative.CoupledStabilityAndRobustness.quadLogitsVec (OpenTheory.Generative.ModArithArchitectures.fourierQuadMLP π) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot z i + f i) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot z_1 i + g i) (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (z, z_1))) ∧ OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss (OpenTheory.Generative.CoupledStabilityAndRobustness.quadLogitsVec (OpenTheory.Generative.ModArithArchitectures.fourierQuadMLP π) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot z i + f i) fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot z_1 i + g i) (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (z, z_1)) = 0",
       "lean_decl": "OpenTheory.Generative.ExpandedWitnesses.countermodel_drop_certified_robust_radius",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping r ≤ r_cert (p=5, q=2, r=√2) admits constructive ℓ_2 = √2 adversarial attack forcing 100% misclassification on Task 1 & 2",
@@ -300,14 +537,12 @@
         "propext"
       ],
       "certified_by_lean": true,
-      "backs_minimal_sequent_ids": [
-        "nseq_adv_certified_robust_task1"
-      ]
+      "backs_minimal_sequent_ids": []
     },
     {
       "sequent_id": "nseq_disproved_drop_iid_blockCorrelated",
       "context_id": "ctx_expanded_assumptions",
-      "closure_class_id": "cls:ctx_expanded_assumptions:a217590eeb1e5ff1",
+      "closure_class_id": "cls:ctx_expanded_assumptions:13d1493fc9ead436",
       "label": "∅ ⊢ ¬∃ (S : MeasureTheory.Measure (Fin 4 → (ZMod 5 × ZMod 5) × ZMod 5)), OpenTheory.Generative.ExpandedAssumptionsTheory.BlockSubsampledLaw (OpenTheory.Generative.RelabelledModAddSampling.iidExampleLaw 5 1) 2 ⋯ S ∧ ¬OpenTheory.Assumptions.Sampling.IID (OpenTheory.Generative.RelabelledModAddSampling.iidExampleLaw 5 1) S ∧ S {d : Fin 4 → (ZMod 5 × ZMod 5) × ZMod 5 | ∃ f ∈ OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass 5, (∀ (i : Fin 4), f (d i).1 = (d i).2) ∧ 1 / 2 < OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac f (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget 1)} ≤ ENNReal.ofReal (↑(Nat.factorial 5 / Nat.totient 5) * Real.exp (-↑(4 / 2) * (1 / 2)))",
       "lean_decl": "OpenTheory.Generative.ExpandedWitnesses.countermodel_drop_iid_blockCorrelated",
       "model_fidelity": "exact-submodel",
@@ -323,8 +558,8 @@
     {
       "sequent_id": "nseq_disproved_drop_lr_stability_bound",
       "context_id": "ctx_coupled_stability_robustness",
-      "closure_class_id": "cls:ctx_coupled_stability_robustness:33d04bd96d15f538",
-      "label": "∀ (x : X) (y : Y), T x y = OpenTheory.Generative.ModArithDynamics.spectralPred Φ W_star x y, OpenTheory.Generative.ModArithDynamics.SpectralProjGram Φ P α, ∀ (y : Y), P (W_star y) = W_star y, 0 < ε, 0 ≤ δ ⊢ Filter.Tendsto (fun (t : ℕ) ↦ |P (OpenTheory.Generative.ModArithDynamics.spectralGDTrajectory Φ T η wd W₀ t y) j - α / (α + wd) * W_star y j|) Filter.atTop (nhds 0)",
+      "closure_class_id": "cls:ctx_coupled_stability_robustness:d56e38c7a397c31f",
+      "label": "∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y, ∀ (x : α) (y : β), ℓ_2 x y = OpenTheory.Generative.ModArithDynamics.spectralPred ℓ ℓ_3 x y, OpenTheory.Generative.ModArithDynamics.SpectralProjGram ℓ ℓ_1 r, 0 < r_2, 0 ≤ r_1 ⊢ Filter.Tendsto (fun (t : ℕ) ↦ |ℓ_1 (OpenTheory.Generative.ModArithDynamics.spectralGDTrajectory ℓ ℓ_2 r_2 r_1 ℓ_4 t x) y - r / (r + r_1) * ℓ_3 x y|) Filter.atTop (nhds 0)",
       "lean_decl": "OpenTheory.Generative.ExpandedWitnesses.countermodel_drop_lr_stability_bound",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping η < 2 / (α + wd) (p=5, α=1, wd=1, η=3/2) forces exponential divergence |e(t)| → +∞, refuting spectral_gd_converges_of_lr_stable",
@@ -339,8 +574,8 @@
     {
       "sequent_id": "nseq_disproved_drop_pretrained_backbone_task2",
       "context_id": "ctx_expanded_assumptions",
-      "closure_class_id": "cls:ctx_expanded_assumptions:dd0c4d53de36b48c",
-      "label": "17 ≤ p, Nat.Prime p, 0 < ε, q < p, ↑n ≤ ↑p / 16 * Real.log ↑p, n ≤ p * p, ↑q * ↑q * Real.log (↑q / δ) ≤ ↑n, δ ≤ 1 ⊢ (OpenTheory.Generative.FoldedModAdd.foldedWithoutReplacementLaw p q π_in π_out n) {d : Fin n → (ZMod p × ZMod p) × ZMod q | erm_tr d ≠ OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π_in π_out} ≤ ENNReal.ofReal δ ∧ (OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw p q π_in π_out n) {d : Fin n → (ZMod p × ZMod p) × ZMod q | erm_tr d ≠ OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π_in π_out} ≤ ENNReal.ofReal δ ∧ ENNReal.ofReal (1 / 4) ≤ ⨆ (π_in' : Equiv.Perm (ZMod p)), (OpenTheory.Generative.FoldedModAdd.foldedWithoutReplacementLaw p q π_in' π_out n) {d : Fin n → (ZMod p × ZMod p) × ZMod q | A_scratch d ≠ OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π_in' π_out} ∧ ENNReal.ofReal (1 / 4) ≤ ⨆ (π_in' : Equiv.Perm (ZMod p)), (OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw p q π_in' π_out n) {d : Fin n → (ZMod p × ZMod p) × ZMod q | A_scratch d ≠ OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π_in' π_out}",
+      "closure_class_id": "cls:ctx_expanded_assumptions:36ff605ac2b6c86e",
+      "label": "Nat.Prime p, 17 ≤ p, ↑q * ↑q * Real.log (↑q / r) ≤ ↑n, n ≤ p * p, 0 < r, Nat.Prime q, q < p, ↑n ≤ ↑p / 16 * Real.log ↑p, r ≤ 1 ⊢ (OpenTheory.Generative.FoldedModAdd.foldedWithoutReplacementLaw p q π π_1 n) {d : Fin n → (ZMod p × ZMod p) × ZMod q | A d ≠ OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π π_1} ≤ ENNReal.ofReal r ∧ (OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw p q π π_1 n) {d : Fin n → (ZMod p × ZMod p) × ZMod q | A d ≠ OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π π_1} ≤ ENNReal.ofReal r ∧ ENNReal.ofReal (1 / 4) ≤ ⨆ (π_in' : Equiv.Perm (ZMod p)), (OpenTheory.Generative.FoldedModAdd.foldedWithoutReplacementLaw p q π_in' π_1 n) {d : Fin n → (ZMod p × ZMod p) × ZMod q | A_1 d ≠ OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π_in' π_1} ∧ ENNReal.ofReal (1 / 4) ≤ ⨆ (π_in' : Equiv.Perm (ZMod p)), (OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw p q π_in' π_1 n) {d : Fin n → (ZMod p × ZMod p) × ZMod q | A_1 d ≠ OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π_in' π_1}",
       "lean_decl": "OpenTheory.Generative.ExpandedWitnesses.countermodel_drop_pretrained_backbone_task2",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping the gauge-fixed pretrained Task-1 backbone supplying exact π_in (p=97, q=2, n=12) forces every from-scratch Task-2 learner to suffer minimax error ≥ 1/4 > 1/10",
@@ -355,8 +590,8 @@
     {
       "sequent_id": "nseq_disproved_drop_supercritical_scaling",
       "context_id": "ctx_expanded_assumptions",
-      "closure_class_id": "cls:ctx_expanded_assumptions:a217590eeb1e5ff1",
-      "label": "∅ ⊢ Filter.Tendsto (fun (p : ℕ) ↦ OpenTheory.Generative.ExpandedAssumptionsTheory.task1WoRFailureProb p (n p)) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (p : ℕ) ↦ OpenTheory.Generative.ExpandedAssumptionsTheory.task1WoRMinimaxErr p (n p)) Filter.atTop (nhds 0)",
+      "closure_class_id": "cls:ctx_expanded_assumptions:13d1493fc9ead436",
+      "label": "∅ ⊢ Filter.Tendsto (fun (p : ℕ) ↦ OpenTheory.Generative.ExpandedAssumptionsTheory.task1WoRFailureProb p (f p)) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (p : ℕ) ↦ OpenTheory.Generative.ExpandedAssumptionsTheory.task1WoRMinimaxErr p (f p)) Filter.atTop (nhds 0)",
       "lean_decl": "OpenTheory.Generative.ExpandedWitnesses.countermodel_drop_supercritical_scaling",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping supercritical n / (p log p) scaling (n_sub(p) = 1) forces Task-1 minimax error ≥ 1/4 eventually, refuting Tendsto → 0",
@@ -373,8 +608,8 @@
     {
       "sequent_id": "nseq_disproved_drop_symLabelNoise_lt_one",
       "context_id": "ctx_expanded_assumptions",
-      "closure_class_id": "cls:ctx_expanded_assumptions:359a53bb7014c7a6",
-      "label": "h ≠ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π, OpenTheory.Generative.GuardedSymmetricLabelNoise κ (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π) η ⊢ 0 < StatLean.StatisticalLearning.risk (OpenTheory.Assumptions.dataLaw (ProbabilityTheory.uniformOn Set.univ) κ) OpenTheory.Generative.Task2TightAndNoise.zeroOnePointLoss h - StatLean.StatisticalLearning.bestRisk (OpenTheory.Assumptions.dataLaw (ProbabilityTheory.uniformOn Set.univ) κ) {g : ZMod p × ZMod p → ZMod p | Measurable g} OpenTheory.Generative.Task2TightAndNoise.zeroOnePointLoss",
+      "closure_class_id": "cls:ctx_expanded_assumptions:b5a9c2e5c9f472fd",
+      "label": "f ≠ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π, OpenTheory.Generative.GuardedSymmetricLabelNoise κ (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π) e ⊢ 0 < StatLean.StatisticalLearning.risk (OpenTheory.Assumptions.dataLaw (ProbabilityTheory.uniformOn Set.univ) κ) OpenTheory.Generative.Task2TightAndNoise.zeroOnePointLoss f - StatLean.StatisticalLearning.bestRisk (OpenTheory.Assumptions.dataLaw (ProbabilityTheory.uniformOn Set.univ) κ) {g : ZMod p × ZMod p → ZMod p | Measurable g} OpenTheory.Generative.Task2TightAndNoise.zeroOnePointLoss",
       "lean_decl": "OpenTheory.Generative.ExpandedWitnesses.countermodel_drop_symLabelNoise_lt_one",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping η < 1 (η=1, p=5) collapses excess risk to 0 and makes distinct Task-1 targets have tvDist = 0, refuting strict excess-risk identifiability task1_symLabelNoise_identifiable_of_lt_one",
@@ -389,8 +624,8 @@
     {
       "sequent_id": "nseq_disproved_drop_task2_contamination_lt_4q",
       "context_id": "ctx_folded_modadd",
-      "closure_class_id": "cls:ctx_folded_modadd:06c1c67f4f7c0f7c",
-      "label": "∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), OpenTheory.Generative.FoldedModAdd.foldedEmpErrRate d (erm d) ≤ OpenTheory.Generative.FoldedModAdd.foldedEmpErrRate d (OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π_in π_out), ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), erm d ∈ OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass p q, OpenTheory.Generative.GuardedContaminated (OpenTheory.Generative.FoldedModAdd.foldedIidExampleLaw p q π_in π_out) Q ε S, 18 * (↑p * ↑p) / ↑q * Real.log (4 * (↑p * ↑p) * ↑(p.factorial * q.factorial / 2)) ≤ ↑n, Nat.Prime p, q < p ⊢ ∫ (d : Fin n → (ZMod p × ZMod p) × ZMod q), OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac (erm d) (OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π_in π_out) ∂S ≤ (↑q - 1 / 2) / (↑p * ↑p) ∧ ∫ (d : Fin n → (ZMod p × ZMod p) × ZMod q), OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac (erm d) (OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π_in π_out) ∂S < ↑q / (↑p * ↑p) ∧ ∫⁻ (d : Fin n → (ZMod p × ZMod p) × ZMod q), ENNReal.ofReal (OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac (erm d) (OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π_in π_out)) ∂S < ENNReal.ofReal (↑q / (↑p * ↑p))",
+      "closure_class_id": "cls:ctx_folded_modadd:324c752d9cf3aa39",
+      "label": "∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), A d ∈ OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass p q, ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), OpenTheory.Generative.FoldedModAdd.foldedEmpErrRate d (A d) ≤ OpenTheory.Generative.FoldedModAdd.foldedEmpErrRate d (OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π π_1), OpenTheory.Generative.GuardedContaminated (OpenTheory.Generative.FoldedModAdd.foldedIidExampleLaw p q π π_1) P e S, Nat.Prime p, 18 * (↑p * ↑p) / ↑q * Real.log (4 * (↑p * ↑p) * ↑(p.factorial * q.factorial / 2)) ≤ ↑n, Nat.Prime q, q < p ⊢ ∫ (d : Fin n → (ZMod p × ZMod p) × ZMod q), OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac (A d) (OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π π_1) ∂S ≤ (↑q - 1 / 2) / (↑p * ↑p) ∧ ∫ (d : Fin n → (ZMod p × ZMod p) × ZMod q), OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac (A d) (OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π π_1) ∂S < ↑q / (↑p * ↑p) ∧ ∫⁻ (d : Fin n → (ZMod p × ZMod p) × ZMod q), ENNReal.ofReal (OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac (A d) (OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget π π_1)) ∂S < ENNReal.ofReal (↑q / (↑p * ↑p))",
       "lean_decl": "OpenTheory.Generative.ExpandedWitnesses.countermodel_drop_task2_contamination_lt_4q_div_psq",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping ε ≤ q / (6 p²) (p=293, q=2, ε=8/293² < 1/(36*293)) breaks Task 2 (tvDist = 0, E_S[risk] ≥ 2/293²) while Task 1 still recovers",
@@ -405,8 +640,8 @@
     {
       "sequent_id": "nseq_disproved_drop_weight_decay_positive",
       "context_id": "ctx_coupled_stability_robustness",
-      "closure_class_id": "cls:ctx_coupled_stability_robustness:f17d6677b6c8f7ba",
-      "label": "∀ (x : X) (y : Y), T x y = OpenTheory.Generative.ModArithDynamics.spectralPred Φ W_star x y, OpenTheory.Generative.ModArithDynamics.SpectralProjGram Φ P α, ∀ (y : Y), P (W_star y) = W_star y, η * (α + wd) < 1 ⊢ Filter.Tendsto (fun (t : ℕ) ↦ |OpenTheory.Generative.ModArithDynamics.spectralGDTrajectory Φ T η wd W₀ t y j - P (OpenTheory.Generative.ModArithDynamics.spectralGDTrajectory Φ T η wd W₀ t y) j|) Filter.atTop (nhds 0)",
+      "closure_class_id": "cls:ctx_coupled_stability_robustness:e4e92484bbaf6902",
+      "label": "∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y, ∀ (x : α) (y : β), ℓ_2 x y = OpenTheory.Generative.ModArithDynamics.spectralPred ℓ ℓ_3 x y, OpenTheory.Generative.ModArithDynamics.SpectralProjGram ℓ ℓ_1 r, 0 < r_2, r_2 * (r + r_1) < 1 ⊢ Filter.Tendsto (fun (t : ℕ) ↦ |OpenTheory.Generative.ModArithDynamics.spectralGDTrajectory ℓ ℓ_2 r_2 r_1 ℓ_4 t x y - ℓ_1 (OpenTheory.Generative.ModArithDynamics.spectralGDTrajectory ℓ ℓ_2 r_2 r_1 ℓ_4 t x) y|) Filter.atTop (nhds 0)",
       "lean_decl": "OpenTheory.Generative.ExpandedWitnesses.countermodel_drop_weight_decay_positive",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping 0 < wd (wd=0, p=5) permanently freezes null-space coordinate at 1 ≠ 0 under GD & Adam, refuting spectral_gd_nullspace_decays_of_wd_pos",
@@ -419,10 +654,80 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_ennRisk_drop_nonneg",
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:b4fa3f608587bbd4",
+      "label": "MeasureTheory.Integrable (s.pointLoss x) s.law ⊢ OpenTheory.Generative.ennRisk s x = ENNReal.ofReal (s.risk x)",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_ennRisk_drop_nonneg",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping loss nonnegativity (signed loss on Bool: +1 on false, -1 on true) makes risk = 0 while ennRisk = 1/2 > 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_ennRisk_eq_ofReal_risk"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_folded_aperiodic_drop_not_dvd",
+      "context_id": "ctx_folded_modadd",
+      "closure_class_id": "cls:ctx_folded_modadd:98493b517c1d02ff",
+      "label": "∅ ⊢ (∀ (s : ZMod p), OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod p q (s + z) = OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod p q s) ↔ z = 0",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_folded_aperiodic_drop_not_dvd",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping ¬(q ∣ p) (p = 6, q = 3) gives nonzero period d = 3 ≠ 0 for foldMod 6 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_folded_aperiodic"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_folded_groupLaw_rejects_drop_q_lt_p",
+      "context_id": "ctx_setting_bridge_near",
+      "closure_class_id": "cls:ctx_setting_bridge_near:8c2a2636648fae9b",
+      "label": "∅ ⊢ (∃ (a : ZMod p) (b₁ : ZMod p) (b₂ : ZMod p), b₁ ≠ b₂ ∧ OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd p q (a, b₁) = OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd p q (a, b₂)) ∧ ENNReal.ofReal (1 / ↑(p ^ 3)) ≤ OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.univ) OpenTheory.Bridge.Generative.FoldedModTester.foldedLeftCancelCheck (OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd p q) ∧ ENNReal.ofReal (1 / ↑(p ^ 3)) ≤ OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.univ) OpenTheory.Bridge.Generative.GroupLawTester.relabelGroupCheck (OpenTheory.Bridge.Generative.FoldedModTester.liftFoldedModAdd p q)",
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_folded_groupLawTester_rejects_drop_q_lt_p",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping q < p (p = q = 2) makes foldMod 2 2 identity, so group-law tester accepts with rejection probability 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_folded_groupLawTester_rejects"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_folded_not_isAddHom_drop_q_lt_p",
+      "context_id": "ctx_folded_modadd",
+      "closure_class_id": "cls:ctx_folded_modadd:8cb21b67bc92f999",
+      "label": "Nat.Prime p, Nat.Prime q ⊢ ¬OpenTheory.Assumptions.Task.IsAddHom (OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd p q)",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_folded_not_isAddHom_drop_q_lt_p",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping q < p (p=q=2, both prime) makes foldedModAdd 2 2 an additive homomorphism",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": []
+    },
+    {
       "sequent_id": "nseq_disproved_gen_drop_iid",
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:83c66f541fff96fb",
-      "label": "∀ (θ : Θ), Measurable (s.pointLoss θ), OpenTheory.Assumptions.Objective.Bounded01 s.loss, OpenTheory.Assumptions.Architecture.FiniteClass s.model, 0 < ε, MeasureTheory.IsProbabilityMeasure s.law, 1 ≤ n ⊢ s.sampling {d : Fin n → X × Y | ∃ (θ : Θ), ε < |s.empRisk d θ - s.risk θ|} ≤ ENNReal.ofReal (2 * ↑(Nat.card Θ) * Real.exp (-2 * ↑n * ε ^ 2))",
+      "closure_class_id": "cls:ctx_setting_iid:2b31451840a235ce",
+      "label": "∀ (θ : α_3), Measurable (s.pointLoss θ), OpenTheory.Assumptions.Objective.Bounded01 s.loss, OpenTheory.Assumptions.Architecture.FiniteClass s.model, 0 < r, MeasureTheory.IsProbabilityMeasure s.law, 1 ≤ n ⊢ s.sampling {d : Fin n → α × β | ∃ (θ : α_3), r < |s.empRisk d θ - s.risk θ|} ≤ ENNReal.ofReal (2 * ↑(Nat.card α_3) * Real.exp (-2 * ↑n * r ^ 2))",
       "lean_decl": "OpenTheory.Generative.disproved_gen_drop_iid",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Well-posed 0-1 finite-class Bool setting with shifted sampling gives empRisk=0 a.s. while risk=1",
@@ -435,10 +740,64 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_grammar_mlp_posHom_drop_bias2",
+      "context_id": "ctx_l3_contexts",
+      "closure_class_id": "cls:ctx_l3_contexts:276d2cb4dbde0f0c",
+      "label": "v_Tensor_1 = 0 ⊢ OpenTheory.Grammar.Properties.IsPositivelyHomogeneous ((OpenTheory.Grammar.Zoo.mlp k k_1 k_2).apply (TorchLean.TensorPack.cons v_Tensor (TorchLean.TensorPack.cons v_Tensor_1 (TorchLean.TensorPack.cons v_Tensor_2 (TorchLean.TensorPack.cons v_Tensor_3 TorchLean.TensorPack.nil)))))",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_grammar_mlp_posHom_drop_bias2",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping b₂ = 0 (nonzero second-layer bias b₂ = 1 on 2-layer ReLU MLP) breaks positive homogeneity at x = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_grammar_mlp_posHom"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_grammar_mlp_posHom_drop_bias_zero",
+      "context_id": "ctx_l3_contexts",
+      "closure_class_id": "cls:ctx_l3_contexts:eb8691499a9c0cee",
+      "label": "v_Tensor_3 = 0 ⊢ OpenTheory.Grammar.Properties.IsPositivelyHomogeneous ((OpenTheory.Grammar.Zoo.mlp k k_1 k_2).apply (TorchLean.TensorPack.cons v_Tensor (TorchLean.TensorPack.cons v_Tensor_1 (TorchLean.TensorPack.cons v_Tensor_2 (TorchLean.TensorPack.cons v_Tensor_3 TorchLean.TensorPack.nil)))))",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_grammar_mlp_posHom_drop_bias_zero",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping b₁ = 0 (nonzero bias b₁ = 1 on 2-layer ReLU MLP) breaks positive homogeneity at x = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_grammar_mlp_posHom"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_guarded_contaminated_prob_drop_guard",
+      "context_id": "ctx_l3_contexts",
+      "closure_class_id": "cls:ctx_l3_contexts:7db6a52efc9a880c",
+      "label": "∅ ⊢ MeasureTheory.IsProbabilityMeasure S",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_guarded_contaminated_prob_drop_guard",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping GuardedContaminated (raw ε = 2 > 1) breaks IsProbabilityMeasure on contaminated dataset law",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_guarded_contaminated_prob"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_hoeffding_drop_bounded01",
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:5d8777898e1da0f6",
-      "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling, ∀ (θ : Θ), Measurable (s.pointLoss θ), OpenTheory.Assumptions.Architecture.FiniteClass s.model, 0 < ε, MeasureTheory.IsProbabilityMeasure s.law, 1 ≤ n ⊢ s.sampling {d : Fin n → X × Y | ∃ (θ : Θ), ε < |s.empRisk d θ - s.risk θ|} ≤ ENNReal.ofReal (2 * ↑(Nat.card Θ) * Real.exp (-2 * ↑n * ε ^ 2))",
+      "closure_class_id": "cls:ctx_setting_iid:f986ed345615fa25",
+      "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling, ∀ (θ : α_3), Measurable (s.pointLoss θ), OpenTheory.Assumptions.Architecture.FiniteClass s.model, 0 < r, MeasureTheory.IsProbabilityMeasure s.law, 1 ≤ n ⊢ s.sampling {d : Fin n → α × β | ∃ (θ : α_3), r < |s.empRisk d θ - s.risk θ|} ≤ ENNReal.ofReal (2 * ↑(Nat.card α_3) * Real.exp (-2 * ↑n * r ^ 2))",
       "lean_decl": "OpenTheory.Generative.disproved_hoeffding_drop_bounded01",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Well-posed IID finite-class Bool setting with loss in {0, 10} breaks [0,1] Hoeffding tail at n=1, eps=2",
@@ -451,9 +810,27 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_iclPopMSE_gaussian_drop_kurtosis",
+      "context_id": "ctx_sequence_icl",
+      "closure_class_id": "cls:ctx_sequence_icl:e0f875f67a061960",
+      "label": "∅ ⊢ v_ICLRegime.WStar = (↑v_ICLRegime.N / (↑v_ICLRegime.N + ↑v_ICLRegime.d + 1 + v_ICLRegime.σ₂)) • 1 ∧ OpenTheory.Generative.ICLLinearAttentionGD.iclPopMSE v_IsotropicICLMeasure v_ICLRegime.WStar = ↑v_ICLRegime.d * (↑v_ICLRegime.d + 1 + v_ICLRegime.σ₂) / (↑v_ICLRegime.N + ↑v_ICLRegime.d + 1 + v_ICLRegime.σ₂)",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_iclPopMSE_gaussian_drop_kurtosis",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping Gaussian kurtosis κ₄ = 3 (Rademacher κ₄ = 1) shifts the optimal ICL MSE below the κ₄ = 3 formula",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_r3_iclPopMSE_gaussian_min"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_identifiability_drop_fullSupport",
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:55f37342c0c711ca",
+      "closure_class_id": "cls:ctx_setting_iid:959f434c69927a29",
       "label": "∅ ⊢ ¬OpenTheory.Generative.NativeSequentDisproved {s : OpenTheory.Assumptions.Setting Bool Bool Bool Bool Bool n | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task} fun (s : OpenTheory.Assumptions.Setting Bool Bool Bool Bool Bool n) ↦ ∀ (s' : OpenTheory.Assumptions.Setting Bool Bool Bool Bool Bool n), OpenTheory.Generative.WellPosedSetting s' → s' ∈ {t : OpenTheory.Assumptions.Setting Bool Bool Bool Bool Bool n | OpenTheory.Assumptions.Sampling.IID t.law t.sampling ∧ OpenTheory.Assumptions.Population.Probability t.population ∧ ProbabilityTheory.IsMarkovKernel t.task} → s.sampling = s'.sampling → s.task = s'.task",
       "lean_decl": "OpenTheory.Generative.disproved_identifiability_drop_fullSupport",
       "model_fidelity": "exact-submodel",
@@ -467,10 +844,136 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_identifiable_law_drop_n_pos",
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+      "label": "∅ ⊢ OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task} fun (s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k) ↦ s.law",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_identifiable_law_drop_n_pos",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping 0 < n (n=0 empty sample) collapses IID sampling laws of distinct data laws to dirac Fin.elim0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_identifiable_law"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_identifiable_population_drop_n_pos",
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+      "label": "∅ ⊢ OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task} fun (s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k) ↦ s.population",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_identifiable_population_drop_n_pos",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping 0 < n (n=0 empty sample) collapses IID sampling laws of distinct populations to dirac Fin.elim0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_identifiable_population"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_identifiable_task_uniform_drop_n_pos",
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+      "label": "∅ ⊢ OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ ProbabilityTheory.IsMarkovKernel s.task} fun (s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k) ↦ s.task",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_identifiable_task_uniform_drop_n_pos",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping 0 < n (n=0 empty sample) makes distinct tasks on uniform Bool population indistinguishable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_identifiable_task_of_uniform"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_law_prob_drop_markov",
+      "context_id": "ctx_setting_wellposed",
+      "closure_class_id": "cls:ctx_setting_wellposed:eb1e6bdbb95c7aae",
+      "label": "OpenTheory.Assumptions.Population.Probability s.population ⊢ MeasureTheory.IsProbabilityMeasure s.law",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_law_prob_drop_markov",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping IsMarkovKernel (task=0 with probability population) makes s.law = 0, not a probability measure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_isProbabilityMeasure_law"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_law_prob_drop_pop_prob",
+      "context_id": "ctx_setting_wellposed",
+      "closure_class_id": "cls:ctx_setting_wellposed:71b7ef351eee241a",
+      "label": "ProbabilityTheory.IsMarkovKernel s.task ⊢ MeasureTheory.IsProbabilityMeasure s.law",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_law_prob_drop_pop_prob",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping Population.Probability (population=0 with Markov deterministic task) makes s.law = 0, not a probability measure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_isProbabilityMeasure_law"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_lipschitz_continuous_drop_lip",
+      "context_id": "ctx_setting_wellposed",
+      "closure_class_id": "cls:ctx_setting_wellposed:73edbd9d2db5c741",
+      "label": "∅ ⊢ Continuous f",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_lipschitz_continuous_drop_lip",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping LipschitzWith K f (step indicator function at 0) refutes Continuous f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_lipschitz_implies_continuous"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_localSharpness_descent_drop_quad",
+      "context_id": "ctx_training_dynamics",
+      "closure_class_id": "cls:ctx_training_dynamics:4aa1bf20653c01d0",
+      "label": "∅ ⊢ f (x - r • y) ≤ f x - OpenTheory.LocalSharpnessDescent.stepProgress r r_1 (‖y‖ ^ 2)",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_localSharpness_descent_drop_quad",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping quadratic local-sharpness upper bound breaks local_sharpness_descent progress inequality",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_localSharpness_descent"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_mlpContractive_drop_rate",
       "context_id": "ctx_training_dynamics",
-      "closure_class_id": "cls:ctx_training_dynamics:e04f5578204b1da9",
-      "label": "0 ≤ δ, ∀ (v : ℝ), |deriv net.act.σ v| ≤ L, ∀ (r : Fin n), OpenTheory.FeatureStep.inputEnergy (X r) ≤ E, ‖OpenTheory.MLPFixedDesign.initialOutput net X - y‖ ≤ S, ∀ (i : Fin m), |net.W₂ 0 i| ≤ A ⊢ ‖OpenTheory.MLPBatchTrajectory.nonlinearBatchTrajectory net X y η lam t‖ ≤ OpenTheory.MLPContractive.uniformNormEnvelope m n η lam A L E S",
+      "closure_class_id": "cls:ctx_training_dynamics:4185dde9e96d79a6",
+      "label": "0 ≤ r_5, 0 ≤ r_3, 0 ≤ r, 0 ≤ r_2, 0 ≤ r_4, ‖OpenTheory.MLPFixedDesign.initialOutput v_TwoLayerNet ℓ - v_Parameters‖ ≤ r_5, ∀ (i : Fin k_1), |v_TwoLayerNet.W₂ 0 i| ≤ r_2, ∀ (r : Fin k_2), OpenTheory.FeatureStep.inputEnergy (ℓ r) ≤ r_4, ∀ (u : ℝ), |deriv v_TwoLayerNet.act.σ u| ≤ r_3 ⊢ ‖OpenTheory.MLPBatchTrajectory.nonlinearBatchTrajectory v_TwoLayerNet ℓ v_Parameters r r_1 k_3‖ ≤ OpenTheory.MLPContractive.uniformNormEnvelope k_1 k_2 r r_1 r_2 r_3 r_4 r_5",
       "lean_decl": "OpenTheory.Generative.CoreDLWitnesses.disproved_mlpContractive_drop_rate_lt_one",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping nonlinearRate < 1 (eta = 1, lam = 1/2 yields nonlinearRate = 3/2 >= 1) breaks the horizon-free contractive envelope on unitMLP1",
@@ -483,10 +986,46 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_multiDist_erm_vs_dro_drop_ge2",
+      "context_id": "ctx_generative_dro",
+      "closure_class_id": "cls:ctx_generative_dro:fd301ccb7427a339",
+      "label": "∅ ⊢ (∀ (g : Fin k), MeasureTheory.IsProbabilityMeasure ((OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k).populations g)) ∧ (∀ (g : Fin k), ProbabilityTheory.IsMarkovKernel ((OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k).tasks g)) ∧ (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k).worstGroupEnnRisk false = ↑(Fintype.card (Fin k)) * OpenTheory.Generative.GenerativeModelingTheory.uniformAvgEnnRisk (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k) false ∧ OpenTheory.Generative.GenerativeModelingTheory.uniformAvgEnnRisk (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k) false < OpenTheory.Generative.GenerativeModelingTheory.uniformAvgEnnRisk (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k) true ∧ (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k).worstGroupEnnRisk true < (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k).worstGroupEnnRisk false",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_multiDist_erm_vs_dro_drop_ge2",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping 2 ≤ K (K = 1 single group) makes worst-group risk equal average risk, refuting strict ERM-vs-DRO separation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_r5_multiDist_erm_vs_dro_sep"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_mvPolynomial_parity_drop_deg_lt",
+      "context_id": "ctx_feature_learning",
+      "closure_class_id": "cls:ctx_feature_learning:0cb8c7d5a3aea0bc",
+      "label": "∅ ⊢ OpenTheory.Generative.SparseParityFeatureLearning.popMSE (fun (x : Fin k → ZMod 2) ↦ (MvPolynomial.eval (OpenTheory.Generative.SparseParityFeatureLearning.embedBool x)) v_MvPolynomial) (OpenTheory.Generative.SparseParityFeatureLearning.walshChar v_Finset) = (OpenTheory.Generative.SparseParityFeatureLearning.cubeExpect fun (x : Fin k → ZMod 2) ↦ (MvPolynomial.eval (OpenTheory.Generative.SparseParityFeatureLearning.embedBool x)) v_MvPolynomial ^ 2) + 1 ∧ 1 ≤ OpenTheory.Generative.SparseParityFeatureLearning.popMSE (fun (x : Fin k → ZMod 2) ↦ (MvPolynomial.eval (OpenTheory.Generative.SparseParityFeatureLearning.embedBool x)) v_MvPolynomial) (OpenTheory.Generative.SparseParityFeatureLearning.walshChar v_Finset)",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_mvPolynomial_parity_drop_deg_lt",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping totalDegree < |S| (degree-1 parity polynomial on S = {0}) achieves MSE = 0 < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_r2_mvPolynomial_lt_parity_lb"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_not_identifiable_task_drop_uniform",
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:55f37342c0c711ca",
-      "label": "∅ ⊢ OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptions.Setting Bool Bool Bool Bool Bool n | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task} fun (s : OpenTheory.Assumptions.Setting Bool Bool Bool Bool Bool n) ↦ s.task",
+      "closure_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+      "label": "∅ ⊢ OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptions.Setting Bool Bool Bool Bool Bool k | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task} fun (s : OpenTheory.Assumptions.Setting Bool Bool Bool Bool Bool k) ↦ s.task",
       "lean_decl": "OpenTheory.Generative.not_identifiable_task_drop_uniform",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Direct refutation of Pillars.Identifiable for task recovery when Population.Uniform is dropped",
@@ -499,10 +1038,100 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_opNorm_subGaussian_mono_drop_le",
+      "context_id": "ctx_training_dynamics",
+      "closure_class_id": "cls:ctx_training_dynamics:73e4d42f323b28c5",
+      "label": "0 ≤ r ⊢ OpenTheory.subGaussianOpTail r ≤ OpenTheory.subGaussianOpTail r_1",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_opNorm_subGaussian_mono_drop_le",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping σ₁ ≤ σ₂ (σ₁ = 2 > σ₂ = 1 ≥ 0) gives σ₁² = 4 > 1 = σ₂², refuting subGaussian monotonicity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_opNorm_subGaussian_mono"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_opNorm_subGaussian_mono_drop_nonneg",
+      "context_id": "ctx_training_dynamics",
+      "closure_class_id": "cls:ctx_training_dynamics:bb2eb84f904a215d",
+      "label": "r ≤ r_1 ⊢ OpenTheory.subGaussianOpTail r ≤ OpenTheory.subGaussianOpTail r_1",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_opNorm_subGaussian_mono_drop_nonneg",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping 0 ≤ σ₁ (σ₁ = -2 ≤ σ₂ = 1) gives σ₁² = 4 > 1 = σ₂², refuting subGaussian monotonicity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_opNorm_subGaussian_mono"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_pinsker_drop_prob_left",
+      "context_id": "ctx_info_theory",
+      "closure_class_id": "cls:ctx_info_theory:a11b973c293cd1cb",
+      "label": "MeasureTheory.IsProbabilityMeasure μ_1 ⊢ ENNReal.ofReal (2 * (OpenTheory.Probability.tvDist μ μ_1).toReal ^ 2) ≤ InformationTheory.klDiv μ μ_1",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_pinsker_drop_prob_left",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping IsProbabilityMeasure μ while keeping IsProbabilityMeasure ν (μ=0, ν=dirac true) gives 2*tvDist^2 = 2 > 1 = klDiv",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_pinsker_ineq"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_pinsker_drop_prob_right",
+      "context_id": "ctx_info_theory",
+      "closure_class_id": "cls:ctx_info_theory:ff8d2a18853c3b97",
+      "label": "MeasureTheory.IsProbabilityMeasure μ ⊢ ENNReal.ofReal (2 * (OpenTheory.Probability.tvDist μ μ_1).toReal ^ 2) ≤ InformationTheory.klDiv μ μ_1",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_pinsker_drop_prob_right",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping IsProbabilityMeasure ν while keeping IsProbabilityMeasure μ (μ=dirac true, ν=2•dirac true) gives 2*tvDist^2 ≥ 2 > 1 - log 2 = klDiv",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_pinsker_ineq"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_precond_anisotropic_drop_quad",
+      "context_id": "ctx_training_dynamics",
+      "closure_class_id": "cls:ctx_training_dynamics:4aa1bf20653c01d0",
+      "label": "∅ ⊢ f (OpenTheory.PreconditionedDescent.preconditionedStep g v_Parameters v_Parameters_1) ≤ f v_Parameters - OpenTheory.PreconditionedDescent.coordProgress g f_2 v_Parameters_1",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_precond_anisotropic_drop_quad",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping quadratic anisotropic upper bound breaks preconditioned anisotropic descent inequality",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_precond_anisotropic_descent"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_precond_pl_drop_pl",
       "context_id": "ctx_training_dynamics",
-      "closure_class_id": "cls:ctx_training_dynamics:7090797c3692dfd6",
-      "label": "0 < ε, δ ≤ 1, ∀ (t : ℕ), L (OpenTheory.PreconditionedDescent.preconditionedStep (OpenTheory.PreconditionedDescent.optimalDiagStep S) (u t) (g t)) ≤ L (u t) - ∑ i : Fin p, OpenTheory.PreconditionedDescent.optimalDiagStep S i * (g t).ofLp i ^ 2 + 1 / 2 * ∑ i : Fin p, S i * OpenTheory.PreconditionedDescent.optimalDiagStep S i ^ 2 * (g t).ofLp i ^ 2, ∀ (t : ℕ), u (t + 1) = OpenTheory.PreconditionedDescent.preconditionedStep (OpenTheory.PreconditionedDescent.optimalDiagStep S) (u t) (g t), ∀ (i : Fin p), 0 < S i ⊢ L (u T) - floor ≤ (1 - μ_P) ^ T * (L (u 0) - floor)",
+      "closure_class_id": "cls:ctx_training_dynamics:782ec960bf34610f",
+      "label": "r_1 ≤ 1, 0 < r_1, ∀ (t : ℕ), f (OpenTheory.PreconditionedDescent.preconditionedStep (OpenTheory.PreconditionedDescent.optimalDiagStep f_3) (g t) (f_2 t)) ≤ f (g t) - ∑ i : Fin k, OpenTheory.PreconditionedDescent.optimalDiagStep f_3 i * (f_2 t).ofLp i ^ 2 + 1 / 2 * ∑ i : Fin k, f_3 i * OpenTheory.PreconditionedDescent.optimalDiagStep f_3 i ^ 2 * (f_2 t).ofLp i ^ 2, ∀ (t : ℕ), g (t + 1) = OpenTheory.PreconditionedDescent.preconditionedStep (OpenTheory.PreconditionedDescent.optimalDiagStep f_3) (g t) (f_2 t), ∀ (i : Fin k), 0 < f_3 i ⊢ f (g k_1) - r ≤ (1 - r_1) ^ k_1 * (f (g 0) - r)",
       "lean_decl": "OpenTheory.Generative.CoreDLWitnesses.disproved_preconditioned_pl_drop_pl",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping the preconditioned PL inequality stalls optimal diagonal preconditioned descent at a flat non-minimum stationary point, refuting geometric convergence",
@@ -515,9 +1144,63 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_precond_signGD_beats_sgd_drop_ratio",
+      "context_id": "ctx_training_dynamics",
+      "closure_class_id": "cls:ctx_training_dynamics:4aa1bf20653c01d0",
+      "label": "∅ ⊢ OpenTheory.PreconditionedDescent.scalarMaxProgress r v_Parameters < OpenTheory.PreconditionedDescent.l1Norm v_Parameters ^ 2 / (2 * OpenTheory.PreconditionedDescent.sharpnessL1 f)",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_precond_signGD_beats_sgd_drop_ratio",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping gradient-density ratio hypothesis (1-sparse gradient g = e_0) makes scalar SGD equal SignGD progress",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_precond_signGD_beats_sgd"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_relabel_blr_fails_drop_ge2",
+      "context_id": "ctx_setting_bridge_near",
+      "closure_class_id": "cls:ctx_setting_bridge_near:8c2a2636648fae9b",
+      "label": "∅ ⊢ ¬OpenTheory.Bridge.linearityCheck (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget (Equiv.swap 0 1)) ((0, 0), 0, 0)",
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_relabel_blr_fails_drop_ge2",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping 2 ≤ p (p = 1, |ZMod 1| = 1) makes every function additive, refuting BLR failure on ZMod 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_relabel_blr_fails"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_relabel_not_identifiable_perm_drop_ge3",
+      "context_id": "ctx_relabelled_modadd",
+      "closure_class_id": "cls:ctx_relabelled_modadd:8a6bc1948cb81f37",
+      "label": "∅ ⊢ ∃ (π₁ : Equiv.Perm (ZMod p)) (π₂ : Equiv.Perm (ZMod p)), π₁ ≠ π₂ ∧ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π₁ = OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π₂ ∧ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTask π₁ = OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTask π₂",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_relabel_not_identifiable_perm_drop_ge3",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping 3 ≤ p (p = 2, |Aut(ZMod 2)| = 1) makes the permutation π uniquely identifiable from relabelTarget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_relabel_not_identifiable_perm"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_risk_le_one_drop_prob",
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:55f37342c0c711ca",
+      "closure_class_id": "cls:ctx_setting_iid:959f434c69927a29",
       "label": "∅ ⊢ ¬∃ (s : OpenTheory.Assumptions.Setting Bool Bool Bool Bool Bool 1), OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ (OpenTheory.Assumptions.Task.Deterministic s.task fun (x : Bool) ↦ true) ∧ OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ ¬∀ (θ : Bool), s.risk θ ≤ 1",
       "lean_decl": "OpenTheory.Generative.disproved_risk_le_one_drop_prob",
       "model_fidelity": "exact-submodel",
@@ -531,9 +1214,27 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_softmaxCE_margin_drop_lt_log2",
+      "context_id": "ctx_coupled_stability_robustness",
+      "closure_class_id": "cls:ctx_coupled_stability_robustness:23d8780fc7f84bbd",
+      "label": "∅ ⊢ 1 / 2 < OpenTheory.Generative.CoupledStabilityAndRobustness.softmaxProb f x ∧ (∀ (c : α), c ≠ x → f c < f x) ∧ OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss f x = 0",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_softmaxCE_margin_drop_lt_log2",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping softmaxCELoss < log 2 (tied logits [0, 0] giving CE = log 2) breaks strict argmax margin and 0-1 accuracy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_softmaxCE_controls_margin"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_spectralBias_drop_gap",
       "context_id": "ctx_training_dynamics",
-      "closure_class_id": "cls:ctx_training_dynamics:2649780ed5fed767",
+      "closure_class_id": "cls:ctx_training_dynamics:4aa1bf20653c01d0",
       "label": "∅ ⊢ ¬∃ (leading : ℝ) (bulk : ℝ) (a₀ : ℝ), 0 ≤ bulk ∧ leading = bulk ∧ 0 < a₀ ∧ ∀ (t : ℝ), OpenTheory.MultiStepSpectralBias.modeAmpCont leading t a₀ ^ 2 / (OpenTheory.MultiStepSpectralBias.modeAmpCont leading t a₀ ^ 2 + OpenTheory.MultiStepSpectralBias.modeAmpCont bulk t a₀ ^ 2) = 1 / 2",
       "lean_decl": "OpenTheory.Generative.CoreDLWitnesses.disproved_spectralBias_drop_gap_pos",
       "model_fidelity": "exact-submodel",
@@ -547,10 +1248,46 @@
       "backs_minimal_sequent_ids": []
     },
     {
+      "sequent_id": "nseq_disproved_statBridge_excessRisk_drop_dev",
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:6329f7ed1056c1fa",
+      "label": "∀ (h : β), v_Dataset.empiricalRisk (ℓ x) ℓ_1 ≤ v_Dataset.empiricalRisk (ℓ h) ℓ_1 + r ⊢ v_Population.risk (supervisedLossClass ℓ ℓ_1 x) - v_Population.risk (supervisedLossClass ℓ ℓ_1 y) ≤ 2 * r_1 + r",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_statBridge_excessRisk_drop_dev",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping uniform deviation bound (empirical sample misses population support) breaks ERM excess-risk bound 2*ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_statBridge_excessRisk"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_statBridge_excessRisk_drop_erm",
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:80123557e2ece4a1",
+      "label": "∀ (h : β), |v_Dataset.empiricalRisk (ℓ h) ℓ_1 - v_Population.risk (supervisedLossClass ℓ ℓ_1 h)| ≤ r_1 ⊢ v_Population.risk (supervisedLossClass ℓ ℓ_1 x) - v_Population.risk (supervisedLossClass ℓ ℓ_1 y) ≤ 2 * r_1 + r",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_statBridge_excessRisk_drop_erm",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping ERM optimality (choosing worst hypothesis despite 0 deviation) breaks excess-risk bound 2*ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_statBridge_excessRisk"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_task1_drop_contamination_small",
       "context_id": "ctx_relabelled_modadd",
-      "closure_class_id": "cls:ctx_relabelled_modadd:ba626880ff0145f7",
-      "label": "OpenTheory.Generative.GuardedContaminated (OpenTheory.Generative.RelabelledModAddSampling.iidExampleLaw p π) Q ε S, 2 ≤ p, 0 < ε, 48 * ↑p * Real.log (6 * ↑p / δ) ≤ ↑n, δ ≤ 1 ⊢ S {d : Fin n → (ZMod p × ZMod p) × ZMod p | ∃ f ∈ OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass p, f ≠ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π ∧ OpenTheory.Generative.RelabelledModAddSampling.empErrRate d f ≤ OpenTheory.Generative.RelabelledModAddSampling.empErrRate d (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π)} ≤ ENNReal.ofReal δ",
+      "closure_class_id": "cls:ctx_relabelled_modadd:8df747f39059ceba",
+      "label": "OpenTheory.Generative.GuardedContaminated (OpenTheory.Generative.RelabelledModAddSampling.iidExampleLaw p π) P e S, 2 ≤ p, 0 < r, 48 * ↑p * Real.log (6 * ↑p / r) ≤ ↑n, r ≤ 1 ⊢ S {d : Fin n → (ZMod p × ZMod p) × ZMod p | ∃ f ∈ OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass p, f ≠ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π ∧ OpenTheory.Generative.RelabelledModAddSampling.empErrRate d f ≤ OpenTheory.Generative.RelabelledModAddSampling.empErrRate d (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π)} ≤ ENNReal.ofReal r",
       "lean_decl": "OpenTheory.Generative.ModArithWitnesses.countermodel_task1_drop_contamination_small",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping small-contamination guard (p=7, ε=6/7) makes distinct Task-1 targets have tvDist=0 (error ≥ 1/2 at all n)",
@@ -565,8 +1302,8 @@
     {
       "sequent_id": "nseq_disproved_task1_drop_oneHot",
       "context_id": "ctx_relabelled_modadd",
-      "closure_class_id": "cls:ctx_relabelled_modadd:80d8acff78732d47",
-      "label": "∅ ⊢ OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory η wd σ σ' dℓ (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π S) (OpenTheory.Generative.RelabelledModAddNeural.gaugeAct π θ₀) t = OpenTheory.Generative.RelabelledModAddNeural.gaugeAct π (OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory η wd σ σ' dℓ S θ₀ t) ∧ OpenTheory.Generative.ModArithDynamics.momentumMLPTrajectory η β wd σ σ' dℓ (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π S) (OpenTheory.Generative.ModArithDynamics.gaugeActMomentum π mst₀) t = OpenTheory.Generative.ModArithDynamics.gaugeActMomentum π (OpenTheory.Generative.ModArithDynamics.momentumMLPTrajectory η β wd σ σ' dℓ S mst₀ t) ∧ OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory η β₁ β₂ ε σ σ' dℓ (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π S) (OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π ast₀) t = OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π (OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory η β₁ β₂ ε σ σ' dℓ S ast₀ t) ∧ OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory η wd β₁ β₂ ε σ σ' dℓ (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π S) (OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π ast₀) t = OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π (OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory η wd β₁ β₂ ε σ σ' dℓ S ast₀ t)",
+      "closure_class_id": "cls:ctx_relabelled_modadd:8a6bc1948cb81f37",
+      "label": "∅ ⊢ OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory r r_2 f g f_2 (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π f_3) (OpenTheory.Generative.RelabelledModAddNeural.gaugeAct π v_OneHotMLP) k_2 = OpenTheory.Generative.RelabelledModAddNeural.gaugeAct π (OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory r r_2 f g f_2 f_3 v_OneHotMLP k_2) ∧ OpenTheory.Generative.ModArithDynamics.momentumMLPTrajectory r r_1 r_2 f g f_2 (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π f_3) (OpenTheory.Generative.ModArithDynamics.gaugeActMomentum π v_MomentumMLPState) k_2 = OpenTheory.Generative.ModArithDynamics.gaugeActMomentum π (OpenTheory.Generative.ModArithDynamics.momentumMLPTrajectory r r_1 r_2 f g f_2 f_3 v_MomentumMLPState k_2) ∧ OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory r r_3 r_4 r_5 f g f_2 (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π f_3) (OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π v_AdamWState) k_2 = OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π (OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory r r_3 r_4 r_5 f g f_2 f_3 v_AdamWState k_2) ∧ OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory r r_2 r_3 r_4 r_5 f g f_2 (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π f_3) (OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π v_AdamWState) k_2 = OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π (OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory r r_2 r_3 r_4 r_5 f g f_2 f_3 v_AdamWState k_2)",
       "lean_decl": "OpenTheory.Generative.ModArithWitnesses.countermodel_task1_drop_oneHot",
       "model_fidelity": "exact-submodel",
       "witness_summary": "Dropping one-hot encoding in favor of integer valEncoding on ZMod 3 breaks π-metric invariance",
@@ -583,7 +1320,7 @@
     {
       "sequent_id": "nseq_disproved_task1_drop_withoutReplacement_le_card",
       "context_id": "ctx_l3_contexts",
-      "closure_class_id": "cls:ctx_l3_contexts:c117bd0ab560c89d",
+      "closure_class_id": "cls:ctx_l3_contexts:4ac77ccbaca9a041",
       "label": "ProbabilityTheory.IsMarkovKernel κ ⊢ MeasureTheory.IsProbabilityMeasure S",
       "lean_decl": "OpenTheory.Generative.ModArithWitnesses.countermodel_task1_drop_withoutReplacement_le_card",
       "model_fidelity": "exact-submodel",
@@ -599,7 +1336,7 @@
     {
       "sequent_id": "nseq_disproved_task2_drop_coprime",
       "context_id": "ctx_folded_modadd",
-      "closure_class_id": "cls:ctx_folded_modadd:6dc747c5081242d8",
+      "closure_class_id": "cls:ctx_folded_modadd:80307853336e72ba",
       "label": "q < p ⊢ ¬OpenTheory.Assumptions.Task.IsAddHom (OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd p q)",
       "lean_decl": "OpenTheory.Generative.ModArithWitnesses.countermodel_task2_drop_coprime",
       "model_fidelity": "exact-submodel",
@@ -615,7 +1352,7 @@
     {
       "sequent_id": "nseq_disproved_task2_drop_q_lt_p",
       "context_id": "ctx_folded_modadd",
-      "closure_class_id": "cls:ctx_folded_modadd:d3cb75d319db8a36",
+      "closure_class_id": "cls:ctx_folded_modadd:98493b517c1d02ff",
       "label": "∅ ⊢ ∃ (a : ZMod p) (b₁ : ZMod p) (b₂ : ZMod p), b₁ ≠ b₂ ∧ OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd p q (a, b₁) = OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd p q (a, b₂)",
       "lean_decl": "OpenTheory.Generative.ModArithWitnesses.countermodel_task2_drop_q_lt_p",
       "model_fidelity": "exact-submodel",
@@ -631,9 +1368,27 @@
       ]
     },
     {
+      "sequent_id": "nseq_disproved_twoLayerAttn_causal_drop_lt",
+      "context_id": "ctx_sequence_icl",
+      "closure_class_id": "cls:ctx_sequence_icl:e0f875f67a061960",
+      "label": "∅ ⊢ OpenTheory.InContextRetrieval.iclRowWeights (OpenTheory.Generative.SequenceArchSeparation.layer1Score v_TwoLayerCausalAttention f v_Fin) (OpenTheory.Generative.SequenceArchSeparation.causalMaskRow v_Fin) v_Fin_1 = 0 ∧ OpenTheory.InContextRetrieval.iclRowWeights (OpenTheory.Generative.SequenceArchSeparation.layer2Score v_TwoLayerCausalAttention f v_Fin) (OpenTheory.Generative.SequenceArchSeparation.causalMaskRow v_Fin) v_Fin_1 = 0",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_twoLayerAttn_causal_drop_lt",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping t < s (at s = t = 0) lets changing input at position s change output at position t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "native_r3_twoLayerAttn_strictly_causal"
+      ]
+    },
+    {
       "sequent_id": "nseq_disproved_zeroBayes_drop_deterministic",
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:1833a88c025b4a52",
+      "closure_class_id": "cls:ctx_setting_iid:2c2c075edea4f4e9",
       "label": "OpenTheory.Assumptions.Objective.ZeroOne s.loss ⊢ s.bayesRisk ≤ 0",
       "lean_decl": "OpenTheory.Generative.disproved_zeroBayes_drop_deterministic",
       "model_fidelity": "exact-submodel",
@@ -644,7 +1399,27 @@
         "propext"
       ],
       "certified_by_lean": true,
-      "backs_minimal_sequent_ids": []
+      "backs_minimal_sequent_ids": [
+        "nseq_bayesRisk_le_zero"
+      ]
+    },
+    {
+      "sequent_id": "nseq_disproved_zeroOne_bounded01_drop_zeroOne",
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+      "label": "∅ ⊢ OpenTheory.Assumptions.Objective.Bounded01 ℓ",
+      "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_zeroOne_bounded01_drop_zeroOne",
+      "model_fidelity": "exact-submodel",
+      "witness_summary": "Dropping Objective.ZeroOne (constant-2 loss) refutes Objective.Bounded01",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified_by_lean": true,
+      "backs_minimal_sequent_ids": [
+        "nseq_zeroOne_bounded01"
+      ]
     },
     {
       "sequent_id": "seq_disproved_cont_imp_lip",
@@ -773,13 +1548,225 @@
   ],
   "proved_subset_minimal_sequents": [
     {
-      "sequent_id": "nseq_adv_certified_robust_task1",
-      "context_id": "ctx_coupled_stability_robustness",
-      "label": "OpenTheory.Generative.CoupledStabilityAndRobustness.l2NormVec δ_a ≤ 1 / (50 * √↑p) ⊢ (∀ (c : ZMod p), c ≠ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b) → OpenTheory.Generative.CoupledStabilityAndRobustness.quadLogitsVec (OpenTheory.Generative.ModArithArchitectures.fourierQuadMLP π) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot a i + δ_a i) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot b i + δ_b i) c < OpenTheory.Generative.CoupledStabilityAndRobustness.quadLogitsVec (OpenTheory.Generative.ModArithArchitectures.fourierQuadMLP π) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot a i + δ_a i) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot b i + δ_b i) (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b))) ∧ OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss (OpenTheory.Generative.CoupledStabilityAndRobustness.quadLogitsVec (OpenTheory.Generative.ModArithArchitectures.fourierQuadMLP π) (fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot a i + δ_a i) fun (i : ZMod p) ↦ OpenTheory.Generative.RelabelledModAddNeural.oneHot b i + δ_b i) (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b)) = 0",
+      "sequent_id": "native_bridgeProp_wb_costVector",
+      "context_id": "ctx_setting_bridge_near",
+      "label": "OpenTheory.Bridge.Generative.BridgePropagation.checkNatCostBudget v_NatCostBudget v_NatCostBudget_1 = true ⊢ v_NatCostBudget.toCostVector ≤ v_NatCostBudget_1.toCostVector",
       "backing_countermodel_ids": [
-        "nseq_disproved_drop_certified_robust_radius"
+        "nseq_disproved_bridgeProp_wb_costVector_drop_chk"
       ],
-      "lean_decl": "OpenTheory.Generative.CoupledStabilityAndRobustness.fourier_circuit_certified_robust_radius_task1"
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_nat_costVector_budget"
+    },
+    {
+      "sequent_id": "native_bridgeProp_wb_finiteClass",
+      "context_id": "ctx_setting_bridge_near",
+      "label": "decide (Fintype.card α ≤ k) = true ⊢ Fintype.card α ≤ k ∧ Finite α ∧ Countable α",
+      "backing_countermodel_ids": [
+        "nseq_disproved_bridgeProp_wb_finiteClass_drop_chk"
+      ],
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_finite_class_card"
+    },
+    {
+      "sequent_id": "native_bridgeProp_wb_precond",
+      "context_id": "ctx_setting_bridge_near",
+      "label": "OpenTheory.Bridge.Generative.BridgePropagation.checkRatAnisotropicCurvature k f v_Rat = true ⊢ 0 < ↑v_Rat ∧ (∀ (i : Fin k), 0 < ↑(f i)) ∧ ∀ (i : Fin k), ↑(f i) ≤ ↑v_Rat",
+      "backing_countermodel_ids": [
+        "nseq_disproved_bridgeProp_wb_precond_drop_chk"
+      ],
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_rat_preconditioned_curvature"
+    },
+    {
+      "sequent_id": "native_bridgeProp_wb_trajectoryBall",
+      "context_id": "ctx_setting_bridge_near",
+      "label": "OpenTheory.Bridge.Generative.BridgePropagation.checkRatTrajectoryBall k f v_Rat = true ⊢ (WithLp.toLp 2 fun (i : Fin k) ↦ ↑(f i)) ∈ OpenTheory.TrajectoryGeneralization.trajectoryBall k ↑v_Rat",
+      "backing_countermodel_ids": [
+        "nseq_disproved_bridgeProp_wb_trajectoryBall_drop_chk"
+      ],
+      "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_rat_trajectoryBall"
+    },
+    {
+      "sequent_id": "native_bridge_bounded01_finite_whitebox",
+      "context_id": "ctx_setting_bridge_near",
+      "label": "decide (∀ (p : α × β), 0 ≤ ℓ p.1 p.2 ∧ ℓ p.1 p.2 ≤ 1) = true ⊢ OpenTheory.Assumptions.Objective.Bounded01 ℓ",
+      "backing_countermodel_ids": [
+        "nseq_disproved_bridge_bounded01_finite_wb_drop_chk"
+      ],
+      "lean_decl": "OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable"
+    },
+    {
+      "sequent_id": "native_grammar_mlp_posHom",
+      "context_id": "ctx_l3_contexts",
+      "label": "v_Tensor_3 = 0, v_Tensor_1 = 0 ⊢ OpenTheory.Grammar.Properties.IsPositivelyHomogeneous ((OpenTheory.Grammar.Zoo.mlp k k_1 k_2).apply (TorchLean.TensorPack.cons v_Tensor (TorchLean.TensorPack.cons v_Tensor_1 (TorchLean.TensorPack.cons v_Tensor_2 (TorchLean.TensorPack.cons v_Tensor_3 TorchLean.TensorPack.nil)))))",
+      "backing_countermodel_ids": [
+        "nseq_disproved_grammar_mlp_posHom_drop_bias2",
+        "nseq_disproved_grammar_mlp_posHom_drop_bias_zero"
+      ],
+      "lean_decl": "OpenTheory.Grammar.Properties.mlp_isPositivelyHomogeneous"
+    },
+    {
+      "sequent_id": "native_lipschitz_implies_continuous",
+      "context_id": "ctx_setting_wellposed",
+      "label": "LipschitzWith c f ⊢ Continuous f",
+      "backing_countermodel_ids": [
+        "nseq_disproved_lipschitz_continuous_drop_lip"
+      ],
+      "lean_decl": "OpenTheory.Specs.Generative.lipschitz_implies_continuous"
+    },
+    {
+      "sequent_id": "native_localSharpness_descent",
+      "context_id": "ctx_training_dynamics",
+      "label": "f (x - r • y) ≤ f x - r * ‖y‖ ^ 2 + r_1 / 2 * r ^ 2 * ‖y‖ ^ 2 ⊢ f (x - r • y) ≤ f x - OpenTheory.LocalSharpnessDescent.stepProgress r r_1 (‖y‖ ^ 2)",
+      "backing_countermodel_ids": [
+        "nseq_disproved_localSharpness_descent_drop_quad"
+      ],
+      "lean_decl": "OpenTheory.LocalSharpnessDescent.local_sharpness_descent"
+    },
+    {
+      "sequent_id": "native_opNorm_subGaussian_mono",
+      "context_id": "ctx_training_dynamics",
+      "label": "0 ≤ r, r ≤ r_1 ⊢ OpenTheory.subGaussianOpTail r ≤ OpenTheory.subGaussianOpTail r_1",
+      "backing_countermodel_ids": [
+        "nseq_disproved_opNorm_subGaussian_mono_drop_le",
+        "nseq_disproved_opNorm_subGaussian_mono_drop_nonneg"
+      ],
+      "lean_decl": "OpenTheory.subGaussianOpTail_mono"
+    },
+    {
+      "sequent_id": "native_precond_anisotropic_descent",
+      "context_id": "ctx_training_dynamics",
+      "label": "f (OpenTheory.PreconditionedDescent.preconditionedStep g v_Parameters v_Parameters_1) ≤ f v_Parameters - ∑ i : Fin k, g i * v_Parameters_1.ofLp i ^ 2 + 1 / 2 * ∑ i : Fin k, f_2 i * g i ^ 2 * v_Parameters_1.ofLp i ^ 2 ⊢ f (OpenTheory.PreconditionedDescent.preconditionedStep g v_Parameters v_Parameters_1) ≤ f v_Parameters - OpenTheory.PreconditionedDescent.coordProgress g f_2 v_Parameters_1",
+      "backing_countermodel_ids": [
+        "nseq_disproved_precond_anisotropic_drop_quad"
+      ],
+      "lean_decl": "OpenTheory.PreconditionedDescent.anisotropic_sharpness_descent"
+    },
+    {
+      "sequent_id": "native_precond_signGD_beats_sgd",
+      "context_id": "ctx_training_dynamics",
+      "label": "‖v_Parameters‖ ^ 2 / r < OpenTheory.PreconditionedDescent.l1Norm v_Parameters ^ 2 / OpenTheory.PreconditionedDescent.sharpnessL1 f ⊢ OpenTheory.PreconditionedDescent.scalarMaxProgress r v_Parameters < OpenTheory.PreconditionedDescent.l1Norm v_Parameters ^ 2 / (2 * OpenTheory.PreconditionedDescent.sharpnessL1 f)",
+      "backing_countermodel_ids": [
+        "nseq_disproved_precond_signGD_beats_sgd_drop_ratio"
+      ],
+      "lean_decl": "OpenTheory.PreconditionedDescent.signGD_strictly_beats_scalar_sgd"
+    },
+    {
+      "sequent_id": "native_r2_degree_lt_kernel_parity_lb",
+      "context_id": "ctx_feature_learning",
+      "label": "∀ u ∈ v_Finset_1, (g u).totalDegree < v_Finset.card ⊢ 1 ≤ OpenTheory.Generative.SparseParityFeatureLearning.popMSE (fun (x : Fin k → ZMod 2) ↦ ∑ u ∈ v_Finset_1, f u * (MvPolynomial.eval (OpenTheory.Generative.SparseParityFeatureLearning.embedBool x)) (g u)) (OpenTheory.Generative.SparseParityFeatureLearning.walshChar v_Finset)",
+      "backing_countermodel_ids": [
+        "nseq_disproved_degree_kernel_parity_drop_deg_lt"
+      ],
+      "lean_decl": "OpenTheory.Generative.SparseParityFeatureLearning.degree_lt_kernel_parity_mse_lower_bound"
+    },
+    {
+      "sequent_id": "native_r2_mvPolynomial_lt_parity_lb",
+      "context_id": "ctx_feature_learning",
+      "label": "v_MvPolynomial.totalDegree < v_Finset.card ⊢ OpenTheory.Generative.SparseParityFeatureLearning.popMSE (fun (x : Fin k → ZMod 2) ↦ (MvPolynomial.eval (OpenTheory.Generative.SparseParityFeatureLearning.embedBool x)) v_MvPolynomial) (OpenTheory.Generative.SparseParityFeatureLearning.walshChar v_Finset) = (OpenTheory.Generative.SparseParityFeatureLearning.cubeExpect fun (x : Fin k → ZMod 2) ↦ (MvPolynomial.eval (OpenTheory.Generative.SparseParityFeatureLearning.embedBool x)) v_MvPolynomial ^ 2) + 1 ∧ 1 ≤ OpenTheory.Generative.SparseParityFeatureLearning.popMSE (fun (x : Fin k → ZMod 2) ↦ (MvPolynomial.eval (OpenTheory.Generative.SparseParityFeatureLearning.embedBool x)) v_MvPolynomial) (OpenTheory.Generative.SparseParityFeatureLearning.walshChar v_Finset)",
+      "backing_countermodel_ids": [
+        "nseq_disproved_mvPolynomial_parity_drop_deg_lt"
+      ],
+      "lean_decl": "OpenTheory.Generative.SparseParityFeatureLearning.mvPolynomial_lt_parity_mse_lower_bound"
+    },
+    {
+      "sequent_id": "native_r3_iclPopMSE_gaussian_min",
+      "context_id": "ctx_sequence_icl",
+      "label": "v_ICLRegime.κ₄ = 3 ⊢ v_ICLRegime.WStar = (↑v_ICLRegime.N / (↑v_ICLRegime.N + ↑v_ICLRegime.d + 1 + v_ICLRegime.σ₂)) • 1 ∧ OpenTheory.Generative.ICLLinearAttentionGD.iclPopMSE v_IsotropicICLMeasure v_ICLRegime.WStar = ↑v_ICLRegime.d * (↑v_ICLRegime.d + 1 + v_ICLRegime.σ₂) / (↑v_ICLRegime.N + ↑v_ICLRegime.d + 1 + v_ICLRegime.σ₂)",
+      "backing_countermodel_ids": [
+        "nseq_disproved_iclPopMSE_gaussian_drop_kurtosis"
+      ],
+      "lean_decl": "OpenTheory.Generative.ICLLinearAttentionGD.iclPopMSE_gaussian_kurtosis_minimizer"
+    },
+    {
+      "sequent_id": "native_r3_twoLayerAttn_strictly_causal",
+      "context_id": "ctx_sequence_icl",
+      "label": "↑v_Fin < ↑v_Fin_1 ⊢ OpenTheory.InContextRetrieval.iclRowWeights (OpenTheory.Generative.SequenceArchSeparation.layer1Score v_TwoLayerCausalAttention f v_Fin) (OpenTheory.Generative.SequenceArchSeparation.causalMaskRow v_Fin) v_Fin_1 = 0 ∧ OpenTheory.InContextRetrieval.iclRowWeights (OpenTheory.Generative.SequenceArchSeparation.layer2Score v_TwoLayerCausalAttention f v_Fin) (OpenTheory.Generative.SequenceArchSeparation.causalMaskRow v_Fin) v_Fin_1 = 0",
+      "backing_countermodel_ids": [
+        "nseq_disproved_twoLayerAttn_causal_drop_lt"
+      ],
+      "lean_decl": "OpenTheory.Generative.SequenceArchSeparation.twoLayerAttn_strictly_causal"
+    },
+    {
+      "sequent_id": "native_r5_multiDist_erm_vs_dro_sep",
+      "context_id": "ctx_generative_dro",
+      "label": "2 ≤ k ⊢ (∀ (g : Fin k), MeasureTheory.IsProbabilityMeasure ((OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k).populations g)) ∧ (∀ (g : Fin k), ProbabilityTheory.IsMarkovKernel ((OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k).tasks g)) ∧ (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k).worstGroupEnnRisk false = ↑(Fintype.card (Fin k)) * OpenTheory.Generative.GenerativeModelingTheory.uniformAvgEnnRisk (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k) false ∧ OpenTheory.Generative.GenerativeModelingTheory.uniformAvgEnnRisk (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k) false < OpenTheory.Generative.GenerativeModelingTheory.uniformAvgEnnRisk (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k) true ∧ (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k).worstGroupEnnRisk true < (OpenTheory.Generative.GenerativeModelingTheory.factorKSepContext k).worstGroupEnnRisk false",
+      "backing_countermodel_ids": [
+        "nseq_disproved_multiDist_erm_vs_dro_drop_ge2"
+      ],
+      "lean_decl": "OpenTheory.Generative.GenerativeModelingTheory.multiDist_erm_vs_dro_factorK_separation"
+    },
+    {
+      "sequent_id": "native_softmaxCE_controls_margin",
+      "context_id": "ctx_coupled_stability_robustness",
+      "label": "OpenTheory.Generative.CoupledStabilityAndRobustness.softmaxCELoss f x < Real.log 2 ⊢ 1 / 2 < OpenTheory.Generative.CoupledStabilityAndRobustness.softmaxProb f x ∧ (∀ (c : α), c ≠ x → f c < f x) ∧ OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss f x = 0",
+      "backing_countermodel_ids": [
+        "nseq_disproved_softmaxCE_margin_drop_lt_log2"
+      ],
+      "lean_decl": "OpenTheory.Generative.CoupledStabilityAndRobustness.softmaxCE_controls_zeroOne_margin"
+    },
+    {
+      "sequent_id": "native_statBridge_excessRisk",
+      "context_id": "ctx_setting_iid",
+      "label": "∀ (h : β), |v_Dataset.empiricalRisk (ℓ h) ℓ_1 - v_Population.risk (supervisedLossClass ℓ ℓ_1 h)| ≤ r_1, ∀ (h : β), v_Dataset.empiricalRisk (ℓ x) ℓ_1 ≤ v_Dataset.empiricalRisk (ℓ h) ℓ_1 + r ⊢ v_Population.risk (supervisedLossClass ℓ ℓ_1 x) - v_Population.risk (supervisedLossClass ℓ ℓ_1 y) ≤ 2 * r_1 + r",
+      "backing_countermodel_ids": [
+        "nseq_disproved_statBridge_excessRisk_drop_dev",
+        "nseq_disproved_statBridge_excessRisk_drop_erm"
+      ],
+      "lean_decl": "OpenTheory.Population.supervised_excessRisk_le"
+    },
+    {
+      "sequent_id": "nseq_adamW_zero_wd_eq_adam",
+      "context_id": "ctx_l3_contexts",
+      "label": "v_AdamWState.optimizerState.weightDecay = 0 ⊢ (OpenTheory.Generative.adamWStep f k x v_AdamWState).parameters = (OpenTheory.Generative.adamStep f k x { optimizerState := { learningRate := v_AdamWState.optimizerState.learningRate, beta1 := v_AdamWState.optimizerState.beta1, beta2 := v_AdamWState.optimizerState.beta2, epsilon := v_AdamWState.optimizerState.epsilon, firstMoment := v_AdamWState.optimizerState.firstMoment, secondMoment := v_AdamWState.optimizerState.secondMoment, stepCount := v_AdamWState.optimizerState.stepCount }, parameters := v_AdamWState.parameters }).parameters",
+      "backing_countermodel_ids": [
+        "nseq_disproved_adamW_eq_adam_drop_wd_zero"
+      ],
+      "lean_decl": "OpenTheory.Generative.adamWAlgorithm_zero_wd_eq_adam_params"
+    },
+    {
+      "sequent_id": "nseq_bayesRisk_le_zero",
+      "context_id": "ctx_setting_iid",
+      "label": "OpenTheory.Assumptions.Objective.ZeroOne s.loss, OpenTheory.Assumptions.Task.Deterministic s.task f ⊢ s.bayesRisk ≤ 0",
+      "backing_countermodel_ids": [
+        "nseq_disproved_bayesRisk_drop_zeroOne",
+        "nseq_disproved_zeroBayes_drop_deterministic"
+      ],
+      "lean_decl": "OpenTheory.Assumptions.Setting.bayesRisk_le_zero"
+    },
+    {
+      "sequent_id": "nseq_bounded01_nonneg",
+      "context_id": "ctx_setting_iid",
+      "label": "OpenTheory.Assumptions.Objective.Bounded01 ℓ ⊢ OpenTheory.Assumptions.Objective.Nonneg ℓ",
+      "backing_countermodel_ids": [
+        "nseq_disproved_bounded01_nonneg_drop_bounded01"
+      ],
+      "lean_decl": "OpenTheory.Assumptions.Objective.Bounded01.nonneg"
+    },
+    {
+      "sequent_id": "nseq_ennRisk_eq_ofReal_risk",
+      "context_id": "ctx_setting_iid",
+      "label": "∀ (z : α × β), 0 ≤ s.pointLoss x z, MeasureTheory.Integrable (s.pointLoss x) s.law ⊢ OpenTheory.Generative.ennRisk s x = ENNReal.ofReal (s.risk x)",
+      "backing_countermodel_ids": [
+        "nseq_disproved_bochner_junk_drop_wellposed",
+        "nseq_disproved_ennRisk_drop_nonneg"
+      ],
+      "lean_decl": "OpenTheory.Generative.ennRisk_eq_ofReal_risk"
+    },
+    {
+      "sequent_id": "nseq_folded_aperiodic",
+      "context_id": "ctx_folded_modadd",
+      "label": "¬q ∣ p ⊢ (∀ (s : ZMod p), OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod p q (s + z) = OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod p q s) ↔ z = 0",
+      "backing_countermodel_ids": [
+        "nseq_disproved_folded_aperiodic_drop_not_dvd"
+      ],
+      "lean_decl": "OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod_aperiodic"
+    },
+    {
+      "sequent_id": "nseq_folded_groupLawTester_rejects",
+      "context_id": "ctx_setting_bridge_near",
+      "label": "q < p ⊢ (∃ (a : ZMod p) (b₁ : ZMod p) (b₂ : ZMod p), b₁ ≠ b₂ ∧ OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd p q (a, b₁) = OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd p q (a, b₂)) ∧ ENNReal.ofReal (1 / ↑(p ^ 3)) ≤ OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.univ) OpenTheory.Bridge.Generative.FoldedModTester.foldedLeftCancelCheck (OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd p q) ∧ ENNReal.ofReal (1 / ↑(p ^ 3)) ≤ OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.univ) OpenTheory.Bridge.Generative.GroupLawTester.relabelGroupCheck (OpenTheory.Bridge.Generative.FoldedModTester.liftFoldedModAdd p q)",
+      "backing_countermodel_ids": [
+        "nseq_disproved_folded_groupLaw_rejects_drop_q_lt_p"
+      ],
+      "lean_decl": "OpenTheory.Bridge.Generative.FoldedModTester.groupLawTester_rejects_foldedModAdd"
     },
     {
       "sequent_id": "nseq_folded_not_left_cancel",
@@ -791,22 +1778,114 @@
       "lean_decl": "OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd_not_left_cancel"
     },
     {
+      "sequent_id": "nseq_guarded_contaminated_prob",
+      "context_id": "ctx_l3_contexts",
+      "label": "OpenTheory.Generative.GuardedContaminated P Q e S ⊢ MeasureTheory.IsProbabilityMeasure S",
+      "backing_countermodel_ids": [
+        "nseq_disproved_guarded_contaminated_prob_drop_guard"
+      ],
+      "lean_decl": "OpenTheory.Generative.GuardedContaminated.isProbabilityMeasure"
+    },
+    {
+      "sequent_id": "nseq_identifiable_law",
+      "context_id": "ctx_setting_iid",
+      "label": "0 < k ⊢ OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task} fun (s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k) ↦ s.law",
+      "backing_countermodel_ids": [
+        "nseq_disproved_identifiable_law_drop_n_pos"
+      ],
+      "lean_decl": "OpenTheory.Regions.identifiable_law"
+    },
+    {
+      "sequent_id": "nseq_identifiable_population",
+      "context_id": "ctx_setting_iid",
+      "label": "0 < k ⊢ OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task} fun (s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k) ↦ s.population",
+      "backing_countermodel_ids": [
+        "nseq_disproved_identifiable_population_drop_n_pos"
+      ],
+      "lean_decl": "OpenTheory.Regions.identifiable_population"
+    },
+    {
+      "sequent_id": "nseq_identifiable_task_of_uniform",
+      "context_id": "ctx_setting_iid",
+      "label": "0 < k ⊢ OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ ProbabilityTheory.IsMarkovKernel s.task} fun (s : OpenTheory.Assumptions.Setting α β γ α_3 α_4 k) ↦ s.task",
+      "backing_countermodel_ids": [
+        "nseq_disproved_identifiable_task_uniform_drop_n_pos"
+      ],
+      "lean_decl": "OpenTheory.Regions.identifiable_task_of_uniform"
+    },
+    {
+      "sequent_id": "nseq_isProbabilityMeasure_law",
+      "context_id": "ctx_setting_wellposed",
+      "label": "OpenTheory.Assumptions.Population.Probability s.population, ProbabilityTheory.IsMarkovKernel s.task ⊢ MeasureTheory.IsProbabilityMeasure s.law",
+      "backing_countermodel_ids": [
+        "nseq_disproved_law_prob_drop_markov",
+        "nseq_disproved_law_prob_drop_pop_prob"
+      ],
+      "lean_decl": "OpenTheory.Regions.isProbabilityMeasure_law"
+    },
+    {
+      "sequent_id": "nseq_pinsker_ineq",
+      "context_id": "ctx_info_theory",
+      "label": "MeasureTheory.IsProbabilityMeasure μ_1, MeasureTheory.IsProbabilityMeasure μ ⊢ ENNReal.ofReal (2 * (OpenTheory.Probability.tvDist μ μ_1).toReal ^ 2) ≤ InformationTheory.klDiv μ μ_1",
+      "backing_countermodel_ids": [
+        "nseq_disproved_pinsker_drop_prob_left",
+        "nseq_disproved_pinsker_drop_prob_right"
+      ],
+      "lean_decl": "OpenTheory.Probability.pinsker_ineq"
+    },
+    {
       "sequent_id": "nseq_relabel_all_four_optimizers_gauge",
       "context_id": "ctx_relabelled_modadd",
-      "label": "OpenTheory.Generative.RelabelledModAddNeural.PermEquivariantLossGrad dℓ ⊢ OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory η wd σ σ' dℓ (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π S) (OpenTheory.Generative.RelabelledModAddNeural.gaugeAct π θ₀) t = OpenTheory.Generative.RelabelledModAddNeural.gaugeAct π (OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory η wd σ σ' dℓ S θ₀ t) ∧ OpenTheory.Generative.ModArithDynamics.momentumMLPTrajectory η β wd σ σ' dℓ (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π S) (OpenTheory.Generative.ModArithDynamics.gaugeActMomentum π mst₀) t = OpenTheory.Generative.ModArithDynamics.gaugeActMomentum π (OpenTheory.Generative.ModArithDynamics.momentumMLPTrajectory η β wd σ σ' dℓ S mst₀ t) ∧ OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory η β₁ β₂ ε σ σ' dℓ (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π S) (OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π ast₀) t = OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π (OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory η β₁ β₂ ε σ σ' dℓ S ast₀ t) ∧ OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory η wd β₁ β₂ ε σ σ' dℓ (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π S) (OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π ast₀) t = OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π (OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory η wd β₁ β₂ ε σ σ' dℓ S ast₀ t)",
+      "label": "OpenTheory.Generative.RelabelledModAddNeural.PermEquivariantLossGrad f_2 ⊢ OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory r r_2 f g f_2 (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π f_3) (OpenTheory.Generative.RelabelledModAddNeural.gaugeAct π v_OneHotMLP) k_2 = OpenTheory.Generative.RelabelledModAddNeural.gaugeAct π (OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory r r_2 f g f_2 f_3 v_OneHotMLP k_2) ∧ OpenTheory.Generative.ModArithDynamics.momentumMLPTrajectory r r_1 r_2 f g f_2 (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π f_3) (OpenTheory.Generative.ModArithDynamics.gaugeActMomentum π v_MomentumMLPState) k_2 = OpenTheory.Generative.ModArithDynamics.gaugeActMomentum π (OpenTheory.Generative.ModArithDynamics.momentumMLPTrajectory r r_1 r_2 f g f_2 f_3 v_MomentumMLPState k_2) ∧ OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory r r_3 r_4 r_5 f g f_2 (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π f_3) (OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π v_AdamWState) k_2 = OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π (OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory r r_3 r_4 r_5 f g f_2 f_3 v_AdamWState k_2) ∧ OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory r r_2 r_3 r_4 r_5 f g f_2 (OpenTheory.Generative.RelabelledModAddNeural.relabelDataset π f_3) (OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π v_AdamWState) k_2 = OpenTheory.Generative.RelabelledModAddNeural.gaugeActAdamW π (OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory r r_2 r_3 r_4 r_5 f g f_2 f_3 v_AdamWState k_2)",
       "backing_countermodel_ids": [
         "nseq_disproved_task1_drop_oneHot"
       ],
       "lean_decl": "OpenTheory.Generative.ModArithDynamics.all_four_optimizers_gauge_equivariant"
     },
     {
+      "sequent_id": "nseq_relabel_blr_fails",
+      "context_id": "ctx_setting_bridge_near",
+      "label": "2 ≤ p ⊢ ¬OpenTheory.Bridge.linearityCheck (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget (Equiv.swap 0 1)) ((0, 0), 0, 0)",
+      "backing_countermodel_ids": [
+        "nseq_disproved_relabel_blr_fails_drop_ge2"
+      ],
+      "lean_decl": "OpenTheory.Bridge.Generative.GroupLawTester.blr_linearityCheck_fails_under_relabel"
+    },
+    {
+      "sequent_id": "nseq_relabel_not_identifiable_perm",
+      "context_id": "ctx_relabelled_modadd",
+      "label": "3 ≤ p ⊢ ∃ (π₁ : Equiv.Perm (ZMod p)) (π₂ : Equiv.Perm (ZMod p)), π₁ ≠ π₂ ∧ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π₁ = OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π₂ ∧ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTask π₁ = OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTask π₂",
+      "backing_countermodel_ids": [
+        "nseq_disproved_relabel_not_identifiable_perm_drop_ge3"
+      ],
+      "lean_decl": "OpenTheory.Assumptions.Instances.RelabelledModularAddition.not_identifiable_perm"
+    },
+    {
       "sequent_id": "nseq_scaling_supercritical_tendsto_zero",
       "context_id": "ctx_expanded_assumptions",
-      "label": "∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * Real.log (4 * ↑p * ↑p) ≤ ↑(n_sup p) ∧ n_sup p ≤ p * p ⊢ Filter.Tendsto (fun (p : ℕ) ↦ OpenTheory.Generative.ExpandedAssumptionsTheory.task1WoRFailureProb p (n p)) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (p : ℕ) ↦ OpenTheory.Generative.ExpandedAssumptionsTheory.task1WoRMinimaxErr p (n p)) Filter.atTop (nhds 0)",
+      "label": "∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * Real.log (4 * ↑p * ↑p) ≤ ↑(f p) ∧ f p ≤ p * p ⊢ Filter.Tendsto (fun (p : ℕ) ↦ OpenTheory.Generative.ExpandedAssumptionsTheory.task1WoRFailureProb p (f p)) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (p : ℕ) ↦ OpenTheory.Generative.ExpandedAssumptionsTheory.task1WoRMinimaxErr p (f p)) Filter.atTop (nhds 0)",
       "backing_countermodel_ids": [
         "nseq_disproved_drop_supercritical_scaling"
       ],
       "lean_decl": "OpenTheory.Generative.ExpandedAssumptionsTheory.task1_scaling_law_supercritical_tendsto_zero"
+    },
+    {
+      "sequent_id": "nseq_sota_circularConv_cannot_relabel",
+      "context_id": "ctx_sota_architectures",
+      "label": "4 ≤ p ⊢ ∃ (π : Equiv.Perm (ZMod p)), ∀ (θ : OpenTheory.Generative.ModArithSOTAArchs.CircularConvNet p), ¬∀ (a b c : ZMod p), c ≠ OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b) → OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits θ (a, b) c < OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits θ (a, b) (OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget π (a, b))",
+      "backing_countermodel_ids": [
+        "nseq_disproved_circularConv_relabel_drop_ge4"
+      ],
+      "lean_decl": "OpenTheory.Generative.ModArithSOTAArchs.circularConvNet_cannot_solve_arbitrary_relabel"
+    },
+    {
+      "sequent_id": "nseq_zeroOne_bounded01",
+      "context_id": "ctx_setting_iid",
+      "label": "OpenTheory.Assumptions.Objective.ZeroOne ℓ ⊢ OpenTheory.Assumptions.Objective.Bounded01 ℓ",
+      "backing_countermodel_ids": [
+        "nseq_disproved_zeroOne_bounded01_drop_zeroOne"
+      ],
+      "lean_decl": "OpenTheory.Assumptions.Objective.ZeroOne.bounded01"
     },
     {
       "sequent_id": "seq_cost_comp",
@@ -852,9 +1931,9 @@
     ],
     "unauthorized_axioms": [],
     "per_axiom_counts": {
-      "Classical.choice": 1238,
-      "Quot.sound": 1239,
-      "propext": 1240
+      "Classical.choice": 1541,
+      "Quot.sound": 1542,
+      "propext": 1546
     },
     "zero_axiom_count": 0
   },
@@ -863,8 +1942,8 @@
     "certifier": {
       "witness_mismatches_downgraded": 0,
       "tool": "tools/generative/CertifyGraph.lean",
-      "proposals_rejected": 0,
-      "proposals_accepted": 0,
+      "proposals_rejected": 26,
+      "proposals_accepted": 54,
       "kernel_reflective_mode": "env.addDeclCore + Eq.refl true",
       "kernel_native_compose_mode": "MetaM multi-premise DAG abstractMVars + env.addDeclCore",
       "kernel_direct_mode": "env.addDeclCore typed wrapper + MetaM Expr extraction & alignment",
@@ -877,7 +1956,8 @@
     },
     "proof_kind_counts": {
       "direct-lean": 618,
-      "formal-countermodel": 35,
+      "formal-countermodel": 77,
+      "native-composed": 54,
       "none": 11,
       "reflective-deriv": 11
     },
@@ -1115,6 +2195,924 @@
       }
     ],
     "all_sequent_provenance": [
+      {
+        "sequent_id": "auto_dag_05d7150864ca60f1",
+        "context_id": "ctx_coupled_stability_robustness",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.ExpandedWitnesses.witness_sota_scaledResNet",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 84
+      },
+      {
+        "sequent_id": "auto_dag_0d8094d57fc321cf",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeWellPosedWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 16
+      },
+      {
+        "sequent_id": "auto_dag_0f92f8619a7cae1b",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeMeasureStabilityWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 13
+      },
+      {
+        "sequent_id": "auto_dag_1380e292ac30cfd1",
+        "context_id": "ctx_generative_dro",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeMeasureStabilityWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 24
+      },
+      {
+        "sequent_id": "auto_dag_15ef2fcfac0bead3",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeSettingWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 32
+      },
+      {
+        "sequent_id": "auto_dag_1afcaf793c5615a2",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeWellPosedWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 6
+      },
+      {
+        "sequent_id": "auto_dag_1ddc56c4f7ad3b18",
+        "context_id": "ctx_relabelled_modadd",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.ExpandedWitnesses.witness_sota_scaledResNet",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 68
+      },
+      {
+        "sequent_id": "auto_dag_1def5f55af1033d1",
+        "context_id": "ctx_l3_contexts",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeL3ContextsWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 49
+      },
+      {
+        "sequent_id": "auto_dag_1ec9bd627968b907",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.ModArithMaster.task1_and_task2_nonvacuous_p67_witness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 80
+      },
+      {
+        "sequent_id": "auto_dag_2129d6518d488d92",
+        "context_id": "ctx_depth_hierarchy",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeTelgarskyWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 6
+      },
+      {
+        "sequent_id": "auto_dag_25accff761bb26c6",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeBridgeNearWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 22
+      },
+      {
+        "sequent_id": "auto_dag_268374fc71fedbd6",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeSettingWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 26
+      },
+      {
+        "sequent_id": "auto_dag_2e171a2ba5e7d119",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeSettingWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 24
+      },
+      {
+        "sequent_id": "auto_dag_2ea6ba60010a429f",
+        "context_id": "ctx_relabelled_modadd",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.ExpandedWitnesses.witness_sota_scaledResNet",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 68
+      },
+      {
+        "sequent_id": "auto_dag_3560016a8f50869a",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeWellPosedWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 17
+      },
+      {
+        "sequent_id": "auto_dag_35b10c4d5ee04a93",
+        "context_id": "ctx_info_theory",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeInfoTheoryWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 23
+      },
+      {
+        "sequent_id": "auto_dag_377ac63b539162c9",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeWellPosedWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 17
+      },
+      {
+        "sequent_id": "auto_dag_37a7a457e27acc96",
+        "context_id": "ctx_info_theory",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeInfoTheoryWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 28
+      },
+      {
+        "sequent_id": "auto_dag_380b321cb22de58e",
+        "context_id": "ctx_l3_contexts",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeL3ContextsWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 34
+      },
+      {
+        "sequent_id": "auto_dag_3bf4dd214f79f210",
+        "context_id": "ctx_coupled_stability_robustness",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.ExpandedWitnesses.witness_uniformStability_and_near_transfer",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 34
+      },
+      {
+        "sequent_id": "auto_dag_3f145d82d291d6e1",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeSettingWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 58
+      },
+      {
+        "sequent_id": "auto_dag_40f146f314a58268",
+        "context_id": "ctx_generative_dro",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.GenerativeModelingTheory.witness_genLatent_elbo_pinsker_zmod2",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 34
+      },
+      {
+        "sequent_id": "auto_dag_447476c6877fda7b",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.ModArithMaster.task1_and_task2_nonvacuous_p67_witness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 111
+      },
+      {
+        "sequent_id": "auto_dag_4deb26a2ed6f9497",
+        "context_id": "ctx_expanded_assumptions",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeL3ContextsWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 42
+      },
+      {
+        "sequent_id": "auto_dag_5be5d3335d2514d4",
+        "context_id": "ctx_coupled_stability_robustness",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.ExpandedWitnesses.witness_sota_scaledResNet",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 69
+      },
+      {
+        "sequent_id": "auto_dag_61796ed33232f869",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeWellPosedWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 11
+      },
+      {
+        "sequent_id": "auto_dag_67af597cd2fef286",
+        "context_id": "ctx_l3_contexts",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeL3ContextsWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 37
+      },
+      {
+        "sequent_id": "auto_dag_68a49a6f130a089b",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeBridgeNearWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 22
+      },
+      {
+        "sequent_id": "auto_dag_6bd8d0a755e09e88",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeMeasureStabilityWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 55
+      },
+      {
+        "sequent_id": "auto_dag_6c1b3f037a0066e8",
+        "context_id": "ctx_relabelled_modadd",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.ExpandedWitnesses.witness_sota_scaledResNet",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 62
+      },
+      {
+        "sequent_id": "auto_dag_6d903ac44a8cb511",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeSettingWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 35
+      },
+      {
+        "sequent_id": "auto_dag_6e0d1e54a5b24033",
+        "context_id": "ctx_info_theory",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeInfoTheoryWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 23
+      },
+      {
+        "sequent_id": "auto_dag_752447d2c89aa45a",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeSettingWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 31
+      },
+      {
+        "sequent_id": "auto_dag_754da63ceeb5ac45",
+        "context_id": "ctx_coupled_stability_robustness",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.ExpandedWitnesses.witness_uniformStability_and_near_transfer",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 30
+      },
+      {
+        "sequent_id": "auto_dag_80e8debcf1bb97ed",
+        "context_id": "ctx_generative_dro",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeInfoTheoryWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 28
+      },
+      {
+        "sequent_id": "auto_dag_84bd3dff37062036",
+        "context_id": "ctx_l3_contexts",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeL3ContextsWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 9
+      },
+      {
+        "sequent_id": "auto_dag_86214958ceb2aec6",
+        "context_id": "ctx_generative_dro",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.GenerativeModelingTheory.witness_genLatent_elbo_pinsker_zmod2",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 23
+      },
+      {
+        "sequent_id": "auto_dag_8be3ceffd87092fd",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeWellPosedWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 18
+      },
+      {
+        "sequent_id": "auto_dag_8ec3daefee3b92a5",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.ModArithMaster.task1_and_task2_nonvacuous_p67_witness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 78
+      },
+      {
+        "sequent_id": "auto_dag_9b10ca468d9a4e93",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeWellPosedWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 12
+      },
+      {
+        "sequent_id": "auto_dag_9ec30ed6fda84b5a",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeMeasureStabilityWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 53
+      },
+      {
+        "sequent_id": "auto_dag_a1f641c56f290620",
+        "context_id": "ctx_coupled_stability_robustness",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.ExpandedWitnesses.witness_uniformStability_and_near_transfer",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 18
+      },
+      {
+        "sequent_id": "auto_dag_a8177774ab9ab623",
+        "context_id": "ctx_coupled_stability_robustness",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.ExpandedWitnesses.witness_uniformStability_and_near_transfer",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 26
+      },
+      {
+        "sequent_id": "auto_dag_a8c1009db89a9480",
+        "context_id": "ctx_generative_dro",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.GenerativeModelingTheory.witness_metric_reverseChain_diffusion_zmod2",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 28
+      },
+      {
+        "sequent_id": "auto_dag_c534a0bf1bda68ba",
+        "context_id": "ctx_setting_wellposed",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeWellPosedWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 31
+      },
+      {
+        "sequent_id": "auto_dag_ca0327509864b504",
+        "context_id": "ctx_l3_contexts",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeL3ContextsWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 34
+      },
+      {
+        "sequent_id": "auto_dag_cb18b867f6ea9126",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeBridgeNearWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 8
+      },
+      {
+        "sequent_id": "auto_dag_d433013bcb44ac7c",
+        "context_id": "ctx_training_dynamics",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeTrainingDynamicsWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 8
+      },
+      {
+        "sequent_id": "auto_dag_d48a9916d2fefede",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeSettingWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 32
+      },
+      {
+        "sequent_id": "auto_dag_dff73d29649f522f",
+        "context_id": "ctx_info_theory",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeInfoTheoryWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 43
+      },
+      {
+        "sequent_id": "auto_dag_e05de44fd298a568",
+        "context_id": "ctx_generative_dro",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeMeasureStabilityWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 19
+      },
+      {
+        "sequent_id": "auto_dag_eac230429d897954",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Generative.ExpandedWitnesses.witness_uniformStability_and_near_transfer",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 9
+      },
+      {
+        "sequent_id": "auto_dag_ec8e1e9793540ccf",
+        "context_id": "ctx_generative_dro",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeInfoTheoryWitness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 25
+      },
+      {
+        "sequent_id": "auto_dag_f0d795d5a25ae0ea",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.ModArithMaster.task1_and_task2_nonvacuous_p67_witness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 111
+      },
       {
         "sequent_id": "native_alignment_residual_decrease",
         "context_id": "ctx_training_dynamics",
@@ -8579,6 +10577,23 @@
         "used_library_decls_count": 10
       },
       {
+        "sequent_id": "nseq_disproved_adamW_eq_adam_drop_wd_zero",
+        "context_id": "ctx_l3_contexts",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_adamW_eq_adam_drop_wd_zero",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
         "sequent_id": "nseq_disproved_arch_drop_width_ge_p",
         "context_id": "ctx_relabelled_modadd",
         "status": "disproved",
@@ -8586,6 +10601,23 @@
         "view_layer": "substantive",
         "proof_kind": "formal-countermodel",
         "lean_decl": "OpenTheory.Generative.ModArithWitnesses.countermodel_arch_drop_width_ge_p",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_bayesRisk_drop_zeroOne",
+        "context_id": "ctx_setting_iid",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_bayesRisk_drop_zeroOne",
         "nonvacuous_lean_decl": null,
         "axioms": [
           "Classical.choice",
@@ -8613,6 +10645,108 @@
         "used_library_decls_count": 0
       },
       {
+        "sequent_id": "nseq_disproved_bounded01_nonneg_drop_bounded01",
+        "context_id": "ctx_setting_iid",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_bounded01_nonneg_drop_bounded01",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_bridgeProp_wb_costVector_drop_chk",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_costVector_drop_chk",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_bridgeProp_wb_finiteClass_drop_chk",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_finiteClass_drop_chk",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_bridgeProp_wb_precond_drop_chk",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_precond_drop_chk",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_bridgeProp_wb_trajectoryBall_drop_chk",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_trajectoryBall_drop_chk",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_bridge_bounded01_finite_wb_drop_chk",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_bridge_bounded01_finite_whitebox_drop_chk",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
         "sequent_id": "nseq_disproved_circularConv_arbitrary_relabel",
         "context_id": "ctx_sota_architectures",
         "status": "disproved",
@@ -8620,6 +10754,23 @@
         "view_layer": "substantive",
         "proof_kind": "formal-countermodel",
         "lean_decl": "OpenTheory.Generative.ExpandedWitnesses.countermodel_drop_known_group_circularConv",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_circularConv_relabel_drop_ge4",
+        "context_id": "ctx_sota_architectures",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_circularConv_relabel_drop_ge4",
         "nonvacuous_lean_decl": null,
         "axioms": [
           "Classical.choice",
@@ -8647,6 +10798,40 @@
         "used_library_decls_count": 0
       },
       {
+        "sequent_id": "nseq_disproved_cnn_sample_ratio_drop_C_axis_gt_one",
+        "context_id": "ctx_training_dynamics",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_cnn_sample_ratio_drop_C_axis_gt_one",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_cnn_sample_ratio_drop_c_pos",
+        "context_id": "ctx_training_dynamics",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_cnn_sample_ratio_drop_c_pos",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
         "sequent_id": "nseq_disproved_covering_drop_bounded01",
         "context_id": "ctx_training_dynamics",
         "status": "disproved",
@@ -8654,6 +10839,23 @@
         "view_layer": "substantive",
         "proof_kind": "formal-countermodel",
         "lean_decl": "OpenTheory.Generative.CoreDLWitnesses.disproved_covering_drop_bounded01",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_degree_kernel_parity_drop_deg_lt",
+        "context_id": "ctx_feature_learning",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_degree_kernel_parity_drop_deg_lt",
         "nonvacuous_lean_decl": null,
         "axioms": [
           "Classical.choice",
@@ -8817,6 +11019,74 @@
         "used_library_decls_count": 0
       },
       {
+        "sequent_id": "nseq_disproved_ennRisk_drop_nonneg",
+        "context_id": "ctx_setting_iid",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_ennRisk_drop_nonneg",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_folded_aperiodic_drop_not_dvd",
+        "context_id": "ctx_folded_modadd",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_folded_aperiodic_drop_not_dvd",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_folded_groupLaw_rejects_drop_q_lt_p",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_folded_groupLawTester_rejects_drop_q_lt_p",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_folded_not_isAddHom_drop_q_lt_p",
+        "context_id": "ctx_folded_modadd",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_folded_not_isAddHom_drop_q_lt_p",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
         "sequent_id": "nseq_disproved_gen_drop_iid",
         "context_id": "ctx_setting_iid",
         "status": "disproved",
@@ -8824,6 +11094,57 @@
         "view_layer": "substantive",
         "proof_kind": "formal-countermodel",
         "lean_decl": "OpenTheory.Generative.disproved_gen_drop_iid",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_grammar_mlp_posHom_drop_bias2",
+        "context_id": "ctx_l3_contexts",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_grammar_mlp_posHom_drop_bias2",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_grammar_mlp_posHom_drop_bias_zero",
+        "context_id": "ctx_l3_contexts",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_grammar_mlp_posHom_drop_bias_zero",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_guarded_contaminated_prob_drop_guard",
+        "context_id": "ctx_l3_contexts",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_guarded_contaminated_prob_drop_guard",
         "nonvacuous_lean_decl": null,
         "axioms": [
           "Classical.choice",
@@ -8851,6 +11172,23 @@
         "used_library_decls_count": 0
       },
       {
+        "sequent_id": "nseq_disproved_iclPopMSE_gaussian_drop_kurtosis",
+        "context_id": "ctx_sequence_icl",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_iclPopMSE_gaussian_drop_kurtosis",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
         "sequent_id": "nseq_disproved_identifiability_drop_fullSupport",
         "context_id": "ctx_setting_iid",
         "status": "disproved",
@@ -8858,6 +11196,125 @@
         "view_layer": "substantive",
         "proof_kind": "formal-countermodel",
         "lean_decl": "OpenTheory.Generative.disproved_identifiability_drop_fullSupport",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_identifiable_law_drop_n_pos",
+        "context_id": "ctx_setting_iid",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_identifiable_law_drop_n_pos",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_identifiable_population_drop_n_pos",
+        "context_id": "ctx_setting_iid",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_identifiable_population_drop_n_pos",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_identifiable_task_uniform_drop_n_pos",
+        "context_id": "ctx_setting_iid",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_identifiable_task_uniform_drop_n_pos",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_law_prob_drop_markov",
+        "context_id": "ctx_setting_wellposed",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_law_prob_drop_markov",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_law_prob_drop_pop_prob",
+        "context_id": "ctx_setting_wellposed",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_law_prob_drop_pop_prob",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_lipschitz_continuous_drop_lip",
+        "context_id": "ctx_setting_wellposed",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_lipschitz_continuous_drop_lip",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_localSharpness_descent_drop_quad",
+        "context_id": "ctx_training_dynamics",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_localSharpness_descent_drop_quad",
         "nonvacuous_lean_decl": null,
         "axioms": [
           "Classical.choice",
@@ -8885,6 +11342,40 @@
         "used_library_decls_count": 0
       },
       {
+        "sequent_id": "nseq_disproved_multiDist_erm_vs_dro_drop_ge2",
+        "context_id": "ctx_generative_dro",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_multiDist_erm_vs_dro_drop_ge2",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_mvPolynomial_parity_drop_deg_lt",
+        "context_id": "ctx_feature_learning",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_mvPolynomial_parity_drop_deg_lt",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
         "sequent_id": "nseq_disproved_not_identifiable_task_drop_uniform",
         "context_id": "ctx_setting_iid",
         "status": "disproved",
@@ -8892,6 +11383,91 @@
         "view_layer": "substantive",
         "proof_kind": "formal-countermodel",
         "lean_decl": "OpenTheory.Generative.not_identifiable_task_drop_uniform",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_opNorm_subGaussian_mono_drop_le",
+        "context_id": "ctx_training_dynamics",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_opNorm_subGaussian_mono_drop_le",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_opNorm_subGaussian_mono_drop_nonneg",
+        "context_id": "ctx_training_dynamics",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_opNorm_subGaussian_mono_drop_nonneg",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_pinsker_drop_prob_left",
+        "context_id": "ctx_info_theory",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_pinsker_drop_prob_left",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_pinsker_drop_prob_right",
+        "context_id": "ctx_info_theory",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_pinsker_drop_prob_right",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_precond_anisotropic_drop_quad",
+        "context_id": "ctx_training_dynamics",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_precond_anisotropic_drop_quad",
         "nonvacuous_lean_decl": null,
         "axioms": [
           "Classical.choice",
@@ -8919,6 +11495,57 @@
         "used_library_decls_count": 0
       },
       {
+        "sequent_id": "nseq_disproved_precond_signGD_beats_sgd_drop_ratio",
+        "context_id": "ctx_training_dynamics",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_precond_signGD_beats_sgd_drop_ratio",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_relabel_blr_fails_drop_ge2",
+        "context_id": "ctx_setting_bridge_near",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.cm_relabel_blr_fails_drop_ge2",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_relabel_not_identifiable_perm_drop_ge3",
+        "context_id": "ctx_relabelled_modadd",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_relabel_not_identifiable_perm_drop_ge3",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
         "sequent_id": "nseq_disproved_risk_le_one_drop_prob",
         "context_id": "ctx_setting_iid",
         "status": "disproved",
@@ -8936,6 +11563,23 @@
         "used_library_decls_count": 0
       },
       {
+        "sequent_id": "nseq_disproved_softmaxCE_margin_drop_lt_log2",
+        "context_id": "ctx_coupled_stability_robustness",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_softmaxCE_margin_drop_lt_log2",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
         "sequent_id": "nseq_disproved_spectralBias_drop_gap",
         "context_id": "ctx_training_dynamics",
         "status": "disproved",
@@ -8943,6 +11587,40 @@
         "view_layer": "substantive",
         "proof_kind": "formal-countermodel",
         "lean_decl": "OpenTheory.Generative.CoreDLWitnesses.disproved_spectralBias_drop_gap_pos",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_statBridge_excessRisk_drop_dev",
+        "context_id": "ctx_setting_iid",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_statBridge_excessRisk_drop_dev",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_statBridge_excessRisk_drop_erm",
+        "context_id": "ctx_setting_iid",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_statBridge_excessRisk_drop_erm",
         "nonvacuous_lean_decl": null,
         "axioms": [
           "Classical.choice",
@@ -9038,6 +11716,23 @@
         "used_library_decls_count": 0
       },
       {
+        "sequent_id": "nseq_disproved_twoLayerAttn_causal_drop_lt",
+        "context_id": "ctx_sequence_icl",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_twoLayerAttn_causal_drop_lt",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
         "sequent_id": "nseq_disproved_zeroBayes_drop_deterministic",
         "context_id": "ctx_setting_iid",
         "status": "disproved",
@@ -9045,6 +11740,23 @@
         "view_layer": "substantive",
         "proof_kind": "formal-countermodel",
         "lean_decl": "OpenTheory.Generative.disproved_zeroBayes_drop_deterministic",
+        "nonvacuous_lean_decl": null,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "nseq_disproved_zeroOne_bounded01_drop_zeroOne",
+        "context_id": "ctx_setting_iid",
+        "status": "disproved",
+        "tier": "none",
+        "view_layer": "substantive",
+        "proof_kind": "formal-countermodel",
+        "lean_decl": "OpenTheory.Generative.MinimalityCountermodels.cm_zeroOne_bounded01_drop_zeroOne",
         "nonvacuous_lean_decl": null,
         "axioms": [
           "Classical.choice",

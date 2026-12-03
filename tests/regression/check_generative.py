@@ -42,6 +42,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 GRAPH_PATH = ROOT / "atlas" / "graph.json"
+PROPOSALS_PATH = ROOT / "atlas" / "proposals.json"
 VIEWS_DIR = ROOT / "atlas" / "views"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 ALLOWED_PROOF_KINDS = {"direct-lean", "reflective-deriv", "native-composed"}
@@ -349,10 +350,14 @@ def validate_graph(
 
             if proof_kind == "native-composed":
                 steps = proof.get("steps")
-                if not isinstance(steps, list) or len(steps) == 0:
-                    errors.append(f"sequent {sid}: native-composed proof must contain non-empty steps[]")
+                if not isinstance(steps, list) or len(steps) < 2:
+                    errors.append(
+                        f"sequent {sid}: native-composed proof must contain non-empty steps[] (>= 2 steps, "
+                        f"got {len(steps) if isinstance(steps, list) else type(steps).__name__})"
+                    )
                 else:
                     used_lib = set(proof.get("used_library_decls", []))
+                    step_decls_seen: list[str] = []
                     for idx, step in enumerate(steps):
                         if not isinstance(step, dict):
                             errors.append(f"sequent {sid}: native-composed step[{idx}] must be an object")
@@ -360,17 +365,19 @@ def validate_graph(
                         step_decl = step.get("lean_decl")
                         if not step_decl or not isinstance(step_decl, str):
                             errors.append(f"sequent {sid}: native-composed step[{idx}] missing lean_decl")
-                        elif step_decl.startswith("OpenTheory."):
-                            if step_decl not in known_lean_decls:
+                        else:
+                            step_decls_seen.append(step_decl)
+                            if step_decl.startswith("OpenTheory."):
+                                if step_decl not in known_lean_decls:
+                                    errors.append(
+                                        f"sequent {sid}: native-composed step[{idx}] lean_decl {step_decl!r} "
+                                        f"not found in formal/core/ or formal/certificates/"
+                                    )
+                            elif step_decl not in used_lib and step_decl not in known_lean_decls:
                                 errors.append(
                                     f"sequent {sid}: native-composed step[{idx}] lean_decl {step_decl!r} "
-                                    f"not found in formal/core/ or formal/certificates/"
+                                    f"not in used_library_decls or known_lean_decls"
                                 )
-                        elif step_decl not in used_lib and step_decl not in known_lean_decls:
-                            errors.append(
-                                f"sequent {sid}: native-composed step[{idx}] lean_decl {step_decl!r} "
-                                f"not in used_library_decls or known_lean_decls"
-                            )
                         step_prems = set(step.get("premise_ids", []))
                         for sc in step.get("side_conditions", []):
                             if isinstance(sc, str) and sc.strip() and sc not in step_prems:
@@ -380,6 +387,30 @@ def validate_graph(
                                 )
                         if isinstance(step.get("req_typeclasses"), list):
                             step_req_tc.update(step["req_typeclasses"])
+                    if len(step_decls_seen) != len(set(step_decls_seen)):
+                        errors.append(
+                            f"sequent {sid}: native-composed proof contains duplicate step lean_decls {step_decls_seen}"
+                        )
+                    trivial_taut_steps = [
+                        d for d in step_decls_seen
+                        if d.startswith("OpenTheory.Assumptions.Holds.")
+                        or d.endswith(".permEquiv_refl")
+                        or d.endswith(".permEquiv_symm")
+                        or d.endswith(".permEquiv_trans")
+                    ]
+                    if trivial_taut_steps:
+                        errors.append(
+                            f"sequent {sid}: native-composed proof uses trivial propositional/equivalence "
+                            f"tautology step(s) {trivial_taut_steps}"
+                        )
+                    if s.get("tier") != "tier2-substantive":
+                        errors.append(
+                            f"sequent {sid}: native-composed proof must be tier2-substantive (got {s.get('tier')!r})"
+                        )
+                    if s["conclusion_id"] in set(s.get("premise_ids", [])):
+                        errors.append(
+                            f"sequent {sid}: native-composed proof is a reflexive tautology (conclusion in premise_ids)"
+                        )
                     if ctx_obj and step_req_tc:
                         missing_step_ctx = sorted(step_req_tc - ctx_structs)
                         if missing_step_ctx:
@@ -393,6 +424,13 @@ def validate_graph(
                             f"sequent {sid}: native-composed steps require typeclasses "
                             f"{dropped_step_tc} hidden/dropped from sequent req_typeclasses/req_structs"
                         )
+
+            if st in ("proved-nonvacuous", "proved-unwitnessed") and s.get("tier") == "tier2-substantive":
+                if s["conclusion_id"] in set(s.get("premise_ids", [])):
+                    errors.append(
+                        f"sequent {sid}: ALPHA-COLLISION / REFLEXIVE TAUTOLOGY on tier2-substantive sequent "
+                        f"(conclusion_id appears inside premise_ids)"
+                    )
 
             if st == "proved-nonvacuous":
                 check_lean_name(proof.get("nonvacuous_lean_decl"), f"sequent {sid}.proof.nonvacuous_lean_decl")
@@ -561,7 +599,119 @@ def validate_graph(
                 if item["sequent_id"] not in seqs_by_id:
                     errors.append(f"bridge_transfers[{item.get('id')}]: unknown sequent_id {item['sequent_id']!r}")
 
-    # 6a. Validate Lean-certified bridge_cards[] and spec_claims[]
+    # 6a. Validate Lean-certified automated proposals (`proposals_accepted >= 15`), bridge_cards[], and spec_claims[]
+    native_composed_seqs = [
+        s for s in seqs if (s.get("proof") or {}).get("kind") == "native-composed"
+    ]
+    if check_views_on_disk:
+        accepted_cnt = cert_meta.get("proposals_accepted", 0)
+        downgraded_cnt = cert_meta.get("witness_mismatches_downgraded", -1)
+        if not isinstance(accepted_cnt, int) or accepted_cnt < 15:
+            errors.append(
+                f"graph.json: certifier.proposals_accepted={accepted_cnt!r} < 15 "
+                f"(run CertifyGraph.lean --proposals atlas/proposals.json)"
+            )
+        if downgraded_cnt != 0:
+            errors.append(
+                f"graph.json: certifier.witness_mismatches_downgraded={downgraded_cnt!r} != 0"
+            )
+        if len(native_composed_seqs) != accepted_cnt:
+            errors.append(
+                f"graph.json: native-composed sequent count {len(native_composed_seqs)} "
+                f"!= certifier.proposals_accepted ({accepted_cnt})"
+            )
+        for ns in native_composed_seqs:
+            if ns.get("status") != "proved-nonvacuous":
+                errors.append(
+                    f"sequent {ns['id']}: accepted native-composed proposal must be proved-nonvacuous "
+                    f"(got {ns.get('status')!r})"
+                )
+
+        # 6a-bis. Context-scoped variable-binding & permanent minimality invariants
+        native_min_count = sum(
+            1 for s in seqs
+            if s.get("signature_id") == "sig_native_ml" and s.get("proved_subset_minimal")
+        )
+        if native_min_count < 25:
+            errors.append(
+                f"graph.json: native proved_subset_minimal count {native_min_count} < 25 "
+                f"(MinimalityCountermodels.lean must stay certified in CertifyGraph.lean)"
+            )
+        mono_s = seqs_by_id.get("native_uniformLossStable_mono")
+        if mono_s is not None:
+            if mono_s["conclusion_id"] in set(mono_s.get("premise_ids", [])):
+                errors.append("VARIABLE-SCOPE REGRESSION: native_uniformLossStable_mono collapsed into a reflexive tautology")
+        pinsker_s = seqs_by_id.get("nseq_pinsker_ineq")
+        if pinsker_s is not None:
+            prob_prems = [
+                pid for pid in pinsker_s.get("premise_ids", [])
+                if "IsProbabilityMeasure" in str((props_by_id.get(pid) or {}).get("canonical_ast", ""))
+            ]
+            if len(prob_prems) < 2:
+                errors.append(
+                    f"VARIABLE-SCOPE REGRESSION: nseq_pinsker_ineq collapsed its two IsProbabilityMeasure premises "
+                    f"into {len(prob_prems)} premise(s)"
+                )
+            if not pinsker_s.get("proved_subset_minimal"):
+                errors.append("MINIMALITY REGRESSION: nseq_pinsker_ineq must be proved_subset_minimal=true")
+        for non_mod_sid in ("native_cnn_vs_mlp_sample_ratio", "native_r4_telgarsky_shallow_sep"):
+            nm_s = seqs_by_id.get(non_mod_sid)
+            if nm_s is not None:
+                for pid in nm_s.get("premise_ids", []):
+                    cast = str((props_by_id.get(pid) or {}).get("canonical_ast", ""))
+                    if ":Mod" in cast:
+                        errors.append(
+                            f"VARIABLE-SCOPE REGRESSION: non-modular theorem {non_mod_sid} collided with :Mod premise {cast!r}"
+                        )
+        cnn_s = seqs_by_id.get("native_cnn_vs_mlp_sample_ratio")
+        if cnn_s is not None and len(cnn_s.get("premise_ids", [])) < 4:
+            errors.append(
+                f"VARIABLE-SCOPE REGRESSION: native_cnn_vs_mlp_sample_ratio collapsed distinct Nat premises "
+                f"(expected 4, got {len(cnn_s.get('premise_ids', []))})"
+            )
+        pos_s = seqs_by_id.get("native_pos_real_implies_nonneg")
+        if pos_s is not None and pos_s.get("premise_ids"):
+            p_txt = str((props_by_id.get(pos_s["premise_ids"][0]) or {}).get("pretty", ""))
+            c_txt = str((props_by_id.get(pos_s["conclusion_id"]) or {}).get("pretty", ""))
+            if p_txt != "0 < r" or c_txt != "0 ≤ r":
+                errors.append(
+                    f"VARIABLE-SCOPE REGRESSION: native_pos_real_implies_nonneg rendered {p_txt!r} |- {c_txt!r} "
+                    f"(expected shared variable '0 < r' |- '0 ≤ r')"
+                )
+        ge2_s = seqs_by_id.get("native_ge2_implies_ge1")
+        if ge2_s is not None and ge2_s.get("premise_ids"):
+            p_txt = str((props_by_id.get(ge2_s["premise_ids"][0]) or {}).get("pretty", ""))
+            c_txt = str((props_by_id.get(ge2_s["conclusion_id"]) or {}).get("pretty", ""))
+            if p_txt != "2 ≤ k" or c_txt != "1 ≤ k":
+                errors.append(
+                    f"VARIABLE-SCOPE REGRESSION: native_ge2_implies_ge1 rendered {p_txt!r} |- {c_txt!r} "
+                    f"(expected shared variable '2 ≤ k' |- '1 ≤ k')"
+                )
+        if not PROPOSALS_PATH.exists():
+            errors.append(f"Missing untrusted proposal artifact {PROPOSALS_PATH.relative_to(ROOT)}")
+        else:
+            prop_doc = json.loads(PROPOSALS_PATH.read_text(encoding="utf-8"))
+            if prop_doc.get("trusted") is not False or prop_doc.get("certified_by_lean") is not False:
+                errors.append("ZERO-TCB VIOLATION: atlas/proposals.json must stamp trusted=false and certified_by_lean=false")
+            def _scan_proposals_zero_tcb(obj: Any, where: str) -> None:
+                if isinstance(obj, dict):
+                    if obj.get("certified_by_lean") is True:
+                        errors.append(f"ZERO-TCB VIOLATION: atlas/proposals.json stamps certified_by_lean=true at {where}")
+                    for forbidden in ("axioms", "nonvacuous_lean_decl", "tier", "status"):
+                        if forbidden in obj:
+                            errors.append(f"ZERO-TCB VIOLATION: atlas/proposals.json stamps {forbidden!r} at {where}")
+                    for k, v in obj.items():
+                        _scan_proposals_zero_tcb(v, f"{where}.{k}")
+                elif isinstance(obj, list):
+                    for idx_i, item_i in enumerate(obj):
+                        _scan_proposals_zero_tcb(item_i, f"{where}[{idx_i}]")
+            _scan_proposals_zero_tcb(prop_doc, "$")
+            if (
+                prop_doc.get("selected_count", -1) + prop_doc.get("unselected_count", -1)
+                != prop_doc.get("total_dags_discovered", -2)
+            ):
+                errors.append("atlas/proposals.json: selected_count + unselected_count != total_dags_discovered")
+
     bridge_cards = graph.get("bridge_cards", [])
     spec_claims = graph.get("spec_claims", [])
     if check_views_on_disk:

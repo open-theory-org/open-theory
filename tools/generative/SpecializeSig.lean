@@ -292,46 +292,160 @@ def isStructHypHead (head : String) : Bool :=
   head == "ProbabilityTheory.Kernel" ||
   head == "OpenTheory.Assumptions.Algorithm"
 
-/-! ### 3a. Argument-Preserving α-Normalized Canonical `Expr` Serializer & `target_head` Extractor -/
+/-! ### 3a. Context-Scoped, Shared-Telescope Canonical `Expr` Serializer & `target_head` Extractor -/
 
-def shortTypeTag (ty : Expr) : String :=
-  let ty := peelMDataAndLetHead ty
-  match ty.getAppFn with
-  | .const n _ =>
-      match n.toString with
-      | "OpenTheory.Assumptions.Setting" => "Setting"
-      | "MeasureTheory.Measure" =>
-          match ty.getAppArgs[0]? with
-          | some arg =>
-              match (peelMDataAndLetHead arg).getAppFn with
-              | .const m _ =>
-                  if m.toString == "MeasureTheory.Measure" then "MeasureOfMeasure"
-                  else if m.toString == "Prod" then "MeasureProd"
-                  else "Measure"
-              | .forallE _ _ _ _ => "MeasureDataset"
-              | _ => "Measure"
-          | none => "Measure"
-      | "ProbabilityTheory.Kernel" => "Kernel"
-      | "Equiv.Perm" => "Perm"
-      | "ZMod" => "ZMod"
-      | "Nat" => "Nat"
-      | "Real" => "Real"
-      | "NNReal" => "NNReal"
-      | "ENNReal" => "ENNReal"
-      | "Bool" => "Bool"
-      | "Set" => "Set"
-      | s =>
-          match n.componentsRev.head? with
-          | some (.str _ last) => last
-          | _ => s
-  | .forallE _ _ _ _ => "Fn"
-  | .sort u => if u.isZero then "Prop" else "Type"
-  | .fvar _ => "Elem"
-  | _ => "Val"
+/-- Collect `FVarId`s playing structural modulus (`ZMod p`) or sample-size (`Setting`/`Sample`/`sampleLaw`/
+`CoupledContext`/`Measure (Fin n → ...)`) roles directly from Lean `Expr`s. -/
+partial def collectRoleFVars (e : Expr) (modS sampleS : Std.HashSet FVarId) :
+    Std.HashSet FVarId × Std.HashSet FVarId :=
+  let e := e.consumeMData
+  match e with
+  | .app .. =>
+      e.withApp fun fn args =>
+        let (m0, s0) :=
+          match fn.consumeMData with
+          | .const n _ =>
+              let ns := n.toString
+              if ns == "ZMod" then
+                match (args[0]? : Option Expr).map Expr.consumeMData with
+                | some (Expr.fvar fid) => (modS.insert fid, sampleS)
+                | _ => (modS, sampleS)
+              else if ns == "OpenTheory.Assumptions.Setting" then
+                match (args[5]? : Option Expr).map Expr.consumeMData with
+                | some (Expr.fvar fid) => (modS, sampleS.insert fid)
+                | _ => (modS, sampleS)
+              else if ns == "StatLean.StatisticalLearning.Sample" ||
+                      ns == "StatLean.StatisticalLearning.sampleLaw" ||
+                      ns == "OpenTheory.Generative.CoupledContext" then
+                match (args[args.size - 1]? : Option Expr).map Expr.consumeMData with
+                | some (Expr.fvar fid) => (modS, sampleS.insert fid)
+                | _ => (modS, sampleS)
+              else if ns == "MeasureTheory.Measure" then
+                match (args[0]? : Option Expr) with
+                | some arg =>
+                    match arg.consumeMData with
+                    | .forallE _ dom _ _ =>
+                        let domC := dom.consumeMData
+                        match domC.getAppFn, (domC.getAppArgs[0]? : Option Expr).map Expr.consumeMData with
+                        | Expr.const ``Fin _, some (Expr.fvar fid) => (modS, sampleS.insert fid)
+                        | _, _ => (modS, sampleS)
+                    | _ => (modS, sampleS)
+                | none => (modS, sampleS)
+              else (modS, sampleS)
+          | _ => (modS, sampleS)
+        args.foldl (fun (accM, accS) a => collectRoleFVars a accM accS)
+          (collectRoleFVars fn m0 s0)
+  | .lam _ d b _ =>
+      let (m1, s1) := collectRoleFVars d modS sampleS
+      collectRoleFVars b m1 s1
+  | .forallE _ d b _ =>
+      let (m1, s1) := collectRoleFVars d modS sampleS
+      collectRoleFVars b m1 s1
+  | .letE _ t v b _ =>
+      let (m1, s1) := collectRoleFVars t modS sampleS
+      let (m2, s2) := collectRoleFVars v m1 s1
+      collectRoleFVars b m2 s2
+  | .proj _ _ inner => collectRoleFVars inner modS sampleS
+  | _ => (modS, sampleS)
+
+def isSampleDomainExpr (sampleNFVars : Std.HashSet FVarId) (dom : Expr) : Bool :=
+  let dom := peelMDataAndLetHead dom
+  match dom.getAppFn with
+  | .const n _ => n.toString == "StatLean.StatisticalLearning.Sample"
+  | .forallE _ d _ _ =>
+      let dC := d.consumeMData
+      match dC.getAppFn, (dC.getAppArgs[0]? : Option Expr) with
+      | Expr.const ``Fin _, some (Expr.fvar fid) => sampleNFVars.contains fid
+      | _, _ => false
+  | _ => false
+
+def isLossCodomainExpr (body : Expr) : Bool :=
+  match (peelMDataAndLetHead body) with
+  | .forallE _ _ ret _ =>
+      match (peelMDataAndLetHead ret).getAppFn with
+      | .const n _ => n.toString == "Real" || n.toString == "ENNReal"
+      | _ => false
+  | _ => false
+
+def shortTypeTag (modFVars sampleNFVars : Std.HashSet FVarId) (eOpt : Option Expr) (ty : Expr) : String :=
+  match eOpt with
+  | some (.fvar fid) =>
+      if modFVars.contains fid then "Mod"
+      else if sampleNFVars.contains fid then "SampleN"
+      else shortTypeTag modFVars sampleNFVars none ty
+  | _ =>
+      let ty := peelMDataAndLetHead ty
+      match ty.getAppFn with
+      | .const n _ =>
+          match n.toString with
+          | "OpenTheory.Assumptions.Setting" => "Setting"
+          | "MeasureTheory.Measure" =>
+              match ty.getAppArgs[0]? with
+              | some arg =>
+                  match (peelMDataAndLetHead arg).getAppFn with
+                  | .const m _ =>
+                      if m.toString == "MeasureTheory.Measure" then "MeasureOfMeasure"
+                      else if m.toString == "Prod" then "MeasureProd"
+                      else "Measure"
+                  | .forallE _ _ _ _ => "MeasureDataset"
+                  | _ => "Measure"
+              | none => "Measure"
+          | "ProbabilityTheory.Kernel" => "Kernel"
+          | "Equiv.Perm" => "Perm"
+          | "ZMod" => "ZMod"
+          | "Nat" => "Nat"
+          | "Real" => "Real"
+          | "NNReal" => "NNReal"
+          | "ENNReal" => "ENNReal"
+          | "Bool" => "Bool"
+          | "Set" => "Set"
+          | s =>
+              match n.componentsRev.head? with
+              | some (.str _ last) => last
+              | _ => s
+      | .forallE _ dom body _ =>
+          if isSampleDomainExpr sampleNFVars dom then "Learner"
+          else if isLossCodomainExpr body then "LossFn"
+          else "Fn"
+      | .sort u => if u.isZero then "Prop" else "Type"
+      | .fvar _ => "Elem"
+      | _ => "Val"
+
+def canonicalPrettyName (tag : String) (idx : Nat) : String :=
+  match tag with
+  | "Setting" => if idx == 0 then "s" else s!"s_{idx}"
+  | "Measure" => if idx == 0 then "μ" else s!"μ_{idx}"
+  | "MeasureProd" => if idx == 0 then "P" else if idx == 1 then "Q" else s!"P_{idx}"
+  | "MeasureDataset" => if idx == 0 then "S" else s!"S_{idx}"
+  | "MeasureOfMeasure" => if idx == 0 then "M" else s!"M_{idx}"
+  | "Kernel" => if idx == 0 then "κ" else s!"κ_{idx}"
+  | "Perm" => if idx == 0 then "π" else s!"π_{idx}"
+  | "Mod" => if idx == 0 then "p" else if idx == 1 then "q" else s!"p_{idx}"
+  | "SampleN" => if idx == 0 then "n" else s!"n_{idx}"
+  | "Nat" => if idx == 0 then "k" else s!"k_{idx}"
+  | "Real" => if idx == 0 then "r" else s!"r_{idx}"
+  | "NNReal" => if idx == 0 then "c" else s!"c_{idx}"
+  | "ENNReal" => if idx == 0 then "e" else s!"e_{idx}"
+  | "Learner" => if idx == 0 then "A" else s!"A_{idx}"
+  | "LossFn" => if idx == 0 then "ℓ" else s!"ℓ_{idx}"
+  | "Fn" => if idx == 0 then "f" else if idx == 1 then "g" else s!"f_{idx}"
+  | "Type" => if idx == 0 then "α" else if idx == 1 then "β" else if idx == 2 then "γ" else s!"α_{idx}"
+  | "ZMod" => if idx == 0 then "z" else s!"z_{idx}"
+  | "Bool" => if idx == 0 then "u" else s!"u_{idx}"
+  | "Set" => if idx == 0 then "E" else s!"E_{idx}"
+  | "Elem" => if idx == 0 then "x" else if idx == 1 then "y" else s!"x_{idx}"
+  | "CoupledContext" | "StreamContext" | "AdvOnlineContext" | "RandomSizeContext" |
+    "AdaptiveFactoredContext" | "SeqContext" | "ICLContext" | "GenMeasContext" |
+    "GenMetricContext" | "GenDiffContext" | "GenLatentContext" | "MultiDistContext" |
+    "AdaptContext" | "SaddleContext" | "PairedContext" | "ScaleContext" =>
+      if idx == 0 then "ctx" else s!"ctx_{idx}"
+  | _ => if idx == 0 then s!"v_{tag}" else s!"v_{tag}_{idx}"
 
 structure AlphaState where
   fvarMap : Std.HashMap FVarId String := {}
-  nextIdx : Nat := 0
+  byTag : Std.HashMap String Nat := {}
+  modFVars : Std.HashSet FVarId := {}
+  sampleNFVars : Std.HashSet FVarId := {}
 
 /-- Resolve a structure projection `.proj sName idx _` to `StructName.fieldName`. -/
 def projFieldName (env : Environment) (sName : Name) (idx : Nat) : String :=
@@ -340,10 +454,9 @@ def projFieldName (env : Environment) (sName : Name) (idx : Nat) : String :=
   | some fn => s!"{sName}.{fn}"
   | none => s!"{sName}.proj{idx}"
 
-/-- Argument-preserving, α-normalized canonical string of a Lean `Expr`.
-Preserves exact projection paths (`Setting.population` vs `Setting.sampling` vs `Setting.law`),
-concrete targets/constants (`id` vs `fun _ => true` vs free `f`), and explicit arguments while
-ignoring arbitrary binder/fvar names and implicit instance noise. -/
+/-- Argument-preserving, context-scoped α-normalized canonical string of a Lean `Expr`.
+Shares ONE `AlphaState` across all premises and the conclusion of a sequent so distinct
+variables (`η` vs `wd`, `β₁` vs `β₂`, `μ` vs `ν`, `ZMod p` modulus vs depth `D`) NEVER collide. -/
 partial def canonicalExprGo (env : Environment) (e : Expr) (depth : Nat) :
     StateT AlphaState MetaM String := do
   if depth > 24 then
@@ -359,11 +472,14 @@ partial def canonicalExprGo (env : Environment) (e : Expr) (depth : Nat) :
       | none =>
           let tyTag ← try
             let ty ← inferType e
-            pure (shortTypeTag (← instantiateMVars ty))
+            pure (shortTypeTag st.modFVars st.sampleNFVars (some e) (← instantiateMVars ty))
           catch _ =>
             pure "Var"
-          let lbl := s!"v{st.nextIdx}:{tyTag}"
-          set ({ fvarMap := st.fvarMap.insert fid lbl, nextIdx := st.nextIdx + 1 } : AlphaState)
+          let idx := st.byTag.getD tyTag 0
+          let lbl := s!"v{idx}:{tyTag}"
+          set ({ st with
+            fvarMap := st.fvarMap.insert fid lbl
+            byTag := st.byTag.insert tyTag (idx + 1) } : AlphaState)
           return lbl
   | .mvar mid => return s!"m({mid.name})"
   | .sort u => return if u.isZero then "Prop" else "Type"
@@ -433,8 +549,13 @@ partial def canonicalExprGo (env : Environment) (e : Expr) (depth : Nat) :
               rendered := rendered ++ [s]
             return s!"app({fnStr},{",".intercalate rendered})"
 
+def canonicalExprWithState (env : Environment) (st : AlphaState) (e : Expr) :
+    MetaM (String × AlphaState) := do
+  (canonicalExprGo env (← instantiateMVars e) 0).run st
+
 def canonicalExprStr (env : Environment) (e : Expr) : MetaM String := do
-  let (s, _) ← (canonicalExprGo env (← instantiateMVars e) 0).run {}
+  let (modS, sampleS) := collectRoleFVars (← instantiateMVars e) {} {}
+  let (s, _) ← canonicalExprWithState env { modFVars := modS, sampleNFVars := sampleS } e
   return s
 
 /-- Collect all `FVarId`s occurring in an `Expr`. -/
@@ -448,6 +569,58 @@ partial def collectFVarIds (e : Expr) (acc : Std.HashSet FVarId := {}) : Std.Has
   | .mdata _ inner => collectFVarIds inner acc
   | .proj _ _ inner => collectFVarIds inner acc
   | _ => acc
+
+/-- Build ONE shared sequent-wide `AlphaState` and canonicalized `LocalContext` across all
+premises and conclusion of a theorem telescope `xs`, pre-allocating slots per domain role tag
+in telescope order for every transitively referenced non-`Prop` binder. -/
+def initSequentAlpha (xs : Array Expr) (propExprs : Array Expr) : MetaM (AlphaState × LocalContext) := do
+  let mut modS : Std.HashSet FVarId := {}
+  let mut sampleS : Std.HashSet FVarId := {}
+  for x in xs do
+    let d ← x.fvarId!.getDecl
+    let ty ← instantiateMVars d.type
+    (modS, sampleS) := collectRoleFVars ty modS sampleS
+  for pe in propExprs do
+    (modS, sampleS) := collectRoleFVars (← instantiateMVars pe) modS sampleS
+  let mut usedFVars : Std.HashSet FVarId := {}
+  for pe in propExprs do
+    usedFVars := collectFVarIds (← instantiateMVars pe) usedFVars
+  let mut worklist := usedFVars.toList
+  while !worklist.isEmpty do
+    match worklist with
+    | [] => break
+    | fid :: rest =>
+        worklist := rest
+        if let some ldecl := (← getLCtx).find? fid then
+          let tyFVars := collectFVarIds (← instantiateMVars ldecl.type)
+          for nf in tyFVars do
+            unless usedFVars.contains nf do
+              usedFVars := usedFVars.insert nf
+              worklist := nf :: worklist
+  let mut st : AlphaState := { modFVars := modS, sampleNFVars := sampleS }
+  let mut canonLCtx ← getLCtx
+  let mut usedNames : Std.HashSet String := {}
+  for x in xs do
+    let fid := x.fvarId!
+    let d ← fid.getDecl
+    if !d.binderInfo.isInstImplicit then
+      let xTy ← instantiateMVars d.type
+      if !(← isProp xTy) && usedFVars.contains fid then
+        let tag := shortTypeTag modS sampleS (some x) xTy
+        let idx := st.byTag.getD tag 0
+        let canonLbl := s!"v{idx}:{tag}"
+        let baseName := canonicalPrettyName tag idx
+        let mut pname := baseName
+        let mut bump := 1
+        while usedNames.contains pname do
+          pname := s!"{baseName}_{bump}"
+          bump := bump + 1
+        usedNames := usedNames.insert pname
+        st := { st with
+          fvarMap := st.fvarMap.insert fid canonLbl
+          byTag := st.byTag.insert tag (idx + 1) }
+        canonLCtx := canonLCtx.setUserName fid (Name.mkSimple pname)
+  return (st, canonLCtx)
 
 /-- Compute the exact `[instImplicit]` typeclass binders from telescope `xs` transitively
 referenced by proposition expression `e` (needed to state `e` well-typedly). -/
@@ -627,9 +800,10 @@ directly from the Lean `Expr` `e` (NEVER collapsing distinct arguments like `s.p
 `s.sampling` vs `s.law`, or distinct `Task.Deterministic` targets).
 Assigns a **canonical minimal introducing context** determined strictly by the proposition's own
 formal symbols so identical Lean propositions share ONE `prop_id` across the entire theorem DAG! -/
-def canonicalAtomInfoMeta (env : Environment) (fallbackCtx : String) (e : Expr)
-    (headConst : String) (pretty : String) : MetaM (String × String × String) := do
-  let canon ← canonicalExprStr env e
+def canonicalAtomInfoWithStateMeta (env : Environment) (fallbackCtx : String) (st : AlphaState)
+    (e : Expr) (headConst : String) (pretty : String) :
+    MetaM (String × String × String × AlphaState) := do
+  let (canon, st') ← canonicalExprWithState env st e
   let has (sub : String) : Bool := (canon.splitOn sub).length > 1
   let minCtx :=
     match headConst with
@@ -712,7 +886,7 @@ def canonicalAtomInfoMeta (env : Environment) (fallbackCtx : String) (e : Expr)
           "ctx_info_theory"
         else
           fallbackCtx
-  return (minCtx, canon, pretty)
+  return (minCtx, canon, pretty, st')
 
 /-! ### 3b. Genuine Isolated Abstract `LocalContext` Typeclass Synthesis Check (`checkContextIsolation`) -/
 
@@ -1031,11 +1205,34 @@ def inferContextForDecl (declName : String) : String :=
   else
     "ctx_setting_iid"
 
-def isPublicCleanDecl (n : Name) : Bool :=
+def isStructFieldProj (env : Environment) (n : Name) : Bool :=
+  if env.isProjectionFn n then
+    true
+  else
+    match n with
+    | .str parent field =>
+        if Lean.isStructure env parent then
+          (Lean.getStructureFieldsFlattened env parent (includeSubobjectFields := true)).contains
+            (Name.mkSimple field)
+        else
+          false
+    | _ => false
+
+def isCompilerAuxComponent (s : String) : Bool :=
+  s.startsWith "match_" || s.startsWith "proof_" || s.startsWith "eq_" ||
+  s.startsWith "_" || s == "rec" || s == "recOn" || s == "casesOn" ||
+  s == "noConfusion" || s == "noConfusionType" || s == "congr_simp" ||
+  s == "inj" || s == "injEq" || s == "inj_iff" || s == "sizeOf_spec" ||
+  s == "below" || s == "brecOn" || s == "binductionOn" || s == "ctorIdx" ||
+  s == "eq_def" || s == "eq_unfold" || s == "mk" || s == "ofNat_ctorIdx" ||
+  s.startsWith "inst"
+
+def isPublicCleanDecl (env : Environment) (n : Name) : Bool :=
   !n.isInternalDetail && !n.isInternal &&
+  !isStructFieldProj env n &&
+  !Lean.isAuxRecursor env n &&
   !(n.components.any fun c => match c with
-    | .str _ s => s.startsWith "match_" || s.startsWith "proof_" || s.startsWith "eq_" ||
-                  s.startsWith "_" || s == "rec" || s == "casesOn" || s == "noConfusion"
+    | .str _ s => isCompilerAuxComponent s
     | _ => true)
 
 /-! ## 4. Structured Extraction Records -/
@@ -1106,22 +1303,62 @@ def extractTheoremMeta (env : Environment) (ruleId : String) (declName : Name)
   withCleanTelescope ty fun xs body => do
     unless ← isProp body do
       return none
-    let mut reqTCs : Array String := #[]
-    let mut structHyps : Array String := #[]
-    let mut prems : Array ExtractedPremise := #[]
-    let mut sideConds : Array String := #[]
+    let bodyInst ← instantiateMVars body
+    -- Collect all premise + conclusion Exprs to initialize ONE shared sequent-wide AlphaState
+    let mut propExprs : Array Expr := #[]
     for x in xs do
       let d ← x.fvarId!.getDecl
       let xTy ← instantiateMVars d.type
-      let xTyStr ← ppStr xTy
       let head := exprHeadConst xTy
       if d.binderInfo.isInstImplicit then
-        reqTCs := reqTCs.push xTyStr
         if (← isProp xTy) && isPropTypeclassPremiseHead head then
-          let (minCtx, canon, cleanPretty) ← canonicalAtomInfoMeta env ctxId xTy head xTyStr
+          propExprs := propExprs.push xTy
+      else if ← isProp xTy then
+        propExprs := propExprs.push xTy
+    propExprs := propExprs.push bodyInst
+    let (initSt, canonLCtx) ← initSequentAlpha xs propExprs
+    withLCtx canonLCtx (← getLocalInstances) do
+      let mut alphaSt := initSt
+      let mut reqTCs : Array String := #[]
+      let mut structHyps : Array String := #[]
+      let mut prems : Array ExtractedPremise := #[]
+      let mut sideConds : Array String := #[]
+      for x in xs do
+        let d ← x.fvarId!.getDecl
+        let xTy ← instantiateMVars d.type
+        let xTyStr ← ppStr xTy
+        let head := exprHeadConst xTy
+        if d.binderInfo.isInstImplicit then
+          reqTCs := reqTCs.push xTyStr
+          if (← isProp xTy) && isPropTypeclassPremiseHead head then
+            let (minCtx, canon, cleanPretty, stNext) ←
+              canonicalAtomInfoWithStateMeta env ctxId alphaSt xTy head xTyStr
+            alphaSt := stNext
+            let pid := mkNativePropId minCtx canon
+            let pReqTCs ← extractExprReqTypeclasses xs xTy
+            let pTargetHead := extractTargetHead env xTy
+            prems := prems.push {
+              name := d.userName.toString
+              propId := pid
+              minCtx := minCtx
+              headConst := head
+              targetHead := pTargetHead
+              canonicalAst := canon
+              pretty := cleanPretty
+              reqTypeclasses := pReqTCs
+              isSideCondition := false
+              fromTypeclass := true
+            }
+        else if ← isProp xTy then
+          let (minCtx, canon, cleanPretty, stNext) ←
+            canonicalAtomInfoWithStateMeta env ctxId alphaSt xTy head xTyStr
+          alphaSt := stNext
           let pid := mkNativePropId minCtx canon
           let pReqTCs ← extractExprReqTypeclasses xs xTy
           let pTargetHead := extractTargetHead env xTy
+          let isSide := isSideConditionHead head
+          if isSide then
+            sideConds := sideConds.push s!"({d.userName} : {xTyStr})"
           prems := prems.push {
             name := d.userName.toString
             propId := pid
@@ -1131,64 +1368,44 @@ def extractTheoremMeta (env : Environment) (ruleId : String) (declName : Name)
             canonicalAst := canon
             pretty := cleanPretty
             reqTypeclasses := pReqTCs
-            isSideCondition := false
-            fromTypeclass := true
+            isSideCondition := isSide
           }
-      else if ← isProp xTy then
-        let (minCtx, canon, cleanPretty) ← canonicalAtomInfoMeta env ctxId xTy head xTyStr
-        let pid := mkNativePropId minCtx canon
-        let pReqTCs ← extractExprReqTypeclasses xs xTy
-        let pTargetHead := extractTargetHead env xTy
-        let isSide := isSideConditionHead head
-        if isSide then
-          sideConds := sideConds.push s!"({d.userName} : {xTyStr})"
-        prems := prems.push {
-          name := d.userName.toString
-          propId := pid
-          minCtx := minCtx
-          headConst := head
-          targetHead := pTargetHead
-          canonicalAst := canon
-          pretty := cleanPretty
-          reqTypeclasses := pReqTCs
-          isSideCondition := isSide
-        }
-      else if isStructHypHead head then
-        let entry := s!"({d.userName} : {xTyStr})"
-        structHyps := structHyps.push entry
-        if head == "OpenTheory.DescentPath" || head == "OpenTheory.MuPScaling" then
-          sideConds := sideConds.push entry
-    let bodyInst ← instantiateMVars body
-    let bodyPretty ← ppStr bodyInst
-    let bodyHead := exprHeadConst bodyInst
-    let bodyTargetHead ← extractTargetHeadForDecl env declName xs bodyInst
-    let (cMinCtx, cCanon, cCleanPretty) ← canonicalAtomInfoMeta env ctxId bodyInst bodyHead bodyPretty
-    let cPid := mkNativePropId cMinCtx cCanon
-    let cReqTCs ← extractExprReqTypeclasses xs bodyInst
-    let tmpl := templateOpt.getD (inferClaimTemplate declName.toString bodyHead bodyPretty)
-    return some {
-      ruleId := ruleId
-      leanDecl := declName.toString
-      moduleName := moduleOf env declName
-      contextId := ctxId
-      claimTemplate := tmpl
-      tier := tier
-      reqTypeclasses := reqTCs
-      structHypotheses := structHyps
-      premises := prems
-      sideConditions := sideConds
-      conclPropId := cPid
-      conclMinCtx := cMinCtx
-      conclHead := bodyHead
-      conclTargetHead := bodyTargetHead
-      conclCanonicalAst := cCanon
-      conclPretty := cCleanPretty
-      conclReqTypeclasses := cReqTCs
-      fullTypePretty := fullPretty
-      axioms := axs
-      usedLibDecls := usedLib
-      tags := tags
-    }
+        else if isStructHypHead head then
+          let entry := s!"({d.userName} : {xTyStr})"
+          structHyps := structHyps.push entry
+          if head == "OpenTheory.DescentPath" || head == "OpenTheory.MuPScaling" then
+            sideConds := sideConds.push entry
+      let bodyPretty ← ppStr bodyInst
+      let bodyHead := exprHeadConst bodyInst
+      let bodyTargetHead ← extractTargetHeadForDecl env declName xs bodyInst
+      let (cMinCtx, cCanon, cCleanPretty, _) ←
+        canonicalAtomInfoWithStateMeta env ctxId alphaSt bodyInst bodyHead bodyPretty
+      let cPid := mkNativePropId cMinCtx cCanon
+      let cReqTCs ← extractExprReqTypeclasses xs bodyInst
+      let tmpl := templateOpt.getD (inferClaimTemplate declName.toString bodyHead bodyPretty)
+      return some {
+        ruleId := ruleId
+        leanDecl := declName.toString
+        moduleName := moduleOf env declName
+        contextId := ctxId
+        claimTemplate := tmpl
+        tier := tier
+        reqTypeclasses := reqTCs
+        structHypotheses := structHyps
+        premises := prems
+        sideConditions := sideConds
+        conclPropId := cPid
+        conclMinCtx := cMinCtx
+        conclHead := bodyHead
+        conclTargetHead := bodyTargetHead
+        conclCanonicalAst := cCanon
+        conclPretty := cCleanPretty
+        conclReqTypeclasses := cReqTCs
+        fullTypePretty := fullPretty
+        axioms := axs
+        usedLibDecls := usedLib
+        tags := tags
+      }
 
 def claimTemplatesJson : Json :=
   Json.arr #[
@@ -1322,8 +1539,11 @@ def autoScanPrefixes : List String := [
   "OpenTheory.Assumptions.Objective.",
   "OpenTheory.Assumptions.Population.",
   "OpenTheory.Assumptions.Task.",
+  "OpenTheory.Assumptions.Architecture.",
+  "OpenTheory.Assumptions.Sampling.",
   "OpenTheory.Assumptions.Holds.",
-  "OpenTheory.Assumptions.Setting."
+  "OpenTheory.Assumptions.Setting.",
+  "OpenTheory.Probability."
 ]
 
 def runMeta {α : Type} (env : Environment) (x : MetaM α) : IO α := do
@@ -1362,7 +1582,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
   for (n, ci) in env.constants.map₁.toList do
     match ci with
     | .thmInfo _ =>
-      if isPublicCleanDecl n && !seenDecls.contains n then
+      if isPublicCleanDecl env n && !seenDecls.contains n then
         let s := n.toString
         if let some pref := autoScanPrefixes.find? (s.startsWith ·) then
           byPrefix := byPrefix.insert pref ((byPrefix.getD pref #[]).push n)

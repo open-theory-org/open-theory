@@ -70,6 +70,82 @@ def index_decls_to_files() -> tuple[list[str], dict[str, set[str]]]:
     return all_files, decl_to_files
 
 
+CASE_STUDY_LAB_FILES: frozenset[str] = frozenset({
+    "Theory/Generative/RelabelledModAdd.lean",
+    "Theory/Generative/RelabelledModAddSampling.lean",
+    "Theory/Generative/RelabelledModAddNeural.lean",
+    "Theory/Generative/FoldedModAdd.lean",
+    "Theory/Generative/ModArithArchitectures.lean",
+    "Theory/Generative/ModArithDynamics.lean",
+    "Theory/Generative/ModArithPredictiveDynamics.lean",
+    "Theory/Generative/ModArithSOTAArchs.lean",
+    "Theory/Generative/ModArithWitnesses.lean",
+    "Theory/Generative/Task2TightAndNoise.lean",
+})
+
+M1_FROZEN_THEORY_FILES: frozenset[str] = frozenset({
+    "Theory/Generative/Milestone1.lean",
+    "Theory/Generative/Rules.lean",
+})
+
+_CANONICAL_ANCHOR_RE = re.compile(
+    r"\b(?:Assumptions\.Setting|WellPosedSetting|Assumptions\.Generative\.Contexts|"
+    r"CoupledContext|StreamContext|AdvOnlineContext|RandomSizeContext|AdaptiveFactoredContext|"
+    r"SeqContext|ICLContext|GenMeasContext|GenMetricContext|GenDiffContext|GenLatentContext|"
+    r"MultiDistContext|AdaptContext|SaddleContext|PairedContext|ScaleContext|"
+    r"Models\.Grammar|Grammar\.Arch|TorchLean|StatLean|Foundations\.Probability|"
+    r"OpenTheory\.Probability|OpenTheory\.Pillars|OpenTheory\.Assumptions)\b"
+)
+_STRUCT_DECL_RE = re.compile(r"^\s*structure\s+([A-Za-z0-9_']+)", re.MULTILINE)
+
+
+def audit_canonical_vocabulary(
+    excluded_by_cat: dict[str, list[str]] | None = None,
+) -> dict[str, Any]:
+    """Mechanically classify every `formal/core/Theory/**/*.lean` module by scope and canonical
+    vocabulary coupling so case-study lab LOC is never conflated with general DL core theory."""
+    deferred_slt = set((excluded_by_cat or {}).get("deferred-slt", []))
+    by_scope: dict[str, dict[str, Any]] = {
+        "core-canonical": {"files": 0, "lines": 0, "bespoke_structs": 0, "modules": []},
+        "case-study-lab": {"files": 0, "lines": 0, "bespoke_structs": 0, "modules": []},
+        "m1-frozen-foundation": {"files": 0, "lines": 0, "bespoke_structs": 0, "modules": []},
+        "deferred-slt": {"files": 0, "lines": 0, "bespoke_structs": 0, "modules": []},
+        "core-standalone": {"files": 0, "lines": 0, "bespoke_structs": 0, "modules": []},
+    }
+    for path in sorted((CORE_ROOT / "Theory").rglob("*.lean")):
+        rel = str(path.relative_to(CORE_ROOT))
+        text = path.read_text(encoding="utf-8")
+        lines = text.count("\n") + (1 if text and not text.endswith("\n") else 0)
+        n_structs = len(_STRUCT_DECL_RE.findall(check_lean_decls.mask_lean(text)))
+        if rel in M1_FROZEN_THEORY_FILES:
+            scope = "m1-frozen-foundation"
+        elif rel in deferred_slt:
+            scope = "deferred-slt"
+        elif rel in CASE_STUDY_LAB_FILES:
+            scope = "case-study-lab"
+        elif _CANONICAL_ANCHOR_RE.search(text):
+            scope = "core-canonical"
+        else:
+            scope = "core-standalone"
+        bucket = by_scope[scope]
+        bucket["files"] += 1
+        bucket["lines"] += lines
+        bucket["bespoke_structs"] += n_structs
+        bucket["modules"].append(rel)
+    return {
+        "by_scope": {
+            k: {
+                "files": v["files"],
+                "lines": v["lines"],
+                "bespoke_structs": v["bespoke_structs"],
+            }
+            for k, v in by_scope.items()
+        },
+        "core_standalone_modules": by_scope["core-standalone"]["modules"],
+        "case_study_lab_modules": by_scope["case-study-lab"]["modules"],
+    }
+
+
 def collect_certified_decls(graph: dict[str, Any]) -> set[str]:
     decls: set[str] = set()
     for s in graph.get("sequents", []):
@@ -243,6 +319,8 @@ def run_coverage_gate(
     if mapped_targets != expected_targets:
         errors.append(f"programme-coverage: target mismatch vs claims.toml")
 
+    vocab_audit = audit_canonical_vocabulary(excluded_by_cat)
+
     summary = {
         "total_core_files": len(all_files),
         "certified_core_files": len(covered_files),
@@ -254,6 +332,7 @@ def run_coverage_gate(
         "programme_profiles_mapped": len(mapped_profiles),
         "programme_targets_total": len(mapped_targets),
         "programme_targets_lean_certified": prog_cov["summary_counts"]["lean_certified_in_graph"],
+        "theory_vocabulary_audit": vocab_audit,
     }
     return errors, summary
 
@@ -265,6 +344,7 @@ def main() -> int:
         for e in errors:
             print(f"  - {e}", file=sys.stderr)
         return 1
+    va = summary["theory_vocabulary_audit"]["by_scope"]
     print(
         f"[OK] 100% repo-wide completeness gate passed: "
         f"{summary['certified_core_files']}/{summary['total_core_files']} formal/core files certified in graph.json "
@@ -272,7 +352,13 @@ def main() -> int:
         f"{summary['bridge_modules_indexed']}/{summary['bridge_modules_indexed']} Bridge modules indexed; "
         f"{summary['bridge_cards_covered']}/16 bridge cards; {summary['spec_claims_covered']}/9 spec claims; "
         f"{summary['programme_profiles_mapped']}/11 programme profiles mapped; "
-        f"{summary['programme_targets_lean_certified']}/{summary['programme_targets_total']} programme targets Lean-certified."
+        f"{summary['programme_targets_lean_certified']}/{summary['programme_targets_total']} programme targets Lean-certified.\n"
+        f"[SCOPE] Theory/ canonical-vocabulary audit: "
+        f"core-canonical={va['core-canonical']['files']} files ({va['core-canonical']['lines']}L, {va['core-canonical']['bespoke_structs']} structs), "
+        f"core-standalone={va['core-standalone']['files']} files ({va['core-standalone']['lines']}L, {va['core-standalone']['bespoke_structs']} structs), "
+        f"case-study-lab(M3-ModArith)={va['case-study-lab']['files']} files ({va['case-study-lab']['lines']}L, {va['case-study-lab']['bespoke_structs']} structs), "
+        f"m1-frozen={va['m1-frozen-foundation']['files']} files ({va['m1-frozen-foundation']['lines']}L), "
+        f"deferred-slt={va['deferred-slt']['files']} files ({va['deferred-slt']['lines']}L)."
     )
     return 0
 

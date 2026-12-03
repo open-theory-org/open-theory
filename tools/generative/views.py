@@ -1738,10 +1738,38 @@ def build_audit_view(
         for item in sorted(graph.get("enumeration_theorems", []), key=lambda x: str(x.get("id", x.get("lean_decl", ""))))
     ]
 
+    M1_CTXS = {"ctx_bare", "ctx_top", "ctx_metric", "ctx_meas", "ctx_prob", "ctx_cost", "ctx_borel_prob", "ctx_full"}
+    M3_LAB_CTXS = {"ctx_relabelled_modadd", "ctx_folded_modadd", "ctx_sota_architectures"}
+
+    scope_breakdown: dict[str, dict[str, int]] = {
+        "core_general_dl": {"total": 0, "proved_nonvacuous": 0, "native_composed": 0, "disproved": 0, "proved_subset_minimal": 0},
+        "m3_modarith_lab": {"total": 0, "proved_nonvacuous": 0, "native_composed": 0, "disproved": 0, "proved_subset_minimal": 0},
+        "m1_frozen_logic": {"total": 0, "proved_nonvacuous": 0, "native_composed": 0, "disproved": 0, "proved_subset_minimal": 0},
+    }
+    for s in seqs:
+        ctx_s = s.get("context_id", "")
+        if ctx_s in M1_CTXS or s.get("signature_id") == "sig0":
+            sc_key = "m1_frozen_logic"
+        elif ctx_s in M3_LAB_CTXS:
+            sc_key = "m3_modarith_lab"
+        else:
+            sc_key = "core_general_dl"
+        sb = scope_breakdown[sc_key]
+        sb["total"] += 1
+        if s.get("status") == "proved-nonvacuous":
+            sb["proved_nonvacuous"] += 1
+        if (s.get("proof") or {}).get("kind") == "native-composed":
+            sb["native_composed"] += 1
+        if s.get("status") == "disproved":
+            sb["disproved"] += 1
+        if s.get("proved_subset_minimal"):
+            sb["proved_subset_minimal"] += 1
+
     return {
         "schema_version": "1.0",
         "kind": "audit-view",
         "source_graph_schema": graph.get("schema_version", "1.0"),
+        "scope_breakdown": scope_breakdown,
         "toggle_summary": {
             "total_sequents": len(seqs),
             "substantive_count": substantive_count,
@@ -1851,7 +1879,23 @@ def render_audit_view_markdown(audit: dict[str, Any]) -> str:
         f"- **Isolation Theorems:** {ts['isolation_theorem_count']}",
         f"- **Enumeration & Soundness Theorems:** {ts['enumeration_theorem_count']}",
         "",
+        "## 6. Honest Scope Separation (General Core DL/SLT vs. M3 Modular-Arithmetic Lab vs. M1 Frozen Logic)",
+        "",
+        "| Scope Bucket | Total Sequents | `proved-nonvacuous` | `native-composed` | `disproved` | `proved_subset_minimal` |",
+        "|---|---:|---:|---:|---:|---:|",
     ]
+    sb_map = audit.get("scope_breakdown", {})
+    for sc_key, label in [
+        ("core_general_dl", "Core General DL / SLT (`Setting`, `Contexts`, `Bridge`, `Dynamics`, `Learning`)"),
+        ("m3_modarith_lab", "M3 Modular-Arithmetic Case-Study Lab (`ctx_relabelled_modadd`, `ctx_folded_modadd`, `ctx_sota_architectures`)"),
+        ("m1_frozen_logic", "M1 Frozen Logic & Isolation Foundation (`sig0`)"),
+    ]:
+        sc = sb_map.get(sc_key, {})
+        lines.append(
+            f"| {label} | {sc.get('total', 0)} | {sc.get('proved_nonvacuous', 0)} | "
+            f"{sc.get('native_composed', 0)} | {sc.get('disproved', 0)} | {sc.get('proved_subset_minimal', 0)} |"
+        )
+    lines.append("")
     return "\n".join(lines)
 
 
@@ -2090,6 +2134,17 @@ def render_summary_markdown(
             f"- **3-View Audit Toggle (`audit-view.md`):** "
             f"{au_ts['substantive_count']} substantive leaves vs. {au_ts['audit_only_count']} audit-only leaves (`tier1-logical`={au_ts['tier1_logical_count']}, vacuity={au_ts['vacuous_count']}, drop-one countermodels={au_ts['drop_one_countermodel_count']})"
         )
+        sb = audit_view.get("scope_breakdown", {})
+        if sb:
+            cg = sb.get("core_general_dl", {})
+            m3 = sb.get("m3_modarith_lab", {})
+            m1 = sb.get("m1_frozen_logic", {})
+            lines.append(
+                f"- **Scope Separation (General Core vs. M3 Lab vs. M1 Frozen):** "
+                f"core-general-dl={cg.get('total', 0)} ({cg.get('native_composed', 0)} composed, {cg.get('proved_subset_minimal', 0)} minimal), "
+                f"m3-modarith-lab={m3.get('total', 0)} ({m3.get('native_composed', 0)} composed, {m3.get('proved_subset_minimal', 0)} minimal), "
+                f"m1-frozen-logic={m1.get('total', 0)} ({m1.get('proved_subset_minimal', 0)} minimal)"
+            )
     lines += [
         "",
         "## Exact Lean-Computed Bounded Space Counts ($G_{k,b} = \\mathcal{P}_{k,b}$)",

@@ -1,5 +1,13 @@
 # OpenTheory plan
 
+> **Architecture reconciliation (2026-12-03):** This document defines the **verifiable-AI certificate track** (`specs/`, `catalog/`, `formal/core/Specs/`, `ot_kernel`). The companion **formal theory-exploration & Assumption/Theorem/Bridge lattice track** is specified in [`docs/design/FOUNDATIONS.md`](design/FOUNDATIONS.md), [`docs/design/SPEC.md`](design/SPEC.md), and [`docs/design/ROADMAP.md`](design/ROADMAP.md). Both tracks share one Lean 4.35 + Mathlib mathematical spine (`Assumptions.Setting` + `WellPosedSetting` / `Contexts`, `Models.Grammar.Arch`, `Bridge/`, and `Specs/`), audited jointly by `tools/generative/coverage_gate.py`, `tests/regression/check_generative.py`, and `lake comparator`.
+>
+> **Consolidation order into `main` (small, clean PRs):**
+> 1. **M0 integrity fixes** (`audit_axioms.lean`, `check_layers.py` reachability, `check_atlas.py` `B1` fix, `lean_source.py` `B5` lock fix, `statement_gate.py`, `check_catalog.py`).
+> 2. **`StatsMLlib` integration** (`statsmllib-dependency` → `feat/statsmllib-proved`: replaces dead vendored `FoML`, proves Rademacher/Dudley/approx-ERM bounds on `Setting` under the two-PR comparator workflow).
+> 3. **Foundational Lean core** (`Foundations/Probability/{TotalVariation,Pinsker,Wasserstein}.lean`, `Assumptions/Generative/{WellPosed,Guarded,Contexts,Optimizers}.lean`) as the single canonical vocabulary for new `Theory/` work.
+> 4. **Context-scoped generative engine & Bridge/minimality stack** (`SpecializeSig.lean`, `CertifyGraph.lean`, `deduce.py`, `views.py`, `MinimalityCountermodels.lean`, `coverage_gate.py`, and verified `atlas/graph.json`).
+
 Revised 2026-10-27, after the hollow modules were deleted. It covers the open/closed strategy,
 white-box certification, and what to build in which order.
 

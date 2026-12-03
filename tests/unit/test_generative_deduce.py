@@ -1670,5 +1670,141 @@ class FrontierSharpBracketsDagTests(unittest.TestCase):
         self.assertTrue(any("DefinitelyDoesNotExist" in e for e in errs_sc), errs_sc)
 
 
+class CompositionalDagDiscoveryTests(unittest.TestCase):
+    """Tests for Phase 2A rule-driven multi-step compositional DAG discovery (`deduce.py --compose-dags`)."""
+
+    def _multi_premise_catalog(self) -> dict:
+        p_wp = _native_prop("ctx_iid", "WellPosedSetting(v0:Setting)", "WellPosedSetting s", "WellPosedSetting", req_typeclasses=["MeasurableSpace[X]"], tags=["T1"])
+        p_pop = _native_prop("ctx_iid", "Population.Probability(Setting.population(v0:Setting))", "Population.Probability s.population", "OpenTheory.Assumptions.Population.Probability", req_typeclasses=["MeasurableSpace[X]"], tags=["T1"])
+        p_det = _native_prop("ctx_iid", "Task.Deterministic(Setting.task(v0:Setting),v1:Fn)", "Task.Deterministic s.task f", "OpenTheory.Assumptions.Task.Deterministic", req_typeclasses=["MeasurableSpace[X]"], tags=["T1"])
+        p_mkv = _native_prop("ctx_iid", "IsMarkovKernel(Setting.task(v0:Setting))", "IsMarkovKernel s.task", "ProbabilityTheory.IsMarkovKernel", req_typeclasses=["MeasurableSpace[X]"], tags=["T2"])
+        p_law = _native_prop("ctx_iid", "IsProbabilityMeasure(Setting.law(v0:Setting))", "IsProbabilityMeasure s.law", "MeasureTheory.IsProbabilityMeasure", req_typeclasses=["MeasurableSpace[X]"], tags=["T2"])
+        p_zo = _native_prop("ctx_iid", "ZeroOne(Setting.loss(v0:Setting))", "ZeroOne s.loss", "OpenTheory.Assumptions.Objective.ZeroOne", req_typeclasses=["MeasurableSpace[X]"], tags=["T1"])
+        p_b01 = _native_prop("ctx_iid", "Bounded01(Setting.loss(v0:Setting))", "Bounded01 s.loss", "OpenTheory.Assumptions.Objective.Bounded01", req_typeclasses=["MeasurableSpace[X]"], tags=["T2"])
+        p_iid = _native_prop("ctx_iid", "Sampling.IID(Setting.law(v0:Setting),Setting.sampling(v0:Setting))", "Sampling.IID s.law s.sampling", "OpenTheory.Assumptions.Sampling.IID", req_typeclasses=["MeasurableSpace[X]"], tags=["T2"])
+        p_fin = _native_prop("ctx_iid", "FiniteClass(Setting.model(v0:Setting))", "FiniteClass s.model", "OpenTheory.Assumptions.Architecture.FiniteClass", req_typeclasses=["MeasurableSpace[X]"], tags=["T2"])
+        p_le = _native_prop("ctx_iid", "LE.le(OfNat(Nat,1),v0:Nat)", "1 <= n", "LE.le", req_typeclasses=[], tags=["T3"])
+        p_gap = _native_prop("ctx_iid", "uniformDeviation(v0:Setting)", "uniformDeviation s <= bound", "OpenTheory.Regions.uniformDeviation_le", template="gen_gap", req_typeclasses=["MeasurableSpace[X]"], tags=["T4"])
+        p_dp = _native_prop("ctx_iid", "PureDP(v0:Fn,v1:Real)", "PureDP A eps", "OpenTheory.Generative.CoupledStabilityAndRobustness.PureDP", req_typeclasses=["MeasurableSpace[X]"], tags=["T2"])
+        p_stab_spec = _native_prop("ctx_iid", "OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable(lam(Fn,Fn),lam(Fn,Fn),HMul(v0:Real,v1:Real))", "UniformLossStable (dp A) loss (B * eps)", "OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable", req_typeclasses=["MeasurableSpace[X]"], tags=["T3"])
+        p_stab_gen = _native_prop("ctx_iid", "OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable(v0:Fn,v1:Fn,v2:Real)", "UniformLossStable A loss beta", "OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable", req_typeclasses=["MeasurableSpace[X]"], tags=["T3"])
+        p_transfer = _native_prop("ctx_iid", "nearTransfer(v0:Fn)", "trained_learner_near_transfer", "OpenTheory.Generative.CoupledStabilityAndRobustness.trained_learner_stability_near_transfer", template="bridge_near_transfer", req_typeclasses=["MeasurableSpace[X]"], tags=["T5"])
+        p_bogus_out = _native_prop("ctx_iid", "bogusArithOut(v0:Nat)", "bogusArithOut n", "OpenTheory.Bogus.arithOut", req_typeclasses=[], tags=["T6"])
+
+        return {
+            "schema_version": "1.0",
+            "extractor": "tools/generative/SpecializeSig.lean",
+            "signature_id": "sig_native_ml",
+            "contexts": [
+                {"id": "ctx_iid", "parent_ids": [], "active_structs": ["MeasurableSpace[X]"]},
+            ],
+            "propositions": [
+                p_wp, p_pop, p_det, p_mkv, p_law, p_zo, p_b01, p_iid, p_fin, p_le, p_gap,
+                p_dp, p_stab_spec, p_stab_gen, p_transfer, p_bogus_out,
+            ],
+            "rules": [
+                {"rule_id": "r_wp_pop", "lean_decl": "OpenTheory.Specs.Generative.wellPosed_probPop_of_setting", "module": "Specs.Generative.SeedTheory", "context_id": "ctx_iid", "claim_template": "identifiable", "tier": "tier2-substantive", "req_typeclasses": ["MeasurableSpace[X]"], "premise_ids": [p_wp["id"]], "side_conditions": [], "conclusion_id": p_pop["id"]},
+                {"rule_id": "r_det_mkv", "lean_decl": "OpenTheory.Specs.Generative.deterministic_markov_of_setting", "module": "Specs.Generative.SeedTheory", "context_id": "ctx_iid", "claim_template": "identifiable", "tier": "tier2-substantive", "req_typeclasses": ["MeasurableSpace[X]"], "premise_ids": [p_det["id"]], "side_conditions": [], "conclusion_id": p_mkv["id"]},
+                {"rule_id": "r_law", "lean_decl": "OpenTheory.Regions.isProbabilityMeasure_law", "module": "Theory.Regions.Identifiability", "context_id": "ctx_iid", "claim_template": "identifiable", "tier": "tier2-substantive", "req_typeclasses": ["MeasurableSpace[X]"], "premise_ids": [p_pop["id"], p_mkv["id"]], "side_conditions": [], "conclusion_id": p_law["id"]},
+                {"rule_id": "r_zo_b01", "lean_decl": "OpenTheory.Specs.Generative.zeroOne_bounded01_of_setting", "module": "Specs.Generative.SeedTheory", "context_id": "ctx_iid", "claim_template": "risk_upper", "tier": "tier2-substantive", "req_typeclasses": ["MeasurableSpace[X]"], "premise_ids": [p_zo["id"]], "side_conditions": [], "conclusion_id": p_b01["id"]},
+                {"rule_id": "r_ud", "lean_decl": "OpenTheory.Regions.uniformDeviation_le", "module": "Theory.Regions.Statistics", "context_id": "ctx_iid", "claim_template": "gen_gap", "tier": "tier2-substantive", "req_typeclasses": ["MeasurableSpace[X]"], "premise_ids": [p_law["id"], p_iid["id"], p_b01["id"], p_fin["id"], p_le["id"]], "side_conditions": [p_le["id"]], "conclusion_id": p_gap["id"]},
+                {"rule_id": "r_dp_stab", "lean_decl": "OpenTheory.Generative.CoupledStabilityAndRobustness.pureDP_implies_uniformLossStable", "module": "Theory.Generative.CoupledStabilityAndRobustness", "context_id": "ctx_iid", "claim_template": "gen_gap", "tier": "tier2-substantive", "req_typeclasses": ["MeasurableSpace[X]"], "premise_ids": [p_dp["id"]], "side_conditions": [], "conclusion_id": p_stab_spec["id"]},
+                {"rule_id": "r_stab_tr", "lean_decl": "OpenTheory.Bridge.Generative.TrainedTransferBridge.bridge_trained_learner_stability_near_transfer", "module": "Bridge.Generative.TrainedTransferBridge", "context_id": "ctx_iid", "claim_template": "bridge_near_transfer", "tier": "tier2-substantive", "req_typeclasses": ["MeasurableSpace[X]"], "premise_ids": [p_stab_gen["id"], p_iid["id"]], "side_conditions": [], "conclusion_id": p_transfer["id"]},
+                # Boilerplate & generic arithmetic decoys that MUST NEVER chain
+                {"rule_id": "r_congr", "lean_decl": "OpenTheory.Foo.bar.congr_simp", "module": "Foo", "context_id": "ctx_iid", "claim_template": "risk_upper", "tier": "tier2-substantive", "req_typeclasses": [], "premise_ids": [p_wp["id"]], "side_conditions": [], "conclusion_id": p_le["id"]},
+                {"rule_id": "r_arith_prod", "lean_decl": "OpenTheory.Bogus.width_ge_one", "module": "BogusA", "context_id": "ctx_iid", "claim_template": "risk_upper", "tier": "tier2-substantive", "req_typeclasses": [], "premise_ids": [p_wp["id"]], "side_conditions": [], "conclusion_id": p_le["id"]},
+                {"rule_id": "r_arith_cons", "lean_decl": "OpenTheory.Bogus.use_ge_one", "module": "BogusB", "context_id": "ctx_iid", "claim_template": "risk_upper", "tier": "tier2-substantive", "req_typeclasses": [], "premise_ids": [p_le["id"]], "side_conditions": [], "conclusion_id": p_bogus_out["id"]},
+                {"rule_id": "r_trivial_and", "lean_decl": "And.left", "module": "Init", "context_id": "ctx_iid", "claim_template": "risk_upper", "tier": "tier1-logical", "req_typeclasses": [], "premise_ids": [p_wp["id"]], "side_conditions": [], "conclusion_id": p_pop["id"]},
+                {"rule_id": "r_holds_mono", "lean_decl": "OpenTheory.Assumptions.Holds.mono", "module": "Assumptions.Basic", "context_id": "ctx_iid", "claim_template": "risk_upper", "tier": "tier2-substantive", "req_typeclasses": [], "premise_ids": [p_wp["id"]], "side_conditions": [], "conclusion_id": p_pop["id"]},
+                {"rule_id": "r_perm_symm", "lean_decl": "OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv_symm", "module": "Assumptions.Instances.RelabelledModularAddition", "context_id": "ctx_iid", "claim_template": "identifiable", "tier": "tier2-substantive", "req_typeclasses": [], "premise_ids": [p_pop["id"]], "side_conditions": [], "conclusion_id": p_law["id"]},
+            ],
+        }
+
+    def test_discover_compositional_dags_multi_premise_fan_in_and_zero_tcb(self):
+        cat = self._multi_premise_catalog()
+        res = deduce.discover_compositional_dags(cat, max_depth=4)
+        self.assertFalse(res["trusted"])
+        self.assertFalse(res["certified_by_lean"])
+        _assert_zero_python_tcb(self, res)
+        self.assertEqual(res["selected_count"] + res["unselected_count"], res["total_dags_discovered"])
+
+        # Must discover the 5-step multi-branch fan-in DAG ending at uniformDeviation_le (5 premises!)
+        decls_lists = [[st["lean_decl"] for st in p["steps"]] for p in res["proposals"]]
+        self.assertTrue(
+            any(
+                "OpenTheory.Regions.uniformDeviation_le" in ds
+                and "OpenTheory.Regions.isProbabilityMeasure_law" in ds
+                and "OpenTheory.Specs.Generative.zeroOne_bounded01_of_setting" in ds
+                and len(ds) >= 4
+                for ds in decls_lists
+            ),
+            f"Expected multi-branch fan-in DAG for uniformDeviation_le, got {decls_lists}",
+        )
+        # Must discover schematic specialization PureDP -> UniformLossStable -> near_transfer
+        self.assertTrue(
+            any(
+                ds == [
+                    "OpenTheory.Generative.CoupledStabilityAndRobustness.pureDP_implies_uniformLossStable",
+                    "OpenTheory.Bridge.Generative.TrainedTransferBridge.bridge_trained_learner_stability_near_transfer",
+                ]
+                for ds in decls_lists
+            ),
+            f"Expected schematic specialization PureDP -> transfer, got {decls_lists}",
+        )
+        # Boilerplate (.congr_simp), tier1-logical (And.left), Holds.* tautologies, permEquiv, and LE.le bridges MUST NOT appear
+        for ds in decls_lists:
+            self.assertFalse(any(d.endswith(".congr_simp") or d == "And.left" or d.startswith("OpenTheory.Assumptions.Holds.") or "permEquiv_" in d for d in ds), ds)
+            self.assertFalse("OpenTheory.Bogus.use_ge_one" in ds, f"Generic LE.le bridge leaked: {ds}")
+            self.assertGreaterEqual(len(ds), 2)
+            self.assertEqual(len(ds), len(set(ds)))
+
+    def test_discover_compositional_dags_tag_invariant_and_honest_cap(self):
+        cat = self._multi_premise_catalog()
+        cat_stripped = copy.deepcopy(cat)
+        for p in cat_stripped["propositions"]:
+            p["tags"] = []
+        r1 = deduce.discover_compositional_dags(cat, max_depth=4, max_proposals=3)
+        r2 = deduce.discover_compositional_dags(cat_stripped, max_depth=4, max_proposals=3)
+        self.assertEqual(r1, r2)
+        self.assertEqual(r1["selected_count"], 3)
+        self.assertEqual(r1["unselected_count"], r1["total_dags_discovered"] - 3)
+        self.assertGreater(r1["unselected_count"], 0)
+
+    def test_check_generative_rejects_single_step_duplicate_tier1_or_reflexive_composed(self):
+        base_graph = json.loads(check_generative.GRAPH_PATH.read_text(encoding="utf-8"))
+        known_decls = check_generative.check_lean_decls.declared_names()
+        composed_idx = next(
+            i for i, s in enumerate(base_graph["sequents"])
+            if (s.get("proof") or {}).get("kind") == "native-composed"
+        )
+        # 1. Single-step native-composed rejected
+        g1 = copy.deepcopy(base_graph)
+        g1["sequents"][composed_idx]["proof"]["steps"] = g1["sequents"][composed_idx]["proof"]["steps"][:1]
+        errs1, _ = check_generative.validate_graph(g1, known_lean_decls=known_decls)
+        self.assertTrue(any(">= 2 steps" in e for e in errs1), errs1)
+
+        # 2. Duplicate step lean_decls rejected
+        g2 = copy.deepcopy(base_graph)
+        st0 = g2["sequents"][composed_idx]["proof"]["steps"][0]
+        g2["sequents"][composed_idx]["proof"]["steps"] = [st0, copy.deepcopy(st0)]
+        errs2, _ = check_generative.validate_graph(g2, known_lean_decls=known_decls)
+        self.assertTrue(any("duplicate step lean_decls" in e for e in errs2), errs2)
+
+        # 3. tier1-logical native-composed rejected
+        g3 = copy.deepcopy(base_graph)
+        g3["sequents"][composed_idx]["tier"] = "tier1-logical"
+        errs3, _ = check_generative.validate_graph(g3, known_lean_decls=known_decls)
+        self.assertTrue(any("must be tier2-substantive" in e for e in errs3), errs3)
+
+        # 4. Reflexive tautology native-composed rejected
+        g4 = copy.deepcopy(base_graph)
+        cid = g4["sequents"][composed_idx]["conclusion_id"]
+        g4["sequents"][composed_idx]["premise_ids"] = sorted(
+            set(g4["sequents"][composed_idx]["premise_ids"]) | {cid}
+        )
+        errs4, _ = check_generative.validate_graph(g4, known_lean_decls=known_decls)
+        self.assertTrue(any("reflexive tautology" in e for e in errs4), errs4)
+
+
 if __name__ == "__main__":
     unittest.main()
