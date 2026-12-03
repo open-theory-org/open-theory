@@ -1,0 +1,344 @@
+# Explicit Repo-Wide Exclusions Manifest for OpenTheory Completeness Gate
+# (`tools/generative/coverage_gate.py`)
+#
+# Invariant: EVERY file under `formal/core/**/*.lean` MUST either:
+#   (a) be backed by at least one Lean-kernel-certified declaration in `atlas/graph.json`, OR
+#   (b) match an explicit, non-stale entry below with an honest category and rationale.
+#
+# Policy:
+# - Zero non-SLT theorem modules in `Theory/`, `Bridge/`, `Specs/`, or `Assumptions/Instances/`
+#   may appear here: all non-SLT theorem modules are certified directly in `atlas/graph.json`.
+# - Remaining Singular Learning Theory (SLT) sub-modules are explicitly marked `deferred-slt`
+#   (per project scope: AnalyticRLCT.exists_isRLCT and PlateauEndToEnd.{gd_plateau_end_to_end,
+#   stopping_rule_end_to_end} remain certified in graph.json; deeper SLT expansion is deferred).
+
+[meta]
+schema_version = "1.0"
+allowed_categories = [
+  "deferred-slt",
+  "generated-atlas",
+  "m1-frozen-foundation",
+  "foundation-infra",
+  "model-defs",
+  "assumptions-defs",
+  "checks-defs",
+  "properties-defs",
+  "scopes-defs",
+  "specs-defs",
+  "theory-defs",
+]
+
+# 1. Auto-generated Mathlib / TorchLean assumption primitives (120 files, 100% audited by check_atlas.py)
+[[prefix_exclusion]]
+prefix = "Assumptions/Generated/"
+category = "generated-atlas"
+reason = "Auto-generated Mathlib/TorchLean primitive catalog (120 files), 100% audited separately by tools/atlas/coverage.json and tests/regression/check_atlas.py."
+
+# 2. Explicitly deferred Singular Learning Theory (SLT) sub-modules (17 files)
+[[file_exclusion]]
+path = "Theory/Training/Singular/BalancedFlow.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/BalancedPlateau.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/MonomialBox.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/NormalCrossing.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/PlateauEstimator.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/PlateauFlow.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/PlateauModes.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/RRRLearningCoefficient.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/Resolution.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/Riccati.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/RiccatiLimit.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/ScaleInvariantPrior.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/StoppingRule.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/TruncationEvent.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/TruncationRank.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/TruncationRisk.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+[[file_exclusion]]
+path = "Theory/Training/Singular/WindowLimits.lean"
+category = "deferred-slt"
+reason = "SLT sub-module explicitly deferred (PlateauEndToEnd and AnalyticRLCT remain certified in graph.json)."
+
+# 3. Frozen Milestone 1 syntactic foundation definitions (used by Soundness, Milestone1, and CertifyGraph reflective proofs)
+[[file_exclusion]]
+path = "Foundations/Generative/Signature.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 finite budgeted signature definitions (exercised via Foundations/Generative/Soundness and Milestone1)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/Context.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 telescopic de Bruijn context definitions (exercised via Milestone1 and CertifyGraph)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/Syntax.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 stratified RawNode syntax definitions (exercised via Enumerate and Milestone1)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/Typing.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 typing judgment definitions (exercised via Soundness and Milestone1)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/Subst.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 substitution definitions and shifting lemmas (exercised via Soundness)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/Enumerate.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 exact-size enumeration definitions (exercised via Milestone1 enumeration theorems in graph.json)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/CheckDeriv.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 computable syntactic proof checker (exercised via reflective-deriv Eq.refl true checks in graph.json)."
+
+[[file_exclusion]]
+path = "Assumptions/Generative/InitialSig.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 initial signature sig0 definition (exercised via Milestone1 isolation/enumeration theorems)."
+
+# 4. Core infrastructure, probability/linear-algebra/optimization primitives, and pure definition files
+[[file_exclusion]]
+path = "Assumptions/Algorithm.lean"
+category = "assumptions-defs"
+reason = "Core Algorithm axis definitions (used across certified Setting and dynamics theorems)."
+
+[[file_exclusion]]
+path = "Assumptions/Basic.lean"
+category = "assumptions-defs"
+reason = "Core six-axis Setting and dataLaw definitions (used across certified Setting theorems)."
+
+[[file_exclusion]]
+path = "Assumptions/Extensions.lean"
+category = "assumptions-defs"
+reason = "Core stochastic-process / filtration assumption definitions (used by sibling L3 contexts)."
+
+[[file_exclusion]]
+path = "Assumptions/Sampling.lean"
+category = "assumptions-defs"
+reason = "Core Sampling axis definitions (IID, WithoutReplacement, MixtureOfIID, labelled)."
+
+[[file_exclusion]]
+path = "Assumptions/Task.lean"
+category = "assumptions-defs"
+reason = "Core Task axis definitions (Deterministic, Junta, Invariant, Lipschitz, AddHom)."
+
+[[file_exclusion]]
+path = "Checks/Bits.lean"
+category = "checks-defs"
+reason = "Executable bit-encoding primitive for Layer-0 Checks."
+
+[[file_exclusion]]
+path = "Checks/Budget.lean"
+category = "checks-defs"
+reason = "Executable budget-accounting primitive for Layer-0 Checks."
+
+[[file_exclusion]]
+path = "Checks/PoolRate.lean"
+category = "checks-defs"
+reason = "Executable pool-rate checker primitive (verified via Specs/PoolRate in spec_claims[])."
+
+[[file_exclusion]]
+path = "Checks/Registry.lean"
+category = "checks-defs"
+reason = "Layer-0 executable checker registry glue."
+
+[[file_exclusion]]
+path = "Foundations/Arithmetic/Kronecker.lean"
+category = "foundation-infra"
+reason = "Low-level Kronecker delta arithmetic helpers."
+
+[[file_exclusion]]
+path = "Foundations/Data/Foundation.lean"
+category = "foundation-infra"
+reason = "Low-level data/measure/risk foundation definitions."
+
+[[file_exclusion]]
+path = "Foundations/Data/Model.lean"
+category = "foundation-infra"
+reason = "Low-level spiked data model definitions."
+
+[[file_exclusion]]
+path = "Foundations/Data/Sample.lean"
+category = "foundation-infra"
+reason = "Low-level Sample structure definition."
+
+[[file_exclusion]]
+path = "Foundations/Data/Spectrum.lean"
+category = "foundation-infra"
+reason = "Low-level SpectralGap and eigenmode definitions."
+
+[[file_exclusion]]
+path = "Foundations/LinearAlgebra/HilbertSchmidt.lean"
+category = "foundation-infra"
+reason = "Low-level Hilbert-Schmidt norm helpers."
+
+[[file_exclusion]]
+path = "Foundations/LinearAlgebra/Perturbation.lean"
+category = "foundation-infra"
+reason = "Low-level matrix perturbation helpers."
+
+[[file_exclusion]]
+path = "Foundations/LinearAlgebra/RankTruncation.lean"
+category = "foundation-infra"
+reason = "Low-level SVD rank truncation helpers."
+
+[[file_exclusion]]
+path = "Foundations/Optimization/FiniteRidge.lean"
+category = "foundation-infra"
+reason = "Low-level finite-sample ridge optimization helpers."
+
+[[file_exclusion]]
+path = "Foundations/Optimization/Optimizers.lean"
+category = "foundation-infra"
+reason = "Low-level optimizer update definitions (GD/Momentum/Adam/SGD)."
+
+[[file_exclusion]]
+path = "Foundations/Optimization/Ridge.lean"
+category = "foundation-infra"
+reason = "Low-level Hilbert-space ridge optimization helpers."
+
+[[file_exclusion]]
+path = "Foundations/Probability/BinomialTail.lean"
+category = "foundation-infra"
+reason = "Low-level Clopper-Pearson / binomial tail helpers (used by HeldOut and EmpiricalBridgeCert)."
+
+[[file_exclusion]]
+path = "Foundations/Probability/ChernoffWitness.lean"
+category = "foundation-infra"
+reason = "Low-level Chernoff/Hoeffding concentration helpers."
+
+[[file_exclusion]]
+path = "Foundations/Probability/GaussianQuadratic.lean"
+category = "foundation-infra"
+reason = "Low-level Gaussian quadratic form helpers."
+
+[[file_exclusion]]
+path = "Foundations/Probability/JudgedSampling.lean"
+category = "foundation-infra"
+reason = "Low-level judged-sampling helpers (used by Specs/JudgedRate in spec_claims[])."
+
+[[file_exclusion]]
+path = "Foundations/Probability/SeedBlocks.lean"
+category = "foundation-infra"
+reason = "Low-level seed-block probability helpers."
+
+[[prefix_exclusion]]
+prefix = "Models/"
+category = "model-defs"
+reason = "Model representation definitions (TwoLayerNet, Torch.MLP, Grammar.Arch, Exact, QuantizedMLP, Attention, Residual, Transformer), exercised via ContextCanonical, Grammar.Properties, and all certified architecture/MLP theorems."
+
+[[file_exclusion]]
+path = "Properties/Basic.lean"
+category = "properties-defs"
+reason = "Layer-4 basic property predicates."
+
+[[file_exclusion]]
+path = "Properties/Prediction.lean"
+category = "properties-defs"
+reason = "Layer-4 prediction property predicates."
+
+[[file_exclusion]]
+path = "Scopes/Basic.lean"
+category = "scopes-defs"
+reason = "Layer-7 scope definitions (exercised via Scopes/OnRegion in spec_claims[])."
+
+[[file_exclusion]]
+path = "Specs/Basic.lean"
+category = "specs-defs"
+reason = "Layer-8 claim schema base definitions."
+
+[[file_exclusion]]
+path = "Specs/Cells.lean"
+category = "specs-defs"
+reason = "Layer-8 cell composition definitions."
+
+[[file_exclusion]]
+path = "Theory/Pillars.lean"
+category = "theory-defs"
+reason = "Core Pillar observable definitions (Identifiable, minimaxExcess, risk functionals — pure definitions)."
+
+[[file_exclusion]]
+path = "Theory/Representation/Gram.lean"
+category = "theory-defs"
+reason = "Gram matrix and feature-kernel definitions (pure definitions, used by FeatureLearningAdvantage and MultiStepSpectralBias)."
+
+[[file_exclusion]]
+path = "Theory/Training/Optimization/GradientFlow.lean"
+category = "theory-defs"
+reason = "DescentPath gradient-flow trajectory definition (0 theorems, exercised via Convergence and Dynamics)."
+
+[[file_exclusion]]
+path = "Theory/Training/Optimization/Loss.lean"
+category = "theory-defs"
+reason = "Empirical loss and residual definitions (pure definitions)."
+
+[[file_exclusion]]
+path = "Theory/Training/Parameterization/NTK.lean"
+category = "theory-defs"
+reason = "NTKScaling parameterization definition (pure definitions, exercised via TangentStep and ContinuousFeatureLearning)."
+

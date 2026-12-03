@@ -4,23 +4,31 @@
 
 ## Anti-Tautology & Progress Metrics
 
-- **Signatures:** 1
-- **Structural Extension DAG Contexts:** 8
-- **Unified Propositions:** 46
-- **Moore-Closure Assumption Classes:** 18
-- **Total Sequents:** 20
-  - `proved-nonvacuous`: 9
+- **Signatures:** 2
+- **Structural Extension DAG Contexts:** 24
+- **Unified Propositions:** 1295
+- **Moore-Closure Assumption Classes:** 488
+- **Total Sequents:** 675
+  - `proved-nonvacuous`: 625
   - `proved-antecedent-vacuous`: 1
+  - `proved-unwitnessed`: 2
   - `proved-vacuous`: 1
-  - `disproved` (polymorphic countermodels): 7
+  - `disproved` (polymorphic countermodels): 35
+  - `counterexample-candidate`: 0
   - `unresolved` (budget-scoped): 1
-  - `uninvestigated`: 1
-- **Substantive vs Logical Leverage (`DL-1`):** `tier2-substantive` = 9, `tier1-logical` = 2
-- **Permanently Subset-Minimal Sequents (`proved_subset_minimal = true`):** 3
-- **Lean-Certified Bridge Regions:** 4 (white-box=1, testable=1, untestable=2)
-- **Lean-Certified Bridge Transfers:** 2
+  - `uninvestigated`: 10
+  - `informal-target`: 0
+- **Substantive Compositional Leverage (`DL-1`):** `tier2-substantive` nonvacuous minimal = 600 (total `tier2-substantive` = 619, `tier1-logical` = 10)
+- **Permanently Subset-Minimal Sequents (`proved_subset_minimal = true`):** 7
+- **Bridge Region Classifications:** 491 (white-box=10, testable=9, untestable=26, bridge-open=446)
+- **Lean-Certified Bridge Transfers:** 23
+- **Lean-Certified Bridge Cards (`atlas/bridge/`):** 16
+- **Lean-Certified Spec Claims (`specs/claims/`):** 9
 - **Lean-Certified Isolation Theorems:** 10
-- **Lean-Certified Enumeration & Soundness Theorems:** 11
+- **Lean-Certified Enumeration & Soundness Theorems:** 12
+- **Frontier Compression & `[L_R, U_R]` Sharp Brackets (`frontier-brackets.md`):** 614 frontiers (collapsed `inherited_true`=4462, `open_frontier`=11); 53 brackets (`sealed`=22, `open-gap`=9, `upper-only`=13, `lower-only`=3, `open`=6)
+- **Composition Recipes vs. Logical Nesting (`composition-recipes.md`):** 20 structural recipes (`seq`/`par`/`scan`/`reparam`/`comp`) separated from 527 logical nesting edges (`R₂ ⊂ R₁`)
+- **3-View Audit Toggle (`audit-view.md`):** 665 substantive leaves vs. 10 audit-only leaves (`tier1-logical`=10, vacuity=2, drop-one countermodels=35)
 
 ## Exact Lean-Computed Bounded Space Counts ($G_{k,b} = \mathcal{P}_{k,b}$)
 
@@ -34,3 +42,19 @@
 | `ctx_cost` | ctx_bare | 1 | `k2_b1`=2, `k3_b0`=9, `k4_b0`=21 |
 | `ctx_borel_prob` | ctx_metric, ctx_prob | 13 | `k2_b1`=6, `k3_b0`=17, `k4_b0`=23 |
 | `ctx_full` | ctx_borel_prob, ctx_cost | 14 | `k2_b1`=6, `k3_b0`=21, `k4_b0`=39 |
+| `ctx_setting_wellposed` | ctx_prob | 56 | *(native templates)* |
+| `ctx_setting_iid` | ctx_setting_wellposed | 37 | *(native templates)* |
+| `ctx_setting_bridge_near` | ctx_borel_prob, ctx_setting_wellposed | 82 | *(native templates)* |
+| `ctx_training_dynamics` | ctx_metric | 21 | *(native templates)* |
+| `ctx_singular_slt` | ctx_borel_prob | 5 | *(native templates)* |
+| `ctx_info_theory` | ctx_prob | 24 | *(native templates)* |
+| `ctx_relabelled_modadd` | ctx_setting_wellposed | 26 | *(native templates)* |
+| `ctx_folded_modadd` | ctx_relabelled_modadd | 19 | *(native templates)* |
+| `ctx_l3_contexts` | ctx_setting_wellposed | 67 | *(native templates)* |
+| `ctx_sota_architectures` | ctx_folded_modadd | 14 | *(native templates)* |
+| `ctx_coupled_stability_robustness` | ctx_training_dynamics, ctx_setting_bridge_near | 39 | *(native templates)* |
+| `ctx_expanded_assumptions` | ctx_folded_modadd, ctx_l3_contexts | 17 | *(native templates)* |
+| `ctx_feature_learning` | ctx_training_dynamics, ctx_setting_iid | 10 | *(native templates)* |
+| `ctx_generative_dro` | ctx_info_theory, ctx_expanded_assumptions | 48 | *(native templates)* |
+| `ctx_depth_hierarchy` | ctx_training_dynamics, ctx_l3_contexts | 8 | *(native templates)* |
+| `ctx_sequence_icl` | ctx_training_dynamics, ctx_expanded_assumptions | 18 | *(native templates)* |

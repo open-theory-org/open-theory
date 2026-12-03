@@ -5,14 +5,18 @@
 
 ---
 
-## 1. Strategic Direction (Locked Across Sessions Before Launch)
+## 1. Strategic Direction (Locked Across Sessions)
 
-**Keep M1 intact (do NOT delete `formal/core/*/Generative/`)** as the clean formal-logic/isolation foundation, and switch **M2–M5** to **Native Lean + Systematic Templates**:
+**Keep M1 intact (do NOT delete `formal/core/*/Generative/`)** as the clean formal-logic/isolation foundation, and execute **Phases 0–2** under **Native Lean + Extensible Templates + Frontier/`[L_R, U_R]` Brackets + Composition**:
 
 - **Logic & checker:** Lean 4 itself (do NOT translate Deep Learning into `RawNode` de Bruijn ASTs).
-- **Predefined formal building blocks:** Real Lean predicates on each axis (`Task`, `Population`, `Sampling`, `Architecture`, `Algorithm`, `Objective`), reusing Mathlib (`InformationTheory.klDiv`, `SignedMeasure.totalVariation`), TorchLean, Hironaka, `StatLean`, `SLT`, `Assumptions.Setting` + `WellPosedSetting`, and all 4,682 existing OpenTheory theorems directly.
-- **Systematic claim space:** Predefined Lean claim templates over core observables (`risk`, `approxError`, `optError`, `genGap`, `Identifiable`, `minimaxLower`, `Bridge.Testable`, `Bridge.Untestable`, `Bridge.NearTransfer`) crossed with assumption regions.
-- **Same rigor & UI:** Lean `MetaM` (`SpecializeSig.lean`) + `CertifyGraph.lean` (`env.addDeclCore`, 0% Python TCB) → exact same `atlas/graph.json`, Moore-closure lattice, Hasse treemaps, Bridge Overlay (`views.py`), and zero hard-coded `T1`–`T6` taxonomy limits.
+- **Predefined formal building blocks & composition:** Real Lean predicates on each axis (`Task`, `Population`, `Sampling`, `Architecture`, `Algorithm`, `Objective`), jointly-measurable `WellPosedSetting`/`ennRisk` (`isProbabilityMeasure_learningLaw`), `Models.Grammar.Arch` composition combinators + preservation laws, and Mathlib (`InformationTheory.klDiv`, `SignedMeasure.totalVariation`), TorchLean, Hironaka, `StatLean`, `SLT`, and existing OpenTheory theorems directly.
+- **Open-world claim space & Frontier/Bracket compression:** Theorem zones emerge mechanically from Lean target symbols/observables (zero hard-coded `T1`–`T6` limits), compressed via **Frontier Tracking** (proved ceilings, disproved floors, zoomable open frontier) and quantitative **`[L_R, U_R]` sharp-rate brackets** pairing upper bounds with matching minimax/countermodel lower bounds.
+- **Zero-Python TCB & 3 Linked Views + Audit Toggle:** Isolated abstract-`LocalContext` `SpecializeSig.lean` (argument-preserving canonical `prop_id`s, non-empty `req_typeclasses`) + `CertifyGraph.lean` (`env.addDeclCore` + `Meta.isDefEq` alignment, DAG synthesis, real `proved_subset_minimal`) → `atlas/graph.json` → **Assumption Space** (with composition recipes), **Theorem Space** (Frontier + `[L_R, U_R]` brackets), **Bridge Overlay**, and **Audit toggle** (`views.py`).
+- **Phase 2 Dual-Task Validation Contract (reassess after Phase 2):**
+  1. **Task 1 — Modular Addition mod prime `p`** (and relabelled `f*_π(a,b) = π(π⁻¹a + π⁻¹b mod p)`).
+  2. **Task 2 — Composed Modular Arithmetic** `f_{p,q}(a,b) = ((a + b) mod p) mod q` for primes `q < p` (and relabelled form).
+  3. **Across core axes:** 4 sampling regimes (`WithoutReplacement`, `IID`, `Contaminated`, `SelectionBiased`), 3 architectures (`MLP`, `Transformer`, `SSM` via `Models.Grammar.Arch`), inits & all 4 optimizers (`SGD`, `Momentum`, `Adam`, `AdamW`), proving **100% end-to-end predictive Master Theorems** (identifiability, expressivity/compute, multi-step training dynamics & convergence time `T`, internal Fourier/2-stage modular representations, generalization & matching lower bounds, Bridge testers & `NearTransfer`) inside the explicitly specified restricted tractable slice `R_solved`, with unrestricted deep nonlinear random-init grokking cleanly typed as `open` frontier nodes above it.
 
 ---
 

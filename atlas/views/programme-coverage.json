@@ -1,0 +1,1354 @@
+{
+  "schema_version": "1.0",
+  "kind": "programme-coverage",
+  "trusted": false,
+  "scope_id": "deep-learning-v1",
+  "summary_counts": {
+    "total_profiles": 11,
+    "mapped_profiles": 11,
+    "total_targets": 76,
+    "lean_certified_in_graph": 14,
+    "published_external": 1,
+    "conjecture": 1,
+    "open_programme_target": 60
+  },
+  "profiles": [
+    {
+      "profile_id": "conv-residual",
+      "title": "Convolutional and residual networks",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_sota_architectures",
+        "ctx_setting_bridge_near"
+      ],
+      "capabilities": [
+        "expressivity",
+        "descent",
+        "population-risk",
+        "perturbations",
+        "compute",
+        "shift",
+        "init-scale",
+        "dataset-stability"
+      ]
+    },
+    {
+      "profile_id": "finite-mlp",
+      "title": "Finite-width nonlinear MLPs",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "capabilities": [
+        "expressivity",
+        "separation",
+        "descent",
+        "population-risk",
+        "hardness",
+        "perturbations",
+        "comparison",
+        "holdout",
+        "shift",
+        "calibration",
+        "dataset-stability",
+        "sample-scale"
+      ]
+    },
+    {
+      "profile_id": "latent-variable",
+      "title": "Latent-variable generative models",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "capabilities": [
+        "observational",
+        "population-risk",
+        "hardness",
+        "distribution",
+        "descent"
+      ]
+    },
+    {
+      "profile_id": "linear-plateau",
+      "title": "Deep linear matrix regression",
+      "formal_context_ids": [
+        "ctx_singular_slt",
+        "ctx_coupled_stability_robustness"
+      ],
+      "capabilities": [
+        "expressivity",
+        "descent",
+        "endpoint",
+        "population-risk",
+        "comparison",
+        "risk-limit"
+      ]
+    },
+    {
+      "profile_id": "online-neural",
+      "title": "Neural policies with interactive feedback",
+      "formal_context_ids": [
+        "ctx_expanded_assumptions",
+        "ctx_l3_contexts"
+      ],
+      "capabilities": [
+        "feedback",
+        "comparison",
+        "compute"
+      ]
+    },
+    {
+      "profile_id": "pretrained-adaptation",
+      "title": "Pretrained neural networks and low-rank adaptation",
+      "formal_context_ids": [
+        "ctx_expanded_assumptions",
+        "ctx_l3_contexts"
+      ],
+      "capabilities": [
+        "expressivity",
+        "descent",
+        "population-risk",
+        "comparison",
+        "compute"
+      ]
+    },
+    {
+      "profile_id": "recurrent-state",
+      "title": "Recurrent and state-space sequence models",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_relabelled_modadd"
+      ],
+      "capabilities": [
+        "expressivity",
+        "population-risk",
+        "perturbations",
+        "compute",
+        "horizon",
+        "descent"
+      ]
+    },
+    {
+      "profile_id": "score-diffusion",
+      "title": "Neural score and diffusion models",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "capabilities": [
+        "observational",
+        "distribution",
+        "compute",
+        "descent"
+      ]
+    },
+    {
+      "profile_id": "structured-tasks",
+      "title": "Structured synthetic learning problems",
+      "formal_context_ids": [
+        "ctx_relabelled_modadd",
+        "ctx_folded_modadd",
+        "ctx_feature_learning",
+        "ctx_setting_bridge_near"
+      ],
+      "capabilities": [
+        "observational",
+        "expressivity",
+        "descent",
+        "population-risk",
+        "hardness",
+        "testing",
+        "holdout"
+      ]
+    },
+    {
+      "profile_id": "transformer-sequence",
+      "title": "Autoregressive attention and sequence models",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "capabilities": [
+        "expressivity",
+        "separation",
+        "population-risk",
+        "perturbations",
+        "comparison",
+        "compute",
+        "horizon",
+        "descent",
+        "intervention",
+        "shift",
+        "calibration"
+      ]
+    },
+    {
+      "profile_id": "wide-feature",
+      "title": "Width limits and feature learning",
+      "formal_context_ids": [
+        "ctx_feature_learning",
+        "ctx_training_dynamics"
+      ],
+      "capabilities": [
+        "descent",
+        "endpoint",
+        "features",
+        "comparison",
+        "width-limit",
+        "init-scale",
+        "population-risk"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "adapter-best-rank-approximation",
+      "profile_id": "pretrained-adaptation",
+      "form_id": "approximation",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_expanded_assumptions",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "adapter-frozen-feature-risk",
+      "profile_id": "pretrained-adaptation",
+      "form_id": "risk",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_expanded_assumptions",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "adapter-inference-operation-count",
+      "profile_id": "pretrained-adaptation",
+      "form_id": "compute-frontier",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_expanded_assumptions",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "adapter-stationarity-certificate",
+      "profile_id": "pretrained-adaptation",
+      "form_id": "training-rate",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_expanded_assumptions",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "adapter-zero-factor-comparison",
+      "profile_id": "pretrained-adaptation",
+      "form_id": "comparison",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_expanded_assumptions",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "attention-ablation-output-change",
+      "profile_id": "transformer-sequence",
+      "form_id": "internal-intervention",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "autoregressive-rollout-tv",
+      "profile_id": "transformer-sequence",
+      "form_id": "horizon",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "bounded-attention-stability",
+      "profile_id": "transformer-sequence",
+      "form_id": "robustness",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "causal-prefix-realization",
+      "profile_id": "transformer-sequence",
+      "form_id": "approximation",
+      "programme_status": "conjecture",
+      "unified_status": "conjecture",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "conditional-context-value",
+      "profile_id": "transformer-sequence",
+      "form_id": "comparison",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "conv-frozen-feature-rate",
+      "profile_id": "conv-residual",
+      "form_id": "training-rate",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_sota_architectures",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "conv-gd-replacement-stability",
+      "profile_id": "conv-residual",
+      "form_id": "dataset-stability",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_sota_architectures",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "conv-invariant-linear-realization",
+      "profile_id": "conv-residual",
+      "form_id": "approximation",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_sota_architectures",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "conv-receptive-field-budget",
+      "profile_id": "conv-residual",
+      "form_id": "compute-frontier",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_sota_architectures",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "conv-shared-parameter-risk",
+      "profile_id": "conv-residual",
+      "form_id": "risk",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_sota_architectures",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [
+        "native_cnn_uniform_deviation_tail",
+        "native_cnn_vs_mlp_sample_ratio",
+        "native_cnn_covering_lt_mlp"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.ConvolutionalGeneralization.cnn_covering_strictly_smaller_than_mlp",
+        "OpenTheory.ConvolutionalGeneralization.cnn_vs_mlp_sample_complexity_ratio",
+        "OpenTheory.ConvolutionalGeneralization.conv_uniform_deviation_tail"
+      ]
+    },
+    {
+      "target_id": "convolution-fan-in-forward-scale",
+      "profile_id": "conv-residual",
+      "form_id": "initialization-scale",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_sota_architectures",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "convolution-shift-conditional-risk",
+      "profile_id": "conv-residual",
+      "form_id": "shift-risk",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_sota_architectures",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "diffusion-step-budget",
+      "profile_id": "score-diffusion",
+      "form_id": "compute-frontier",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "finite-impulse-response-realization",
+      "profile_id": "recurrent-state",
+      "form_id": "approximation",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_relabelled_modadd"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "frozen-tangent-endpoint",
+      "profile_id": "wide-feature",
+      "form_id": "endpoint",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_feature_learning",
+        "ctx_training_dynamics"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "language-model-compute-allocation",
+      "profile_id": "transformer-sequence",
+      "form_id": "compute-frontier",
+      "programme_status": "published",
+      "unified_status": "published-external",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "latent-elbo-posterior-gap",
+      "profile_id": "latent-variable",
+      "form_id": "generation",
+      "programme_status": "published",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [
+        "native_r5_elbo_exact_decomposition"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.Generative.GenerativeModelingTheory.elbo_exact_decomposition"
+      ]
+    },
+    {
+      "target_id": "latent-representation-hardness",
+      "profile_id": "latent-variable",
+      "form_id": "risk-lower",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "latent-symmetry-identifiability",
+      "profile_id": "latent-variable",
+      "form_id": "recover-law",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "latent-validation-risk",
+      "profile_id": "latent-variable",
+      "form_id": "risk",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "latent-variational-stationarity",
+      "profile_id": "latent-variable",
+      "form_id": "training-rate",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "linear-balanced-endpoint",
+      "profile_id": "linear-plateau",
+      "form_id": "endpoint",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_singular_slt",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "linear-early-versus-late",
+      "profile_id": "linear-plateau",
+      "form_id": "comparison",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_singular_slt",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "linear-flow-descent",
+      "profile_id": "linear-plateau",
+      "form_id": "training-rate",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_singular_slt",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "linear-head-policy-regret",
+      "profile_id": "online-neural",
+      "form_id": "regret",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_expanded_assumptions",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "linear-low-rank-tail",
+      "profile_id": "linear-plateau",
+      "form_id": "risk",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_singular_slt",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "linear-plateau-risk-limit",
+      "profile_id": "linear-plateau",
+      "form_id": "risk-limit",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_singular_slt",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [
+        "nseq_plateau_gd_end_to_end",
+        "nseq_singular_exists_isRLCT"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.Plateau.gd_plateau_end_to_end",
+        "OpenTheory.Singular.exists_isRLCT"
+      ]
+    },
+    {
+      "target_id": "linear-rank-approximation",
+      "profile_id": "linear-plateau",
+      "form_id": "approximation",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_singular_slt",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "linear-stopping-rule",
+      "profile_id": "linear-plateau",
+      "form_id": "endpoint",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_singular_slt",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [
+        "nseq_plateau_stopping_rule"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.Plateau.stopping_rule_end_to_end"
+      ]
+    },
+    {
+      "target_id": "mlp-batch-variance",
+      "profile_id": "finite-mlp",
+      "form_id": "comparison",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "mlp-binned-calibration",
+      "profile_id": "finite-mlp",
+      "form_id": "calibration",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "mlp-coupled-sgd-stability",
+      "profile_id": "finite-mlp",
+      "form_id": "dataset-stability",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "mlp-covariate-shift-bound",
+      "profile_id": "finite-mlp",
+      "form_id": "shift-risk",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "mlp-depth-beyond-three",
+      "profile_id": "finite-mlp",
+      "form_id": "separation",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "mlp-depth-separation",
+      "profile_id": "finite-mlp",
+      "form_id": "separation",
+      "programme_status": "published",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [
+        "native_r4_telgarsky_shallow_sep",
+        "native_r4_telgarsky_deep_sep",
+        "native_r4_telgarsky_grammar_mlp_lb"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.Generative.DepthSeparationAndHierarchy.telgarsky_exponential_depth_separation_deep",
+        "OpenTheory.Generative.DepthSeparationAndHierarchy.telgarsky_exponential_depth_separation_shallow",
+        "OpenTheory.Generative.DepthSeparationAndHierarchy.telgarsky_grammar_mlp_lower_bound"
+      ]
+    },
+    {
+      "target_id": "mlp-finite-class-risk",
+      "profile_id": "finite-mlp",
+      "form_id": "risk",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [
+        "nseq_uniformDeviation_le",
+        "native_trajGen_contractive_tail",
+        "native_finiteLearning_select_tail"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.FiniteLearning.select_tail",
+        "OpenTheory.Regions.uniformDeviation_le",
+        "OpenTheory.TrajectoryGeneralization.contractive_trajectory_generalization_tail"
+      ]
+    },
+    {
+      "target_id": "mlp-growing-class-uniform-gap",
+      "profile_id": "finite-mlp",
+      "form_id": "sample-scaling",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "mlp-heldout-law",
+      "profile_id": "finite-mlp",
+      "form_id": "heldout-law",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [
+        "nseq_universal_heldout_errors",
+        "nseq_heldOut_sound_setting",
+        "native_bridgeDemo_realWorld_heldout"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.Bridge.Demo.heldout_clopperPearson",
+        "OpenTheory.Regions.universal_heldout_errors",
+        "OpenTheory.heldOut_sound_setting"
+      ]
+    },
+    {
+      "target_id": "mlp-label-margin-certificate",
+      "profile_id": "finite-mlp",
+      "form_id": "robustness",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "mlp-minimax-finite-family",
+      "profile_id": "finite-mlp",
+      "form_id": "risk-lower",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "mlp-pl-rate",
+      "profile_id": "finite-mlp",
+      "form_id": "training-rate",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [
+        "native_jointPL_global_geometric_conv",
+        "native_jointPL_two_layer_pl",
+        "native_localSharpness_pl_geometric",
+        "native_precond_pl_geometric"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.JointPLConvergence.joint_two_layer_pl_inequality",
+        "OpenTheory.JointPLConvergence.mlp_global_geometric_convergence_to_zero_loss",
+        "OpenTheory.LocalSharpnessDescent.pl_trajectory_geometric_convergence",
+        "OpenTheory.PreconditionedDescent.preconditioned_pl_geometric_convergence"
+      ]
+    },
+    {
+      "target_id": "mlp-universal-approximation",
+      "profile_id": "finite-mlp",
+      "form_id": "approximation",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_depth_hierarchy",
+        "ctx_setting_iid",
+        "ctx_coupled_stability_robustness"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "mu-feature-motion",
+      "profile_id": "wide-feature",
+      "form_id": "feature-learning",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_feature_learning",
+        "ctx_training_dynamics"
+      ],
+      "certified_sequent_ids": [
+        "native_featureStep_fl_ge",
+        "native_r2_cont_mup_alignment_prob"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.FeatureStep.feature_learning_preactivation_step_ge",
+        "OpenTheory.Generative.ContinuousFeatureLearning.mup_one_step_continuous_alignment_prob"
+      ]
+    },
+    {
+      "target_id": "parity-local-test",
+      "profile_id": "structured-tasks",
+      "form_id": "structure-test",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_relabelled_modadd",
+        "ctx_folded_modadd",
+        "ctx_feature_learning",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [
+        "native_bridge_locate_linearity",
+        "native_bridge_linearity_localToGlobal"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.Bridge.linearity_localToGlobal",
+        "OpenTheory.Bridge.locate_linearity"
+      ]
+    },
+    {
+      "target_id": "policy-evaluation-sample-budget",
+      "profile_id": "online-neural",
+      "form_id": "compute-frontier",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_expanded_assumptions",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "policy-feature-approximation-loss",
+      "profile_id": "online-neural",
+      "form_id": "comparison",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_expanded_assumptions",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "recurrent-fading-memory",
+      "profile_id": "recurrent-state",
+      "form_id": "horizon",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_relabelled_modadd"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "recurrent-frozen-head-convergence",
+      "profile_id": "recurrent-state",
+      "form_id": "training-rate",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_relabelled_modadd"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "recurrent-heldout-mse",
+      "profile_id": "recurrent-state",
+      "form_id": "risk",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_relabelled_modadd"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "recurrent-input-stability",
+      "profile_id": "recurrent-state",
+      "form_id": "robustness",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_relabelled_modadd"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "residual-composition-robustness",
+      "profile_id": "conv-residual",
+      "form_id": "robustness",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_training_dynamics",
+        "ctx_sota_architectures",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [
+        "native_deepResidual_depth_indep_exp",
+        "native_resnet_step_contraction",
+        "native_resnet_rep_contraction"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.DeepResidualScaling.deepResidualChain_depth_independent_exp_bound",
+        "OpenTheory.resnet_representation_contraction_lipschitz",
+        "OpenTheory.resnet_step_contraction_le"
+      ]
+    },
+    {
+      "target_id": "reverse-kernel-error-budget",
+      "profile_id": "score-diffusion",
+      "form_id": "generation",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "score-determines-positive-density",
+      "profile_id": "score-diffusion",
+      "form_id": "recover-law",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "score-head-normal-equations",
+      "profile_id": "score-diffusion",
+      "form_id": "training-rate",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_generative_dro",
+        "ctx_l3_contexts"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "sequence-likelihood-shift",
+      "profile_id": "transformer-sequence",
+      "form_id": "shift-risk",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "sequence-log-risk",
+      "profile_id": "transformer-sequence",
+      "form_id": "risk",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "sequence-next-token-calibration",
+      "profile_id": "transformer-sequence",
+      "form_id": "calibration",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "state-space-operation-bound",
+      "profile_id": "recurrent-state",
+      "form_id": "compute-frontier",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_relabelled_modadd"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "structured-heldout-law",
+      "profile_id": "structured-tasks",
+      "form_id": "heldout-law",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_relabelled_modadd",
+        "ctx_folded_modadd",
+        "ctx_feature_learning",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [
+        "nseq_universal_heldout_errors",
+        "nseq_heldOut_sound_setting",
+        "native_bridgeDemo_realWorld_heldout"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.Bridge.Demo.heldout_clopperPearson",
+        "OpenTheory.Regions.universal_heldout_errors",
+        "OpenTheory.heldOut_sound_setting"
+      ]
+    },
+    {
+      "target_id": "structured-iid-identifies",
+      "profile_id": "structured-tasks",
+      "form_id": "recover-law",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_relabelled_modadd",
+        "ctx_folded_modadd",
+        "ctx_feature_learning",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [
+        "nseq_identifiable_law",
+        "native_instParity_junta",
+        "native_instModAdd_groupLaw"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.Assumptions.Instances.ModularAddition.target_groupLaw",
+        "OpenTheory.Assumptions.Instances.Parity.target_junta",
+        "OpenTheory.Regions.identifiable_law"
+      ]
+    },
+    {
+      "target_id": "structured-orthogonal-head-descent",
+      "profile_id": "structured-tasks",
+      "form_id": "training-rate",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_relabelled_modadd",
+        "ctx_folded_modadd",
+        "ctx_feature_learning",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "structured-parity-realization",
+      "profile_id": "structured-tasks",
+      "form_id": "approximation",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_relabelled_modadd",
+        "ctx_folded_modadd",
+        "ctx_feature_learning",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "structured-parity-risk",
+      "profile_id": "structured-tasks",
+      "form_id": "risk",
+      "programme_status": "target",
+      "unified_status": "lean-certified-in-graph",
+      "formal_context_ids": [
+        "ctx_relabelled_modadd",
+        "ctx_folded_modadd",
+        "ctx_feature_learning",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [
+        "native_r2_staircase_sample_complexity",
+        "native_bridgeDemo_sparseParity_chain"
+      ],
+      "certified_lean_decls": [
+        "OpenTheory.Bridge.Demo.sparseParity_chain",
+        "OpenTheory.Generative.SparseParityFeatureLearning.staircase_sample_complexity_generalization"
+      ]
+    },
+    {
+      "target_id": "structured-parity-small-sample-limit",
+      "profile_id": "structured-tasks",
+      "form_id": "risk-lower",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_relabelled_modadd",
+        "ctx_folded_modadd",
+        "ctx_feature_learning",
+        "ctx_setting_bridge_near"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "tangent-trajectory-width-limit",
+      "profile_id": "wide-feature",
+      "form_id": "width-limit",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_feature_learning",
+        "ctx_training_dynamics"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "transformer-frozen-head-convergence",
+      "profile_id": "transformer-sequence",
+      "form_id": "training-rate",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "truncated-context-obstruction",
+      "profile_id": "transformer-sequence",
+      "form_id": "separation",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_sequence_icl",
+        "ctx_training_dynamics",
+        "ctx_sota_architectures"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "uniform-tangent-conditioning-rate",
+      "profile_id": "wide-feature",
+      "form_id": "training-rate",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_feature_learning",
+        "ctx_training_dynamics"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "wide-linearization-risk-transfer",
+      "profile_id": "wide-feature",
+      "form_id": "risk",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_feature_learning",
+        "ctx_training_dynamics"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "wide-readout-initial-scale",
+      "profile_id": "wide-feature",
+      "form_id": "initialization-scale",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_feature_learning",
+        "ctx_training_dynamics"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    },
+    {
+      "target_id": "width-one-step-matched-comparison",
+      "profile_id": "wide-feature",
+      "form_id": "comparison",
+      "programme_status": "target",
+      "unified_status": "open-programme-target",
+      "formal_context_ids": [
+        "ctx_feature_learning",
+        "ctx_training_dynamics"
+      ],
+      "certified_sequent_ids": [],
+      "certified_lean_decls": []
+    }
+  ]
+}

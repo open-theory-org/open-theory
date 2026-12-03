@@ -22,11 +22,27 @@ structure WellPosedSetting {X Y O Θ U : Type*} {n : ℕ}
   markov_task : IsMarkovKernel s.task
   prob_sampling : IsProbabilityMeasure s.sampling
   prob_init : IsProbabilityMeasure s.algorithm.init
-  meas_step : ∀ (t : ℕ) (d : Fin n → X × Y), Measurable (s.algorithm.step t d)
+  meas_step : ∀ t : ℕ, Measurable (fun p : (Fin n → X × Y) × U => s.algorithm.step t p.1 p.2)
   prob_step : ∀ (t : ℕ) (d : Fin n → X × Y) (u : U), IsProbabilityMeasure (s.algorithm.step t d u)
   meas_params : Measurable s.algorithm.params
   nonempty_params : Nonempty Θ
-  meas_pointLoss : ∀ θ : Θ, Measurable (s.pointLoss θ)
+  meas_pointLoss : Measurable (fun p : Θ × (X × Y) => s.pointLoss p.1 p.2)
+
+/-- Fiberwise measurability of `s.algorithm.step t d` in the state `u`, derived from joint
+measurability in `(d, u)`. -/
+theorem WellPosedSetting.meas_step_fiber {X Y O Θ U : Type*} {n : ℕ}
+    [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace U] [MeasurableSpace Θ]
+    {s : Setting X Y O Θ U n} (h : WellPosedSetting s) (t : ℕ) (d : Fin n → X × Y) :
+    Measurable (s.algorithm.step t d) :=
+  (h.meas_step t).comp (measurable_const.prodMk measurable_id)
+
+/-- Fiberwise measurability of `s.pointLoss θ` in the example `z`, derived from joint
+measurability in `(θ, z)`. -/
+theorem WellPosedSetting.meas_pointLoss_fiber {X Y O Θ U : Type*} {n : ℕ}
+    [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace U] [MeasurableSpace Θ]
+    {s : Setting X Y O Θ U n} (h : WellPosedSetting s) (θ : Θ) :
+    Measurable (s.pointLoss θ) :=
+  h.meas_pointLoss.comp (measurable_const.prodMk measurable_id)
 
 /-- `ℝ≥0∞`-valued Lebesgue population risk for nonnegative losses: non-integrability evaluates to
 `∞` rather than Mathlib's Bochner `0`-junk (`MS-4`). -/

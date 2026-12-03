@@ -1,28 +1,31 @@
 #!/usr/bin/env python3
-"""Untrusted bounded conjecture enumeration and schematic deduction engine (SPEC.md §3.3, §4, §5).
+"""Untrusted bounded conjecture enumeration, schematic deduction & native-Lean lattice engine (SPEC.md §3–§5).
 
 ZERO-PYTHON TCB INVARIANT:
 This script is 100% outside the Trusted Computing Base. It NEVER stamps `certified_by_lean = true`,
 `axioms`, or verified theorem statuses into `atlas/graph.json`. Instead, it deterministically:
-  1. Enumerates exact bounded candidate premise subsets `sublists_len_le(pool, m)` across each
-     context in the structural extension DAG (mirroring Lean's `Foundations.Generative.sublistsLenLE`).
-  2. Runs a genuinely budgeted Tier-1 natural-deduction + schematic Tier-2 forward/backward
-     chaining search, emitting concrete `Deriv` proof-tree proposals (serializable for
-     `tools/generative/CertifyGraph.lean` to kernel-check via `checkDeriv` + `Eq.refl true`).
-  3. Supports **schematic Tier-2 rules with metavariables** so a single proved rule (e.g.
-     `ruleLipComp`, `ruleLipCont`, `ruleContMeas`, `ruleCostComp`) automatically composes to
-     arbitrary depth L (e.g. `f_3 ∘ (f_2 ∘ f_1)` -> `Lipschitz` -> `Continuous` -> `Measurable`)
-     whenever `req_structs ⊆ ctx.active_structs`.
-  4. Records honest, measured `search_budget` (`steps_used`, `max_steps`, `max_depth`) on every
-     `unresolved` candidate, and strictly excludes vacuous (`bot`-premise) rules from Horn closure
-     and subset-minimality proposals.
+  1. Preserves frozen Milestone 1 (`sig0`) bounded premise enumeration (`sublists_len_le`) and
+     schematic Tier-1/Tier-2 `RawNode` proof-tree proposal generation.
+  2. Provides the **Native Lean Guarded-Rule Lattice Engine** (`NativeContext`, `NativeRule`,
+     `rule_admissible_in_context`, `native_horn_closure`, `native_backward_chain`,
+     `propose_native_derivations`) operating directly on canonical native Lean proposition IDs
+     and `MetaM`-extracted guarded rules from `tools/generative/SpecializeSig.lean`.
+  3. Enforces strict typeclass & side-condition guard discipline (fixing B1 permanently): never
+     fires a rule whose `req_typeclasses` exceed `ctx.active_structs`, and never drops or collapses
+     non-empty `side_conditions` missing from `premise_ids`.
+  4. Records honest, measured `search_budget` (`steps_used`, `max_steps`, `budget_exhausted`) on
+     every candidate and emits deterministic Lean composition plan JSON (`certified_by_lean: false`)
+     consumable by `tools/generative/CertifyGraph.lean --proposals <file>`.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import itertools
 import json
+import re
 import sys
+from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -770,13 +773,15 @@ def explore_graph_file(
     budget = SearchBudget(max_steps=max_steps)
 
     # Filter propositions admissible in each context using structural guards
+    sigs = graph.get("signatures", [{}])
+    sig0 = next((s for s in sigs if s.get("id") == "sig0"), sigs[0] if sigs else {})
     preds_by_idx = {
         idx: set(p.get("req_structs", []))
-        for idx, p in enumerate(graph.get("signatures", [{}])[0].get("preds", []))
+        for idx, p in enumerate(sig0.get("preds", []))
     }
     ops_by_idx = {
         idx: set(o.get("req_structs", []))
-        for idx, o in enumerate(graph.get("signatures", [{}])[0].get("ops", []))
+        for idx, o in enumerate(sig0.get("ops", []))
     }
 
     def ast_req_structs(ast: dict[str, Any]) -> set[str]:
@@ -796,12 +801,19 @@ def explore_graph_file(
             req |= ast_req_structs(ast["arg"])
         elif k in ("all", "ex", "sep"):
             req |= ast_req_structs(ast["body"])
+        elif k == "native":
+            req |= set(ast.get("req_typeclasses", []))
         return req
 
     context_reports = []
     for ctx in graph.get("contexts", []):
+        if ctx.get("signature_id", "sig0") != "sig0":
+            continue
         active = set(ctx.get("active_structs", []))
-        ctx_pool = [p for p in props if ast_req_structs(p["ast"]) <= active]
+        ctx_pool = [
+            p for p in props
+            if p.get("min_signature_id", "sig0") == "sig0" and ast_req_structs(p["ast"]) <= active
+        ]
         report = explore_context(
             ctx_id=ctx["id"],
             active_structs=ctx.get("active_structs", []),
@@ -823,28 +835,1837 @@ def explore_graph_file(
     }
 
 
+# ---------------------------------------------------------------------------
+# Native Lean Guarded-Rule Lattice Engine (Milestones 2-5, 0% Python TCB)
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class NativeContext:
+    """Native Lean structural context in the extension DAG."""
+    id: str
+    active_structs: frozenset[str] = frozenset()
+    parent_ids: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class NativeRule:
+    """A `MetaM`-extracted guarded native Lean rule (`SpecializeSig.lean` contract).
+
+    Preserves exact required typeclasses (`req_typeclasses`) and side conditions
+    (`side_conditions`) so conditional / typeclass-guarded implications NEVER
+    collapse into unconditional Horn edges (fixes B1 permanently).
+    """
+    rule_id: str
+    lean_decl: str
+    req_typeclasses: tuple[str, ...]
+    premise_ids: tuple[str, ...]
+    side_conditions: tuple[str, ...]
+    conclusion_id: str
+    tier: str = "tier2-substantive"
+    context_id: str = ""
+    is_conditional: bool = False
+    vacuous: bool = False
+
+
+@dataclass
+class NativeClosureResult:
+    """Result of non-vacuous guarded Horn closure `Cl_R(A)` in a native context."""
+    context_id: str
+    seed_prop_ids: list[str]
+    closure_prop_ids: list[str]
+    derived_prop_ids: list[str]
+    provenance: dict[str, dict[str, Any]]
+    steps_used: int
+    rounds_used: int
+    budget_exhausted: bool = False
+
+
+@dataclass
+class NativeChainResult:
+    """Result of budgeted goal-directed backward chaining over guarded native rules."""
+    found: bool
+    steps: list[dict[str, Any]]
+    used_rules: list[str]
+    used_lean_decls: list[str]
+    req_typeclasses: list[str]
+    tier: str
+    steps_used: int
+    budget_exhausted: bool = False
+
+
+def native_context_from_dict(data: dict[str, Any]) -> NativeContext:
+    """Deserialize a native catalog context entry into `NativeContext`."""
+    return NativeContext(
+        id=str(data["id"]),
+        active_structs=frozenset(data.get("active_structs", [])),
+        parent_ids=tuple(data.get("parent_ids", [])),
+    )
+
+
+def native_rule_from_dict(data: dict[str, Any]) -> NativeRule:
+    """Deserialize a `SpecializeSig.lean` rule entry into `NativeRule` (never copies axioms/TCB)."""
+    req_tc = data.get("req_typeclasses")
+    if req_tc is None:
+        req_tc = data.get("req_structs", [])
+    return NativeRule(
+        rule_id=str(data["rule_id"]),
+        lean_decl=str(data["lean_decl"]),
+        req_typeclasses=tuple(req_tc),
+        premise_ids=tuple(data.get("premise_ids", [])),
+        side_conditions=tuple(data.get("side_conditions", [])),
+        conclusion_id=str(data["conclusion_id"]),
+        tier=str(data.get("tier", "tier2-substantive")),
+        context_id=str(data.get("context_id", "")),
+        is_conditional=bool(data.get("is_conditional", False)),
+        vacuous=bool(data.get("vacuous", False)),
+    )
+
+
+def native_closure_class_id(ctx_id: str, closure_prop_ids: list[str]) -> str:
+    """Canonical Moore-closure class ID bit-for-bit aligned with `CertifyGraph.closureClassId`."""
+    sorted_cl = sorted(set(closure_prop_ids))
+    key = f"{ctx_id}|{','.join(sorted_cl)}"
+    return f"cls:{ctx_id}:{hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]}"
+
+
+def native_assumption_set_id(ctx_id: str, prop_ids: list[str]) -> str:
+    """Canonical assumption set ID bit-for-bit aligned with `CertifyGraph.assumptionSetId`."""
+    sorted_pids = sorted(set(prop_ids))
+    key = f"{ctx_id}|{','.join(sorted_pids)}"
+    return f"aset:{ctx_id}:{hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]}"
+
+
+def _native_proposal_id(signature_id: str, ctx_id: str, premise_ids: list[str], conclusion_id: str) -> str:
+    sorted_prems = sorted(set(premise_ids))
+    key = f"{signature_id}|{ctx_id}|{','.join(sorted_prems)}|-|{conclusion_id}"
+    return f"plan:{ctx_id}:{hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]}"
+
+
+def _normalize_str_set(values: Any) -> set[str]:
+    """Normalize a string or iterable of strings into a set of non-empty stripped strings."""
+    if not values:
+        return set()
+    if isinstance(values, str):
+        s = values.strip()
+        return {s} if s else set()
+    out: set[str] = set()
+    for v in values:
+        if isinstance(v, str):
+            s = v.strip()
+            if s:
+                out.add(s)
+    return out
+
+
+def _prop_req_typeclasses(prop: dict[str, Any]) -> set[str]:
+    """Extract all required typeclasses/structs for a native proposition dict."""
+    ast = prop.get("ast") or {}
+    return (
+        _normalize_str_set(ast.get("req_typeclasses"))
+        | _normalize_str_set(ast.get("req_structs"))
+        | _normalize_str_set(prop.get("req_typeclasses"))
+        | _normalize_str_set(prop.get("req_structs"))
+    )
+
+
+def prop_admissible_in_context(prop: dict[str, Any], ctx: NativeContext) -> bool:
+    """Strictly verify that every required typeclass of `prop` is active in `ctx`.
+
+    Native propositions with non-empty `req_typeclasses` are NEVER leaked into contexts
+    lacking those typeclasses.
+    """
+    req = _prop_req_typeclasses(prop)
+    if not req:
+        return True
+    active = _normalize_str_set(ctx.active_structs)
+    return req <= active
+
+
+def _is_vacuous_bot_prop(prop: dict[str, Any] | None) -> bool:
+    """Return True iff `prop` represents syntactic falsum (`bot` / `False`)."""
+    if not prop:
+        return False
+    ast = prop.get("ast") or {}
+    if ast.get("kind") == "bot":
+        return True
+    head = str(ast.get("head") or "").strip()
+    if head in ("False", "Bot", "bot"):
+        return True
+    canon = str(prop.get("canonical_ast") or "").strip()
+    if canon in ("Bot", "bot", "False"):
+        return True
+    return False
+
+
+def _is_vacuous_bot_rule(
+    rule: NativeRule,
+    props_by_id: dict[str, dict[str, Any]] | None = None,
+) -> bool:
+    """Return True iff `rule` is a vacuous ex-falso / `bot` elimination rule."""
+    if rule.vacuous:
+        return True
+    if rule.rule_id.lower() in ("botelim", "rule_bot_elim", "exfalso", "false_elim"):
+        return True
+    if rule.lean_decl in ("False.elim", "False.rec", "absurd"):
+        return True
+    if props_by_id is not None:
+        for pid in rule.premise_ids:
+            if _is_vacuous_bot_prop(props_by_id.get(pid)):
+                return True
+    return False
+
+
+def _non_empty_side_conditions(rule: NativeRule) -> list[str]:
+    out: list[str] = []
+    for sc in rule.side_conditions:
+        if sc is None:
+            continue
+        if isinstance(sc, str):
+            if sc.strip():
+                out.append(sc)
+        else:
+            out.append(str(sc))
+    return out
+
+
+def rule_admissibility_reason(
+    rule: NativeRule,
+    ctx: NativeContext,
+    props_by_id: dict[str, dict[str, Any]] | None = None,
+) -> str | None:
+    """Return `None` iff `rule` is strictly admissible in `ctx`, else a diagnostic reason string.
+
+    Strict guard discipline (fixes B1 permanently):
+      1. Rejects vacuous rules (`rule.vacuous == True`) and vacuous `bot` / `False.elim` rules.
+      2. Requires `set(rule.req_typeclasses) <= set(ctx.active_structs)`.
+      3. When `props_by_id` is supplied, requires every premise and conclusion proposition's
+         `req_typeclasses` to be strictly contained in `ctx.active_structs` (so native
+         propositions with non-empty `req_typeclasses` NEVER leak via a rule).
+      4. Requires every non-empty `side_condition` to be explicitly present in `rule.premise_ids`
+         (so conditional rules can NEVER silently drop side conditions!).
+      5. Rejects `is_conditional == True` rules with empty `premise_ids`.
+    """
+    if rule.vacuous:
+        return "vacuous_rule"
+    if _is_vacuous_bot_rule(rule, props_by_id=props_by_id):
+        return "vacuous_bot_rule"
+    active = _normalize_str_set(ctx.active_structs)
+    missing_tc = sorted(_normalize_str_set(rule.req_typeclasses) - active)
+    if missing_tc:
+        return f"missing_typeclasses:{','.join(missing_tc)}"
+    if props_by_id is not None:
+        missing_prop_tc: set[str] = set()
+        involved_pids = list(rule.premise_ids) + list(_non_empty_side_conditions(rule)) + [rule.conclusion_id]
+        for pid in involved_pids:
+            p = props_by_id.get(pid)
+            if p is not None:
+                missing_prop_tc |= (_prop_req_typeclasses(p) - active)
+        if missing_prop_tc:
+            return f"missing_prop_typeclasses:{','.join(sorted(missing_prop_tc))}"
+    prem_set = set(rule.premise_ids)
+    missing_sc = sorted({sc for sc in _non_empty_side_conditions(rule) if sc not in prem_set})
+    if missing_sc:
+        return f"collapsed_side_conditions:{','.join(missing_sc)}"
+    if rule.is_conditional and not prem_set:
+        return "conditional_without_premises"
+    return None
+
+
+def rule_admissible_in_context(
+    rule: NativeRule,
+    ctx: NativeContext,
+    props_by_id: dict[str, dict[str, Any]] | None = None,
+) -> bool:
+    """Return True ONLY when `set(rule.req_typeclasses) <= ctx.active_structs`, all involved
+    proposition `req_typeclasses` (when `props_by_id` is given) are active in `ctx`, every
+    non-empty `side_condition` is explicitly included in `premise_ids`, and the rule is non-vacuous."""
+    return rule_admissibility_reason(rule, ctx, props_by_id=props_by_id) is None
+
+
+def _make_native_step(rule: NativeRule) -> dict[str, Any]:
+    """Emit a deterministic composition step consumable by `CertifyGraph.lean --proposals`."""
+    return {
+        "rule_id": rule.rule_id,
+        "lean_decl": rule.lean_decl,
+        "premise_ids": list(rule.premise_ids),
+        "conclusion_id": rule.conclusion_id,
+        "req_typeclasses": sorted(set(rule.req_typeclasses)),
+    }
+
+
+def _merge_step_chains(
+    prem_chains: list[list[dict[str, Any]]],
+    final_step: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Deterministically concatenate and deduplicate topological composition step chains."""
+    seen: set[tuple[str, str, tuple[str, ...], str]] = set()
+    merged: list[dict[str, Any]] = []
+    for chain in prem_chains:
+        for st in chain:
+            key = (st["rule_id"], st["lean_decl"], tuple(st["premise_ids"]), st["conclusion_id"])
+            if key not in seen:
+                seen.add(key)
+                merged.append(st)
+    fkey = (
+        final_step["rule_id"],
+        final_step["lean_decl"],
+        tuple(final_step["premise_ids"]),
+        final_step["conclusion_id"],
+    )
+    if fkey not in seen:
+        merged.append(final_step)
+    return merged
+
+
+def _chain_tier(steps: list[dict[str, Any]], rule_tier_by_id: dict[str, str], default_tier: str) -> str:
+    tiers = {rule_tier_by_id.get(st["rule_id"], default_tier) for st in steps}
+    if "tier2-substantive" in tiers:
+        return "tier2-substantive"
+    if "tier3-structural" in tiers:
+        return "tier3-structural"
+    return default_tier or "tier1-logical"
+
+
+def native_horn_closure(
+    rules: list[NativeRule] | tuple[NativeRule, ...],
+    ctx: NativeContext,
+    seed_prop_ids: list[str] | tuple[str, ...] | set[str] | frozenset[str],
+    max_steps: int | None = None,
+    props_by_id: dict[str, dict[str, Any]] | None = None,
+) -> NativeClosureResult:
+    """Non-vacuous guarded Horn closure computing exact `Cl_R(A)` and full provenance trace.
+
+    Only rules passing `rule_admissible_in_context(rule, ctx, props_by_id)` are fired
+    (strictly excluding vacuous `bot` rules and typeclass-violating rules). When `props_by_id`
+    is provided, inadmissible seeds with missing `req_typeclasses` are never leaked into the
+    closure. Each round snapshots known facts so shortest-depth derivations are discovered
+    deterministically. Every derived proposition records its exact topological `steps` chain
+    (`rule_id`, `lean_decl`, `premise_ids`, `conclusion_id`, `req_typeclasses`).
+    """
+    if props_by_id is not None:
+        seeds = sorted({
+            pid for pid in seed_prop_ids
+            if pid not in props_by_id or prop_admissible_in_context(props_by_id[pid], ctx)
+        })
+    else:
+        seeds = sorted(set(seed_prop_ids))
+    known: set[str] = set(seeds)
+    provenance: dict[str, dict[str, Any]] = {}
+
+    admissible = sorted(
+        (r for r in rules if rule_admissible_in_context(r, ctx, props_by_id=props_by_id)),
+        key=lambda r: (r.rule_id, r.lean_decl, r.premise_ids, r.conclusion_id),
+    )
+    rule_tier_by_id = {r.rule_id: r.tier for r in admissible}
+
+    steps_used = 0
+    rounds_used = 0
+    budget_exhausted = False
+
+    while True:
+        if max_steps is not None and steps_used >= max_steps and admissible:
+            budget_exhausted = True
+            break
+        rounds_used += 1
+        snapshot = frozenset(known)
+        round_new: dict[str, tuple[NativeRule, list[dict[str, Any]]]] = {}
+
+        for rule in admissible:
+            if max_steps is not None and steps_used >= max_steps:
+                budget_exhausted = True
+                break
+            steps_used += 1
+            concl = rule.conclusion_id
+            if concl in snapshot or concl in round_new:
+                continue
+            # Defense-in-depth: require BOTH premise_ids and all non-empty side_conditions in snapshot
+            req_prems = set(rule.premise_ids) | set(_non_empty_side_conditions(rule))
+            if req_prems <= snapshot:
+                prem_chains = [provenance[p]["steps"] for p in rule.premise_ids if p in provenance]
+                full_steps = _merge_step_chains(prem_chains, _make_native_step(rule))
+                round_new[concl] = (rule, full_steps)
+
+        if not round_new:
+            break
+
+        for concl in sorted(round_new.keys()):
+            rule, full_steps = round_new[concl]
+            known.add(concl)
+            chain_tier = _chain_tier(full_steps, rule_tier_by_id, rule.tier)
+            tc_set = {tc for st in full_steps for tc in st["req_typeclasses"]}
+            if props_by_id is not None:
+                for st in full_steps:
+                    for pid in list(st["premise_ids"]) + [st["conclusion_id"]]:
+                        if pid in props_by_id:
+                            tc_set |= _prop_req_typeclasses(props_by_id[pid])
+            all_tcs = sorted(tc_set)
+            provenance[concl] = {
+                "rule_id": rule.rule_id,
+                "lean_decl": rule.lean_decl,
+                "premise_ids": list(rule.premise_ids),
+                "conclusion_id": concl,
+                "req_typeclasses": all_tcs,
+                "tier": chain_tier,
+                "steps": full_steps,
+                "used_rules": sorted({st["rule_id"] for st in full_steps}),
+                "used_lean_decls": sorted({st["lean_decl"] for st in full_steps}),
+            }
+
+        if budget_exhausted:
+            break
+
+    closure_sorted = sorted(known)
+    derived_sorted = sorted(known - set(seeds))
+    return NativeClosureResult(
+        context_id=ctx.id,
+        seed_prop_ids=seeds,
+        closure_prop_ids=closure_sorted,
+        derived_prop_ids=derived_sorted,
+        provenance=provenance,
+        steps_used=steps_used,
+        rounds_used=rounds_used,
+        budget_exhausted=budget_exhausted,
+    )
+
+
+def native_backward_chain(
+    rules: list[NativeRule] | tuple[NativeRule, ...],
+    ctx: NativeContext,
+    seed_prop_ids: list[str] | tuple[str, ...] | set[str] | frozenset[str],
+    goal_id: str,
+    max_steps: int = 256,
+    max_depth: int = 8,
+    props_by_id: dict[str, dict[str, Any]] | None = None,
+) -> NativeChainResult:
+    """Budgeted goal-directed backward chaining over strictly admissible native Lean rules."""
+    if props_by_id is not None:
+        if goal_id in props_by_id and not prop_admissible_in_context(props_by_id[goal_id], ctx):
+            return NativeChainResult(
+                found=False,
+                steps=[],
+                used_rules=[],
+                used_lean_decls=[],
+                req_typeclasses=[],
+                tier="none",
+                steps_used=0,
+                budget_exhausted=False,
+            )
+        seed_set = frozenset(
+            pid for pid in seed_prop_ids
+            if pid not in props_by_id or prop_admissible_in_context(props_by_id[pid], ctx)
+        )
+    else:
+        seed_set = frozenset(seed_prop_ids)
+    admissible = sorted(
+        (r for r in rules if rule_admissible_in_context(r, ctx, props_by_id=props_by_id)),
+        key=lambda r: (r.rule_id, r.lean_decl, r.premise_ids, r.conclusion_id),
+    )
+    rule_tier_by_id = {r.rule_id: r.tier for r in admissible}
+    by_concl: dict[str, list[NativeRule]] = {}
+    for r in admissible:
+        by_concl.setdefault(r.conclusion_id, []).append(r)
+
+    steps_counter = [0]
+    exhausted = [False]
+    memo_ok: dict[str, list[dict[str, Any]]] = {}
+
+    def prove(target: str, depth: int, visiting: frozenset[str]) -> list[dict[str, Any]] | None:
+        if target in seed_set:
+            return []
+        if target in memo_ok:
+            return memo_ok[target]
+        if depth > max_depth or target in visiting:
+            return None
+        candidates = by_concl.get(target, [])
+        if not candidates:
+            return None
+        next_visiting = visiting | {target}
+        for rule in candidates:
+            if steps_counter[0] >= max_steps:
+                exhausted[0] = True
+                return None
+            steps_counter[0] += 1
+            req_prems = list(rule.premise_ids)
+            # Defense-in-depth: ensure no non-empty side condition is ever skipped
+            for sc in _non_empty_side_conditions(rule):
+                if sc not in req_prems:
+                    req_prems.append(sc)
+            prem_chains: list[list[dict[str, Any]]] = []
+            ok = True
+            for prem in req_prems:
+                sub = prove(prem, depth + 1, next_visiting)
+                if sub is None:
+                    ok = False
+                    break
+                prem_chains.append(sub)
+            if ok:
+                chain = _merge_step_chains(prem_chains, _make_native_step(rule))
+                memo_ok[target] = chain
+                return chain
+        return None
+
+    chain = prove(goal_id, 0, frozenset())
+    if chain is None:
+        return NativeChainResult(
+            found=False,
+            steps=[],
+            used_rules=[],
+            used_lean_decls=[],
+            req_typeclasses=[],
+            tier="none",
+            steps_used=steps_counter[0],
+            budget_exhausted=exhausted[0],
+        )
+    tier = _chain_tier(chain, rule_tier_by_id, "tier1-logical") if chain else "tier1-logical"
+    tc_set = {tc for st in chain for tc in st["req_typeclasses"]}
+    if props_by_id is not None:
+        for st in chain:
+            for pid in list(st["premise_ids"]) + [st["conclusion_id"]]:
+                if pid in props_by_id:
+                    tc_set |= _prop_req_typeclasses(props_by_id[pid])
+    return NativeChainResult(
+        found=True,
+        steps=chain,
+        used_rules=sorted({st["rule_id"] for st in chain}),
+        used_lean_decls=sorted({st["lean_decl"] for st in chain}),
+        req_typeclasses=sorted(tc_set),
+        tier=tier,
+        steps_used=steps_counter[0],
+        budget_exhausted=False,
+    )
+
+
+def propose_native_derivations(
+    catalog: dict[str, Any],
+    max_premise_size: int = 2,
+    max_steps: int = 256,
+    max_candidates_per_ctx: int | None = None,
+    max_depth: int = 8,
+) -> dict[str, Any]:
+    """Generate deterministic untrusted Lean composition plans from a `SpecializeSig.lean` catalog.
+
+    ZERO-PYTHON TCB:
+      - Always sets `certified_by_lean = False` and `trusted = False`.
+      - NEVER stamps `axioms` on any proposal or context entry.
+      - Uses exact `sublists_len_le(ctx_prop_ids, max_premise_size)` over admissible native props.
+      - Combines guarded forward Horn closure (`native_horn_closure`) with goal-directed
+        backward chaining (`native_backward_chain`) fallback whenever forward budget is exhausted.
+      - Computes subset-minimality proposals, weakest-class proposals, and Moore-closure classes.
+    """
+    calculus_id = "D_native_guarded_horn_v1"
+    signature_id = str(catalog.get("signature_id", "sig_native_ml"))
+    contexts = sorted(
+        (native_context_from_dict(c) for c in catalog.get("contexts", [])),
+        key=lambda c: c.id,
+    )
+    all_rules = [native_rule_from_dict(r) for r in catalog.get("rules", [])]
+    propositions = sorted(catalog.get("propositions", []), key=lambda p: p["id"])
+    props_by_id = {p["id"]: p for p in propositions}
+
+    all_proposals: list[dict[str, Any]] = []
+    all_unresolved: list[dict[str, Any]] = []
+    context_reports: list[dict[str, Any]] = []
+
+    for ctx in contexts:
+        # Strict req_typeclasses isolation: native propositions with non-empty req_typeclasses
+        # are NEVER admitted into contexts lacking any of those typeclasses.
+        ctx_props = [p for p in propositions if prop_admissible_in_context(p, ctx)]
+        ctx_prop_ids = [p["id"] for p in ctx_props]
+
+        admissible_rules: list[NativeRule] = []
+        blocked_rules: list[dict[str, Any]] = []
+        for rule in sorted(all_rules, key=lambda r: (r.rule_id, r.lean_decl, r.premise_ids, r.conclusion_id)):
+            reason = rule_admissibility_reason(rule, ctx, props_by_id=props_by_id)
+            if reason is None:
+                admissible_rules.append(rule)
+            else:
+                blocked_rules.append({
+                    "rule_id": rule.rule_id,
+                    "lean_decl": rule.lean_decl,
+                    "reason": reason,
+                    "req_typeclasses": sorted(set(rule.req_typeclasses)),
+                    "side_conditions": list(rule.side_conditions),
+                })
+
+        if len(ctx_prop_ids) <= 40:
+            prem_subsets = sublists_len_le(ctx_prop_ids, max_premise_size)
+            closure_by_prem: dict[tuple[str, ...], NativeClosureResult] = {}
+            for prem_list in prem_subsets:
+                closure_by_prem[tuple(prem_list)] = native_horn_closure(
+                    admissible_rules, ctx, prem_list, max_steps=max_steps, props_by_id=props_by_id
+                )
+        else:
+            # Dowling-Gallier inverted-index Horn closure + exact rule-firing seed generation:
+            # precomputes base closure Cl(empty) once and indexes positive-premise rules by premise prop.
+            ctx_prop_set = set(ctx_prop_ids)
+            rule_tier_by_id = {r.rule_id: r.tier for r in admissible_rules}
+            adm_req_prems: list[frozenset[str]] = [
+                frozenset(r.premise_ids) | frozenset(_non_empty_side_conditions(r))
+                for r in admissible_rules
+            ]
+            zero_prem_idxs = [i for i, rp in enumerate(adm_req_prems) if not rp]
+            rules_by_prem: dict[str, list[int]] = defaultdict(list)
+            for i, rp in enumerate(adm_req_prems):
+                for p in rp:
+                    rules_by_prem[p].append(i)
+
+            def fast_horn_closure(
+                seed_list: list[str],
+                base_known: set[str] | None = None,
+                base_prov: dict[str, dict[str, Any]] | None = None,
+            ) -> NativeClosureResult:
+                seeds = sorted(set(seed_list))
+                known: set[str] = set(seeds) if base_known is None else (set(base_known) | set(seeds))
+                provenance: dict[str, dict[str, Any]] = {} if base_prov is None else dict(base_prov)
+                candidate_idxs: set[int] = set(zero_prem_idxs) if base_known is None else set()
+                for p in seeds:
+                    if base_known is None or p not in base_known:
+                        candidate_idxs.update(rules_by_prem.get(p, ()))
+                steps_used = 0
+                rounds_used = 0
+                budget_exhausted = False
+                while candidate_idxs:
+                    if max_steps is not None and steps_used >= max_steps:
+                        budget_exhausted = True
+                        break
+                    rounds_used += 1
+                    snapshot = frozenset(known)
+                    round_new: dict[str, tuple[NativeRule, list[dict[str, Any]]]] = {}
+                    for ridx in sorted(candidate_idxs):
+                        if max_steps is not None and steps_used >= max_steps:
+                            budget_exhausted = True
+                            break
+                        steps_used += 1
+                        rule = admissible_rules[ridx]
+                        concl = rule.conclusion_id
+                        if concl in snapshot or concl in round_new:
+                            continue
+                        if adm_req_prems[ridx] <= snapshot:
+                            prem_chains = [provenance[p]["steps"] for p in rule.premise_ids if p in provenance]
+                            full_steps = _merge_step_chains(prem_chains, _make_native_step(rule))
+                            round_new[concl] = (rule, full_steps)
+                    if not round_new:
+                        break
+                    next_cands: set[int] = set()
+                    for concl in sorted(round_new.keys()):
+                        rule, full_steps = round_new[concl]
+                        known.add(concl)
+                        next_cands.update(rules_by_prem.get(concl, ()))
+                        chain_tier = _chain_tier(full_steps, rule_tier_by_id, rule.tier)
+                        tc_set = {tc for st in full_steps for tc in st["req_typeclasses"]}
+                        if props_by_id is not None:
+                            for st in full_steps:
+                                for pid in list(st["premise_ids"]) + [st["conclusion_id"]]:
+                                    if pid in props_by_id:
+                                        tc_set |= _prop_req_typeclasses(props_by_id[pid])
+                        provenance[concl] = {
+                            "rule_id": rule.rule_id,
+                            "lean_decl": rule.lean_decl,
+                            "premise_ids": list(rule.premise_ids),
+                            "conclusion_id": concl,
+                            "req_typeclasses": sorted(tc_set),
+                            "tier": chain_tier,
+                            "steps": full_steps,
+                            "used_rules": sorted({st["rule_id"] for st in full_steps}),
+                            "used_lean_decls": sorted({st["lean_decl"] for st in full_steps}),
+                        }
+                    candidate_idxs = next_cands
+                    if budget_exhausted:
+                        break
+                return NativeClosureResult(
+                    context_id=ctx.id,
+                    seed_prop_ids=seeds,
+                    closure_prop_ids=sorted(known),
+                    derived_prop_ids=sorted(known - set(seeds)),
+                    provenance=provenance,
+                    steps_used=steps_used,
+                    rounds_used=rounds_used,
+                    budget_exhausted=budget_exhausted,
+                )
+
+            cl_empty = fast_horn_closure([])
+            base_known = set(cl_empty.closure_prop_ids)
+            base_prov = cl_empty.provenance
+
+            seed_keys: set[tuple[str, ...]] = {()}
+            single_firers: set[str] = set()
+            co_prems: dict[str, set[str]] = defaultdict(set)
+            for i, rp in enumerate(adm_req_prems):
+                rprems = sorted(p for p in rp if p not in base_known)
+                if all(p in ctx_prop_set for p in rprems) and rprems:
+                    if len(rprems) <= max_premise_size:
+                        seed_keys.add(tuple(rprems))
+                        if len(rprems) == 1:
+                            single_firers.add(rprems[0])
+                    if len(rprems) == 2 and max_premise_size >= 2:
+                        co_prems[rprems[0]].add(rprems[1])
+                        co_prems[rprems[1]].add(rprems[0])
+            if max_premise_size >= 2 and single_firers:
+                for p1 in sorted(single_firers):
+                    cl1 = fast_horn_closure([p1], base_known=base_known, base_prov=base_prov)
+                    newly_derived = [q for q in cl1.closure_prop_ids if q not in base_known]
+                    for q in newly_derived:
+                        for p2 in co_prems.get(q, ()):
+                            if p2 != p1 and p2 in ctx_prop_set:
+                                seed_keys.add(tuple(sorted((p1, p2))))
+            prem_subsets = [list(k) for k in sorted(seed_keys, key=lambda x: (len(x), x))]
+            closure_by_prem = {
+                tuple(pl): (cl_empty if not pl else fast_horn_closure(pl, base_known=base_known, base_prov=base_prov))
+                for pl in prem_subsets
+            }
+
+        total_candidate_space = len(prem_subsets) * len(ctx_prop_ids)
+
+        # Group Moore-closure equivalence classes for all bounded subsets
+        classes_map: dict[str, dict[str, Any]] = {}
+        for prem_list in prem_subsets:
+            pkey = tuple(prem_list)
+            cl_res = closure_by_prem[pkey]
+            cls_id = native_closure_class_id(ctx.id, cl_res.closure_prop_ids)
+            if cls_id not in classes_map:
+                classes_map[cls_id] = {
+                    "closure_class_id": cls_id,
+                    "context_id": ctx.id,
+                    "closure_prop_ids": cl_res.closure_prop_ids,
+                    "representative_prop_ids": list(prem_list),
+                    "member_premise_sets": [list(prem_list)],
+                }
+            else:
+                entry = classes_map[cls_id]
+                entry["member_premise_sets"].append(list(prem_list))
+                rep = entry["representative_prop_ids"]
+                if (len(prem_list), list(prem_list)) < (len(rep), rep):
+                    entry["representative_prop_ids"] = list(prem_list)
+
+        ctx_proposals: list[dict[str, Any]] = []
+        ctx_unresolved: list[dict[str, Any]] = []
+        investigated = 0
+        uninvestigated = 0
+
+        for prem_list in prem_subsets:
+            pkey = tuple(prem_list)
+            prem_set = set(prem_list)
+            cl_res = closure_by_prem[pkey]
+            cls_id = native_closure_class_id(ctx.id, cl_res.closure_prop_ids)
+            aset_id = native_assumption_set_id(ctx.id, prem_list)
+
+            if len(ctx_prop_ids) <= 40:
+                target_cids = ctx_prop_ids
+            else:
+                empty_known = set(closure_by_prem[()].closure_prop_ids)
+                target_cids = sorted(
+                    k for k in cl_res.provenance.keys()
+                    if (not prem_list) or (k not in empty_known)
+                )
+            for cid in target_cids:
+                if cid in prem_set:
+                    continue
+                if max_candidates_per_ctx is not None and investigated >= max_candidates_per_ctx:
+                    uninvestigated += 1
+                    continue
+                investigated += 1
+
+                if cid in cl_res.provenance:
+                    prov = cl_res.provenance[cid]
+                    proposal = {
+                        "proposal_id": _native_proposal_id(signature_id, ctx.id, prem_list, cid),
+                        "signature_id": signature_id,
+                        "context_id": ctx.id,
+                        "assumption_set_id": aset_id,
+                        "closure_class_id": cls_id,
+                        "premise_ids": list(prem_list),
+                        "conclusion_id": cid,
+                        "status": "proved-candidate",
+                        "tier": prov["tier"],
+                        "proof_kind": "native-composed",
+                        "certified_by_lean": False,
+                        "req_typeclasses": list(prov["req_typeclasses"]),
+                        "steps": list(prov["steps"]),
+                        "used_rules": list(prov["used_rules"]),
+                        "used_lean_decls": list(prov["used_lean_decls"]),
+                        "search_budget": {
+                            "calculus_id": calculus_id,
+                            "max_premise_size": max_premise_size,
+                            "max_steps": max_steps,
+                            "steps_used": cl_res.steps_used,
+                            "rounds_used": cl_res.rounds_used,
+                            "budget_exhausted": False,
+                        },
+                    }
+                    ctx_proposals.append(proposal)
+                else:
+                    # If forward closure hit its step cap, attempt focused backward chaining
+                    total_steps_used = cl_res.steps_used
+                    exhausted = cl_res.budget_exhausted
+                    bw_res: NativeChainResult | None = None
+                    if cl_res.budget_exhausted:
+                        bw_res = native_backward_chain(
+                            admissible_rules,
+                            ctx,
+                            prem_list,
+                            cid,
+                            max_steps=max_steps,
+                            max_depth=max_depth,
+                            props_by_id=props_by_id,
+                        )
+                        total_steps_used += bw_res.steps_used
+                        exhausted = bw_res.budget_exhausted
+
+                    if bw_res is not None and bw_res.found:
+                        proposal = {
+                            "proposal_id": _native_proposal_id(signature_id, ctx.id, prem_list, cid),
+                            "signature_id": signature_id,
+                            "context_id": ctx.id,
+                            "assumption_set_id": aset_id,
+                            "closure_class_id": cls_id,
+                            "premise_ids": list(prem_list),
+                            "conclusion_id": cid,
+                            "status": "proved-candidate",
+                            "tier": bw_res.tier,
+                            "proof_kind": "native-composed",
+                            "certified_by_lean": False,
+                            "req_typeclasses": list(bw_res.req_typeclasses),
+                            "steps": list(bw_res.steps),
+                            "used_rules": list(bw_res.used_rules),
+                            "used_lean_decls": list(bw_res.used_lean_decls),
+                            "search_budget": {
+                                "calculus_id": calculus_id,
+                                "max_premise_size": max_premise_size,
+                                "max_steps": max_steps,
+                                "steps_used": total_steps_used,
+                                "rounds_used": cl_res.rounds_used,
+                                "budget_exhausted": False,
+                            },
+                        }
+                        ctx_proposals.append(proposal)
+                    else:
+                        unresolved_entry = {
+                            "proposal_id": _native_proposal_id(signature_id, ctx.id, prem_list, cid),
+                            "signature_id": signature_id,
+                            "context_id": ctx.id,
+                            "assumption_set_id": aset_id,
+                            "closure_class_id": cls_id,
+                            "premise_ids": list(prem_list),
+                            "conclusion_id": cid,
+                            "status": "unresolved",
+                            "tier": "none",
+                            "certified_by_lean": False,
+                            "currently_subset_minimal_candidate": False,
+                            "currently_weakest_class_candidate": False,
+                            "search_budget": {
+                                "calculus_id": calculus_id,
+                                "max_premise_size": max_premise_size,
+                                "max_steps": max_steps,
+                                "steps_used": total_steps_used,
+                                "rounds_used": cl_res.rounds_used,
+                                "budget_exhausted": exhausted,
+                            },
+                        }
+                        ctx_unresolved.append(unresolved_entry)
+
+        # Compute defeasible subset-minimality & weakest-class proposals for this context
+        proved_keys = {
+            (tuple(sorted(p["premise_ids"])), p["conclusion_id"])
+            for p in ctx_proposals
+        }
+        class_sets = {
+            cid: (frozenset(c["closure_prop_ids"]), frozenset(c["representative_prop_ids"]))
+            for cid, c in classes_map.items()
+        }
+        for p in ctx_proposals:
+            prems = list(p["premise_ids"])
+            is_sub_min = True
+            for r in range(len(prems)):
+                for sub in itertools.combinations(prems, r):
+                    if (tuple(sorted(sub)), p["conclusion_id"]) in proved_keys:
+                        is_sub_min = False
+                        break
+                if not is_sub_min:
+                    break
+            p["currently_subset_minimal_candidate"] = is_sub_min
+
+            my_cls_id = p["closure_class_id"]
+            my_cl_set = class_sets[my_cls_id][0]
+            concl_id = p["conclusion_id"]
+            is_weakest = not any(
+                other_cid != my_cls_id
+                and concl_id not in other_rep
+                and concl_id in other_cl
+                and other_cl < my_cl_set
+                for other_cid, (other_cl, other_rep) in class_sets.items()
+            )
+            p["currently_weakest_class_candidate"] = is_weakest
+
+        ctx_proposals.sort(key=lambda p: (p["context_id"], p["premise_ids"], p["conclusion_id"]))
+        ctx_unresolved.sort(key=lambda u: (u["context_id"], u["premise_ids"], u["conclusion_id"]))
+        all_proposals.extend(ctx_proposals)
+        all_unresolved.extend(ctx_unresolved)
+
+        closure_classes_list = [classes_map[k] for k in sorted(classes_map.keys())]
+        for cc in closure_classes_list:
+            cc["member_premise_sets"].sort(key=lambda s: (len(s), s))
+
+        context_reports.append({
+            "context_id": ctx.id,
+            "parent_ids": list(ctx.parent_ids),
+            "active_structs": sorted(ctx.active_structs),
+            "pool_size": len(ctx_prop_ids),
+            "admissible_rule_count": len(admissible_rules),
+            "blocked_rules": blocked_rules,
+            "max_premise_size": max_premise_size,
+            "total_candidate_space": total_candidate_space,
+            "investigated_non_reflexive": investigated,
+            "uninvestigated_non_reflexive": uninvestigated,
+            "proved_candidates": len(ctx_proposals),
+            "unresolved_candidates": len(ctx_unresolved),
+            "closure_classes": closure_classes_list,
+        })
+
+    return {
+        "schema_version": "1.0",
+        "trusted": False,
+        "certified_by_lean": False,
+        "tool": "tools/generative/deduce.py",
+        "mode": "native-lean-composition-plan",
+        "signature_id": signature_id,
+        "search_budget": {
+            "calculus_id": calculus_id,
+            "max_premise_size": max_premise_size,
+            "max_steps": max_steps,
+        },
+        "proposals": all_proposals,
+        "unresolved": all_unresolved,
+        "contexts": context_reports,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Top-Down Frontier Compression, [L_R, U_R] Sharp Brackets & Multi-Premise DAG Recipes
+# (100% outside the TCB: NEVER stamps certified_by_lean=True or axioms; 100% tag-invariant!)
+# ---------------------------------------------------------------------------
+
+OBSERVABLE_BY_TEMPLATE: dict[str, str] = {
+    "risk_upper": "observable:risk",
+    "risk_lower": "observable:risk",
+    "minimax_lower": "observable:risk",
+    "excess_risk": "observable:risk",
+    "minimax_risk": "observable:risk",
+    "gen_gap": "observable:gen_gap",
+    "gen_gap_bound": "observable:gen_gap",
+    "gen_gap_upper": "observable:gen_gap",
+    "gen_gap_lower": "observable:gen_gap",
+    "approx_error": "observable:approx_error",
+    "approx_upper": "observable:approx_error",
+    "approx_lower": "observable:approx_error",
+    "opt_error": "observable:opt_error",
+    "opt_upper": "observable:opt_error",
+    "opt_lower": "observable:opt_error",
+    "identifiable": "observable:identifiable",
+    "non_identifiable": "observable:identifiable",
+    "bridge_testable": "observable:bridge_testability",
+    "bridge_untestable": "observable:bridge_testability",
+    "bridge_near_transfer": "observable:bridge_near_transfer",
+}
+
+LOWER_BOUND_TEMPLATES: frozenset[str] = frozenset({
+    "minimax_lower",
+    "risk_lower",
+    "gen_gap_lower",
+    "approx_lower",
+    "opt_lower",
+    "bridge_untestable",
+    "non_identifiable",
+})
+
+OPEN_SEQUENT_STATUSES: frozenset[str] = frozenset({
+    "unresolved",
+    "uninvestigated",
+    "counterexample-candidate",
+    "proved-unwitnessed",
+    "informal-target",
+})
+
+VACUOUS_SEQUENT_STATUSES: frozenset[str] = frozenset({
+    "proved-vacuous",
+    "proved-antecedent-vacuous",
+})
+
+_ASYMPTOTIC_RATE_RE = re.compile(r"(?:[ΘΩO]|Theta|Omega)\s*\(\s*([^()]+?)\s*\)")
+
+
+def observable_head_of_sequent(
+    seq: dict[str, Any],
+    props_by_id: dict[str, dict[str, Any]],
+) -> str:
+    """Deterministic, 100% tag-independent mechanical Lean target observable head."""
+    explicit = seq.get("observable_head")
+    if isinstance(explicit, str) and explicit.strip():
+        return explicit.strip()
+    prop = props_by_id.get(seq.get("conclusion_id", ""), {})
+    ast = prop.get("ast") or {}
+    ast_obs = ast.get("observable_head")
+    if isinstance(ast_obs, str) and ast_obs.strip():
+        return ast_obs.strip()
+    kind = ast.get("kind", "unknown")
+    if kind == "native":
+        tmpl = seq.get("claim_template") or ast.get("template") or ""
+        if isinstance(tmpl, str) and tmpl.strip():
+            t = tmpl.strip()
+            return OBSERVABLE_BY_TEMPLATE.get(t, f"template:{t}")
+        head = ast.get("head") or ""
+        if isinstance(head, str) and head.strip():
+            return f"native:{head.strip()}"
+        return "native:unknown"
+    if kind == "pred":
+        return f"pred:{ast.get('pred_name', ast.get('pred_idx', '?'))}"
+    if kind == "eq":
+        return f"eq:{ast.get('ty', '?')}"
+    if kind in ("all", "ex"):
+        return f"{kind}:{ast.get('ty', '?')}"
+    return str(kind)
+
+
+def _normalize_props_map(
+    propositions: list[dict[str, Any]] | dict[str, dict[str, Any]] | None,
+) -> dict[str, dict[str, Any]]:
+    if propositions is None:
+        return {}
+    if isinstance(propositions, dict):
+        return propositions
+    return {p["id"]: p for p in propositions if isinstance(p, dict) and "id" in p}
+
+
+def _normalize_classes_map(
+    assumption_classes: dict[str, dict[str, Any]] | list[dict[str, Any]],
+) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
+    """Normalize either a dict of closure classes or a list of assumption_sets/classes.
+
+    Returns `(classes_by_id, aset_id_to_class_id)`.
+    """
+    classes: dict[str, dict[str, Any]] = {}
+    aset_to_class: dict[str, str] = {}
+
+    if isinstance(assumption_classes, dict):
+        for cid, raw in assumption_classes.items():
+            cls_id = str(raw.get("closure_class_id", cid))
+            ctx_id = str(raw["context_id"])
+            cl_ids = sorted(set(raw.get("closure_prop_ids", raw.get("prop_ids", []))))
+            rep_ids = sorted(set(raw.get("representative_prop_ids", raw.get("prop_ids", cl_ids))))
+            st = str(raw.get("consistency_status", "unknown"))
+            classes[cls_id] = {
+                "closure_class_id": cls_id,
+                "context_id": ctx_id,
+                "closure_prop_ids": cl_ids,
+                "representative_prop_ids": rep_ids,
+                "consistency_status": st,
+            }
+            for aid in raw.get("member_assumption_set_ids", []):
+                aset_to_class[str(aid)] = cls_id
+        return classes, aset_to_class
+
+    for item in sorted(
+        assumption_classes,
+        key=lambda a: (str(a.get("context_id", "")), str(a.get("closure_class_id", a.get("id", ""))), str(a.get("id", ""))),
+    ):
+        cls_id = str(item.get("closure_class_id", item.get("id", "")))
+        ctx_id = str(item["context_id"])
+        cl_ids = sorted(set(item.get("closure_prop_ids", item.get("prop_ids", []))))
+        rep_ids = sorted(set(item.get("representative_prop_ids", item.get("prop_ids", cl_ids))))
+        st = str(item.get("consistency_status", "unknown"))
+        if "id" in item:
+            aset_to_class[str(item["id"])] = cls_id
+        for aid in item.get("member_assumption_set_ids", []):
+            aset_to_class[str(aid)] = cls_id
+        if cls_id not in classes:
+            classes[cls_id] = {
+                "closure_class_id": cls_id,
+                "context_id": ctx_id,
+                "closure_prop_ids": cl_ids,
+                "representative_prop_ids": rep_ids,
+                "consistency_status": st,
+            }
+        else:
+            prev = classes[cls_id]
+            prev["closure_prop_ids"] = sorted(set(prev["closure_prop_ids"]) | set(cl_ids))
+            if (len(rep_ids), rep_ids) < (len(prev["representative_prop_ids"]), prev["representative_prop_ids"]):
+                prev["representative_prop_ids"] = rep_ids
+            cur_st = prev["consistency_status"]
+            if {cur_st, st} == {"witnessed", "refuted-inconsistent"}:
+                raise ValueError(
+                    f"CONTRADICTION: closure class {cls_id} has both witnessed and refuted-inconsistent members"
+                )
+            if cur_st == "unknown" and st in ("witnessed", "refuted-inconsistent"):
+                prev["consistency_status"] = st
+    return classes, aset_to_class
+
+
+def _resolve_seq_class_id(seq: dict[str, Any], aset_to_class: dict[str, str]) -> str:
+    cid = seq.get("closure_class_id")
+    if isinstance(cid, str) and cid:
+        return cid
+    return aset_to_class.get(str(seq.get("assumption_set_id", "")), "")
+
+
+def compute_frontiers(
+    assumption_classes: dict[str, dict[str, Any]] | list[dict[str, Any]],
+    sequents: list[dict[str, Any]],
+    propositions: list[dict[str, Any]] | dict[str, dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Top-Down Frontier Compression over the Moore-closure lattice (`SPEC.md §5.1`).
+
+    For each `(context_id, conclusion_id)` present in `sequents`:
+      - `true_ceiling`: minimal (weakest, inclusion-minimal `Cl(R)`) consistent assumption
+        classes where a `proved-nonvacuous` theorem holds. Every stronger consistent class
+        below (`Cl(U) ⊂neq Cl(V)`) inherits it automatically in `inherited_true`.
+      - `false_floor`: maximal (strongest, inclusion-maximal `Cl(R)`) assumption classes
+        where a `disproved` countermodel holds. Every weaker consistent class above
+        (`Cl(U) ⊂neq Cl(V)`) is refuted automatically in `inherited_false`.
+      - `open_frontier`: the exact remaining consistent boundary classes outside both
+        `true_ceiling ∪ inherited_true` and `false_floor ∪ inherited_false` that either
+        carry an explicit open/unresolved/uninvestigated sequent or lie on the lattice
+        boundary adjacent to `true_ceiling` / `false_floor`.
+      - Vacuous sequents (`proved-vacuous`, `proved-antecedent-vacuous`) NEVER enter
+        `true_ceiling` or `inherited_true`; they are surfaced cleanly under `vacuous_classes`.
+
+    ZERO-PYTHON TCB: always emits `certified_by_lean = False` and never stamps `axioms`.
+    """
+    classes_by_id, aset_to_class = _normalize_classes_map(assumption_classes)
+    props_by_id = _normalize_props_map(propositions)
+
+    classes_by_ctx: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for cls in sorted(classes_by_id.values(), key=lambda c: (c["context_id"], c["closure_class_id"])):
+        classes_by_ctx[cls["context_id"]].append(cls)
+
+    seqs_by_target: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for seq in sorted(sequents, key=lambda s: s["id"]):
+        seqs_by_target[(seq["context_id"], seq["conclusion_id"])].append(seq)
+
+    frontiers: list[dict[str, Any]] = []
+    for (ctx_id, concl_id) in sorted(seqs_by_target.keys()):
+        target_seqs = seqs_by_target[(ctx_id, concl_id)]
+        ctx_classes = classes_by_ctx.get(ctx_id, [])
+        cl_sets: dict[str, frozenset[str]] = {
+            c["closure_class_id"]: frozenset(c["closure_prop_ids"])
+            for c in ctx_classes
+        }
+        consistent: dict[str, bool] = {
+            c["closure_class_id"]: c.get("consistency_status", "unknown") != "refuted-inconsistent"
+            for c in ctx_classes
+        }
+
+        proved_nonvac_by_cls: dict[str, list[str]] = defaultdict(list)
+        disproved_by_cls: dict[str, list[str]] = defaultdict(list)
+        open_explicit_by_cls: dict[str, list[str]] = defaultdict(list)
+        vacuous_by_cls: dict[str, list[str]] = defaultdict(list)
+        inconsistent_classes: set[str] = set(
+            cid for cid, ok in consistent.items() if not ok
+        )
+
+        for seq in target_seqs:
+            cid = _resolve_seq_class_id(seq, aset_to_class)
+            if not cid or cid not in cl_sets:
+                continue
+            st = seq["status"]
+            sid = seq["id"]
+            if st == "proved-nonvacuous":
+                if consistent.get(cid, True):
+                    proved_nonvac_by_cls[cid].append(sid)
+                else:
+                    inconsistent_classes.add(cid)
+            elif st == "disproved":
+                disproved_by_cls[cid].append(sid)
+            elif st in VACUOUS_SEQUENT_STATUSES:
+                vacuous_by_cls[cid].append(sid)
+            elif st in OPEN_SEQUENT_STATUSES:
+                if consistent.get(cid, True):
+                    open_explicit_by_cls[cid].append(sid)
+
+        # True ceiling: inclusion-minimal (weakest) classes in proved_nonvac_by_cls
+        t_ids = sorted(proved_nonvac_by_cls.keys())
+        true_ceiling = [
+            u for u in t_ids
+            if not any(cl_sets[w] < cl_sets[u] for w in t_ids)
+        ]
+        inherited_true: list[dict[str, Any]] = []
+        for c in ctx_classes:
+            vid = c["closure_class_id"]
+            if not consistent.get(vid, True) or vid in true_ceiling:
+                continue
+            covering = [u for u in true_ceiling if cl_sets[u] < cl_sets[vid]]
+            if covering:
+                inherited_true.append({
+                    "closure_class_id": vid,
+                    "covered_by_ceiling_ids": sorted(covering),
+                    "redundant_sequent_ids": sorted(proved_nonvac_by_cls.get(vid, [])),
+                })
+        t_covered = set(true_ceiling) | {x["closure_class_id"] for x in inherited_true}
+
+        # False floor: inclusion-maximal (strongest) classes in disproved_by_cls
+        f_ids = sorted(disproved_by_cls.keys())
+        false_floor = [
+            u for u in f_ids
+            if not any(cl_sets[u] < cl_sets[w] for w in f_ids)
+        ]
+        inherited_false: list[dict[str, Any]] = []
+        for c in ctx_classes:
+            uid = c["closure_class_id"]
+            if not consistent.get(uid, True) or uid in false_floor:
+                continue
+            refuting = [v for v in false_floor if cl_sets[uid] < cl_sets[v]]
+            if refuting:
+                inherited_false.append({
+                    "closure_class_id": uid,
+                    "refuted_by_floor_ids": sorted(refuting),
+                    "redundant_sequent_ids": sorted(disproved_by_cls.get(uid, [])),
+                })
+        f_covered = set(false_floor) | {x["closure_class_id"] for x in inherited_false}
+
+        # Open frontier: remaining consistent classes on the unsolved boundary
+        # (excluding classes where `concl_id` is already trivially in `Cl(W)`)
+        open_frontier: list[str] = []
+        open_frontier_details: list[dict[str, Any]] = []
+        for c in ctx_classes:
+            wid = c["closure_class_id"]
+            if not consistent.get(wid, True) or wid in t_covered or wid in f_covered:
+                continue
+            if concl_id in cl_sets[wid]:
+                continue
+            has_explicit = wid in open_explicit_by_cls
+            below_floor = any(cl_sets[u] < cl_sets[wid] for u in false_floor)
+            above_ceiling = any(cl_sets[wid] < cl_sets[v] for v in true_ceiling)
+            between = below_floor and above_ceiling
+            if has_explicit or between or above_ceiling or below_floor:
+                reasons: list[str] = []
+                if between:
+                    reasons.append("between-floor-and-ceiling")
+                else:
+                    if above_ceiling:
+                        reasons.append("weaker-than-ceiling")
+                    if below_floor:
+                        reasons.append("stronger-than-floor")
+                if has_explicit:
+                    reasons.append("explicit-open-sequent")
+                open_frontier.append(wid)
+                open_frontier_details.append({
+                    "closure_class_id": wid,
+                    "reasons": reasons,
+                    "sequent_ids": sorted(open_explicit_by_cls.get(wid, [])),
+                })
+
+        obs_head = observable_head_of_sequent(target_seqs[0], props_by_id)
+        frontiers.append({
+            "context_id": ctx_id,
+            "conclusion_id": concl_id,
+            "conclusion_pretty": props_by_id.get(concl_id, {}).get("pretty", concl_id),
+            "observable_head": obs_head,
+            "true_ceiling": true_ceiling,
+            "true_ceiling_sequents": {cid: sorted(proved_nonvac_by_cls[cid]) for cid in true_ceiling},
+            "inherited_true": inherited_true,
+            "false_floor": false_floor,
+            "false_floor_sequents": {cid: sorted(disproved_by_cls[cid]) for cid in false_floor},
+            "inherited_false": inherited_false,
+            "open_frontier": sorted(open_frontier),
+            "open_frontier_details": open_frontier_details,
+            "vacuous_classes": sorted(vacuous_by_cls.keys()),
+            "vacuous_sequents": {cid: sorted(vacuous_by_cls[cid]) for cid in sorted(vacuous_by_cls.keys())},
+            "inconsistent_classes": sorted(inconsistent_classes),
+            "certified_by_lean": False,
+        })
+
+    return frontiers
+
+
+def _normalize_rate_order(raw: str | None) -> str | None:
+    if not raw or not isinstance(raw, str):
+        return None
+    cleaned = " ".join(raw.strip().split())
+    return cleaned if cleaned else None
+
+
+def _extract_rate_info(seq: dict[str, Any], prop: dict[str, Any]) -> tuple[str, str | None, list[str]]:
+    """Deterministically extract `(rate_expr, canonical_rate_order, tight_with_ids)` without reading tags."""
+    rate_expr = str(seq.get("rate_expr") or prop.get("pretty") or seq["id"])
+    rate_order = _normalize_rate_order(seq.get("rate_order"))
+    if rate_order is None:
+        m = _ASYMPTOTIC_RATE_RE.search(rate_expr)
+        if m:
+            rate_order = _normalize_rate_order(m.group(1))
+    tight_with_raw = seq.get("tight_with") or []
+    tight_with = sorted(str(x) for x in tight_with_raw if isinstance(x, str) and x.strip())
+    return rate_expr, rate_order, tight_with
+
+
+def _classify_sequent_bound(seq: dict[str, Any], prop: dict[str, Any]) -> tuple[str, str]:
+    """Return `(direction, bound_kind)` where `direction ∈ {'upper', 'lower', 'both', 'open', 'ignore'}`."""
+    st = seq["status"]
+    if st in VACUOUS_SEQUENT_STATUSES:
+        return "ignore", "vacuous"
+    if st == "disproved":
+        return "lower", "countermodel"
+    if st in OPEN_SEQUENT_STATUSES:
+        return "open", st
+    if st != "proved-nonvacuous":
+        return "ignore", st
+
+    explicit_dir = seq.get("bound_direction")
+    if explicit_dir in ("upper", "lower", "both", "exact"):
+        if explicit_dir in ("both", "exact"):
+            return "both", "proved-exact-rate"
+        return explicit_dir, f"proved-{explicit_dir}-bound"
+
+    ast = prop.get("ast") or {}
+    tmpl = str(seq.get("claim_template") or ast.get("template") or "").strip()
+    if tmpl in LOWER_BOUND_TEMPLATES:
+        return "lower", "proved-lower-bound"
+    return "upper", "proved-upper-bound"
+
+
+def _find_sealed_rate(
+    upper_bounds: list[dict[str, Any]],
+    lower_bounds: list[dict[str, Any]],
+) -> str | None:
+    """Conservatively certify whether an upper and lower bound match cleanly into a sealed bracket."""
+    if not upper_bounds or not lower_bounds:
+        return None
+    for u in upper_bounds:
+        u_id = u["sequent_id"]
+        u_tight = set(u.get("tight_with", []))
+        for lo in lower_bounds:
+            l_id = lo["sequent_id"]
+            l_tight = set(lo.get("tight_with", []))
+            if u_id == l_id or l_id in u_tight or u_id in l_tight:
+                order = u.get("rate_order") or lo.get("rate_order")
+                return f"Θ({order})" if order else str(u.get("rate_expr") or "tight")
+            u_ord = u.get("rate_order")
+            l_ord = lo.get("rate_order")
+            if (
+                u_ord
+                and l_ord
+                and u_ord == l_ord
+                and (lo.get("bound_kind") != "countermodel" or lo.get("explicit_rate_order"))
+            ):
+                return f"Θ({u_ord})"
+    return None
+
+
+def compute_sharp_brackets(
+    assumption_classes: dict[str, dict[str, Any]] | list[dict[str, Any]],
+    sequents: list[dict[str, Any]],
+    propositions: list[dict[str, Any]] | dict[str, dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Aggregate `[L_R, U_R]` Quantitative Sharp Brackets with monotonic lattice propagation.
+
+    Pairs proved upper-bound sequents (`upper_bounds`) and lower-bound / countermodel sequents
+    (`lower_bounds`) per `(context_id, closure_class_id, observable_head)`:
+      - **Upper bounds propagate DOWNWARD** along the Moore-closure preorder (`Cl(U) ⊂neq Cl(V)`
+        implies `U`'s upper bounds hold on every stronger consistent class `V`).
+      - **Lower bounds propagate UPWARD** along the Moore-closure preorder (`Cl(U) ⊂neq Cl(V)`
+        implies `V`'s lower bounds / countermodels hold on every weaker consistent class `U`).
+      - Classifies each bracket as `sealed`, `open-gap`, `upper-only`, `lower-only`, or `open`.
+
+    ZERO-PYTHON TCB: always emits `certified_by_lean = False` and never stamps `axioms`.
+    """
+    classes_by_id, aset_to_class = _normalize_classes_map(assumption_classes)
+    props_by_id = _normalize_props_map(propositions)
+
+    classes_by_ctx: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for cls in sorted(classes_by_id.values(), key=lambda c: (c["context_id"], c["closure_class_id"])):
+        classes_by_ctx[cls["context_id"]].append(cls)
+
+    seqs_by_ctx_obs: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for seq in sorted(sequents, key=lambda s: s["id"]):
+        if seq["status"] in VACUOUS_SEQUENT_STATUSES:
+            continue
+        obs = observable_head_of_sequent(seq, props_by_id)
+        seqs_by_ctx_obs[(seq["context_id"], obs)].append(seq)
+
+    brackets: list[dict[str, Any]] = []
+    for (ctx_id, obs_head) in sorted(seqs_by_ctx_obs.keys()):
+        obs_seqs = seqs_by_ctx_obs[(ctx_id, obs_head)]
+        ctx_classes = classes_by_ctx.get(ctx_id, [])
+        consistent_classes = [
+            c for c in ctx_classes
+            if c.get("consistency_status", "unknown") != "refuted-inconsistent"
+        ]
+        cl_sets = {
+            c["closure_class_id"]: frozenset(c["closure_prop_ids"])
+            for c in consistent_classes
+        }
+
+        direct_upper: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        direct_lower: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        direct_open: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+        for seq in obs_seqs:
+            cid = _resolve_seq_class_id(seq, aset_to_class)
+            if not cid or cid not in cl_sets:
+                continue
+            prop = props_by_id.get(seq["conclusion_id"], {})
+            direction, bkind = _classify_sequent_bound(seq, prop)
+            if direction == "ignore":
+                continue
+            rate_expr, rate_order, tight_with = _extract_rate_info(seq, prop)
+            base_entry = {
+                "sequent_id": seq["id"],
+                "conclusion_id": seq["conclusion_id"],
+                "bound_kind": bkind,
+                "rate_expr": rate_expr,
+                "rate_order": rate_order,
+                "explicit_rate_order": bool(_normalize_rate_order(seq.get("rate_order"))),
+                "tight_with": tight_with,
+                "source_class_id": cid,
+                "inherited": False,
+            }
+            if direction == "upper":
+                direct_upper[cid].append(base_entry)
+            elif direction == "lower":
+                direct_lower[cid].append(base_entry)
+            elif direction == "both":
+                direct_upper[cid].append(dict(base_entry))
+                direct_lower[cid].append(dict(base_entry))
+            elif direction == "open":
+                direct_open[cid].append({
+                    "sequent_id": seq["id"],
+                    "conclusion_id": seq["conclusion_id"],
+                    "status": seq["status"],
+                    "label": rate_expr,
+                })
+
+        for c in consistent_classes:
+            cid = c["closure_class_id"]
+            c_set = cl_sets[cid]
+
+            # Upper bounds: direct + inherited downward from strictly weaker consistent classes (Cl(u) < Cl(cid))
+            upper_by_seq: dict[str, dict[str, Any]] = {}
+            for entry in direct_upper.get(cid, []):
+                upper_by_seq[entry["sequent_id"]] = dict(entry)
+            for u in consistent_classes:
+                uid = u["closure_class_id"]
+                if uid != cid and cl_sets[uid] < c_set:
+                    for entry in direct_upper.get(uid, []):
+                        sid = entry["sequent_id"]
+                        if sid not in upper_by_seq:
+                            inherited_entry = dict(entry)
+                            inherited_entry["inherited"] = True
+                            inherited_entry["source_class_id"] = uid
+                            upper_by_seq[sid] = inherited_entry
+
+            # Lower bounds: direct + inherited upward from strictly stronger consistent classes (Cl(cid) < Cl(v))
+            lower_by_seq: dict[str, dict[str, Any]] = {}
+            for entry in direct_lower.get(cid, []):
+                lower_by_seq[entry["sequent_id"]] = dict(entry)
+            for v in consistent_classes:
+                vid = v["closure_class_id"]
+                if vid != cid and c_set < cl_sets[vid]:
+                    for entry in direct_lower.get(vid, []):
+                        sid = entry["sequent_id"]
+                        if sid not in lower_by_seq:
+                            inherited_entry = dict(entry)
+                            inherited_entry["inherited"] = True
+                            inherited_entry["source_class_id"] = vid
+                            lower_by_seq[sid] = inherited_entry
+
+            open_list = sorted(direct_open.get(cid, []), key=lambda x: x["sequent_id"])
+            if not upper_by_seq and not lower_by_seq and not open_list:
+                continue
+
+            upper_list = sorted(
+                upper_by_seq.values(),
+                key=lambda x: (x["inherited"], x["sequent_id"], x["source_class_id"]),
+            )
+            lower_list = sorted(
+                lower_by_seq.values(),
+                key=lambda x: (x["inherited"], x["sequent_id"], x["source_class_id"]),
+            )
+
+            sealed_rate: str | None = None
+            if upper_list and lower_list:
+                sealed_rate = _find_sealed_rate(upper_list, lower_list)
+                b_status = "sealed" if sealed_rate is not None else "open-gap"
+            elif upper_list:
+                b_status = "upper-only"
+            elif lower_list:
+                b_status = "lower-only"
+            else:
+                b_status = "open"
+
+            brackets.append({
+                "context_id": ctx_id,
+                "closure_class_id": cid,
+                "observable_head": obs_head,
+                "bracket_status": b_status,
+                "sealed_rate": sealed_rate,
+                "upper_bounds": upper_list,
+                "lower_bounds": lower_list,
+                "open_sequents": open_list,
+                "certified_by_lean": False,
+            })
+
+    brackets.sort(key=lambda b: (b["context_id"], b["observable_head"], b["closure_class_id"]))
+    return brackets
+
+
+def _build_dag_recipe_from_steps(
+    ctx_id: str,
+    seed_set: frozenset[str],
+    conclusion_id: str,
+    raw_steps: list[dict[str, Any]],
+    rules_by_id: dict[str, NativeRule],
+    props_by_id: dict[str, dict[str, Any]] | None,
+    search_budget: dict[str, Any],
+) -> dict[str, Any]:
+    """Build a deduplicated, topologically indexed multi-premise DAG recipe object."""
+    # Prune steps strictly to the backward-reachable cone of `conclusion_id`
+    producer_by_prop: dict[str, dict[str, Any]] = {}
+    for st in raw_steps:
+        if st["conclusion_id"] not in producer_by_prop:
+            producer_by_prop[st["conclusion_id"]] = st
+
+    ordered_concls: list[str] = []
+    visited: set[str] = set()
+
+    def dfs(pid: str) -> None:
+        if pid in visited or pid in seed_set:
+            return
+        st = producer_by_prop.get(pid)
+        if st is None:
+            return
+        visited.add(pid)
+        rule = rules_by_id.get(st["rule_id"])
+        prems = list(st["premise_ids"])
+        if rule is not None:
+            for sc in _non_empty_side_conditions(rule):
+                if sc not in prems:
+                    prems.append(sc)
+        for p in prems:
+            dfs(p)
+        ordered_concls.append(pid)
+
+    dfs(conclusion_id)
+
+    concl_to_step_idx: dict[str, int] = {}
+    dag_steps: list[dict[str, Any]] = []
+    dag_edges: list[dict[str, Any]] = []
+    input_seeds_used: set[str] = set()
+    derived_consumer_count: dict[str, int] = defaultdict(int)
+    all_tcs: set[str] = set()
+    all_side_conds: set[str] = set()
+    is_conditional = False
+    tiers_seen: set[str] = set()
+
+    for idx, cid in enumerate(ordered_concls):
+        st = producer_by_prop[cid]
+        rule = rules_by_id.get(st["rule_id"])
+        rule_scs = _non_empty_side_conditions(rule) if rule is not None else []
+        rule_sc_set = set(rule_scs)
+        if rule is not None:
+            if rule.is_conditional or rule_sc_set:
+                is_conditional = True
+            tiers_seen.add(rule.tier)
+        all_side_conds |= rule_sc_set
+
+        step_tcs = set(st.get("req_typeclasses", []))
+        if props_by_id is not None:
+            for pid in list(st["premise_ids"]) + [cid]:
+                if pid in props_by_id:
+                    step_tcs |= _prop_req_typeclasses(props_by_id[pid])
+        all_tcs |= step_tcs
+
+        dep_steps: list[int] = []
+        for pid in st["premise_ids"]:
+            if pid in concl_to_step_idx:
+                src_idx = concl_to_step_idx[pid]
+                dep_steps.append(src_idx)
+                derived_consumer_count[pid] += 1
+                dag_edges.append({
+                    "from_kind": "step",
+                    "from_id": src_idx,
+                    "to_step_idx": idx,
+                    "prop_id": pid,
+                    "is_side_condition": pid in rule_sc_set,
+                })
+            else:
+                input_seeds_used.add(pid)
+                dag_edges.append({
+                    "from_kind": "seed",
+                    "from_id": pid,
+                    "to_step_idx": idx,
+                    "prop_id": pid,
+                    "is_side_condition": pid in rule_sc_set,
+                })
+
+        concl_to_step_idx[cid] = idx
+        dag_steps.append({
+            "step_idx": idx,
+            "rule_id": st["rule_id"],
+            "lean_decl": st["lean_decl"],
+            "premise_ids": list(st["premise_ids"]),
+            "side_conditions": sorted(rule_sc_set),
+            "conclusion_id": cid,
+            "req_typeclasses": sorted(step_tcs),
+            "depends_on_steps": sorted(set(dep_steps)),
+        })
+
+    shared_intermediates = sorted(
+        pid for pid, cnt in derived_consumer_count.items() if cnt >= 2
+    )
+    has_multi_premise = any(len(s["premise_ids"]) >= 2 for s in dag_steps)
+    if has_multi_premise or shared_intermediates:
+        recipe_kind = "multi-premise-dag"
+    elif len(dag_steps) >= 2:
+        recipe_kind = "linear-chain"
+    else:
+        recipe_kind = "single-step"
+
+    if "tier2-substantive" in tiers_seen:
+        tier = "tier2-substantive"
+    elif "tier3-structural" in tiers_seen:
+        tier = "tier3-structural"
+    else:
+        tier = "tier1-logical"
+
+    sorted_inputs = sorted(input_seeds_used)
+    recipe_key = f"{ctx_id}|{','.join(sorted_inputs)}|-|{conclusion_id}|" + ";".join(
+        f"{s['rule_id']}:{s['conclusion_id']}" for s in dag_steps
+    )
+    recipe_id = f"recipe:{ctx_id}:{hashlib.sha256(recipe_key.encode('utf-8')).hexdigest()[:16]}"
+
+    return {
+        "recipe_id": recipe_id,
+        "context_id": ctx_id,
+        "input_premise_ids": sorted_inputs,
+        "conclusion_id": conclusion_id,
+        "recipe_kind": recipe_kind,
+        "tier": tier,
+        "is_conditional": is_conditional,
+        "req_typeclasses": sorted(all_tcs),
+        "side_conditions": sorted(all_side_conds),
+        "shared_intermediates": shared_intermediates,
+        "steps": dag_steps,
+        "dag_edges": dag_edges,
+        "used_rules": sorted({s["rule_id"] for s in dag_steps}),
+        "used_lean_decls": sorted({s["lean_decl"] for s in dag_steps}),
+        "certified_by_lean": False,
+        "search_budget": dict(search_budget),
+    }
+
+
+def search_dag_recipes(
+    rules: list[NativeRule] | tuple[NativeRule, ...],
+    ctx: NativeContext,
+    seed_prop_ids: list[str] | tuple[str, ...] | set[str] | frozenset[str],
+    goal_ids: list[str] | tuple[str, ...] | None = None,
+    props_by_id: dict[str, dict[str, Any]] | None = None,
+    max_steps: int = 256,
+    max_depth: int = 8,
+) -> dict[str, Any]:
+    """Search for explicit multi-premise DAG composition recipes in `ctx` (0% Python TCB).
+
+    - Enforces strict `req_typeclasses` isolation on both rules and propositions (`props_by_id`).
+    - Preserves every `req_typeclasses` guard and `side_conditions` premise without collapse.
+    - Strictly excludes vacuous / `bot` rules from Horn closure and backward DAG search.
+    - Deduplicates shared intermediate lemmas into an explicit DAG (`steps`, `dag_edges`,
+      `shared_intermediates`, `depends_on_steps`).
+    """
+    calculus_id = "D_native_dag_composition_v1"
+    raw_seeds = sorted(set(seed_prop_ids))
+    admissible_seeds: list[str] = []
+    rejected_seeds: list[dict[str, Any]] = []
+    active = _normalize_str_set(ctx.active_structs)
+
+    for pid in raw_seeds:
+        if props_by_id is not None and pid in props_by_id:
+            prop = props_by_id[pid]
+            if not prop_admissible_in_context(prop, ctx):
+                missing = sorted(_prop_req_typeclasses(prop) - active)
+                rejected_seeds.append({
+                    "prop_id": pid,
+                    "reason": f"missing_prop_typeclasses:{','.join(missing)}",
+                })
+                continue
+            if _is_vacuous_bot_prop(prop):
+                rejected_seeds.append({
+                    "prop_id": pid,
+                    "reason": "vacuous_bot_seed",
+                })
+                continue
+        admissible_seeds.append(pid)
+
+    admissible_rules: list[NativeRule] = []
+    blocked_rules: list[dict[str, Any]] = []
+    for rule in sorted(rules, key=lambda r: (r.rule_id, r.lean_decl, r.premise_ids, r.conclusion_id)):
+        reason = rule_admissibility_reason(rule, ctx, props_by_id=props_by_id)
+        if reason is None:
+            admissible_rules.append(rule)
+        else:
+            blocked_rules.append({
+                "rule_id": rule.rule_id,
+                "lean_decl": rule.lean_decl,
+                "reason": reason,
+                "req_typeclasses": sorted(set(rule.req_typeclasses)),
+                "side_conditions": list(rule.side_conditions),
+            })
+
+    rules_by_id = {r.rule_id: r for r in admissible_rules}
+    seed_set = frozenset(admissible_seeds)
+
+    fw = native_horn_closure(
+        admissible_rules, ctx, admissible_seeds, max_steps=max_steps, props_by_id=props_by_id
+    )
+
+    recipes: list[dict[str, Any]] = []
+    unresolved_goals: list[dict[str, Any]] = []
+
+    if goal_ids is None:
+        target_goals = list(fw.derived_prop_ids)
+    else:
+        target_goals = sorted(set(goal_ids))
+
+    for gid in target_goals:
+        if gid in seed_set:
+            continue
+        if props_by_id is not None and gid in props_by_id and not prop_admissible_in_context(props_by_id[gid], ctx):
+            missing = sorted(_prop_req_typeclasses(props_by_id[gid]) - active)
+            unresolved_goals.append({
+                "goal_id": gid,
+                "reason": f"missing_prop_typeclasses:{','.join(missing)}",
+                "certified_by_lean": False,
+                "search_budget": {
+                    "calculus_id": calculus_id,
+                    "max_steps": max_steps,
+                    "max_depth": max_depth,
+                    "steps_used": 0,
+                    "budget_exhausted": False,
+                },
+            })
+            continue
+
+        if gid in fw.provenance:
+            prov = fw.provenance[gid]
+            budget_info = {
+                "calculus_id": calculus_id,
+                "max_steps": max_steps,
+                "max_depth": max_depth,
+                "steps_used": fw.steps_used,
+                "budget_exhausted": False,
+            }
+            recipes.append(
+                _build_dag_recipe_from_steps(
+                    ctx.id, seed_set, gid, prov["steps"], rules_by_id, props_by_id, budget_info
+                )
+            )
+        else:
+            bw = native_backward_chain(
+                admissible_rules,
+                ctx,
+                admissible_seeds,
+                gid,
+                max_steps=max_steps,
+                max_depth=max_depth,
+                props_by_id=props_by_id,
+            )
+            total_steps = fw.steps_used + bw.steps_used
+            if bw.found and bw.steps:
+                budget_info = {
+                    "calculus_id": calculus_id,
+                    "max_steps": max_steps,
+                    "max_depth": max_depth,
+                    "steps_used": total_steps,
+                    "budget_exhausted": False,
+                }
+                recipes.append(
+                    _build_dag_recipe_from_steps(
+                        ctx.id, seed_set, gid, bw.steps, rules_by_id, props_by_id, budget_info
+                    )
+                )
+            else:
+                unresolved_goals.append({
+                    "goal_id": gid,
+                    "reason": "budget_exhausted" if (fw.budget_exhausted or bw.budget_exhausted) else "not_derivable",
+                    "certified_by_lean": False,
+                    "search_budget": {
+                        "calculus_id": calculus_id,
+                        "max_steps": max_steps,
+                        "max_depth": max_depth,
+                        "steps_used": total_steps,
+                        "budget_exhausted": bool(fw.budget_exhausted or bw.budget_exhausted),
+                    },
+                })
+
+    recipes.sort(key=lambda r: (r["context_id"], r["conclusion_id"], r["recipe_id"]))
+    return {
+        "schema_version": "1.0",
+        "trusted": False,
+        "certified_by_lean": False,
+        "tool": "tools/generative/deduce.py",
+        "mode": "native-dag-composition-recipes",
+        "context_id": ctx.id,
+        "active_structs": sorted(active),
+        "seed_prop_ids": admissible_seeds,
+        "rejected_seed_ids": rejected_seeds,
+        "blocked_rules": blocked_rules,
+        "recipes": recipes,
+        "unresolved_goals": unresolved_goals,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="Untrusted bounded conjecture & schematic deduction engine (0% TCB)."
+        description="Untrusted bounded conjecture, schematic & native-Lean deduction engine (0% TCB)."
     )
     ap.add_argument("--graph", type=Path, default=ROOT / "atlas" / "graph.json")
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument(
+        "--native-catalog",
+        type=Path,
+        default=None,
+        help="Path to native Lean catalog JSON emitted by tools/generative/SpecializeSig.lean.",
+    )
+    ap.add_argument(
+        "--out-proposals",
+        type=Path,
+        default=None,
+        help="Destination path for deterministic Lean composition plan JSON (certified_by_lean=false).",
+    )
     ap.add_argument("--max-premises", type=int, default=2)
     ap.add_argument("--max-steps", type=int, default=256)
-    ap.add_argument("--max-candidates-per-ctx", type=int, default=500)
+    ap.add_argument("--max-candidates-per-ctx", type=int, default=None)
     args = ap.parse_args()
 
+    if args.native_catalog is not None:
+        catalog = json.loads(args.native_catalog.read_text(encoding="utf-8"))
+        result = propose_native_derivations(
+            catalog,
+            max_premise_size=args.max_premises,
+            max_steps=args.max_steps,
+            max_candidates_per_ctx=args.max_candidates_per_ctx,
+        )
+        out_path = args.out_proposals if args.out_proposals is not None else args.out
+        rendered = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+        if out_path is not None:
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(rendered, encoding="utf-8")
+            print(
+                f"[OK] Wrote {len(result['proposals'])} untrusted native Lean composition proposals "
+                f"({len(result['unresolved'])} unresolved) across {len(result['contexts'])} contexts to {out_path}"
+            )
+        else:
+            sys.stdout.write(rendered)
+        return 0
+
+    max_cands = 500 if args.max_candidates_per_ctx is None else args.max_candidates_per_ctx
     result = explore_graph_file(
         args.graph,
         max_premises_m=args.max_premises,
         max_steps=args.max_steps,
-        max_candidates_per_ctx=args.max_candidates_per_ctx,
+        max_candidates_per_ctx=max_cands,
     )
     rendered = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
-    if args.out is not None:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(rendered, encoding="utf-8")
-        print(f"[OK] Wrote untrusted deduction proposals for {len(result['contexts'])} contexts to {args.out}")
+    out_path = args.out if args.out is not None else args.out_proposals
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(rendered, encoding="utf-8")
+        print(f"[OK] Wrote untrusted deduction proposals for {len(result['contexts'])} contexts to {out_path}")
     else:
         sys.stdout.write(rendered)
     return 0
