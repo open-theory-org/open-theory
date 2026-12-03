@@ -10,6 +10,7 @@ import Models.Grammar.Properties
 import Theory.Regions.ZeroOne
 import Theory.Regions.Identifiability
 import Theory.Regions.Statistics
+import Theory.Regions.Complexity
 import Theory.Regions.Limits
 import Theory.Regions.Universality
 import Theory.Learning.PACBayes
@@ -591,6 +592,21 @@ def nativeSeedEntries : List NativeSeedEntry :=
       leanDeclName := "OpenTheory.Regions.occam_binomial",
       contextId := "ctx_setting_iid", template := .genGap, tier := "tier2-substantive",
       tags := ["statistics", "occam", "countable-class"] },
+    { id := "native_regions_rademacher_uniformDeviation_tail",
+      leanDeclName := "OpenTheory.Regions.rademacher_uniformDeviation_tail",
+      contextId := "ctx_setting_iid", template := .genGap, tier := "tier2-substantive",
+      nonVacuousDecl := some "OpenTheory.Regions.rademacher_uniformDeviation_tail_witness",
+      tags := ["statistics", "rademacher", "countable-class", "statsmllib"] },
+    { id := "native_regions_dudley_uniformDeviation_tail",
+      leanDeclName := "OpenTheory.Regions.dudley_uniformDeviation_tail",
+      contextId := "ctx_setting_iid", template := .genGap, tier := "tier2-substantive",
+      nonVacuousDecl := some "OpenTheory.Regions.dudley_uniformDeviation_tail_witness",
+      tags := ["statistics", "dudley", "entropy-integral", "countable-class", "statsmllib"] },
+    { id := "native_regions_approxERM_excessRisk_tail",
+      leanDeclName := "OpenTheory.Regions.approxERM_excessRisk_tail",
+      contextId := "ctx_setting_iid", template := .riskUpper, tier := "tier2-substantive",
+      nonVacuousDecl := some "OpenTheory.Regions.approxERM_excessRisk_tail_witness",
+      tags := ["statistics", "erm", "excess-risk", "rademacher", "statsmllib"] },
     { id := "native_regions_sampling_count_le",
       leanDeclName := "OpenTheory.Regions.sampling_count_le",
       contextId := "ctx_setting_iid", template := .genGap, tier := "tier2-substantive",

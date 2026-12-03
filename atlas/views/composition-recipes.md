@@ -5,7 +5,7 @@
 > **Separation Principle:** **Structural composition** builds new composed architectures and tasks from atomic primitives using closed combinators (`seq`, `par`, `scan`, `reparam`, `comp`) plus Lean-proved preservation rules. **Logical nesting** (`R₂ ⊂ R₁`) adds assumptions to restrict an assumption region so ceilings inherit downward without constructing a new object.
 
 - **Recipes Source:** `lean-graph` · **Structural Recipes:** 20 (architecture=14, bridge-transfer=2, computational-cost=1, dynamics-composition=1, functional-analysis=1, transfer-composition=1)
-- **Logical Nesting Edges (`R₂ ⊂ R₁`):** 591 Hasse cover inclusions across 17 contexts
+- **Logical Nesting Edges (`R₂ ⊂ R₁`):** 596 Hasse cover inclusions across 17 contexts
 
 ## 1. Closed Structural Combinators & Preservation Rules
 
@@ -659,8 +659,9 @@
 | `ctx_setting_bridge_near` | 0 ≤ r_1 | Nat.Prime p ∧ Nat.Prime q ∧ 0 ≤ r_1 ∧ q < p | +7 | `non-tree` |
 | `ctx_setting_bridge_near` | 0 ≤ r_1 | OpenTheory.Generative.CoupledStabilityAndRobus… [177412] | +6 | `yes` |
 | `ctx_setting_bridge_near` | 0 ≤ r_1 ∧ Measurable f ∧ MeasureTheory.IsProba… [b49f8c] | OpenTheory.Generative.CoupledStabilityAndRobus… [b7a292] | +7 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9f3d9e] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6c7528] | +14 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9f3d9e] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f068fc] | +14 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9f3d9e] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c83725] | +5 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6c7528] | +15 | `non-tree` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f068fc] | +15 | `non-tree` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Open… [a235ce] | +6 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f1f07f] | +16 | `yes` |
@@ -674,12 +675,15 @@
 | `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | s ∈ v_Region ∧ OpenTheory.Assumptions.Sampling… [d1d612] | +20 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Objective.ZeroOne s.los… [7947e1] | +2 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [7b3b91] | +9 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c83725] | +5 | `non-tree` |
 | `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [7a62d8] | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [9fb811] | +5 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [8fd57d] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9bc912] | +1 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6c7528] | +15 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9c5ef2] | +11 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Open… [a235ce] | +6 | `non-tree` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Objective.ZeroOne s.loss | +1 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6ac93f] | +11 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [c07525] | +10 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [62fada] | +10 | `yes` |
 | `ctx_setting_iid` | ∀ (h : β), v_Dataset.empiricalRisk (ℓ x) ℓ_1 ≤… [56c1fa] | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [61971e] | +2 | `yes` |
 | `ctx_setting_iid` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4 | +2 | `yes` |
 | `ctx_setting_iid` | ∀ (z : α × β), 0 ≤ s.pointLoss x z | ∀ (z : α × β), 0 ≤ s.pointLoss x z ∧ MeasureTh… [54b44c] | +2 | `yes` |
@@ -688,11 +692,13 @@
 | `ctx_setting_iid` | OpenTheory.Assumptions.Task.Deterministic s.task f | OpenTheory.Assumptions.Objective.ZeroOne s.los… [7947e1] | +4 | `non-tree` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Task.Deterministic s.task f | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [0a6b3f] | +5 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.los… [7947e1] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f1f07f] | +13 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.los… [7947e1] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [13c5f7] | +7 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [91804f] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9c5ef2] | +10 | `non-tree` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [91804f] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [8fd57d] | +10 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [91804f] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6ac93f] | +10 | `non-tree` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [91804f] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [7b3b91] | +9 | `non-tree` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [91804f] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [270244] | +2 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [91804f] | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [c07525] | +9 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [91804f] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [62fada] | +9 | `non-tree` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [91804f] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [15fa25] | +5 | `non-tree` |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9f3d9e] | +3 | `yes` |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.FiniteClass s.model | +2 | `yes` |
@@ -719,7 +725,6 @@
 | `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.PACBayes.IsDist f ∧ ∀ (h : α), 0 < g h | +3 | `yes` |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | 0 < k | +4 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [0a6b3f] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f1f07f] | +12 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [0a6b3f] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [13c5f7] | +6 | `non-tree` |
 | `ctx_setting_iid` | 0 ≤ r | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f068fc] | +14 | `non-tree` |
 | `ctx_setting_iid` | 0 ≤ r | ∀ (k_3 : Fin k_1), \|v_TwoLayerNet.W₂ 0 k_3\|… [0468d0] | +2 | `yes` |
 | `ctx_setting_iid` | 0 ≤ r | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [1c4c37] | +5 | `yes` |

@@ -4,9 +4,9 @@
   "source_graph_schema": "1.0",
   "scope_breakdown": {
     "core_general_dl": {
-      "total": 595,
-      "proved_nonvacuous": 531,
-      "native_composed": 51,
+      "total": 597,
+      "proved_nonvacuous": 533,
+      "native_composed": 50,
       "disproved": 59,
       "proved_subset_minimal": 32
     },
@@ -26,8 +26,8 @@
     }
   },
   "toggle_summary": {
-    "total_sequents": 771,
-    "substantive_count": 761,
+    "total_sequents": 773,
+    "substantive_count": 763,
     "audit_only_count": 10,
     "inherited_collapsed_count": 10,
     "tier1_logical_count": 10,
@@ -36,7 +36,7 @@
     "proved_subset_minimal_count": 40,
     "isolation_theorem_count": 10,
     "enumeration_theorem_count": 12,
-    "closure_class_count": 563
+    "closure_class_count": 565
   },
   "tier1_logical_helpers": [
     {
@@ -1931,9 +1931,9 @@
     ],
     "unauthorized_axioms": [],
     "per_axiom_counts": {
-      "Classical.choice": 1541,
-      "Quot.sound": 1542,
-      "propext": 1546
+      "Classical.choice": 1547,
+      "Quot.sound": 1548,
+      "propext": 1552
     },
     "zero_axiom_count": 0
   },
@@ -1942,8 +1942,8 @@
     "certifier": {
       "witness_mismatches_downgraded": 0,
       "tool": "tools/generative/CertifyGraph.lean",
-      "proposals_rejected": 26,
-      "proposals_accepted": 54,
+      "proposals_rejected": 27,
+      "proposals_accepted": 53,
       "kernel_reflective_mode": "env.addDeclCore + Eq.refl true",
       "kernel_native_compose_mode": "MetaM multi-premise DAG abstractMVars + env.addDeclCore",
       "kernel_direct_mode": "env.addDeclCore typed wrapper + MetaM Expr extraction & alignment",
@@ -1955,9 +1955,9 @@
       ]
     },
     "proof_kind_counts": {
-      "direct-lean": 618,
+      "direct-lean": 621,
       "formal-countermodel": 77,
-      "native-composed": 54,
+      "native-composed": 53,
       "none": 11,
       "reflective-deriv": 11
     },
@@ -2740,23 +2740,6 @@
         "used_library_decls_count": 23
       },
       {
-        "sequent_id": "auto_dag_752447d2c89aa45a",
-        "context_id": "ctx_setting_iid",
-        "status": "proved-nonvacuous",
-        "tier": "tier2-substantive",
-        "view_layer": "substantive",
-        "proof_kind": "native-composed",
-        "lean_decl": null,
-        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeSettingWitness",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "certified_by_lean": true,
-        "used_library_decls_count": 31
-      },
-      {
         "sequent_id": "auto_dag_754da63ceeb5ac45",
         "context_id": "ctx_coupled_stability_robustness",
         "status": "proved-nonvacuous",
@@ -2857,6 +2840,23 @@
         ],
         "certified_by_lean": true,
         "used_library_decls_count": 78
+      },
+      {
+        "sequent_id": "auto_dag_92e26e9ef3420637",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "native-composed",
+        "lean_decl": null,
+        "nonvacuous_lean_decl": "OpenTheory.Regions.approxERM_excessRisk_tail_witness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 44
       },
       {
         "sequent_id": "auto_dag_9b10ca468d9a4e93",
@@ -3010,23 +3010,6 @@
         ],
         "certified_by_lean": true,
         "used_library_decls_count": 8
-      },
-      {
-        "sequent_id": "auto_dag_d48a9916d2fefede",
-        "context_id": "ctx_setting_iid",
-        "status": "proved-nonvacuous",
-        "tier": "tier2-substantive",
-        "view_layer": "substantive",
-        "proof_kind": "native-composed",
-        "lean_decl": null,
-        "nonvacuous_lean_decl": "OpenTheory.Specs.Generative.nativeSettingWitness",
-        "axioms": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "certified_by_lean": true,
-        "used_library_decls_count": 32
       },
       {
         "sequent_id": "auto_dag_dff73d29649f522f",
@@ -8552,6 +8535,57 @@
         ],
         "certified_by_lean": true,
         "used_library_decls_count": 0
+      },
+      {
+        "sequent_id": "native_regions_approxERM_excessRisk_tail",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "direct-lean",
+        "lean_decl": "OpenTheory.Regions.approxERM_excessRisk_tail",
+        "nonvacuous_lean_decl": "OpenTheory.Regions.approxERM_excessRisk_tail_witness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 23
+      },
+      {
+        "sequent_id": "native_regions_dudley_uniformDeviation_tail",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "direct-lean",
+        "lean_decl": "OpenTheory.Regions.dudley_uniformDeviation_tail",
+        "nonvacuous_lean_decl": "OpenTheory.Regions.dudley_uniformDeviation_tail_witness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 24
+      },
+      {
+        "sequent_id": "native_regions_rademacher_uniformDeviation_tail",
+        "context_id": "ctx_setting_iid",
+        "status": "proved-nonvacuous",
+        "tier": "tier2-substantive",
+        "view_layer": "substantive",
+        "proof_kind": "direct-lean",
+        "lean_decl": "OpenTheory.Regions.rademacher_uniformDeviation_tail",
+        "nonvacuous_lean_decl": "OpenTheory.Regions.rademacher_uniformDeviation_tail_witness",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "certified_by_lean": true,
+        "used_library_decls_count": 24
       },
       {
         "sequent_id": "native_relabel_comm_localToGlobal_half",

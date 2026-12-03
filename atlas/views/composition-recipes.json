@@ -14,7 +14,7 @@
       "functional-analysis": 1,
       "transfer-composition": 1
     },
-    "logical_nesting_edges": 591,
+    "logical_nesting_edges": 596,
     "contexts_with_nesting": 17,
     "total_contexts": 24
   },
@@ -6507,6 +6507,28 @@
     {
       "context_id": "ctx_setting_iid",
       "outer_region_id": "cls:ctx_setting_iid:0fa1a984659f3d9e",
+      "inner_region_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "outer_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Generative.WellPosedSetting s",
+      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d ∧ MeasurableSingletonClass α ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ r_1 ≤ 1 ∧ 0 < r_1 ∧ 0 < n_1",
+      "added_closure_prop_count": 14,
+      "added_representative_props": [
+        "prop:sig_native_ml:ctx_setting_iid:30302c1e21f68a0d80e002b92e16d16481a44252c0a8f6fdc40e00f3cddaa49d",
+        "prop:sig_native_ml:ctx_setting_iid:8408de3d388018a6f8d99700f502a9726cb21e94cd642fd177393b8e8713aca7",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:dd5f4051f0a9770638a49ab134a615e49dd7c6bf06371c1f23192a8657f1761c",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_iid:f037197a8cea4ddbaba0711bd5987ce54ed83fb9e0a7f3d0974a193dd256716b",
+        "prop:sig_native_ml:ctx_setting_iid:fefc25448bb8325aa073a1c30d36821b443a443c6667f1b409a35998771458eb",
+        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:cafd3a3597826c7fc3e2822ea8c39d96645af8d5fa2255e0a640c67e402acadb"
+      ],
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "outer_region_id": "cls:ctx_setting_iid:0fa1a984659f3d9e",
       "inner_region_id": "cls:ctx_setting_iid:0a9da2c6d5f068fc",
       "outer_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Generative.WellPosedSetting s",
       "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ ∀ (θ : γ), Measurable (s.pointLoss θ) ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ 0 ≤ r ∧ ∑' (θ : γ), f θ ≤ 1",
@@ -6525,16 +6547,26 @@
     },
     {
       "context_id": "ctx_setting_iid",
-      "outer_region_id": "cls:ctx_setting_iid:0fa1a984659f3d9e",
-      "inner_region_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "outer_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Generative.WellPosedSetting s",
-      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Generative.WellPosedSetting s ∧ Measurable (s.pointLoss x)",
-      "added_closure_prop_count": 5,
+      "outer_region_id": "cls:ctx_setting_iid:1e57f454fbe8a1d6",
+      "inner_region_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "outer_label": "OpenTheory.Assumptions.Architecture.FiniteClass s.model",
+      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d ∧ MeasurableSingletonClass α ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ r_1 ≤ 1 ∧ 0 < r_1 ∧ 0 < n_1",
+      "added_closure_prop_count": 15,
       "added_representative_props": [
-        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:30302c1e21f68a0d80e002b92e16d16481a44252c0a8f6fdc40e00f3cddaa49d",
+        "prop:sig_native_ml:ctx_setting_iid:8408de3d388018a6f8d99700f502a9726cb21e94cd642fd177393b8e8713aca7",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:dd5f4051f0a9770638a49ab134a615e49dd7c6bf06371c1f23192a8657f1761c",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_iid:f037197a8cea4ddbaba0711bd5987ce54ed83fb9e0a7f3d0974a193dd256716b",
+        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
+        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:cafd3a3597826c7fc3e2822ea8c39d96645af8d5fa2255e0a640c67e402acadb"
       ],
-      "is_tree_edge": true
+      "is_tree_edge": false
     },
     {
       "context_id": "ctx_setting_iid",
@@ -6770,20 +6802,6 @@
     },
     {
       "context_id": "ctx_setting_iid",
-      "outer_region_id": "cls:ctx_setting_iid:2c2c075edea4f4e9",
-      "inner_region_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "outer_label": "OpenTheory.Assumptions.Objective.ZeroOne s.loss",
-      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Generative.WellPosedSetting s ∧ Measurable (s.pointLoss x)",
-      "added_closure_prop_count": 5,
-      "added_representative_props": [
-        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
-      ],
-      "is_tree_edge": false
-    },
-    {
-      "context_id": "ctx_setting_iid",
       "outer_region_id": "cls:ctx_setting_iid:2d289c8d117a62d8",
       "inner_region_id": "cls:ctx_setting_iid:7dca537c3e9fb811",
       "outer_label": "∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α), ℓ h z ∈ Set.Icc 0 1 ∧ MeasureTheory.IsProbabilityMeasure μ",
@@ -6807,6 +6825,49 @@
         "prop:sig_native_ml:ctx_setting_iid:fefc25448bb8325aa073a1c30d36821b443a443c6667f1b409a35998771458eb"
       ],
       "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "outer_region_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "inner_region_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "outer_label": "OpenTheory.Assumptions.Objective.Bounded01 s.loss",
+      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d ∧ MeasurableSingletonClass α ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ r_1 ≤ 1 ∧ 0 < r_1 ∧ 0 < n_1",
+      "added_closure_prop_count": 15,
+      "added_representative_props": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:30302c1e21f68a0d80e002b92e16d16481a44252c0a8f6fdc40e00f3cddaa49d",
+        "prop:sig_native_ml:ctx_setting_iid:8408de3d388018a6f8d99700f502a9726cb21e94cd642fd177393b8e8713aca7",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:dd5f4051f0a9770638a49ab134a615e49dd7c6bf06371c1f23192a8657f1761c",
+        "prop:sig_native_ml:ctx_setting_iid:f037197a8cea4ddbaba0711bd5987ce54ed83fb9e0a7f3d0974a193dd256716b",
+        "prop:sig_native_ml:ctx_setting_iid:fefc25448bb8325aa073a1c30d36821b443a443c6667f1b409a35998771458eb",
+        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
+        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:cafd3a3597826c7fc3e2822ea8c39d96645af8d5fa2255e0a640c67e402acadb"
+      ],
+      "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "outer_region_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "inner_region_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "outer_label": "OpenTheory.Assumptions.Objective.Bounded01 s.loss",
+      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ r < 1 / 2 ∧ 0 < r ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "added_closure_prop_count": 11,
+      "added_representative_props": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:528f6b004f4003172509b0fb1dfaa0395f3b3bbffe9c7e11f1702c69f69811cd",
+        "prop:sig_native_ml:ctx_setting_wellposed:72cfc80188f65d426dc117b9128d26ae8c35e5779036691b5a5c317e8dbb4947",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
+      ],
+      "is_tree_edge": true
     },
     {
       "context_id": "ctx_setting_iid",
@@ -6839,6 +6900,26 @@
     {
       "context_id": "ctx_setting_iid",
       "outer_region_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "inner_region_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+      "outer_label": "OpenTheory.Assumptions.Objective.Bounded01 s.loss",
+      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ A_1 d ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (d : Fin n → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "added_closure_prop_count": 11,
+      "added_representative_props": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:1773a0beaf5d06294e0e3da590aa6dc09ae37c1a13ccc2be45c93728f1c8a055",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:9bf5a42c83a8b0c1190f6b0873b205a7d7d5f9206b0606c7e6e02867987fc0f1",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
+      ],
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "outer_region_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
       "inner_region_id": "cls:ctx_setting_iid:b27daa14ecc07525",
       "outer_label": "OpenTheory.Assumptions.Objective.Bounded01 s.loss",
       "inner_label": "∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ ∑ θ : α_3, f θ = 1 ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
@@ -6853,6 +6934,25 @@
         "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
       ],
       "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "outer_region_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "inner_region_id": "cls:ctx_setting_iid:e44b04d0d962fada",
+      "outer_label": "OpenTheory.Assumptions.Objective.Bounded01 s.loss",
+      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ r ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "added_closure_prop_count": 10,
+      "added_representative_props": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:4a9622c6a36fb340fbfaca42b0400b777d53dd7d67e9e877a29ad393ba5121b9",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
+      ],
+      "is_tree_edge": true
     },
     {
       "context_id": "ctx_setting_iid",
@@ -6962,19 +7062,22 @@
     },
     {
       "context_id": "ctx_setting_iid",
-      "outer_region_id": "cls:ctx_setting_iid:81ff1a2a517947e1",
-      "inner_region_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-      "outer_label": "OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Task.Deterministic s.task f",
-      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f ∧ Measurable (s.pointLoss x)",
-      "added_closure_prop_count": 7,
+      "outer_region_id": "cls:ctx_setting_iid:8777f0500e91804f",
+      "inner_region_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "outer_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ r < 1 / 2 ∧ 0 < r ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "added_closure_prop_count": 10,
       "added_representative_props": [
-        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-        "prop:sig_native_ml:ctx_setting_iid:8408de3d388018a6f8d99700f502a9726cb21e94cd642fd177393b8e8713aca7",
-        "prop:sig_native_ml:ctx_setting_iid:dd5f4051f0a9770638a49ab134a615e49dd7c6bf06371c1f23192a8657f1761c",
-        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:528f6b004f4003172509b0fb1dfaa0395f3b3bbffe9c7e11f1702c69f69811cd",
+        "prop:sig_native_ml:ctx_setting_wellposed:72cfc80188f65d426dc117b9128d26ae8c35e5779036691b5a5c317e8dbb4947",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780"
       ],
-      "is_tree_edge": true
+      "is_tree_edge": false
     },
     {
       "context_id": "ctx_setting_iid",
@@ -6989,6 +7092,25 @@
         "prop:sig_native_ml:ctx_setting_iid:ff49d74740a9f5050ae47d8b8b88a9357e2e3fa5203b31549dec7eae80477244",
         "prop:sig_native_ml:ctx_setting_wellposed:7f462cfa42ef82cc2b12058749ca921d37b85124584bbe2dabb88ef2902df454",
         "prop:sig_native_ml:ctx_setting_wellposed:ec819738dd44a4290da9cf442aa76d06f87831e004c919efcdd3ba55564caa12"
+      ],
+      "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "outer_region_id": "cls:ctx_setting_iid:8777f0500e91804f",
+      "inner_region_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+      "outer_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ A_1 d ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (d : Fin n → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "added_closure_prop_count": 10,
+      "added_representative_props": [
+        "prop:sig_native_ml:ctx_setting_iid:1773a0beaf5d06294e0e3da590aa6dc09ae37c1a13ccc2be45c93728f1c8a055",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:9bf5a42c83a8b0c1190f6b0873b205a7d7d5f9206b0606c7e6e02867987fc0f1",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780"
       ],
       "is_tree_edge": false
     },
@@ -7033,6 +7155,24 @@
         "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
         "prop:sig_native_ml:ctx_setting_iid:fefc25448bb8325aa073a1c30d36821b443a443c6667f1b409a35998771458eb",
         "prop:sig_native_ml:ctx_setting_wellposed:b39049a522bbbe7c4ab5681a0ab00bbd71e1f06957c3912f804d07af9f09dc8e",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780"
+      ],
+      "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "outer_region_id": "cls:ctx_setting_iid:8777f0500e91804f",
+      "inner_region_id": "cls:ctx_setting_iid:e44b04d0d962fada",
+      "outer_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ r ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "added_closure_prop_count": 9,
+      "added_representative_props": [
+        "prop:sig_native_ml:ctx_setting_iid:4a9622c6a36fb340fbfaca42b0400b777d53dd7d67e9e877a29ad393ba5121b9",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
         "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780"
       ],
       "is_tree_edge": false
@@ -7376,19 +7516,6 @@
         "prop:sig_native_ml:ctx_setting_iid:ff49d74740a9f5050ae47d8b8b88a9357e2e3fa5203b31549dec7eae80477244",
         "prop:sig_native_ml:ctx_setting_wellposed:7f462cfa42ef82cc2b12058749ca921d37b85124584bbe2dabb88ef2902df454",
         "prop:sig_native_ml:ctx_setting_wellposed:9d60731dedc99b5eb89c0c6bdf4092c76ea4e94783ac61f3e54fc53f4de86ca7"
-      ],
-      "is_tree_edge": false
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "outer_region_id": "cls:ctx_setting_iid:95c84293c20a6b3f",
-      "inner_region_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-      "outer_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f",
-      "inner_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f ∧ Measurable (s.pointLoss x)",
-      "added_closure_prop_count": 6,
-      "added_representative_props": [
-        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
       ],
       "is_tree_edge": false
     },

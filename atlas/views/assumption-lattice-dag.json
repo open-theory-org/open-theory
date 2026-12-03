@@ -13023,6 +13023,57 @@
       "canonical_tree_parent": "cls:ctx_setting_bridge_near:c54f61682fbf8b64"
     },
     {
+      "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "context_id": "ctx_setting_iid",
+      "closure_prop_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:23144a340016804785fed4ac560a5b824920ec7f6f587d8ade280be208e0a1e9",
+        "prop:sig_native_ml:ctx_setting_iid:30302c1e21f68a0d80e002b92e16d16481a44252c0a8f6fdc40e00f3cddaa49d",
+        "prop:sig_native_ml:ctx_setting_iid:3f3d657e13d047297b8ef459a9b035be46c5e93f60ff8160bbfff268c52c2924",
+        "prop:sig_native_ml:ctx_setting_iid:5ab73053d06d96ebe10bd57bfa8eba1184a329c78f10a04e630bbfbc8bcf383d",
+        "prop:sig_native_ml:ctx_setting_iid:8408de3d388018a6f8d99700f502a9726cb21e94cd642fd177393b8e8713aca7",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:b2a848a64d1c0e397fe1a50f2d237c8c0664e19a2b53454b56c6434ef1b94a44",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:dd5f4051f0a9770638a49ab134a615e49dd7c6bf06371c1f23192a8657f1761c",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_iid:f037197a8cea4ddbaba0711bd5987ce54ed83fb9e0a7f3d0974a193dd256716b",
+        "prop:sig_native_ml:ctx_setting_iid:fefc25448bb8325aa073a1c30d36821b443a443c6667f1b409a35998771458eb",
+        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
+        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:5c9f28c6b774fb6d0ff9e8c01d6d7c1fb2c3521376e70a62478654f4bcfbd05e",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:cafd3a3597826c7fc3e2822ea8c39d96645af8d5fa2255e0a640c67e402acadb"
+      ],
+      "representative_prop_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:30302c1e21f68a0d80e002b92e16d16481a44252c0a8f6fdc40e00f3cddaa49d",
+        "prop:sig_native_ml:ctx_setting_iid:8408de3d388018a6f8d99700f502a9726cb21e94cd642fd177393b8e8713aca7",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:dd5f4051f0a9770638a49ab134a615e49dd7c6bf06371c1f23192a8657f1761c",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_iid:f037197a8cea4ddbaba0711bd5987ce54ed83fb9e0a7f3d0974a193dd256716b",
+        "prop:sig_native_ml:ctx_setting_iid:fefc25448bb8325aa073a1c30d36821b443a443c6667f1b409a35998771458eb",
+        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
+        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:cafd3a3597826c7fc3e2822ea8c39d96645af8d5fa2255e0a640c67e402acadb"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_setting_iid:ec49a459d3e315ee"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Regions.approxERM_excessRisk_tail_witness",
+      "immediate_upper_covers": [
+        "cls:ctx_setting_iid:0fa1a984659f3d9e",
+        "cls:ctx_setting_iid:1e57f454fbe8a1d6",
+        "cls:ctx_setting_iid:3e4cc246a379ba8d"
+      ],
+      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e"
+    },
+    {
       "closure_class_id": "cls:ctx_setting_iid:09baeec8e43fd706",
       "context_id": "ctx_setting_iid",
       "closure_prop_ids": [
@@ -13197,6 +13248,49 @@
         "cls:ctx_setting_iid:959f434c69927a29"
       ],
       "canonical_tree_parent": "cls:ctx_setting_iid:959f434c69927a29"
+    },
+    {
+      "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "context_id": "ctx_setting_iid",
+      "closure_prop_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:3f3d657e13d047297b8ef459a9b035be46c5e93f60ff8160bbfff268c52c2924",
+        "prop:sig_native_ml:ctx_setting_iid:5ab73053d06d96ebe10bd57bfa8eba1184a329c78f10a04e630bbfbc8bcf383d",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:b2a848a64d1c0e397fe1a50f2d237c8c0664e19a2b53454b56c6434ef1b94a44",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:ccb0ac608beb3b81e8ead67b90b8f20d0aac5e76d1c95ceca039b2e79addda7b",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:528f6b004f4003172509b0fb1dfaa0395f3b3bbffe9c7e11f1702c69f69811cd",
+        "prop:sig_native_ml:ctx_setting_wellposed:5c9f28c6b774fb6d0ff9e8c01d6d7c1fb2c3521376e70a62478654f4bcfbd05e",
+        "prop:sig_native_ml:ctx_setting_wellposed:72cfc80188f65d426dc117b9128d26ae8c35e5779036691b5a5c317e8dbb4947",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
+      ],
+      "representative_prop_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:528f6b004f4003172509b0fb1dfaa0395f3b3bbffe9c7e11f1702c69f69811cd",
+        "prop:sig_native_ml:ctx_setting_wellposed:72cfc80188f65d426dc117b9128d26ae8c35e5779036691b5a5c317e8dbb4947",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_setting_iid:8cda5cdfc7cc64b1"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Regions.dudley_uniformDeviation_tail_witness",
+      "immediate_upper_covers": [
+        "cls:ctx_setting_iid:3e4cc246a379ba8d",
+        "cls:ctx_setting_iid:8777f0500e91804f"
+      ],
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d"
     },
     {
       "closure_class_id": "cls:ctx_setting_iid:2b31451840a235ce",
@@ -13831,6 +13925,49 @@
       "canonical_tree_parent": "cls:ctx_setting_iid:2d289c8d117a62d8"
     },
     {
+      "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+      "context_id": "ctx_setting_iid",
+      "closure_prop_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:1773a0beaf5d06294e0e3da590aa6dc09ae37c1a13ccc2be45c93728f1c8a055",
+        "prop:sig_native_ml:ctx_setting_iid:3f3d657e13d047297b8ef459a9b035be46c5e93f60ff8160bbfff268c52c2924",
+        "prop:sig_native_ml:ctx_setting_iid:43bee265e17efa1c101b8bbbceeba658e880db108c76de10d48ce3fbb6764780",
+        "prop:sig_native_ml:ctx_setting_iid:5ab73053d06d96ebe10bd57bfa8eba1184a329c78f10a04e630bbfbc8bcf383d",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:9bf5a42c83a8b0c1190f6b0873b205a7d7d5f9206b0606c7e6e02867987fc0f1",
+        "prop:sig_native_ml:ctx_setting_iid:b2a848a64d1c0e397fe1a50f2d237c8c0664e19a2b53454b56c6434ef1b94a44",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:5c9f28c6b774fb6d0ff9e8c01d6d7c1fb2c3521376e70a62478654f4bcfbd05e",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
+      ],
+      "representative_prop_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:1773a0beaf5d06294e0e3da590aa6dc09ae37c1a13ccc2be45c93728f1c8a055",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:9bf5a42c83a8b0c1190f6b0873b205a7d7d5f9206b0606c7e6e02867987fc0f1",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
+      ],
+      "member_assumption_set_ids": [
+        "aset:ctx_setting_iid:7f2335ce94687157"
+      ],
+      "consistency_status": "witnessed",
+      "consistency_lean": "OpenTheory.Regions.approxERM_excessRisk_tail_witness",
+      "immediate_upper_covers": [
+        "cls:ctx_setting_iid:3e4cc246a379ba8d",
+        "cls:ctx_setting_iid:8777f0500e91804f"
+      ],
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d"
+    },
+    {
       "closure_class_id": "cls:ctx_setting_iid:80123557e2ece4a1",
       "context_id": "ctx_setting_iid",
       "closure_prop_ids": [
@@ -14355,38 +14492,6 @@
       "canonical_tree_parent": "cls:ctx_setting_iid:959f434c69927a29"
     },
     {
-      "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "context_id": "ctx_setting_iid",
-      "closure_prop_ids": [
-        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-        "prop:sig_native_ml:ctx_setting_iid:3f3d657e13d047297b8ef459a9b035be46c5e93f60ff8160bbfff268c52c2924",
-        "prop:sig_native_ml:ctx_setting_iid:5ab73053d06d96ebe10bd57bfa8eba1184a329c78f10a04e630bbfbc8bcf383d",
-        "prop:sig_native_ml:ctx_setting_iid:a1019171051188798b695919d54de6945276d95ebab5f659b5481e8d7325c6b5",
-        "prop:sig_native_ml:ctx_setting_iid:b2a848a64d1c0e397fe1a50f2d237c8c0664e19a2b53454b56c6434ef1b94a44",
-        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
-        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e",
-        "prop:sig_native_ml:ctx_setting_wellposed:5c9f28c6b774fb6d0ff9e8c01d6d7c1fb2c3521376e70a62478654f4bcfbd05e"
-      ],
-      "representative_prop_ids": [
-        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
-      ],
-      "member_assumption_set_ids": [
-        "aset:ctx_setting_iid:ea63997e6c16266d"
-      ],
-      "consistency_status": "witnessed",
-      "consistency_lean": "OpenTheory.Specs.Generative.nativeSettingWitness",
-      "immediate_upper_covers": [
-        "cls:ctx_setting_iid:0fa1a984659f3d9e",
-        "cls:ctx_setting_iid:2c2c075edea4f4e9"
-      ],
-      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e"
-    },
-    {
       "closure_class_id": "cls:ctx_setting_iid:e216de53bb54b44c",
       "context_id": "ctx_setting_iid",
       "closure_prop_ids": [
@@ -14412,43 +14517,45 @@
       "canonical_tree_parent": "cls:ctx_setting_iid:7415019b254dfbbd"
     },
     {
-      "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
+      "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
       "context_id": "ctx_setting_iid",
       "closure_prop_ids": [
         "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
         "prop:sig_native_ml:ctx_setting_iid:3f3d657e13d047297b8ef459a9b035be46c5e93f60ff8160bbfff268c52c2924",
-        "prop:sig_native_ml:ctx_setting_iid:4d1fe65a2cb27e1762a0aa47b631483bada61dc07d7b69e7250528af03c4097e",
+        "prop:sig_native_ml:ctx_setting_iid:4a9622c6a36fb340fbfaca42b0400b777d53dd7d67e9e877a29ad393ba5121b9",
         "prop:sig_native_ml:ctx_setting_iid:5ab73053d06d96ebe10bd57bfa8eba1184a329c78f10a04e630bbfbc8bcf383d",
-        "prop:sig_native_ml:ctx_setting_iid:8408de3d388018a6f8d99700f502a9726cb21e94cd642fd177393b8e8713aca7",
-        "prop:sig_native_ml:ctx_setting_iid:a1019171051188798b695919d54de6945276d95ebab5f659b5481e8d7325c6b5",
+        "prop:sig_native_ml:ctx_setting_iid:63245ca80155320ac82b9debbb1a0b7c683c7299a008857c820d8a5ce737588f",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
         "prop:sig_native_ml:ctx_setting_iid:b2a848a64d1c0e397fe1a50f2d237c8c0664e19a2b53454b56c6434ef1b94a44",
-        "prop:sig_native_ml:ctx_setting_iid:dd5f4051f0a9770638a49ab134a615e49dd7c6bf06371c1f23192a8657f1761c",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
         "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
-        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
-        "prop:sig_native_ml:ctx_setting_wellposed:27f7a9f37a2a6c97a038ece31d0eb14a645b9f51cdd9a241a21185f3339bf001",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e",
-        "prop:sig_native_ml:ctx_setting_wellposed:5c9f28c6b774fb6d0ff9e8c01d6d7c1fb2c3521376e70a62478654f4bcfbd05e"
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:5c9f28c6b774fb6d0ff9e8c01d6d7c1fb2c3521376e70a62478654f4bcfbd05e",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
       ],
       "representative_prop_ids": [
         "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-        "prop:sig_native_ml:ctx_setting_iid:8408de3d388018a6f8d99700f502a9726cb21e94cd642fd177393b8e8713aca7",
-        "prop:sig_native_ml:ctx_setting_iid:dd5f4051f0a9770638a49ab134a615e49dd7c6bf06371c1f23192a8657f1761c",
-        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
-        "prop:sig_native_ml:ctx_setting_wellposed:27f7a9f37a2a6c97a038ece31d0eb14a645b9f51cdd9a241a21185f3339bf001",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
+        "prop:sig_native_ml:ctx_setting_iid:4a9622c6a36fb340fbfaca42b0400b777d53dd7d67e9e877a29ad393ba5121b9",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
       ],
       "member_assumption_set_ids": [
-        "aset:ctx_setting_iid:53d4c96db26c55a7"
+        "aset:ctx_setting_iid:40131e63aeac061b"
       ],
       "consistency_status": "witnessed",
-      "consistency_lean": "OpenTheory.Specs.Generative.nativeSettingWitness",
+      "consistency_lean": "OpenTheory.Regions.rademacher_uniformDeviation_tail_witness",
       "immediate_upper_covers": [
-        "cls:ctx_setting_iid:81ff1a2a517947e1",
-        "cls:ctx_setting_iid:95c84293c20a6b3f"
+        "cls:ctx_setting_iid:3e4cc246a379ba8d",
+        "cls:ctx_setting_iid:8777f0500e91804f"
       ],
-      "canonical_tree_parent": "cls:ctx_setting_iid:81ff1a2a517947e1"
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d"
     },
     {
       "closure_class_id": "cls:ctx_setting_iid:e7b17c857a98fc2b",
@@ -22269,14 +22376,20 @@
     {
       "context_id": "ctx_setting_iid",
       "parent_class_id": "cls:ctx_setting_iid:0fa1a984659f3d9e",
-      "child_class_id": "cls:ctx_setting_iid:0a9da2c6d5f068fc",
+      "child_class_id": "cls:ctx_setting_iid:0431450d066c7528",
       "is_tree_edge": true
     },
     {
       "context_id": "ctx_setting_iid",
       "parent_class_id": "cls:ctx_setting_iid:0fa1a984659f3d9e",
-      "child_class_id": "cls:ctx_setting_iid:d19337d781c83725",
+      "child_class_id": "cls:ctx_setting_iid:0a9da2c6d5f068fc",
       "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "parent_class_id": "cls:ctx_setting_iid:1e57f454fbe8a1d6",
+      "child_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "is_tree_edge": false
     },
     {
       "context_id": "ctx_setting_iid",
@@ -22358,12 +22471,6 @@
     },
     {
       "context_id": "ctx_setting_iid",
-      "parent_class_id": "cls:ctx_setting_iid:2c2c075edea4f4e9",
-      "child_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "is_tree_edge": false
-    },
-    {
-      "context_id": "ctx_setting_iid",
       "parent_class_id": "cls:ctx_setting_iid:2d289c8d117a62d8",
       "child_class_id": "cls:ctx_setting_iid:7dca537c3e9fb811",
       "is_tree_edge": true
@@ -22373,6 +22480,18 @@
       "parent_class_id": "cls:ctx_setting_iid:30a25fde868fd57d",
       "child_class_id": "cls:ctx_setting_iid:a5b4668e079bc912",
       "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "parent_class_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "child_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "parent_class_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "child_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "is_tree_edge": true
     },
     {
       "context_id": "ctx_setting_iid",
@@ -22389,8 +22508,20 @@
     {
       "context_id": "ctx_setting_iid",
       "parent_class_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "child_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+      "is_tree_edge": true
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "parent_class_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
       "child_class_id": "cls:ctx_setting_iid:b27daa14ecc07525",
       "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "parent_class_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "child_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
+      "is_tree_edge": true
     },
     {
       "context_id": "ctx_setting_iid",
@@ -22442,14 +22573,20 @@
     },
     {
       "context_id": "ctx_setting_iid",
-      "parent_class_id": "cls:ctx_setting_iid:81ff1a2a517947e1",
-      "child_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-      "is_tree_edge": true
+      "parent_class_id": "cls:ctx_setting_iid:8777f0500e91804f",
+      "child_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "is_tree_edge": false
     },
     {
       "context_id": "ctx_setting_iid",
       "parent_class_id": "cls:ctx_setting_iid:8777f0500e91804f",
       "child_class_id": "cls:ctx_setting_iid:30a25fde868fd57d",
+      "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "parent_class_id": "cls:ctx_setting_iid:8777f0500e91804f",
+      "child_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
       "is_tree_edge": false
     },
     {
@@ -22468,6 +22605,12 @@
       "context_id": "ctx_setting_iid",
       "parent_class_id": "cls:ctx_setting_iid:8777f0500e91804f",
       "child_class_id": "cls:ctx_setting_iid:b27daa14ecc07525",
+      "is_tree_edge": false
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "parent_class_id": "cls:ctx_setting_iid:8777f0500e91804f",
+      "child_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
       "is_tree_edge": false
     },
     {
@@ -22624,12 +22767,6 @@
       "context_id": "ctx_setting_iid",
       "parent_class_id": "cls:ctx_setting_iid:95c84293c20a6b3f",
       "child_class_id": "cls:ctx_setting_iid:5eaa534dfcf1f07f",
-      "is_tree_edge": false
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "parent_class_id": "cls:ctx_setting_iid:95c84293c20a6b3f",
-      "child_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
       "is_tree_edge": false
     },
     {
@@ -24722,43 +24859,6 @@
       ]
     },
     {
-      "sequent_id": "auto_dag_752447d2c89aa45a",
-      "context_id": "ctx_setting_iid",
-      "req_structs": [
-        "DecidableEq Y",
-        "Fintype X",
-        "MeasurableSingletonClass X",
-        "MeasurableSpace U",
-        "MeasurableSpace X",
-        "MeasurableSpace Y",
-        "MeasureTheory.IsProbabilityMeasure s.law",
-        "Nonempty X"
-      ],
-      "premise_ids": [
-        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-        "prop:sig_native_ml:ctx_setting_iid:8408de3d388018a6f8d99700f502a9726cb21e94cd642fd177393b8e8713aca7",
-        "prop:sig_native_ml:ctx_setting_iid:dd5f4051f0a9770638a49ab134a615e49dd7c6bf06371c1f23192a8657f1761c",
-        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
-        "prop:sig_native_ml:ctx_setting_wellposed:27f7a9f37a2a6c97a038ece31d0eb14a645b9f51cdd9a241a21185f3339bf001",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
-      ],
-      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:a1019171051188798b695919d54de6945276d95ebab5f659b5481e8d7325c6b5",
-      "status": "proved-nonvacuous",
-      "tier": "tier2-substantive",
-      "certified_by_lean": true,
-      "req_typeclasses": [
-        "DecidableEq Y",
-        "Fintype X",
-        "MeasurableSingletonClass X",
-        "MeasurableSpace U",
-        "MeasurableSpace X",
-        "MeasurableSpace Y",
-        "MeasureTheory.IsProbabilityMeasure s.law",
-        "Nonempty X"
-      ]
-    },
-    {
       "sequent_id": "auto_dag_754da63ceeb5ac45",
       "context_id": "ctx_coupled_stability_robustness",
       "req_structs": [
@@ -24967,6 +25067,49 @@
         "MeasureTheory.IsFiniteMeasure ν",
         "NeZero p",
         "NeZero q",
+        "Nonempty X"
+      ]
+    },
+    {
+      "sequent_id": "auto_dag_92e26e9ef3420637",
+      "context_id": "ctx_setting_iid",
+      "req_structs": [
+        "Fintype X",
+        "MeasurableSingletonClass X",
+        "MeasurableSpace U",
+        "MeasurableSpace X",
+        "MeasurableSpace Y",
+        "MeasurableSpace Θ",
+        "MeasureTheory.IsProbabilityMeasure s.law",
+        "Nonempty X"
+      ],
+      "premise_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:30302c1e21f68a0d80e002b92e16d16481a44252c0a8f6fdc40e00f3cddaa49d",
+        "prop:sig_native_ml:ctx_setting_iid:8408de3d388018a6f8d99700f502a9726cb21e94cd642fd177393b8e8713aca7",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:dd5f4051f0a9770638a49ab134a615e49dd7c6bf06371c1f23192a8657f1761c",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_iid:f037197a8cea4ddbaba0711bd5987ce54ed83fb9e0a7f3d0974a193dd256716b",
+        "prop:sig_native_ml:ctx_setting_iid:fefc25448bb8325aa073a1c30d36821b443a443c6667f1b409a35998771458eb",
+        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
+        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:cafd3a3597826c7fc3e2822ea8c39d96645af8d5fa2255e0a640c67e402acadb"
+      ],
+      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:23144a340016804785fed4ac560a5b824920ec7f6f587d8ade280be208e0a1e9",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true,
+      "req_typeclasses": [
+        "Fintype X",
+        "MeasurableSingletonClass X",
+        "MeasurableSpace U",
+        "MeasurableSpace X",
+        "MeasurableSpace Y",
+        "MeasurableSpace Θ",
+        "MeasureTheory.IsProbabilityMeasure s.law",
         "Nonempty X"
       ]
     },
@@ -25243,36 +25386,6 @@
         "NormedSpace ℝ E",
         "NormedSpace ℝ F",
         "PseudoMetricSpace Z"
-      ]
-    },
-    {
-      "sequent_id": "auto_dag_d48a9916d2fefede",
-      "context_id": "ctx_setting_iid",
-      "req_structs": [
-        "DecidableEq Y",
-        "MeasurableSpace U",
-        "MeasurableSpace X",
-        "MeasurableSpace Y",
-        "MeasurableSpace Θ",
-        "MeasureTheory.IsProbabilityMeasure s.law"
-      ],
-      "premise_ids": [
-        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
-      ],
-      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:a1019171051188798b695919d54de6945276d95ebab5f659b5481e8d7325c6b5",
-      "status": "proved-nonvacuous",
-      "tier": "tier2-substantive",
-      "certified_by_lean": true,
-      "req_typeclasses": [
-        "DecidableEq Y",
-        "MeasurableSpace U",
-        "MeasurableSpace X",
-        "MeasurableSpace Y",
-        "MeasurableSpace Θ",
-        "MeasureTheory.IsProbabilityMeasure s.law"
       ]
     },
     {
@@ -31866,6 +31979,101 @@
       "tier": "tier2-substantive",
       "certified_by_lean": true,
       "req_typeclasses": []
+    },
+    {
+      "sequent_id": "native_regions_approxERM_excessRisk_tail",
+      "context_id": "ctx_setting_iid",
+      "req_structs": [
+        "MeasurableSpace α",
+        "MeasurableSpace α_4",
+        "MeasurableSpace β",
+        "MeasureTheory.IsProbabilityMeasure s.law"
+      ],
+      "premise_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:1773a0beaf5d06294e0e3da590aa6dc09ae37c1a13ccc2be45c93728f1c8a055",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:9bf5a42c83a8b0c1190f6b0873b205a7d7d5f9206b0606c7e6e02867987fc0f1",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
+      ],
+      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:43bee265e17efa1c101b8bbbceeba658e880db108c76de10d48ce3fbb6764780",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true,
+      "req_typeclasses": [
+        "MeasurableSpace α",
+        "MeasurableSpace α_4",
+        "MeasurableSpace β",
+        "MeasureTheory.IsProbabilityMeasure s.law"
+      ]
+    },
+    {
+      "sequent_id": "native_regions_dudley_uniformDeviation_tail",
+      "context_id": "ctx_setting_iid",
+      "req_structs": [
+        "MeasurableSpace α",
+        "MeasurableSpace α_4",
+        "MeasurableSpace β",
+        "MeasureTheory.IsProbabilityMeasure s.law"
+      ],
+      "premise_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:528f6b004f4003172509b0fb1dfaa0395f3b3bbffe9c7e11f1702c69f69811cd",
+        "prop:sig_native_ml:ctx_setting_wellposed:72cfc80188f65d426dc117b9128d26ae8c35e5779036691b5a5c317e8dbb4947",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
+      ],
+      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:ccb0ac608beb3b81e8ead67b90b8f20d0aac5e76d1c95ceca039b2e79addda7b",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true,
+      "req_typeclasses": [
+        "MeasurableSpace α",
+        "MeasurableSpace α_4",
+        "MeasurableSpace β",
+        "MeasureTheory.IsProbabilityMeasure s.law"
+      ]
+    },
+    {
+      "sequent_id": "native_regions_rademacher_uniformDeviation_tail",
+      "context_id": "ctx_setting_iid",
+      "req_structs": [
+        "MeasurableSpace α",
+        "MeasurableSpace α_4",
+        "MeasurableSpace β",
+        "MeasureTheory.IsProbabilityMeasure s.law"
+      ],
+      "premise_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:4a9622c6a36fb340fbfaca42b0400b777d53dd7d67e9e877a29ad393ba5121b9",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+        "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe"
+      ],
+      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:63245ca80155320ac82b9debbb1a0b7c683c7299a008857c820d8a5ce737588f",
+      "status": "proved-nonvacuous",
+      "tier": "tier2-substantive",
+      "certified_by_lean": true,
+      "req_typeclasses": [
+        "MeasurableSpace α",
+        "MeasurableSpace α_4",
+        "MeasurableSpace β",
+        "MeasureTheory.IsProbabilityMeasure s.law"
+      ]
     },
     {
       "sequent_id": "native_relabel_comm_localToGlobal_half",

@@ -5,15 +5,15 @@
   "frontiers_source": "lean-graph",
   "brackets_source": "lean-graph",
   "summary_counts": {
-    "total_frontiers": 658,
+    "total_frontiers": 661,
     "total_brackets": 53,
     "sealed_brackets": 22,
     "open_gap_brackets": 9,
     "upper_only_brackets": 13,
     "lower_only_brackets": 3,
     "open_brackets": 6,
-    "total_true_ceiling_entries": 660,
-    "total_inherited_compressed_entries": 4671,
+    "total_true_ceiling_entries": 662,
+    "total_inherited_compressed_entries": 4677,
     "total_false_floor_entries": 76,
     "total_open_frontier_entries": 11,
     "collapsed_audit_sequents": 10
@@ -35493,9 +35493,23 @@
       },
       "inherited_true": [
         {
+          "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:0fa1a984659f3d9e"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
           "closure_class_id": "cls:ctx_setting_iid:0a9da2c6d5f068fc",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:0fa1a984659f3d9e"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
+          "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:8777f0500e91804f"
           ],
           "redundant_sequent_ids": []
         },
@@ -35517,6 +35531,13 @@
           "closure_class_id": "cls:ctx_setting_iid:5eaa534dfcf1f07f",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:95c84293c20a6b3f"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
+          "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:8777f0500e91804f"
           ],
           "redundant_sequent_ids": []
         },
@@ -35549,16 +35570,9 @@
           "redundant_sequent_ids": []
         },
         {
-          "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
+          "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
           "covered_by_ceiling_ids": [
-            "cls:ctx_setting_iid:0fa1a984659f3d9e"
-          ],
-          "redundant_sequent_ids": []
-        },
-        {
-          "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-          "covered_by_ceiling_ids": [
-            "cls:ctx_setting_iid:95c84293c20a6b3f"
+            "cls:ctx_setting_iid:8777f0500e91804f"
           ],
           "redundant_sequent_ids": []
         },
@@ -35618,6 +35632,13 @@
         ]
       },
       "inherited_true": [
+        {
+          "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:1e57f454fbe8a1d6"
+          ],
+          "redundant_sequent_ids": []
+        },
         {
           "closure_class_id": "cls:ctx_setting_iid:0a9da2c6d5f068fc",
           "covered_by_ceiling_ids": [
@@ -35801,20 +35822,6 @@
             "cls:ctx_setting_iid:2c2c075edea4f4e9"
           ],
           "redundant_sequent_ids": []
-        },
-        {
-          "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-          "covered_by_ceiling_ids": [
-            "cls:ctx_setting_iid:2c2c075edea4f4e9"
-          ],
-          "redundant_sequent_ids": []
-        },
-        {
-          "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-          "covered_by_ceiling_ids": [
-            "cls:ctx_setting_iid:2c2c075edea4f4e9"
-          ],
-          "redundant_sequent_ids": []
         }
       ],
       "false_floor": [],
@@ -35842,7 +35849,21 @@
       },
       "inherited_true": [
         {
+          "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:3e4cc246a379ba8d"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
           "closure_class_id": "cls:ctx_setting_iid:0a9da2c6d5f068fc",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:3e4cc246a379ba8d"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
+          "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:3e4cc246a379ba8d"
           ],
@@ -35891,6 +35912,13 @@
           "redundant_sequent_ids": []
         },
         {
+          "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:3e4cc246a379ba8d"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
           "closure_class_id": "cls:ctx_setting_iid:81ff1a2a517947e1",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:3e4cc246a379ba8d"
@@ -35919,14 +35947,7 @@
           "redundant_sequent_ids": []
         },
         {
-          "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-          "covered_by_ceiling_ids": [
-            "cls:ctx_setting_iid:3e4cc246a379ba8d"
-          ],
-          "redundant_sequent_ids": []
-        },
-        {
-          "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
+          "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:3e4cc246a379ba8d"
           ],
@@ -36001,13 +36022,6 @@
             "cls:ctx_setting_iid:81ff1a2a517947e1"
           ],
           "redundant_sequent_ids": []
-        },
-        {
-          "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-          "covered_by_ceiling_ids": [
-            "cls:ctx_setting_iid:81ff1a2a517947e1"
-          ],
-          "redundant_sequent_ids": []
         }
       ],
       "false_floor": [
@@ -36039,6 +36053,78 @@
           "redundant_sequent_ids": []
         }
       ],
+      "open_frontier": [],
+      "open_frontier_details": [],
+      "vacuous_classes": [],
+      "vacuous_sequents": {},
+      "inconsistent_classes": [],
+      "certified_by_lean": true
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:23144a340016804785fed4ac560a5b824920ec7f6f587d8ade280be208e0a1e9",
+      "conclusion_pretty": "s.sampling {d : Fin n_1 → α × β | 4 * A_1 d + 6 * √(2 * Real.log (2 / r_1) / ↑n_1) + r ≤ s.risk (A d) - s.risk x} ≤ ENNReal.ofReal r_1",
+      "observable_head": "OpenTheory.Assumptions.Setting.risk",
+      "true_ceiling": [
+        "cls:ctx_setting_iid:0431450d066c7528"
+      ],
+      "true_ceiling_sequents": {
+        "cls:ctx_setting_iid:0431450d066c7528": [
+          "auto_dag_92e26e9ef3420637"
+        ]
+      },
+      "inherited_true": [],
+      "false_floor": [],
+      "false_floor_sequents": {},
+      "inherited_false": [],
+      "open_frontier": [],
+      "open_frontier_details": [],
+      "vacuous_classes": [],
+      "vacuous_sequents": {},
+      "inconsistent_classes": [],
+      "certified_by_lean": true
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:43bee265e17efa1c101b8bbbceeba658e880db108c76de10d48ce3fbb6764780",
+      "conclusion_pretty": "s.sampling {d : Fin n → α × β | 4 * A_1 d + 6 * √(2 * Real.log (2 / r_1) / ↑n) + r ≤ s.risk (A d) - s.risk x} ≤ ENNReal.ofReal r_1",
+      "observable_head": "OpenTheory.Assumptions.Setting.risk",
+      "true_ceiling": [
+        "cls:ctx_setting_iid:7eb89964af6ac93f"
+      ],
+      "true_ceiling_sequents": {
+        "cls:ctx_setting_iid:7eb89964af6ac93f": [
+          "native_regions_approxERM_excessRisk_tail"
+        ]
+      },
+      "inherited_true": [],
+      "false_floor": [],
+      "false_floor_sequents": {},
+      "inherited_false": [],
+      "open_frontier": [],
+      "open_frontier_details": [],
+      "vacuous_classes": [],
+      "vacuous_sequents": {},
+      "inconsistent_classes": [],
+      "certified_by_lean": true
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:63245ca80155320ac82b9debbb1a0b7c683c7299a008857c820d8a5ce737588f",
+      "conclusion_pretty": "s.sampling {d : Fin n → α × β | ∃ (θ : α_3), 2 * r + √(2 * Real.log (1 / r_1) / ↑n) ≤ |s.empRisk d θ - s.risk θ|} ≤ ENNReal.ofReal r_1",
+      "observable_head": "OpenTheory.Assumptions.Setting.risk",
+      "true_ceiling": [
+        "cls:ctx_setting_iid:e44b04d0d962fada"
+      ],
+      "true_ceiling_sequents": {
+        "cls:ctx_setting_iid:e44b04d0d962fada": [
+          "native_regions_rademacher_uniformDeviation_tail"
+        ]
+      },
+      "inherited_true": [],
+      "false_floor": [],
+      "false_floor_sequents": {},
+      "inherited_false": [],
       "open_frontier": [],
       "open_frontier_details": [],
       "vacuous_classes": [],
@@ -36218,34 +36304,6 @@
       "true_ceiling_sequents": {
         "cls:ctx_setting_iid:a022e578f3270244": [
           "nseq_regions_sampling_count_le"
-        ]
-      },
-      "inherited_true": [],
-      "false_floor": [],
-      "false_floor_sequents": {},
-      "inherited_false": [],
-      "open_frontier": [],
-      "open_frontier_details": [],
-      "vacuous_classes": [],
-      "vacuous_sequents": {},
-      "inconsistent_classes": [],
-      "certified_by_lean": true
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:a1019171051188798b695919d54de6945276d95ebab5f659b5481e8d7325c6b5",
-      "conclusion_pretty": "s.sampling {d : Fin n_1 → α × β | OpenTheory.BinomialTail.numErrors s.pointLoss d x ≤ k} = ENNReal.ofReal (OpenTheory.BinomialTail.binomCdf n_1 k (s.risk x))",
-      "observable_head": "OpenTheory.BinomialTail.numErrors",
-      "true_ceiling": [
-        "cls:ctx_setting_iid:d19337d781c83725",
-        "cls:ctx_setting_iid:e6f5ed888313c5f7"
-      ],
-      "true_ceiling_sequents": {
-        "cls:ctx_setting_iid:e6f5ed888313c5f7": [
-          "auto_dag_752447d2c89aa45a"
-        ],
-        "cls:ctx_setting_iid:d19337d781c83725": [
-          "auto_dag_d48a9916d2fefede"
         ]
       },
       "inherited_true": [],
@@ -36774,6 +36832,13 @@
       },
       "inherited_true": [
         {
+          "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:959f434c69927a29"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
           "closure_class_id": "cls:ctx_setting_iid:09baeec8e43fd706",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:959f434c69927a29"
@@ -36810,6 +36875,13 @@
         },
         {
           "closure_class_id": "cls:ctx_setting_iid:248755f7517a0f55",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:959f434c69927a29"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
+          "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:959f434c69927a29"
           ],
@@ -36963,6 +37035,13 @@
           "redundant_sequent_ids": []
         },
         {
+          "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:959f434c69927a29"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
           "closure_class_id": "cls:ctx_setting_iid:80123557e2ece4a1",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:959f434c69927a29"
@@ -37089,13 +37168,6 @@
           "redundant_sequent_ids": []
         },
         {
-          "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-          "covered_by_ceiling_ids": [
-            "cls:ctx_setting_iid:959f434c69927a29"
-          ],
-          "redundant_sequent_ids": []
-        },
-        {
           "closure_class_id": "cls:ctx_setting_iid:e216de53bb54b44c",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:959f434c69927a29"
@@ -37103,7 +37175,7 @@
           "redundant_sequent_ids": []
         },
         {
-          "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
+          "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:959f434c69927a29"
           ],
@@ -37495,6 +37567,13 @@
       },
       "inherited_true": [
         {
+          "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:959f434c69927a29"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
           "closure_class_id": "cls:ctx_setting_iid:09baeec8e43fd706",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:959f434c69927a29"
@@ -37531,6 +37610,13 @@
         },
         {
           "closure_class_id": "cls:ctx_setting_iid:248755f7517a0f55",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:959f434c69927a29"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
+          "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:959f434c69927a29"
           ],
@@ -37684,6 +37770,13 @@
           "redundant_sequent_ids": []
         },
         {
+          "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+          "covered_by_ceiling_ids": [
+            "cls:ctx_setting_iid:959f434c69927a29"
+          ],
+          "redundant_sequent_ids": []
+        },
+        {
           "closure_class_id": "cls:ctx_setting_iid:80123557e2ece4a1",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:959f434c69927a29"
@@ -37810,13 +37903,6 @@
           "redundant_sequent_ids": []
         },
         {
-          "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-          "covered_by_ceiling_ids": [
-            "cls:ctx_setting_iid:959f434c69927a29"
-          ],
-          "redundant_sequent_ids": []
-        },
-        {
           "closure_class_id": "cls:ctx_setting_iid:e216de53bb54b44c",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:959f434c69927a29"
@@ -37824,7 +37910,7 @@
           "redundant_sequent_ids": []
         },
         {
-          "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
+          "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
           "covered_by_ceiling_ids": [
             "cls:ctx_setting_iid:959f434c69927a29"
           ],
@@ -37973,6 +38059,30 @@
           "redundant_sequent_ids": []
         }
       ],
+      "false_floor": [],
+      "false_floor_sequents": {},
+      "inherited_false": [],
+      "open_frontier": [],
+      "open_frontier_details": [],
+      "vacuous_classes": [],
+      "vacuous_sequents": {},
+      "inconsistent_classes": [],
+      "certified_by_lean": true
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:ccb0ac608beb3b81e8ead67b90b8f20d0aac5e76d1c95ceca039b2e79addda7b",
+      "conclusion_pretty": "s.sampling {d : Fin n → α × β | ∃ (θ : α_3), 2 * (4 * r + 12 / √↑n * entropyIntegralTrunc Set.univ r (1 / 2)) + 3 * √(2 * Real.log (2 / r_1) / ↑n) ≤ |s.empRisk d θ - s.risk θ|} ≤ ENNReal.ofReal r_1",
+      "observable_head": "entropyIntegralTrunc",
+      "true_ceiling": [
+        "cls:ctx_setting_iid:272be5a0119c5ef2"
+      ],
+      "true_ceiling_sequents": {
+        "cls:ctx_setting_iid:272be5a0119c5ef2": [
+          "native_regions_dudley_uniformDeviation_tail"
+        ]
+      },
+      "inherited_true": [],
       "false_floor": [],
       "false_floor_sequents": {},
       "inherited_false": [],
@@ -151408,6 +151518,222 @@
     },
     {
       "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d ∧ MeasurableSingletonClass α ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ r_1 ≤ 1 ∧ 0 < r_1 ∧ 0 < n_1",
+      "consistency_status": "witnessed",
+      "observable_head": "MeasureTheory.IsProbabilityMeasure",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:0fa1a984659f3d9e",
+          "sequent_id": "auto_dag_268374fc71fedbd6",
+          "label": "MeasureTheory.IsProbabilityMeasure s.sampling",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d ∧ MeasurableSingletonClass α ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ r_1 ≤ 1 ∧ 0 < r_1 ∧ 0 < n_1",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.Assumptions.Architecture.CountableClass",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:1e57f454fbe8a1d6",
+          "sequent_id": "native_finiteClass_countableClass_setting",
+          "label": "OpenTheory.Assumptions.Architecture.CountableClass s.model",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d ∧ MeasurableSingletonClass α ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ r_1 ≤ 1 ∧ 0 < r_1 ∧ 0 < n_1",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.Assumptions.Objective.Nonneg",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+          "sequent_id": "native_bounded01_nonneg_setting",
+          "label": "OpenTheory.Assumptions.Objective.Nonneg s.loss",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d ∧ MeasurableSingletonClass α ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ r_1 ≤ 1 ∧ 0 < r_1 ∧ 0 < n_1",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.Assumptions.Setting.risk",
+      "ceiling_status": "direct-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+          "sequent_id": "auto_dag_92e26e9ef3420637",
+          "label": "s.sampling {d : Fin n_1 → α × β | 4 * A_1 d + 6 * √(2 * Real.log (2 / r_1) / ↑n_1) + r ≤ s.risk (A d) - s.risk x} ≤ ENNReal.ofReal r_1",
+          "inherited": false
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d ∧ MeasurableSingletonClass α ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ r_1 ≤ 1 ∧ 0 < r_1 ∧ 0 < n_1",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.Pillars.Universal",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+          "sequent_id": "nseq_universal_heldout_errors",
+          "label": "OpenTheory.Pillars.Universal {s : OpenTheory.Assumptions.Setting α β β γ α_3 n | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ Measurable (s.pointLoss x) ∧ s.risk x = r} (fun (s : OpenTheory.Assumptions.Setting α β β γ α_3 n) ↦ (s.sampling {d : Fin n → α × β | OpenTheory.BinomialTail.numErrors s.pointLoss d x ≤ k}).toReal) 0",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d ∧ MeasurableSingletonClass α ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ r_1 ≤ 1 ∧ 0 < r_1 ∧ 0 < n_1",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.rademacherAvg",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+          "sequent_id": "native_rademacher_linear_avg_le",
+          "label": "|OpenTheory.rademacherAvg ℓ f fun (x : Fin k → ℝ) ↦ OpenTheory.dotProduct g x| ≤ OpenTheory.l2Norm g * OpenTheory.l2Norm (OpenTheory.rademacherFeatureVec ℓ f)",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
       "closure_class_id": "cls:ctx_setting_iid:0a9da2c6d5f068fc",
       "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
       "nesting_depth": 2,
@@ -151700,222 +152026,6 @@
       "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
       "nesting_depth": 2,
       "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ ∀ (θ : γ), Measurable (s.pointLoss θ) ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ 0 ≤ r ∧ ∑' (θ : γ), f θ ≤ 1",
-      "consistency_status": "witnessed",
-      "observable_head": "OpenTheory.rademacherAvg",
-      "ceiling_status": "inherited-ceiling",
-      "inherited_ceiling": [
-        {
-          "source_class_id": "cls:ctx_setting_iid:959f434c69927a29",
-          "sequent_id": "native_rademacher_linear_avg_le",
-          "label": "|OpenTheory.rademacherAvg ℓ f fun (x : Fin k → ℝ) ↦ OpenTheory.dotProduct g x| ≤ OpenTheory.l2Norm g * OpenTheory.l2Norm (OpenTheory.rademacherFeatureVec ℓ f)",
-          "inherited": true
-        }
-      ],
-      "sharp_bracket": {
-        "has_bracket": false,
-        "bracket_status": "none",
-        "sealed_rate": null,
-        "lower_bound_count": 0,
-        "upper_bound_count": 0,
-        "lower_summary": "0 (none)",
-        "upper_summary": "∞ (none)",
-        "certified_by_lean": false
-      },
-      "open_frontier": [],
-      "bridge_status": [
-        {
-          "access_model": "samples",
-          "bridge_status": "provably-untestable",
-          "distance_metric": "single_dataset_sampleLaw"
-        }
-      ]
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
-      "nesting_depth": 2,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Generative.WellPosedSetting s ∧ Measurable (s.pointLoss x)",
-      "consistency_status": "witnessed",
-      "observable_head": "MeasureTheory.IsProbabilityMeasure",
-      "ceiling_status": "inherited-ceiling",
-      "inherited_ceiling": [
-        {
-          "source_class_id": "cls:ctx_setting_iid:0fa1a984659f3d9e",
-          "sequent_id": "auto_dag_268374fc71fedbd6",
-          "label": "MeasureTheory.IsProbabilityMeasure s.sampling",
-          "inherited": true
-        }
-      ],
-      "sharp_bracket": {
-        "has_bracket": false,
-        "bracket_status": "none",
-        "sealed_rate": null,
-        "lower_bound_count": 0,
-        "upper_bound_count": 0,
-        "lower_summary": "0 (none)",
-        "upper_summary": "∞ (none)",
-        "certified_by_lean": false
-      },
-      "open_frontier": [],
-      "bridge_status": [
-        {
-          "access_model": "samples",
-          "bridge_status": "provably-untestable",
-          "distance_metric": "single_dataset_sampleLaw"
-        }
-      ]
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
-      "nesting_depth": 2,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Generative.WellPosedSetting s ∧ Measurable (s.pointLoss x)",
-      "consistency_status": "witnessed",
-      "observable_head": "OpenTheory.Assumptions.Objective.Bounded01",
-      "ceiling_status": "inherited-ceiling",
-      "inherited_ceiling": [
-        {
-          "source_class_id": "cls:ctx_setting_iid:2c2c075edea4f4e9",
-          "sequent_id": "native_zeroOne_bounded01_setting",
-          "label": "OpenTheory.Assumptions.Objective.Bounded01 s.loss",
-          "inherited": true
-        }
-      ],
-      "sharp_bracket": {
-        "has_bracket": false,
-        "bracket_status": "none",
-        "sealed_rate": null,
-        "lower_bound_count": 0,
-        "upper_bound_count": 0,
-        "lower_summary": "0 (none)",
-        "upper_summary": "∞ (none)",
-        "certified_by_lean": false
-      },
-      "open_frontier": [],
-      "bridge_status": [
-        {
-          "access_model": "samples",
-          "bridge_status": "provably-untestable",
-          "distance_metric": "single_dataset_sampleLaw"
-        }
-      ]
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
-      "nesting_depth": 2,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Generative.WellPosedSetting s ∧ Measurable (s.pointLoss x)",
-      "consistency_status": "witnessed",
-      "observable_head": "OpenTheory.Assumptions.Objective.Nonneg",
-      "ceiling_status": "inherited-ceiling",
-      "inherited_ceiling": [
-        {
-          "source_class_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
-          "sequent_id": "native_bounded01_nonneg_setting",
-          "label": "OpenTheory.Assumptions.Objective.Nonneg s.loss",
-          "inherited": true
-        }
-      ],
-      "sharp_bracket": {
-        "has_bracket": false,
-        "bracket_status": "none",
-        "sealed_rate": null,
-        "lower_bound_count": 0,
-        "upper_bound_count": 0,
-        "lower_summary": "0 (none)",
-        "upper_summary": "∞ (none)",
-        "certified_by_lean": false
-      },
-      "open_frontier": [],
-      "bridge_status": [
-        {
-          "access_model": "samples",
-          "bridge_status": "provably-untestable",
-          "distance_metric": "single_dataset_sampleLaw"
-        }
-      ]
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
-      "nesting_depth": 2,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Generative.WellPosedSetting s ∧ Measurable (s.pointLoss x)",
-      "consistency_status": "witnessed",
-      "observable_head": "OpenTheory.BinomialTail.numErrors",
-      "ceiling_status": "direct-ceiling",
-      "inherited_ceiling": [
-        {
-          "source_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-          "sequent_id": "auto_dag_d48a9916d2fefede",
-          "label": "s.sampling {d : Fin n_1 → α × β | OpenTheory.BinomialTail.numErrors s.pointLoss d x ≤ k} = ENNReal.ofReal (OpenTheory.BinomialTail.binomCdf n_1 k (s.risk x))",
-          "inherited": false
-        }
-      ],
-      "sharp_bracket": {
-        "has_bracket": false,
-        "bracket_status": "none",
-        "sealed_rate": null,
-        "lower_bound_count": 0,
-        "upper_bound_count": 0,
-        "lower_summary": "0 (none)",
-        "upper_summary": "∞ (none)",
-        "certified_by_lean": false
-      },
-      "open_frontier": [],
-      "bridge_status": [
-        {
-          "access_model": "samples",
-          "bridge_status": "provably-untestable",
-          "distance_metric": "single_dataset_sampleLaw"
-        }
-      ]
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
-      "nesting_depth": 2,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Generative.WellPosedSetting s ∧ Measurable (s.pointLoss x)",
-      "consistency_status": "witnessed",
-      "observable_head": "OpenTheory.Pillars.Universal",
-      "ceiling_status": "inherited-ceiling",
-      "inherited_ceiling": [
-        {
-          "source_class_id": "cls:ctx_setting_iid:959f434c69927a29",
-          "sequent_id": "nseq_universal_heldout_errors",
-          "label": "OpenTheory.Pillars.Universal {s : OpenTheory.Assumptions.Setting α β β γ α_3 n | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ Measurable (s.pointLoss x) ∧ s.risk x = r} (fun (s : OpenTheory.Assumptions.Setting α β β γ α_3 n) ↦ (s.sampling {d : Fin n → α × β | OpenTheory.BinomialTail.numErrors s.pointLoss d x ≤ k}).toReal) 0",
-          "inherited": true
-        }
-      ],
-      "sharp_bracket": {
-        "has_bracket": false,
-        "bracket_status": "none",
-        "sealed_rate": null,
-        "lower_bound_count": 0,
-        "upper_bound_count": 0,
-        "lower_summary": "0 (none)",
-        "upper_summary": "∞ (none)",
-        "certified_by_lean": false
-      },
-      "open_frontier": [],
-      "bridge_status": [
-        {
-          "access_model": "samples",
-          "bridge_status": "provably-untestable",
-          "distance_metric": "single_dataset_sampleLaw"
-        }
-      ]
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "canonical_tree_parent": "cls:ctx_setting_iid:0fa1a984659f3d9e",
-      "nesting_depth": 2,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Generative.WellPosedSetting s ∧ Measurable (s.pointLoss x)",
       "consistency_status": "witnessed",
       "observable_head": "OpenTheory.rademacherAvg",
       "ceiling_status": "inherited-ceiling",
@@ -154748,6 +154858,186 @@
     },
     {
       "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ r < 1 / 2 ∧ 0 < r ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "consistency_status": "witnessed",
+      "observable_head": "MeasureTheory.IsProbabilityMeasure",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:8777f0500e91804f",
+          "sequent_id": "native_setting_iid_probSampling",
+          "label": "MeasureTheory.IsProbabilityMeasure s.sampling",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ r < 1 / 2 ∧ 0 < r ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.Assumptions.Objective.Nonneg",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+          "sequent_id": "native_bounded01_nonneg_setting",
+          "label": "OpenTheory.Assumptions.Objective.Nonneg s.loss",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ r < 1 / 2 ∧ 0 < r ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.Pillars.Universal",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+          "sequent_id": "nseq_universal_heldout_errors",
+          "label": "OpenTheory.Pillars.Universal {s : OpenTheory.Assumptions.Setting α β β γ α_3 n | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ Measurable (s.pointLoss x) ∧ s.risk x = r} (fun (s : OpenTheory.Assumptions.Setting α β β γ α_3 n) ↦ (s.sampling {d : Fin n → α × β | OpenTheory.BinomialTail.numErrors s.pointLoss d x ≤ k}).toReal) 0",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ r < 1 / 2 ∧ 0 < r ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.rademacherAvg",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+          "sequent_id": "native_rademacher_linear_avg_le",
+          "label": "|OpenTheory.rademacherAvg ℓ f fun (x : Fin k → ℝ) ↦ OpenTheory.dotProduct g x| ≤ OpenTheory.l2Norm g * OpenTheory.l2Norm (OpenTheory.rademacherFeatureVec ℓ f)",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ r < 1 / 2 ∧ 0 < r ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "consistency_status": "witnessed",
+      "observable_head": "entropyIntegralTrunc",
+      "ceiling_status": "direct-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+          "sequent_id": "native_regions_dudley_uniformDeviation_tail",
+          "label": "s.sampling {d : Fin n → α × β | ∃ (θ : α_3), 2 * (4 * r + 12 / √↑n * entropyIntegralTrunc Set.univ r (1 / 2)) + 3 * √(2 * Real.log (2 / r_1) / ↑n) ≤ |s.empRisk d θ - s.risk θ|} ≤ ENNReal.ofReal r_1",
+          "inherited": false
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
       "closure_class_id": "cls:ctx_setting_iid:2c2c075edea4f4e9",
       "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
       "nesting_depth": 2,
@@ -155569,17 +155859,17 @@
     },
     {
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-      "canonical_tree_parent": "cls:ctx_setting_iid:81ff1a2a517947e1",
-      "nesting_depth": 4,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f ∧ Measurable (s.pointLoss x)",
+      "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ A_1 d ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (d : Fin n → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
       "consistency_status": "witnessed",
       "observable_head": "MeasureTheory.IsProbabilityMeasure",
       "ceiling_status": "inherited-ceiling",
       "inherited_ceiling": [
         {
-          "source_class_id": "cls:ctx_setting_iid:95c84293c20a6b3f",
-          "sequent_id": "auto_dag_2e171a2ba5e7d119",
+          "source_class_id": "cls:ctx_setting_iid:8777f0500e91804f",
+          "sequent_id": "native_setting_iid_probSampling",
           "label": "MeasureTheory.IsProbabilityMeasure s.sampling",
           "inherited": true
         }
@@ -155605,46 +155895,10 @@
     },
     {
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-      "canonical_tree_parent": "cls:ctx_setting_iid:81ff1a2a517947e1",
-      "nesting_depth": 4,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f ∧ Measurable (s.pointLoss x)",
-      "consistency_status": "witnessed",
-      "observable_head": "OpenTheory.Assumptions.Objective.Bounded01",
-      "ceiling_status": "inherited-ceiling",
-      "inherited_ceiling": [
-        {
-          "source_class_id": "cls:ctx_setting_iid:2c2c075edea4f4e9",
-          "sequent_id": "native_zeroOne_bounded01_setting",
-          "label": "OpenTheory.Assumptions.Objective.Bounded01 s.loss",
-          "inherited": true
-        }
-      ],
-      "sharp_bracket": {
-        "has_bracket": false,
-        "bracket_status": "none",
-        "sealed_rate": null,
-        "lower_bound_count": 0,
-        "upper_bound_count": 0,
-        "lower_summary": "0 (none)",
-        "upper_summary": "∞ (none)",
-        "certified_by_lean": false
-      },
-      "open_frontier": [],
-      "bridge_status": [
-        {
-          "access_model": "samples",
-          "bridge_status": "provably-untestable",
-          "distance_metric": "single_dataset_sampleLaw"
-        }
-      ]
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-      "canonical_tree_parent": "cls:ctx_setting_iid:81ff1a2a517947e1",
-      "nesting_depth": 4,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f ∧ Measurable (s.pointLoss x)",
+      "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ A_1 d ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (d : Fin n → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
       "consistency_status": "witnessed",
       "observable_head": "OpenTheory.Assumptions.Objective.Nonneg",
       "ceiling_status": "inherited-ceiling",
@@ -155677,54 +155931,18 @@
     },
     {
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-      "canonical_tree_parent": "cls:ctx_setting_iid:81ff1a2a517947e1",
-      "nesting_depth": 4,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f ∧ Measurable (s.pointLoss x)",
+      "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ A_1 d ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (d : Fin n → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
       "consistency_status": "witnessed",
-      "observable_head": "OpenTheory.Assumptions.Setting.bayesRisk",
-      "ceiling_status": "inherited-ceiling",
-      "inherited_ceiling": [
-        {
-          "source_class_id": "cls:ctx_setting_iid:81ff1a2a517947e1",
-          "sequent_id": "nseq_bayesRisk_le_zero",
-          "label": "s.bayesRisk ≤ 0",
-          "inherited": true
-        }
-      ],
-      "sharp_bracket": {
-        "has_bracket": false,
-        "bracket_status": "none",
-        "sealed_rate": null,
-        "lower_bound_count": 0,
-        "upper_bound_count": 0,
-        "lower_summary": "0 (none)",
-        "upper_summary": "∞ (none)",
-        "certified_by_lean": false
-      },
-      "open_frontier": [],
-      "bridge_status": [
-        {
-          "access_model": "samples",
-          "bridge_status": "provably-untestable",
-          "distance_metric": "single_dataset_sampleLaw"
-        }
-      ]
-    },
-    {
-      "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-      "canonical_tree_parent": "cls:ctx_setting_iid:81ff1a2a517947e1",
-      "nesting_depth": 4,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f ∧ Measurable (s.pointLoss x)",
-      "consistency_status": "witnessed",
-      "observable_head": "OpenTheory.BinomialTail.numErrors",
+      "observable_head": "OpenTheory.Assumptions.Setting.risk",
       "ceiling_status": "direct-ceiling",
       "inherited_ceiling": [
         {
-          "source_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-          "sequent_id": "auto_dag_752447d2c89aa45a",
-          "label": "s.sampling {d : Fin n_1 → α × β | OpenTheory.BinomialTail.numErrors s.pointLoss d x ≤ k} = ENNReal.ofReal (OpenTheory.BinomialTail.binomCdf n_1 k (s.risk x))",
+          "source_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+          "sequent_id": "native_regions_approxERM_excessRisk_tail",
+          "label": "s.sampling {d : Fin n → α × β | 4 * A_1 d + 6 * √(2 * Real.log (2 / r_1) / ↑n) + r ≤ s.risk (A d) - s.risk x} ≤ ENNReal.ofReal r_1",
           "inherited": false
         }
       ],
@@ -155749,10 +155967,10 @@
     },
     {
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-      "canonical_tree_parent": "cls:ctx_setting_iid:81ff1a2a517947e1",
-      "nesting_depth": 4,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f ∧ Measurable (s.pointLoss x)",
+      "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ A_1 d ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (d : Fin n → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
       "consistency_status": "witnessed",
       "observable_head": "OpenTheory.Pillars.Universal",
       "ceiling_status": "inherited-ceiling",
@@ -155785,10 +156003,190 @@
     },
     {
       "context_id": "ctx_setting_iid",
-      "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-      "canonical_tree_parent": "cls:ctx_setting_iid:81ff1a2a517947e1",
-      "nesting_depth": 4,
-      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f ∧ Measurable (s.pointLoss x)",
+      "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ A_1 d ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (d : Fin n → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.rademacherAvg",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+          "sequent_id": "native_rademacher_linear_avg_le",
+          "label": "|OpenTheory.rademacherAvg ℓ f fun (x : Fin k → ℝ) ↦ OpenTheory.dotProduct g x| ≤ OpenTheory.l2Norm g * OpenTheory.l2Norm (OpenTheory.rademacherFeatureVec ℓ f)",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ r ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "consistency_status": "witnessed",
+      "observable_head": "MeasureTheory.IsProbabilityMeasure",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:8777f0500e91804f",
+          "sequent_id": "native_setting_iid_probSampling",
+          "label": "MeasureTheory.IsProbabilityMeasure s.sampling",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ r ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.Assumptions.Objective.Nonneg",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+          "sequent_id": "native_bounded01_nonneg_setting",
+          "label": "OpenTheory.Assumptions.Objective.Nonneg s.loss",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ r ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.Assumptions.Setting.risk",
+      "ceiling_status": "direct-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
+          "sequent_id": "native_regions_rademacher_uniformDeviation_tail",
+          "label": "s.sampling {d : Fin n → α × β | ∃ (θ : α_3), 2 * r + √(2 * Real.log (1 / r_1) / ↑n) ≤ |s.empRisk d θ - s.risk θ|} ≤ ENNReal.ofReal r_1",
+          "inherited": false
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ r ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+      "consistency_status": "witnessed",
+      "observable_head": "OpenTheory.Pillars.Universal",
+      "ceiling_status": "inherited-ceiling",
+      "inherited_ceiling": [
+        {
+          "source_class_id": "cls:ctx_setting_iid:959f434c69927a29",
+          "sequent_id": "nseq_universal_heldout_errors",
+          "label": "OpenTheory.Pillars.Universal {s : OpenTheory.Assumptions.Setting α β β γ α_3 n | OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Population.Probability s.population ∧ ProbabilityTheory.IsMarkovKernel s.task ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ Measurable (s.pointLoss x) ∧ s.risk x = r} (fun (s : OpenTheory.Assumptions.Setting α β β γ α_3 n) ↦ (s.sampling {d : Fin n → α × β | OpenTheory.BinomialTail.numErrors s.pointLoss d x ≤ k}).toReal) 0",
+          "inherited": true
+        }
+      ],
+      "sharp_bracket": {
+        "has_bracket": false,
+        "bracket_status": "none",
+        "sealed_rate": null,
+        "lower_bound_count": 0,
+        "upper_bound_count": 0,
+        "lower_summary": "0 (none)",
+        "upper_summary": "∞ (none)",
+        "certified_by_lean": false
+      },
+      "open_frontier": [],
+      "bridge_status": [
+        {
+          "access_model": "samples",
+          "bridge_status": "provably-untestable",
+          "distance_metric": "single_dataset_sampleLaw"
+        }
+      ]
+    },
+    {
+      "context_id": "ctx_setting_iid",
+      "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
+      "canonical_tree_parent": "cls:ctx_setting_iid:3e4cc246a379ba8d",
+      "nesting_depth": 2,
+      "region_label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ r ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
       "consistency_status": "witnessed",
       "observable_head": "OpenTheory.rademacherAvg",
       "ceiling_status": "inherited-ceiling",

@@ -4121,6 +4121,21 @@
       "access_model": "samples"
     },
     {
+      "sample_query_complexity": "impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID",
+      "region_alignment": "native-lean-propagated",
+      "nogo_lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily",
+      "distance_metric": "single_dataset_sampleLaw",
+      "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+      "certified_by_lean": true,
+      "bridge_status": "provably-untestable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "access_model": "samples"
+    },
+    {
       "region_alignment": "open",
       "distance_metric": "unspecified",
       "closure_class_id": "cls:ctx_setting_iid:09baeec8e43fd706",
@@ -4184,6 +4199,21 @@
       "certified_by_lean": false,
       "bridge_status": "bridge-open",
       "axioms": [],
+      "access_model": "samples"
+    },
+    {
+      "sample_query_complexity": "impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID",
+      "region_alignment": "native-lean-propagated",
+      "nogo_lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily",
+      "distance_metric": "single_dataset_sampleLaw",
+      "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+      "certified_by_lean": true,
+      "bridge_status": "provably-untestable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "access_model": "samples"
     },
     {
@@ -4397,6 +4427,21 @@
       "certified_by_lean": false,
       "bridge_status": "bridge-open",
       "axioms": [],
+      "access_model": "samples"
+    },
+    {
+      "sample_query_complexity": "impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID",
+      "region_alignment": "native-lean-propagated",
+      "nogo_lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily",
+      "distance_metric": "single_dataset_sampleLaw",
+      "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+      "certified_by_lean": true,
+      "bridge_status": "provably-untestable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "access_model": "samples"
     },
     {
@@ -4619,21 +4664,6 @@
       "access_model": "samples"
     },
     {
-      "sample_query_complexity": "impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID",
-      "region_alignment": "native-lean-propagated",
-      "nogo_lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily",
-      "distance_metric": "single_dataset_sampleLaw",
-      "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-      "certified_by_lean": true,
-      "bridge_status": "provably-untestable",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "access_model": "samples"
-    },
-    {
       "region_alignment": "open",
       "distance_metric": "unspecified",
       "closure_class_id": "cls:ctx_setting_iid:e216de53bb54b44c",
@@ -4647,7 +4677,7 @@
       "region_alignment": "native-lean-propagated",
       "nogo_lean_decl": "OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily",
       "distance_metric": "single_dataset_sampleLaw",
-      "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
+      "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
       "certified_by_lean": true,
       "bridge_status": "provably-untestable",
       "axioms": [
@@ -7680,7 +7710,7 @@
   "summary_counts": {
     "white_box_checkable": 68,
     "black_box_testable": 17,
-    "provably_untestable": 95,
+    "provably_untestable": 97,
     "bridge_open": 388,
     "certified_transfers": 23,
     "certified_bridge_cards": 16,

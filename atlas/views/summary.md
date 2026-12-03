@@ -6,10 +6,10 @@
 
 - **Signatures:** 2
 - **Structural Extension DAG Contexts:** 24
-- **Unified Propositions:** 1580
-- **Moore-Closure Assumption Classes:** 563
-- **Total Sequents:** 771
-  - `proved-nonvacuous`: 679
+- **Unified Propositions:** 1590
+- **Moore-Closure Assumption Classes:** 565
+- **Total Sequents:** 773
+  - `proved-nonvacuous`: 681
   - `proved-antecedent-vacuous`: 1
   - `proved-unwitnessed`: 2
   - `proved-vacuous`: 1
@@ -18,18 +18,18 @@
   - `unresolved` (budget-scoped): 1
   - `uninvestigated`: 10
   - `informal-target`: 0
-- **Substantive Compositional Leverage (`DL-1`):** `tier2-substantive` nonvacuous minimal = 661 (total `tier2-substantive` = 673, `tier1-logical` = 10)
+- **Substantive Compositional Leverage (`DL-1`):** `tier2-substantive` nonvacuous minimal = 663 (total `tier2-substantive` = 675, `tier1-logical` = 10)
 - **Permanently Subset-Minimal Sequents (`proved_subset_minimal = true`):** 40
-- **Bridge Region Classifications:** 568 (white-box=68, testable=17, untestable=95, bridge-open=388)
+- **Bridge Region Classifications:** 570 (white-box=68, testable=17, untestable=97, bridge-open=388)
 - **Lean-Certified Bridge Transfers:** 23
 - **Lean-Certified Bridge Cards (`atlas/bridge/`):** 16
 - **Lean-Certified Spec Claims (`specs/claims/`):** 9
 - **Lean-Certified Isolation Theorems:** 10
 - **Lean-Certified Enumeration & Soundness Theorems:** 12
-- **Frontier Compression & `[L_R, U_R]` Sharp Brackets (`frontier-brackets.md`):** 658 frontiers (collapsed `inherited_true`=4671, `open_frontier`=11); 53 brackets (`sealed`=22, `open-gap`=9, `upper-only`=13, `lower-only`=3, `open`=6)
-- **Composition Recipes vs. Logical Nesting (`composition-recipes.md`):** 20 structural recipes (`seq`/`par`/`scan`/`reparam`/`comp`) separated from 591 logical nesting edges (`R₂ ⊂ R₁`)
-- **3-View Audit Toggle (`audit-view.md`):** 761 substantive leaves vs. 10 audit-only leaves (`tier1-logical`=10, vacuity=2, drop-one countermodels=77)
-- **Scope Separation (General Core vs. M3 Lab vs. M1 Frozen):** core-general-dl=595 (51 composed, 32 minimal), m3-modarith-lab=156 (3 composed, 5 minimal), m1-frozen-logic=20 (3 minimal)
+- **Frontier Compression & `[L_R, U_R]` Sharp Brackets (`frontier-brackets.md`):** 661 frontiers (collapsed `inherited_true`=4677, `open_frontier`=11); 53 brackets (`sealed`=22, `open-gap`=9, `upper-only`=13, `lower-only`=3, `open`=6)
+- **Composition Recipes vs. Logical Nesting (`composition-recipes.md`):** 20 structural recipes (`seq`/`par`/`scan`/`reparam`/`comp`) separated from 596 logical nesting edges (`R₂ ⊂ R₁`)
+- **3-View Audit Toggle (`audit-view.md`):** 763 substantive leaves vs. 10 audit-only leaves (`tier1-logical`=10, vacuity=2, drop-one countermodels=77)
+- **Scope Separation (General Core vs. M3 Lab vs. M1 Frozen):** core-general-dl=597 (50 composed, 32 minimal), m3-modarith-lab=156 (3 composed, 5 minimal), m1-frozen-logic=20 (3 minimal)
 
 ## Exact Lean-Computed Bounded Space Counts ($G_{k,b} = \mathcal{P}_{k,b}$)
 

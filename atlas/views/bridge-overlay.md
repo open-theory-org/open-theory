@@ -369,12 +369,14 @@
 | `cls:ctx_setting_bridge_near:ef730e1775adfaa4` | `white-box` | `white-box-checkable` | `exact-rat-mlp-hyperparams` | O(m) computable Rat check (checkRatMLPContractive, zero statistical error) | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_rat_twoLayerNet_hyperparams` |
 | `cls:ctx_setting_bridge_near:fb1bd38def4aa50c` | `samples` | `provably-untestable` | `ae_eq_sampleLaw` | impossible at any finite sample size n from explicit a.e.-equality premise (identical sample laws) | `OpenTheory.Bridge.Limits.untestable_of_ae_eq` |
 | `cls:ctx_setting_bridge_near:fe8e2e8417177412` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_setting_iid:0431450d066c7528` | `samples` | `provably-untestable` | `single_dataset_sampleLaw` | impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_iid:09baeec8e43fd706` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_iid:0a9da2c6d5f068fc` | `samples` | `provably-untestable` | `single_dataset_sampleLaw` | impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_iid:0fa1a984659f3d9e` | `samples` | `provably-untestable` | `single_dataset_sampleLaw` | impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_iid:187d72580d0468d0` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_iid:1e57f454fbe8a1d6` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_iid:248755f7517a0f55` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_setting_iid:272be5a0119c5ef2` | `samples` | `provably-untestable` | `single_dataset_sampleLaw` | impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_iid:2b31451840a235ce` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_iid:2c2c075edea4f4e9` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_iid:2d289c8d117a62d8` | `samples` | `bridge-open` | `unspecified` | — | `—` |
@@ -396,6 +398,7 @@
 | `cls:ctx_setting_iid:77a47f901f61971e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_iid:7cc34d5e9ae5d6fc` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_iid:7dca537c3e9fb811` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_setting_iid:7eb89964af6ac93f` | `samples` | `provably-untestable` | `single_dataset_sampleLaw` | impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_iid:80123557e2ece4a1` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_iid:80bf4a2b10dcabb9` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_iid:81ff1a2a517947e1` | `samples` | `bridge-open` | `unspecified` | — | `—` |
@@ -415,9 +418,8 @@
 | `cls:ctx_setting_iid:b27daa14ecc07525` | `samples` | `provably-untestable` | `single_dataset_sampleLaw` | impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_iid:b4fa3f608587bbd4` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_iid:cc554873b238214d` | `samples` | `bridge-open` | `unspecified` | — | `—` |
-| `cls:ctx_setting_iid:d19337d781c83725` | `samples` | `provably-untestable` | `single_dataset_sampleLaw` | impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_iid:e216de53bb54b44c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
-| `cls:ctx_setting_iid:e6f5ed888313c5f7` | `samples` | `provably-untestable` | `single_dataset_sampleLaw` | impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
+| `cls:ctx_setting_iid:e44b04d0d962fada` | `samples` | `provably-untestable` | `single_dataset_sampleLaw` | impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_iid:e7b17c857a98fc2b` | `white-box` | `white-box-checkable` | `exact-nat-arithmetic` | O(1) computable Nat order/primality/divisibility check (zero statistical or Real premises) | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_nat_arith_decidable` |
 | `cls:ctx_setting_iid:f986ed345615fa25` | `samples` | `provably-untestable` | `single_dataset_sampleLaw` | impossible from a single dataset sample: explicit Sampling.IID premise is indistinguishable from Sampling.MixtureOfIID | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_wellposed:02dac7a587ecb968` | `samples` | `bridge-open` | `unspecified` | — | `—` |

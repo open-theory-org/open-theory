@@ -1825,6 +1825,13 @@ def verifyWitnessAlignmentCore (env : Environment)
           if tConsts.contains ``OpenTheory.subGaussianOpTail &&
              !wConsts.contains ``OpenTheory.subGaussianOpTail then
             return .ok (false, some s!"witness {wDecl} does not instantiate subGaussianOpTail of {targetLabel}")
+          -- 19. StatsMLlib Complexity (Rademacher / Dudley entropy integral) domain alignment
+          if tConsts.contains ``_root_.empiricalRademacherComplexity &&
+             !wConsts.contains ``_root_.empiricalRademacherComplexity then
+            return .ok (false, some s!"witness {wDecl} does not instantiate empiricalRademacherComplexity of {targetLabel}")
+          if tConsts.contains ``_root_.entropyIntegralTrunc &&
+             !wConsts.contains ``_root_.entropyIntegralTrunc then
+            return .ok (false, some s!"witness {wDecl} does not instantiate entropyIntegralTrunc of {targetLabel}")
           return .ok (true, none)
       | _ =>
           return .error s!"Witness {wDecl} is not a theorem!"
@@ -4216,7 +4223,10 @@ unsafe def main (argv : List String) : IO UInt32 := do
       ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_ae_noninvariant,
       ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_fixedDesign_offSupport,
       ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_wb_bb_coupled,
-      ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_extended_whitebox
+      ``OpenTheory.Bridge.Generative.BridgePropagation.witness_bridgeProp_extended_whitebox,
+      ``OpenTheory.Regions.rademacher_uniformDeviation_tail_witness,
+      ``OpenTheory.Regions.dudley_uniformDeviation_tail_witness,
+      ``OpenTheory.Regions.approxERM_excessRisk_tail_witness
     ]
     for wn in nativeWitnessNames do
       let (wAx, _) ← auditDecl env wn
@@ -4457,7 +4467,10 @@ unsafe def main (argv : List String) : IO UInt32 := do
                     ``OpenTheory.Generative.ExpandedWitnesses.witness_uniformStability_and_near_transfer,
                     ``OpenTheory.Generative.ExpandedWitnesses.witness_sota_scaledResNet,
                     ``OpenTheory.Specs.Generative.ModArithMaster.task1_and_task2_nonvacuous_p67_witness,
-                    ``OpenTheory.Specs.Generative.nativeFullPredictiveDLWitness
+                    ``OpenTheory.Specs.Generative.nativeFullPredictiveDLWitness,
+                    ``OpenTheory.Regions.rademacher_uniformDeviation_tail_witness,
+                    ``OpenTheory.Regions.dudley_uniformDeviation_tail_witness,
+                    ``OpenTheory.Regions.approxERM_excessRisk_tail_witness
                   ] do
                     unless candWitnesses.contains wn do candWitnesses := candWitnesses ++ [wn]
                   let mut matchedWit : Option (Name × List String) := none

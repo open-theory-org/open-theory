@@ -6,11 +6,11 @@
 
 - **Certifier Tool:** `tools/generative/CertifyGraph.lean` (`certified_by_lean=True`)
 - **Kernel Modes:** reflective=`env.addDeclCore + Eq.refl true`, direct=`env.addDeclCore typed wrapper + MetaM Expr extraction & alignment`, native-compose=`MetaM multi-premise DAG abstractMVars + env.addDeclCore`
-- **Audit Toggle Split:** 761 `substantive` leaves + 10 `audit`-only leaves = 771 total sequents (10 `inherited-true` collapsed in default frontier view)
+- **Audit Toggle Split:** 763 `substantive` leaves + 10 `audit`-only leaves = 773 total sequents (10 `inherited-true` collapsed in default frontier view)
 - **Allowed Axioms:** `Classical.choice`, `Quot.sound`, `propext`
-- **Observed Axioms:** `Classical.choice` (1541), `Quot.sound` (1542), `propext` (1546) (zero-axiom items: 0)
+- **Observed Axioms:** `Classical.choice` (1547), `Quot.sound` (1548), `propext` (1552) (zero-axiom items: 0)
 - **Unauthorized Axioms:** **NONE (0)**
-- **Proof Kind Counts:** `direct-lean`=618, `formal-countermodel`=77, `native-composed`=54, `none`=11, `reflective-deriv`=11
+- **Proof Kind Counts:** `direct-lean`=621, `formal-countermodel`=77, `native-composed`=53, `none`=11, `reflective-deriv`=11
 
 ## 2. `tier1-logical` Helpers
 
@@ -125,6 +125,6 @@
 
 | Scope Bucket | Total Sequents | `proved-nonvacuous` | `native-composed` | `disproved` | `proved_subset_minimal` |
 |---|---:|---:|---:|---:|---:|
-| Core General DL / SLT (`Setting`, `Contexts`, `Bridge`, `Dynamics`, `Learning`) | 595 | 531 | 51 | 59 | 32 |
+| Core General DL / SLT (`Setting`, `Contexts`, `Bridge`, `Dynamics`, `Learning`) | 597 | 533 | 50 | 59 | 32 |
 | M3 Modular-Arithmetic Case-Study Lab (`ctx_relabelled_modadd`, `ctx_folded_modadd`, `ctx_sota_architectures`) | 156 | 139 | 3 | 11 | 5 |
 | M1 Frozen Logic & Isolation Foundation (`sig0`) | 20 | 9 | 0 | 7 | 3 |

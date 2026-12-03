@@ -3,11 +3,11 @@
   "kind": "theorems-treemap",
   "source_graph_schema": "1.0",
   "single_occurrence_invariant": true,
-  "total_sequents": 771,
+  "total_sequents": 773,
   "audit_toggle_summary": {
-    "substantive_leaves": 761,
+    "substantive_leaves": 763,
     "audit_leaves": 10,
-    "true_ceiling_leaves": 671,
+    "true_ceiling_leaves": 673,
     "inherited_true_leaves": 10,
     "false_floor_leaves": 76,
     "open_frontier_leaves": 11,
@@ -21714,7 +21714,7 @@
         "kind": "context",
         "context_id": "ctx_setting_iid",
         "label": "ctx_setting_iid",
-        "value": 68,
+        "value": 70,
         "children": [
           {
             "id": "region:cls:ctx_setting_iid:959f434c69927a29",
@@ -21729,7 +21729,7 @@
                 "bridge_status": "bridge-open"
               }
             ],
-            "value": 68,
+            "value": 70,
             "children": [
               {
                 "id": "head:ctx_setting_iid:cls:ctx_setting_iid:959f434c69927a29:native:Not",
@@ -22048,6 +22048,51 @@
                     ]
                   },
                   {
+                    "id": "region:cls:ctx_setting_iid:0431450d066c7528",
+                    "kind": "assumption_region",
+                    "closure_class_id": "cls:ctx_setting_iid:0431450d066c7528",
+                    "context_id": "ctx_setting_iid",
+                    "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d ∧ MeasurableSingletonClass α ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ OpenTheory.Assumptions.Architecture.FiniteClass s.model ∧ OpenTheory.Generative.WellPosedSetting s ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ r_1 ≤ 1 ∧ 0 < r_1 ∧ 0 < n_1",
+                    "consistency_status": "witnessed",
+                    "bridge_status": [
+                      {
+                        "access_model": "samples",
+                        "bridge_status": "provably-untestable"
+                      }
+                    ],
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "head:ctx_setting_iid:cls:ctx_setting_iid:0431450d066c7528:template:risk_upper",
+                        "kind": "conclusion_head",
+                        "head": "template:risk_upper",
+                        "label": "template:risk_upper",
+                        "value": 1,
+                        "children": [
+                          {
+                            "id": "seq:auto_dag_92e26e9ef3420637",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "auto_dag_92e26e9ef3420637",
+                            "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling, ∀ (d : Fin n_1 → α × β), empiricalRademacherComplexity n_1 s.pointLoss d ≤ A_1 d, MeasurableSingletonClass α, ∀ (θ : α_3), Measurable (s.pointLoss θ), Nonempty α, OpenTheory.Assumptions.Objective.Bounded01 s.loss, ∀ (d : Fin n_1 → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r, OpenTheory.Assumptions.Architecture.FiniteClass s.model, OpenTheory.Generative.WellPosedSetting s, OpenTheory.Assumptions.Population.Uniform s.population, r_1 ≤ 1, 0 < r_1, 0 < n_1 ⊢ s.sampling {d : Fin n_1 → α × β | 4 * A_1 d + 6 * √(2 * Real.log (2 / r_1) / ↑n_1) + r ≤ s.risk (A d) - s.risk x} ≤ ENNReal.ofReal r_1",
+                            "status": "proved-nonvacuous",
+                            "tier": "tier2-substantive",
+                            "view_layer": "substantive",
+                            "frontier_role": "true-ceiling",
+                            "observable_head": "observable:risk",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": true,
+                            "currently_weakest_class_in_R": true,
+                            "proved_subset_minimal": false,
+                            "bridge_transfer_ids": [],
+                            "tags": [],
+                            "value": 1,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
                     "id": "region:cls:ctx_setting_iid:0a9da2c6d5f068fc",
                     "kind": "assumption_region",
                     "closure_class_id": "cls:ctx_setting_iid:0a9da2c6d5f068fc",
@@ -22074,51 +22119,6 @@
                             "kind": "sequent_leaf",
                             "sequent_id": "auto_dag_6d903ac44a8cb511",
                             "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling, MeasurableSingletonClass α, Nonempty α, OpenTheory.Assumptions.Objective.ZeroOne s.loss, OpenTheory.Assumptions.Architecture.FiniteClass s.model, ∀ (θ : γ), Measurable (s.pointLoss θ), OpenTheory.Generative.WellPosedSetting s, OpenTheory.Assumptions.Population.Uniform s.population, 0 ≤ r, ∑' (θ : γ), f θ ≤ 1 ⊢ s.sampling (OpenTheory.BinomialTail.occamEvent s.pointLoss s.law f n_1 r) ≤ ENNReal.ofReal r",
-                            "status": "proved-nonvacuous",
-                            "tier": "tier2-substantive",
-                            "view_layer": "substantive",
-                            "frontier_role": "true-ceiling",
-                            "observable_head": "observable:gen_gap",
-                            "certified_by_lean": true,
-                            "currently_subset_minimal_in_R": true,
-                            "currently_weakest_class_in_R": true,
-                            "proved_subset_minimal": false,
-                            "bridge_transfer_ids": [],
-                            "tags": [],
-                            "value": 1,
-                            "children": []
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "id": "region:cls:ctx_setting_iid:d19337d781c83725",
-                    "kind": "assumption_region",
-                    "closure_class_id": "cls:ctx_setting_iid:d19337d781c83725",
-                    "context_id": "ctx_setting_iid",
-                    "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Generative.WellPosedSetting s ∧ Measurable (s.pointLoss x)",
-                    "consistency_status": "witnessed",
-                    "bridge_status": [
-                      {
-                        "access_model": "samples",
-                        "bridge_status": "provably-untestable"
-                      }
-                    ],
-                    "value": 1,
-                    "children": [
-                      {
-                        "id": "head:ctx_setting_iid:cls:ctx_setting_iid:d19337d781c83725:template:gen_gap",
-                        "kind": "conclusion_head",
-                        "head": "template:gen_gap",
-                        "label": "template:gen_gap",
-                        "value": 1,
-                        "children": [
-                          {
-                            "id": "seq:auto_dag_d48a9916d2fefede",
-                            "kind": "sequent_leaf",
-                            "sequent_id": "auto_dag_d48a9916d2fefede",
-                            "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling, OpenTheory.Assumptions.Objective.ZeroOne s.loss, OpenTheory.Generative.WellPosedSetting s, Measurable (s.pointLoss x) ⊢ s.sampling {d : Fin n_1 → α × β | OpenTheory.BinomialTail.numErrors s.pointLoss d x ≤ k} = ENNReal.ofReal (OpenTheory.BinomialTail.binomCdf n_1 k (s.risk x))",
                             "status": "proved-nonvacuous",
                             "tier": "tier2-substantive",
                             "view_layer": "substantive",
@@ -22929,7 +22929,7 @@
                     "bridge_status": "bridge-open"
                   }
                 ],
-                "value": 8,
+                "value": 10,
                 "children": [
                   {
                     "id": "head:ctx_setting_iid:cls:ctx_setting_iid:3e4cc246a379ba8d:template:risk_upper",
@@ -22963,6 +22963,57 @@
                     ]
                   },
                   {
+                    "id": "region:cls:ctx_setting_iid:272be5a0119c5ef2",
+                    "kind": "assumption_region",
+                    "closure_class_id": "cls:ctx_setting_iid:272be5a0119c5ef2",
+                    "context_id": "ctx_setting_iid",
+                    "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ r < 1 / 2 ∧ 0 < r ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+                    "consistency_status": "witnessed",
+                    "bridge_status": [
+                      {
+                        "access_model": "samples",
+                        "bridge_status": "provably-untestable"
+                      }
+                    ],
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "head:ctx_setting_iid:cls:ctx_setting_iid:272be5a0119c5ef2:template:gen_gap",
+                        "kind": "conclusion_head",
+                        "head": "template:gen_gap",
+                        "label": "template:gen_gap",
+                        "value": 1,
+                        "children": [
+                          {
+                            "id": "seq:native_regions_dudley_uniformDeviation_tail",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "native_regions_dudley_uniformDeviation_tail",
+                            "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling, OpenTheory.Assumptions.Architecture.CountableClass s.model, ∀ (θ : α_3), Measurable (s.pointLoss θ), OpenTheory.Assumptions.Objective.Bounded01 s.loss, r_1 ≤ 1, 0 < n, r < 1 / 2, 0 < r, 0 < r_1, MeasureTheory.IsProbabilityMeasure s.law ⊢ s.sampling {d : Fin n → α × β | ∃ (θ : α_3), 2 * (4 * r + 12 / √↑n * entropyIntegralTrunc Set.univ r (1 / 2)) + 3 * √(2 * Real.log (2 / r_1) / ↑n) ≤ |s.empRisk d θ - s.risk θ|} ≤ ENNReal.ofReal r_1",
+                            "status": "proved-nonvacuous",
+                            "tier": "tier2-substantive",
+                            "view_layer": "substantive",
+                            "frontier_role": "true-ceiling",
+                            "observable_head": "observable:gen_gap",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": true,
+                            "currently_weakest_class_in_R": true,
+                            "proved_subset_minimal": false,
+                            "bridge_transfer_ids": [],
+                            "tags": [
+                              "statistics",
+                              "dudley",
+                              "entropy-integral",
+                              "countable-class",
+                              "statsmllib"
+                            ],
+                            "value": 1,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
                     "id": "region:cls:ctx_setting_iid:2c2c075edea4f4e9",
                     "kind": "assumption_region",
                     "closure_class_id": "cls:ctx_setting_iid:2c2c075edea4f4e9",
@@ -22975,7 +23026,7 @@
                         "bridge_status": "bridge-open"
                       }
                     ],
-                    "value": 7,
+                    "value": 6,
                     "children": [
                       {
                         "id": "head:ctx_setting_iid:cls:ctx_setting_iid:2c2c075edea4f4e9:native:OpenTheory.Assumptions.Objective.Bounded01",
@@ -23169,7 +23220,7 @@
                             "bridge_status": "bridge-open"
                           }
                         ],
-                        "value": 2,
+                        "value": 1,
                         "children": [
                           {
                             "id": "head:ctx_setting_iid:cls:ctx_setting_iid:81ff1a2a517947e1:template:risk_upper",
@@ -23201,51 +23252,107 @@
                                 "children": []
                               }
                             ]
-                          },
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "region:cls:ctx_setting_iid:7eb89964af6ac93f",
+                    "kind": "assumption_region",
+                    "closure_class_id": "cls:ctx_setting_iid:7eb89964af6ac93f",
+                    "context_id": "ctx_setting_iid",
+                    "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ A_1 d ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (d : Fin n → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+                    "consistency_status": "witnessed",
+                    "bridge_status": [
+                      {
+                        "access_model": "samples",
+                        "bridge_status": "provably-untestable"
+                      }
+                    ],
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "head:ctx_setting_iid:cls:ctx_setting_iid:7eb89964af6ac93f:template:risk_upper",
+                        "kind": "conclusion_head",
+                        "head": "template:risk_upper",
+                        "label": "template:risk_upper",
+                        "value": 1,
+                        "children": [
                           {
-                            "id": "region:cls:ctx_setting_iid:e6f5ed888313c5f7",
-                            "kind": "assumption_region",
-                            "closure_class_id": "cls:ctx_setting_iid:e6f5ed888313c5f7",
-                            "context_id": "ctx_setting_iid",
-                            "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ MeasurableSingletonClass α ∧ Nonempty α ∧ OpenTheory.Assumptions.Objective.ZeroOne s.loss ∧ OpenTheory.Assumptions.Population.Uniform s.population ∧ OpenTheory.Assumptions.Task.Deterministic s.task f ∧ Measurable (s.pointLoss x)",
-                            "consistency_status": "witnessed",
-                            "bridge_status": [
-                              {
-                                "access_model": "samples",
-                                "bridge_status": "provably-untestable"
-                              }
+                            "id": "seq:native_regions_approxERM_excessRisk_tail",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "native_regions_approxERM_excessRisk_tail",
+                            "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling, ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ A_1 d, OpenTheory.Assumptions.Architecture.CountableClass s.model, ∀ (d : Fin n → α × β) (θ : α_3), s.empRisk d (A d) ≤ s.empRisk d θ + r, ∀ (θ : α_3), Measurable (s.pointLoss θ), OpenTheory.Assumptions.Objective.Bounded01 s.loss, r_1 ≤ 1, 0 < n, 0 < r_1, MeasureTheory.IsProbabilityMeasure s.law ⊢ s.sampling {d : Fin n → α × β | 4 * A_1 d + 6 * √(2 * Real.log (2 / r_1) / ↑n) + r ≤ s.risk (A d) - s.risk x} ≤ ENNReal.ofReal r_1",
+                            "status": "proved-nonvacuous",
+                            "tier": "tier2-substantive",
+                            "view_layer": "substantive",
+                            "frontier_role": "true-ceiling",
+                            "observable_head": "observable:risk",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": true,
+                            "currently_weakest_class_in_R": true,
+                            "proved_subset_minimal": false,
+                            "bridge_transfer_ids": [],
+                            "tags": [
+                              "statistics",
+                              "erm",
+                              "excess-risk",
+                              "rademacher",
+                              "statsmllib"
                             ],
                             "value": 1,
-                            "children": [
-                              {
-                                "id": "head:ctx_setting_iid:cls:ctx_setting_iid:e6f5ed888313c5f7:template:gen_gap",
-                                "kind": "conclusion_head",
-                                "head": "template:gen_gap",
-                                "label": "template:gen_gap",
-                                "value": 1,
-                                "children": [
-                                  {
-                                    "id": "seq:auto_dag_752447d2c89aa45a",
-                                    "kind": "sequent_leaf",
-                                    "sequent_id": "auto_dag_752447d2c89aa45a",
-                                    "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling, MeasurableSingletonClass α, Nonempty α, OpenTheory.Assumptions.Objective.ZeroOne s.loss, OpenTheory.Assumptions.Population.Uniform s.population, OpenTheory.Assumptions.Task.Deterministic s.task f, Measurable (s.pointLoss x) ⊢ s.sampling {d : Fin n_1 → α × β | OpenTheory.BinomialTail.numErrors s.pointLoss d x ≤ k} = ENNReal.ofReal (OpenTheory.BinomialTail.binomCdf n_1 k (s.risk x))",
-                                    "status": "proved-nonvacuous",
-                                    "tier": "tier2-substantive",
-                                    "view_layer": "substantive",
-                                    "frontier_role": "true-ceiling",
-                                    "observable_head": "observable:gen_gap",
-                                    "certified_by_lean": true,
-                                    "currently_subset_minimal_in_R": true,
-                                    "currently_weakest_class_in_R": true,
-                                    "proved_subset_minimal": false,
-                                    "bridge_transfer_ids": [],
-                                    "tags": [],
-                                    "value": 1,
-                                    "children": []
-                                  }
-                                ]
-                              }
-                            ]
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "region:cls:ctx_setting_iid:e44b04d0d962fada",
+                    "kind": "assumption_region",
+                    "closure_class_id": "cls:ctx_setting_iid:e44b04d0d962fada",
+                    "context_id": "ctx_setting_iid",
+                    "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling ∧ ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ r ∧ OpenTheory.Assumptions.Architecture.CountableClass s.model ∧ ∀ (θ : α_3), Measurable (s.pointLoss θ) ∧ OpenTheory.Assumptions.Objective.Bounded01 s.loss ∧ r_1 ≤ 1 ∧ 0 < n ∧ 0 < r_1 ∧ MeasureTheory.IsProbabilityMeasure s.law",
+                    "consistency_status": "witnessed",
+                    "bridge_status": [
+                      {
+                        "access_model": "samples",
+                        "bridge_status": "provably-untestable"
+                      }
+                    ],
+                    "value": 1,
+                    "children": [
+                      {
+                        "id": "head:ctx_setting_iid:cls:ctx_setting_iid:e44b04d0d962fada:template:gen_gap",
+                        "kind": "conclusion_head",
+                        "head": "template:gen_gap",
+                        "label": "template:gen_gap",
+                        "value": 1,
+                        "children": [
+                          {
+                            "id": "seq:native_regions_rademacher_uniformDeviation_tail",
+                            "kind": "sequent_leaf",
+                            "sequent_id": "native_regions_rademacher_uniformDeviation_tail",
+                            "label": "OpenTheory.Assumptions.Sampling.IID s.law s.sampling, ∀ (d : Fin n → α × β), empiricalRademacherComplexity n s.pointLoss d ≤ r, OpenTheory.Assumptions.Architecture.CountableClass s.model, ∀ (θ : α_3), Measurable (s.pointLoss θ), OpenTheory.Assumptions.Objective.Bounded01 s.loss, r_1 ≤ 1, 0 < n, 0 < r_1, MeasureTheory.IsProbabilityMeasure s.law ⊢ s.sampling {d : Fin n → α × β | ∃ (θ : α_3), 2 * r + √(2 * Real.log (1 / r_1) / ↑n) ≤ |s.empRisk d θ - s.risk θ|} ≤ ENNReal.ofReal r_1",
+                            "status": "proved-nonvacuous",
+                            "tier": "tier2-substantive",
+                            "view_layer": "substantive",
+                            "frontier_role": "true-ceiling",
+                            "observable_head": "observable:gen_gap",
+                            "certified_by_lean": true,
+                            "currently_subset_minimal_in_R": true,
+                            "currently_weakest_class_in_R": true,
+                            "proved_subset_minimal": false,
+                            "bridge_transfer_ids": [],
+                            "tags": [
+                              "statistics",
+                              "rademacher",
+                              "countable-class",
+                              "statsmllib"
+                            ],
+                            "value": 1,
+                            "children": []
                           }
                         ]
                       }

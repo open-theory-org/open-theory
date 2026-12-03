@@ -6,9 +6,9 @@
   "mode": "native-compositional-dag-proposals",
   "signature_id": "sig_native_ml",
   "selection_policy": "deterministic_tag_independent_structural_diversity",
-  "total_dags_discovered": 751,
+  "total_dags_discovered": 760,
   "selected_count": 80,
-  "unselected_count": 671,
+  "unselected_count": 680,
   "blocked_rules_count": 29,
   "search_budget": {
     "calculus_id": "D_native_compositional_dag_v2",
@@ -16,7 +16,7 @@
     "max_proposals": 80,
     "max_variants_per_target": 3,
     "allow_schematic_head_matching": true,
-    "steps_explored": 5194
+    "steps_explored": 5223
   },
   "proposals": [
     {
@@ -284,7 +284,157 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4580
+        "steps_explored": 4600
+      }
+    },
+    {
+      "id": "auto_dag_7621ccac8874657e",
+      "proposal_id": "plan:ctx_setting_iid:de15c4cb9f35ef31",
+      "signature_id": "sig_native_ml",
+      "context_id": "ctx_setting_iid",
+      "claim_template": "risk_upper",
+      "premise_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:1773a0beaf5d06294e0e3da590aa6dc09ae37c1a13ccc2be45c93728f1c8a055",
+        "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+        "prop:sig_native_ml:ctx_setting_iid:9bf5a42c83a8b0c1190f6b0873b205a7d7d5f9206b0606c7e6e02867987fc0f1",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
+        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:27f7a9f37a2a6c97a038ece31d0eb14a645b9f51cdd9a241a21185f3339bf001",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780"
+      ],
+      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:43bee265e17efa1c101b8bbbceeba658e880db108c76de10d48ce3fbb6764780",
+      "proof_kind": "native-composed",
+      "certified_by_lean": false,
+      "req_typeclasses": [
+        "DecidableEq β",
+        "Fintype α",
+        "MeasurableSingletonClass α",
+        "MeasurableSpace α",
+        "MeasurableSpace α_3",
+        "MeasurableSpace α_4",
+        "MeasurableSpace β",
+        "MeasureTheory.IsProbabilityMeasure s.law",
+        "Nonempty α"
+      ],
+      "steps": [
+        {
+          "rule_id": "native_uniform_probability_setting",
+          "lean_decl": "OpenTheory.Specs.Generative.uniform_probability_of_setting",
+          "premise_ids": [
+            "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295"
+          ],
+          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:b47b3baca0ef9d1cd468de1f82fa982bce7957c683f010478ad5a3dd7d07fd0e",
+          "req_typeclasses": [
+            "Fintype α",
+            "MeasurableSingletonClass α",
+            "MeasurableSpace α",
+            "MeasurableSpace α_4",
+            "MeasurableSpace β",
+            "Nonempty α"
+          ]
+        },
+        {
+          "rule_id": "native_deterministic_markov_setting",
+          "lean_decl": "OpenTheory.Specs.Generative.deterministic_markov_of_setting",
+          "premise_ids": [
+            "prop:sig_native_ml:ctx_setting_wellposed:27f7a9f37a2a6c97a038ece31d0eb14a645b9f51cdd9a241a21185f3339bf001"
+          ],
+          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:b4a19799968bc3717f147fab839e905bb5f6c2c1c26c2a643b89fcea6de90746",
+          "req_typeclasses": [
+            "MeasurableSpace α",
+            "MeasurableSpace α_4",
+            "MeasurableSpace β"
+          ]
+        },
+        {
+          "rule_id": "native_isProbabilityMeasure_law",
+          "lean_decl": "OpenTheory.Regions.isProbabilityMeasure_law",
+          "premise_ids": [
+            "prop:sig_native_ml:ctx_setting_wellposed:b47b3baca0ef9d1cd468de1f82fa982bce7957c683f010478ad5a3dd7d07fd0e",
+            "prop:sig_native_ml:ctx_setting_wellposed:b4a19799968bc3717f147fab839e905bb5f6c2c1c26c2a643b89fcea6de90746"
+          ],
+          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe",
+          "req_typeclasses": [
+            "MeasurableSpace α",
+            "MeasurableSpace α_4",
+            "MeasurableSpace β"
+          ]
+        },
+        {
+          "rule_id": "native_zeroOne_bounded01_setting",
+          "lean_decl": "OpenTheory.Specs.Generative.zeroOne_bounded01_of_setting",
+          "premise_ids": [
+            "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035"
+          ],
+          "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+          "req_typeclasses": [
+            "DecidableEq β",
+            "MeasurableSpace α",
+            "MeasurableSpace α_3",
+            "MeasurableSpace β"
+          ]
+        },
+        {
+          "rule_id": "native_regions_approxERM_excessRisk_tail",
+          "lean_decl": "OpenTheory.Regions.approxERM_excessRisk_tail",
+          "premise_ids": [
+            "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe",
+            "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+            "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+            "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+            "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+            "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+            "prop:sig_native_ml:ctx_setting_iid:9bf5a42c83a8b0c1190f6b0873b205a7d7d5f9206b0606c7e6e02867987fc0f1",
+            "prop:sig_native_ml:ctx_setting_iid:1773a0beaf5d06294e0e3da590aa6dc09ae37c1a13ccc2be45c93728f1c8a055",
+            "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+            "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87"
+          ],
+          "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:43bee265e17efa1c101b8bbbceeba658e880db108c76de10d48ce3fbb6764780",
+          "req_typeclasses": [
+            "MeasurableSpace α",
+            "MeasurableSpace α_4",
+            "MeasurableSpace β",
+            "MeasureTheory.IsProbabilityMeasure s.law"
+          ]
+        }
+      ],
+      "used_rules": [
+        "native_deterministic_markov_setting",
+        "native_isProbabilityMeasure_law",
+        "native_regions_approxERM_excessRisk_tail",
+        "native_uniform_probability_setting",
+        "native_zeroOne_bounded01_setting"
+      ],
+      "used_lean_decls": [
+        "OpenTheory.Regions.approxERM_excessRisk_tail",
+        "OpenTheory.Regions.isProbabilityMeasure_law",
+        "OpenTheory.Specs.Generative.deterministic_markov_of_setting",
+        "OpenTheory.Specs.Generative.uniform_probability_of_setting",
+        "OpenTheory.Specs.Generative.zeroOne_bounded01_of_setting"
+      ],
+      "distinct_modules": [
+        "Specs.Generative.SeedTheory",
+        "Theory.Regions.Complexity",
+        "Theory.Regions.Identifiability"
+      ],
+      "expanded_branches": 2,
+      "all_exact_edges": true,
+      "structural_rank": [
+        1,
+        1,
+        1,
+        3,
+        5,
+        -11
+      ],
+      "search_budget": {
+        "calculus_id": "D_native_compositional_dag_v2",
+        "max_depth": 4,
+        "steps_explored": 4541
       }
     },
     {
@@ -765,7 +915,7 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4544
+        "steps_explored": 4564
       }
     },
     {
@@ -865,124 +1015,6 @@
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
         "steps_explored": 4467
-      }
-    },
-    {
-      "id": "auto_dag_d48a9916d2fefede",
-      "proposal_id": "plan:ctx_setting_iid:b26ef6e9f42883f3",
-      "signature_id": "sig_native_ml",
-      "context_id": "ctx_setting_iid",
-      "claim_template": "risk_upper",
-      "premise_ids": [
-        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
-      ],
-      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:b71505263dbe99f1c948aa9db0f53ecece7dc55f41ded424f013f0eff491f528",
-      "proof_kind": "native-composed",
-      "certified_by_lean": false,
-      "req_typeclasses": [
-        "DecidableEq β",
-        "MeasurableSpace α",
-        "MeasurableSpace α_3",
-        "MeasurableSpace α_4",
-        "MeasurableSpace β",
-        "MeasureTheory.IsProbabilityMeasure s.law"
-      ],
-      "steps": [
-        {
-          "rule_id": "native_wellPosed_probPop_setting",
-          "lean_decl": "OpenTheory.Specs.Generative.wellPosed_probPop_of_setting",
-          "premise_ids": [
-            "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80"
-          ],
-          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:b47b3baca0ef9d1cd468de1f82fa982bce7957c683f010478ad5a3dd7d07fd0e",
-          "req_typeclasses": [
-            "MeasurableSpace α",
-            "MeasurableSpace α_3",
-            "MeasurableSpace α_4",
-            "MeasurableSpace β"
-          ]
-        },
-        {
-          "rule_id": "native_wellPosed_markovTask_setting",
-          "lean_decl": "OpenTheory.Specs.Generative.wellPosed_markovTask_of_setting",
-          "premise_ids": [
-            "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80"
-          ],
-          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:b4a19799968bc3717f147fab839e905bb5f6c2c1c26c2a643b89fcea6de90746",
-          "req_typeclasses": [
-            "MeasurableSpace α",
-            "MeasurableSpace α_3",
-            "MeasurableSpace α_4",
-            "MeasurableSpace β"
-          ]
-        },
-        {
-          "rule_id": "native_isProbabilityMeasure_law",
-          "lean_decl": "OpenTheory.Regions.isProbabilityMeasure_law",
-          "premise_ids": [
-            "prop:sig_native_ml:ctx_setting_wellposed:b47b3baca0ef9d1cd468de1f82fa982bce7957c683f010478ad5a3dd7d07fd0e",
-            "prop:sig_native_ml:ctx_setting_wellposed:b4a19799968bc3717f147fab839e905bb5f6c2c1c26c2a643b89fcea6de90746"
-          ],
-          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe",
-          "req_typeclasses": [
-            "MeasurableSpace α",
-            "MeasurableSpace α_4",
-            "MeasurableSpace β"
-          ]
-        },
-        {
-          "rule_id": "auto_OpenTheory_Regions_sampling_numErrors_le",
-          "lean_decl": "OpenTheory.Regions.sampling_numErrors_le",
-          "premise_ids": [
-            "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe",
-            "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-            "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-            "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
-          ],
-          "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:b71505263dbe99f1c948aa9db0f53ecece7dc55f41ded424f013f0eff491f528",
-          "req_typeclasses": [
-            "DecidableEq β",
-            "MeasurableSpace α",
-            "MeasurableSpace α_3",
-            "MeasurableSpace β",
-            "MeasureTheory.IsProbabilityMeasure s.law"
-          ]
-        }
-      ],
-      "used_rules": [
-        "auto_OpenTheory_Regions_sampling_numErrors_le",
-        "native_isProbabilityMeasure_law",
-        "native_wellPosed_markovTask_setting",
-        "native_wellPosed_probPop_setting"
-      ],
-      "used_lean_decls": [
-        "OpenTheory.Regions.isProbabilityMeasure_law",
-        "OpenTheory.Regions.sampling_numErrors_le",
-        "OpenTheory.Specs.Generative.wellPosed_markovTask_of_setting",
-        "OpenTheory.Specs.Generative.wellPosed_probPop_of_setting"
-      ],
-      "distinct_modules": [
-        "Specs.Generative.SeedTheory",
-        "Theory.Regions.Identifiability",
-        "Theory.Regions.Universality"
-      ],
-      "expanded_branches": 1,
-      "all_exact_edges": true,
-      "structural_rank": [
-        1,
-        1,
-        0,
-        3,
-        4,
-        -4
-      ],
-      "search_budget": {
-        "calculus_id": "D_native_compositional_dag_v2",
-        "max_depth": 4,
-        "steps_explored": 4588
       }
     },
     {
@@ -1390,7 +1422,7 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4882
+        "steps_explored": 4911
       }
     },
     {
@@ -1940,7 +1972,7 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4870
+        "steps_explored": 4899
       }
     },
     {
@@ -3757,7 +3789,7 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4567
+        "steps_explored": 4587
       }
     },
     {
@@ -4060,7 +4092,7 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4696
+        "steps_explored": 4725
       }
     },
     {
@@ -4135,7 +4167,7 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4672
+        "steps_explored": 4701
       }
     },
     {
@@ -4732,7 +4764,156 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4580
+        "steps_explored": 4600
+      }
+    },
+    {
+      "id": "auto_dag_92e26e9ef3420637",
+      "proposal_id": "plan:ctx_setting_iid:045291e5aeb4c6f2",
+      "signature_id": "sig_native_ml",
+      "context_id": "ctx_setting_iid",
+      "claim_template": "risk_upper",
+      "premise_ids": [
+        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+        "prop:sig_native_ml:ctx_setting_iid:1773a0beaf5d06294e0e3da590aa6dc09ae37c1a13ccc2be45c93728f1c8a055",
+        "prop:sig_native_ml:ctx_setting_iid:9bf5a42c83a8b0c1190f6b0873b205a7d7d5f9206b0606c7e6e02867987fc0f1",
+        "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+        "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+        "prop:sig_native_ml:ctx_setting_iid:fefc25448bb8325aa073a1c30d36821b443a443c6667f1b409a35998771458eb",
+        "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80",
+        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
+        "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87",
+        "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+        "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780"
+      ],
+      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:43bee265e17efa1c101b8bbbceeba658e880db108c76de10d48ce3fbb6764780",
+      "proof_kind": "native-composed",
+      "certified_by_lean": false,
+      "req_typeclasses": [
+        "Fintype α",
+        "MeasurableSingletonClass α",
+        "MeasurableSpace α",
+        "MeasurableSpace α_3",
+        "MeasurableSpace α_4",
+        "MeasurableSpace β",
+        "MeasureTheory.IsProbabilityMeasure s.law",
+        "Nonempty α"
+      ],
+      "steps": [
+        {
+          "rule_id": "native_uniform_probability_setting",
+          "lean_decl": "OpenTheory.Specs.Generative.uniform_probability_of_setting",
+          "premise_ids": [
+            "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295"
+          ],
+          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:b47b3baca0ef9d1cd468de1f82fa982bce7957c683f010478ad5a3dd7d07fd0e",
+          "req_typeclasses": [
+            "Fintype α",
+            "MeasurableSingletonClass α",
+            "MeasurableSpace α",
+            "MeasurableSpace α_4",
+            "MeasurableSpace β",
+            "Nonempty α"
+          ]
+        },
+        {
+          "rule_id": "native_wellPosed_markovTask_setting",
+          "lean_decl": "OpenTheory.Specs.Generative.wellPosed_markovTask_of_setting",
+          "premise_ids": [
+            "prop:sig_native_ml:ctx_setting_wellposed:0296ed3e76b9faf9e9318e9660200dcab73882b2a6e586f945688156e3c61c80"
+          ],
+          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:b4a19799968bc3717f147fab839e905bb5f6c2c1c26c2a643b89fcea6de90746",
+          "req_typeclasses": [
+            "MeasurableSpace α",
+            "MeasurableSpace α_3",
+            "MeasurableSpace α_4",
+            "MeasurableSpace β"
+          ]
+        },
+        {
+          "rule_id": "native_isProbabilityMeasure_law",
+          "lean_decl": "OpenTheory.Regions.isProbabilityMeasure_law",
+          "premise_ids": [
+            "prop:sig_native_ml:ctx_setting_wellposed:b47b3baca0ef9d1cd468de1f82fa982bce7957c683f010478ad5a3dd7d07fd0e",
+            "prop:sig_native_ml:ctx_setting_wellposed:b4a19799968bc3717f147fab839e905bb5f6c2c1c26c2a643b89fcea6de90746"
+          ],
+          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe",
+          "req_typeclasses": [
+            "MeasurableSpace α",
+            "MeasurableSpace α_4",
+            "MeasurableSpace β"
+          ]
+        },
+        {
+          "rule_id": "native_finiteClass_countableClass_setting",
+          "lean_decl": "OpenTheory.Specs.Generative.finiteClass_countableClass_of_setting",
+          "premise_ids": [
+            "prop:sig_native_ml:ctx_setting_iid:fefc25448bb8325aa073a1c30d36821b443a443c6667f1b409a35998771458eb"
+          ],
+          "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+          "req_typeclasses": [
+            "MeasurableSpace α",
+            "MeasurableSpace α_4",
+            "MeasurableSpace β"
+          ]
+        },
+        {
+          "rule_id": "native_regions_approxERM_excessRisk_tail",
+          "lean_decl": "OpenTheory.Regions.approxERM_excessRisk_tail",
+          "premise_ids": [
+            "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe",
+            "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
+            "prop:sig_native_ml:ctx_setting_iid:e127a9aff185e33abeb18652e1f282605ea61d1595e3d7bcda04453b38dfc584",
+            "prop:sig_native_ml:ctx_setting_iid:84487e722624f37373fc697fc5281e927462a11098ff2edac401946742d82ffb",
+            "prop:sig_native_ml:ctx_setting_iid:c29feb2e36ffc281d537fe76f76fb1a2fdce58e1a6731d58665cbe740b0aada5",
+            "prop:sig_native_ml:ctx_setting_wellposed:2d307277d3dee2262ccf94fa05a354447efd35fbd11d5e360a3959e649e5c700",
+            "prop:sig_native_ml:ctx_setting_iid:9bf5a42c83a8b0c1190f6b0873b205a7d7d5f9206b0606c7e6e02867987fc0f1",
+            "prop:sig_native_ml:ctx_setting_iid:1773a0beaf5d06294e0e3da590aa6dc09ae37c1a13ccc2be45c93728f1c8a055",
+            "prop:sig_native_ml:ctx_setting_wellposed:ca0b9b9687f51825a16971c8da7546fb9340a3935f3a840b7f0f7d5f8606d780",
+            "prop:sig_native_ml:ctx_setting_wellposed:1d41d13c622136adb401d851f3be4a6ef891345ae67e33abacf14240e5b29b87"
+          ],
+          "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:43bee265e17efa1c101b8bbbceeba658e880db108c76de10d48ce3fbb6764780",
+          "req_typeclasses": [
+            "MeasurableSpace α",
+            "MeasurableSpace α_4",
+            "MeasurableSpace β",
+            "MeasureTheory.IsProbabilityMeasure s.law"
+          ]
+        }
+      ],
+      "used_rules": [
+        "native_finiteClass_countableClass_setting",
+        "native_isProbabilityMeasure_law",
+        "native_regions_approxERM_excessRisk_tail",
+        "native_uniform_probability_setting",
+        "native_wellPosed_markovTask_setting"
+      ],
+      "used_lean_decls": [
+        "OpenTheory.Regions.approxERM_excessRisk_tail",
+        "OpenTheory.Regions.isProbabilityMeasure_law",
+        "OpenTheory.Specs.Generative.finiteClass_countableClass_of_setting",
+        "OpenTheory.Specs.Generative.uniform_probability_of_setting",
+        "OpenTheory.Specs.Generative.wellPosed_markovTask_of_setting"
+      ],
+      "distinct_modules": [
+        "Specs.Generative.SeedTheory",
+        "Theory.Regions.Complexity",
+        "Theory.Regions.Identifiability"
+      ],
+      "expanded_branches": 2,
+      "all_exact_edges": true,
+      "structural_rank": [
+        1,
+        1,
+        1,
+        3,
+        5,
+        -11
+      ],
+      "search_budget": {
+        "calculus_id": "D_native_compositional_dag_v2",
+        "max_depth": 4,
+        "steps_explored": 4541
       }
     },
     {
@@ -5150,7 +5331,7 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4544
+        "steps_explored": 4564
       }
     },
     {
@@ -5252,129 +5433,6 @@
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
         "steps_explored": 4456
-      }
-    },
-    {
-      "id": "auto_dag_752447d2c89aa45a",
-      "proposal_id": "plan:ctx_setting_iid:d93ff9c9a65fbedf",
-      "signature_id": "sig_native_ml",
-      "context_id": "ctx_setting_iid",
-      "claim_template": "risk_upper",
-      "premise_ids": [
-        "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-        "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-        "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295",
-        "prop:sig_native_ml:ctx_setting_wellposed:27f7a9f37a2a6c97a038ece31d0eb14a645b9f51cdd9a241a21185f3339bf001",
-        "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
-      ],
-      "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:b71505263dbe99f1c948aa9db0f53ecece7dc55f41ded424f013f0eff491f528",
-      "proof_kind": "native-composed",
-      "certified_by_lean": false,
-      "req_typeclasses": [
-        "DecidableEq β",
-        "Fintype α",
-        "MeasurableSingletonClass α",
-        "MeasurableSpace α",
-        "MeasurableSpace α_3",
-        "MeasurableSpace α_4",
-        "MeasurableSpace β",
-        "MeasureTheory.IsProbabilityMeasure s.law",
-        "Nonempty α"
-      ],
-      "steps": [
-        {
-          "rule_id": "native_uniform_probability_setting",
-          "lean_decl": "OpenTheory.Specs.Generative.uniform_probability_of_setting",
-          "premise_ids": [
-            "prop:sig_native_ml:ctx_setting_wellposed:1209e4679eec1f27b30d1acbd2dcdd66ace1c6b27fee50bb4ca49ee2369b6295"
-          ],
-          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:b47b3baca0ef9d1cd468de1f82fa982bce7957c683f010478ad5a3dd7d07fd0e",
-          "req_typeclasses": [
-            "Fintype α",
-            "MeasurableSingletonClass α",
-            "MeasurableSpace α",
-            "MeasurableSpace α_4",
-            "MeasurableSpace β",
-            "Nonempty α"
-          ]
-        },
-        {
-          "rule_id": "native_deterministic_markov_setting",
-          "lean_decl": "OpenTheory.Specs.Generative.deterministic_markov_of_setting",
-          "premise_ids": [
-            "prop:sig_native_ml:ctx_setting_wellposed:27f7a9f37a2a6c97a038ece31d0eb14a645b9f51cdd9a241a21185f3339bf001"
-          ],
-          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:b4a19799968bc3717f147fab839e905bb5f6c2c1c26c2a643b89fcea6de90746",
-          "req_typeclasses": [
-            "MeasurableSpace α",
-            "MeasurableSpace α_4",
-            "MeasurableSpace β"
-          ]
-        },
-        {
-          "rule_id": "native_isProbabilityMeasure_law",
-          "lean_decl": "OpenTheory.Regions.isProbabilityMeasure_law",
-          "premise_ids": [
-            "prop:sig_native_ml:ctx_setting_wellposed:b47b3baca0ef9d1cd468de1f82fa982bce7957c683f010478ad5a3dd7d07fd0e",
-            "prop:sig_native_ml:ctx_setting_wellposed:b4a19799968bc3717f147fab839e905bb5f6c2c1c26c2a643b89fcea6de90746"
-          ],
-          "conclusion_id": "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe",
-          "req_typeclasses": [
-            "MeasurableSpace α",
-            "MeasurableSpace α_4",
-            "MeasurableSpace β"
-          ]
-        },
-        {
-          "rule_id": "auto_OpenTheory_Regions_sampling_numErrors_le",
-          "lean_decl": "OpenTheory.Regions.sampling_numErrors_le",
-          "premise_ids": [
-            "prop:sig_native_ml:ctx_setting_wellposed:d2a8d346f375cd0fd4324b3beae24e0b3b712d6cebaac68e0f930b9ce75ca4fe",
-            "prop:sig_native_ml:ctx_setting_iid:0fa7bee2b149ad890f495a4039a3cde5f48da9fc9872f97f08efc74ec86770f6",
-            "prop:sig_native_ml:ctx_setting_iid:ea32ed13c97968ba262f43e2cbb243f2054fe0fa8eb745f4f3bb862a5773c035",
-            "prop:sig_native_ml:ctx_setting_wellposed:540dd052565123600a6effe6a0dc7e556d2e5ac7335bf3a17ac9c5bb0af0eb8e"
-          ],
-          "conclusion_id": "prop:sig_native_ml:ctx_setting_iid:b71505263dbe99f1c948aa9db0f53ecece7dc55f41ded424f013f0eff491f528",
-          "req_typeclasses": [
-            "DecidableEq β",
-            "MeasurableSpace α",
-            "MeasurableSpace α_3",
-            "MeasurableSpace β",
-            "MeasureTheory.IsProbabilityMeasure s.law"
-          ]
-        }
-      ],
-      "used_rules": [
-        "auto_OpenTheory_Regions_sampling_numErrors_le",
-        "native_deterministic_markov_setting",
-        "native_isProbabilityMeasure_law",
-        "native_uniform_probability_setting"
-      ],
-      "used_lean_decls": [
-        "OpenTheory.Regions.isProbabilityMeasure_law",
-        "OpenTheory.Regions.sampling_numErrors_le",
-        "OpenTheory.Specs.Generative.deterministic_markov_of_setting",
-        "OpenTheory.Specs.Generative.uniform_probability_of_setting"
-      ],
-      "distinct_modules": [
-        "Specs.Generative.SeedTheory",
-        "Theory.Regions.Identifiability",
-        "Theory.Regions.Universality"
-      ],
-      "expanded_branches": 1,
-      "all_exact_edges": true,
-      "structural_rank": [
-        1,
-        1,
-        0,
-        3,
-        4,
-        -5
-      ],
-      "search_budget": {
-        "calculus_id": "D_native_compositional_dag_v2",
-        "max_depth": 4,
-        "steps_explored": 4588
       }
     },
     {
@@ -5800,7 +5858,7 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4882
+        "steps_explored": 4911
       }
     },
     {
@@ -6371,7 +6429,7 @@
       "search_budget": {
         "calculus_id": "D_native_compositional_dag_v2",
         "max_depth": 4,
-        "steps_explored": 4870
+        "steps_explored": 4899
       }
     },
     {

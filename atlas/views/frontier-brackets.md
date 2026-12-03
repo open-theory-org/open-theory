@@ -5,7 +5,7 @@
 ## Substantive Frontier Summary (Audit Toggle: OFF)
 
 - **Frontiers Source:** `lean-graph` · **Brackets Source:** `lean-graph`
-- **Top-Down Frontiers:** 658 targets (`true_ceiling`=660, collapsed `inherited_true`=4671, `false_floor`=76, `open_frontier`=11)
+- **Top-Down Frontiers:** 661 targets (`true_ceiling`=662, collapsed `inherited_true`=4677, `false_floor`=76, `open_frontier`=11)
 - **`[L_R, U_R]` Sharp Brackets:** 53 cells (`sealed`=22, `open-gap`=9, `upper-only`=13, `lower-only`=3, `open`=6)
 - **Collapsed Audit Items (`tier1-logical` & vacuity checks):** 10 *(see `audit-view.md` for full Audit Toggle view)*
 
@@ -2511,6 +2511,12 @@
 | `ctx_setting_iid` | ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9f3d9e] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9f3d9e] | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9f3d9e] | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6c7528] | `MeasureTheory.IsProbabilityMeasure` | inherited (1 from 659f3d9e) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6c7528] | `OpenTheory.Assumptions.Architecture.CountableClass` | inherited (1 from fbe8a1d6) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6c7528] | `OpenTheory.Assumptions.Objective.Nonneg` | inherited (1 from a379ba8d) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6c7528] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6c7528] | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6c7528] | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f068fc] | `MeasureTheory.IsProbabilityMeasure` | inherited (1 from 659f3d9e) | — | — | `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f068fc] | `OpenTheory.Assumptions.Architecture.CountableClass` | inherited (1 from fbe8a1d6) | — | — | `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f068fc] | `OpenTheory.Assumptions.Objective.Bounded01` | inherited (1 from dea4f4e9) | — | — | `provably-untestable` (samples) |
@@ -2520,12 +2526,6 @@
 | `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f068fc] | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f068fc] | `OpenTheory.Sound` | inherited (1 from 4790ac1a) | — | — | `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f068fc] | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c83725] | `MeasureTheory.IsProbabilityMeasure` | inherited (1 from 659f3d9e) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c83725] | `OpenTheory.Assumptions.Objective.Bounded01` | inherited (1 from dea4f4e9) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c83725] | `OpenTheory.Assumptions.Objective.Nonneg` | inherited (1 from a379ba8d) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c83725] | `OpenTheory.BinomialTail.numErrors` | direct (1) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c83725] | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c83725] | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ OpenTheory.Assumptions.Architecture.FiniteClass s.model | `OpenTheory.Assumptions.Architecture.CountableClass` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ↳ OpenTheory.Assumptions.Architecture.FiniteClass s.model | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ↳ OpenTheory.Assumptions.Architecture.FiniteClass s.model | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `bridge-open` (samples) |
@@ -2604,6 +2604,11 @@
 | `ctx_setting_iid` | ↳ OpenTheory.Assumptions.Objective.Bounded01 s.loss | `OpenTheory.Assumptions.Objective.Nonneg` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ↳ OpenTheory.Assumptions.Objective.Bounded01 s.loss | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ↳ OpenTheory.Assumptions.Objective.Bounded01 s.loss | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `bridge-open` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9c5ef2] | `MeasureTheory.IsProbabilityMeasure` | inherited (1 from 0e91804f) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9c5ef2] | `OpenTheory.Assumptions.Objective.Nonneg` | inherited (1 from a379ba8d) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9c5ef2] | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9c5ef2] | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9c5ef2] | `entropyIntegralTrunc` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Objective.ZeroOne s.loss | `OpenTheory.Assumptions.Objective.Bounded01` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Objective.ZeroOne s.loss | `OpenTheory.Assumptions.Objective.Nonneg` | inherited (1 from a379ba8d) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Objective.ZeroOne s.loss | `OpenTheory.Assumptions.Setting.bayesRisk` | `false-floor` | — | — | `bridge-open` (samples) |
@@ -2627,13 +2632,16 @@
 | `ctx_setting_iid` | ↳ ↳ ↳ OpenTheory.Assumptions.Objective.ZeroOne s.los… [7947e1] | `OpenTheory.Assumptions.Setting.bayesRisk` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ OpenTheory.Assumptions.Objective.ZeroOne s.los… [7947e1] | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ OpenTheory.Assumptions.Objective.ZeroOne s.los… [7947e1] | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `bridge-open` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [13c5f7] | `MeasureTheory.IsProbabilityMeasure` | inherited (1 from c20a6b3f) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [13c5f7] | `OpenTheory.Assumptions.Objective.Bounded01` | inherited (1 from dea4f4e9) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [13c5f7] | `OpenTheory.Assumptions.Objective.Nonneg` | inherited (1 from a379ba8d) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [13c5f7] | `OpenTheory.Assumptions.Setting.bayesRisk` | inherited (1 from 517947e1) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [13c5f7] | `OpenTheory.BinomialTail.numErrors` | direct (1) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [13c5f7] | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [13c5f7] | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6ac93f] | `MeasureTheory.IsProbabilityMeasure` | inherited (1 from 0e91804f) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6ac93f] | `OpenTheory.Assumptions.Objective.Nonneg` | inherited (1 from a379ba8d) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6ac93f] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6ac93f] | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [6ac93f] | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [62fada] | `MeasureTheory.IsProbabilityMeasure` | inherited (1 from 0e91804f) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [62fada] | `OpenTheory.Assumptions.Objective.Nonneg` | inherited (1 from a379ba8d) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [62fada] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [62fada] | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [62fada] | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ∀ h ∈ v_Finset, Measurable (supervisedLossClas… [80e482] | `OpenTheory.Pillars.Universal` | inherited (1 from 69927a29) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ↳ ∀ h ∈ v_Finset, Measurable (supervisedLossClas… [80e482] | `OpenTheory.Population.risk` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ↳ ∀ h ∈ v_Finset, Measurable (supervisedLossClas… [80e482] | `OpenTheory.rademacherAvg` | inherited (1 from 69927a29) | — | — | `bridge-open` (samples) |
@@ -4259,22 +4267,24 @@
 | `ctx_setting_bridge_near` | `StatLean.StatisticalLearning.risk` | StatLean.StatisticalLearning.risk P (fun (g : α → β → ℝ) … | `aa7b375c` | 0 | — | 0 |
 | `ctx_setting_bridge_near` | `StatLean.StatisticalLearning.risk` | (StatLean.StatisticalLearning.sampleLaw μ n) {S : StatLea… | `b2a49add` | 0 | — | 0 |
 | `ctx_setting_iid` | `MeasureTheory.Integrable` | MeasureTheory.Integrable (ℓ x) μ | `117a62d8` | 1 | — | 0 |
-| `ctx_setting_iid` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure s.sampling | `659f3d9e`, `0e91804f`, `c20a6b3f` | 11 | — | 0 |
+| `ctx_setting_iid` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure s.sampling | `659f3d9e`, `0e91804f`, `c20a6b3f` | 13 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.CountableClass` | OpenTheory.Assumptions.Architecture.CountableClass f | `517a0f55` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.CountableClass` | OpenTheory.Assumptions.Architecture.CountableClass s.model | `fbe8a1d6` | 8 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.CountableClass` | OpenTheory.Assumptions.Architecture.CountableClass s.model | `fbe8a1d6` | 9 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Bounded01` | OpenTheory.Assumptions.Objective.Bounded01 ℓ | `171f0b82` | 0 | `69927a29` | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Bounded01` | ¬∃ (s : OpenTheory.Assumptions.Setting Bool Bool Bool Boo… | — | 0 | `69927a29` | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Bounded01` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | `dea4f4e9` | 9 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Nonneg` | OpenTheory.Assumptions.Objective.Nonneg s.loss | `a379ba8d` | 13 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Bounded01` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | `dea4f4e9` | 7 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Nonneg` | OpenTheory.Assumptions.Objective.Nonneg s.loss | `a379ba8d` | 15 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Nonneg` | OpenTheory.Assumptions.Objective.Nonneg ℓ | `9ae5d6fc` | 1 | `69927a29` | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.bayesRisk` | s.bayesRisk ≤ 0 | `517947e1` | 2 | `dea4f4e9`, `10dcabb9` | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.bayesRisk` | s.bayesRisk ≤ 0 | `517947e1` | 1 | `dea4f4e9`, `10dcabb9` | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.risk` | s.sampling {d : Fin n_1 → α × β \| 4 * A_1 d + 6 * √(2 * … | `066c7528` | 0 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.risk` | s.sampling {d : Fin n → α × β \| 4 * A_1 d + 6 * √(2 * Re… | `af6ac93f` | 0 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.risk` | s.sampling {d : Fin n → α × β \| ∃ (θ : α_3), 2 * r + √(2… | `d962fada` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.risk` | s.sampling {d : Fin n → α × β \| ∃ (θ : α_3), r < \|s.emp… | `ebcae4a0` | 0 | `40a235ce`, `5615fa25` | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.risk` | s.sampling {d : Fin n → α × β \| ∃ (θ : γ), r < \|s.empRi… | `647b3b91` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.task` | ⇑s.task =ᵐ[s.population] ⇑s_1.task | `02f27c80` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.taskDist` | ENNReal.ofReal ((OpenTheory.Assumptions.taskDist s.popula… | `23d1d612` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.binomCdf` | s.sampling {S : Fin n → α × β \| OpenTheory.BinomialTail.… | `f9a94879` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.count` | s.sampling {d : Fin n → α × β \| OpenTheory.BinomialTail.… | `f3270244` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.BinomialTail.numErrors` | s.sampling {d : Fin n_1 → α × β \| OpenTheory.BinomialTai… | `81c83725`, `8313c5f7` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.occamEvent` | s.sampling (OpenTheory.BinomialTail.occamEvent s.pointLos… | `fcf1f07f` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.occamEvent` | (StatLean.StatisticalLearning.sampleLaw μ n) (OpenTheory.… | `c61c4c37` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.occamEvent` | s.sampling (OpenTheory.BinomialTail.occamEvent s.pointLos… | `868fd57d` | 1 | — | 0 |
@@ -4291,7 +4301,7 @@
 | `ctx_setting_iid` | `OpenTheory.Pillars.Identifiable` | OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptio… | — | 0 | `69927a29` | 0 |
 | `ctx_setting_iid` | `OpenTheory.Pillars.Identifiable` | OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptio… | `7a98fc2b` | 0 | `69927a29` | 0 |
 | `ctx_setting_iid` | `OpenTheory.Pillars.Identifiable` | OpenTheory.Pillars.Identifiable {s : OpenTheory.Assumptio… | `7a98fc2b` | 0 | `69927a29` | 0 |
-| `ctx_setting_iid` | `OpenTheory.Pillars.Universal` | OpenTheory.Pillars.Universal {s : OpenTheory.Assumptions.… | `69927a29` | 50 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Pillars.Universal` | OpenTheory.Pillars.Universal {s : OpenTheory.Assumptions.… | `69927a29` | 52 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Population.risk` | v_Population.risk (supervisedLossClass ℓ ℓ_1 x) - v_Popul… | `1f61971e` | 0 | `1056c1fa`, `e2ece4a1` | 0 |
 | `ctx_setting_iid` | `OpenTheory.Population.risk` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `4e80e482` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Sound` | OpenTheory.Sound (OpenTheory.seedLaw k_1 k_2) (fun (seed … | `4790ac1a` | 10 | — | 0 |
@@ -4302,12 +4312,13 @@
 | `ctx_setting_iid` | `OpenTheory.Sound` | OpenTheory.Sound (OpenTheory.seedLaw k_1 k_3) (fun (s : F… | `d33b0880` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Sound` | OpenTheory.Sound s.sampling (fun (S : Fin k → α × β) (kp … | `f9a94879` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.rademacherAvg` | \|OpenTheory.rademacherAvg ℓ f v_TwoLayerNet.forward\| ≤ … | `0d0468d0` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | \|OpenTheory.rademacherAvg ℓ f fun (x : Fin k → ℝ) ↦ Open… | `69927a29` | 50 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | \|OpenTheory.rademacherAvg ℓ f fun (x : Fin k → ℝ) ↦ Open… | `69927a29` | 52 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.rademacherAvg` | \|(↑k)⁻¹ * ∑ i : Fin k, f_2 i * (f_3 (f i) - f_3 (g i))\|… | `c9caee69` | 0 | — | 0 |
 | `ctx_setting_iid` | `Set.iUnion` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `8263c87b` | 0 | — | 0 |
 | `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | (StatLean.StatisticalLearning.sampleLaw μ n) {s : StatLea… | `3e9fb811` | 0 | — | 0 |
 | `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `f43a21b3` | 0 | — | 0 |
 | `ctx_setting_iid` | `StatLean.StatisticalLearning.risk` | StatLean.StatisticalLearning.risk μ ℓ x ∈ Set.Icc 0 1 | `117a62d8` | 1 | — | 0 |
+| `ctx_setting_iid` | `entropyIntegralTrunc` | s.sampling {d : Fin n → α × β \| ∃ (θ : α_3), 2 * (4 * r … | `119c5ef2` | 0 | — | 0 |
 | `ctx_setting_wellposed` | `AEMeasurable` | AEMeasurable f μ | `70aa9cd7`, `105ceea0` | 10 | — | 0 |
 | `ctx_setting_wellposed` | `Continuous` | Continuous f | `d2967c05` | 7 | `2db5c741` | 0 |
 | `ctx_setting_wellposed` | `Measurable` | Measurable f | `bdb8e529` | 9 | — | 0 |
