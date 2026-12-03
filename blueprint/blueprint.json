@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:19:09.802381+00:00",
+  "generatedAt": "2026-12-03T16:21:32.789457+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
   "nodesCount": 649,
@@ -19763,7 +19763,7 @@
         "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
-        "status": "sorry",
+        "status": "proved",
         "region": [
           "atlas:sampling:iid",
           "atlas:objective:bounded01",
@@ -19801,7 +19801,7 @@
         "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
-        "status": "sorry",
+        "status": "proved",
         "region": [
           "atlas:sampling:iid",
           "atlas:objective:bounded01",
@@ -19839,7 +19839,7 @@
         "modality": "upper",
         "pillar": "T4",
         "pillarNode": "atlas:pillar:T4",
-        "status": "sorry",
+        "status": "proved",
         "region": [
           "atlas:sampling:iid",
           "atlas:objective:bounded01",

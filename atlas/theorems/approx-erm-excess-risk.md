@@ -2,7 +2,7 @@
 id = "approx-erm-excess-risk"
 quantity = "T4"
 modality = "upper"
-status = "sorry"
+status = "proved"
 region = ["iid", "bounded01", "countable-class"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.approxERM_excessRisk_tail"]

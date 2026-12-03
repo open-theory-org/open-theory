@@ -2,7 +2,7 @@
 id = "rademacher-uniform-deviation"
 quantity = "T4"
 modality = "upper"
-status = "sorry"
+status = "proved"
 region = ["iid", "bounded01", "countable-class"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.rademacher_uniformDeviation_tail"]
