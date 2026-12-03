@@ -30,6 +30,12 @@ require TorchLean from git
 require hironaka from git
   "https://github.com/resolutionorg/hironaka.git" @ "044d89c9455859446fc5e986667319f910e15f4b"
 
+-- Lean-MoDS StatsMLlib on the same Mathlib commit as ours: Rademacher complexity, Dudley's entropy
+-- integral, uniform deviation with confidence, ERM generalization. Statements reused through
+-- wrappers in `Theory/Learning/` (docs/architecture/dependency-status.md).
+require StatsMLlib from git
+  "https://github.com/Lean-MoDS/StatsMLlib.git" @ "edcd3104f1eaf6b2eba9d2fc7ecb0f09aa7f606f"
+
 -- Keep Mathlib last: its support-package revisions take precedence.
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "56a005855ea17e0b0958f73ec801ae140b0a1679"
@@ -40,10 +46,6 @@ lean_exe audit_axioms where
 -- Certificate decision procedures as compiled code (core Lean only, no Mathlib).
 lean_exe ot_check where
   root := `verifier.backends.formal.ot_check
-
--- Narrow, provenance-recorded FoML port for the pinned Mathlib version.
-lean_lib FoML where
-  srcDir := "formal/vendors/FoML"
 
 -- Narrow, provenance-recorded StatLean port for finite-class PAC bounds.
 lean_lib StatLean where

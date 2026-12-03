@@ -8,7 +8,8 @@ def isAllowedAxiom (n : Name) : Bool :=
 def isAllowedForCompleted (n : Name) : Bool :=
   isAllowedAxiom n && n != ``sorryAx
 
-/-- Existing research targets only. New declarations are strict by default. -/
+/-- Existing research targets only. New declarations are strict by default. A statement that lands
+before its proof (AGENTS.md) is listed here until the pull request that proves it. -/
 def openTargets : List Name := []
 
 /-- Local project module roots owned by OpenTheory (closed against the `"OpenTheory"`-prefix bypass). -/
