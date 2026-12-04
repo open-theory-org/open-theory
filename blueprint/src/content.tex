@@ -6522,6 +6522,7 @@ its sub-Gaussian Hoeffding bound and finite-union argument.
 % atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:architecture:countable-class"], "regionLean": "statement", "card": "atlas/theorems/rademacher-uniform-deviation.md"}
 \lean{OpenTheory.Regions.rademacher_uniformDeviation_tail}
 \leanok
+% proved-by: {"author": "Matthieu Moullec", "github": "matthieu-perso", "date": "2026-12-03"}
 On a setting with $n\geq1$ IID observations, a loss in $[0,1]$ with measurable
 point losses, and a countable architecture, suppose the empirical Rademacher
 complexity of the loss class is at most $C$ on every dataset. Then for
@@ -6533,6 +6534,7 @@ $0<\delta\leq1$,
 \]
 \end{lemma}
 \begin{proof}
+\leanok
 StatsMLlib's \texttt{uniform\_deviation\_tail\_bound\_countable\_of\_empirical\_le\_delta}
 with the law of one example, the loss class and the identity observation
 (bound $b=1$). The supremum over parameters dominates each of them because
@@ -6543,6 +6545,7 @@ every deviation lies in $[-1,1]$.
 % atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:architecture:countable-class"], "regionLean": "statement", "card": "atlas/theorems/dudley-uniform-deviation.md"}
 \lean{OpenTheory.Regions.dudley_uniformDeviation_tail}
 \leanok
+% proved-by: {"author": "Matthieu Moullec", "github": "matthieu-perso", "date": "2026-12-03"}
 \uses{lem:statsmllib_rademacher}
 In the same setting, for a truncation $0<\alpha<1/2$ and $0<\delta\leq1$,
 \[
@@ -6557,6 +6560,7 @@ and its negatives in the empirical $L^2$ metric of the dataset $d$
 (StatsMLlib's truncated entropy integral)~\cite{dudley1967sizes}.
 \end{lemma}
 \begin{proof}
+\leanok
 StatsMLlib's
 \texttt{uniform\_deviation\_tail\_bound\_pointwiseSeparable\_of\_dudley\_delta}
 with $b=c=1$. A countable class is pointwise separable (enumerate it), and a
@@ -6569,6 +6573,7 @@ empirical one.
 % atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:architecture:countable-class"], "regionLean": "statement", "card": "atlas/theorems/approx-erm-excess-risk.md"}
 \lean{OpenTheory.Regions.approxERM_excessRisk_tail}
 \leanok
+% proved-by: {"author": "Matthieu Moullec", "github": "matthieu-perso", "date": "2026-12-03"}
 \uses{lem:statsmllib_rademacher}
 In the same setting, let a rule $A$ return an $\eta$-approximate empirical risk
 minimizer on every dataset and let $C(d)$ bound the empirical Rademacher
@@ -6580,6 +6585,7 @@ and $0<\delta\leq1$,
 \]
 \end{lemma}
 \begin{proof}
+\leanok
 StatsMLlib's
 \texttt{approxERM\_excessRisk\_tail\_bound\_pointwiseSeparable\_of\_sample\_empirical\_le\_delta}
 with $b=1$; its risks and empirical risks are OpenTheory's.
