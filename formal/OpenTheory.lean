@@ -127,6 +127,7 @@ import Theory.Pillars
 import Theory.Regions.ZeroOne
 import Theory.Regions.Identifiability
 import Theory.Regions.Statistics
+import Theory.Regions.Complexity
 import Theory.Regions.Limits
 import Theory.Regions.Universality
 import Assumptions.Canonical

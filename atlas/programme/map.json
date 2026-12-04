@@ -651,6 +651,7 @@
  ],
  "atlas_cards": [
   {"id": "analytic-rlct", "title": "T4: Every analytic model has a rational learning coefficient", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/analytic-rlct.md"},
+  {"id": "approx-erm-excess-risk", "title": "T4: Excess risk of an approximate empirical risk minimizer", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/approx-erm-excess-risk.md"},
   {"id": "balanced-plateau", "title": "T3 exact: the plateau from a balanced start", "quantity": "T3", "modality": "exact", "status": "lean-proved", "path": "../theorems/balanced-plateau.md"},
   {"id": "bayes-scale-invariant-prior", "title": "T4 exact: the Bayes second moment under a scale-invariant prior", "quantity": "T4", "modality": "exact", "status": "lean-proved", "path": "../theorems/bayes-scale-invariant-prior.md"},
   {"id": "binomial-test-set", "title": "T4: Exact binomial law of a held-out error count", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/binomial-test-set.md"},
@@ -663,6 +664,7 @@
   {"id": "depth-separation-beyond-three", "title": "T2 lower bound (open): depth separation beyond depth three", "quantity": "T2", "modality": "lower", "status": "sourced-open", "path": "../theorems/depth-separation-beyond-three.md"},
   {"id": "design-judged-rate", "title": "T4 upper bound: a failure rate from a judge and a few gold labels", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/design-judged-rate.md"},
   {"id": "design-pool-rate", "title": "T4 upper bound: the rate of a property in a committed pool", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/design-pool-rate.md"},
+  {"id": "dudley-uniform-deviation", "title": "T4: Uniform deviation through Dudley's entropy integral", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/dudley-uniform-deviation.md"},
   {"id": "excess-risk-split", "title": "T4: Excess risk ≤ approximation + optimization + generalization", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/excess-risk-split.md"},
   {"id": "finite-class-deviation", "title": "T4: Uniform deviation for a finite class", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/finite-class-deviation.md"},
   {"id": "finite-class-minimax-lower", "title": "T4 lower bound: the sample complexity of finite classes", "quantity": "T4", "modality": "lower", "status": "published", "path": "../theorems/finite-class-minimax-lower.md"},
@@ -678,6 +680,7 @@
   {"id": "plateau-flow", "title": "T3: Gradient-descent plateau of a two-layer linear network", "quantity": "T3", "modality": "upper", "status": "lean-proved", "path": "../theorems/plateau-flow.md"},
   {"id": "plateau-stopping-rule", "title": "T3 exact: a training-loss threshold stops gradient flow on the plateau", "quantity": "T3", "modality": "exact", "status": "lean-proved", "path": "../theorems/plateau-stopping-rule.md"},
   {"id": "preconditioned-pl-convergence", "title": "T3 upper bound: diagonal preconditioning under coordinate-wise smoothness", "quantity": "T3", "modality": "upper", "status": "lean-proved", "path": "../theorems/preconditioned-pl-convergence.md"},
+  {"id": "rademacher-uniform-deviation", "title": "T4: Uniform deviation through Rademacher complexity", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/rademacher-uniform-deviation.md"},
   {"id": "risk-exponential-approach", "title": "T3: Exponential approach under a descent rate", "quantity": "T3", "modality": "upper", "status": "lean-proved", "path": "../theorems/risk-exponential-approach.md"},
   {"id": "sgd-last-iterate-constant-dimension", "title": "T3 upper bound (open): the last iterate of SGD in constant dimension", "quantity": "T3", "modality": "upper", "status": "sourced-open", "path": "../theorems/sgd-last-iterate-constant-dimension.md"},
   {"id": "sgd-leap-complexity", "title": "T4 upper bound (open): the leap-complexity conjecture for SGD", "quantity": "T4", "modality": "upper", "status": "sourced-open", "path": "../theorems/sgd-leap-complexity.md"},
