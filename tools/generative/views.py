@@ -28,6 +28,7 @@ import argparse
 import copy
 import hashlib
 import json
+import re
 import sys
 import tomllib
 from collections import defaultdict
@@ -299,6 +300,92 @@ def compute_hasse_by_context(graph: dict[str, Any]) -> tuple[dict[str, dict[str,
     return classes_by_id, hasse_edges
 
 
+_CONTEXT_TITLE_ACRONYMS: dict[str, str] = {
+    "iid": "i.i.d.",
+    "slt": "SLT",
+    "icl": "ICL",
+    "dro": "DRO",
+    "l3": "L3",
+    "sota": "SOTA",
+    "ml": "ML",
+    "dl": "DL",
+    "gd": "GD",
+    "sgd": "SGD",
+    "tv": "TV",
+    "kl": "KL",
+    "prob": "Probability",
+    "meas": "Measurable",
+    "top": "Topological",
+    "wellposed": "Well-Posed",
+    "borel": "Borel",
+    "info": "Information",
+    "arch": "Architecture",
+    "archs": "Architectures",
+}
+_DISPLAY_STRUCT_NOISE_PREFIXES: tuple[str, ...] = (
+    "Decidable",
+    "NeZero",
+    "Subsingleton",
+    "Inhabited",
+)
+
+
+def _split_camel_words(text: str) -> str:
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " ", text)
+
+
+def _title_case_words(words: list[str]) -> str:
+    out: list[str] = []
+    for w in words:
+        if not w:
+            continue
+        low = w.lower()
+        if low in _CONTEXT_TITLE_ACRONYMS:
+            out.append(_CONTEXT_TITLE_ACRONYMS[low])
+        elif w.isupper() and len(w) <= 5:
+            out.append(w)
+        else:
+            out.append(w[0].upper() + w[1:])
+    return " ".join(out)
+
+
+def format_context_display_title(ctx: dict[str, Any], scope: str | None = None) -> str:
+    """Derive a clean, purely lexical human-readable title for a context (zero hardcoded tasks)."""
+    cid = str(ctx.get("id") or "")
+    desc = str(ctx.get("description") or "").strip()
+    if cid.startswith("ctx_instance_"):
+        m = re.search(r"\bfor\s+([A-Za-z][A-Za-z0-9_]*)\s*$", desc)
+        if m:
+            raw = _split_camel_words(m.group(1)).replace("_", " ")
+            return f"{_title_case_words(raw.split())} (Instance)"
+    if scope == "task_instance" and ": " in desc:
+        after_colon = desc.split(": ", 1)[1]
+        phrase = after_colon.split(" (", 1)[0].strip()
+        if phrase and len(phrase) <= 64:
+            return _title_case_words(phrase.replace("_", " ").split())
+    stem = re.sub(r"^ctx_(?:instance_)?", "", cid)
+    parts = [p for p in stem.split("_") if p]
+    title = _title_case_words(parts) or cid
+    if cid.startswith("ctx_instance_"):
+        return f"{title} (Instance)"
+    return title
+
+
+def clean_display_structs(raw_structs: list[str] | None) -> list[str]:
+    """Deduplicate and clean raw Lean `MetaM` typeclass/struct signatures for display."""
+    cleaned: set[str] = set()
+    for s in raw_structs or []:
+        t = str(s).strip()
+        if not t or "fun " in t or "→" in t:
+            continue
+        head = re.split(r"[\s\[]", t, maxsplit=1)[0].strip("()")
+        short = head.rsplit(".", 1)[-1] if "." in head else head
+        if not short or any(short.startswith(p) for p in _DISPLAY_STRUCT_NOISE_PREFIXES):
+            continue
+        cleaned.add(short)
+    return sorted(cleaned)
+
+
 def build_assumptions_treemap(
     graph: dict[str, Any],
     classes_by_id: dict[str, dict[str, Any]],
@@ -355,17 +442,25 @@ def build_assumptions_treemap(
             "children": sub_nodes,
         }
 
+    ctxs_by_id = {c["id"]: c for c in graph.get("contexts", []) if isinstance(c, dict) and "id" in c}
+    manifests_by_ctx = _manifests_by_context(graph)
     ctx_nodes = []
     for ctx in sorted(graph.get("contexts", []), key=lambda c: c["id"]):
         ctx_id = ctx["id"]
+        scope, inst_name = classify_context_scope(ctx_id, ctxs_by_id, manifests_by_ctx, ctx.get("signature_id"))
         roots = [make_class_node(c) for c in children_by_parent.get((ctx_id, None), [])]
         ctx_nodes.append({
             "id": f"ctx:{ctx_id}",
             "kind": "context",
             "context_id": ctx_id,
             "label": ctx_id,
+            "display_title": format_context_display_title(ctx, scope),
+            "scope": scope,
+            "instance_name": inst_name,
+            "description": str(ctx.get("description") or ""),
             "parent_context_ids": ctx.get("parent_ids", []),
             "active_structs": ctx.get("active_structs", []),
+            "display_structs": clean_display_structs(ctx.get("active_structs", [])),
             "enum_counts": ctx.get("enum_counts", {}),
             "value": max(1, sum(r["value"] for r in roots)),
             "children": roots,
@@ -944,6 +1039,10 @@ def build_theorems_treemap(
         if role_key in toggle_counts:
             toggle_counts[role_key] += 1
 
+        proof_obj = seq.get("proof") or {}
+        ce_obj = seq.get("counterexample") or {}
+        lean_decl = proof_obj.get("lean_decl") or ce_obj.get("lean_decl")
+        axioms = sorted(proof_obj.get("axioms") or ce_obj.get("axioms") or [])
         return {
             "id": f"seq:{seq['id']}",
             "kind": "sequent_leaf",
@@ -955,9 +1054,12 @@ def build_theorems_treemap(
             "frontier_role": frontier_role,
             "observable_head": deduce.observable_head_of_sequent(seq, props_by_id),
             "certified_by_lean": bool(
-                (seq.get("proof") or {}).get("certified_by_lean", False)
-                or (seq.get("counterexample") or {}).get("certified_by_lean", False)
+                proof_obj.get("certified_by_lean", False)
+                or ce_obj.get("certified_by_lean", False)
             ),
+            "lean_decl": lean_decl,
+            "axioms": axioms,
+            "nonvacuity_kernel_certified": bool(proof_obj.get("nonvacuity_kernel_certified", False)),
             "currently_subset_minimal_in_R": seq.get("currently_subset_minimal_in_R", False),
             "currently_weakest_class_in_R": seq.get("currently_weakest_class_in_R", False),
             "proved_subset_minimal": seq.get("proved_subset_minimal", False),
@@ -1019,9 +1121,12 @@ def build_theorems_treemap(
             "children": all_children,
         }
 
+    ctxs_by_id = {c["id"]: c for c in graph.get("contexts", []) if isinstance(c, dict) and "id" in c}
+    manifests_by_ctx = _manifests_by_context(graph)
     ctx_nodes = []
     for ctx in sorted(graph.get("contexts", []), key=lambda c: c["id"]):
         ctx_id = ctx["id"]
+        scope, inst_name = classify_context_scope(ctx_id, ctxs_by_id, manifests_by_ctx, ctx.get("signature_id"))
         region_nodes = []
         for c in children_by_parent.get((ctx_id, None), []):
             n = make_class_node(c)
@@ -1033,6 +1138,10 @@ def build_theorems_treemap(
                 "kind": "context",
                 "context_id": ctx_id,
                 "label": ctx_id,
+                "display_title": format_context_display_title(ctx, scope),
+                "scope": scope,
+                "instance_name": inst_name,
+                "description": str(ctx.get("description") or ""),
                 "value": sum(r["value"] for r in region_nodes),
                 "children": region_nodes,
             })
