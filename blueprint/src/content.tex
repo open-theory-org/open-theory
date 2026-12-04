@@ -6481,7 +6481,7 @@ monotonicity and linearity of the Bochner integral.
 \lean{OpenTheory.Dataset.empiricalRisk_eq_foml, OpenTheory.Population.risk_eq_foml, OpenTheory.Population.bounded_loss_integrable, OpenTheory.Population.supervised_excessRisk_le}
 \leanok
 \uses{def:reuse_data}
-Our empirical and population risks agree with FoML's risk definitions. A
+Our empirical and population risks agree with StatsMLlib's risk definitions. A
 measurable uniformly bounded loss is integrable under a population law.
 If a trained predictor has empirical risk within $\eta$ of every predictor
 in a fixed class, and every empirical/population discrepancy is at most
@@ -6492,8 +6492,8 @@ guarantee for a particular neural training algorithm is asserted.
 \end{lemma}
 \begin{proof}
 \leanok
-Identify the risk normalizations and apply FoML's deterministic
-approximate-ERM oracle inequality. Integrability follows by bounded domination.
+Identify the risk normalizations and apply StatsMLlib's deterministic
+approximate-ERM oracle inequality (from FoML). Integrability follows by bounded domination.
 \end{proof}
 
 \begin{lemma}[Finite-class uniform deviation]\label{lem:reuse_finite_class}
@@ -6516,6 +6516,73 @@ a continuous neural parameter class.
 \leanok
 Identify OpenTheory's supervised risks with StatLean's definitions, then reuse
 its sub-Gaussian Hoeffding bound and finite-union argument.
+\end{proof}
+
+\begin{lemma}[Uniform deviation through Rademacher complexity]\label{lem:statsmllib_rademacher}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:architecture:countable-class"], "regionLean": "statement", "card": "atlas/theorems/rademacher-uniform-deviation.md"}
+\lean{OpenTheory.Regions.rademacher_uniformDeviation_tail}
+\leanok
+On a setting with $n\geq1$ IID observations, a loss in $[0,1]$ with measurable
+point losses, and a countable architecture, suppose the empirical Rademacher
+complexity of the loss class is at most $C$ on every dataset. Then for
+$0<\delta\leq1$,
+\[
+\Pr\!\left(\exists \theta:\
+  2C+\sqrt{2\log(1/\delta)/n}\leq|\widehat R_n(\theta)-R(\theta)|\right)
+\leq \delta .
+\]
+\end{lemma}
+\begin{proof}
+StatsMLlib's \texttt{uniform\_deviation\_tail\_bound\_countable\_of\_empirical\_le\_delta}
+with the law of one example, the loss class and the identity observation
+(bound $b=1$). The supremum over parameters dominates each of them because
+every deviation lies in $[-1,1]$.
+\end{proof}
+
+\begin{lemma}[Uniform deviation through Dudley's entropy integral]\label{lem:statsmllib_dudley}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:architecture:countable-class"], "regionLean": "statement", "card": "atlas/theorems/dudley-uniform-deviation.md"}
+\lean{OpenTheory.Regions.dudley_uniformDeviation_tail}
+\leanok
+\uses{lem:statsmllib_rademacher}
+In the same setting, for a truncation $0<\alpha<1/2$ and $0<\delta\leq1$,
+\[
+\Pr\!\left(\exists \theta:\
+  2D(d)+3\sqrt{2\log(2/\delta)/n}\leq|\widehat R_n(\theta)-R(\theta)|\right)
+\leq \delta,
+\qquad
+D(d)=4\alpha+\frac{12}{\sqrt n}\int_\alpha^{1/2}\sqrt{\log N(\varepsilon)}\,d\varepsilon,
+\]
+where $N(\varepsilon)$ is the $\varepsilon$-covering number of the loss class
+and its negatives in the empirical $L^2$ metric of the dataset $d$
+(StatsMLlib's truncated entropy integral)~\cite{dudley1967sizes}.
+\end{lemma}
+\begin{proof}
+StatsMLlib's
+\texttt{uniform\_deviation\_tail\_bound\_pointwiseSeparable\_of\_dudley\_delta}
+with $b=c=1$. A countable class is pointwise separable (enumerate it), and a
+class bounded by $1$ is totally bounded in every empirical metric: its
+evaluations lie in the compact box $[-1,1]^n$, whose sup distance dominates the
+empirical one.
+\end{proof}
+
+\begin{lemma}[Excess risk of an approximate empirical risk minimizer]\label{lem:statsmllib_approx_erm}
+% atlas-theorem: {"space": "theorem", "role": "theorem", "quantity": "T4", "modality": "upper", "pillar": "T4", "pillarNode": "atlas:pillar:T4", "status": "proved", "region": ["atlas:sampling:iid", "atlas:objective:bounded01", "atlas:architecture:countable-class"], "regionLean": "statement", "card": "atlas/theorems/approx-erm-excess-risk.md"}
+\lean{OpenTheory.Regions.approxERM_excessRisk_tail}
+\leanok
+\uses{lem:statsmllib_rademacher}
+In the same setting, let a rule $A$ return an $\eta$-approximate empirical risk
+minimizer on every dataset and let $C(d)$ bound the empirical Rademacher
+complexity of the loss class on $d$. For every fixed comparator $\theta^\star$
+and $0<\delta\leq1$,
+\[
+\Pr\!\left(4C(d)+6\sqrt{2\log(2/\delta)/n}+\eta\leq R(A(d))-R(\theta^\star)\right)
+\leq \delta .
+\]
+\end{lemma}
+\begin{proof}
+StatsMLlib's
+\texttt{approxERM\_excessRisk\_tail\_bound\_pointwiseSeparable\_of\_sample\_empirical\_le\_delta}
+with $b=1$; its risks and empirical risks are OpenTheory's.
 \end{proof}
 
 \begin{lemma}[Ridge objective convergence]\label{lem:reuse_ridge_objective}

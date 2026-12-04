@@ -1,8 +1,9 @@
 import Foundations.Data.Foundation
-import FoML.Learning.ERM
+import StatsMLlib.LearningTheory.EmpiricalRiskMinimization.Basic
 
-/-! Reuse of FoML's deterministic ERM oracle inequality. This is conditional on
-an empirical optimization guarantee and a deviation bound, not a confidence theorem. -/
+/-! Reuse of StatsMLlib's deterministic ERM oracle inequality (FoML's, carried into StatsMLlib by
+its authors). This is conditional on an empirical optimization guarantee and a deviation bound,
+not a confidence theorem. -/
 noncomputable section
 open MeasureTheory
 

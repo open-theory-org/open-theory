@@ -55,7 +55,6 @@ GENERATED = "OpenTheory.Assumptions.Generated."  # formal/core/Assumptions/Gener
 # is its path below the first one that contains it.
 SRC_DIRS = [
     "formal/vendors/StatLean",
-    "formal/vendors/FoML",
     "formal/certificates",
     "formal/vendors/SLT",
     "formal/core",
