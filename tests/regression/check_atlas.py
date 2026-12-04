@@ -65,6 +65,7 @@ import json
 import re
 import sys
 import tomllib
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -258,6 +259,206 @@ def mathlib_laws() -> list[str] | None:
     return sorted(names)
 
 
+def _typeclass_counts(header: str) -> Counter[str]:
+    """Count normalized typeclass head occurrences from `[...]` and `{inst... : ...}` binders."""
+    counts: Counter[str] = Counter()
+    for b in re.findall(r"\[([^\]]+)\]", header):
+        rhs = b.split(":", 1)[1] if ":" in b else b
+        toks = rhs.strip().split()
+        if toks:
+            counts[toks[0].rsplit(".", 1)[-1]] += 1
+    for b in re.findall(r"\{inst\w*\s*:\s*([^}]+)\}", header):
+        toks = b.strip().split()
+        if toks:
+            counts[toks[0].rsplit(".", 1)[-1]] += 1
+    return counts
+
+
+def _top_level_binders_and_concl(header: str) -> tuple[str, str]:
+    """Split a Lean declaration header at its last top-level `:` into `(binders, conclusion)`."""
+    depth, last_colon = 0, -1
+    for i, ch in enumerate(header):
+        if ch in "([{⦃⟨":
+            depth += 1
+        elif ch in ")]}⦄⟩":
+            depth = max(depth - 1, 0)
+        elif ch == ":" and depth == 0:
+            last_colon = i
+    if last_colon < 0:
+        return header, ""
+    return header[:last_colon], header[last_colon + 1:].strip()
+
+
+def _split_top_args(expr: str) -> list[str]:
+    """Split a Lean application expression into top-level whitespace-delimited tokens."""
+    args: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    for ch in expr:
+        if ch in "([{⦃⟨":
+            depth += 1
+            buf.append(ch)
+        elif ch in ")]}⦄⟩":
+            depth = max(depth - 1, 0)
+            buf.append(ch)
+        elif ch.isspace() and depth == 0:
+            if buf:
+                args.append("".join(buf))
+                buf = []
+        else:
+            buf.append(ch)
+    if buf:
+        args.append("".join(buf))
+    return args
+
+
+def _strip_outer_parens(tok: str) -> str:
+    """Strip balanced outer parentheses from a single argument token (e.g. `(f')` -> `f'`)."""
+    while tok.startswith("(") and tok.endswith(")"):
+        depth, wraps_all = 0, True
+        for i, ch in enumerate(tok):
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0 and i < len(tok) - 1:
+                    wraps_all = False
+                    break
+        if wraps_all:
+            tok = tok[1:-1].strip()
+        else:
+            break
+    return tok
+
+
+def _extract_binders(bstr: str) -> list[tuple[str, str, str]]:
+    """Extract top-level `(kind_char, var_name, type_str)` entries from a binder section."""
+    out: list[tuple[str, str, str]] = []
+    i = 0
+    while i < len(bstr):
+        ch = bstr[i]
+        if ch in "({⦃[":
+            depth, j = 0, i
+            while j < len(bstr):
+                if bstr[j] in "({⦃[":
+                    depth += 1
+                elif bstr[j] in ")}⦄]":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            inner = bstr[i + 1:j].strip()
+            if ":" in inner:
+                lhs, rhs = inner.split(":", 1)
+                for v in lhs.split():
+                    out.append((ch, v, rhs.strip()))
+            else:
+                out.append((ch, "", inner))
+            i = j + 1
+        else:
+            i += 1
+    return out
+
+
+def _conclusion_has_transformed_arg(header: str) -> bool:
+    """Return True if the conclusion (after top-level `:`) applies the target predicate to any
+    compound expression `(...)`, dot-projection (`l.tail`, `f.toPartitionOfUnity`), or hardcoded
+    constant (`0`, `1`, `∅`, `Set.univ`, `Filter.atTop`, `Unit`) rather than plain bound vars."""
+    bstr, concl = _top_level_binders_and_concl(header)
+    if not concl:
+        return False
+    if "(" in concl:
+        return True
+    bvars = {v for _, v, _ in _extract_binders(bstr) if v}
+    for arg in _split_top_args(concl)[1:]:
+        stripped = _strip_outer_parens(arg)
+        if stripped not in bvars:
+            return True
+    return False
+
+
+def _type_var_count(bstr: str) -> int:
+    """Count explicit polymorphic `Type*` / `Sort*` carrier binders."""
+    return sum(
+        1 for _, v, typ in _extract_binders(bstr)
+        if v and re.match(r"^(?:Type|Sort)\b", typ.strip())
+    )
+
+
+_CONCRETE_CARRIERS = (
+    "ℝ", "ℂ", "ℕ", "ℤ", "ℚ", "ℝ≥0", "ℝ≥0∞", "NNReal", "ENNReal",
+    "Bool", "Unit", "PUnit", "List.Vector", "Fin",
+)
+
+
+def _has_carrier_token(bstr: str, token: str) -> bool:
+    return bool(re.search(rf"(?<![A-Za-z0-9_]){re.escape(token)}(?![A-Za-z0-9_])", bstr))
+
+
+def _hypothesis_restricts_source_args(src_lean: str, edge_bstr: str) -> bool:
+    """Return True if the source-predicate hypothesis specializes any argument to a constant,
+    compound expression, or repeated variable (e.g. `Set.univ`, `1`, `⊤`, `Set.Icc`, `f x`)."""
+    binders = _extract_binders(edge_bstr)
+    bvars = {v for _, v, _ in binders if v}
+    src_short = src_lean.rsplit(".", 1)[-1]
+    for kind, _, typ in binders:
+        toks = _split_top_args(typ)
+        if kind == "(" and toks and re.search(rf"(?:^|\.)\b{re.escape(src_short)}\b", toks[0]):
+            seen: set[str] = set()
+            for arg in toks[1:]:
+                stripped = _strip_outer_parens(arg)
+                if stripped not in bvars or stripped in seen:
+                    return True
+                seen.add(stripped)
+    return False
+
+
+def is_unconditional_edge(src_lean: str, imp: dict, index: dict[str, tuple[str, str]],
+                          generated: bool) -> bool:
+    """True iff `imp` may soundly participate in unconditional `closure()`.
+
+    Rejects:
+    1. Any edge with explicit side conditions (`condition != []`).
+    2. For generated edges (fail-closed if missing from `index`):
+       - any Lean theorem introducing extra typeclass preconditions (as a multiset!) not
+         present on the source primitive,
+       - any theorem specializing source hypothesis arguments to constants/compound terms
+         or repeating variables,
+       - any theorem specializing polymorphic carriers to concrete types (`ℝ`, `ℂ`, `ℕ`, etc.)
+         or collapsing distinct `Type*` carriers (e.g., `α → β` collapsed to `α → α`),
+       - any theorem transforming or hardcoding target predicate arguments (B1 / ML-6).
+    """
+    if imp.get("condition"):
+        return False
+    if not generated:
+        return True
+    e_lean = imp.get("lean", "")
+    if not src_lean or not e_lean or src_lean not in index or e_lean not in index:
+        return False
+    src_hdr = statement(index[src_lean][1])
+    edge_hdr = statement(index[e_lean][1])
+    src_tcs = _typeclass_counts(src_hdr)
+    edge_tcs = _typeclass_counts(edge_hdr)
+    if "Measure" in src_hdr:
+        edge_tcs["MeasurableSpace"] = min(edge_tcs["MeasurableSpace"], src_tcs["MeasurableSpace"] + 1)
+    if any(edge_tcs[k] > src_tcs[k] for k in edge_tcs):
+        return False
+    if _conclusion_has_transformed_arg(edge_hdr):
+        return False
+    src_bstr, _ = _top_level_binders_and_concl(src_hdr)
+    edge_bstr, _ = _top_level_binders_and_concl(edge_hdr)
+    if _hypothesis_restricts_source_args(src_lean, edge_bstr):
+        return False
+    src_tvars = _type_var_count(src_bstr)
+    edge_tvars = _type_var_count(edge_bstr)
+    if src_tvars > 0 and edge_tvars < src_tvars:
+        return False
+    for carrier in _CONCRETE_CARRIERS:
+        if _has_carrier_token(edge_bstr, carrier) and not _has_carrier_token(src_bstr, carrier):
+            return False
+    return True
+
+
 def closure(ids: set[str], implies: dict[str, list[tuple[str, list[str]]]]) -> set[str]:
     out = set(ids)
     changed = True
@@ -384,8 +585,10 @@ def main() -> int:
         if card["status"] == "defined" and not card["lean"][0].startswith("OpenTheory.Assumptions."):
             errors.append(f"{where}: a defined primitive's first Lean name is in formal/core/Assumptions")
         implies[pid] = []
+        src_lean = card["lean"][0] if card["lean"] else ""
         for imp in card.get("implies", []):
-            implies[pid].append((imp.get("id"), imp.get("with", [])))
+            if is_unconditional_edge(src_lean, imp, index, generated):
+                implies[pid].append((imp.get("id"), imp.get("with", [])))
             for p in [imp.get("id")] + imp.get("with", []):
                 if p not in prims:
                     errors.append(f"{where}: implication names unknown primitive {p}")
