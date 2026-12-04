@@ -193,3 +193,27 @@ import Bridge.Generative.BridgePropagation
 import Bridge.Generative.Registry
 import Specs.Generative.PredictiveTheoryMaster
 import Specs.Generative.GeneralAtlasManifest
+-- Layer 3 Pluggable Task Instance: Modular Addition
+import Assumptions.Instances.RelabelledModularAddition
+import Assumptions.Instances.FoldedModularAddition
+import Theory.Instances.ModArith.RelabelledModAdd
+import Theory.Instances.ModArith.RelabelledModAddSampling
+import Theory.Instances.ModArith.RelabelledModAddNeural
+import Theory.Instances.ModArith.ModArithArchitectures
+import Theory.Instances.ModArith.ModArithSOTAArchs
+import Theory.Instances.ModArith.FoldedModAdd
+import Theory.Instances.ModArith.Task2TightAndNoise
+import Theory.Instances.ModArith.ModArithDynamics
+import Theory.Instances.ModArith.ModArithPredictiveDynamics
+import Theory.Instances.ModArith.ModArithWitnesses
+import Theory.Instances.ModArith.ModArithRobustness
+import Theory.Instances.ModArith.ModArithExpandedAssumptions
+import Theory.Instances.ModArith.ModArithExpandedWitnesses
+import Theory.Instances.ModArith.ModArithMinimalityCountermodels
+import Bridge.Instances.ModArith.GroupLawTester
+import Bridge.Instances.ModArith.FoldedModTester
+import Bridge.Instances.ModArith.ModArithTransferAndEmpirical
+import Bridge.Instances.ModArith.Registry
+import Specs.Instances.ModArith.ModArithMaster
+import Specs.Instances.ModArith.ModArithExpandedMaster
+import Specs.Instances.ModArith.AtlasManifest

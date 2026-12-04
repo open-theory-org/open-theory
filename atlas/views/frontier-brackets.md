@@ -5,11 +5,11 @@
 ## Substantive Frontier Summary (Audit Toggle: OFF)
 
 - **Frontiers Source:** `lean-graph` · **Frontier Grid Source:** `lean-graph` · **Brackets Source:** `lean-graph`
-- **Top-Down Per-Proposition Frontiers:** 2108 targets (`true_ceiling`=2136, collapsed `inherited_true`=114149, `false_floor`=53, `open_frontier`=6)
-- **Multi-Polarity `(Region × Claim Template)` Grid:** 4322 cells (`covered-proved`=1126, `inherited-proved`=3132, `covered-disproved`=11, `inherited-disproved`=4, `covered-mixed`=46, `open-frontier`=3)
-- **`[L_R, U_R]` Sharp Brackets:** 1278 cells (`sealed`=10, `open-gap`=23, `upper-only`=1180, `lower-only`=65, `open`=0)
-- **Boundary Matrix Rows (Frontier-Compressed):** 1760 boundary/bracket rows (`58960` pure `inherited-ceiling` interior rows losslessly collapsed)
-- **Collapsed Audit Items (`tier1-logical` & vacuity checks):** 49 *(see `audit-view.md` for full Audit Toggle view)*
+- **Top-Down Per-Proposition Frontiers:** 2780 targets (`true_ceiling`=2819, collapsed `inherited_true`=163655, `false_floor`=68, `open_frontier`=11)
+- **Multi-Polarity `(Region × Claim Template)` Grid:** 5715 cells (`covered-proved`=1399, `inherited-proved`=4210, `covered-disproved`=13, `inherited-disproved`=8, `covered-mixed`=78, `open-frontier`=7)
+- **`[L_R, U_R]` Sharp Brackets:** 1748 cells (`sealed`=22, `open-gap`=96, `upper-only`=1533, `lower-only`=97, `open`=0)
+- **Boundary Matrix Rows (Frontier-Compressed):** 2335 boundary/bracket rows (`85043` pure `inherited-ceiling` interior rows losslessly collapsed)
+- **Collapsed Audit Items (`tier1-logical` & vacuity checks):** 54 *(see `audit-view.md` for full Audit Toggle view)*
 
 ## Nested Region × Mechanical Lean Target Observable Matrix
 
@@ -131,6 +131,8 @@
 | `ctx_expanded_assumptions` | ↳ E ⊆ E_1 | `OpenTheory.Generative.AdvOnlineContext.minimaxRegret` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (queries) |
 | `ctx_expanded_assumptions` | ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [661ea7] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `provably-untestable` (queries) |
 | `ctx_expanded_assumptions` | ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [661ea7] | `ProbabilityTheory.IsMarkovKernel` | direct (1) | — | — | `provably-untestable` (queries) |
+| `ctx_expanded_assumptions` | ↳ NeZero p | `OpenTheory.Generative.AdvOnlineContext.worstCaseRegret` | direct (1) | — | — | `provably-untestable` (queries) |
+| `ctx_expanded_assumptions` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.AdvOnlineContext.worstCaseRegret` | direct (1) | — | — | `provably-untestable` (queries) |
 | `ctx_expanded_assumptions` | ↳ ∀ (b : Fin k → Bool), ∃ h ∈ v_Finset, ∀ (i : F… [591e95] | `OpenTheory.Generative.AdvOnlineContext.minimaxRegret` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (queries) |
 | `ctx_expanded_assumptions` | ↳ OpenTheory.Generative.ExpandedAssumptionsTheor… [03724b] | `OpenTheory.Assumptions.Task.Deterministic` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_expanded_assumptions` | ↳ ∀ (i : α), ProbabilityTheory.IsMarkovKernel (c… [23bfaf] | `Measurable` | direct (1) | — | — | `provably-untestable` (queries) |
@@ -258,6 +260,8 @@
 | `ctx_feature_learning` | ↳ OpenTheory.IsOrthoProjector v_Matrix ∧ 0 < n ∧… [b5234d] | `OpenTheory.Generative.ContinuousFeatureLearning.vecNormSq` | direct (1) | `open-gap` (L=1, U=4) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ ↳ ∀ (j : Fin n), ∫ (x : Fin n → ℝ), x j ∂S = 0 ∧… [34cdac] | `OpenTheory.Generative.ContinuousFeatureLearning.vecDot` | direct (1) | `upper-only` (U=6) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ OpenTheory.IsOrthoProjector v_Matrix_1 | `OpenTheory.frobeniusSq` | direct (1) | `upper-only` (U=1) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
+| `ctx_folded_modadd` | ⊤ (empty assumptions) | `OpenTheory.Specs.Generative.ModArithExpandedMaster.OpenFrontier_Task2_TightWorExactRecoveryUpper` | `open-frontier` | `open` | 1 open (∃ C, 0 < C ∧ ∀ (p q : ℕ) [inst : NeZero p…) | `bridge-open` (samples) |
+| `ctx_folded_modadd` | ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 2 ≤ k ∧ 5… [ee3d1b] | `Nat.Prime` | `open-frontier` | `open` | 1 open (∃ α_c η wd β₁ β₂ ε_a ν T_mem T_grok, 0 < …) | `bridge-open` (samples) |
 | `ctx_full` | ⊤ (empty assumptions) | `pred:CostLeXZ` | `inherited-false` | — | — | `bridge-open` (samples) |
 | `ctx_full` | ⊤ (empty assumptions) | `pred:LipschitzXY` | `inherited-false` | — | — | `bridge-open` (samples) |
 | `ctx_full` | ⊤ (empty assumptions) | `pred:LipschitzXZ` | `inherited-false` | — | — | `bridge-open` (samples) |
@@ -412,18 +416,90 @@
 | `ctx_info_theory` | ↳ ↳ ↳ ∀ (z : α), edist (f z) (g z) ≤ e ∧ Measurable… [5a148a] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ↳ ∀ (z : α), edist (f z) (g z) ≤ e ∧ LipschitzWi… [2d1527] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ∀ (θ : β), r ≤ f θ + g θ ∧ MeasureTheory.IsPro… [624bb4] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_instance_modularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.Equivariant` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
-| `ctx_instance_modularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.GroupLaw` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
-| `ctx_instance_modularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.Invariant` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
-| `ctx_instance_modularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.IsAddHom` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
-| `ctx_instance_modularaddition` | ↳ NeZero p | `OpenTheory.Assumptions.Task.Deterministic` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
-| `ctx_instance_modularaddition` | ↳ ↳ NeZero p ∧ OpenTheory.Assumptions.Population.Uniform P | `OpenTheory.Assumptions.Population.Probability` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | `Equiv.symm` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.FoldedModularAddition.seamFlipIn` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.FoldedModularAddition.seamFlipOut` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.Equivariant` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.GroupLaw` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.Invariant` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.IsAddHom` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ↳ 3 ≤ p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.seamFlipIn` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ↳ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ↳ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ↳ NeZero p | `OpenTheory.Assumptions.Task.Deterministic` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ↳ NeZero p | `OpenTheory.Assumptions.Task.IsAddHom` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero p ∧ OpenTheory.Assumptions.Population.Uniform P | `OpenTheory.Assumptions.Population.Probability` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero p ∧ OpenTheory.Assumptions.Instances.Fo… [d699e7] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `Finset.filter` | direct (5) | `upper-only` (U=5) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | direct (2) | `upper-only` (U=2) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (3) | `upper-only` (U=3) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTask` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.IdentifiableUpTo` | direct (1) | — | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Objective.Bounded01` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Objective.ZeroOne` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Task.Deterministic` | direct (1) | `upper-only` (U=2) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Task.FactorsThrough` | direct (2) | `upper-only` (U=2) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Task.IsAddHom` | `inherited-false` | — | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.ennClassRisk` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.ennRisk` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `Set.Finite` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ NeZero q ∧ NeZero p | `Set.Nonempty` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ¬q ∣ p | `Finset.filter` | direct (2) | `upper-only` (U=7) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ¬q ∣ p | `Function.Injective` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ¬q ∣ p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod` | direct (1) | `upper-only` (U=2) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ¬q ∣ p | `ZMod.commRing` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ¬q ∣ p ∧ 1 < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod` | direct (1) | `upper-only` (U=3) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ¬q ∣ p ∧ 1 < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | direct (1) | `upper-only` (U=3) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q ≤ p | `Function.Surjective` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ Odd p ∧ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `upper-only` (U=4) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ p ≤ q | `Function.Injective` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.I… [b19d10] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | direct (1) | `upper-only` (U=3) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAddSetting` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k | `OpenTheory.Generative.GuardedWithoutReplacement` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k | `OpenTheory.Generative.WellPosedSetting` | direct (1) | — | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ OpenTheory.Assumptions.Instances.FoldedModular… [bee126] | `ZMod.val` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q | `OpenTheory.Assumptions.Task.IsAddHom` | `false-floor` | — | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | direct (1) | `upper-only` (U=3) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q < p | `OpenTheory.Assumptions.Task.IsAddHom` | `inherited-false` | — | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Assumptions.Task.IsAddHom` | `false-floor` | — | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `Finset.filter` | direct (2) | `upper-only` (U=7) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=2) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | direct (1) | `upper-only` (U=4) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedTargetStabilizer` | direct (1) | `upper-only` (U=1) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (5) | `upper-only` (U=7) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Assumptions.Task.IsAddHom` | direct (1) | `upper-only` (U=2) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [766190] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedTargetStabilizer` | direct (1) | `upper-only` (U=2) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ s_1 ∈ OpenTheory.Assumptions.Instances.FoldedM… [5a0e3d] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedPermEquiv` | direct (1) | — | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ ↳ ↳ ↳ NeZero q ∧ OpenTheory.Assumptions.Instances.Fo… [a52fc9] | `Equiv.symm` | direct (1) | `upper-only` (U=3) | — | `white-box-checkable` (white-box) |
+| `ctx_instance_foldedmodularaddition` | ↳ Nat.Prime k ∧ Nat.Prime k_1 ∧ k_1 < k | `Dvd.dvd` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_instance_parity` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.Deterministic` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_instance_parity` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.FactorsThrough` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_instance_parity` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.IsAddHom` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_instance_parity` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.Junta` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) | `Equiv.symm` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) | `Function.Injective` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (7) | `upper-only` (U=7) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.unitMulPerm` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ NeZero p | `Finset.filter` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ NeZero p | `Function.Bijective` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (3) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (2) | `upper-only` (U=9) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTargetStabilizer` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTask` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ NeZero p | `OpenTheory.Assumptions.Task.Deterministic` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ ↳ NeZero p ∧ s_1 ∈ OpenTheory.Assumptions.Instan… [f95056] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ ↳ NeZero p ∧ 3 ≤ p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ ↳ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.IdentifiableUpTo` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ ↳ ∀ (b : ZMod p), b ≠ z_1 → OpenTheory.Assumptio… [edf974] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `upper-only` (U=10) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ ↳ ∀ (b : ZMod p), OpenTheory.Assumptions.Instanc… [6c3da5] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `upper-only` (U=10) | — | `bridge-open` (samples) |
+| `ctx_instance_relabelledmodularaddition` | ↳ ∀ (b : ZMod p), b ≠ π 0 → OpenTheory.Assumptio… [f91e3e] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `upper-only` (U=8) | — | `bridge-open` (samples) |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | `Continuous` | direct (4) | `upper-only` (U=4) | — | `bridge-open` (samples) |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | `MeasureTheory.IsProbabilityMeasure` | `false-floor` | — | — | `bridge-open` (samples) |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | `MeasureTheory.IsProbabilityMeasure` | `inherited-false` | — | — | `bridge-open` (samples) |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Architecture.ArchitectureExactly` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Architecture.ArchitectureExactlyPack` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Architecture.TorchMLP` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
@@ -477,6 +553,8 @@
 | `ctx_l3_contexts` | ↳ ↳ ∀ (i : Fin k), (f i).bias = 0 ∧ 0 < r | `OpenTheory.Grammar.Arch.apply` | direct (1) | `upper-only` (U=2) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
 | `ctx_l3_contexts` | ↳ OpenTheory.Assumptions.Architecture.ResidualMLP k k_1 f | `OpenTheory.Assumptions.Architecture.HasResidual` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
 | `ctx_l3_contexts` | ↳ k_1 > 0 ∧ OpenTheory.Assumptions.Architecture.… [bd8cf6] | `OpenTheory.Assumptions.Architecture.HeadsEqPack` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
+| `ctx_l3_contexts` | ↳ ProbabilityTheory.IsMarkovKernel κ | `MeasureTheory.IsProbabilityMeasure` | `false-floor` | — | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
+| `ctx_l3_contexts` | ↳ ↳ OpenTheory.Generative.GuardedWithoutReplacemen… [1147a8] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_l3_contexts` | ↳ OpenTheory.Assumptions.Architecture.CausalAtte… [8819ed] | `OpenTheory.Assumptions.Architecture.UsesAttentionPack` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
 | `ctx_l3_contexts` | ↳ ∀ (θ : α), (g θ).second.bias = 0 ∧ ∀ (θ : α),… [002029] | `HSMul.hSMul` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
 | `ctx_l3_contexts` | ↳ OpenTheory.Generative.GuardedSelectionBiased P f S | `MeasureTheory.IsProbabilityMeasure` | direct (2) | — | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
@@ -490,7 +568,6 @@
 | `ctx_l3_contexts` | ↳ OpenTheory.Assumptions.Architecture.Activation… [c8900e] | `OpenTheory.Assumptions.Architecture.UsesActivationPack` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
 | `ctx_l3_contexts` | ↳ OpenTheory.Assumptions.Architecture.Architectu… [962d84] | `OpenTheory.Assumptions.Architecture.ArchitectureIsPack` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
 | `ctx_l3_contexts` | ↳ OpenTheory.Exact.InBox v_Box v_Tensor ∧ OpenTh… [298b22] | `OpenTheory.Predicts` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
-| `ctx_l3_contexts` | ↳ OpenTheory.Generative.GuardedWithoutReplacemen… [1147a8] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_l3_contexts` | ↳ ∃ hstar ∈ v_Finset, ∀ (t : Fin k), hstar (f ↑t… [48aae3] | `OpenTheory.Generative.StreamContext.cumLoss` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
 | `ctx_l3_contexts` | ↳ ∀ (θ : α), (g θ).first.bias = 0 ∧ ∀ (θ : α), f… [fd658c] | `HSMul.hSMul` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
 | `ctx_l3_contexts` | ↳ OpenTheory.OnRegion.certify v_Net v_Rules v_Pa… [63a507] | `OpenTheory.Exact.InBox` | direct (1) | — | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
@@ -505,6 +582,499 @@
 | `ctx_l3_contexts` | ↳ ↳ OpenTheory.Assumptions.Architecture.RNN k k_1… [9a58af] | `OpenTheory.Assumptions.Architecture.Recurrent` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
 | `ctx_l3_contexts` | ↳ ∀ (θ : α), (f_2 θ).bias = 0 ∧ ∀ (θ : α), f θ =… [79d9a3] | `HSMul.hSMul` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
 | `ctx_l3_contexts` | ↳ OpenTheory.Assumptions.Architecture.SingleHead… [56aee4] | `OpenTheory.Assumptions.Architecture.HeadsEqPack` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `white-box-checkable` (white-box) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `Differentiable` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `Equiv.swap` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `open-gap` (L=7, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `open-gap` (L=8, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Accepts` | direct (3) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Generative.FoldedModTester.foldedCommCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Generative.FoldedModTester.foldedCommCheckBool` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Generative.FoldedModTester.foldedLeftCancelCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Generative.GroupLawTester.assocCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Generative.GroupLawTester.commCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Generative.GroupLawTester.conjugateOp` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Generative.GroupLawTester.leftCancelCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Generative.GroupLawTester.relabelGroupCheck` | direct (2) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Generative.GroupLawTester.rightCancelCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical.checkNatFoldedSampleRatio` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical.perturbedModAdd17` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.LocalToGlobal` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Bridge.linearityCheck` | `false-floor` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.CostVector.params` | direct (4) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (3) | `open-gap` (L=3, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.ModArithArchitectures.fourierAngle` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.ModArithDynamics.balancedFourierLogits` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.ModArithSOTAArchs.resL2Norm` | direct (3) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.ModArithSOTAArchs.ropeRotate2D` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.ModArithSOTAArchs.smoothSiLU` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.ModArithSOTAArchs.softmaxAttnWeight` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.RelabelledModAddNeural.PermEquivariantLossGrad` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | direct (2) | `open-gap` (L=2, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Grammar.Arch.numParams` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRFailureProb` | `false-floor` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRMinimaxErr` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Instances.ModArith.Robustness.quadLogitsVec` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=16) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Specs.Generative.ModArithExpandedMaster.sotaTask1Cost` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Specs.Generative.ModArithMaster.task1RequiredSamples` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Specs.Generative.ModArithMaster.task2RequiredSamples` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 3 ≤ p | `OpenTheory.Generative.RelabelledModAddNeural.valEncoding` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [6b8b7c] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [6b8b7c] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [40c57f] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [40c57f] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ e ≤ 1… [bc646c] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 0 ≤ r | `OpenTheory.Generative.ModArithSOTAArchs.resL2Norm` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ f ∈ OpenTheory.Assumptions.Instance… [f47a6d] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ 0 ≤ r ∧ r ≤ 1 | `OpenTheory.Generative.Task2TightAndNoise.one_sub_mul_le_pow_one_sub` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ OpenTheory.Instances.ModArith.Robus… [09977e] | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ Nonempty β ∧ e ≤ 1 | `OpenTheory.Generative.GuardedSymmetricLabelNoise` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 2 ≤ p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 2 ≤ p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 2 ≤ p | `OpenTheory.Bridge.linearityCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 2 ≤ p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 2 ≤ p | `OpenTheory.Generative.CostVector.params` | direct (1) | `upper-only` (U=12) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 2 ≤ p | `OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss` | direct (2) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 2 ≤ p | `OpenTheory.Generative.ModArithDynamics.quadL2NormSq` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 2 ≤ p | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | direct (1) | `open-gap` (L=1, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 2 ≤ p | `OpenTheory.Instances.ModArith.Robustness.fourier_circuit_robustness_bracket_task1` | `none` | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 2 ≤ p | `OpenTheory.Specs.Generative.ModArithMaster.Task1ImplicitBiasAndEquivariance` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2 ∧ 2 ≤ p ∧ r… [f6ece6] | `OpenTheory.Generative.ModArithDynamics.fourierFeatureMap` | direct (1) | **sealed** `Theta(log(1 / a_0) / eta)` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2… [89067b] | `OpenTheory.Generative.ModArithDynamics.fourierFeatureMap` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2… [89067b] | `OpenTheory.Specs.Generative.ModArithExpandedMaster.CoupledDynamicsPhaseCert` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.ExpandedAssumptionsTheor… [9c846c] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [b2ef18] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | `false-floor` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [8b60cd] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | **sealed** `Theta(1 / p) breakdown threshold` (L=1, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [0fbd25] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ r ≤ 1 / 2 ∧ 0 < r_2 ∧ r * (1 + r_1)… [a77907] | `OpenTheory.Specs.Generative.ModArithMaster.Task1DynamicsAndEmergence` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ 8 * ↑p * Real.log (… [05bad3] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | **sealed** `Theta(p log p)` (L=4, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod p), (∀… [f95923] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ r ≠ 0 ∧ 2 ≤ p | `OpenTheory.Generative.ModArithDynamics.quadL2NormSq` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 2 ≤ p | `OpenTheory.Generative.ModArithDynamics.foldedQuadL2NormSq` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 2 ≤ p | `OpenTheory.Specs.Generative.ModArithExpandedMaster.SOTATwelveArchCert` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 1 ≤ q ∧ 2 ≤ p | `OpenTheory.Generative.CostVector.params` | direct (1) | `upper-only` (U=13) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ 0 < r_2 ∧ 1… [761f05] | `OpenTheory.Specs.Generative.ModArithMaster.Task2DynamicsAndEmergence` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 <… [72baff] | `OpenTheory.Specs.Generative.ModArithMaster.Task2ArchProfile` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.Assumptio… [91186a] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | direct (1) | `upper-only` (U=8) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.Assumptio… [91186a] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `upper-only` (U=10) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ 8 * ↑p * Real.log (4 * ↑p / r) ≤ r_… [e56cb9] | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ r < r_1 | `OpenTheory.Generative.ModArithDynamics.fourierFeatureMap` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (a b : ZMod p), OpenTheory.Generative.Couple… [a6e444] | `OpenTheory.Instances.ModArith.Robustness.l2NormVec` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ Nat.Prime k ∧ k < p | `ZMod.commRing` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 1 ≤ r ∧ MeasurableSet E ∧ MeasureTheory.IsProb… [236d68] | `OpenTheory.BinomialTail.count` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ v_String ∈ OpenTheory.Bridge.Instances.ModArit… [5ca419] | `HAppend.hAppend` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * Real.log… [6f9fe9] | `Filter.principal` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * Real.log… [6f9fe9] | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1ScaleContext` | `none` | **sealed** `Theta(p log p) asymptotic Filter.Tendst…` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * Real.log… [6f9fe9] | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRFailureProb` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ᶠ (p : ℕ) in Filter.atTop, ↑(g p) ≤ ↑p / 24 *… [2ffdfb] | `OpenTheory.Generative.ScaleContext.limitFilter` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ OpenTheory.Generative.GuardedContaminated P Q e S | `OpenTheory.Probability.tvDist` | direct (2) | `lower-only` (L=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [e8cdaf] | `Singleton.singleton` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [6bf783] | `Singleton.singleton` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [6bf783] | `StatLean.StatisticalLearning.bestRisk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [6bf783] | `StatLean.StatisticalLearning.risk` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [e60126] | `OpenTheory.Probability.tvDist` | direct (2) | `lower-only` (L=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [a1f522] | `InformationTheory.klDiv` | direct (3) | `lower-only` (L=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ↑n * (↑(Fintype.card β) / e.toReal) * (1 - e.t… [6bc1df] | `OpenTheory.Assumptions.dataLaw` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (d : StatLean.StatisticalLearning.Sample (α… [54c590] | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (d : StatLean.StatisticalLearning.Sample (α… [b63e39] | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ v_TwoLayerFactorState.b x = √(f x) ∧ v_TwoLaye… [414e28] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.TwoLayerFactorState.a` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `Equiv.symm` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `ExistsUnique` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `Finset.Nonempty` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `Finset.filter` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `HasDerivAt` | direct (3) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `MeasureTheory.Measure.pi` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `open-gap` (L=7, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `open-gap` (L=8, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Assumptions.Sampling.WithoutReplacement` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Bridge.Generative.FoldedModTester.foldedSeamBalanceCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Bridge.Generative.FoldedModTester.rowAgreeCard` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Bridge.Generative.FoldedModTester.rowFiberCard` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Bridge.Generative.GroupLawTester.commCheck` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical.unitFourierFeatureMap` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Bridge.LocalToGlobal` | direct (3) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Bridge.rej` | direct (5) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.CostVector.flops` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.CostVector.params` | direct (7) | `upper-only` (U=11) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.CoupledStabilityAndRobustness.softmaxCELoss` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.SpectralProjGram` | direct (3) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | direct (3) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (2) | `open-gap` (L=3, U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | direct (5) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (7) | `open-gap` (L=3, U=7) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.FoldedModAdd.inputTouchSet` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.attnHidden` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.attnLogits` | direct (2) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.blockRotMat` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.fourierAngle` | direct (3) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.headAttnScore` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.ltiSSMLogits` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.quadCosCoord` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.quadHidden` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | direct (4) | **sealed** `Theta(p) hidden width / model dim / SSM…` (L=3, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.selectiveSSMLogits` | direct (2) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.selectiveSSMState` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.ssmScan` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithArchitectures.zmodEquivFin` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithDynamics.fourierFeatureMap` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithDynamics.fourierSymProj` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithDynamics.momentumMLPStep` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithDynamics.quadFourierFeatures` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithDynamics.quadL2NormSq` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.IsValidTopKRouter` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.SparseMoE.route` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNAgg` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNLogits` | direct (2) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.circConv` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.circConvFilterLoss` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits` | direct (3) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.dftC` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.gluFourierFeatures` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.gluLogits` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.resFeatureSlice` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.routerScore` | direct (3) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.smtHidden` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.smtLogits` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.sparseMoEFeatureMap` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.sparseMoELogits` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAdd.movedPoints` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.adamWStep` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.fourierMLP` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.gaugeAct` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.gdStep` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.hidden` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.l2NormSq` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.logits` | direct (6) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | direct (1) | `open-gap` (L=2, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.preAct` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddNeural.sqOneHotLoss` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddSampling.iidDatasetLaw` | direct (3) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RelabelledModAddSampling.iidExampleLaw` | direct (3) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Generative.RepMixin.intervene` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1ShatteredPair` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Instances.ModArith.Robustness.quadLogitsVec` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `OpenTheory.Specs.Generative.ModArithMaster.tractableArchFeatures` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `Real.cos` | direct (7) | `upper-only` (U=7) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `Real.sin` | direct (7) | `upper-only` (U=7) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `Spec.Sequence.mapAccum` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero p | `ZMod.commRing` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ∀ (a b c : ZMod p), OpenTheory.Gene… [a3a0d7] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ∀ (a b c : ZMod p), OpenTheory.Gene… [a3a0d7] | `OpenTheory.Generative.ModArithSOTAArchs.smtLogits` | `inherited-ceiling` | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [47ea0e] | `OpenTheory.Generative.RelabelledModAddSampling.iidDatasetLaw` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [ce2806] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | **sealed** `Theta(p log p)` (L=2, U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [b9ace2] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [2a00e0] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [5f688c] | `Nat.descFactorial` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [6780a1] | `OpenTheory.Generative.RelabelledModAddSampling.iidDatasetLaw` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ k_1 ≤ k | `OpenTheory.Generative.ModArithSOTAArchs.scaledResNetStateAt` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 8 * OpenTheory.Generative.FiniteWit… [d07afc] | `OpenTheory.Generative.RelabelledModAdd.movedPoints` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ∀ (s : Fin (4 * p)), ↑s < 2 * p → f… [c31247] | `OpenTheory.Generative.ModArithSOTAArchs.resBlockOut` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ OpenTheory.Generative.RelabelledMod… [b53092] | `OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ OpenTheory.Generative.RelabelledMod… [b53092] | `OpenTheory.Generative.ModArithDynamics.momentumMLPTrajectory` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ OpenTheory.Generative.RelabelledMod… [b53092] | `OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ OpenTheory.Generative.RelabelledMod… [b53092] | `OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ OpenTheory.Generative.RelabelledMod… [b53092] | `OpenTheory.Generative.RelabelledModAddNeural.logits` | direct (1) | `upper-only` (U=7) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ OpenTheory.Generative.RelabelledMod… [b53092] | `OpenTheory.Generative.RelabelledModAddNeural.mlpGrad` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Generative.Re… [488a21] | `OpenTheory.Generative.ModArithDynamics.foldedGDTrajectory` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Generative.Re… [488a21] | `OpenTheory.Generative.ModArithDynamics.foldedMLPGrad` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ z ≠ z_1 | `Inter.inter` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ z ≠ z_1 | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | direct (1) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ z ≠ z_1 | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `open-gap` (L=1, U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ z ≠ z_1 | `OpenTheory.Generative.RelabelledModAdd.movedPoints` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ z ≠ z_1 | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ z ≠ z_1 | `Union.union` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ 6 ≤ p ∧ z ≠ z_1 | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `open-gap` (L=1, U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ z ≠ z_1 ∧ 5 ≤ p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `open-gap` (L=2, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z ≠ z_1 ∧… [0352d5] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z ≠ z_1 ∧… [0352d5] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | direct (2) | `upper-only` (U=10) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z ≠ z_1 ∧… [0352d5] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (2) | `open-gap` (L=1, U=11) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [421ec7] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ↑k * (6 / ↑p) ≤ Real.log ↑(Nat.card… [3c3859] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b : ZMod p), OpenTheory.Generative.Relabe… [f6d686] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b : ZMod p), OpenTheory.Generative.Relabe… [f6d686] | `OpenTheory.Generative.RelabelledModAddNeural.sqOneHotLoss` | `inherited-ceiling` | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 1 ≤ k | `OpenTheory.Generative.CostVector.params` | direct (1) | `upper-only` (U=12) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 1 ≤ k | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.SpectralProjGram` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 1 ≤ k | `OpenTheory.Generative.ModArithSOTAArchs.resL2Norm` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 1 ≤ k | `OpenTheory.Generative.ModArithSOTAArchs.scaledResNetLogits` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 1 ≤ k | `OpenTheory.Generative.ModArithSOTAArchs.scaledResNetStateAt` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 1 ≤ k | `OpenTheory.Generative.ModArithSOTAArchs.smtLogits` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ 1 ∧ ∀ (c :… [9dadb8] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.ExpandedAssumptionsTheor… [4fff8e] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ 2 * p ≤ k_1 ∧ 1 ≤ k | `OpenTheory.Generative.CostVector.params` | direct (1) | `upper-only` (U=13) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ 2 * p ≤ k_1 ∧ 1 ≤ k | `OpenTheory.Generative.ModArithArchitectures.depthLTransformerLogits` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 2 * p ≤ k_1 ∧ 1 ≤ k | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | direct (1) | `upper-only` (U=10) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 1 ≤ k | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | direct (2) | `upper-only` (U=9) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k | `OpenTheory.Generative.GuardedWithoutReplacement` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [851a59] | `OpenTheory.Generative.ModArithArchitectures.depthLTransformerLogits` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [851a59] | `OpenTheory.Generative.ModArithSOTAArchs.scaledResNetLogits` | `none` | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (π : Equiv.Perm (ZMod p)), OpenTheory.Assump… [3daa0c] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (π : Equiv.Perm (ZMod p)), OpenTheory.Assump… [3daa0c] | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `open-gap` (L=1, U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.RelabelledModAddNeural.P… [9f5e5e] | `OpenTheory.Generative.RelabelledModAddNeural.empLoss` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ OpenTheory.Generative.RelabelledMod… [0c3973] | `OpenTheory.Generative.ModArithDynamics.foldedEmpLoss` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_… [995d33] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `open-gap` (L=3, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_… [aced21] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (2) | `open-gap` (L=2, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ OpenTheory.Generative.GuardedSymmet… [0aabb4] | `StatLean.StatisticalLearning.risk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [65d685] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `open-gap` (L=1, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ ∀ (d : StatLean.StatisticalLearning… [d7f1c7] | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [168d61] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [168d61] | `OpenTheory.Generative.RelabelledModAddSampling.absentTokens` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 17 ≤ p ∧ ↑n ≤ ↑p / 12 * Real.log ↑(p - 1) | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 17 ≤ p ∧ ↑n ≤ ↑p / 12 * Real.log ↑(p - 1) | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 17 ≤ p ∧ ↑n ≤ ↑p / 12 * Real.log ↑(p - 1) | `OpenTheory.Generative.RelabelledModAddSampling.absentTokens` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 4 ≤ p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 4 ≤ p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 4 ≤ p | `OpenTheory.Generative.AdvOnlineContext.minimaxRegret` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 4 ≤ p | `OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits` | direct (2) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 / ↑p) ≤ e ∧ 4 ≤ p | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 / ↑p) ≤ e ∧ 4 ≤ p | `OpenTheory.Generative.GuardedContaminated` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 4 ≤ p | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [2ce606] | `OpenTheory.Generative.GuardedSelectionBiased` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [61923b] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `open-gap` (L=1, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (b : ZMod p), v_SparseMoE.route (z, b) = {v_… [6c9870] | `OpenTheory.Generative.ModArithArchitectures.depthLTransformerLogits` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (b : ZMod p), v_SparseMoE.route (z, b) = {v_… [6c9870] | `OpenTheory.Generative.ModArithSOTAArchs.SparseMoE.route` | `inherited-ceiling` | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (k : Fin p), v_TwoLayerFactorState.b (OpenTh… [eb2e23] | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (i : Fin k), f i ∉ OpenTheory.Generative.Rel… [8500c5] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `Finset.Nonempty` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `Finset.filter` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `Matrix.rank` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `Module.finrank` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (2) | `open-gap` (L=3, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | `false-floor` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `open-gap` (L=6, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Assumptions.Sampling.WithoutReplacement` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Bridge.Generative.FoldedModTester.foldedFactorCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Bridge.Generative.FoldedModTester.foldedRowHistogramCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Bridge.Generative.FoldedModTester.foldedStructuralCheck` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Bridge.Generative.FoldedModTester.relabelFoldedOp` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Bridge.rej` | direct (1) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | direct (2) | `upper-only` (U=7) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (2) | `open-gap` (L=3, U=9) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.FoldedModAdd.foldedHypothesisFinset` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw` | direct (3) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.FoldedModAdd.foldedIidExampleLaw` | direct (3) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | direct (9) | `upper-only` (U=8) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.ModArithArchitectures.foldModMatrix` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.ModArithArchitectures.relabelFoldTarget` | direct (3) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.ModArithDynamics.foldedGaugeAct` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.ModArithDynamics.foldedL2NormSq` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.ModArithDynamics.foldedLogits` | direct (3) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.ModArithDynamics.foldedQuadLogits` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Generative.ModArithDynamics.fourierSymProj` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero q ∧ NeZero p | `OpenTheory.Instances.ModArith.ExpandedAssumptions.transferHypothesisFinset` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q ≤ p | `Function.Injective` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q ≤ p | `OpenTheory.Instances.ModArith.ExpandedAssumptions.transferHypothesisClass` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q ≤ p ∧ ↑q * ↑q * Real.l… [8894cc] | `OpenTheory.Instances.ModArith.ExpandedAssumptions.transferHypothesisClass` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q ≤ p ∧ 0 < r ∧ ↑q * Rea… [67d82b] | `OpenTheory.Instances.ModArith.ExpandedAssumptions.transferHypothesisClass` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ q | `OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss` | direct (2) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (a b : ZMod p), OpenTheory.Generative.Couple… [2288fe] | `OpenTheory.Instances.ModArith.Robustness.l2NormVec` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ p ∧ 2 ≤ q | `OpenTheory.Specs.Generative.ModArithExpandedMaster.StabilityTransferRobustnessCert` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q ≤ p ∧ π_1 ≠ π_2 | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ e ≠ ⊤ ∧ 0 ≤ r_1 | `OpenTheory.Assumptions.Holds` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ s ∈ OpenTheory.Bridge.RetaskBound (OpenTheory.… [779d17] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Real.log ((∑ y, ∑ s, (0… [ae1b17] | `OpenTheory.Generative.ModArithArchitectures.foldModMatrix` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ OpenTheory.Generative.GuardedSymmet… [641c63] | `StatLean.StatisticalLearning.risk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ OpenTheory.Generative.GuardedSymmet… [a7fe13] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), A… [dd6925] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `upper-only` (U=11) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ OpenTheory.Bridge.Instances.ModArit… [8303d9] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ r + r_1 ≤ (OpenTheory.Br… [8af140] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 0 < r | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 0 < r | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | direct (1) | `upper-only` (U=9) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0 < r ∧ Na… [ebeaec] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0 < r ∧ Na… [424598] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [8c39d7] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `upper-only` (U=11) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [d5f084] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `upper-only` (U=10) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [7f1921] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [6a677c] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 144 * q < p ∧ Nat.Prime… [7f7896] | `Set.Ioo` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedWithoutReplacemen… [b69f1d] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedWithoutReplacemen… [059b68] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedWithoutReplacemen… [8bbd2b] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=8) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedWithoutReplacemen… [2790ef] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (y : ZMod q) (j : Fin (2 * p)), OpenTheory.G… [09cadf] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ r * (1 + r_1) < 1 ∧ Real… [0406e8] | `OpenTheory.Generative.ModArithDynamics.fourierSymProj` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [2678f5] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (k : Fin p), v_TwoLayerFactorState.a k ≤ r_2… [b92c5e] | `OpenTheory.Generative.ModArithDynamics.fourierFeatureMap` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ (OpenTheory.Probability.… [b99aa5] | `StatLean.StatisticalLearning.risk` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [cc1b07] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod p), ℓ (a… [f6dd62] | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | direct (1) | `upper-only` (U=11) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (f : ZMod p × ZMod p → ZMod q) (π_in : Equiv… [2d5a57] | `OpenTheory.Generative.FoldedModAdd.absentInputTokens` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ v_Prod ∉ OpenTheory.Generative.FoldedModAdd.in… [2122dc] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ π_1 ≠ π_2 | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | direct (1) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ Real.log ((∑ y, ∑ j, (0 - 1 / ↑p ^ 2 / (1 / ↑p… [cdb4ad] | `OpenTheory.Generative.ModArithSOTAArchs.sparseMoETask2Readout` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p *… [93d0c6] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p *… [93d0c6] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), A… [111146] | `OpenTheory.Bridge.Generative.FoldedModTester.foldedSettingDataLaws` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Architecture.Architectu… [79ca4e] | `OpenTheory.Assumptions.Architecture.DepthLE` | direct (1) | — | — | `white-box-checkable` (white-box), `white-box-checkable` (white-box) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q < p | `OpenTheory.Bridge.Generative.FoldedModTester.liftFoldedModAdd` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q < p | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.Assumptio… [1bc08e] | `OpenTheory.Bridge.rej` | direct (1) | `upper-only` (U=7) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.Assumptio… [08a565] | `OpenTheory.Bridge.rej` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 2 ≤ q ∧ q < p | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | direct (1) | `open-gap` (L=1, U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ¬q ∣ p ∧ 2 ≤ q ∧ q < p | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | direct (1) | `open-gap` (L=1, U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 2 ≤ p ∧ 2 ≤ q ∧ q < p | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (2) | `open-gap` (L=2, U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Bridge.Generative.FoldedModTester.foldedStructuralCheck` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Bridge.LocalToGlobal` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | direct (1) | `upper-only` (U=8) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `open-gap` (L=3, U=10) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Generative.FoldedModAdd.foldedHypothesisFinset` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Specs.Generative.ModArithMaster.Task2BridgeGuarantees` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Specs.Generative.ModArithMaster.Task2ImplicitBiasAndEquivariance` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ∃ f_1 ∈ OpenTheory.Assum… [7a8cee] | `OpenTheory.Generative.ExpandedAssumptionsTheory.onlineMistakeCount` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [2e6e77] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | `false-floor` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [1708ce] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `upper-only` (U=11) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.ExpandedAssumptionsTheor… [1741a8] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Generative.GuardedContaminated` | direct (1) | `open-gap` (L=2, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Specs.Generative.ModArithExpandedMaster.ExpandedAssumptionsCert` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Specs.Generative.ModArithExpandedMaster.Task2TightAndNoiseCert` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Specs.Generative.ModArithMaster.Task2Identifiability` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [b53ffc] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `upper-only` (U=11) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e ≤ 1 ∧ 5… [ea4c62] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e ≤ 1 ∧ 5… [ea4c62] | `OpenTheory.Generative.GuardedContaminated` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e ≤ 1 ∧ 5… [7cbb10] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e ≤ 1 ∧ 5… [7cbb10] | `OpenTheory.Generative.GuardedContaminated` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p *… [609267] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [c09f56] | `Nat.descFactorial` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [164158] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (2) | `upper-only` (U=12) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod p), ℓ (a… [9f2ed7] | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | direct (1) | `upper-only` (U=9) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 2 ≤ q | `OpenTheory.Generative.ModArithArchitectures.foldModMatrix` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ↑n ≤ ↑p / 8 * Real.log ↑p ∧ 17 ≤ p | `OpenTheory.Generative.FoldedModAdd.absentInputTokens` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [be9fef] | `OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [ac7708] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [a9c579] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [1d9cec] | `Nat.descFactorial` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 1 ≤ OpenTheory.Generativ… [b87949] | `OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw` | direct (1) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Assumptions.Architecture.Architectu… [a873f1] | `OpenTheory.Assumptions.Architecture.DepthLE` | direct (1) | — | — | `white-box-checkable` (white-box), `white-box-checkable` (white-box) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ OpenTheory.Instances.ModArith.Robus… [38bb2f] | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [693e35] | `OpenTheory.Generative.GuardedSelectionBiased` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [b33328] | `OpenTheory.Generative.FoldedModAdd.absentInputTokens` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [071840] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [071840] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 | `TorchLean.Tensor.getScalar` | direct (1) | — | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 17 ≤ p ∧ ↑k ≤ ↑p / 12 * Real.log ↑(p - 1) | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `open-gap` (L=1, U=5) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ f ∈ OpenTheory.Assumptions.Instance… [6b626e] | `OpenTheory.Bridge.Generative.GroupLawTester.relabelGroupCheck` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (π : Equiv.Perm (ZMod p)), e ≤ (f π) {d \| 2… [4ae4a0] | `OpenTheory.Generative.RelabelledModAddSampling.absentTokens` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ r + (↑p - 1) * r_1 ≠ 0 ∧ r ≠ r_1 | `LinearIndependent` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [29c86f] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [29c86f] | `OpenTheory.Generative.ModArithArchitectures.selectiveSSMLogits` | `inherited-ceiling` | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ ∀ (a b c : ZMod p), OpenTheory.Gene… [f5abaa] | `OpenTheory.Generative.ModArithArchitectures.depthLTransformerLogits` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [c90f80] | `OpenTheory.Generative.ModArithArchitectures.attnLogits` | direct (1) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (i : ZMod p), \|g i\| ≤ 1 / (50 * ↑p) ∧ NeZe… [5c3c0a] | `OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 2 * 3 ^ 14 ≤ p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | `upper-only` (U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 0 < r | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 0 < r | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 0 < r | `OpenTheory.Generative.ModArithSOTAArchs.swiGLULogits` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (k : Fin p), v_TwoLayerFactorState.a k ≤ r_2… [6443d9] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.TwoLayerFactorState.a` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ Real.log (1 / r_1) / (8 * r ^ 2) ≤… [1be4d3] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [d3496b] | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [e61d85] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | **sealed** `Theta((p / c) log p) with c = 0 blind-s…` (L=1, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ 17 ≤ p ∧ 0 < r ∧ r ≤ 1 | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ 17 ≤ p ∧ 0 < r ∧ r ≤ 1 | `OpenTheory.Specs.Generative.ModArithMaster.Task1SamplingBrackets` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ (OpenTheory.Probability.tvDist P Q)… [da4e14] | `StatLean.StatisticalLearning.risk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 0 ≤ r_1 | `OpenTheory.Bridge.Accepts` | direct (4) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ s ∈ OpenTheory.Assumptions.Near e (… [2ed8a0] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ Real.log ((∑ c, ∑ j, (0 - 1 / ↑p ^ 2 / (1 / ↑p… [e66699] | `OpenTheory.Generative.ModArithSOTAArchs.sparseMoETask1Readout` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 < r_2 ∧ r * (… [3c7d4d] | `OpenTheory.Specs.Generative.ModArithMaster.Task1ArchProfile` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ Real.log ((∑ c, ∑ j, (0 - 1 / (1 + r_1) * Open… [11db30] | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | direct (6) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ Real.log ((∑ c, ∑ j, (0 - 1 / (1 + r_1) * Open… [3d1b22] | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ Real.log ((∑ y, ∑ j, (0 - 1 / (1 +… [814c11] | `OpenTheory.Generative.ModArithDynamics.fourierTask2Readout` | direct (6) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ ℓ = OpenTheory.Generative.ModArithD… [726d34] | `OpenTheory.Generative.ModArithDynamics.fourierTask2Readout` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ 0 < r * (1 + r_1) ∧ r * (1 + r_1) <… [249826] | `OpenTheory.Generative.ModArithSOTAArchs.circConvFilterGDTrajectory` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1) ∧ Real… [3caf7c] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ r + r_1 ≤ (OpenTheory.Bridge.rej (P… [7b4b29] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime… [667ca6] | `OpenTheory.Bridge.Accepts` | direct (2) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (u : ℝ), HasDerivAt f (g u) u ∧ NeZero p | `HasDerivAt` | direct (3) | `upper-only` (U=6) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ↑v_Fin ≠ 0 | `Real.cos` | direct (1) | `upper-only` (U=8) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero k ∧ NeZero p | `OpenTheory.Generative.ModArithDynamics.foldedHidden` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero k ∧ NeZero p | `OpenTheory.Generative.ModArithDynamics.foldedPreAct` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero k ∧ NeZero p ∧ k < p | `OpenTheory.Bridge.Generative.FoldedModTester.liftFoldedModAdd` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [54ecb2] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [54ecb2] | `OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNLogits` | `inherited-ceiling` | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 6 ≤ p | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ z ≠ π 0 | `OpenTheory.Generative.RelabelledModAdd.touchSet` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ r_1 ≠ 0 | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | direct (1) | `upper-only` (U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ Nat.Prime p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ Nat.Prime p | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ Nat.Prime p | `OpenTheory.Specs.Generative.ModArithMaster.Task1BridgeGuarantees` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p | `OpenTheory.Specs.Generative.ModArithMaster.Task1Identifiability` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ ↑… [9bcf30] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `open-gap` (L=1, U=10) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ 0… [26d566] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ 0… [26d566] | `OpenTheory.Specs.Generative.ModArithMaster.Task2SamplingBrackets` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), (∀… [607a45] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `false-floor` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), (∀… [8df7a8] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), (∀… [8df7a8] | `OpenTheory.Generative.CostVector.params` | direct (1) | `upper-only` (U=12) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ r… [730213] | `OpenTheory.Specs.Generative.ModArithExpandedMaster.ExpandedModArithPredictiveCert` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ r… [730213] | `OpenTheory.Specs.Generative.ModArithMaster.Rung1DiscreteGroupCert` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ r… [730213] | `OpenTheory.Specs.Generative.ModArithMaster.Task2PredictiveCert` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [4b857b] | `Nat.factorial` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p /… [ef034b] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `open-gap` (L=1, U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p /… [ef034b] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [30b8cc] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | `open-gap` (L=1, U=4) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ r_4 ^ 2 < 1… [ef9d7d] | `OpenTheory.Specs.Generative.ModArithMaster.Task1PredictiveCert` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (π_in : Equiv.Perm (ZMod p)), OpenTheory.Ass… [cb9c42] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (π_in : Equiv.Perm (ZMod p)), OpenTheory.Ass… [cb9c42] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `open-gap` (L=1, U=10) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Instances.ModArith.Robustness.l2Nor… [6eb016] | `OpenTheory.Instances.ModArith.Robustness.quadLogitsVec` | `false-floor` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Instances.ModArith.Robustness.l2Nor… [fdffe8] | `OpenTheory.Instances.ModArith.Robustness.quadLogitsVec` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [16862f] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [16862f] | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | `inherited-ceiling` | `open-gap` (L=2, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [1a1ac4] | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | direct (1) | `open-gap` (L=1, U=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ∀ (i : Fin k), v_LTISSM.A_diag i =… [57eeca] | `OpenTheory.Generative.ModArithArchitectures.ltiSSMState` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_1 (a, b) j… [9b0977] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `open-gap` (L=1, U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ∀ (a b c : ZMod p), OpenTheory.Gene… [0efe57] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ∀ (a b c : ZMod p), OpenTheory.Gene… [0efe57] | `OpenTheory.Generative.ModArithSOTAArchs.gluLogits` | `inherited-ceiling` | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Bridge.Instances.ModArith.TransferA… [33921a] | `ZMod.commRing` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 | `OpenTheory.Generative.CostVector.params` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 | `OpenTheory.Generative.ModArithArchitectures.deepReLULogits` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ∃ f_1 ∈ OpenTheory.Assumptions.Inst… [fa8fb8] | `OpenTheory.Generative.ExpandedAssumptionsTheory.onlineMistakeCount` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ ∃ f_1 ∈ OpenTheory.Assumptions.Inst… [fa8fb8] | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1_online_adversarial_mistake_bound` | `none` | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ OpenTheory.Bridge.Instances.ModArit… [d54db1] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p | `OpenTheory.Bridge.LocalToGlobal` | `open-frontier` | `open` | 1 open (OpenTheory.Bridge.LocalToGlobal (Probabil…) | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero k | `Continuous` | direct (1) | — | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero k | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.TwoLayerFactorState.a` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero k | `OpenTheory.Generative.ModArithDynamics.negFin` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero k | `OpenTheory.Generative.RelabelledModAddNeural.PermEquivariantLossGrad` | direct (1) | `upper-only` (U=2) | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero k | `OpenTheory.Generative.RelabelledModAddNeural.PermInvariantLoss` | direct (2) | `upper-only` (U=2) | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero k | `OpenTheory.Generative.RelabelledModAddNeural.adamWStep` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero k | `Real.sin` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero k ∧ 2 ≤ k | `OpenTheory.Specs.Generative.ModArithExpandedMaster.SOTAArchHierarchy` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
+| `ctx_relabelled_modadd` | ↳ 5 ≤ k ∧ Nat.Prime k ∧ Nat.Prime k_1 ∧ k_1 < k | `Nat.Prime` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ MeasurableSet {x \| ∀ (i : Fin n), f (x i) = g… [9c1709] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 0 ≤ r_1 | `OpenTheory.Bridge.Accepts` | direct (2) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ∀ᶠ (p : ℕ) in Filter.atTop, ↑(f p) ≤ ↑p / 24 *… [51320e] | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRMinimaxErr` | direct (1) | `open-gap` (L=1, U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 1 ≤ k | `OpenTheory.Specs.Generative.ModArithMaster.task1PredictedParams` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k | `Nat.descFactorial` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 2 ≤ k | `OpenTheory.Generative.CostVector.params` | direct (3) | `upper-only` (U=7) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ 2 ≤ k ∧ 0 < r ∧ r ≤ 1 | `OpenTheory.Instances.ModArith.ExpandedAssumptions.transfer_beats_scratch_unbounded_ratio` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1) - 2 ≤ k_2 | `OpenTheory.Generative.FoldedModAdd.iid_inputTouchSet_neg_corr` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1) - 2 ≤ k_… [bae114] | `Nat.descFactorial` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ Nat.Prime p ∧ 2 ≤ k ∧ 5 ≤ p ∧ 4 * p ≤ k_1 | `Nat.Prime` | `open-frontier` | `open` | 1 open (∃ α_c η wd β₁ β₂ ε_a ν T_mem T_grok, 0 < …) | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 2 * k_1 ≤ k * k ∧ 8 ≤ k | `Nat.descFactorial` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 12 ≤ k ∧ 2 * k_1 ≤ k * k | `Nat.descFactorial` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ NeZero q ∧ Differentiable ℝ f | `ExistsUnique` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ k_2 ≤ k * k ∧ 2 * (3 * k - 3) - 6 ≤ k_2 ∧ 6 ≤ k | `OpenTheory.Generative.RelabelledModAddSampling.iid_touchSet_neg_corr` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ k_2 ≤ k * k ∧ k_1 ≤ k * k ∧ 2 * (3 * k - 3) -… [cfda4f] | `Nat.descFactorial` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 0 < r | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 0 < r | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | `inherited-false` | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ 0 < r | `OpenTheory.Generative.ModArithSOTAArchs.smoothSiLU` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ v_Fin ≠ v_Fin_1 ∧ r_1 ≤ f v_Fin - f v_Fin_1 ∧ 0 < r | `OpenTheory.Generative.ModArithSOTAArchs.softmaxAttnWeight` | direct (1) | `upper-only` (U=2) | — | `bridge-open` (samples) |
 | `ctx_setting_bridge_near` | ⊤ (empty assumptions) | `AnalyticOnNhd` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_bridge_near` | ⊤ (empty assumptions) | `Continuous` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_bridge_near` | ⊤ (empty assumptions) | `Finite` | `false-floor` | — | — | `bridge-open` (samples) |
@@ -762,6 +1332,7 @@
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | direct (10) | `upper-only` (U=10) | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.matFrobNormSq` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.oneHot_indicator_normSq` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | `inherited-false` | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisClass` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisFinset` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | direct (6) | `upper-only` (U=6) | — | `bridge-open` (samples) |
@@ -1034,17 +1605,20 @@
 | `ctx_setting_iid` | ↳ k ≤ Fintype.card α | `Set.Nonempty` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ k ≤ Fintype.card α ∧ ProbabilityTheory.IsMarkovKernel κ | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ∀ (x : α) (y : β), ℓ_2 x y = OpenTheory.Genera… [119a39] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.popSqRisk` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ∀ (x : α) (y : β), ℓ_2 x y = OpenTheory.Genera… [119a39] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | `inherited-false` | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [321f46] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [321f46] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGrad` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [150943] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | direct (2) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [84637c] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | `false-floor` | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [d55422] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [c8651b] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [1c9414] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralLoss` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [d55422] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [8e059b] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | `false-floor` | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [c35da5] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [610dd1] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | direct (1) | `upper-only` (U=11) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [3f7058] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ↳ Real.log ((∑ y, ∑ j, (ℓ_4 y j - r / (r + r_2)… [b0b03b] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (y : β), ℓ_… [45071a] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralMomentumTrajectory` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [c35da5] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ∀ (a : ZMod 2), 0 ≤ f a ∧ ∀ (a : ZMod 2), f a ≤ 1 | `ProbabilityTheory.IsMarkovKernel` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ MeasureTheory.IsProbabilityMeasure μ | `MeasureTheory.IsFiniteMeasure` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ∀ (z : β), ℓ x z = 0 ∨ ℓ x z = 1 ∧ MeasureTheo… [ead13c] | `OpenTheory.Sound` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -1388,6 +1962,7 @@
 | `ctx_singular_slt` | ↳ v_Matrix * v_Matrix.transpose = 1 | `Orthonormal` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ v_Int_3 < v_Int ∧ v_Int_3 < v_Int_1 ∧ v_Int_3 < v_Int_2 | `OpenTheory.RRR.rlct8` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ ∀ (z : ℝ), \|f z\| ≤ r + r_1 * z ^ 2 ∧ Measure… [ed731d] | `MeasureTheory.Integrable` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
+| `ctx_sota_architectures` | Nat.Prime p ∧ 2 * p ≤ k_1 ∧ 2 * p ≤ k ∧ 5 ≤ p ∧ NeZero p | `Nat.Prime` | `open-frontier` | `open` | 1 open (∃ α_c β η wd ropeAngles ν T_conv, 0 < α_c…) | `bridge-open` (samples) |
 | `ctx_training_dynamics` | ⊤ (empty assumptions) | `Continuous` | `false-floor` | — | — | `bridge-open` (samples) |
 | `ctx_training_dynamics` | ⊤ (empty assumptions) | `ContinuousLinearMap.comp` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_training_dynamics` | ⊤ (empty assumptions) | `HSMul.hSMul` | `false-floor` | — | — | `bridge-open` (samples) |
@@ -1911,16 +2486,18 @@
 | `ctx_expanded_assumptions` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure (κ x) | `ab661ea7` | 0 | — | 0 |
 | `ctx_expanded_assumptions` | `OpenTheory.Assumptions.Task.Deterministic` | S {d \| ∃ h ∈ v_Finset, (∀ (i : Fin n), h (d i).1 = (d i)… | `3103724b` | 0 | — | 0 |
 | `ctx_expanded_assumptions` | `OpenTheory.Generative.AdaptContext.adaptEnnRisk` | ctx.adaptEnnRisk ctx.zeroDelta = OpenTheory.Generative.en… | `1fad750f` | 0 | — | 0 |
-| `ctx_expanded_assumptions` | `OpenTheory.Generative.AdaptContext.adaptedModel` | ctx.adaptedModel ctx.zeroDelta = ctx.pretrainSetting.mode… | `56b7fa9a` | 12 | — | 0 |
+| `ctx_expanded_assumptions` | `OpenTheory.Generative.AdaptContext.adaptedModel` | ctx.adaptedModel ctx.zeroDelta = ctx.pretrainSetting.mode… | `56b7fa9a` | 14 | — | 0 |
 | `ctx_expanded_assumptions` | `OpenTheory.Generative.AdvOnlineContext.minimaxRegret` | ENNReal.ofReal ↑k ≤ (OpenTheory.Generative.ExpandedAssump… | `47591e95` | 0 | — | 0 |
 | `ctx_expanded_assumptions` | `OpenTheory.Generative.AdvOnlineContext.minimaxRegret` | ctx.minimaxRegret E_1 k ≤ ctx.minimaxRegret E k | `12572acf` | 0 | — | 0 |
-| `ctx_expanded_assumptions` | `OpenTheory.Generative.AdvOnlineContext.seqRegret` | (OpenTheory.Generative.ExpandedAssumptionsTheory.realizab… | `56b7fa9a` | 12 | — | 0 |
+| `ctx_expanded_assumptions` | `OpenTheory.Generative.AdvOnlineContext.seqRegret` | (OpenTheory.Generative.ExpandedAssumptionsTheory.realizab… | `56b7fa9a` | 14 | — | 0 |
+| `ctx_expanded_assumptions` | `OpenTheory.Generative.AdvOnlineContext.worstCaseRegret` | (OpenTheory.Generative.ExpandedAssumptionsTheory.realizab… | `e9160532` | 1 | — | 0 |
 | `ctx_expanded_assumptions` | `OpenTheory.Generative.AdvOnlineContext.worstCaseRegret` | (OpenTheory.Generative.ExpandedAssumptionsTheory.realizab… | `5a00cdbf` | 0 | — | 0 |
+| `ctx_expanded_assumptions` | `OpenTheory.Generative.AdvOnlineContext.worstCaseRegret` | (OpenTheory.Generative.ExpandedAssumptionsTheory.realizab… | `afbbfc4b` | 0 | — | 0 |
 | `ctx_expanded_assumptions` | `OpenTheory.Generative.ExpandedAssumptionsTheory.BlockSubsampledLaw` | OpenTheory.Generative.ExpandedAssumptionsTheory.BlockSubs… | `aa686132`, `e80d623f` | 0 | — | 0 |
 | `ctx_expanded_assumptions` | `OpenTheory.Generative.ExpandedAssumptionsTheory.BlockSubsampledLaw` | OpenTheory.Generative.ExpandedAssumptionsTheory.BlockSubs… | `737558b1` | 0 | — | 0 |
 | `ctx_expanded_assumptions` | `OpenTheory.Generative.ExpandedAssumptionsTheory.BlockSubsampledLaw` | OpenTheory.Generative.ExpandedAssumptionsTheory.BlockSubs… | `e5c82689` | 3 | — | 0 |
 | `ctx_expanded_assumptions` | `OpenTheory.Generative.ScaleContext.limitFilter` | Filter.Tendsto (OpenTheory.Generative.SequenceArchSeparat… | `e7034fff` | 0 | — | 0 |
-| `ctx_expanded_assumptions` | `OpenTheory.Generative.ennClassRisk` | Filter.Tendsto (OpenTheory.Generative.ScaleContext.const … | `56b7fa9a` | 12 | — | 0 |
+| `ctx_expanded_assumptions` | `OpenTheory.Generative.ennClassRisk` | Filter.Tendsto (OpenTheory.Generative.ScaleContext.const … | `56b7fa9a` | 14 | — | 0 |
 | `ctx_expanded_assumptions` | `ProbabilityTheory.IsMarkovKernel` | ProbabilityTheory.IsMarkovKernel κ | `ab661ea7` | 0 | — | 0 |
 | `ctx_feature_learning` | `Finsupp.prod` | (v_Finsupp.prod fun j e => OpenTheory.Generative.SparsePa… | `cd732a18` | 64 | — | 0 |
 | `ctx_feature_learning` | `Function.Injective` | Function.Injective fun r => OpenTheory.Generative.SparseP… | `cd732a18` | 64 | — | 0 |
@@ -2092,6 +2669,8 @@
 | `ctx_feature_learning` | `deriv` | deriv OpenTheory.Generative.SparseParityFeatureLearning.s… | `cd732a18` | 64 | — | 0 |
 | `ctx_feature_learning` | `deriv` | deriv OpenTheory.Generative.SparseParityFeatureLearning.s… | `cd732a18` | 64 | — | 0 |
 | `ctx_feature_learning` | `deriv` | deriv OpenTheory.Generative.ContinuousFeatureLearning.arc… | `cd732a18` | 64 | — | 0 |
+| `ctx_folded_modadd` | `Nat.Prime` | ∃ α_c η wd β₁ β₂ ε_a ν T_mem T_grok, 0 < α_c ∧ α_c < 3 / … | — | 0 | — | 1 |
+| `ctx_folded_modadd` | `OpenTheory.Specs.Generative.ModArithExpandedMaster.OpenFrontier_Task2_TightWorExactRecoveryUpper` | ∃ C, 0 < C ∧ ∀ (p q : ℕ) [inst : NeZero p] [inst_1 : NeZe… | — | 0 | — | 1 |
 | `ctx_full` | `pred:ContinuousXY` | ContinuousXY(f) | `a18fbda5` | 1 | — | 1 |
 | `ctx_full` | `pred:ContinuousXZ` | ContinuousXZ(compXYZ(g, f)) | `8c7c8da0`, `51d70fa3` | 1 | — | 0 |
 | `ctx_full` | `pred:CostLeXY` | CostLeXY(f, B₁) | — | 0 | — | 1 |
@@ -2244,28 +2823,116 @@
 | `ctx_info_theory` | `StatLean.StatisticalLearning.risk` | StatLean.StatisticalLearning.risk μ ℓ x = μ.real {z \| ℓ … | `ff2b3189` | 3 | — | 0 |
 | `ctx_info_theory` | `StatLean.StatisticalLearning.risk` | \|∫ (S' : StatLean.StatisticalLearning.Sample α n), StatL… | `da3674d9` | 0 | — | 0 |
 | `ctx_info_theory` | `bernsteinPolynomial` | Polynomial.derivative (∑ ν ∈ Finset.range (k_1 + 1), bern… | `ddf1aff1` | 61 | — | 0 |
-| `ctx_instance_modularaddition` | `OpenTheory.Assumptions.Population.Probability` | OpenTheory.Assumptions.Population.Probability P | `bda573a2` | 0 | — | 0 |
-| `ctx_instance_modularaddition` | `OpenTheory.Assumptions.Task.Deterministic` | OpenTheory.Assumptions.Task.Deterministic (OpenTheory.Ass… | `ecb04865` | 1 | — | 0 |
-| `ctx_instance_modularaddition` | `OpenTheory.Assumptions.Task.Equivariant` | OpenTheory.Assumptions.Task.Equivariant (fun g x => (x.1 … | `b549df82` | 2 | — | 0 |
-| `ctx_instance_modularaddition` | `OpenTheory.Assumptions.Task.GroupLaw` | OpenTheory.Assumptions.Task.GroupLaw (OpenTheory.Assumpti… | `b549df82` | 2 | — | 0 |
-| `ctx_instance_modularaddition` | `OpenTheory.Assumptions.Task.Invariant` | OpenTheory.Assumptions.Task.Invariant (fun g x => (x.1 + … | `b549df82` | 2 | — | 0 |
-| `ctx_instance_modularaddition` | `OpenTheory.Assumptions.Task.IsAddHom` | OpenTheory.Assumptions.Task.IsAddHom (OpenTheory.Assumpti… | `b549df82` | 2 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Dvd.dvd` | ¬k_1 ∣ k | `7daccc44` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Equiv.symm` | Equiv.symm (OpenTheory.Assumptions.Instances.FoldedModula… | `d7bdb2b6` | 21 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Equiv.symm` | (Equiv.symm π) z + (Equiv.symm π) z_1 = (Equiv.symm π) z_… | `7aa52fc9` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Equiv.symm` | Equiv.symm (OpenTheory.Assumptions.Instances.FoldedModula… | `d7bdb2b6` | 21 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Finset.filter` | ∃ y_heavy y_light, {s \| OpenTheory.Assumptions.Instances… | `7081b4d0` | 1 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Finset.filter` | {s \| OpenTheory.Assumptions.Instances.FoldedModularAddit… | `7081b4d0` | 1 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Finset.filter` | {s \| OpenTheory.Assumptions.Instances.FoldedModularAddit… | `75b706d8` | 3 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Finset.filter` | {x_2 \| OpenTheory.Assumptions.Instances.FoldedModularAdd… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Finset.filter` | {x_2 \| OpenTheory.Assumptions.Instances.FoldedModularAdd… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Finset.filter` | {pair \| OpenTheory.Assumptions.Instances.FoldedModularAd… | `75b706d8` | 3 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Finset.filter` | {s \| OpenTheory.Assumptions.Instances.FoldedModularAddit… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Finset.filter` | {b \| OpenTheory.Assumptions.Instances.FoldedModularAddit… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Finset.filter` | {b \| OpenTheory.Assumptions.Instances.FoldedModularAddit… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Function.Injective` | Function.Injective fun a b => OpenTheory.Assumptions.Inst… | `7081b4d0` | 1 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Function.Injective` | Function.Injective (OpenTheory.Assumptions.Instances.Fold… | `76d10342` | 1 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Function.Surjective` | Function.Surjective (OpenTheory.Assumptions.Instances.Fol… | `56619ec2` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod` | ¬∃ s, ∀ (a : ZMod p), OpenTheory.Assumptions.Instances.Fo… | `1dd78f10` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod` | (∀ (s : ZMod p), OpenTheory.Assumptions.Instances.FoldedM… | `7081b4d0` | 1 | `ca8218f9` | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldMod` | OpenTheory.Assumptions.Instances.FoldedModularAddition.fo… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | Nat.card ↑(OpenTheory.Assumptions.Instances.FoldedModular… | `75b706d8` | 3 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | Nat.card ↑(OpenTheory.Assumptions.Instances.FoldedModular… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | ¬∃ s, ∀ (a b : ZMod p), OpenTheory.Assumptions.Instances.… | `1dd78f10` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | OpenTheory.Assumptions.Instances.FoldedModularAddition.fo… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | OpenTheory.Assumptions.Instances.FoldedModularAddition.fo… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | ∃ a b c d, OpenTheory.Assumptions.Instances.FoldedModular… | `75b706d8` | 3 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | ∃ a b₁ b₂, b₁ ≠ b₂ ∧ OpenTheory.Assumptions.Instances.Fol… | `38015b53` | 5 | `ca8218f9` | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | z_1 = z_2 | `e7b19d10` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAddSetting` | OpenTheory.Assumptions.Instances.FoldedModularAddition.fo… | `a018210e` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedPermEquiv` | OpenTheory.Assumptions.Instances.FoldedModularAddition.fo… | `355a0e3d` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedTargetStabilizer` | Fintype.card ↥(OpenTheory.Assumptions.Instances.FoldedMod… | `f6766190` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedTargetStabilizer` | Fintype.card ↥(OpenTheory.Assumptions.Instances.FoldedMod… | `75b706d8` | 3 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `6eb85dd8` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `75b706d8` | 3 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `75b706d8` | 3 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `75b706d8` | 3 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | ∃ π_in₁ π_in₂ π_out₁ π_out₂, (π_in₁, π_out₁) ≠ (π_in₂, π_… | `75b706d8` | 3 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `75b706d8` | 3 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | π_1 = 1 | `50d699e7` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTask` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.seamFlipIn` | (OpenTheory.Assumptions.Instances.FoldedModularAddition.s… | `d7bdb2b6` | 21 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.seamFlipIn` | OpenTheory.Assumptions.Instances.FoldedModularAddition.se… | `d7bdb2b6` | 21 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.seamFlipIn` | OpenTheory.Assumptions.Instances.FoldedModularAddition.se… | `03171db5` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.seamFlipOut` | (OpenTheory.Assumptions.Instances.FoldedModularAddition.s… | `d7bdb2b6` | 21 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.seamFlipOut` | OpenTheory.Assumptions.Instances.FoldedModularAddition.se… | `d7bdb2b6` | 21 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.IdentifiableUpTo` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Objective.Bounded01` | OpenTheory.Assumptions.Objective.Bounded01 (OpenTheory.As… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Objective.ZeroOne` | OpenTheory.Assumptions.Objective.ZeroOne (OpenTheory.Assu… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Population.Probability` | OpenTheory.Assumptions.Population.Probability P | `d5ed9086` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Task.Deterministic` | OpenTheory.Assumptions.Task.Deterministic (OpenTheory.Ass… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Task.Deterministic` | OpenTheory.Assumptions.Task.Deterministic (OpenTheory.Ass… | `9e1fae0c` | 18 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Task.Equivariant` | OpenTheory.Assumptions.Task.Equivariant (fun g x => (x.1 … | `d7bdb2b6` | 21 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Task.FactorsThrough` | OpenTheory.Assumptions.Task.FactorsThrough (OpenTheory.As… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Task.FactorsThrough` | OpenTheory.Assumptions.Task.FactorsThrough (OpenTheory.As… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Task.GroupLaw` | OpenTheory.Assumptions.Task.GroupLaw (OpenTheory.Assumpti… | `d7bdb2b6` | 21 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Task.Invariant` | OpenTheory.Assumptions.Task.Invariant (fun g x => (x.1 + … | `d7bdb2b6` | 21 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Task.IsAddHom` | ¬OpenTheory.Assumptions.Task.IsAddHom (OpenTheory.Assumpt… | `75b706d8` | 3 | `35502894`, `b2fd49cb` | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Assumptions.Task.IsAddHom` | OpenTheory.Assumptions.Task.IsAddHom (OpenTheory.Assumpti… | `d7bdb2b6` | 21 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Generative.GuardedWithoutReplacement` | OpenTheory.Generative.GuardedWithoutReplacement (OpenTheo… | `a018210e` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Generative.WellPosedSetting` | OpenTheory.Generative.WellPosedSetting (OpenTheory.Assump… | `a018210e` | 0 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Generative.ennClassRisk` | OpenTheory.Generative.ennClassRisk (OpenTheory.Assumption… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `OpenTheory.Generative.ennRisk` | OpenTheory.Generative.ennRisk (OpenTheory.Assumptions.Ins… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Set.Finite` | (OpenTheory.Assumptions.Instances.FoldedModularAddition.f… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `Set.Nonempty` | (OpenTheory.Assumptions.Instances.FoldedModularAddition.f… | `ca8218f9` | 15 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `ZMod.commRing` | z + z_1 = z_2 + z_3 ↔ ∀ (c : ZMod p), OpenTheory.Assumpti… | `7081b4d0` | 1 | — | 0 |
+| `ctx_instance_foldedmodularaddition` | `ZMod.val` | (π_1 z).val < p % q ↔ z.val < p % q | `22bee126` | 0 | — | 0 |
 | `ctx_instance_parity` | `OpenTheory.Assumptions.Task.Deterministic` | OpenTheory.Assumptions.Task.Deterministic (OpenTheory.Ass… | `dce88a07` | 0 | — | 0 |
 | `ctx_instance_parity` | `OpenTheory.Assumptions.Task.FactorsThrough` | OpenTheory.Assumptions.Task.FactorsThrough (OpenTheory.As… | `dce88a07` | 0 | — | 0 |
 | `ctx_instance_parity` | `OpenTheory.Assumptions.Task.IsAddHom` | OpenTheory.Assumptions.Task.IsAddHom (OpenTheory.Assumpti… | `dce88a07` | 0 | — | 0 |
 | `ctx_instance_parity` | `OpenTheory.Assumptions.Task.Junta` | OpenTheory.Assumptions.Task.Junta v_Finset (OpenTheory.As… | `dce88a07` | 0 | — | 0 |
-| `ctx_l3_contexts` | `Continuous` | Continuous ((OpenTheory.Grammar.Properties.deepReluMlp k … | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `Continuous` | Continuous ((OpenTheory.Grammar.Zoo.residualMlp k k_1).ap… | `998a6efd` | 54 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `Equiv.symm` | (Equiv.symm (OpenTheory.Assumptions.Instances.RelabelledM… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `Finset.filter` | {σ \| OpenTheory.Assumptions.Instances.RelabelledModularA… | `b869b42b` | 5 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `Function.Bijective` | Function.Bijective fun b => OpenTheory.Assumptions.Instan… | `b869b42b` | 5 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `Function.Bijective` | Function.Bijective fun a => OpenTheory.Assumptions.Instan… | `b869b42b` | 5 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `Function.Injective` | Function.Injective OpenTheory.Assumptions.Instances.Relab… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.IdentifiableUpTo` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `e7fe963a` | 0 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | Fintype.card { f // f ∈ OpenTheory.Assumptions.Instances.… | `b869b42b` | 5 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | Nat.card ↑(OpenTheory.Assumptions.Instances.RelabelledMod… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | Fintype.card { f // f ∈ OpenTheory.Assumptions.Instances.… | `b869b42b` | 5 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | Nat.card ↑(OpenTheory.Assumptions.Instances.RelabelledMod… | `b869b42b` | 5 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `98f95056` | 0 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | ∃ π₁ π₂, π₁ ≠ π₂ ∧ OpenTheory.Assumptions.Instances.Relab… | `e22bbad4` | 0 | `b869b42b` | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `b869b42b` | 5 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `f2f91e3e`, `9eedf974`, `316c3da5` | 0 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `b869b42b` | 5 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTargetStabilizer` | Fintype.card ↥(OpenTheory.Assumptions.Instances.Relabelle… | `b869b42b` | 5 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTask` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `b869b42b` | 5 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.unitMulPerm` | (OpenTheory.Assumptions.Instances.RelabelledModularAdditi… | `b1fb81e2` | 11 | — | 0 |
+| `ctx_instance_relabelledmodularaddition` | `OpenTheory.Assumptions.Task.Deterministic` | OpenTheory.Assumptions.Task.Deterministic (OpenTheory.Ass… | `b869b42b` | 5 | — | 0 |
+| `ctx_l3_contexts` | `Continuous` | Continuous ((OpenTheory.Grammar.Properties.deepReluMlp k … | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `Continuous` | Continuous ((OpenTheory.Grammar.Zoo.residualMlp k k_1).ap… | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `Continuous` | Continuous (f x) ∧ ∃ s, ∀ (x_1 : TorchLean.Tensor ℝ [k]),… | `e95af2a7` | 0 | — | 0 |
 | `ctx_l3_contexts` | `Continuous` | Continuous (f x) ∧ ∃ s, ∀ (x_1 : TorchLean.Tensor ℝ [k_1]… | `e2120546` | 0 | — | 0 |
-| `ctx_l3_contexts` | `Continuous` | Continuous ((OpenTheory.Grammar.Zoo.mlp k k_1 k_2).apply … | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `Continuous` | Continuous ((OpenTheory.Grammar.Zoo.mlp k k_1 k_2).apply … | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `Continuous` | Continuous (f x) ∧ ∃ s, ∀ (x_1 : TorchLean.Tensor ℝ [k]),… | `faf85a73` | 0 | — | 0 |
-| `ctx_l3_contexts` | `Continuous` | Continuous ((OpenTheory.Grammar.Properties.deepReluMlpHea… | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `Continuous` | Continuous ((OpenTheory.Grammar.Properties.deepReluMlpHea… | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `HSMul.hSMul` | f x (r • v_Tensor) = r • f x v_Tensor | `9e002029`, `75fd658c`, `1b79d9a3` | 0 | — | 0 |
 | `ctx_l3_contexts` | `Measurable` | ∃ f_pop g_task κ₁ κ₂, Measurable f_pop ∧ MeasureTheory.Me… | `0bdc4087` | 0 | — | 0 |
 | `ctx_l3_contexts` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure ((∫⁻ (z : α × β), f z … | `c9b98d5c` | 0 | — | 0 |
 | `ctx_l3_contexts` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure ctx.swap.coupledDatase… | `2787662a` | 0 | — | 0 |
-| `ctx_l3_contexts` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure S | `ceb2a198`, `c9b98d5c`, `1f1147a8` | 0 | `998a6efd` | 0 |
+| `ctx_l3_contexts` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure S | `ceb2a198`, `c9b98d5c`, `1f1147a8` | 0 | `44d4cd34` | 0 |
 | `ctx_l3_contexts` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure ((1 - e) • P + e • Q) | `ceb2a198` | 0 | — | 0 |
 | `ctx_l3_contexts` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure (ctx.prefixSampling k) | `31c0c637` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.ActivationsAre` | OpenTheory.Assumptions.Architecture.ActivationsAre Activa… | `79cbc8f0` | 0 | — | 0 |
@@ -2277,8 +2944,8 @@
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.ActivationsInPack` | OpenTheory.Assumptions.Architecture.ActivationsInPack [v_… | `a2c8900e` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.ActivationsInPack` | OpenTheory.Assumptions.Architecture.ActivationsInPack [Ac… | `8dfdb750` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.ActivationsInPack` | OpenTheory.Assumptions.Architecture.ActivationsInPack [Ac… | `ba210b0f` | 0 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.ArchitectureExactly` | OpenTheory.Assumptions.Architecture.ArchitectureExactly v… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.ArchitectureExactlyPack` | OpenTheory.Assumptions.Architecture.ArchitectureExactlyPa… | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.ArchitectureExactly` | OpenTheory.Assumptions.Architecture.ArchitectureExactly v… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.ArchitectureExactlyPack` | OpenTheory.Assumptions.Architecture.ArchitectureExactlyPa… | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.ArchitectureIs` | OpenTheory.Assumptions.Architecture.ArchitectureIs v_Arch… | `f4d73839` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.ArchitectureIsPack` | OpenTheory.Assumptions.Architecture.ArchitectureIsPack v_… | `6c962d84` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.CausalAttention` | OpenTheory.Assumptions.Architecture.CausalAttention (Open… | `8fb58b9f` | 0 | — | 0 |
@@ -2291,65 +2958,644 @@
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.HeadsLE` | OpenTheory.Assumptions.Architecture.HeadsLE k v_Arch f | `eacaf15d` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.HeadsLEPack` | OpenTheory.Assumptions.Architecture.HeadsLEPack k v_Arch f | `199fd40c` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.Recurrent` | OpenTheory.Assumptions.Architecture.Recurrent (OpenTheory… | `e89a58af` | 0 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.TorchMLP` | OpenTheory.Assumptions.Architecture.TorchMLP f ↔ OpenTheo… | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.TorchMLP` | OpenTheory.Assumptions.Architecture.TorchMLP f ↔ OpenTheo… | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.UsesActivation` | OpenTheory.Assumptions.Architecture.UsesActivation v_Kind… | `a00dc0ca` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.UsesActivationPack` | OpenTheory.Assumptions.Architecture.UsesActivationPack v_… | `a2c8900e` | 0 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.UsesAttention` | ¬OpenTheory.Assumptions.Architecture.UsesAttention (OpenT… | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.UsesAttention` | ¬OpenTheory.Assumptions.Architecture.UsesAttention (OpenT… | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.UsesAttention` | OpenTheory.Assumptions.Architecture.UsesAttention (OpenTh… | `f764b17f` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.UsesAttention` | OpenTheory.Assumptions.Architecture.UsesAttention v_Arch f | `eacaf15d`, `261281ba` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.UsesAttentionPack` | OpenTheory.Assumptions.Architecture.UsesAttentionPack v_A… | `928819ed`, `199fd40c` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Assumptions.Architecture.WidthLE` | OpenTheory.Assumptions.Architecture.WidthLE (max k (max k… | `79cbc8f0` | 0 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Assumptions.Setting.law` | ctx.left.law = ctx.right.law | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Assumptions.Setting.law` | ctx.left.law = ctx.right.law | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Exact.InBox` | (∃ x, OpenTheory.Exact.InBox v_Box x) ∧ ∀ (x : TorchLean.… | `6f63a507` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Exact.InBox` | OpenTheory.Exact.InBox (OpenTheory.OnRegion.ball v_List v… | `b5f3b694` | 1 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Exact.Net.eval` | (OpenTheory.Exact.reluMLP k [k_1] k_2).eval ((v_LinearPar… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Generative.CoupledContext.swap` | ctx.swap.swap = ctx | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Generative.PairedContext.left` | (OpenTheory.Generative.PairedContext.ofSettingWithAlgorit… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Generative.PairedContext.right` | (OpenTheory.Generative.PairedContext.ofSettingWithAlgorit… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Generative.SaddleContext.maximinVal` | ctx.maximinVal ≤ ctx.minimaxVal | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Exact.Net.eval` | (OpenTheory.Exact.reluMLP k [k_1] k_2).eval ((v_LinearPar… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Generative.CoupledContext.swap` | ctx.swap.swap = ctx | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Generative.PairedContext.left` | (OpenTheory.Generative.PairedContext.ofSettingWithAlgorit… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Generative.PairedContext.right` | (OpenTheory.Generative.PairedContext.ofSettingWithAlgorit… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Generative.SaddleContext.maximinVal` | ctx.maximinVal ≤ ctx.minimaxVal | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Generative.StreamContext.cumLoss` | ctx.cumLoss f k ≤ ↑(Nat.log 2 v_Finset.card) ∧ ctx.regret… | `b748aae3` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Generative.StreamContext.regret` | ctx.regret f k x = 0 | `3c80a205` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Arch.apply` | (OpenTheory.Grammar.Properties.deepReluMlp k k_1).apply (… | `300a22a5` | 1 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Arch.apply` | (OpenTheory.Grammar.Properties.deepReluMlpHead k k_1 k_2)… | `f24b2c4e` | 0 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Arch.apply` | (OpenTheory.Grammar.Properties.reluLayer k).apply (OpenTh… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Arch.numParams` | OpenTheory.Grammar.Arch.numParams (NN.GraphSpec.Models.ml… | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Arch.apply` | (OpenTheory.Grammar.Properties.reluLayer k).apply (OpenTh… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Arch.numParams` | OpenTheory.Grammar.Arch.numParams (NN.GraphSpec.Models.ml… | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine (f ∘ g) | `9dd78bbf` | 0 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ((OpenThe… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine v_MLP.res… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine (Spec.lin… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine id | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ((OpenThe… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ((OpenThe… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ⇑v_Affine… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ⇑v_Linear… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine Activatio… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine v_MLP.for… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ((OpenThe… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ((OpenThe… | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ((OpenThe… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine v_MLP.res… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine (Spec.lin… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine id | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ((OpenThe… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ((OpenThe… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ⇑v_Affine… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ⇑v_Linear… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine Activatio… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine v_MLP.for… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ((OpenThe… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine ((OpenThe… | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | OpenTheory.Grammar.Properties.IsPiecewiseAffine fun x => … | `9dd78bbf` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous (Sp… | `dd4b9c60` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous v_M… | `7be2a7b1` | 1 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous ⇑v_… | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous ⇑v_… | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous fun… | `21efc118` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous ((O… | `effc1ea3` | 0 | `564a29af`, `ff7747fb` | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous (f … | `21efc118` | 0 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous id | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous id | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous ((O… | `5138a956` | 1 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous ((O… | `7fedef9c` | 3 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous ((O… | `bfbe5c85` | 0 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous Act… | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous Act… | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous ((O… | `bfbe5c85` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.IsPositivelyHomogeneous` | OpenTheory.Grammar.Properties.IsPositivelyHomogeneous v_M… | `8f07a478` | 0 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.affineMapAdd` | (OpenTheory.Grammar.Properties.affineMapAdd v_AffineMap v… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.linearAffineMap` | (OpenTheory.Grammar.Properties.linearAffineMap v_LinearSp… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.matVecMulLinearMap` | (OpenTheory.Grammar.Properties.matVecMulLinearMap v_Tenso… | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Grammar.Zoo.torchMlpParams` | OpenTheory.Grammar.Zoo.torchMlpParams (OpenTheory.Assumpt… | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.affineMapAdd` | (OpenTheory.Grammar.Properties.affineMapAdd v_AffineMap v… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.linearAffineMap` | (OpenTheory.Grammar.Properties.linearAffineMap v_LinearSp… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Properties.matVecMulLinearMap` | (OpenTheory.Grammar.Properties.matVecMulLinearMap v_Tenso… | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Grammar.Zoo.torchMlpParams` | OpenTheory.Grammar.Zoo.torchMlpParams (OpenTheory.Assumpt… | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Predicts` | OpenTheory.Predicts (v_Net.eval v_Params v_Tensor) v_Fin | `0ea6f8c4` | 0 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Predicts` | OpenTheory.Predicts v_Tensor v_Fin | `92298b22` | 0 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Sound` | OpenTheory.Sound (MeasureTheory.Measure.dirac ()) (fun x … | `998a6efd` | 54 | — | 0 |
-| `ctx_l3_contexts` | `OpenTheory.Sound` | OpenTheory.Sound (MeasureTheory.Measure.dirac ()) (fun x … | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Sound` | OpenTheory.Sound (MeasureTheory.Measure.dirac ()) (fun x … | `998a6efd` | 55 | — | 0 |
+| `ctx_l3_contexts` | `OpenTheory.Sound` | OpenTheory.Sound (MeasureTheory.Measure.dirac ()) (fun x … | `998a6efd` | 55 | — | 0 |
 | `ctx_l3_contexts` | `OpenTheory.Torch.MLP.forward` | { first := { weights := r • v_MLP.first.weights, bias := … | `447248b1` | 0 | — | 0 |
-| `ctx_l3_contexts` | `Spec.matVecMulSpec` | Spec.matVecMulSpec (r • v_Tensor) v_Tensor_1 = r • Spec.m… | `998a6efd` | 54 | — | 0 |
+| `ctx_l3_contexts` | `Spec.matVecMulSpec` | Spec.matVecMulSpec (r • v_Tensor) v_Tensor_1 = r • Spec.m… | `998a6efd` | 55 | — | 0 |
+| `ctx_relabelled_modadd` | `Continuous` | Continuous v_DeepReLUMLP.evalTensor ∧ OpenTheory.Grammar.… | `52d8c603` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `Differentiable` | Differentiable ℝ OpenTheory.Specs.Generative.ModArithMast… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `Equiv.swap` | Equiv.swap z z_1 * π = π * Equiv.swap ((Equiv.symm π) z) … | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `Equiv.symm` | (OpenTheory.Generative.ModArithArchitectures.zmodEquivFin… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `ExistsUnique` | ∃! g, OpenTheory.Specs.Generative.ModArithExpandedMaster.… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `ExistsUnique` | ∃! g_1, OpenTheory.Specs.Generative.ModArithMaster.IsExac… | `a12014bc` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Filter.principal` | Filter.Tendsto (fun p => OpenTheory.Instances.ModArith.Ex… | `d16f9fe9` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `Finset.Nonempty` | (OpenTheory.Generative.FoldedModAdd.foldedHypothesisFinse… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `Finset.Nonempty` | (OpenTheory.Instances.ModArith.ExpandedAssumptions.task1H… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Finset.filter` | {τ \| (OpenTheory.Generative.RelabelledModAdd.movedPoints… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Finset.filter` | {j \| (OpenTheory.Generative.ModArithSOTAArchs.tokenRoute… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Finset.filter` | {pair \| OpenTheory.Generative.ModArithArchitectures.fold… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `Function.Injective` | Function.Injective fun π_out => OpenTheory.Assumptions.In… | `958f8f84` | 6 | — | 0 |
+| `ctx_relabelled_modadd` | `HAppend.hAppend` | v_String ∈ List.map (fun x => x.bridgeModule) OpenTheory.… | `ca5ca419` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.RelabelledModA… | `d4fa32cb` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.ModArithSOTAAr… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.RelabelledModA… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.RelabelledModA… | `d4fa32cb` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.RelabelledModA… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.RelabelledModA… | `d4fa32cb` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `InformationTheory.klDiv` | InformationTheory.klDiv (StatLean.StatisticalLearning.sam… | `83a1f522` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `InformationTheory.klDiv` | InformationTheory.klDiv (StatLean.StatisticalLearning.sam… | `0c6b8b7c` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `InformationTheory.klDiv` | InformationTheory.klDiv (OpenTheory.Assumptions.dataLaw (… | `83a1f522` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `InformationTheory.klDiv` | InformationTheory.klDiv (μ.prod μ_2) (μ_1.prod μ_3) ≤ Inf… | `ed40c57f` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `InformationTheory.klDiv` | InformationTheory.klDiv (OpenTheory.Assumptions.dataLaw (… | `83a1f522` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `Inter.inter` | (OpenTheory.Generative.FoldedModAdd.inputTouchSet z ∩ Ope… | `2f515563` | 8 | — | 0 |
+| `ctx_relabelled_modadd` | `Inter.inter` | (OpenTheory.Generative.RelabelledModAdd.touchSet π z ∩ Op… | `2f515563` | 8 | — | 0 |
+| `ctx_relabelled_modadd` | `LinearIndependent` | LinearIndependent ℝ fun a c => if c = a then r else r_1 | `65d30b98` | 4 | — | 0 |
+| `ctx_relabelled_modadd` | `Matrix.rank` | (Matrix.of (OpenTheory.Generative.ModArithArchitectures.f… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `MeasureTheory.IsProbabilityMeasure` | ∃ Q₁ Q₂, MeasureTheory.IsProbabilityMeasure Q₁ ∧ MeasureT… | `3caab774` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `MeasureTheory.IsProbabilityMeasure` | ∃ Q₁ Q₂, MeasureTheory.IsProbabilityMeasure Q₁ ∧ MeasureT… | `f57cbb10` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `MeasureTheory.IsProbabilityMeasure` | ∃ Q₁ Q₂, MeasureTheory.IsProbabilityMeasure Q₁ ∧ MeasureT… | `3fea4c62` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure (OpenTheory.Assumption… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure (OpenTheory.Generative… | `60ca16c8` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `MeasureTheory.Measure.pi` | (MeasureTheory.Measure.pi fun x => ProbabilityTheory.unif… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Module.finrank` | Module.finrank ℝ ↥(Submodule.span ℝ (Set.range fun s y =>… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `Nat.Prime` | ∃ α_c η wd β₁ β₂ ε_a ν T_mem T_grok, 0 < α_c ∧ α_c < 3 / … | — | 0 | — | 1 |
+| `ctx_relabelled_modadd` | `Nat.Prime` | 8 * k_1 ≤ k * k | `08a8c4c7` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Nat.descFactorial` | ENNReal.ofReal (↑(p - 4) / (↑p * ↑p) * (↑((p * p - 6 * p)… | `cc5f688c` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Nat.descFactorial` | ENNReal.ofReal (1 / 4) ≤ ENNReal.ofReal (1 / 2 * (↑((p * … | `dcc09f56` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Nat.descFactorial` | ENNReal.ofReal (↑q / (↑p * ↑p) * (↑((p * p - 4 * p).descF… | `081d9cec` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Nat.descFactorial` | ↑((k * k - k_2).descFactorial k_1) / ↑((k * k).descFactor… | `c0bae114` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Nat.descFactorial` | Real.exp (-8 * ↑k_1 / ↑k) ≤ ↑((k * k - (2 * k - 1)).descF… | `dbb248a1` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Nat.descFactorial` | Real.exp (-12 * ↑k_1 / ↑k) ≤ ↑((k * k - (3 * k - 3)).desc… | `b5fb9805` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Nat.descFactorial` | 1 - ↑k_2 * ↑k_1 / ↑k ≤ ↑((k - k_1).descFactorial k_2) / ↑… | `0daf2d45` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Nat.descFactorial` | ↑((k * k - k_2).descFactorial k_1) / ↑((k * k).descFactor… | `30cfda4f` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Nat.factorial` | ↑(p * p) < 1 / r * Real.log (↑(p.factorial * q.factorial … | `b84b857b` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Architecture.DepthLE` | OpenTheory.Assumptions.Architecture.DepthLE k_1 (v_Arch.s… | `c7a873f1` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Architecture.DepthLE` | (OpenTheory.Assumptions.Architecture.DepthLE k (v_Arch.se… | `8779ca4e` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Holds` | OpenTheory.Assumptions.Holds (OpenTheory.Assumptions.Near… | `1b1f0268` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | (OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw p… | `49424598` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | ENNReal.ofReal (1 / 2) ≤ S {d \| ∃ h ∈ OpenTheory.Assumpt… | `c030b8cc` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | ENNReal.ofReal (1 / 2) ≤ (OpenTheory.Generative.FoldedMod… | `64ef034b`, `2d93d0c6` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | S {d \| ∃ h ∈ OpenTheory.Assumptions.Instances.FoldedModu… | `ed6a677c` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | S {d \| ∃ h ∈ OpenTheory.Assumptions.Instances.FoldedModu… | `e1059b68` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | S {d \| ∃ h ∈ OpenTheory.Assumptions.Instances.FoldedModu… | `fe7f1921` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | S {d \| ∃ f ∈ OpenTheory.Assumptions.Instances.FoldedModu… | `201741a8` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | S {d \| ∃ h ∈ OpenTheory.Assumptions.Instances.FoldedModu… | `cccc1b07` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | S {d \| ∃ h ∈ OpenTheory.Assumptions.Instances.FoldedModu… | `5eb69f1d` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | (OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw p… | `0d5ab112` | 39 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | OpenTheory.Assumptions.Instances.FoldedModularAddition.fo… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | f ∈ OpenTheory.Assumptions.Instances.FoldedModularAdditio… | `0d5ab112` | 39 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | (OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw p… | `de2678f5` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | Nat.card ↑(OpenTheory.Assumptions.Instances.FoldedModular… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | S {d \| ∃ h ∈ OpenTheory.Assumptions.Instances.FoldedModu… | `c88bbd2b` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | ∃ f_1 ∈ OpenTheory.Assumptions.Instances.FoldedModularAdd… | `0c8303d9` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedModAdd` | (∃ a b₁ b₂, b₁ ≠ b₂ ∧ OpenTheory.Assumptions.Instances.Fo… | `d697d01c` | 45 | `164799ac` | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | ENNReal.ofReal (1 / 4) ≤ ⨆ π_in, (OpenTheory.Generative.F… | `2d93d0c6` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | (if z = OpenTheory.Assumptions.Instances.FoldedModularAdd… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | ENNReal.ofReal (1 / 2) ≤ max (S {d \| A d ≠ OpenTheory.As… | `62421ec7` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `8c0352d5` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | ENNReal.ofReal (1 / 4) ≤ ENNReal.ofReal (1 / 2 * (1 - 4 *… | `3c609267` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | S {d \| A d ≠ OpenTheory.Assumptions.Instances.FoldedModu… | `cc2790ef` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | (OpenTheory.Generative.FoldedModAdd.foldedWithoutReplacem… | `e18df7a8` | 0 | `a0607a45` | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | ENNReal.ofReal (1 / 4) ≤ ⨆ π_in, (OpenTheory.Generative.F… | `64ef034b` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | ENNReal.ofReal (1 / 4) ≤ max ((StatLean.StatisticalLearni… | `f8a7fe13` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | OpenTheory.Assumptions.Instances.FoldedModularAddition.re… | `8d2122dc` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | ENNReal.ofReal (1 / 4) ≤ ⨆ π_in, (f π_in) {d \| A d ≠ Ope… | `edcb9c42` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | 1 ≤ ↑(Nat.card ↑(OpenTheory.Assumptions.Instances.Relabel… | `43a23d9e` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | S {d \| ∃ f ∈ OpenTheory.Assumptions.Instances.Relabelled… | `9ee61d85` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | ENNReal.ofReal (1 / 2) ≤ S {d \| ∃ f ∈ OpenTheory.Assumpt… | `e0168d61` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | f ∈ OpenTheory.Assumptions.Instances.RelabelledModularAdd… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | (OpenTheory.Generative.RelabelledModAddSampling.iidDatase… | `9f05bad3` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | ∃ seq, (∃ f ∈ OpenTheory.Assumptions.Instances.Relabelled… | `8a0c5a60` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | ENNReal.ofReal (1 / 2) ≤ (OpenTheory.Generative.Relabelle… | `cece08f3` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | S {d \| ∃ f ∈ OpenTheory.Assumptions.Instances.Relabelled… | `2e4fff8e` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | 1 ≤ ↑(Nat.card ↑(OpenTheory.Assumptions.Instances.Relabel… | `983c3859` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | ∃ f_1 ∈ OpenTheory.Assumptions.Instances.RelabelledModula… | `03d54db1` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | S {d \| ∃ f ∈ OpenTheory.Assumptions.Instances.Relabelled… | `a9ce2806`, `789c846c` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | S {d \| ∃ f ∈ OpenTheory.Assumptions.Instances.Relabelled… | `b68b60cd` | 1 | `54b2ef18` | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | ∃ n, 8 * ↑p * Real.log (4 * ↑p / r) ≤ ↑n ∧ ↑n ≤ ↑p * ↑p /… | `75ebeaec` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `868500c5` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `cb61fb4c` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | ENNReal.ofReal (1 / 4) ≤ ⨆ π, (OpenTheory.Generative.Rela… | `cece08f3` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | (∀ (x_2 : ZMod p × ZMod p) (c : ZMod p), (OpenTheory.Gene… | `2e3caf7c` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `165b43f0` | 24 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | ENNReal.ofReal (1 / 2) ≤ max (S {d \| A d ≠ OpenTheory.As… | `b361923b` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | (if z = OpenTheory.Assumptions.Instances.RelabelledModula… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | OpenTheory.Assumptions.Instances.RelabelledModularAdditio… | `8a0c5a60` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | S {d \| A d ≠ OpenTheory.Assumptions.Instances.Relabelled… | `dab9ace2`, `090fbd25` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | (OpenTheory.Generative.RelabelledModAddSampling.iidDatase… | `0ef95923` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | ENNReal.ofReal (1 / 4) ≤ max ((StatLean.StatisticalLearni… | `d365d685` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | ENNReal.ofReal (1 / 4) ≤ ⨆ π, (f π) {d \| A d ≠ OpenTheor… | `1d3daa0c` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | p ≤ k | `85a3a0d7`, `2029c86f`, `49aced21`, `3af6d686`, `3d54ecb2`, `0816862f`, `6e9b0977`, `640efe57` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | p - 1 ≤ k | `71995d33` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Sampling.WithoutReplacement` | OpenTheory.Assumptions.Sampling.WithoutReplacement (OpenT… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Sampling.WithoutReplacement` | OpenTheory.Assumptions.Sampling.WithoutReplacement (OpenT… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.Setting.risk` | s.risk x ≤ r + r_1 * e.toReal | `8f2ed8a0`, `33779d17` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Assumptions.dataLaw` | ENNReal.ofReal (1 / 4) ≤ max ((StatLean.StatisticalLearni… | `8c6bc1df` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.BinomialTail.count` | (StatLean.StatisticalLearning.sampleLaw μ n) {s \| k ≤ Op… | `fb236d68` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `03c9bd20` | 18 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | ((StatLean.StatisticalLearning.sampleLaw (ProbabilityTheo… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | ((StatLean.StatisticalLearning.sampleLaw (ProbabilityTheo… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `0cf47a6d` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `568af140` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `0443935f` | 17 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `d8667ca6` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `711be4d3` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | ((StatLean.StatisticalLearning.sampleLaw (ProbabilityTheo… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `5b7b4b29` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `0443935f` | 17 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `03c9bd20` | 18 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `d8667ca6` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `0443935f` | 17 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Accepts` | (StatLean.StatisticalLearning.sampleLaw (ProbabilityTheor… | `0443935f` | 17 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.foldedCommCheck` | OpenTheory.Bridge.Generative.FoldedModTester.foldedCommCh… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.foldedCommCheckBool` | OpenTheory.Bridge.Generative.FoldedModTester.foldedCommCh… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.foldedFactorCheck` | OpenTheory.Bridge.Generative.FoldedModTester.foldedFactor… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.foldedLeftCancelCheck` | OpenTheory.Bridge.Generative.FoldedModTester.foldedLeftCa… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.foldedRowHistogramCheck` | OpenTheory.Bridge.Generative.FoldedModTester.foldedRowHis… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.foldedSeamBalanceCheck` | OpenTheory.Bridge.Generative.FoldedModTester.foldedSeamBa… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.foldedSettingDataLaws` | ∫⁻ (d : Fin n → (ZMod p × ZMod p) × ZMod q), A d ∂S ≤ e | `8a111146` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.foldedStructuralCheck` | OpenTheory.Bridge.Generative.FoldedModTester.foldedStruct… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.foldedStructuralCheck` | (∀ (t : ZMod p × ZMod p × ZMod p), OpenTheory.Bridge.Gene… | `0d5ab112` | 39 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.liftFoldedModAdd` | OpenTheory.Bridge.Generative.FoldedModTester.liftFoldedMo… | `d697d01c` | 45 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.liftFoldedModAdd` | OpenTheory.Bridge.Generative.FoldedModTester.liftFoldedMo… | `6efd1bda` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.relabelFoldedOp` | OpenTheory.Bridge.Generative.FoldedModTester.relabelFolde… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.rowAgreeCard` | OpenTheory.Bridge.Generative.FoldedModTester.rowAgreeCard… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.FoldedModTester.rowFiberCard` | OpenTheory.Bridge.Generative.FoldedModTester.rowFiberCard… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.GroupLawTester.assocCheck` | OpenTheory.Bridge.Generative.GroupLawTester.assocCheck (O… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.GroupLawTester.commCheck` | (∀ (a b : ZMod p), OpenTheory.Bridge.Generative.GroupLawT… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.GroupLawTester.commCheck` | OpenTheory.Bridge.Generative.GroupLawTester.commCheck (Op… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.GroupLawTester.conjugateOp` | (OpenTheory.Bridge.Generative.GroupLawTester.conjugateOp … | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.GroupLawTester.leftCancelCheck` | OpenTheory.Bridge.Generative.GroupLawTester.leftCancelChe… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.GroupLawTester.relabelGroupCheck` | (∀ (q : ZMod p × ZMod p × ZMod p), OpenTheory.Bridge.Gene… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.GroupLawTester.relabelGroupCheck` | OpenTheory.Bridge.Generative.GroupLawTester.relabelGroupC… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.GroupLawTester.relabelGroupCheck` | OpenTheory.Bridge.Generative.GroupLawTester.relabelGroupC… | `696b626e` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Generative.GroupLawTester.rightCancelCheck` | OpenTheory.Bridge.Generative.GroupLawTester.rightCancelCh… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical.checkNatFoldedSampleRatio` | OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical.perturbedModAdd17` | OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical.perturbedModAdd17` | OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical.unitFourierFeatureMap` | ∑ j, OpenTheory.Bridge.Instances.ModArith.TransferAndEmpi… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.LocalToGlobal` | OpenTheory.Bridge.LocalToGlobal (ProbabilityTheory.unifor… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.LocalToGlobal` | OpenTheory.Bridge.LocalToGlobal (ProbabilityTheory.unifor… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.LocalToGlobal` | OpenTheory.Bridge.LocalToGlobal (ProbabilityTheory.unifor… | `0d5ab112` | 39 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.LocalToGlobal` | OpenTheory.Bridge.LocalToGlobal (ProbabilityTheory.unifor… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.LocalToGlobal` | OpenTheory.Bridge.LocalToGlobal (ProbabilityTheory.unifor… | — | 0 | — | 1 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.LocalToGlobal` | OpenTheory.Bridge.LocalToGlobal (ProbabilityTheory.unifor… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.linearityCheck` | ¬OpenTheory.Bridge.linearityCheck (OpenTheory.Assumptions… | `165b43f0` | 24 | `ca55a92e` | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.rej` | OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.un… | `5a08a565` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.rej` | OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.un… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.rej` | OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.un… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.rej` | OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.un… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.rej` | (∃ a b₁ b₂, b₁ ≠ b₂ ∧ f (a, b₁) = f (a, b₂)) ∧ ENNReal.of… | `2a1bc08e` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.rej` | OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.un… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.rej` | OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.un… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Bridge.rej` | OpenTheory.Bridge.rej (ProbabilityTheory.uniformOn Set.un… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.AdvOnlineContext.minimaxRegret` | ENNReal.ofReal ↑(p - 3) ≤ (OpenTheory.Generative.Expanded… | `8a0c5a60` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.flops` | (OpenTheory.Generative.ModArithSOTAArchs.sparseMoECost p … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithArchitectures.foldModHeadC… | `b32071a4` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Specs.Generative.ModArithExpandedMaster.sotaT… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | ((OpenTheory.Generative.ModArithArchitectures.quadMLPCost… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNCost p … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithSOTAArchs.gluNetCost p (2 … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithSOTAArchs.scaledResNetCost… | `2a52a81a` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithSOTAArchs.swiGLUNetCost p … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithSOTAArchs.circConvNetCost … | `0a502643` | 23 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithSOTAArchs.circConvNetCost … | `ada8f0dc` | 7 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithArchitectures.quadMLPCost … | `ada8f0dc` | 7 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithArchitectures.oneLayerAttn… | `c0d340e0` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithSOTAArchs.softmaxTransform… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithArchitectures.foldModHeadC… | `e18df7a8` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Specs.Generative.ModArithExpandedMaster.sotaT… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithArchitectures.deepReLUMLPC… | `6255159c` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Specs.Generative.ModArithMaster.task2Predicte… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithArchitectures.ltiSSMCost k… | `ada8f0dc` | 7 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Specs.Generative.ModArithMaster.task1Predicte… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.ModArithArchitectures.selectiveSSM… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CostVector.params` | 2 * (2 * p) = 4 * p ∧ (OpenTheory.Generative.ModArithSOTA… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CoupledStabilityAndRobustness.softmaxCELoss` | OpenTheory.Generative.CoupledStabilityAndRobustness.softm… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss` | (∀ (δ_a δ_b : ZMod p → ℝ), OpenTheory.Instances.ModArith.… | `0a502643` | 23 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss` | OpenTheory.Generative.CoupledStabilityAndRobustness.stric… | `7b5c3c0a` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss` | (∀ (δ_a δ_b : ZMod p → ℝ), OpenTheory.Instances.ModArith.… | `0a502643` | 23 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss` | (∀ (δ_a δ_b : ZMod p → ℝ), OpenTheory.Instances.ModArith.… | `d1fdda9a` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.CoupledStabilityAndRobustness.strictZeroOneLoss` | (∀ (δ_a δ_b : ZMod p → ℝ), OpenTheory.Instances.ModArith.… | `d1fdda9a` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.SpectralProjGram` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.Spectra… | `2a52a81a` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.SpectralProjGram` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.Spectra… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.SpectralProjGram` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.Spectra… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.SpectralProjGram` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.Spectra… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.TwoLayerFactorState.a` | (∀ (t : ℕ), ↑t < Real.log (√(1 / 2) / r_2) / r → ∀ (k : F… | `ad6443d9` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.TwoLayerFactorState.a` | (OpenTheory.Generative.ModArithDynamics.nonUniformBalance… | `52d8c603` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.TwoLayerFactorState.a` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.twoLay… | `e0414e28` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNor… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNor… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (∀ (t : ℕ), (OpenTheory.Generative.EmpiricalRidgeAndSpect… | `e89dadb8` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (∀ (t : ℕ), (OpenTheory.Generative.EmpiricalRidgeAndSpect… | `9509cadf` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ExpandedAssumptionsTheory.onlineMistakeCount` | 2 ^ OpenTheory.Generative.ExpandedAssumptionsTheory.onlin… | `f1fa8fb8` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ExpandedAssumptionsTheory.onlineMistakeCount` | 2 ^ OpenTheory.Generative.ExpandedAssumptionsTheory.onlin… | `807a8cee` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeCo… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeCo… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeCo… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeCo… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | 2 * p * (p / q) ≤ OpenTheory.Generative.FiniteWithoutRepl… | `8962b06a` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeCo… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | 2 * (p - 4) ≤ OpenTheory.Generative.FiniteWithoutReplacem… | `2f515563` | 8 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | 2 * ↑(p - 4) / (↑p * ↑p) ≤ OpenTheory.Generative.FiniteWi… | `2f515563` | 8 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | S {d \| ∀ (i : Fin n), g (d i).1 = (d i).2} ≤ ENNReal.ofR… | `14d3496b` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeFr… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeFr… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | (StatLean.StatisticalLearning.sampleLaw (OpenTheory.Assum… | `32d7f1c7` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | ENNReal.ofReal (↑(p - 4) / (↑p * ↑p) * (1 - 6 / ↑p) ^ k) … | `cb051b83` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | (StatLean.StatisticalLearning.sampleLaw (OpenTheory.Assum… | `f354c590` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | 1 / ↑q ≤ OpenTheory.Generative.FiniteWithoutReplacement.d… | `62bdf125` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeFr… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | (StatLean.StatisticalLearning.sampleLaw (OpenTheory.Assum… | `6fb63e39` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeFr… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | ENNReal.ofReal (↑(p - 4) / (2 * (↑p * ↑p))) ≤ ⨆ π, ∫⁻ (d … | `1d3daa0c` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeFr… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | ENNReal.ofReal (↑(p - 4) / (2 * (↑p * ↑p))) ≤ ⨆ π, ∫⁻ (d … | `2a4b82c6` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | ∑ f ∈ Finset.image OpenTheory.Assumptions.Instances.Relab… | `9de56cb9` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.absentInputTokens` | ENNReal.ofReal (1 / 2) ≤ S {d \| 2 ≤ (OpenTheory.Generati… | `dbb33328` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.absentInputTokens` | ENNReal.ofReal (r / 2) * e ≤ ⨆ π_in, ∫⁻ (d : Fin n → (ZMo… | `0e2d5a57` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.absentInputTokens` | ENNReal.ofReal (1 / 2) ≤ (OpenTheory.Generative.FoldedMod… | `ee3c99bb` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | 0 < OpenTheory.Generative.FoldedModAdd.foldedDisagreeCoun… | `8c0352d5` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount f … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount (O… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount f … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount f … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount (O… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount (O… | `0d5ab112` | 39 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | 2 ≤ OpenTheory.Generative.FoldedModAdd.foldedDisagreeCoun… | `7791186a` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | 2 * q ≤ OpenTheory.Generative.FoldedModAdd.foldedDisagree… | `8c0352d5` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount f … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeCount f … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac (Op… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac (Op… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | ENNReal.ofReal (↑q / (2 * (↑p * ↑p))) ≤ ⨆ π_in, ∫⁻ (d : F… | `399bcf30` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac (Op… | `0d5ab112` | 39 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | (StatLean.StatisticalLearning.sampleLaw (OpenTheory.Assum… | `84dd6925` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | 0 ≤ OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac f f… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | S {d \| r ≤ OpenTheory.Generative.FoldedModAdd.foldedDisa… | `b48c39d7` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | ENNReal.ofReal (↑q / (↑p * ↑p) * (1 - 4 / ↑p) ^ k) ≤ max … | `8c0352d5` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac f g… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | ∫ (d : Fin n → (ZMod p × ZMod p) × ZMod q), OpenTheory.Ge… | `7d1708ce` | 0 | `a72e6e77` | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | S {d \| ∀ (i : Fin n), g (d i).1 = (d i).2} ≤ ENNReal.ofR… | `21d5f084` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | ∫⁻ (d : Fin n → (ZMod p × ZMod p) × ZMod q), ENNReal.ofRe… | `97b53ffc` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac f g… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | 2 * ↑q / (↑p * ↑p) ≤ OpenTheory.Generative.FoldedModAdd.f… | `8c0352d5` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | 2 / (↑p * ↑p) ≤ OpenTheory.Generative.FoldedModAdd.folded… | `7791186a` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | ENNReal.ofReal (↑q / (2 * (↑p * ↑p))) ≤ ⨆ π_in, ∫⁻ (d : F… | `edcb9c42` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac f g… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac f g… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac f g… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | r ≤ 4 / ↑p | `ff164158` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | r ≤ 4 * ↑q / (↑p * ↑p) | `ff164158` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedHypothesisFinset` | (OpenTheory.Generative.FoldedModAdd.foldedHypothesisFinse… | `0d5ab112` | 39 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedHypothesisFinset` | f ∈ OpenTheory.Generative.FoldedModAdd.foldedHypothesisFi… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedHypothesisFinset` | (OpenTheory.Generative.FoldedModAdd.foldedHypothesisFinse… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw` | S {d \| ∀ (i : Fin n), f (d i).1 = (d i).2} < (OpenTheory… | `b3b87949` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw` | (OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw` | OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw p … | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw` | S {d \| ∀ (i : Fin n), f (d i).1 = (d i).2} ≤ (OpenTheory… | `a7be9fef` | 4 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw` | (OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedIidExampleLaw` | (OpenTheory.Generative.FoldedModAdd.foldedIidExampleLaw p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedIidExampleLaw` | OpenTheory.Generative.FoldedModAdd.foldedIidExampleLaw p … | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.foldedIidExampleLaw` | (OpenTheory.Generative.FoldedModAdd.foldedIidExampleLaw p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.iid_inputTouchSet_neg_corr` | (1 - ↑k_2 / ↑(k * k)) ^ k_1 ≤ ((1 - ↑(2 * k - 1) / ↑(k * … | `621d9ef6` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.FoldedModAdd.inputTouchSet` | (OpenTheory.Generative.FoldedModAdd.inputTouchSet z).card… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.GuardedContaminated` | (∃ n, 1 ≤ n ∧ ∀ (π_in : Equiv.Perm (ZMod p)) (π_out : Equ… | `f5da3691` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.GuardedContaminated` | ∃ Q₁ Q₂ S₁ S₂, OpenTheory.Generative.GuardedContaminated … | `3caab774` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.GuardedContaminated` | ∃ Q₁ Q₂ S₁ S₂, OpenTheory.Generative.GuardedContaminated … | `3fea4c62` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.GuardedContaminated` | ∃ Q₁ Q₂ S₁ S₂, OpenTheory.Generative.GuardedContaminated … | `f57cbb10` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.GuardedSelectionBiased` | OpenTheory.Generative.GuardedSelectionBiased (OpenTheory.… | `eb693e35` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.GuardedSelectionBiased` | OpenTheory.Generative.GuardedSelectionBiased (OpenTheory.… | `542ce606` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.GuardedSymmetricLabelNoise` | OpenTheory.Generative.GuardedSymmetricLabelNoise (OpenThe… | `a7e8e143` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.GuardedWithoutReplacement` | OpenTheory.Generative.GuardedWithoutReplacement (OpenTheo… | `60ca16c8` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.attnHidden` | OpenTheory.Generative.ModArithArchitectures.attnHidden (O… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.attnLogits` | OpenTheory.Generative.ModArithArchitectures.attnLogits (O… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.attnLogits` | p ≤ k ∧ p ≤ k_1 * k_3 | `dcc90f80` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.attnLogits` | OpenTheory.Generative.ModArithArchitectures.attnLogits (O… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.blockRotMat` | OpenTheory.Generative.ModArithArchitectures.blockRotMat π… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.deepReLULogits` | OpenTheory.Generative.ModArithArchitectures.deepReLULogit… | `6255159c` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.deepReLULogits` | OpenTheory.Generative.ModArithArchitectures.deepReLULogit… | `6255159c` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.depthLTransformerLogits` | OpenTheory.Generative.ModArithArchitectures.depthLTransfo… | `c0d340e0` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.depthLTransformerLogits` | OpenTheory.Generative.ModArithArchitectures.depthLTransfo… | `c0d340e0` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.depthLTransformerLogits` | p ≤ k_1 | `25851a59`, `d6f5abaa`, `3b6c9870` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `562d4ba4` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | (OpenTheory.Generative.ModArithArchitectures.foldModHead … | `562d4ba4` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `f39f2ed7` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `abf6dd62` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | (∀ (y : ZMod q), OpenTheory.Generative.ModArithArchitectu… | `e92bee73` | 28 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | (∀ (y : ZMod q), y ≠ OpenTheory.Generative.ModArithArchit… | `3f38bb2f` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `c529ef90` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | OpenTheory.Generative.ModArithArchitectures.foldModHead p… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModMatrix` | OpenTheory.Generative.ModArithArchitectures.foldModMatrix… | `0a168d17` | 7 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModMatrix` | ∑ s, \|OpenTheory.Generative.ModArithArchitectures.foldMo… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.foldModMatrix` | ∑ y, ∑ s, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `97ae1b17` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.fourierAngle` | OpenTheory.Generative.ModArithArchitectures.fourierAngle … | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.fourierAngle` | OpenTheory.Generative.ModArithArchitectures.fourierAngle … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.fourierAngle` | ∃ q, OpenTheory.Generative.ModArithArchitectures.fourierA… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.fourierAngle` | OpenTheory.Generative.ModArithArchitectures.fourierAngle … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.headAttnScore` | (∀ (a b : ZMod p) (k : Fin p), OpenTheory.Generative.ModA… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.ltiSSMLogits` | OpenTheory.Generative.ModArithArchitectures.ltiSSMLogits … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.ltiSSMLogits` | OpenTheory.Generative.ModArithArchitectures.ltiSSMLogits … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.ltiSSMState` | OpenTheory.Generative.ModArithArchitectures.ltiSSMState v… | `3157eeca` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.quadCosCoord` | (∀ (a b : ZMod p) (k : Fin p), OpenTheory.Generative.ModA… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.quadHidden` | OpenTheory.Generative.ModArithArchitectures.quadHidden v_… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | \|OpenTheory.Instances.ModArith.Robustness.quadLogitsVec … | `4009977e` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | OpenTheory.Generative.ModArithArchitectures.quadLogits (O… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | OpenTheory.Generative.ModArithArchitectures.quadLogits (O… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | OpenTheory.Generative.ModArithArchitectures.quadLogits (O… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | OpenTheory.Generative.ModArithArchitectures.quadLogits (O… | `f17d3f4a` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | p ≤ k ∧ p ≤ k_1 ∧ p ≤ k_2 * k_4 ∧ p ≤ k_6 | `991a1ac4` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | (OpenTheory.Generative.ModArithArchitectures.quadLogits (… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.relabelFoldTarget` | OpenTheory.Generative.ModArithArchitectures.relabelFoldTa… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.relabelFoldTarget` | OpenTheory.Generative.ModArithArchitectures.relabelFoldTa… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.relabelFoldTarget` | OpenTheory.Generative.ModArithArchitectures.relabelFoldTa… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.selectiveSSMLogits` | OpenTheory.Generative.ModArithArchitectures.selectiveSSML… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.selectiveSSMLogits` | OpenTheory.Generative.ModArithArchitectures.selectiveSSML… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.selectiveSSMState` | OpenTheory.Generative.ModArithArchitectures.selectiveSSMS… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.selectiveSSMState` | (∀ (k : Fin p), OpenTheory.Generative.ModArithArchitectur… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.ssmScan` | OpenTheory.Generative.ModArithArchitectures.ssmScan v_Mod… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.ssmScan` | OpenTheory.Generative.ModArithArchitectures.ssmScan v_Mod… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithArchitectures.zmodEquivFin` | ↑((OpenTheory.Generative.ModArithArchitectures.zmodEquivF… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory` | OpenTheory.Generative.ModArithDynamics.adamMLPTrajectory … | `ceb53092` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.balancedFourierLogits` | OpenTheory.Generative.ModArithDynamics.balancedFourierLog… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedEmpLoss` | OpenTheory.Generative.ModArithDynamics.foldedEmpLoss f ℓ … | `f40c3973` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedGDTrajectory` | OpenTheory.Generative.ModArithDynamics.foldedGDTrajectory… | `35488a21` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedGaugeAct` | OpenTheory.Generative.ModArithDynamics.foldedGaugeAct 1 1… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedGaugeAct` | OpenTheory.Generative.ModArithDynamics.foldedGaugeAct (π … | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedHidden` | OpenTheory.Generative.ModArithDynamics.foldedHidden f v_F… | `ddb09fb3` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedL2NormSq` | OpenTheory.Generative.ModArithDynamics.foldedL2NormSq (Op… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedL2NormSq` | OpenTheory.Generative.ModArithDynamics.foldedL2NormSq (Op… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedLogits` | OpenTheory.Generative.ModArithDynamics.foldedLogits f (Op… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedLogits` | OpenTheory.Generative.ModArithDynamics.foldedLogits (fun … | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedLogits` | OpenTheory.Generative.ModArithDynamics.foldedLogits f (Op… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedMLPGrad` | OpenTheory.Generative.ModArithDynamics.foldedMLPGrad f g … | `35488a21` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedPreAct` | OpenTheory.Generative.ModArithDynamics.foldedPreAct v_Fol… | `ddb09fb3` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedQuadL2NormSq` | OpenTheory.Generative.ModArithDynamics.foldedQuadL2NormSq… | `091b899a` | 7 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.foldedQuadLogits` | OpenTheory.Generative.ModArithDynamics.foldedQuadLogits (… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierFeatureMap` | ∑ i, OpenTheory.Generative.ModArithDynamics.fourierFeatur… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierFeatureMap` | (∀ (x_2 : ZMod p × ZMod p), (∑ i, OpenTheory.Generative.M… | `8f89067b` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierFeatureMap` | (∀ (x : ZMod p × ZMod p), ∑ i, (OpenTheory.Generative.Mod… | `2bb92c5e` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierFeatureMap` | (∀ (x_1 : ZMod p × ZMod p), (∑ i, OpenTheory.Generative.M… | `35f6ece6` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierFeatureMap` | (∑ i, OpenTheory.Generative.ModArithDynamics.balancedFour… | `2fa617e3` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierSymProj` | OpenTheory.Generative.ModArithDynamics.fourierSymProj (Op… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierSymProj` | OpenTheory.Generative.ModArithDynamics.fourierSymProj (Op… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierSymProj` | 1 / 2 < 1 / (1 + r_1) ∧ (∀ (W₀ : ZMod p → Fin (2 * p) → ℝ… | `a80406e8` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | ∑ c, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `d111db30` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | ∑ i, OpenTheory.Generative.ModArithDynamics.fourierTask1R… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | ∑ c, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `1b3d1b22` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | ∑ c, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `d111db30` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | ∑ c, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `d111db30` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | ∑ c, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `d111db30` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | ∑ c, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `d111db30` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask1Readout` | ∑ c, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `d111db30` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask2Readout` | ∑ y, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `ce814c11` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask2Readout` | ∑ y, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `ce814c11` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask2Readout` | ∑ y, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `ce814c11` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask2Readout` | ∑ y, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `ce814c11` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask2Readout` | ∑ y, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `cc726d34` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask2Readout` | ∑ y, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `ce814c11` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.fourierTask2Readout` | ∑ y, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `ce814c11` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.momentumMLPStep` | OpenTheory.Generative.ModArithDynamics.momentumMLPStep r … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.momentumMLPTrajectory` | OpenTheory.Generative.ModArithDynamics.momentumMLPTraject… | `ceb53092` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.negFin` | OpenTheory.Generative.ModArithDynamics.negFin (OpenTheory… | `52d8c603` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.quadFourierFeatures` | OpenTheory.Generative.ModArithDynamics.quadFourierFeature… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.quadL2NormSq` | OpenTheory.Generative.ModArithDynamics.quadL2NormSq (Open… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.quadL2NormSq` | OpenTheory.Generative.ModArithDynamics.quadL2NormSq (Open… | `0a502643` | 23 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.quadL2NormSq` | OpenTheory.Generative.ModArithDynamics.quadL2NormSq (Open… | `7821ea69` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithDynamics.quadL2NormSq` | OpenTheory.Generative.ModArithDynamics.quadL2NormSq (Open… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.IsValidTopKRouter` | OpenTheory.Generative.ModArithSOTAArchs.IsValidTopKRouter… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.SparseMoE.route` | (OpenTheory.Generative.ModArithSOTAArchs.moeGaugeAct π v_… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNAgg` | OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNAgg (Ope… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNLogits` | OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNLogits v… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNLogits` | OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNLogits (… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.circConv` | OpenTheory.Generative.ModArithSOTAArchs.circConv (OpenThe… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.circConvFilterGDTrajectory` | (∀ (d : ZMod p), OpenTheory.Generative.ModArithSOTAArchs.… | `47249826` | 4 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.circConvFilterLoss` | OpenTheory.Generative.ModArithSOTAArchs.circConvFilterLos… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits` | OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits` | ¬∀ (a b c : ZMod p), c ≠ OpenTheory.Assumptions.Instances… | `8a0c5a60` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits` | OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits` | OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits` | ∃ π, ∀ (θ : OpenTheory.Generative.ModArithSOTAArchs.Circu… | `8a0c5a60` | 2 | `6a0caff9` | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.dftC` | OpenTheory.Generative.ModArithSOTAArchs.dftC (OpenTheory.… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.gluFourierFeatures` | OpenTheory.Generative.ModArithSOTAArchs.gluFourierFeature… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.gluLogits` | OpenTheory.Generative.ModArithSOTAArchs.gluLogits (OpenTh… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.resBlockOut` | OpenTheory.Generative.ModArithSOTAArchs.resBlockOut (Open… | `cfc31247` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.resFeatureSlice` | OpenTheory.Generative.ModArithSOTAArchs.resFeatureSlice (… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.resL2Norm` | (∀ (θ : OpenTheory.Generative.ModArithSOTAArchs.ScaledRes… | `2a52a81a` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.resL2Norm` | (OpenTheory.Generative.ModArithSOTAArchs.resL2Norm fun t … | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.resL2Norm` | 0 ≤ OpenTheory.Generative.ModArithSOTAArchs.resL2Norm f | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.resL2Norm` | (OpenTheory.Generative.ModArithSOTAArchs.resL2Norm fun t … | `d88e811c` | 4 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.resL2Norm` | OpenTheory.Generative.ModArithSOTAArchs.resL2Norm f ^ 2 =… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.ropeRotate2D` | OpenTheory.Generative.ModArithSOTAArchs.ropeRotate2D r f … | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.routerScore` | OpenTheory.Generative.ModArithSOTAArchs.routerScore (Open… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.routerScore` | OpenTheory.Generative.ModArithSOTAArchs.routerScore (Open… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.routerScore` | OpenTheory.Generative.ModArithSOTAArchs.routerScore v_Spa… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.scaledResNetLogits` | OpenTheory.Generative.ModArithSOTAArchs.scaledResNetLogit… | `2a52a81a` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.scaledResNetStateAt` | OpenTheory.Generative.ModArithSOTAArchs.scaledResNetState… | `c6a32dbb` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.scaledResNetStateAt` | ∑ t, (OpenTheory.Generative.ModArithSOTAArchs.scaledResNe… | `2a52a81a` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.smoothSiLU` | OpenTheory.Generative.ModArithSOTAArchs.smoothSiLU r - Op… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.smoothSiLU` | \|OpenTheory.Generative.ModArithSOTAArchs.smoothSiLU (r *… | `a2a6a053` | 55 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.smtHidden` | OpenTheory.Generative.ModArithSOTAArchs.smtHidden (OpenTh… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.smtLogits` | OpenTheory.Generative.ModArithSOTAArchs.smtLogits (OpenTh… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.smtLogits` | (OpenTheory.Generative.ModArithSOTAArchs.smtLogits (OpenT… | `2a52a81a` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.softmaxAttnWeight` | (∀ (j : Fin 2), 0 < OpenTheory.Generative.ModArithSOTAArc… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.softmaxAttnWeight` | 1 / (1 + Real.exp (-r * r_1)) ≤ OpenTheory.Generative.Mod… | `ae4db4f4` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.sparseMoEFeatureMap` | OpenTheory.Generative.ModArithSOTAArchs.sparseMoEFeatureM… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.sparseMoELogits` | OpenTheory.Generative.ModArithSOTAArchs.sparseMoELogits (… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.sparseMoETask1Readout` | ∑ c, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `c3e66699` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.sparseMoETask2Readout` | ∑ y, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `f4cdb4ad` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ModArithSOTAArchs.swiGLULogits` | (∀ (c : ZMod p), OpenTheory.Generative.ModArithSOTAArchs.… | `ae95c725` | 50 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAdd.movedPoints` | (OpenTheory.Generative.RelabelledModAdd.movedPoints π).ca… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAdd.movedPoints` | ∃ u, 4 * (OpenTheory.Generative.RelabelledModAdd.movedPoi… | `47d07afc` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAdd.movedPoints` | (OpenTheory.Generative.RelabelledModAdd.movedPoints (Equi… | `2f515563` | 8 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAdd.touchSet` | (OpenTheory.Generative.RelabelledModAdd.touchSet π z).car… | `35dac923` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.PermEquivariantLossGrad` | OpenTheory.Generative.RelabelledModAddNeural.PermEquivari… | `52d8c603` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.PermEquivariantLossGrad` | OpenTheory.Generative.RelabelledModAddNeural.PermEquivari… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.PermInvariantLoss` | OpenTheory.Generative.RelabelledModAddNeural.PermInvarian… | `52d8c603` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.PermInvariantLoss` | OpenTheory.Generative.RelabelledModAddNeural.PermInvarian… | `52d8c603` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.adamWStep` | OpenTheory.Generative.RelabelledModAddNeural.adamWStep r … | `52d8c603` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.adamWStep` | OpenTheory.Generative.RelabelledModAddNeural.adamWStep r … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory` | OpenTheory.Generative.RelabelledModAddNeural.adamWTraject… | `ceb53092` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.adamWTrajectory` | OpenTheory.Generative.RelabelledModAddNeural.adamWTraject… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.empLoss` | OpenTheory.Generative.RelabelledModAddNeural.empLoss f ℓ … | `269f5e5e` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.fourierMLP` | OpenTheory.Generative.RelabelledModAddNeural.fourierMLP π… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.gaugeAct` | OpenTheory.Generative.RelabelledModAddNeural.gaugeAct (π … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.gaugeAct` | OpenTheory.Generative.RelabelledModAddNeural.gaugeAct 1 v… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.gdStep` | OpenTheory.Generative.RelabelledModAddNeural.gdStep r r_1… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory` | OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory… | `ceb53092` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory` | OpenTheory.Generative.RelabelledModAddNeural.gdTrajectory… | `ceb53092` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.hidden` | OpenTheory.Generative.RelabelledModAddNeural.hidden f v_O… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.l2NormSq` | OpenTheory.Generative.RelabelledModAddNeural.l2NormSq (Op… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.l2NormSq` | OpenTheory.Generative.RelabelledModAddNeural.l2NormSq (Op… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.logits` | OpenTheory.Generative.RelabelledModAddNeural.logits (fun … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.logits` | OpenTheory.Generative.RelabelledModAddNeural.logits Real.… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.logits` | OpenTheory.Generative.RelabelledModAddNeural.logits f (Op… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.logits` | OpenTheory.Generative.RelabelledModAddNeural.logits f (Op… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.logits` | OpenTheory.Generative.RelabelledModAddNeural.logits Real.… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.logits` | OpenTheory.Generative.RelabelledModAddNeural.logits Real.… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.logits` | OpenTheory.Generative.RelabelledModAddNeural.logits f (Op… | `ceb53092` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.mlpGrad` | OpenTheory.Generative.RelabelledModAddNeural.mlpGrad f g … | `ceb53092` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | (∀ (u v : ZMod p → ZMod p → ℝ), (↑p - 1) / ↑p ≤ 1 / ↑p ^ … | `a0e5c894` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | ↑p * (↑p - 1) ≤ ∑ a, ∑ b, ∑ c, (ℓ c a + ℓ_1 c b - OpenThe… | `0a502643` | 23 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | OpenTheory.Generative.RelabelledModAddNeural.oneHot (π z)… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | ↑p * (↑p - 1) / 2 ≤ ∑ a, ∑ b, ∑ y, (ℓ y a + ℓ_1 y b - Ope… | `5aec651b` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | 1 / (2 * ↑p ^ 2) * ∑ a, ∑ b, ∑ c, (OpenTheory.Generative.… | `c0eb2e23` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | ∑ i, (OpenTheory.Generative.RelabelledModAddNeural.oneHot… | `2f515563` | 8 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | OpenTheory.Generative.RelabelledModAddNeural.oneHot (π z)… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | ∑ i, OpenTheory.Generative.RelabelledModAddNeural.oneHot … | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.oneHot` | 1 ≤ OpenTheory.Generative.RelabelledModAddNeural.oneHot (… | `0a80ac23` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.preAct` | OpenTheory.Generative.RelabelledModAddNeural.preAct v_One… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.sqOneHotLoss` | OpenTheory.Generative.RelabelledModAddNeural.sqOneHotLoss… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddNeural.valEncoding` | \|(OpenTheory.Generative.RelabelledModAddNeural.valEncodi… | `d1152c30` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.absentTokens` | ENNReal.ofReal (1 / 2) ≤ (OpenTheory.Generative.Relabelle… | `cece08f3` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.absentTokens` | ENNReal.ofReal (1 / 2) ≤ S {d \| 2 ≤ (OpenTheory.Generati… | `e0168d61` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.absentTokens` | ENNReal.ofReal (r / 2) * e ≤ ⨆ π, ∫⁻ (d : Fin n → (ZMod p… | `2f4ae4a0` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.iidDatasetLaw` | (OpenTheory.Generative.RelabelledModAddSampling.iidDatase… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.iidDatasetLaw` | (OpenTheory.Generative.RelabelledModAddSampling.iidDatase… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.iidDatasetLaw` | OpenTheory.Generative.RelabelledModAddSampling.iidDataset… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.iidDatasetLaw` | S {d \| ∀ (i : Fin n), f (d i).1 = (d i).2} < (OpenTheory… | `556780a1` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.iidDatasetLaw` | S {d \| ∀ (i : Fin n), f (d i).1 = (d i).2} ≤ (OpenTheory… | `d647ea0e` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.iidExampleLaw` | (OpenTheory.Generative.RelabelledModAddSampling.iidExampl… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.iidExampleLaw` | OpenTheory.Generative.RelabelledModAddSampling.iidExample… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.iidExampleLaw` | (OpenTheory.Generative.RelabelledModAddSampling.iidExampl… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RelabelledModAddSampling.iid_touchSet_neg_corr` | (1 - ↑k_2 / ↑(k * k)) ^ k_1 ≤ ((1 - ↑(3 * k - 3) / ↑(k * … | `b8f66203` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.RepMixin.intervene` | (OpenTheory.Generative.ModArithArchitectures.quadRepMixin… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.ScaleContext.limitFilter` | Filter.Tendsto (OpenTheory.Instances.ModArith.ExpandedAss… | `172ffdfb` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Generative.Task2TightAndNoise.one_sub_mul_le_pow_one_sub` | 1 - ↑k * r ≤ (1 - r) ^ k | `2b1dcc7f` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Grammar.Arch.numParams` | OpenTheory.Grammar.Arch.numParams (OpenTheory.Grammar.rep… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1ShatteredPair` | (∀ (i : Fin ((p - 1) / 4)), (OpenTheory.Instances.ModArit… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRFailureProb` | Filter.Tendsto (fun p => OpenTheory.Instances.ModArith.Ex… | `d16f9fe9` | 1 | `ca55a92e` | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRMinimaxErr` | (∀ᶠ (p : ℕ) in Filter.atTop, ENNReal.ofReal (1 / 4) ≤ Ope… | `de51320e` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRMinimaxErr` | OpenTheory.Instances.ModArith.ExpandedAssumptions.task1Wo… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.ExpandedAssumptions.transferHypothesisClass` | (∀ (S : MeasureTheory.Measure (Fin n → (ZMod p × ZMod p) … | `b08894cc`, `4167d82b` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.ExpandedAssumptions.transferHypothesisClass` | Nat.card ↑(OpenTheory.Instances.ModArith.ExpandedAssumpti… | `958f8f84` | 6 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.ExpandedAssumptions.transferHypothesisFinset` | f ∈ OpenTheory.Instances.ModArith.ExpandedAssumptions.tra… | `164799ac` | 100 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.ExpandedAssumptions.transfer_beats_scratch_unbounded_ratio` | ∀ᶠ (p : ℕ) in Filter.atTop, r_1 * (↑k * ↑k * Real.log (↑k… | `0a3c0dd4` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.Robustness.l2NormVec` | ∃ δ_a δ_b, OpenTheory.Instances.ModArith.Robustness.l2Nor… | `4a2288fe` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.Robustness.l2NormVec` | ∃ δ_a δ_b, OpenTheory.Instances.ModArith.Robustness.l2Nor… | `cea6e444` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.Robustness.quadLogitsVec` | OpenTheory.Instances.ModArith.Robustness.quadLogitsVec v_… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Instances.ModArith.Robustness.quadLogitsVec` | (∀ (c : ZMod p), c ≠ OpenTheory.Assumptions.Instances.Rel… | `11fdffe8` | 0 | `8c6eb016` | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist S S_1 ≤ 1 - ENNReal.ofReal … | `b2ac7708` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (MeasureTheory.Measure.pi f… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist S S_1 ≤ 1 - ENNReal.ofReal … | `cda9c579` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (μ.prod μ_2) (μ_1.prod μ_3)… | `ed40c57f` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist S S_1 ≤ 1 - ENNReal.ofReal … | `b82a00e0` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (MeasureTheory.Measure.map … | `569c1709` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (OpenTheory.Generative.Fold… | `f5da3691` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (StatLean.StatisticalLearni… | `0c6b8b7c` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (StatLean.StatisticalLearni… | `f51f0cf0` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (OpenTheory.Assumptions.dat… | `25e60126` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (OpenTheory.Generative.Fold… | `e5071840` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist P ((1 - e) • P + e • Q) ≤ e | `f51f0cf0` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (OpenTheory.Generative.Fold… | `5d363933` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (StatLean.StatisticalLearni… | `25e60126` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist (OpenTheory.Generative.Rela… | `3f5d74fd` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Probability.tvDist` | OpenTheory.Probability.tvDist μ ((1 - e) • μ + e • μ_1) =… | `b8bc646c` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithExpandedMaster.CoupledDynamicsPhaseCert` | OpenTheory.Specs.Generative.ModArithExpandedMaster.Couple… | `8f89067b` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithExpandedMaster.ExpandedAssumptionsCert` | OpenTheory.Specs.Generative.ModArithExpandedMaster.Expand… | `f5da3691` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithExpandedMaster.ExpandedModArithPredictiveCert` | OpenTheory.Specs.Generative.ModArithExpandedMaster.Expand… | `72730213` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithExpandedMaster.SOTAArchHierarchy` | OpenTheory.Specs.Generative.ModArithExpandedMaster.SOTAAr… | `cc3e8236` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithExpandedMaster.SOTATwelveArchCert` | OpenTheory.Specs.Generative.ModArithExpandedMaster.SOTATw… | `091b899a` | 7 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithExpandedMaster.StabilityTransferRobustnessCert` | OpenTheory.Specs.Generative.ModArithExpandedMaster.Stabil… | `5e0d405f` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithExpandedMaster.Task2TightAndNoiseCert` | OpenTheory.Specs.Generative.ModArithExpandedMaster.Task2T… | `f5da3691` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithExpandedMaster.sotaTask1Cost` | OpenTheory.Specs.Generative.ModArithExpandedMaster.sotaTa… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Rung1DiscreteGroupCert` | OpenTheory.Specs.Generative.ModArithMaster.Rung1DiscreteG… | `72730213` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task1ArchProfile` | OpenTheory.Specs.Generative.ModArithMaster.Task1ArchProfi… | `df3c7d4d` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task1BridgeGuarantees` | OpenTheory.Specs.Generative.ModArithMaster.Task1BridgeGua… | `85e79553` | 45 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task1DynamicsAndEmergence` | OpenTheory.Specs.Generative.ModArithMaster.Task1DynamicsA… | `d4a77907` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task1Identifiability` | OpenTheory.Specs.Generative.ModArithMaster.Task1Identifia… | `449281ba` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task1ImplicitBiasAndEquivariance` | OpenTheory.Specs.Generative.ModArithMaster.Task1ImplicitB… | `0a502643` | 23 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task1PredictiveCert` | OpenTheory.Specs.Generative.ModArithMaster.Task1Predictiv… | `c9ef9d7d` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task1SamplingBrackets` | OpenTheory.Specs.Generative.ModArithMaster.Task1SamplingB… | `ae3321be` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task2ArchProfile` | OpenTheory.Specs.Generative.ModArithMaster.Task2ArchProfi… | `8172baff` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task2BridgeGuarantees` | OpenTheory.Specs.Generative.ModArithMaster.Task2BridgeGua… | `0d5ab112` | 39 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task2DynamicsAndEmergence` | OpenTheory.Specs.Generative.ModArithMaster.Task2DynamicsA… | `af761f05` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task2Identifiability` | OpenTheory.Specs.Generative.ModArithMaster.Task2Identifia… | `f5da3691` | 10 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task2ImplicitBiasAndEquivariance` | OpenTheory.Specs.Generative.ModArithMaster.Task2ImplicitB… | `0d5ab112` | 39 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task2PredictiveCert` | OpenTheory.Specs.Generative.ModArithMaster.Task2Predictiv… | `72730213` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.Task2SamplingBrackets` | OpenTheory.Specs.Generative.ModArithMaster.Task2SamplingB… | `6626d566` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.task1PredictedParams` | OpenTheory.Specs.Generative.ModArithMaster.task1Predicted… | `e441ef94` | 11 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.task1RequiredSamples` | OpenTheory.Specs.Generative.ModArithMaster.task1RequiredS… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.task2RequiredSamples` | OpenTheory.Specs.Generative.ModArithMaster.task2RequiredS… | `ca55a92e` | 243 | — | 0 |
+| `ctx_relabelled_modadd` | `OpenTheory.Specs.Generative.ModArithMaster.tractableArchFeatures` | OpenTheory.Specs.Generative.ModArithMaster.tractableArchF… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.cos` | Real.cos (OpenTheory.Generative.ModArithArchitectures.fou… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.cos` | Real.cos (2 * OpenTheory.Generative.ModArithArchitectures… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.cos` | ∑ a, ∑ b, (f a + g b) * Real.cos (OpenTheory.Generative.M… | `8ffc0d60` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.cos` | ∑ k, Real.cos (OpenTheory.Generative.ModArithArchitecture… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.cos` | Real.cos (OpenTheory.Generative.ModArithArchitectures.fou… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.cos` | ∑ k, Real.cos (OpenTheory.Generative.ModArithArchitecture… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.cos` | ∑ a, Real.cos (OpenTheory.Generative.ModArithArchitecture… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.cos` | ∑ k, Real.cos (2 * Real.pi * ↑↑k * ↑v_Int / ↑p) = if ↑v_I… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.sin` | ∑ a, (Real.cos (OpenTheory.Generative.ModArithArchitectur… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.sin` | Real.sin (2 * OpenTheory.Generative.ModArithArchitectures… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.sin` | ∑ a, Real.sin (OpenTheory.Generative.ModArithArchitecture… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.sin` | Real.sin (OpenTheory.Generative.ModArithArchitectures.fou… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.sin` | ∑ a, ∑ b, (Real.cos (OpenTheory.Generative.ModArithArchit… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.sin` | ∑ k, Real.sin (OpenTheory.Generative.ModArithArchitecture… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.sin` | Real.sin (OpenTheory.Generative.ModArithArchitectures.fou… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `Real.sin` | ∑ k_1, Real.sin (2 * Real.pi * ↑↑k_1 * ↑v_Int / ↑k) = 0 | `52d8c603` | 3 | — | 0 |
+| `ctx_relabelled_modadd` | `Set.Ioo` | ∃ ε ∈ Set.Ioo 0 (ENNReal.ofReal (1 / (36 * ↑p))), (∀ (Q :… | `3a7f7896` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Singleton.singleton` | (OpenTheory.Assumptions.dataLaw (ProbabilityTheory.unifor… | `556bf783` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `Singleton.singleton` | (κ x) {y} = ((1 - e) * if y = f x then 1 else 0) + e * (↑… | `0be8cdaf` | 6 | — | 0 |
+| `ctx_relabelled_modadd` | `Spec.Sequence.mapAccum` | (Spec.Sequence.mapAccum 2 v_ModularSSM.s0 fun t s => (Ope… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `StatLean.StatisticalLearning.bestRisk` | StatLean.StatisticalLearning.bestRisk (OpenTheory.Assumpt… | `556bf783` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `StatLean.StatisticalLearning.risk` | \|∫ (S' : StatLean.StatisticalLearning.Sample ((ZMod p × … | `42b99aa5` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `StatLean.StatisticalLearning.risk` | StatLean.StatisticalLearning.risk (OpenTheory.Assumptions… | `0f0aabb4` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `StatLean.StatisticalLearning.risk` | \|∫ (S' : StatLean.StatisticalLearning.Sample ((ZMod p × … | `b1da4e14` | 1 | — | 0 |
+| `ctx_relabelled_modadd` | `StatLean.StatisticalLearning.risk` | StatLean.StatisticalLearning.risk (OpenTheory.Assumptions… | `556bf783` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `StatLean.StatisticalLearning.risk` | StatLean.StatisticalLearning.risk (OpenTheory.Assumptions… | `556bf783` | 5 | — | 0 |
+| `ctx_relabelled_modadd` | `StatLean.StatisticalLearning.risk` | StatLean.StatisticalLearning.risk (OpenTheory.Assumptions… | `fd641c63` | 2 | — | 0 |
+| `ctx_relabelled_modadd` | `TorchLean.Tensor.getScalar` | (∀ (a b : ZMod p) (y : ZMod q), ((OpenTheory.Generative.M… | `ea01a2ac` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `Union.union` | (OpenTheory.Generative.FoldedModAdd.inputTouchSet z ∪ Ope… | `2f515563` | 8 | — | 0 |
+| `ctx_relabelled_modadd` | `ZMod.commRing` | z ≠ π 0 ∧ ∀ (b : ZMod p), b ≠ π 0 → OpenTheory.Assumption… | `f733921a` | 0 | — | 0 |
+| `ctx_relabelled_modadd` | `ZMod.commRing` | ↑(↑↑v_Fin + ↑↑v_Fin_1) = 0 ↔ v_Fin = OpenTheory.Generativ… | `6a0caff9` | 201 | — | 0 |
+| `ctx_relabelled_modadd` | `ZMod.commRing` | 0 ≠ ↑k | `7dd8c604` | 0 | — | 0 |
 | `ctx_setting_bridge_near` | `AnalyticOnNhd` | (∃ g₁, (∀ (i : Fin k), g₁ (f i) = 0) ∧ ¬AnalyticOnNhd ℝ g… | `1390a7e6` | 165 | — | 0 |
 | `ctx_setting_bridge_near` | `Bool.and` | v_Prop ∧ v_Prop_1 | `ff38c5ef` | 0 | — | 0 |
 | `ctx_setting_bridge_near` | `Bool.true` | v_Prop_1 | `0d07330d` | 0 | — | 0 |
@@ -2607,38 +3853,38 @@
 | `ctx_setting_iid` | `AEMeasurable` | AEMeasurable f μ | `3631b966` | 1 | — | 0 |
 | `ctx_setting_iid` | `AddAut` | 2 ≤ Fintype.card (AddAut (Fin k → ZMod 2)) ∧ ∃ π₁ π₂, π₁ … | `c2b1580d` | 9 | — | 0 |
 | `ctx_setting_iid` | `AddAut` | 2 ≤ Fintype.card (AddAut α) ∧ ∃ π₁ π₂, π₁ ≠ π₂ ∧ OpenTheo… | `1b63cae3` | 0 | — | 0 |
-| `ctx_setting_iid` | `AddAut` | Nat.card ↑(OpenTheory.Generative.ExpandedAssumptionsTheor… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `AddAut` | Nat.card ↑(OpenTheory.Generative.ExpandedAssumptionsTheor… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `AddAut` | p.totient * q.totient ≤ Fintype.card (AddAut (ZMod p × ZM… | `80d28cf9` | 0 | — | 0 |
-| `ctx_setting_iid` | `ConvexOn` | ConvexOn ℝ (Set.Icc 0 1) (OpenTheory.PACBayes.catoni r) | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `ConvexOn` | ConvexOn ℝ (Set.Icc 0 1) (OpenTheory.PACBayes.catoni r) | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `ExistsUnique` | ∃! W_star, (∀ (c : β) (j : γ), OpenTheory.Generative.Empi… | `a1d6f6e9` | 6 | — | 0 |
-| `ctx_setting_iid` | `Finset.filter` | {x \| Function.Injective x ∧ ∀ (i : Fin k), x i ∉ v_Finse… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `Finset.filter` | {x \| Function.Injective x ∧ ∀ (i : Fin k), x i ∉ v_Finse… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `Finset.filter` | {i \| OpenTheory.PoolRate.bitsOf k k_1 i = true}.card = ∑… | `2eed6091` | 0 | — | 0 |
-| `ctx_setting_iid` | `Finset.filter` | {σ \| OpenTheory.Generative.ExpandedAssumptionsTheory.rel… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `Finset.filter` | {x \| Function.Injective x}.card = (Fintype.card α).descF… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `Finset.filter` | {σ \| OpenTheory.Generative.ExpandedAssumptionsTheory.rel… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `Finset.filter` | {x \| Function.Injective x}.card = (Fintype.card α).descF… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `Finset.filter` | 2 * {h ∈ v_Finset \| h x = y}.card ≤ v_Finset.card | `44997997` | 0 | — | 0 |
 | `ctx_setting_iid` | `Finset.sup'` | \|Finset.univ.sup' ⋯ f - Finset.univ.sup' ⋯ g\| ≤ Finset.… | `643922d7` | 8 | — | 0 |
 | `ctx_setting_iid` | `Function.Bijective` | Function.Bijective ⇑(OpenTheory.Ridge.hessian v_Continuou… | `b5e6c54b` | 8 | — | 0 |
 | `ctx_setting_iid` | `Function.Injective` | Function.Injective (OpenTheory.Generative.SequenceArchSep… | `70f49370` | 4 | — | 0 |
 | `ctx_setting_iid` | `Function.Injective` | Function.Injective OpenTheory.Generative.ExpandedAssumpti… | `80d28cf9` | 0 | — | 0 |
-| `ctx_setting_iid` | `Function.Injective` | Function.Injective (OpenTheory.Generative.ExpandedAssumpt… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `Function.Injective` | Function.Injective (Fin.natAdd k) | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `Function.Injective` | Function.Injective OpenTheory.Generative.SequenceArchSepa… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `Function.Injective` | Function.Injective (OpenTheory.Generative.ExpandedAssumpt… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `Function.Injective` | Function.Injective (Fin.natAdd k) | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `Function.Injective` | Function.Injective OpenTheory.Generative.SequenceArchSepa… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `HShiftRight.hShiftRight` | k < 2 ^ k_1 | `ca3fc986` | 0 | — | 0 |
-| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun x => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun x => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun s => (f s).transpose * f s - g s * (g s).… | `8b9cf036` | 0 | — | 0 |
-| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun x => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun x => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `HasDerivAt` | HasDerivAt (fun t => OpenTheory.Generative.EmpiricalRidge… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `IsCompact` | ∃ models, (∀ g ∈ models, g ∈ E) ∧ ∀ h ∈ E, ∃ g ∈ models, … | `ec84b2b0` | 0 | — | 0 |
-| `ctx_setting_iid` | `LinearMap.IsSymmetric` | (↑(OpenTheory.Ridge.hessian v_ContinuousLinearMap r r_1))… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `LinearMap.IsSymmetric` | (↑(OpenTheory.Ridge.hessian v_ContinuousLinearMap r r_1))… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `Matrix.transpose` | (∀ (t : ℕ), (OpenTheory.Generative.EmpiricalRidgeAndSpect… | `c2683132` | 1 | — | 0 |
 | `ctx_setting_iid` | `Matrix.transpose` | (f r).transpose * f r - g r * (g r).transpose = (f 0).tra… | `c7a42ecf` | 0 | — | 0 |
 | `ctx_setting_iid` | `Measurable` | ∫ (θ : α), f θ ∂μ ≤ r * ∫ (θ : α), f θ ∂μ_1 | `2f57d2b7` | 0 | — | 0 |
-| `ctx_setting_iid` | `Measurable` | Measurable (OpenTheory.QuantizedMLP.classificationLoss v_… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `Measurable` | Measurable (OpenTheory.QuantizedMLP.classificationLoss v_… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `Measurable` | Measurable (OpenTheory.Generative.ExpandedAssumptionsTheo… | `b1dd3b6c` | 4 | — | 0 |
-| `ctx_setting_iid` | `MeasurableSingletonClass` | MeasurableSingletonClass OpenTheory.QuantizedMLP.Observat… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `MeasurableSingletonClass` | MeasurableSingletonClass OpenTheory.QuantizedMLP.Observat… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `MeasureTheory.AEStronglyMeasurable` | MeasureTheory.AEStronglyMeasurable f μ | `f2d3cfd5` | 0 | — | 0 |
 | `ctx_setting_iid` | `MeasureTheory.Integrable` | MeasureTheory.Integrable (ℓ x) μ | `f59f37d8` | 2 | — | 0 |
 | `ctx_setting_iid` | `MeasureTheory.Integrable` | MeasureTheory.Integrable (s.pointLoss x) s.law | `fe123910` | 1 | — | 0 |
@@ -2655,55 +3901,55 @@
 | `ctx_setting_iid` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure S | `007850da` | 1 | — | 0 |
 | `ctx_setting_iid` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure s.law | `b7e6c4e4` | 0 | `90ff1e73`, `800816de` | 0 |
 | `ctx_setting_iid` | `MeasureTheory.IsProbabilityMeasure` | MeasureTheory.IsProbabilityMeasure ((ProbabilityTheory.un… | `e78a2eaf` | 0 | — | 0 |
-| `ctx_setting_iid` | `MeasureTheory.Measure.AbsolutelyContinuous` | μ.AbsolutelyContinuous μ_1 ↔ ∀ (x : α), μ_1 {x} = 0 → μ {… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `MeasureTheory.Measure.AbsolutelyContinuous` | μ.AbsolutelyContinuous μ_1 ↔ ∀ (x : α), μ_1 {x} = 0 → μ {… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `MeasureTheory.Measure.map` | S = MeasureTheory.Measure.map (fun x i => (x i, f (x i)))… | `fb635636` | 3 | — | 0 |
-| `ctx_setting_iid` | `MeasureTheory.Measure.map` | MeasureTheory.Measure.map (Function.eval v_Fin) (MeasureT… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `MeasureTheory.Measure.map` | MeasureTheory.Measure.map (Function.eval v_Fin) (MeasureT… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `MeasureTheory.Measure.rnDeriv` | μ.rnDeriv μ_1 x = μ {x} / μ_1 {x} | `74304bf9` | 0 | — | 0 |
-| `ctx_setting_iid` | `Module.finrank` | Module.finrank ℝ ↥(↑v_ContinuousLinearMap).range ≤ k | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `Module.finrank` | Module.finrank ℝ ↥(↑v_ContinuousLinearMap).range ≤ k_1 | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `Module.finrank` | Module.finrank ℝ (OpenTheory.Parameters k) = k | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `Module.finrank` | Module.finrank ℝ ↥(↑v_ContinuousLinearMap).range ≤ k | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `Module.finrank` | Module.finrank ℝ ↥(↑v_ContinuousLinearMap).range ≤ k_1 | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `Module.finrank` | Module.finrank ℝ (OpenTheory.Parameters k) = k | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `Nat.descFactorial` | S {d \| ∀ (i : Fin n), g (d i).1 = (d i).2} = ENNReal.ofR… | `f4c003ad` | 2 | — | 0 |
 | `ctx_setting_iid` | `Nat.descFactorial` | S {d \| ∃ h ∈ v_Finset, h ≠ f ∧ ∀ (i : Fin n), h (d i).1 … | `f4c003ad` | 2 | — | 0 |
 | `ctx_setting_iid` | `Nat.descFactorial` | ↑((k - k_1).descFactorial k_2) / ↑(k.descFactorial k_2) ≤… | `e5072534` | 0 | — | 0 |
 | `ctx_setting_iid` | `Nat.descFactorial` | ↑((k - k_1).descFactorial k_2) / ↑(k.descFactorial k_2) ≤… | `e5072534` | 0 | — | 0 |
-| `ctx_setting_iid` | `Nat.factorial` | k.factorial ≤ Fintype.card (AddAut (Fin k → ZMod 2)) | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `Nat.factorial` | k.factorial ≤ Fintype.card (AddAut (Fin k → ZMod 2)) | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `Norm.norm` | ‖v_Parameters_1 - OpenTheory.BallCover.radialProj r v_Par… | `75d29fc3` | 0 | — | 0 |
 | `ctx_setting_iid` | `Norm.norm` | ‖OpenTheory.Generative.SequenceArchSeparation.attnLogits … | `f80bb6a5` | 21 | — | 0 |
 | `ctx_setting_iid` | `Norm.norm` | ‖OpenTheory.Generative.SequenceArchSeparation.indexedAttn… | `dbc09cdc` | 1 | — | 0 |
 | `ctx_setting_iid` | `Norm.norm` | ‖OpenTheory.BallCover.radialProj r v_Parameters‖ ≤ r | `fdbbfc53` | 69 | — | 0 |
 | `ctx_setting_iid` | `Norm.norm` | ∃ models, (∀ g ∈ models, ‖g‖ ≤ r) ∧ models.card ≤ (OpenTh… | `b5e6c54b` | 8 | — | 0 |
 | `ctx_setting_iid` | `Norm.norm` | ‖x - x_2✝‖ ^ 2 ≤ 2 * ‖y - x_2✝‖ ^ 2 + 2 * r ^ 2 | `73cb8380` | 0 | — | 0 |
-| `ctx_setting_iid` | `OfScientific.ofScientific` | Real.log (1 / (1 / 20 / 8)) ≤ 3 + 3 * 0.6931471808 | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.ActivationFunction.σ` | ∃ L, \|v_ActivationFunction.σ (OpenTheory.dotProduct f g)… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OfScientific.ofScientific` | Real.log (1 / (1 / 20 / 8)) ≤ 3 + 3 * 0.6931471808 | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.ActivationFunction.σ` | ∃ L, \|v_ActivationFunction.σ (OpenTheory.dotProduct f g)… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.ActivationFunction.σ` | \|v_ActivationFunction.σ (OpenTheory.dotProduct f g) - v_… | `0d7d11c3` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Algorithm.Deterministic` | v_Algorithm.Deterministic fun x_3 d => Optim.GD.step r (f… | `b36aac44` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.CountableClass` | OpenTheory.Assumptions.Architecture.CountableClass f | `33580869` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.CountableClass` | OpenTheory.Assumptions.Architecture.CountableClass s.model | `2de7dc92` | 4 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.EpsilonSampling` | OpenTheory.Assumptions.Architecture.EpsilonSampling 0 r f | `729a7bf4` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.FiniteClass` | OpenTheory.Assumptions.Architecture.FiniteClass OpenTheor… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.FiniteClass` | OpenTheory.Assumptions.Architecture.FiniteClass (OpenTheo… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.FiniteClass` | OpenTheory.Assumptions.Architecture.FiniteClass OpenTheor… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.FiniteClass` | OpenTheory.Assumptions.Architecture.FiniteClass (OpenTheo… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.MinP` | OpenTheory.Assumptions.Architecture.MinP 0 r f | `729a7bf4` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.TopK` | OpenTheory.Assumptions.Architecture.TopK (Fintype.card α)… | `729a7bf4` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Architecture.TopK` | OpenTheory.Assumptions.Architecture.TopK 1 r f | `e33f2489` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Bounded01` | OpenTheory.Assumptions.Objective.Bounded01 ℓ | `75ae1986` | 0 | `be6b09e4` | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Bounded01` | OpenTheory.Assumptions.Objective.Bounded01 (OpenTheory.Ge… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Bounded01` | OpenTheory.Assumptions.Objective.Bounded01 (OpenTheory.Ge… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Bounded01` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | `c1b0678c` | 7 | `be6b09e4` | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Bounded01` | OpenTheory.Assumptions.Objective.Bounded01 OpenTheory.Gen… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Bounded01` | OpenTheory.Assumptions.Objective.Bounded01 OpenTheory.Gen… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Nonneg` | OpenTheory.Assumptions.Objective.Nonneg s.loss | `d71d7293` | 14 | `be6b09e4` | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.Nonneg` | OpenTheory.Assumptions.Objective.Nonneg ℓ | `3e986bfe`, `85d21c6b` | 1 | `be6b09e4` | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.ZeroOne` | OpenTheory.Assumptions.Objective.ZeroOne (OpenTheory.Gene… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.ZeroOne` | OpenTheory.Assumptions.Objective.ZeroOne OpenTheory.Gener… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.ZeroOne` | OpenTheory.Assumptions.Objective.ZeroOne (OpenTheory.Gene… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Objective.ZeroOne` | OpenTheory.Assumptions.Objective.ZeroOne OpenTheory.Gener… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Population.FiniteSupport` | OpenTheory.Assumptions.Population.FiniteSupport μ | `c0341b00`, `7a0c842f` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Population.Probability` | OpenTheory.Assumptions.Population.Probability μ | `1829019e` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Population.Probability` | OpenTheory.Assumptions.Population.Probability s.population | `a7e59476` | 1 | `10bd6df7` | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.Contaminated` | OpenTheory.Assumptions.Sampling.Contaminated P Q 0 S ↔ Op… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.Contaminated` | OpenTheory.Assumptions.Sampling.Contaminated P Q 0 S ↔ Op… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.Exchangeable` | OpenTheory.Assumptions.Sampling.Exchangeable S | `f7094e84` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.IID` | OpenTheory.Assumptions.Sampling.IID P (OpenTheory.Assumpt… | `31b2c3f4` | 2 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.IID` | OpenTheory.Assumptions.Sampling.IID (OpenTheory.Generativ… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.IID` | OpenTheory.Assumptions.Sampling.IID (OpenTheory.Generativ… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.IID` | OpenTheory.Assumptions.Sampling.IID P S ↔ S = OpenTheory.… | `31b2c3f4` | 2 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.IID` | OpenTheory.Assumptions.Sampling.IID OpenTheory.Generative… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.IID` | OpenTheory.Assumptions.Sampling.IID OpenTheory.Generative… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.IID` | ¬OpenTheory.Assumptions.Sampling.IID P (OpenTheory.Genera… | `b06899fd` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.IID` | OpenTheory.Assumptions.Sampling.IID P S ↔ OpenTheory.Assu… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.IID` | OpenTheory.Assumptions.Sampling.IID P S ↔ OpenTheory.Assu… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.MDependent` | OpenTheory.Assumptions.Sampling.MDependent k S | `f7094e84` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Sampling.Stationary` | OpenTheory.Assumptions.Sampling.Stationary S | `f7094e84` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.bayesRisk` | s.bayesRisk ≤ 0 | `cb908344` | 1 | `be1adefa` | 0 |
@@ -2717,30 +3963,30 @@
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.risk` | s.sampling {d \| ∃ θ, r < \|s.empRisk d θ - s.risk θ\|} ≤… | `c9e150c8` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.risk` | s.sampling {d \| ∃ θ, r < \|s.empRisk d θ - s.risk θ\|} ≤… | `8d3417fd` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.Setting.task` | ⇑s.task =ᵐ[s.population] ⇑s_1.task | `090a09d1` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Assumptions.Task.Deterministic` | OpenTheory.Assumptions.Task.Deterministic (OpenTheory.Gen… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Assumptions.Task.Deterministic` | OpenTheory.Assumptions.Task.Deterministic (OpenTheory.Gen… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Assumptions.dataLaw` | (StatLean.StatisticalLearning.sampleLaw (OpenTheory.Assum… | `5024fcbc` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BallCover.axisCoord` | ∃ i, \|r_1 - OpenTheory.BallCover.axisCoord r k i\| ≤ 2 *… | `fe98ec6a` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BallCover.coverAxis` | OpenTheory.BallCover.coverAxis r r_1 k ≤ OpenTheory.BallC… | `ac596a32` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BallCover.coverAxis` | (OpenTheory.BallCover.coverAxis r r_1 (k * k_1) + 1) ^ (k… | `bc10081c` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.binomCdf` | OpenTheory.BinomialTail.binomCdf k k_1 (↑k_2 / ↑k_3) ≤ 1 … | `43585287` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.count` | s.sampling {d \| OpenTheory.BinomialTail.count E d ≤ k} =… | `c5275486` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.BinomialTail.numErrors` | OpenTheory.BinomialTail.numErrors (OpenTheory.QuantizedML… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.BinomialTail.numErrors` | OpenTheory.BinomialTail.numErrors (OpenTheory.QuantizedML… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.numErrors` | s.sampling {d \| OpenTheory.BinomialTail.numErrors s.poin… | `95cb43db` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.occamEvent` | (StatLean.StatisticalLearning.sampleLaw μ n) (OpenTheory.… | `c5c81eb7` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.occamEvent` | s.sampling (OpenTheory.BinomialTail.occamEvent s.pointLos… | `5d874c42` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.BinomialTail.occamEvent` | v_Sample ∈ OpenTheory.BinomialTail.occamEvent ℓ μ f n r_1 | `9f54677a` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Checks.hornerState` | OpenTheory.Checks.hornerState k k_1 k_2 k_3 = (k_3, k.cho… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Checks.popTree` | OpenTheory.Checks.popTree k k_1 = ∑ i ∈ Finset.range (64 … | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Checks.popWord` | OpenTheory.Checks.popWord k k_1 = ∑ i ∈ Finset.range k, i… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Checks.hornerState` | OpenTheory.Checks.hornerState k k_1 k_2 k_3 = (k_3, k.cho… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Checks.popTree` | OpenTheory.Checks.popTree k k_1 = ∑ i ∈ Finset.range (64 … | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Checks.popWord` | OpenTheory.Checks.popWord k k_1 = ∑ i ∈ Finset.range k, i… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Checks.tailFast` | OpenTheory.Checks.tailFast k k_1 k_2 k_3 = OpenTheory.Bin… | `d415ece9` | 2 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Dataset.empiricalRisk` | v_Dataset.empiricalRisk (ℓ x) ℓ_1 = empiricalRisk k (supe… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.DesignSampling.poolRate` | OpenTheory.DesignSampling.poolRate f = ↑{j \| f j}.card /… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Dataset.empiricalRisk` | v_Dataset.empiricalRisk (ℓ x) ℓ_1 = empiricalRisk k (supe… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.DesignSampling.poolRate` | OpenTheory.DesignSampling.poolRate f = ↑{j \| f j}.card /… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.DesignSampling.poolRate` | OpenTheory.DesignSampling.poolRate f ≤ r + r_1 + r_2 - 1 … | `f377978b` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.DesignSampling.poolRate` | OpenTheory.DesignSampling.poolRate f ≤ r + r_1 ∨ f_2 ∈ Op… | `2e30ea76` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.DesignSampling.poolRate` | OpenTheory.DesignSampling.poolRate f ≤ r ∨ g ∈ OpenTheory… | `3bef3ddc` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.DesignSampling.seedFrac` | OpenTheory.DesignSampling.seedFrac (OpenTheory.JudgedRate… | `5b691a70` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.DesignSampling.seedFrac` | OpenTheory.DesignSampling.seedFrac (OpenTheory.RateGap.ba… | `70caa95d` | 2 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.SequenceArchSeparation.twoLayerAtt… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.CostVector.params` | (OpenTheory.Generative.SequenceArchSeparation.twoLayerAtt… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.DepthSeparationAndHierarchy.sampleMean_abs_sub_ge_le` | (StatLean.StatisticalLearning.sampleLaw μ n) {s \| r_1 ≤ … | `596dffc2` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.TwoLayerFactorState.a` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.twoLay… | `25546801` | 2 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.TwoLayerFactorState.a` | (∀ (t : ℕ), ↑t < Real.log (√(f x / 2) / v_TwoLayerFactorS… | `228fa27e` | 0 | — | 0 |
@@ -2749,98 +3995,98 @@
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.VecAdamState.params` | (∀ (t : ℕ), (OpenTheory.Generative.EmpiricalRidgeAndSpect… | `03bf72bd` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.adamWSignTrajectory` | (∀ (t : ℕ), \|OpenTheory.Generative.EmpiricalRidgeAndSpec… | `54f8e504` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.empRidgeLoss` | (∀ (t : ℕ), OpenTheory.Generative.EmpiricalRidgeAndSpectr… | `d31d44b5` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobIn… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | \|OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobI… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.empRid… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobIn… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNo… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNor… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | √(OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobN… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobIn… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | \|OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobI… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.empRid… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobIn… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInn… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNo… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNor… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | √(OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobN… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | r / (r + r_2) < r_1 ∧ (OpenTheory.Generative.EmpiricalRid… | `9b610dd1` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | ((r / 2 * OpenTheory.Generative.EmpiricalRidgeAndSpectral… | `f7140136` | 2 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | 0 ≤ OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.fro… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | √(OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobN… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | 0 ≤ OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.fro… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | √(OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobN… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNor… | `f5393bea` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNo… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | √(OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobN… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNo… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNo… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | √(OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobN… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNo… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | √(OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobN… | `de536cae` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNo… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNo… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.matFrobNormSq` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.matFrob… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNo… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNo… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.matFrobNormSq` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.matFrob… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.matrixFactorGDTrajectory` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.matrixF… | `8354e85e` | 2 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.oneHot_indicator_normSq` | ∑ c, (if c = x then 1 else 0) ^ 2 = 1 | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.oneHot_indicator_normSq` | ∑ c, (if c = x then 1 else 0) ^ 2 = 1 | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.one_sub_pow_mul_le_of_log` | (1 - r) ^ k * r_1 ≤ r_2 | `6abf18c5`, `8d310d22` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.one_sub_pow_mul_lt_of_log` | (1 - r) ^ k * r_1 < r_2 | `97ca0d58` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.popSqRisk` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.popSqRi… | `f00f69ac` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.popSqRisk` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.popSqRi… | `61119a39` | 11 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.popSqRisk` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.popSqRi… | `61119a39` | 13 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | (∀ (y : β) (j : γ), ℓ_1 (OpenTheory.Generative.EmpiricalR… | `f63f7058` | 3 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | (∀ (η : ℝ) (W₀ : β → γ → ℝ) (t : ℕ) (y : β) (j : γ), Open… | `b5321f46` | 10 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | (∀ (η : ℝ), 0 < η → η ≤ 1 / (r + r_1) → ∀ (t : ℕ) (y : β)… | `a5150943` | 3 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | (∀ (η : ℝ) (W₀ : β → γ → ℝ) (t : ℕ) (y : β) (j : γ), Open… | `b5321f46` | 12 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | (∀ (η : ℝ), 0 < η → η ≤ 1 / (r + r_1) → ∀ (t : ℕ) (y : β)… | `a5150943` | 4 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | ∑ y, ∑ j, (OpenTheory.Generative.EmpiricalRidgeAndSpectra… | `31b0b03b` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | Filter.Tendsto (fun t => \|ℓ_1 (OpenTheory.Generative.Emp… | `6dc8651b` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | Filter.Tendsto (fun t => \|OpenTheory.Generative.Empirica… | `94c35da5` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | Filter.Tendsto (fun t => \|ℓ_1 (OpenTheory.Generative.Emp… | `4ad55422` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | (∀ (η : ℝ), 0 < η → η < 2 / (r + r_1) → \|1 - η * (r + r_… | `a5150943` | 3 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGrad` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectra… | `b5321f46` | 10 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | Filter.Tendsto (fun t => \|OpenTheory.Generative.Empirica… | `94c35da5` | 0 | `688e059b` | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | Filter.Tendsto (fun t => \|ℓ_1 (OpenTheory.Generative.Emp… | `4ad55422` | 0 | `b884637c` | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGDTrajectory` | (∀ (η : ℝ), 0 < η → η < 2 / (r + r_1) → \|1 - η * (r + r_… | `a5150943` | 4 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralGrad` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectra… | `b5321f46` | 12 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralLoss` | (OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectr… | `be1c9414` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralMomentumTrajectory` | ∃ C, (∀ (y : β) (j : γ), 0 ≤ C y j) ∧ ∀ (t : ℕ) (y : β) (… | `fc45071a` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralPred` | ∑ c, OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.sp… | `635a9d55` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralPred` | \|OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spect… | `9a32dcca` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectralPred` | OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.spectra… | `a7ca05df` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisClass` | Nat.card ↑(OpenTheory.Generative.ExpandedAssumptionsTheor… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisClass` | Nat.card ↑(OpenTheory.Generative.ExpandedAssumptionsTheor… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisClass` | Nat.card ↑(OpenTheory.Generative.ExpandedAssumptionsTheor… | `80d28cf9` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisClass` | S {d \| ∃ f ∈ OpenTheory.Generative.ExpandedAssumptionsTh… | `7050798f` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisFinset` | (OpenTheory.Generative.ExpandedAssumptionsTheory.groupHyp… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisFinset` | f ∈ OpenTheory.Generative.ExpandedAssumptionsTheory.group… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisFinset` | (OpenTheory.Generative.ExpandedAssumptionsTheory.groupHyp… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisFinset` | f ∈ OpenTheory.Generative.ExpandedAssumptionsTheory.group… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.onlineMistakeCount` | 2 ^ OpenTheory.Generative.ExpandedAssumptionsTheory.onlin… | `7a85d33e` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.onlineMistakeCount` | ∃ seq, (∃ h ∈ E, ∀ (t : Fin k), h (seq t).1 = (seq t).2) … | `1db149d7` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.prodZMod_card` | Fintype.card (ZMod p × ZMod q) = p * q | `80d28cf9` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | ∃ π₁ π₂, π₁ ≠ π₂ ∧ OpenTheory.Generative.ExpandedAssumpti… | `2dfac4e6` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTask` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.xorHypercube_card` | Fintype.card (Fin k → ZMod 2) = 2 ^ k | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeCo… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTarget` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGroupTask` | OpenTheory.Generative.ExpandedAssumptionsTheory.relabelGr… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.ExpandedAssumptionsTheory.xorHypercube_card` | Fintype.card (Fin k → ZMod 2) = 2 ^ k | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeCount` | OpenTheory.Generative.FiniteWithoutReplacement.disagreeCo… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | S {d \| ∀ (i : Fin n), g (d i).1 = (d i).2} ≤ ENNReal.ofR… | `37151f75` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | S {d \| ∃ h ∈ v_Finset, (∀ (i : Fin n), h (d i).1 = (d i)… | `b0de5c30` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | 0 ≤ OpenTheory.Generative.FiniteWithoutReplacement.disagr… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.FiniteWithoutReplacement.measurableSet_zero_empRisk` | MeasurableSet {d \| ∀ (i : Fin k), f (d i).1 = (d i).2} | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | 0 ≤ OpenTheory.Generative.FiniteWithoutReplacement.disagr… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.FiniteWithoutReplacement.measurableSet_zero_empRisk` | MeasurableSet {d \| ∀ (i : Fin k), f (d i).1 = (d i).2} | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.FiniteWithoutReplacement.pow_one_sub_le_exp` | (1 - r) ^ k ≤ Real.exp (-↑k * r) | `5d5baa7a` | 2 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.FormWF` | OpenTheory.Generative.FormWF OpenTheory.Generative.sig₀ O… | `89bf5fcf` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.NativeRegionInconsistent` | OpenTheory.Generative.NativeRegionInconsistent {s \| Open… | `0162ad5c` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.NativeRegionInconsistent` | OpenTheory.Generative.NativeRegionInconsistent {s \| Open… | `7f7c3cf8` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.RepMixin.intervene` | v_RepMixin.intervene id x y = v_RepMixin.head x (v_RepMix… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.RepMixin.intervene` | v_RepMixin.intervene id x y = v_RepMixin.head x (v_RepMix… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.IndexedLinearSSM.b` | k_1 ≤ k_2 | `7920d8d4`, `210d8a82` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.IndexedRecurrentModel.readout` | k ^ k_1 ≤ Fintype.card α ∧ ↑k_1 * Real.log ↑k ≤ Real.log … | `ed6043b3` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.arNextToken` | OpenTheory.Generative.SequenceArchSeparation.arNextToken … | `cb97cd89` | 16 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.arSeqOf` | OpenTheory.Generative.SequenceArchSeparation.arSeqOf f g … | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.arSeqOf` | OpenTheory.Generative.SequenceArchSeparation.arSeqOf f g … | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.arSeqOf` | OpenTheory.Generative.SequenceArchSeparation.arSeqOf f g … | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.arSeqOf` | OpenTheory.Generative.SequenceArchSeparation.arSeqOf f g … | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.arSeqOf` | OpenTheory.Generative.SequenceArchSeparation.arSeqOf f g … | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.arSeqOf` | OpenTheory.Generative.SequenceArchSeparation.arSeqOf f g … | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.argmaxToken` | OpenTheory.Generative.SequenceArchSeparation.argmaxToken … | `484d184b` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.argmaxToken` | (∀ (M : ℕ) [inst : NeZero M] (p : OpenTheory.Generative.S… | `e3b38583` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.argmaxToken` | (∀ (M : ℕ), 1 ≤ M → ∀ (vals : Fin M → Fin k) (q : Fin M),… | `354e134a` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.attnLogits` | (∀ (c : Fin k), c ≠ OpenTheory.Generative.SequenceArchSep… | `53f9f0eb` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.causalMaskRow` | OpenTheory.Generative.SequenceArchSeparation.causalMaskRo… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.causalMaskRow` | OpenTheory.Generative.SequenceArchSeparation.causalMaskRo… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.causalMaskRow` | OpenTheory.Generative.SequenceArchSeparation.causalMaskRo… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.causalMaskRow` | OpenTheory.Generative.SequenceArchSeparation.causalMaskRo… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.causalRecurrentPred` | k ^ k_1 ≤ Fintype.card α ∧ (1 ≤ k → ↑k_1 * Real.log ↑k ≤ … | `1d846b6a` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.inductionHead_margin_ge_half` | 1 / 2 ≤ 1 - 2 * (2 * ↑k * Real.exp (-r)) | `27163160` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.kvPrefix` | OpenTheory.Generative.SequenceArchSeparation.kvPrefix f g… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.kvPrefix` | OpenTheory.Generative.SequenceArchSeparation.kvPrefix f g… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.layer1RawScore` | OpenTheory.Generative.SequenceArchSeparation.layer1RawSco… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.kvPrefix` | OpenTheory.Generative.SequenceArchSeparation.kvPrefix f g… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.kvPrefix` | OpenTheory.Generative.SequenceArchSeparation.kvPrefix f g… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.layer1RawScore` | OpenTheory.Generative.SequenceArchSeparation.layer1RawSco… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.layer2RawScore` | OpenTheory.Generative.SequenceArchSeparation.layer2RawSco… | `9c4aabed` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.layer2RawScore` | OpenTheory.Generative.SequenceArchSeparation.layer2RawSco… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.linearSSMLogit` | OpenTheory.Generative.SequenceArchSeparation.linearSSMLog… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.layer2RawScore` | OpenTheory.Generative.SequenceArchSeparation.layer2RawSco… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.linearSSMLogit` | OpenTheory.Generative.SequenceArchSeparation.linearSSMLog… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.SequenceArchSeparation.linearSSMLogit` | k_1 * (k - 1) ≤ k_2 | `f5c98313` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.ennClassRisk` | OpenTheory.Generative.ennClassRisk s ≤ 1 | `fe123910` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.ennRisk` | OpenTheory.Generative.ennRisk s x = ENNReal.ofReal (s.ris… | `6265a98a` | 2 | — | 0 |
@@ -2848,7 +4094,7 @@
 | `ctx_setting_iid` | `OpenTheory.Generative.ge2_implies_ge1` | 1 ≤ k | `c2b1580d` | 9 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.ge5_implies_ge2` | 2 ≤ k | `c501d126`, `02845004` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Generative.pos_real_implies_nonneg` | 0 ≤ r | `f4937bc7`, `85c44791` | 30 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Generative.seqRolloutLaw` | OpenTheory.Generative.seqRolloutLaw S v_SeqChain = S | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Generative.seqRolloutLaw` | OpenTheory.Generative.seqRolloutLaw S v_SeqChain = S | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.HeldOut.Claim` | OpenTheory.HeldOut.Claim ℓ x v_Sample k r r_1 | `be80599f` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.HeldOut.Claim` | OpenTheory.HeldOut.Claim (OpenTheory.QuantizedMLP.classif… | `6eb2c052` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.InContextRetrieval.iclRowWeights` | 1 - OpenTheory.InContextRetrieval.iclRowWeights (OpenTheo… | `ed9c10f7` | 0 | — | 0 |
@@ -2856,11 +4102,11 @@
 | `ctx_setting_iid` | `OpenTheory.IsRademacherSignVec` | \|f v_Fin\| = 1 | `ffd8cb04` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.IsRademacherVec` | OpenTheory.IsRademacherVec fun i => -f i | `4f19b3ae` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.IsRademacherVec` | OpenTheory.IsRademacherVec f | `ffd8cb04` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.MLPBatchTrajectory.unflatten` | OpenTheory.MLPBatchTrajectory.unflatten (v_Parameters - v… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.MLPBatchTrajectory.unflatten` | OpenTheory.MLPBatchTrajectory.unflatten (v_Parameters - v… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Observable.mean` | (OpenTheory.Observable.property (OpenTheory.RateGap.pairE… | `8bd5c786` | 4 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Observable.mean` | (OpenTheory.Observable.property (OpenTheory.RateGap.pairE… | `8bd5c786` | 4 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.IsDist` | OpenTheory.PACBayes.IsDist f | `a55b0849` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.PACBayes.IsDist` | OpenTheory.PACBayes.IsDist (OpenTheory.PACBayes.dirac x) | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.PACBayes.IsDist` | OpenTheory.PACBayes.IsDist (OpenTheory.PACBayes.dirac x) | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.IsDist` | OpenTheory.PACBayes.IsDist (OpenTheory.PACBayes.prodDist … | `55e924d1` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.IsDist` | OpenTheory.PACBayes.IsDist (OpenTheory.PACBayes.uniformOn… | `df3fc2a8` | 7 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.badEvent` | s.sampling (OpenTheory.PACBayes.badEvent s.pointLoss s.la… | `4c8dbeba` | 0 | — | 0 |
@@ -2871,30 +4117,30 @@
 | `ctx_setting_iid` | `OpenTheory.PACBayes.catoni_base_pos` | 0 < 1 - (1 - Real.exp (-r)) * r_1 | `032db8d1` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.exp_neg_mul_le` | Real.exp (-r * r_1) ≤ 1 - (1 - Real.exp (-r)) * r_1 | `032db8d1` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.expect` | OpenTheory.PACBayes.expect f f_2 ≤ OpenTheory.PACBayes.kl… | `e95c6c89` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.PACBayes.expect` | OpenTheory.PACBayes.expect (OpenTheory.PACBayes.dirac x) … | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.PACBayes.expect` | OpenTheory.PACBayes.expect (OpenTheory.PACBayes.dirac x) … | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.kl` | OpenTheory.PACBayes.kl (OpenTheory.PACBayes.uniformOn v_F… | `066931a9` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.kl` | OpenTheory.PACBayes.kl (OpenTheory.PACBayes.dirac v_Code)… | `c2b1580d` | 9 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.PACBayes.kl` | OpenTheory.PACBayes.kl (OpenTheory.PACBayes.dirac x) f = … | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.PACBayes.kl` | OpenTheory.PACBayes.kl (OpenTheory.PACBayes.dirac x) f = … | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.kl` | OpenTheory.PACBayes.kl (OpenTheory.PACBayes.prodDist ℓ) (… | `7014f85f` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.prodDist` | 0 < OpenTheory.PACBayes.prodDist ℓ f | `45151409` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.PACBayes.prodDist` | ∑ h, OpenTheory.PACBayes.prodDist ℓ h = ∏ i, ∑ v, ℓ i v | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.PACBayes.prodDist` | ∑ h, OpenTheory.PACBayes.prodDist ℓ h = ∏ i, ∑ v, ℓ i v | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.prodDist` | ∑ h, OpenTheory.PACBayes.prodDist ℓ h * f (h v_Fin) = ∑ v… | `0240e453` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.prodDist` | ℓ v_Fin (f v_Fin) ≠ 0 | `b4024a74` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.sum_loss_mem` | ∑ i, ℓ x (v_Sample i) ∈ Set.Icc 0 ↑n | `bad68557` | 3 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PACBayes.uniformOn` | v_Fin ∈ v_Finset | `79a64ee4` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Parameters` | \|inner ℝ v_Parameters v_Prod.1 - v_Prod.2\| ≤ 2 * r * r_… | `5e99cef0` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Pillars.Identifiable` | OpenTheory.Pillars.Identifiable {s \| OpenTheory.Assumpti… | `06c01458` | 0 | `643922d7` | 0 |
-| `ctx_setting_iid` | `OpenTheory.Pillars.Identifiable` | ¬OpenTheory.Pillars.Identifiable {s \| OpenTheory.Assumpt… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Pillars.Identifiable` | ¬OpenTheory.Pillars.Identifiable {s \| OpenTheory.Assumpt… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Pillars.Identifiable` | OpenTheory.Pillars.Identifiable {s \| OpenTheory.Assumpti… | `2986c416` | 29 | `be6b09e4` | 0 |
 | `ctx_setting_iid` | `OpenTheory.Pillars.Identifiable` | OpenTheory.Pillars.Identifiable {s \| OpenTheory.Assumpti… | `2986c416` | 29 | `be6b09e4` | 0 |
-| `ctx_setting_iid` | `OpenTheory.Pillars.Universal` | OpenTheory.Pillars.Universal {s \| OpenTheory.Assumptions… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Pillars.Universal` | OpenTheory.Pillars.Universal {s \| OpenTheory.Assumptions… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PoolRate.Claim` | OpenTheory.PoolRate.Claim (OpenTheory.PoolRate.bitsOf k k… | `cef26d6a` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.PoolRate.Claim` | OpenTheory.PoolRate.Claim f k_1 (↑k_2 / ↑k_3) (1 / ↑k_4) | `2d33e9be` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Population.IntegrableLoss` | v_Population.IntegrableLoss (OpenTheory.predictionError f… | `dcc9aff7` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Population.IntegrableLoss` | v_Population.IntegrableLoss (ℓ x) | `cf579c3f` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Population.IntegrableLoss` | v_Population.IntegrableLoss f ∧ v_Population.risk f ≤ v_P… | `78d010cf` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Population.risk` | \|v_Population.risk f - v_Population.risk g\| ≤ r | `c48b4f71` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Population.risk` | v_Population.risk (ℓ x) = populationRisk ℓ v_Population.l… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Population.risk` | v_Population.risk (ℓ x) = populationRisk ℓ v_Population.l… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Population.risk` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `af22e116` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Population.risk` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `add76ff0` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Population.risk` | v_Population.risk (supervisedLossClass ℓ ℓ_1 x) - v_Popul… | `a69ef765` | 0 | `582cdd2a`, `d755c327` | 0 |
@@ -2903,15 +4149,15 @@
 | `ctx_setting_iid` | `OpenTheory.Population.risk` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `9a9c4311` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.QuantizedMLP.centre_mass_pos` | 0 < 1 - 3 / 2 ^ k | `c2b1580d` | 9 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.QuantizedMLP.centredPrior` | 0 < OpenTheory.QuantizedMLP.centredPrior k v_Code v_Code_1 | `c2b1580d` | 9 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.centredPrior` | ∑ h, OpenTheory.QuantizedMLP.centredPrior k v_Code h = 1 | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.centredPrior` | ∑ h, OpenTheory.QuantizedMLP.centredPrior k v_Code h = 1 | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.QuantizedMLP.centredWeight` | 0 < OpenTheory.QuantizedMLP.centredWeight k v_Code v_Fin … | `c2b1580d` | 9 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.centredWeight` | ∑ v, OpenTheory.QuantizedMLP.centredWeight k v_Code v_Fin… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.classificationLoss` | OpenTheory.QuantizedMLP.classificationLoss v_Arch v_Code … | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.classificationLoss` | OpenTheory.QuantizedMLP.classificationLoss v_Arch v_Code … | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.log_twenty_le_three` | Real.log 20 ≤ 3 | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.numerical_tail_le` | 2 * 4 ^ 118 * Real.exp (-2 * 1400 * (1 / 4) ^ 2) ≤ 1 / 20 | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.centredWeight` | ∑ v, OpenTheory.QuantizedMLP.centredWeight k v_Code v_Fin… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.classificationLoss` | OpenTheory.QuantizedMLP.classificationLoss v_Arch v_Code … | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.classificationLoss` | OpenTheory.QuantizedMLP.classificationLoss v_Arch v_Code … | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.log_twenty_le_three` | Real.log 20 ≤ 3 | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.QuantizedMLP.numerical_tail_le` | 2 * 4 ^ 118 * Real.exp (-2 * 1400 * (1 / 4) ^ 2) ≤ 1 / 20 | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.RateGap.Params.qA` | 1 - v_Params.qA ≤ OpenTheory.DesignSampling.poolRate f ∧ … | `3ad82fdc` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Ridge.grad` | OpenTheory.Ridge.grad v_ContinuousLinearMap v_Parameters … | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Ridge.grad` | OpenTheory.Ridge.grad v_ContinuousLinearMap v_Parameters … | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Sound` | OpenTheory.Sound (OpenTheory.seedLaw k_1 k_2) (fun seed k… | `e3b47315` | 8 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Sound` | OpenTheory.Sound (StatLean.StatisticalLearning.sampleLaw … | `abead13c` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Sound` | OpenTheory.Sound (OpenTheory.seedLaw k_1 k_3) (fun s ps =… | `49254f6d` | 1 | — | 0 |
@@ -2922,99 +4168,99 @@
 | `ctx_setting_iid` | `OpenTheory.Sound` | OpenTheory.Sound s.sampling (fun S kp => OpenTheory.Binom… | `ae7c453f` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Sound` | OpenTheory.Sound (OpenTheory.seedLaw (k_2 + k_3) k_4) f_2… | `dc6b4116` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Spec.Target` | { observable := OpenTheory.Observable.property (OpenTheor… | `8bd5c786` | 4 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := v_Domain.pair v_… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := v_Domain.pair v_… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := v_Domain.pair (O… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := v_Domain.pair v_… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := v_Domain.pair v_… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := v_Domain.pair (O… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Spec.Target` | { observable := OpenTheory.Observable.property v_Property… | `cb97cd89` | 16 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | { observable := OpenTheory.Observable.property v_Property… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := (OpenTheory.Doma… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := v_Domain.pair (O… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | { observable := OpenTheory.Observable.property v_Property… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := (OpenTheory.Doma… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := v_Domain.pair (O… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.Spec.Target` | { observable := OpenTheory.Observable.property (OpenTheor… | `8bd5c786` | 4 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | { observable := OpenTheory.Observable.property v_Property… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := v_Domain.pair v_… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := (OpenTheory.Doma… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Specs.Generative.PredictiveTheoryMaster.CoreNonlinearMLPAndDynamicsCert` | OpenTheory.Specs.Generative.PredictiveTheoryMaster.CoreNo… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Specs.Generative.PredictiveTheoryMaster.FullPredictiveDLCert` | OpenTheory.Specs.Generative.PredictiveTheoryMaster.FullPr… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung3SequencesICLCert` | OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung3S… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung4DepthAndContinuousTransferCert` | OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung4D… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung5GenerativeDROAndBridgeCert` | OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung5G… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.abs_min_one_sq_sub_le` | \|min 1 (r ^ 2) - min 1 (r_1 ^ 2)\| ≤ 2 * \|r - r_1\| | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.clippedSqLoss` | OpenTheory.TrajectoryGeneralization.clippedSqLoss r r_1 r… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | { observable := OpenTheory.Observable.property v_Property… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := v_Domain.pair v_… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := (OpenTheory.Doma… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Spec.Target` | ¬{ observable := v_Observable, domain := OpenTheory.Domai… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Specs.Generative.PredictiveTheoryMaster.CoreNonlinearMLPAndDynamicsCert` | OpenTheory.Specs.Generative.PredictiveTheoryMaster.CoreNo… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Specs.Generative.PredictiveTheoryMaster.FullPredictiveDLCert` | OpenTheory.Specs.Generative.PredictiveTheoryMaster.FullPr… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung3SequencesICLCert` | OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung3S… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung4DepthAndContinuousTransferCert` | OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung4D… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung5GenerativeDROAndBridgeCert` | OpenTheory.Specs.Generative.PredictiveTheoryMaster.Rung5G… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.abs_min_one_sq_sub_le` | \|min 1 (r ^ 2) - min 1 (r_1 ^ 2)\| ≤ 2 * \|r - r_1\| | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.clippedSqLoss` | OpenTheory.TrajectoryGeneralization.clippedSqLoss r r_1 r… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.clippedSqLoss` | \|OpenTheory.TrajectoryGeneralization.clippedSqLoss r r_1… | `85c44791` | 30 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.paramLossLipConst` | 0 ≤ OpenTheory.TrajectoryGeneralization.paramLossLipConst… | `227fa081` | 7 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | ∃ models, (∀ g ∈ models, g ∈ OpenTheory.TrajectoryGeneral… | `d899f458` | 2 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | have ρ := r * OpenTheory.TransformerGeneralization.transf… | `03a0b6d9` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | v_Parameters ∈ OpenTheory.TrajectoryGeneralization.trajec… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | v_Parameters ∈ OpenTheory.TrajectoryGeneralization.trajec… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | have ρ := r * OpenTheory.TransformerGeneralization.transf… | `ebf3236d` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TransformerGeneralization.iclTotalRiskBound` | 2 * ((↑k - 1) * r_1 * Real.exp (-r_2 - ↑k_1 * r_3 * r_4))… | `f2fb62c4` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TransformerGeneralization.iclTotalRiskBound` | OpenTheory.TransformerGeneralization.iclTotalRiskBound r … | `a48273c3` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.TransformerGeneralization.layerParameterPerturbationEnvelope` | OpenTheory.TransformerGeneralization.layerParameterPertur… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.TransformerGeneralization.layerParameterPerturbationEnvelope` | OpenTheory.TransformerGeneralization.layerParameterPertur… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TransformerGeneralization.transformerLossLipConst` | 0 ≤ OpenTheory.TransformerGeneralization.transformerLossL… | `5c0cd0b8` | 1 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TransformerGeneralization.transformerParamLoss` | \|OpenTheory.TransformerGeneralization.transformerParamLo… | `7cf66269` | 3 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TransformerGeneralization.transformerStackLip` | OpenTheory.TransformerGeneralization.transformerStackLip … | `c62f726c` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.TransformerGeneralization.transformerStackLip` | 0 ≤ OpenTheory.TransformerGeneralization.transformerStack… | `160dbd0a` | 2 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.abs_mean_le_of_abs_le_one` | \|(↑k)⁻¹ * ∑ i, f i\| ≤ 1 | `2e6084ff` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.dotProduct` | \|OpenTheory.dotProduct f g - OpenTheory.dotProduct f f_2… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.dotProduct` | OpenTheory.dotProduct f g - OpenTheory.dotProduct f f_2 =… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.dotProduct` | \|OpenTheory.dotProduct f g\| ≤ OpenTheory.l2Norm f * Ope… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.dotProduct` | \|OpenTheory.dotProduct f g - OpenTheory.dotProduct f f_2… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.dotProduct` | OpenTheory.dotProduct f g - OpenTheory.dotProduct f f_2 =… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.dotProduct` | \|OpenTheory.dotProduct f g\| ≤ OpenTheory.l2Norm f * Ope… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.frobeniusSq` | OpenTheory.frobeniusSq v_Matrix ≤ ↑k * ↑k_1 * r ^ 2 | `8af6a314` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.frobeniusSq` | √(OpenTheory.frobeniusSq v_Matrix) ≤ √↑k ∧ √(OpenTheory.f… | `9be83f0d` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.frobeniusSq` | √(OpenTheory.frobeniusSq v_Matrix) ≤ √↑k * √↑k_1 * r | `8af6a314` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.gordonThreshold` | 0 < √↑k + √↑k_1 ∧ √↑k + √↑k_1 ≤ OpenTheory.gordonThreshol… | `b44c86f8` | 1 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.l2Norm` | OpenTheory.l2Norm (OpenTheory.matVec v_Matrix f) ≤ √(Open… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.l2Norm` | OpenTheory.l2Norm f = ‖WithLp.toLp 2 f‖ | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.l2Norm` | OpenTheory.l2Norm f ^ 2 = ∑ j, f j ^ 2 | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.l2Norm` | 0 ≤ OpenTheory.l2Norm f | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.matVec` | OpenTheory.matVec v_Matrix f v_Fin = OpenTheory.dotProduc… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.l2Norm` | OpenTheory.l2Norm (OpenTheory.matVec v_Matrix f) ≤ √(Open… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.l2Norm` | OpenTheory.l2Norm f = ‖WithLp.toLp 2 f‖ | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.l2Norm` | OpenTheory.l2Norm f ^ 2 = ∑ j, f j ^ 2 | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.l2Norm` | 0 ≤ OpenTheory.l2Norm f | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.matVec` | OpenTheory.matVec v_Matrix f v_Fin = OpenTheory.dotProduc… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.predictionError` | OpenTheory.predictionError f g f_2 x ≤ 3 * (↑c ^ 2 * ‖g x… | `eb3c7843` | 1 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | (OpenTheory.rademacherAvg f g fun x => ∑ k ∈ v_Finset, ℓ … | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | (OpenTheory.rademacherAvg f g fun x => ∑ k ∈ v_Finset, ℓ … | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.rademacherAvg` | \|OpenTheory.rademacherAvg f g f_2\| ≤ 1 | `71f7027e` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | (OpenTheory.rademacherAvg f g fun x => r * f_2 x) = r * O… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | \|OpenTheory.rademacherAvg ℓ f fun x => OpenTheory.dotPro… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | (OpenTheory.rademacherAvg ℓ f fun x => OpenTheory.dotProd… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | \|(↑k)⁻¹ * ∑ i, f_2 i * (f_3 (f i) - f_3 (g i))\| ≤ \|Ope… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | (↑k)⁻¹ * ∑ i, f_2 i * (f_3 (f i) - f_3 (g i)) = OpenTheor… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | (OpenTheory.rademacherAvg f g fun x => r * f_2 x) = r * O… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | \|OpenTheory.rademacherAvg ℓ f fun x => OpenTheory.dotPro… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | (OpenTheory.rademacherAvg ℓ f fun x => OpenTheory.dotProd… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | \|(↑k)⁻¹ * ∑ i, f_2 i * (f_3 (f i) - f_3 (g i))\| ≤ \|Ope… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.rademacherAvg` | (↑k)⁻¹ * ∑ i, f_2 i * (f_3 (f i) - f_3 (g i)) = OpenTheor… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.rademacherAvg` | \|(↑k)⁻¹ * ∑ i, f_2 i * (f_3 (f i) - f_3 (g i))\| ≤ 2 * r | `c59258de` | 0 | — | 0 |
-| `ctx_setting_iid` | `OpenTheory.seedLaw` | (OpenTheory.seedLaw n k) E = ENNReal.ofReal (OpenTheory.D… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `OpenTheory.seedLaw` | (OpenTheory.seedLaw n k) E = ENNReal.ofReal (OpenTheory.D… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.subGaussianOpTail` | 0 < OpenTheory.subGaussianOpTail r ∧ OpenTheory.subGaussi… | `8d85fd3a` | 0 | — | 0 |
 | `ctx_setting_iid` | `OpenTheory.subGaussianOpTail` | OpenTheory.subGaussianOpTail r ≤ OpenTheory.subGaussianOp… | `77e14edc` | 0 | `706e6e1f`, `fdbbfc53` | 0 |
-| `ctx_setting_iid` | `Optim.Adam.State.stepCount` | (OpenTheory.Generative.adamStep f 0 x { optimizerState :=… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `Optim.Adam.State.stepCount` | (OpenTheory.Generative.iterStep (OpenTheory.Generative.ad… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `Optim.AdamW.State.stepCount` | (OpenTheory.Generative.iterStep (OpenTheory.Generative.ad… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `Optim.AdamW.State.stepCount` | (OpenTheory.Generative.adamWStep f 0 x { optimizerState :… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `Optim.Step.parameters` | (OpenTheory.Generative.sgdStep f k x v_SGDState).paramete… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `Optim.Adam.State.stepCount` | (OpenTheory.Generative.adamStep f 0 x { optimizerState :=… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `Optim.Adam.State.stepCount` | (OpenTheory.Generative.iterStep (OpenTheory.Generative.ad… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `Optim.AdamW.State.stepCount` | (OpenTheory.Generative.iterStep (OpenTheory.Generative.ad… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `Optim.AdamW.State.stepCount` | (OpenTheory.Generative.adamWStep f 0 x { optimizerState :… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `Optim.Step.parameters` | (OpenTheory.Generative.sgdStep f k x v_SGDState).paramete… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `Optim.Step.parameters` | (OpenTheory.Generative.adamWStep f k x v_AdamWState).para… | — | 0 | `be6b09e4` | 0 |
 | `ctx_setting_iid` | `ProbabilityTheory.IsMarkovKernel` | ∃ κ, (∀ (i : Fin n), ProbabilityTheory.IsMarkovKernel (κ … | `f7094e84` | 0 | — | 0 |
 | `ctx_setting_iid` | `ProbabilityTheory.IsMarkovKernel` | ProbabilityTheory.IsMarkovKernel (OpenTheory.Generative.G… | `6bd892ee` | 0 | — | 0 |
 | `ctx_setting_iid` | `ProbabilityTheory.IsMarkovKernel` | ProbabilityTheory.IsMarkovKernel (OpenTheory.Generative.a… | `93e1a35f` | 0 | — | 0 |
 | `ctx_setting_iid` | `ProbabilityTheory.cond` | (OpenTheory.Assumptions.Architecture.softmaxLaw r f)[\|{x… | `643922d7` | 8 | — | 0 |
 | `ctx_setting_iid` | `ProbabilityTheory.uniformOn` | (ProbabilityTheory.uniformOn {x \| Function.Injective x})… | `d01e9a54` | 7 | — | 0 |
-| `ctx_setting_iid` | `ProbabilityTheory.uniformOn` | ∫ (x : Bool), f x ∂ProbabilityTheory.uniformOn Set.univ =… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `ProbabilityTheory.uniformOn` | ∫ (x : Bool), f x ∂ProbabilityTheory.uniformOn Set.univ =… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `ProbabilityTheory.uniformOn` | (ProbabilityTheory.uniformOn {x \| Function.Injective x})… | `797b8801` | 1 | — | 0 |
 | `ctx_setting_iid` | `ProbabilityTheory.uniformOn` | (ProbabilityTheory.uniformOn {x \| Function.Injective x})… | `797b8801` | 1 | — | 0 |
 | `ctx_setting_iid` | `Set.Nonempty` | {x \| Function.Injective x}.Nonempty | `f84c3f20` | 1 | — | 0 |
 | `ctx_setting_iid` | `Set.iUnion` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `d4710fa8` | 1 | — | 0 |
 | `ctx_setting_iid` | `Set.iUnion` | (StatLean.StatisticalLearning.sampleLaw μ n) (⋃ t ∈ v_Fin… | `d6a5cee9` | 0 | — | 0 |
-| `ctx_setting_iid` | `Singleton.singleton` | (ProbabilityTheory.uniformOn Set.univ) {u} = 2⁻¹ | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `Singleton.singleton` | (ProbabilityTheory.uniformOn Set.univ) {u} = 2⁻¹ | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `Singleton.singleton` | ((OpenTheory.Generative.GenerativeModelingTheory.bernZMod… | `5d5baa7a` | 2 | — | 0 |
 | `ctx_setting_iid` | `Singleton.singleton` | ((OpenTheory.Generative.GenerativeModelingTheory.bernZMod… | `fdbbfc53` | 69 | — | 0 |
 | `ctx_setting_iid` | `Singleton.singleton` | (OpenTheory.Assumptions.Architecture.softmaxLaw r f) {x} … | `643922d7` | 8 | — | 0 |
-| `ctx_setting_iid` | `Singleton.singleton` | (OpenTheory.Generative.GenerativeModelingTheory.bernZMod2… | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `Singleton.singleton` | (OpenTheory.Generative.GenerativeModelingTheory.bernZMod2… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `Singleton.singleton` | (OpenTheory.Generative.GenerativeModelingTheory.bernZMod2… | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `Singleton.singleton` | (OpenTheory.Generative.GenerativeModelingTheory.bernZMod2… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `StatLean.StatisticalLearning.IsERM` | StatLean.StatisticalLearning.IsERM (↑v_Finset) ℓ f (OpenT… | `df3fc2a8` | 7 | — | 0 |
-| `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | ↑n * StatLean.StatisticalLearning.empRisk ℓ v_Sample x = … | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | ↑n * StatLean.StatisticalLearning.empRisk ℓ v_Sample x = … | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | (StatLean.StatisticalLearning.sampleLaw μ n) {s \| r * ↑n… | `cb316198` | 0 | — | 0 |
-| `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | StatLean.StatisticalLearning.empRisk (OpenTheory.Quantize… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | StatLean.StatisticalLearning.empRisk (OpenTheory.Quantize… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `58d0bc91` | 0 | — | 0 |
 | `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `58d0bc91` | 0 | — | 0 |
 | `ctx_setting_iid` | `StatLean.StatisticalLearning.empRisk` | (StatLean.StatisticalLearning.sampleLaw v_Population.law … | `2523f923` | 0 | — | 0 |
@@ -3024,11 +4270,11 @@
 | `ctx_setting_iid` | `StatLean.StatisticalLearning.risk` | StatLean.StatisticalLearning.risk μ ℓ x ∈ Set.Icc 0 1 | `f59f37d8` | 2 | — | 0 |
 | `ctx_setting_iid` | `StatLean.StatisticalLearning.risk` | ∫ (z : α), Real.exp (-r * ℓ x z) ∂μ ≤ 1 - (1 - Real.exp (… | `f59f37d8` | 2 | — | 0 |
 | `ctx_setting_iid` | `TorchLean.Tensor.getScalar` | (OpenTheory.InContextRetrieval.maskTensor (OpenTheory.Gen… | `ed9c10f7` | 0 | — | 0 |
-| `ctx_setting_iid` | `WithLp.ofLp` | \|v_Parameters.ofLp v_Fin\| ≤ ‖v_Parameters‖ | `be6b09e4` | 233 | — | 0 |
-| `ctx_setting_iid` | `ZMod.commRing` | f + f = 0 | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `WithLp.ofLp` | \|v_Parameters.ofLp v_Fin\| ≤ ‖v_Parameters‖ | `be6b09e4` | 235 | — | 0 |
+| `ctx_setting_iid` | `ZMod.commRing` | f + f = 0 | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `deriv` | (∀ (t : ℝ), deriv (fun s => (g s).transpose * g s - f_2 s… | `fe6795cd` | 0 | — | 0 |
 | `ctx_setting_iid` | `entropyIntegralTrunc` | s.sampling {d \| ∃ θ, 2 * (4 * r + 12 / √↑n * entropyInte… | `0b12b12e` | 0 | — | 0 |
-| `ctx_setting_iid` | `tsum` | ∑' (x_1 : α), OpenTheory.BinomialTail.uniformWeight E x_1… | `be6b09e4` | 233 | — | 0 |
+| `ctx_setting_iid` | `tsum` | ∑' (x_1 : α), OpenTheory.BinomialTail.uniformWeight E x_1… | `be6b09e4` | 235 | — | 0 |
 | `ctx_setting_iid` | `tsum` | ∑' (p : (i : α) × f i), g p.fst * ℓ p.fst p.snd ≤ 1 | `42fef4a2` | 0 | — | 0 |
 | `ctx_setting_wellposed` | `Measurable` | Measurable (OpenTheory.Assumptions.Canonical.initLast k) | `9c43b091` | 73 | — | 0 |
 | `ctx_setting_wellposed` | `Measurable` | Measurable (OpenTheory.Assumptions.Instances.ModularAddit… | `3805326c` | 0 | — | 0 |
@@ -3427,6 +4673,7 @@
 | `ctx_singular_slt` | `Set.Ioi` | ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∀ (f : ℝ → OpenTh… | `92d448c1` | 0 | — | 0 |
 | `ctx_singular_slt` | `WithLp.ofLp` | MeasureTheory.volume {y \| ∃ i, y.ofLp i = 0} = 0 | `980b4b63` | 103 | — | 0 |
 | `ctx_singular_slt` | `WithLp.ofLp` | ∃ i, v_EuclideanSpace.ofLp i = 0 ∧ f i ≠ 0 | `63a0ea03` | 0 | — | 0 |
+| `ctx_sota_architectures` | `Nat.Prime` | ∃ α_c β η wd ropeAngles ν T_conv, 0 < α_c ∧ α_c < 3 / 4 ∧… | — | 0 | — | 1 |
 | `ctx_training_dynamics` | `Continuous` | Continuous f | `f7a2174a` | 2 | `4f6f2813` | 0 |
 | `ctx_training_dynamics` | `ContinuousLinearMap.comp` | OpenTheory.KernelRidge.kernelHessian v_ContinuousLinearMa… | `4f6f2813` | 247 | — | 0 |
 | `ctx_training_dynamics` | `ContinuousLinearMap.comp` | v_ContinuousLinearMap ∘SL OpenTheory.RidgeRisk.hessianInv… | `f9447632` | 7 | — | 0 |
@@ -3891,7 +5138,7 @@
 
 ## Multi-Polarity `(Region × Claim Template)` Generative Frontier Grid
 
-*Showing 1190 boundary cells (3132 purely `inherited-proved` interior cells collapsed — see `frontier-brackets.json` for full cell index).*
+*Showing 1505 boundary cells (4210 purely `inherited-proved` interior cells collapsed — see `frontier-brackets.json` for full cell index).*
 
 | Context | Region | Claim Template | Cell Status | Proved / Inherited+ | Disproved / Inherited− | Open Conjectures |
 |---|---|---|---|---:|---:|---:|
@@ -3980,10 +5227,12 @@
 | `ctx_expanded_assumptions` | ∀ (b : Fin k → Bool), ∃ h ∈ v_Finset,… [591e95] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_expanded_assumptions` | MeasureTheory.IsProbabilityMeasure P ∧… [7558b1] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) [b7fa9a] | `risk_upper` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | NeZero p [160532] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_expanded_assumptions` | OpenTheory.Generative.ExpandedAssumpti… [03724b] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_expanded_assumptions` | ctx.adaptLaw = ctx.pretrainSetting.law [ad750f] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_expanded_assumptions` | ∀ (j : Fin (n / k)), MeasureTheory.Mea… [686132] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
 | `ctx_expanded_assumptions` | v_Finset.Nonempty [00cdbf] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | NeZero q ∧ NeZero p [bbfc4b] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
 | `ctx_expanded_assumptions` | OpenTheory.Assumptions.Sampling.IID P… [0d623f] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
 | `ctx_expanded_assumptions` | MeasureTheory.IsProbabilityMeasure P [c82689] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_feature_learning` | ⊤ (empty assumptions) [732a18] | `identifiable` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
@@ -4052,6 +5301,8 @@
 | `ctx_feature_learning` | ∀ (x : Fin k → ZMod 2), \|OpenTheory.G… [7284d8] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_feature_learning` | ⊤ (empty assumptions) [732a18] | `sample_complexity` | `open-frontier` | 0 / 0 | 0 / 0 | 2 |
 | `ctx_feature_learning` | OpenTheory.Generative.ContinuousFeatur… [97c182] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_folded_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 2… [ee3d1b] | `opt_error` | `open-frontier` | 0 / 0 | 0 / 0 | 1 |
+| `ctx_folded_modadd` | ⊤ (empty assumptions) [43fb16] | `sample_complexity` | `open-frontier` | 0 / 0 | 0 / 0 | 1 |
 | `ctx_full` | ContinuousYZ(g) ∧ ContinuousXY(f) [7c8da0] | `stability_robustness` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_full` | ContinuousXY(f) [e1cf11] | `stability_robustness` | `covered-mixed` | 1 / 0 | 1 / 1 | 0 |
 | `ctx_full` | LipschitzXY(L₁, f) ∧ LipschitzYZ(L₂, g) [79b2b5] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
@@ -4162,10 +5413,42 @@
 | `ctx_info_theory` | LipschitzWith c f ∧ MeasureTheory.IsPr… [c1a14b] | `stability_robustness` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
 | `ctx_info_theory` | OpenTheory.Probability.IsCoupling μ μ_… [5978de] | `stability_robustness` | `covered-proved` | 2 / 6 | 0 / 0 | 0 |
 | `ctx_info_theory` | LipschitzWith c f ∧ OpenTheory.Probabi… [5b7388] | `stability_robustness` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
-| `ctx_instance_modularaddition` | ⊤ (empty assumptions) [49df82] | `risk_upper` | `covered-proved` | 4 / 0 | 0 / 0 | 0 |
-| `ctx_instance_modularaddition` | NeZero p ∧ OpenTheory.Assumptions.Popu… [a573a2] | `risk_upper` | `covered-proved` | 1 / 5 | 0 / 0 | 0 |
-| `ctx_instance_modularaddition` | NeZero p [b04865] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [b706d8] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | s_1 ∈ OpenTheory.Assumptions.Instances… [5a0e3d] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [18210e] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p [8218f9] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ ¬q ∣ p [81b4d0] | `risk_upper` | `covered-proved` | 5 / 33 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | 3 ≤ p [171db5] | `risk_upper` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5… [766190] | `risk_upper` | `covered-proved` | 1 / 44 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero p ∧ OpenTheory.Assumptions.Popu… [ed9086] | `risk_upper` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ q ≤ p [619ec2] | `risk_upper` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [b706d8] | `risk_upper` | `covered-proved` | 10 / 34 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ ¬q ∣ p ∧ 1 < p [d78f10] | `risk_upper` | `covered-proved` | 2 / 38 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero p ∧ OpenTheory.Assumptions.Inst… [d699e7] | `risk_upper` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero p [1fae0c] | `risk_upper` | `covered-mixed` | 1 / 10 | 0 / 3 | 0 |
+| `ctx_instance_foldedmodularaddition` | Odd p ∧ NeZero q ∧ NeZero p [b85dd8] | `risk_upper` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [b19d10] | `risk_upper` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ p ≤ q [d10342] | `risk_upper` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [18210e] | `risk_upper` | `covered-proved` | 2 / 33 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p [8218f9] | `risk_upper` | `covered-mixed` | 22 / 11 | 2 / 1 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ OpenTheory.Assumptions.Inst… [a52fc9] | `risk_upper` | `covered-proved` | 1 / 44 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime q ∧ q… [502894] | `risk_upper` | `covered-mixed` | 0 / 34 | 1 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | OpenTheory.Assumptions.Instances.Folde… [bee126] | `risk_upper` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [fd49cb] | `risk_upper` | `covered-mixed` | 0 / 33 | 1 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) [bdb2b6] | `risk_upper` | `covered-mixed` | 10 / 0 | 0 / 3 | 0 |
+| `ctx_instance_foldedmodularaddition` | Nat.Prime k ∧ Nat.Prime k_1 ∧ k_1 < k [accc44] | `risk_upper` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ q < p [015b53] | `risk_upper` | `covered-mixed` | 1 / 33 | 0 / 1 | 0 |
 | `ctx_instance_parity` | ⊤ (empty assumptions) [e88a07] | `risk_upper` | `covered-proved` | 4 / 0 | 0 / 0 | 0 |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) [fb81e2] | `identifiable` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_instance_relabelledmodularaddition` | NeZero p [69b42b] | `identifiable` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
+| `ctx_instance_relabelledmodularaddition` | NeZero p ∧ s_1 ∈ OpenTheory.Assumption… [f95056] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_instance_relabelledmodularaddition` | NeZero p ∧ 3 ≤ p [2bbad4] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_instance_relabelledmodularaddition` | NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [fe963a] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) [fb81e2] | `risk_upper` | `covered-proved` | 11 / 0 | 0 / 0 | 0 |
+| `ctx_instance_relabelledmodularaddition` | NeZero p [69b42b] | `risk_upper` | `covered-proved` | 11 / 11 | 0 / 0 | 0 |
+| `ctx_instance_relabelledmodularaddition` | ∀ (b : ZMod p), b ≠ π 0 → OpenTheory.A… [f91e3e] | `risk_upper` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
+| `ctx_instance_relabelledmodularaddition` | ∀ (b : ZMod p), b ≠ z_1 → OpenTheory.A… [edf974] | `risk_upper` | `covered-proved` | 1 / 22 | 0 / 0 | 0 |
+| `ctx_instance_relabelledmodularaddition` | ∀ (b : ZMod p), OpenTheory.Assumptions… [6c3da5] | `risk_upper` | `covered-proved` | 1 / 22 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | v_MLP.first.bias = 0 ∧ v_MLP.second.bi… [e2a7b1] | `approx_error` | `covered-proved` | 1 / 15 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k),… [38a956] | `approx_error` | `covered-proved` | 1 / 16 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | OpenTheory.Grammar.Properties.IsPiecew… [d78bbf] | `approx_error` | `covered-proved` | 2 / 15 | 0 / 0 | 0 |
@@ -4182,7 +5465,8 @@
 | `ctx_l3_contexts` | OpenTheory.OnRegion.certify v_Net v_Ru… [63a507] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | Nonempty α ∧ Nonempty β ∧ MeasureTheor… [dc4087] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | OpenTheory.Generative.GuardedContamina… [b2a198] | `identifiable` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) [8a6efd] | `identifiable` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) [8a6efd] | `identifiable` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_l3_contexts` | ProbabilityTheory.IsMarkovKernel κ [d4cd34] | `identifiable` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
 | `ctx_l3_contexts` | OpenTheory.Generative.GuardedSelection… [b98d5c] | `identifiable` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | MeasureTheory.IsProbabilityMeasure ctx… [87662a] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | OpenTheory.Generative.GuardedWithoutRe… [1147a8] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
@@ -4225,6 +5509,278 @@
 | `ctx_l3_contexts` | ∀ (θ : α), (f_2 θ).bias = 0 ∧ ∀ (θ : α… [79d9a3] | `risk_upper` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Si… [56aee4] | `risk_upper` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | OpenTheory.OnRegion.certify v_Net v_Ru… [a6f8c4] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero k [d8c603] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ᶠ (p : ℕ) in Filter.atTop, ↑(g p) ≤ ↑… [2ffdfb] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 0 < r [a6a053] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ k ∧ 2 * p ≤… [01a2ac] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ Real.log (1 / r_1) / (8 * r… [1be4d3] | `bridge_blackbox` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `bridge_blackbox` | `covered-proved` | 5 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p [0caff9] | `bridge_blackbox` | `covered-proved` | 3 / 5 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ f ∈ OpenTheory.Assumptions.… [f47a6d] | `bridge_blackbox` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ r + r_1 ≤ (OpenT… [8af140] | `bridge_blackbox` | `covered-proved` | 1 / 13 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 0 ≤ r_1 [c9bd20] | `bridge_blackbox` | `covered-proved` | 1 / 5 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.A… [08a565] | `bridge_blackbox` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 [43935f] | `bridge_blackbox` | `covered-proved` | 4 / 9 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [5ab112] | `bridge_blackbox` | `covered-proved` | 2 / 8 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r + r_1 ≤ (OpenTheory.Bridg… [7b4b29] | `bridge_blackbox` | `covered-proved` | 1 / 13 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [667ca6] | `bridge_blackbox` | `covered-proved` | 1 / 15 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ e ≠ ⊤ ∧ 0 ≤ r_1 [1f0268] | `bridge_near_transfer` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 0 ≤ r_1 [c9bd20] | `bridge_near_transfer` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [667ca6] | `bridge_near_transfer` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [111146] | `bridge_untestable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Architecture.Ar… [79ca4e] | `bridge_untestable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Bridge.Instances… [d54db1] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `bridge_whitebox` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Bridge.Instances… [8303d9] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Architecture.Ar… [a873f1] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Bridge.Instances.ModArith.T… [33921a] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 [55159c] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 /… [aab774] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k [52a81a] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p [0caff9] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [ea4c62] | `identifiable` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [7cbb10] | `identifiable` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p [4799ac] | `identifiable` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [ca16c8] | `identifiable` | `covered-proved` | 1 / 5 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ k [2d4ba4] | `identifiable` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [ac7708] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), OpenThe… [a3a0d7] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1… [6b8b7c] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [2a00e0] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [29c86f] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17… [9bcf30] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 /… [aab774] | `minimax_lower` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ… [aced21] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b : ZMod p), OpenTheory.Generativ… [f6d686] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ¬q ∣ p ∧ 2 ≤ q ∧… [ec651b] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [1a1ac4] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n… [ef034b] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 6 ≤ p ∧ z ≠ z_1 [051b83] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [1f0cf0] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [a9c579] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1… [40c57f] | `minimax_lower` | `covered-proved` | 2 / 3 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [851a59] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (π : Equiv.Perm (ZMod p)), OpenTheor… [3daa0c] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p [502643] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ… [995d33] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), OpenThe… [f5abaa] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | MeasurableSet {x \| ∀ (i : Fin n), f (… [9c1709] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [30b8cc] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [168d61] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [ea4c62] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ ↑n ≤ ↑p / 12 * Rea… [ce08f3] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 4 ≤ p [0c5a60] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (f : ZMod p × ZMod p → ZMod q) (π_in… [2d5a57] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [2ce606] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (b : ZMod p), v_SparseMoE.route (z,… [6c9870] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ↑n * (↑(Fintype.card β) / e.toReal) *… [6bc1df] | `minimax_lower` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ᶠ (p : ℕ) in Filter.atTop, ↑(f p) ≤ ↑… [51320e] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z… [0352d5] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 144 * q < p ∧ Na… [7f7896] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [7cbb10] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n… [609267] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 4 ≤ p [363933] | `minimax_lower` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (π_in : Equiv.Perm (ZMod p)), OpenTh… [cb9c42] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [61923b] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ ↑k ≤ ↑p / 12 * Rea… [4b82c6] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [e60126] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (π : Equiv.Perm (ZMod p)), e ≤ (f π)… [4ae4a0] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n… [93d0c6] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1… [bc646c] | `minimax_lower` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [65d685] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [54ecb2] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 6 ≤ p [5d74fd] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [5f688c] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [c90f80] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [16862f] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [a1f522] | `minimax_lower` | `covered-proved` | 3 / 3 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [421ec7] | `minimax_lower` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5… [da3691] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [1d9cec] | `minimax_lower` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_1 (… [9b0977] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [693e35] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Generative.Guard… [a7fe13] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), OpenThe… [0efe57] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [071840] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [c09f56] | `minimax_lower` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ ℓ = OpenTheory.Generative.M… [726d34] | `opt_error` | `covered-proved` | 1 / 7 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ r_3… [89067b] | `opt_error` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Real.log ((∑ y,… [ae1b17] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | Real.log ((∑ c, ∑ j, (0 - 1 / (1 + r_1… [11db30] | `opt_error` | `covered-proved` | 6 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | Real.log ((∑ c, ∑ j, (0 - 1 / ↑p ^ 2 /… [e66699] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r * (1 + r_1) ∧ r * (1… [249826] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | Real.log ((∑ c, ∑ j, (0 - 1 / (1 + r_1… [3d1b22] | `opt_error` | `covered-proved` | 1 / 7 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | Real.log ((∑ y, ∑ j, (0 - 1 / ↑p ^ 2 /… [cdb4ad] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1… [3caf7c] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 2 ≤ k ∧ 5 ≤ p… [75db42] | `opt_error` | `open-frontier` | 0 / 0 | 0 / 0 | 1 |
+| `ctx_relabelled_modadd` | NeZero q ∧ Real.log ((∑ y, ∑ j, (0 - 1… [814c11] | `opt_error` | `covered-proved` | 6 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [ce2806] | `risk_upper` | `covered-proved` | 1 / 195 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p [8f8f84] | `risk_upper` | `covered-proved` | 2 / 235 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (k : Fin p), v_TwoLayerFactorState.a… [6443d9] | `risk_upper` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [b9ace2] | `risk_upper` | `covered-proved` | 1 / 197 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 3 ≤ p [152c30] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [2790ef] | `risk_upper` | `covered-proved` | 1 / 251 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.A… [1bc08e] | `risk_upper` | `covered-proved` | 1 / 237 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [47ea0e] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [b53ffc] | `risk_upper` | `covered-proved` | 1 / 249 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Gener… [488a21] | `risk_upper` | `covered-proved` | 2 / 242 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ k_1 ≤ k [a32dbb] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0… [ebeaec] | `risk_upper` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 8 * OpenTheory.Generative.F… [d07afc] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0… [424598] | `risk_upper` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 0 ≤ r [8e811c] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ 0 <… [761f05] | `risk_upper` | `covered-proved` | 1 / 245 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (s : Fin (4 * p)), ↑s < 2… [c31247] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1… [72baff] | `risk_upper` | `covered-proved` | 1 / 244 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Generative.Relab… [b53092] | `risk_upper` | `covered-proved` | 7 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 [515563] | `risk_upper` | `covered-proved` | 7 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ↑k * (6 / ↑p) ≤ Real.log ↑(… [3c3859] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2 ∧ 2… [f6ece6] | `risk_upper` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17… [26d566] | `risk_upper` | `covered-mixed` | 1 / 249 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [8c39d7] | `risk_upper` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ q ∧ 2 ≤ p [2071a4] | `risk_upper` | `covered-proved` | 1 / 242 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | Nonempty β ∧ e ≤ 1 [e8e143] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 ≤ p [5b43f0] | `risk_upper` | `covered-mixed` | 2 / 39 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | Nat.Prime k ∧ k < p [d8c604] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 1 ≤ r ∧ MeasurableSet E ∧ MeasureTheor… [236d68] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ s ∈ OpenTheory.Assumptions.… [2ed8a0] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | v_String ∈ OpenTheory.Bridge.Instances… [5ca419] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `risk_upper` | `covered-mixed` | 39 / 0 | 2 / 5 | 0 |
+| `ctx_relabelled_modadd` | ∀ h ∈ OpenTheory.Assumptions.Instances… [4b857b] | `risk_upper` | `covered-proved` | 1 / 248 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [0fbd25] | `risk_upper` | `covered-proved` | 1 / 194 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Generative.Guard… [641c63] | `risk_upper` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [f95923] | `risk_upper` | `covered-proved` | 1 / 194 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [d5f084] | `risk_upper` | `covered-proved` | 1 / 237 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * R… [6f9fe9] | `risk_upper` | `covered-proved` | 2 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [d3496b] | `risk_upper` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.ExpandedAssumpti… [9c846c] | `risk_upper` | `covered-proved` | 1 / 199 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [b2ef18] | `risk_upper` | `covered-mixed` | 0 / 193 | 1 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p ∧ 2 ≤ q ∧… [e5c894] | `risk_upper` | `covered-proved` | 1 / 246 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | v_Fin ≠ v_Fin_1 ∧ r_1 ≤ f v_Fin - f v_… [4db4f4] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ 1… [9dadb8] | `risk_upper` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [e8cdaf] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p [9281ba] | `risk_upper` | `covered-mixed` | 1 / 188 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k [52a81a] | `risk_upper` | `covered-proved` | 4 / 188 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 ≤ k ∧ 0 < r ∧ r ≤ 1 [3c0dd4] | `risk_upper` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | v_TwoLayerFactorState.b x = √(f x) ∧ v… [414e28] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 < r_2… [3c7d4d] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ 0 < r ∧ r ≤ 1 [3321be] | `risk_upper` | `covered-mixed` | 1 / 188 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | NeZero p [0caff9] | `risk_upper` | `covered-mixed` | 148 / 39 | 1 / 4 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ∃ f_1 ∈ OpenTheo… [7a8cee] | `risk_upper` | `covered-proved` | 1 / 245 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ π_1 ≠ π_2 [bdf125] | `risk_upper` | `covered-proved` | 1 / 238 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.RelabelledModAdd… [9f5e5e] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero k [d8c603] | `risk_upper` | `covered-proved` | 7 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p [502643] | `risk_upper` | `covered-mixed` | 3 / 189 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.ExpandedAssumpti… [4fff8e] | `risk_upper` | `covered-proved` | 1 / 192 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b : ZMod p), OpenTheory.Generativ… [2288fe] | `risk_upper` | `covered-proved` | 1 / 238 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1)… [1d9ef6] | `risk_upper` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ q ∧ q < p [80ac23] | `risk_upper` | `covered-proved` | 1 / 238 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r ≤ 1 / 2 ∧ 0 < r_2 ∧ r * (… [a77907] | `risk_upper` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [e61d85] | `risk_upper` | `covered-proved` | 1 / 194 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Generative.Guard… [0aabb4] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Generative.Relab… [0c3973] | `risk_upper` | `covered-proved` | 1 / 236 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ 8 * ↑p * Re… [05bad3] | `risk_upper` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 5 ≤ k ∧ Nat.Prime k ∧ Nat.Prime k_1 ∧… [a8c4c7] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1)… [bae114] | `risk_upper` | `covered-proved` | 1 / 43 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [168d61] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [607a45] | `risk_upper` | `covered-mixed` | 0 / 250 | 1 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r [2bee73] | `risk_upper` | `covered-mixed` | 1 / 236 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ ↑n ≤ ↑p / 12 * Rea… [ce08f3] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | k_2 ≤ k * k ∧ k_1 ≤ k * k ∧ 2 * (3 * k… [cfda4f] | `risk_upper` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 4 ≤ p [0c5a60] | `risk_upper` | `covered-proved` | 3 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 0 ≤ r ∧ r ≤ 1 [1dcc7f] | `risk_upper` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ r_4… [ef9d7d] | `risk_upper` | `covered-proved` | 1 / 191 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | s ∈ OpenTheory.Bridge.RetaskBound (Ope… [779d17] | `risk_upper` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (k : Fin p), v_TwoLayerFactorState.b… [eb2e23] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (i : Fin k), f i ∉ OpenTheory.Genera… [8500c5] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | v_Prod ∉ OpenTheory.Generative.FoldedM… [2122dc] | `risk_upper` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r ≠ 0 ∧ 2 ≤ p [21ea69] | `risk_upper` | `covered-proved` | 1 / 192 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ π_1 ≠ π_2 [62b06a] | `risk_upper` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z… [0352d5] | `risk_upper` | `covered-proved` | 4 / 257 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p [1b899a] | `risk_upper` | `covered-proved` | 2 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 8 * ↑p * Real.log (4 * ↑p /… [e56cb9] | `risk_upper` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 1 ≤ k [41ef94] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p [4799ac] | `risk_upper` | `covered-mixed` | 48 / 187 | 1 / 2 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 * p ≤ k_1 ∧ 1… [29ef90] | `risk_upper` | `covered-proved` | 1 / 244 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [6bf783] | `risk_upper` | `covered-proved` | 4 / 40 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [2e6e77] | `risk_upper` | `covered-mixed` | 0 / 245 | 1 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [1708ce] | `risk_upper` | `covered-proved` | 1 / 245 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [6a677c] | `risk_upper` | `covered-proved` | 1 / 249 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [8bbd2b] | `risk_upper` | `covered-proved` | 1 / 250 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ f ∈ OpenTheory.Assumptions.… [6b626e] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : StatLean.StatisticalLearning.Sa… [54c590] | `risk_upper` | `covered-proved` | 1 / 44 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k [af2d45] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r + (↑p - 1) * r_1 ≠ 0 ∧ r… [d30b98] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [b69f1d] | `risk_upper` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 * 3 ^ 14 ≤ p [a23d9e] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 ≤ k [a8f0dc] | `risk_upper` | `covered-proved` | 3 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (y : ZMod q) (j : Fin (2 * p)), Open… [09cadf] | `risk_upper` | `covered-proved` | 1 / 243 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r [95c725] | `risk_upper` | `covered-mixed` | 1 / 187 | 0 / 2 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ r * (1 + r_1) <… [0406e8] | `risk_upper` | `covered-proved` | 1 / 237 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (u : ℝ), HasDerivAt f (g u) u ∧ NeZe… [fa32cb] | `risk_upper` | `covered-proved` | 3 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ↑v_Fin ≠ 0 [fc0d60] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 * k_1 ≤ k * k ∧ 8 ≤ k [b248a1] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q < p [97d01c] | `risk_upper` | `covered-mixed` | 2 / 235 | 0 / 2 | 0 |
+| `ctx_relabelled_modadd` | NeZero k ∧ NeZero p ∧ k < p [fd1bda] | `risk_upper` | `covered-proved` | 1 / 196 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod… [9f2ed7] | `risk_upper` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [059b68] | `risk_upper` | `covered-proved` | 1 / 248 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero k ∧ NeZero p [b09fb3] | `risk_upper` | `covered-proved` | 2 / 194 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.A… [91186a] | `risk_upper` | `covered-proved` | 2 / 242 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ h ∈ OpenTheory.Assumptions.Instances… [2678f5] | `risk_upper` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 12 ≤ k ∧ 2 * k_1 ≤ k * k [fb9805] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.ExpandedAssumpti… [1741a8] | `risk_upper` | `covered-proved` | 1 / 251 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (d : StatLean.Statistical… [d7f1c7] | `risk_upper` | `covered-proved` | 1 / 189 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ q [168d17] | `risk_upper` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ (OpenTheory.Probability.tvD… [da4e14] | `risk_upper` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [6780a1] | `risk_upper` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero k ∧ 2 ≤ k [3e8236] | `risk_upper` | `covered-proved` | 1 / 49 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ r < r_1 [a617e3] | `risk_upper` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ↑n ≤ ↑p / 8 * Re… [3c99bb] | `risk_upper` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [be9fef] | `risk_upper` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [8df7a8] | `risk_upper` | `covered-proved` | 2 / 250 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [5ab112] | `risk_upper` | `covered-mixed` | 7 / 238 | 0 / 2 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ π 0 [dac923] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ Differentiable ℝ f [2014bc] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 ∧ 5 ≤ p [61fb4c] | `risk_upper` | `covered-proved` | 1 / 194 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r_1 ≠ 0 [7d3f4a] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [7f1921] | `risk_upper` | `covered-proved` | 1 / 248 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | k_2 ≤ k * k ∧ 2 * (3 * k - 3) - 6 ≤ k_… [f66203] | `risk_upper` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p [e79553] | `risk_upper` | `covered-mixed` | 1 / 187 | 0 / 2 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17… [730213] | `risk_upper` | `covered-proved` | 3 / 250 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (i : Fin k), v_LTISSM.A_d… [57eeca] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Instances.ModAri… [09977e] | `risk_upper` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5… [da3691] | `risk_upper` | `covered-proved` | 4 / 245 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b : ZMod p), OpenTheory.Generativ… [a6e444] | `risk_upper` | `covered-proved` | 1 / 192 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [8b60cd] | `risk_upper` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [ca16c8] | `risk_upper` | `covered-proved` | 1 / 241 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [b33328] | `risk_upper` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [dd6925] | `risk_upper` | `covered-proved` | 1 / 248 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (k : Fin p), v_TwoLayerFactorState.a… [b92c5e] | `risk_upper` | `covered-proved` | 1 / 237 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 * p ≤ k_1 ∧ 1 ≤ k [d340e0] | `risk_upper` | `covered-proved` | 3 / 192 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [071840] | `risk_upper` | `covered-mixed` | 0 / 235 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | 0 < r [a6a053] | `risk_upper` | `covered-mixed` | 0 / 39 | 0 / 2 | 0 |
+| `ctx_relabelled_modadd` | ∀ h ∈ OpenTheory.Assumptions.Instances… [164158] | `risk_upper` | `covered-proved` | 2 / 249 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ (OpenTheory.Prob… [b99aa5] | `risk_upper` | `covered-proved` | 1 / 238 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ k [2d4ba4] | `risk_upper` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [cc1b07] | `risk_upper` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 [55159c] | `risk_upper` | `covered-proved` | 2 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod… [f6dd62] | `risk_upper` | `covered-proved` | 1 / 238 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∃ f_1 ∈ OpenTheory.Assumpti… [fa8fb8] | `risk_upper` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ OpenTheory.G… [b87949] | `risk_upper` | `covered-proved` | 1 / 236 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ ↑q * ↑q… [8894cc] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 0 < r ∧… [67d82b] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : StatLean.StatisticalLearning.Sa… [b63e39] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `stability_robustness` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ q [fdda9a] | `stability_robustness` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Instances.ModArith.Robustne… [fdffe8] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k [52a81a] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p [0caff9] | `stability_robustness` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p [502643] | `stability_robustness` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ p ∧… [0d405f] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (i : ZMod p), \|g i\| ≤ 1 / (50 * ↑p… [5c3c0a] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Instances.ModArith.Robustne… [6eb016] | `stability_robustness` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Instances.ModAri… [38bb2f] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | NeZero p [ca2831] | `bridge_blackbox` | `covered-proved` | 1 / 23 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | Nonempty α ∧ 0 ≤ r_1 [6a9db6] | `bridge_blackbox` | `covered-proved` | 1 / 23 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | OpenTheory.Bridge.LinearityZMod.voteRa… [936670] | `bridge_blackbox` | `covered-proved` | 1 / 24 | 0 / 0 | 0 |
@@ -4481,7 +6037,7 @@
 | `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β… [9f37d8] | `risk_upper` | `covered-proved` | 5 / 152 | 0 / 0 | 0 |
 | `ctx_setting_iid` | v_Finset.Nonempty [3fc2a8] | `risk_upper` | `covered-proved` | 2 / 150 | 0 / 0 | 0 |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bound… [1d7293] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `risk_upper` | `covered-mixed` | 150 / 0 | 5 / 4 | 0 |
+| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `risk_upper` | `covered-mixed` | 150 / 0 | 5 / 5 | 0 |
 | `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ ∀ (s : Fin (k_… [6b4116] | `risk_upper` | `covered-proved` | 1 / 164 | 0 / 0 | 0 |
 | `ctx_setting_iid` | v_VecAdamState.m1 x = 0 ∧ v_VecAdamSta… [bf72bd] | `risk_upper` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
 | `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤… [caa95d] | `risk_upper` | `covered-proved` | 3 / 161 | 0 / 0 | 0 |
@@ -4525,7 +6081,7 @@
 | `ctx_setting_iid` | ∀ (i : Fin k), \|f i\| ≤ 1 ∧ 0 < k [6084ff] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
 | `ctx_setting_iid` | NeZero k ∧ OpenTheory.PoolRate.Claim (… [77978b] | `risk_upper` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (M : ℕ) (p : OpenTheory.Generative.S… [b38583] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [321f46] | `risk_upper` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [321f46] | `risk_upper` | `covered-mixed` | 1 / 151 | 0 / 1 | 0 |
 | `ctx_setting_iid` | v_VecAdamState.m1 x = 0 ∧ v_VecAdamSta… [b8c497] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
 | `ctx_setting_iid` | OpenTheory.PACBayes.IsDist f ∧ ∀ (h :… [5c6c89] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
 | `ctx_setting_iid` | r_2 ∈ Set.Icc 0 1 ∧ OpenTheory.PACBaye… [2ecc12] | `risk_upper` | `covered-proved` | 1 / 154 | 0 / 0 | 0 |
@@ -4551,6 +6107,7 @@
 | `ctx_setting_iid` | 2 ≤ k [b1580d] | `risk_upper` | `covered-proved` | 5 / 151 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 <… [140136] | `risk_upper` | `covered-proved` | 1 / 156 | 0 / 0 | 0 |
 | `ctx_setting_iid` | NeZero k ∧ NeZero k_1 [d5c786] | `risk_upper` | `covered-proved` | 4 / 152 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [8e059b] | `risk_upper` | `covered-mixed` | 0 / 152 | 1 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (t : ℝ) (j : Fin k_1) (k_3 : Fin k_2… [a42ecf] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (c : β) (j : γ), OpenTheory.Generati… [393bea] | `risk_upper` | `covered-proved` | 1 / 156 | 0 / 0 | 0 |
 | `ctx_setting_iid` | 1 ≤ k [362434] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
@@ -4617,7 +6174,7 @@
 | `ctx_setting_iid` | k ≤ Fintype.card α [4c3f20] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (θ : α), 0 ≤ f θ ∧ f θ ≤ r_1 ∧ ∀ (E… [57d2b7] | `risk_upper` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [3f7058] | `risk_upper` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheor… [119a39] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheor… [119a39] | `risk_upper` | `covered-mixed` | 1 / 150 | 0 / 1 | 0 |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [cb43db] | `risk_upper` | `covered-proved` | 1 / 154 | 0 / 0 | 0 |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bound… [123910] | `risk_upper` | `covered-proved` | 2 / 152 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [c35da5] | `risk_upper` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
@@ -4637,12 +6194,16 @@
 | `ctx_setting_iid` | v_Matrix.transpose * v_Matrix = 1 ∧ v_… [54e85e] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
 | `ctx_setting_iid` | OpenTheory.PACBayes.uniformOn v_Finset… [a64ee4] | `risk_upper` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
 | `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 [0bb6a5] | `risk_upper` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `stability_robustness` | `covered-mixed` | 1 / 0 | 0 / 1 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [84637c] | `stability_robustness` | `covered-mixed` | 0 / 1 | 1 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [321f46] | `stability_robustness` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [150943] | `stability_robustness` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
 | `ctx_setting_iid` | 0 < r [c44791] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [c8651b] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [d55422] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤… [f66269] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (a b : ℝ), \|v_ActivationFunction.σ… [7d11c3] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheor… [119a39] | `stability_robustness` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
 | `ctx_setting_iid` | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ r_… [536cae] | `stability_robustness` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_setting_wellposed` | s.empRisk f x ≤ s.empRisk f y + r_1 ∧… [c36455] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) [43b091] | `gen_gap` | `covered-proved` | 4 / 0 | 0 / 0 | 0 |
@@ -4820,6 +6381,7 @@
 | `ctx_singular_slt` | 0 < r ∧ ∀ (i : Fin k), v_EuclideanSpac… [9976f3] | `risk_upper` | `covered-proved` | 1 / 79 | 0 / 0 | 0 |
 | `ctx_singular_slt` | ∀ (z : ℝ), \|f z\| ≤ r + r_1 * z ^ 2 ∧… [ed731d] | `risk_upper` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
 | `ctx_singular_slt` | r_1 < r ∧ 1 ≤ r_2 ∧ 0 < r_1 ∧ Module.f… [92c96d] | `risk_upper` | `covered-proved` | 1 / 61 | 0 / 0 | 0 |
+| `ctx_sota_architectures` | Nat.Prime p ∧ 2 * p ≤ k_1 ∧ 2 * p ≤ k… [4b71f0] | `opt_error` | `open-frontier` | 0 / 0 | 0 / 0 | 1 |
 | `ctx_training_dynamics` | 0 ≤ r_1 ∧ ∃ i, v_Tensor_1.getScalar i… [341922] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [7ffb7f] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [730528] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |

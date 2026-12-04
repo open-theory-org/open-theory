@@ -145,6 +145,7 @@
 | `cls:ctx_expanded_assumptions:17a981f356b7fa9a` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_expanded_assumptions:2059c16b12572acf` | `queries` | `provably-untestable` | `exact-prefix` | Impossible from any finite prefix of queries | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix` |
 | `cls:ctx_expanded_assumptions:2f7fb9ceab661ea7` | `queries` | `provably-untestable` | `exact-prefix` | Impossible from any finite prefix of queries | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix` |
+| `cls:ctx_expanded_assumptions:452b3350e9160532` | `queries` | `provably-untestable` | `exact-prefix` | Impossible from any finite prefix of queries | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix` |
 | `cls:ctx_expanded_assumptions:6e38ca6a47591e95` | `queries` | `provably-untestable` | `exact-prefix` | Impossible from any finite prefix of queries | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix` |
 | `cls:ctx_expanded_assumptions:728dfd8c3103724b` | `queries` | `provably-untestable` | `exact-prefix` | Impossible from any finite prefix of queries | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix` |
 | `cls:ctx_expanded_assumptions:728dfd8c3103724b` | `samples` | `provably-untestable` | `TV / sampleLaw` | Impossible from single finite dataset | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_blockSubsampled_vs_mixture` |
@@ -154,6 +155,7 @@
 | `cls:ctx_expanded_assumptions:a9f74ac0aa686132` | `samples` | `provably-untestable` | `TV` | impossible at any finite n from single-dataset samples | `OpenTheory.Bridge.Generative.bridge_iid_vs_mixture_untestable` |
 | `cls:ctx_expanded_assumptions:a9f74ac0aa686132` | `samples` | `provably-untestable` | `TV / sampleLaw` | Impossible from single finite dataset | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_blockSubsampled_vs_mixture` |
 | `cls:ctx_expanded_assumptions:b999fcad5a00cdbf` | `queries` | `provably-untestable` | `exact-prefix` | Impossible from any finite prefix of queries | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix` |
+| `cls:ctx_expanded_assumptions:bbff1ffeafbbfc4b` | `queries` | `provably-untestable` | `exact-prefix` | Impossible from any finite prefix of queries | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix` |
 | `cls:ctx_expanded_assumptions:d3270878e7034fff` | `queries` | `provably-untestable` | `exact-prefix` | Impossible from any finite prefix of queries | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix` |
 | `cls:ctx_expanded_assumptions:e1834b82e80d623f` | `queries` | `provably-untestable` | `exact-prefix` | Impossible from any finite prefix of queries | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_atTop_prefix` |
 | `cls:ctx_expanded_assumptions:e1834b82e80d623f` | `samples` | `provably-untestable` | `TV` | impossible at any finite n from single-dataset samples | `OpenTheory.Bridge.Generative.bridge_iid_vs_mixture_untestable` |
@@ -354,6 +356,8 @@
 | `cls:ctx_feature_learning:feab25c6cc2bcb31` | `queries` | `black-box-testable` | `taskDist` | exp(-2 * m * t^2) at radius (\|J^c\|/2)*(tau + t) | `OpenTheory.Bridge.locate_junta` |
 | `cls:ctx_feature_learning:feab25c6cc2bcb31` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
 | `cls:ctx_feature_learning:feab25c6cc2bcb31` | `samples` | `provably-untestable` | `sampleLaw` | Impossible from finite samples (rare heavy-tail spike) | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_isotropic_moment` |
+| `cls:ctx_folded_modadd:0cc447053eee3d1b` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_folded_modadd:a375612fde43fb16` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_full:157feb8a8c7c8da0` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
 | `cls:ctx_full:16589ddd4fe1cf11` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
 | `cls:ctx_full:3c7dd198101bdfe5` | `samples` | `bridge-open` | `unspecified` | — | `—` |
@@ -536,10 +540,41 @@
 | `cls:ctx_info_theory:ef53321c58663d56` | `samples` | `provably-untestable` | `wasserstein1` | Impossible from finite two-sample draws on unbounded ℝ | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_wasserstein1_finite` |
 | `cls:ctx_info_theory:fae20a80934f4d5e` | `samples` | `provably-untestable` | `klDiv` | Impossible from finite two-sample draws | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_klDiv_finite_or_bounded` |
 | `cls:ctx_info_theory:fae20a80934f4d5e` | `samples` | `provably-untestable` | `wasserstein1` | Impossible from finite two-sample draws on unbounded ℝ | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_wasserstein1_finite` |
-| `cls:ctx_instance_modularaddition:d346490bb549df82` | `samples` | `bridge-open` | `unspecified` | — | `—` |
-| `cls:ctx_instance_modularaddition:eda6a18bbda573a2` | `samples` | `bridge-open` | `unspecified` | — | `—` |
-| `cls:ctx_instance_modularaddition:ff3e5646ecb04865` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_foldedmodularaddition:09c3bdc27081b4d0` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:0e852eb503171db5` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_foldedmodularaddition:193f274af6766190` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:1a063f99d5ed9086` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_foldedmodularaddition:1dc38aed56619ec2` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:39466f5c75b706d8` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:3f8d26d31dd78f10` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:45f3575650d699e7` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_foldedmodularaddition:51ab92119e1fae0c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_foldedmodularaddition:5c82cd146eb85dd8` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:6173370fe7b19d10` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:65c606aa355a0e3d` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:6ff16d8176d10342` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:8499e45ea018210e` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:84d271baca8218f9` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:8db3bd617aa52fc9` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:a3768eaf35502894` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:d2554b5922bee126` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:d846ff34b2fd49cb` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_instance_foldedmodularaddition:e2090da6d7bdb2b6` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_foldedmodularaddition:e654e3c07daccc44` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_foldedmodularaddition:f6e725c238015b53` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
 | `cls:ctx_instance_parity:c9b64f50dce88a07` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:012f51dc001c80fe` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:05321b28b1fb81e2` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:1492e7adb869b42b` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:282c326098f95056` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:4d3e657c53016fd0` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:4f98e3cce22bbad4` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:7155b3dfdcb6ecc0` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:875b660bf2f91e3e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:b52f3475ca4d87cd` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:c58a0a93e7fe963a` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:d8faff109eedf974` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_instance_relabelledmodularaddition:e6645e09316c3da5` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_l3_contexts:025d8c87a00dc0ca` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
 | `cls:ctx_l3_contexts:025d8c87a00dc0ca` | `white-box` | `white-box-checkable` | `exact` | O(1) deterministic AST depth/width check | `OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable` |
 | `cls:ctx_l3_contexts:07eabc797be2a7b1` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
@@ -600,6 +635,8 @@
 | `cls:ctx_l3_contexts:886eb4f7e8bd8cf6` | `white-box` | `white-box-checkable` | `exact` | O(1) deterministic AST depth/width check | `OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable` |
 | `cls:ctx_l3_contexts:88a98008effc1ea3` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
 | `cls:ctx_l3_contexts:88a98008effc1ea3` | `white-box` | `white-box-checkable` | `exact` | O(1) deterministic AST depth/width check | `OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable` |
+| `cls:ctx_l3_contexts:9319d09b44d4cd34` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
+| `cls:ctx_l3_contexts:9319d09b44d4cd34` | `white-box` | `white-box-checkable` | `exact` | O(1) deterministic AST depth/width check | `OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable` |
 | `cls:ctx_l3_contexts:9391e817928819ed` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
 | `cls:ctx_l3_contexts:9391e817928819ed` | `white-box` | `white-box-checkable` | `exact` | O(1) deterministic AST depth/width check | `OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable` |
 | `cls:ctx_l3_contexts:968d5f9b9e002029` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
@@ -651,6 +688,252 @@
 | `cls:ctx_l3_contexts:f9527aec1b79d9a3` | `white-box` | `white-box-checkable` | `exact` | O(1) deterministic AST depth/width check | `OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable` |
 | `cls:ctx_l3_contexts:fd4cd3504456aee4` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
 | `cls:ctx_l3_contexts:fd4cd3504456aee4` | `white-box` | `white-box-checkable` | `exact` | O(1) deterministic AST depth/width check | `OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable` |
+| `cls:ctx_relabelled_modadd:0105f7bbb2ac7708` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:02f9a4fdb08894cc` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:03d31feda9ce2806` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:042d8346958f8f84` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:04a5dd5085a3a0d7` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:04cd050bcc726d34` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:054ae4a0ad6443d9` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:05739d3b1b1f0268` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:062c0634dab9ace2` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:06f48df5711be4d3` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:078f8d22d1152c30` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:0816122dcc2790ef` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:092e89282a1bc08e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:0acfc9ed8f89067b` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:0b2e5eedd647ea0e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:0c7f46800c6b8b7c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:0dfa6a5f97b53ffc` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:0f535bd535488a21` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:118f8561c6a32dbb` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:1322461975ebeaec` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:13da068e47d07afc` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:15b8eb5203d54db1` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:160f0f0749424598` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:16a0ae6397ae1b17` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:17c5ee58b82a00e0` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:180f3b51d88e811c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:19acd3734167d82b` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:19e67f492029c86f` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:19ebe49caf761f05` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:1adde3a4cfc31247` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:1bc7c3bf6fb63e39` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:1c9478068172baff` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:1e0d9fc5ceb53092` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:218a5826399bcf30` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:22e427e1d111db30` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:236200282f515563` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:2849930d983c3859` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:297cee8235f6ece6` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:2ab9d7f23caab774` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:2c17c7126626d566` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:2d47eb1d49aced21` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:2edc75b0b48c39d7` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:2f58596cb32071a4` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3362254ca7e8e143` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:33b6c354165b43f0` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:33f8aadd7dd8c604` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:34f8b797fb236d68` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:36fbf8328f2ed8a0` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:39b86ca3ca5ca419` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3b58d71dca55a92e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3c59c30ad1fdda9a` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3c6145ca3af6d686` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3d4baa475aec651b` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3d66e5feb84b857b` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3d906a53090fbd25` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3e33843efd641c63` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3eda06740ef95923` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3f435f65991a1ac4` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3fa1d0f521d5f084` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:3fb5707cd16f9fe9` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:40cba4ae64ef034b` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:41c587a314d3496b` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:41e29a88789c846c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:421352c454b2ef18` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:44432d41cb051b83` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:455f1fdaf51f0cf0` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:45616887a0e5c894` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:45a272d0c3e66699` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:485a94a10c8303d9` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:48696d18cda9c579` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:4d452077ae4db4f4` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:4d723009e89dadb8` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:5068683d0be8cdaf` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:50869554449281ba` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:5189847911fdffe8` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:51ca51b92a52a81a` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:51ea94f00a3c0dd4` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:546e96bde0414e28` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:54b115fedf3c7d4d` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:54df7504ed40c57f` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:5578da4bae3321be` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:56d79d846a0caff9` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:5930b86e25851a59` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:5a3634e91d3daa0c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:5c57eb86807a8cee` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:5d198f1962bdf125` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:5ffa6ba1269f5e5e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6031480d0cf47a6d` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:62c908c652d8c603` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
+| `cls:ctx_relabelled_modadd:650b845d0a502643` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6549bf272e4fff8e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6651ff954a2288fe` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6802192a621d9ef6` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:68a39eb30a80ac23` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:68fbd86cd4a77907` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6998615f47249826` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:69bed54f71995d33` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6b6bb485568af140` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6c0206dd9ee61d85` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6cdb258a0f0aabb4` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6e15afd9f40c3973` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6e1bf9029f05bad3` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:6e710e0408a8c4c7` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:7126f9ead6f5abaa` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:724342bd569c1709` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:724a2a3bc030b8cc` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:72f4af7bc0bae114` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:73070937e0168d61` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:73380e373fea4c62` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:75082e53a0607a45` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:75988579e92bee73` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:76dfe326cece08f3` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:792bcb8f30cfda4f` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:7a1da8e48a0c5a60` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:7b979bd00e2d5a57` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:7cd526452b1dcc7f` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:7d3960181b3d1b22` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:7dd1419fc9ef9d7d` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:7e883498542ce606` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:80456c7c33779d17` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:812226d35e0d405f` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:81da012203c9bd20` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:821d92523b6c9870` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:867b9e3ec0eb2e23` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:86b4af445a08a565` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:87cd850b868500c5` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:88a9057c8c6bc1df` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:89e443a6de51320e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:8c9f8cc78d2122dc` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:8d3efb517821ea69` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:8d71c2888962b06a` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:8e27c21d8c0352d5` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:8f2d55673a7f7896` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:8f8f62eb091b899a` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:906ba4e1f57cbb10` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:930f4d1a9de56cb9` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:9365b1b43c609267` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:941ee502e441ef94` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:94416e63f4cdb4ad` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:9520f4e05d363933` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:95cd0fb8edcb9c42` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:9673f8a7164799ac` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:9761ece0c529ef90` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:99679311556bf783` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:9b0ae7e2a72e6e77` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:9b277fae7d1708ce` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:9e9d87d6ed6a677c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:9f4ba3cbb361923b` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:a0fdad4c2a4b82c6` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:a14a2f99c88bbd2b` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:a3dbbfcc696b626e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:a3fcee8025e60126` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:a49aeb0cf354c590` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:a49f02a42f4ae4a0` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:a4b424400daf2d45` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:a6a0469165d30b98` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:a8bd4c842d93d0c6` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:a9664f177b5c3c0a` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:aa7aeec45eb69f1d` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:aaf2295843a23d9e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:ab1984daada8f0dc` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:ab74dc432e3caf7c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:abe70604b8bc646c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:adb26be39509cadf` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:ae54426bae95c725` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:aec5635e0443935f` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:afafaa958a111146` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:afe7a7d9a80406e8` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:b23d744fd4fa32cb` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:b2d0c3b58ffc0d60` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:b4b45980dbb248a1` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:b51a69f3d365d685` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:b5796aead697d01c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:b680dbb5172ffdfb` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:b68f5e146efd1bda` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
+| `cls:ctx_relabelled_modadd:b92f0febf39f2ed7` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:bc4210ebe1059b68` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:be7cf34cddb09fb3` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
+| `cls:ctx_relabelled_modadd:be8f98307791186a` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c002e265de2678f5` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c053cd65b5fb9805` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c062398b3d54ecb2` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c0f6055b201741a8` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c19c1a1632d7f1c7` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c293d5990a168d17` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c35c6490b1da4e14` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c423e17d556780a1` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c4afd267cc3e8236` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
+| `cls:ctx_relabelled_modadd:c51e33712fa617e3` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c5e169eaee3c99bb` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c79756d63f5d74fd` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c7b2a2f5a7be9fef` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c83f2b3ee18df7a8` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c8ed29730d5ab112` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c90ff42935dac923` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:c9440282c7a873f1` | `white-box` | `white-box-checkable` | `exact` | O(1) deterministic AST depth/width check | `OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable` |
+| `cls:ctx_relabelled_modadd:c9440282c7a873f1` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_relabelled_modadd:cc6ad0138779ca4e` | `white-box` | `white-box-checkable` | `exact` | O(1) deterministic AST depth/width check | `OpenTheory.Bridge.Generative.bridge_arch_depth_width_whitebox_checkable` |
+| `cls:ctx_relabelled_modadd:cc6ad0138779ca4e` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_relabelled_modadd:cf3cba70cc5f688c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:d45f2308a12014bc` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:d5c69533cb61fb4c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:d6be6c40f17d3f4a` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:d73a7302fe7f1921` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:d84cfd50dcc90f80` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:d9413429b8f66203` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:d9b873049675db42` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:da1c42fa85e79553` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:dc1649a68c6eb016` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:de0dbbc80816862f` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:dfc61f7383a1f522` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e03fdbc03f38bb2f` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e091fdb662421ec7` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e0e88db872730213` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e162c67a3157eeca` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e297c7f04009977e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e33bb9545b7b4b29` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e38c8cddf5da3691` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e474659ecea6e444` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e477ebf4081d9cec` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e4f89281b68b60cd` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e6a6f1436e9b0977` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e7c0c37f60ca16c8` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:e8a51435eb693e35` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:eb61ef8edbb33328` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:ec03b613f8a7fe13` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:ec35759fce814c11` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:ecffbdfe84dd6925` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:ed0f76e9640efe57` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f052ef2e2bb92c5e` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f06dcd1cc0d340e0` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f1182497e5071840` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f3c628c7a2a6a053` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f454221cff164158` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f489656a42b99aa5` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f4df0941f733921a` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f5643b31562d4ba4` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f7071201cccc1b07` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f777b14bea01a2ac` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
+| `cls:ctx_relabelled_modadd:f781f9956255159c` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:f93186b7abf6dd62` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:fa676438f1fa8fb8` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:fae0cb6b82bcc5d8` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:fae65a9ad8667ca6` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:fc35ad45b3b87949` | `samples` | `bridge-open` | `unspecified` | — | `—` |
+| `cls:ctx_relabelled_modadd:ff106ea5dcc09f56` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_setting_bridge_near:0155bbc684ca2831` | `queries` | `black-box-testable` | `taskDist` | exp(-2 * m * t^2) at radius (\|J^c\|/2)*(tau + t) | `OpenTheory.Bridge.locate_junta` |
 | `cls:ctx_setting_bridge_near:0155bbc684ca2831` | `queries` | `black-box-testable` | `taskDist` | Inherited query complexity O(log(1/δ)/ε²) | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_testable_superset_inherit` |
 | `cls:ctx_setting_bridge_near:0155bbc684ca2831` | `queries` | `black-box-testable` | `taskDist` | O(log(1/δ) / t²) queries (LocalToGlobal constant 1) | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_testable_group_shift_invariance` |
@@ -2142,6 +2425,11 @@
 | `cls:ctx_setting_iid:2ae5d0c355e924d1` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
 | `cls:ctx_setting_iid:2ae5d0c355e924d1` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
 | `cls:ctx_setting_iid:2ae5d0c355e924d1` | `white-box` | `white-box-checkable` | `exact-whitebox` | O(1) Nat.decLe check (0 samples) | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_finite_class_card` |
+| `cls:ctx_setting_iid:2c4e4758b884637c` | `samples` | `provably-untestable` | `TV` | impossible at any finite n from single-dataset samples | `OpenTheory.Bridge.Generative.bridge_iid_vs_mixture_untestable` |
+| `cls:ctx_setting_iid:2c4e4758b884637c` | `samples` | `provably-untestable` | `TV / sampleLaw` | Impossible from any single finite dataset of size n | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
+| `cls:ctx_setting_iid:2c4e4758b884637c` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
+| `cls:ctx_setting_iid:2c4e4758b884637c` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_setting_iid:2c4e4758b884637c` | `white-box` | `white-box-checkable` | `exact-whitebox` | O(1) Nat.decLe check (0 samples) | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_finite_class_card` |
 | `cls:ctx_setting_iid:2ce1c75bac596a32` | `samples` | `provably-untestable` | `TV` | impossible at any finite n from single-dataset samples | `OpenTheory.Bridge.Generative.bridge_iid_vs_mixture_untestable` |
 | `cls:ctx_setting_iid:2ce1c75bac596a32` | `samples` | `provably-untestable` | `TV / sampleLaw` | Impossible from any single finite dataset of size n | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_iid:2ce1c75bac596a32` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
@@ -2382,6 +2670,11 @@
 | `cls:ctx_setting_iid:5b549e753c2c0e74` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
 | `cls:ctx_setting_iid:5b549e753c2c0e74` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
 | `cls:ctx_setting_iid:5b549e753c2c0e74` | `white-box` | `white-box-checkable` | `exact-whitebox` | O(1) Nat.decLe check (0 samples) | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_finite_class_card` |
+| `cls:ctx_setting_iid:5ce11cdb688e059b` | `samples` | `provably-untestable` | `TV` | impossible at any finite n from single-dataset samples | `OpenTheory.Bridge.Generative.bridge_iid_vs_mixture_untestable` |
+| `cls:ctx_setting_iid:5ce11cdb688e059b` | `samples` | `provably-untestable` | `TV / sampleLaw` | Impossible from any single finite dataset of size n | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
+| `cls:ctx_setting_iid:5ce11cdb688e059b` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
+| `cls:ctx_setting_iid:5ce11cdb688e059b` | `white-box` | `white-box-checkable` | `exact` | O(\|O\|*\|Y\|) deterministic finite-domain loss check | `OpenTheory.Bridge.Generative.bridge_bounded01_finite_whitebox_checkable` |
+| `cls:ctx_setting_iid:5ce11cdb688e059b` | `white-box` | `white-box-checkable` | `exact-whitebox` | O(1) Nat.decLe check (0 samples) | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_finite_class_card` |
 | `cls:ctx_setting_iid:5cedb76c800816de` | `samples` | `provably-untestable` | `TV` | impossible at any finite n from single-dataset samples | `OpenTheory.Bridge.Generative.bridge_iid_vs_mixture_untestable` |
 | `cls:ctx_setting_iid:5cedb76c800816de` | `samples` | `provably-untestable` | `TV / sampleLaw` | Impossible from any single finite dataset of size n | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_iid_subfamily` |
 | `cls:ctx_setting_iid:5cedb76c800816de` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
@@ -3433,6 +3726,7 @@
 | `cls:ctx_singular_slt:ff504f1883ed731d` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
 | `cls:ctx_singular_slt:ffe742db1a92c96d` | `queries` | `provably-untestable` | `point-eval` | Impossible from finitely many point evaluations | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_analytic_and_ode` |
 | `cls:ctx_singular_slt:ffe742db1a92c96d` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
+| `cls:ctx_sota_architectures:b31ccf3a154b71f0` | `samples` | `bridge-open` | `unspecified` | — | `—` |
 | `cls:ctx_training_dynamics:00402a94efa6d8d1` | `queries` | `provably-untestable` | `exact-prefix` | Impossible from any finite horizon of trajectory queries | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_all_nat_traj` |
 | `cls:ctx_training_dynamics:00402a94efa6d8d1` | `queries` | `provably-untestable` | `point-eval` | Impossible from finitely many point evaluations | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_query_analytic_and_ode` |
 | `cls:ctx_training_dynamics:00402a94efa6d8d1` | `samples` | `provably-untestable` | `ae_eq_NullSingletonClass` | impossible at any finite n under atomless IID samples | `OpenTheory.Bridge.Generative.bridge_continuous_iid_untestable` |
@@ -4726,8 +5020,11 @@
 | `transfer-empirical-bridge-mcdiarmid` | `trained-stability` | `taskDist / McDiarmid` | `b + (B + C / wd) * ε_hat + η with failure ≤ exp(-2 m_loc t^2) + exp(-2 n wd^2 η^2 / C^2)` | `OpenTheory.Bridge.Generative.EmpiricalBridgeCert.empirical_bridge_end_to_end_guarantee` |
 | `transfer-erm-near-chain` | `trained-stability` | `taskDist` | `c * (τ + t) + 2 * sqrt (log (2 |Θ| / δ) / (2 n))` | `OpenTheory.Bridge.Chain.erm_risk_le_of_near` |
 | `transfer-fixedparam-risk` | `fixed-param` | `taskDist` | `B * ε (2 * B * ε for comparisons)` | `OpenTheory.Bridge.Holds.near` |
+| `transfer-folded-mod-near` | `fixed-param` | `taskDist` | `B * eps` | `OpenTheory.Bridge.Generative.FoldedModTester.foldedMod_near_risk_transfer` |
+| `transfer-fourier-ridge-n-independent` | `trained-stability` | `TV` | `n-independent O(p^2 / wd^2) * eps (Task 1 & Task 2)` | `OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical.bridge_fourier_ridge_n_independent_transfer_task1` |
 | `transfer-heldout-posttrain` | `heldout-posttrain` | `exact-binomial` | `Clopper-Pearson / exact binomial tail δ` | `OpenTheory.Bridge.Demo.heldout_certificate` |
 | `transfer-pureDP-trained` | `trained-stability` | `TV` | `(B + n * (B * (exp ε_dp - 1))) * ε` | `OpenTheory.Bridge.Generative.TrainedTransferBridge.bridge_pureDP_trained_learner_transfer` |
+| `transfer-relabel-group-near` | `fixed-param` | `taskDist` | `B * eps (eps = p^3 * (tau + t))` | `OpenTheory.Bridge.Generative.GroupLawTester.relabelGroup_near_risk_transfer` |
 | `transfer-ridge-n-independent` | `trained-stability` | `TV` | `(B + C / wd) * ε (n-independent; empirical ridge C = L_w * (2 * R * M_err))` | `OpenTheory.Bridge.Generative.TrainedTransferBridge.bridge_ridge_trained_learner_n_independent_transfer` |
 | `transfer-softmaxCE-zeroOne-calibration` | `fixed-param` | `softmaxCE / log 2` | `popZeroOneRisk ≤ popSoftmaxCERisk / log 2 (exact tightness on ZMod 2)` | `OpenTheory.Bridge.Generative.TrainedTransferBridge.bridge_softmaxCE_to_zeroOne_calibration_transfer` |
 | `transfer-trained-stability-near` | `trained-stability` | `TV` | `(B + n * β) * ε (tightens naive B * (n + 1) * ε via optimal maximal coupling)` | `OpenTheory.Bridge.Generative.TrainedTransferBridge.bridge_trained_learner_stability_near_transfer` |

@@ -5,32 +5,32 @@
 ## Anti-Tautology & Progress Metrics
 
 - **Signatures:** 2
-- **Structural Extension DAG Contexts:** 23
-- **Unified Propositions:** 3570
-- **Moore-Closure Assumption Classes:** 1138
-- **Total Sequents:** 2280
-  - `proved-nonvacuous`: 589
+- **Structural Extension DAG Contexts:** 27
+- **Unified Propositions:** 4532
+- **Moore-Closure Assumption Classes:** 1421
+- **Total Sequents:** 2989
+  - `proved-nonvacuous`: 661
   - `proved-antecedent-vacuous`: 1
-  - `proved-unwitnessed`: 1630
+  - `proved-unwitnessed`: 2246
   - `proved-vacuous`: 1
-  - `disproved` (polymorphic countermodels): 53
+  - `disproved` (polymorphic countermodels): 69
   - `counterexample-candidate`: 0
   - `unresolved` (budget-scoped): 1
-  - `uninvestigated`: 5
+  - `uninvestigated`: 10
   - `informal-target`: 0
-- **Substantive Compositional Leverage (`DL-1`):** `tier2-substantive` nonvacuous minimal = 584 (total `tier2-substantive` = 2172, `tier1-logical` = 49)
-- **Permanently Subset-Minimal Sequents (`proved_subset_minimal = true`):** 36
-- **Bridge Region Classifications:** 4709 (white-box=1231, testable=596, untestable=2846, bridge-open=36)
-- **Lean-Certified Bridge Transfers:** 15
+- **Substantive Compositional Leverage (`DL-1`):** `tier2-substantive` nonvacuous minimal = 656 (total `tier2-substantive` = 2855, `tier1-logical` = 54)
+- **Permanently Subset-Minimal Sequents (`proved_subset_minimal = true`):** 37
+- **Bridge Region Classifications:** 5003 (white-box=1256, testable=596, untestable=2860, bridge-open=291)
+- **Lean-Certified Bridge Transfers:** 18
 - **Lean-Certified Bridge Cards (`atlas/bridge/`):** 16
 - **Lean-Certified Spec Claims (`specs/claims/`):** 9
 - **Lean-Certified Isolation Theorems:** 10
 - **Lean-Certified Enumeration & Soundness Theorems:** 12
-- **Frontier Compression & `[L_R, U_R]` Sharp Brackets (`frontier-brackets.md`):** 2108 per-proposition frontiers (collapsed `inherited_true`=114149, `open_frontier`=6); 4322 `(Region × Template)` grid cells (`covered-proved`=1126, `inherited-proved`=3132, `covered-disproved`=11, `inherited-disproved`=4, `covered-mixed`=46, `open-frontier`=3); 1278 brackets (`sealed`=10, `open-gap`=23, `upper-only`=1180, `lower-only`=65, `open`=0)
-- **Composition Recipes vs. Logical Nesting (`composition-recipes.md`):** 13 structural recipes (`seq`/`par`/`scan`/`reparam`/`comp`) separated from 1439 logical nesting edges (`R₂ ⊂ R₁`)
-- **3-View Audit Toggle (`audit-view.md`):** 2231 substantive leaves vs. 49 audit-only leaves (`tier1-logical`=49, vacuity=2, drop-one countermodels=53)
-- **Research Work Queues (`audit-view.md`):** missing-minimality=510 (125 one countermodel away from sealing), missing-tierA-witness=1630
-- **Scope Separation (General Core vs. Task-Instance Labs vs. M1 Frozen):** core-general-dl=2250 (26 composed, 33 minimal), task-instance[modularaddition]=6 (0 composed, 0 minimal), task-instance[parity]=4 (0 composed, 0 minimal), m1-frozen-logic=20 (3 minimal)
+- **Frontier Compression & `[L_R, U_R]` Sharp Brackets (`frontier-brackets.md`):** 2780 per-proposition frontiers (collapsed `inherited_true`=163655, `open_frontier`=11); 5715 `(Region × Template)` grid cells (`covered-proved`=1399, `inherited-proved`=4210, `covered-disproved`=13, `inherited-disproved`=8, `covered-mixed`=78, `open-frontier`=7); 1748 brackets (`sealed`=22, `open-gap`=96, `upper-only`=1533, `lower-only`=97, `open`=0)
+- **Composition Recipes vs. Logical Nesting (`composition-recipes.md`):** 25 structural recipes (`seq`/`par`/`scan`/`reparam`/`comp`) separated from 1818 logical nesting edges (`R₂ ⊂ R₁`)
+- **3-View Audit Toggle (`audit-view.md`):** 2935 substantive leaves vs. 54 audit-only leaves (`tier1-logical`=54, vacuity=2, drop-one countermodels=69)
+- **Research Work Queues (`audit-view.md`):** missing-minimality=620 (145 one countermodel away from sealing), missing-tierA-witness=2246
+- **Scope Separation (General Core vs. Task-Instance Labs vs. M1 Frozen):** core-general-dl=2254 (27 composed, 32 minimal), task-instance[foldedmodularaddition]=72 (0 composed, 0 minimal), task-instance[modarith]=605 (0 composed, 2 minimal), task-instance[parity]=4 (0 composed, 0 minimal), task-instance[relabelledmodularaddition]=34 (0 composed, 0 minimal), m1-frozen-logic=20 (3 minimal)
 
 ## Exact Lean-Computed Bounded Space Counts ($G_{k,b} = \mathcal{P}_{k,b}$)
 
@@ -47,15 +47,19 @@
 | `ctx_info_theory` | ctx_prob | 41 | *(native templates)* |
 | `ctx_setting_wellposed` | ctx_prob | 55 | *(native templates)* |
 | `ctx_setting_iid` | ctx_setting_wellposed | 99 | *(native templates)* |
-| `ctx_setting_bridge_near` | ctx_borel_prob, ctx_setting_wellposed | 118 | *(native templates)* |
+| `ctx_setting_bridge_near` | ctx_borel_prob, ctx_setting_wellposed | 119 | *(native templates)* |
 | `ctx_l3_contexts` | ctx_setting_wellposed | 81 | *(native templates)* |
 | `ctx_training_dynamics` | ctx_metric | 22 | *(native templates)* |
 | `ctx_singular_slt` | ctx_borel_prob | 33 | *(native templates)* |
-| `ctx_coupled_stability_robustness` | ctx_training_dynamics, ctx_setting_bridge_near | 142 | *(native templates)* |
+| `ctx_coupled_stability_robustness` | ctx_training_dynamics, ctx_setting_bridge_near | 143 | *(native templates)* |
 | `ctx_expanded_assumptions` | ctx_l3_contexts | 93 | *(native templates)* |
 | `ctx_feature_learning` | ctx_training_dynamics, ctx_setting_iid | 115 | *(native templates)* |
 | `ctx_depth_hierarchy` | ctx_training_dynamics, ctx_l3_contexts | 101 | *(native templates)* |
 | `ctx_sequence_icl` | ctx_training_dynamics, ctx_expanded_assumptions | 111 | *(native templates)* |
 | `ctx_generative_dro` | ctx_info_theory, ctx_expanded_assumptions | 144 | *(native templates)* |
-| `ctx_instance_modularaddition` | ctx_setting_iid | 99 | *(native templates)* |
+| `ctx_relabelled_modadd` | ctx_setting_wellposed | 83 | *(native templates)* |
+| `ctx_folded_modadd` | ctx_relabelled_modadd | 90 | *(native templates)* |
+| `ctx_sota_architectures` | ctx_folded_modadd | 100 | *(native templates)* |
+| `ctx_instance_foldedmodularaddition` | ctx_setting_iid | 99 | *(native templates)* |
 | `ctx_instance_parity` | ctx_setting_iid | 99 | *(native templates)* |
+| `ctx_instance_relabelledmodularaddition` | ctx_setting_iid | 100 | *(native templates)* |

@@ -6,11 +6,11 @@
 
 - **Certifier Tool:** `tools/generative/CertifyGraph.lean` (`certified_by_lean=True`)
 - **Kernel Modes:** reflective=`env.addDeclCore + Eq.refl true`, direct=`env.addDeclCore typed wrapper + MetaM Expr extraction`, native-compose=`MetaM multi-premise DAG abstractMVars + env.addDeclCore`
-- **Audit Toggle Split:** 2231 `substantive` leaves + 49 `audit`-only leaves = 2280 total sequents (21 `inherited-true` collapsed in default frontier view)
+- **Audit Toggle Split:** 2935 `substantive` leaves + 54 `audit`-only leaves = 2989 total sequents (20 `inherited-true` collapsed in default frontier view)
 - **Allowed Axioms:** `Classical.choice`, `Quot.sound`, `propext`
-- **Observed Axioms:** `Classical.choice` (7133), `Quot.sound` (7155), `propext` (7161) (zero-axiom items: 36)
+- **Observed Axioms:** `Classical.choice` (7882), `Quot.sound` (7953), `propext` (7961) (zero-axiom items: 37)
 - **Unauthorized Axioms:** **NONE (0)**
-- **Proof Kind Counts:** `direct-lean`=2184, `formal-countermodel`=53, `native-composed`=26, `none`=6, `reflective-deriv`=11
+- **Proof Kind Counts:** `direct-lean`=2871, `formal-countermodel`=69, `native-composed`=27, `none`=11, `reflective-deriv`=11
 
 ## 2. `tier1-logical` Helpers
 
@@ -34,6 +34,11 @@
 | `seq:OpenTheory_Assumptions_Holds_satisfies_iff` | `ctx_setting_wellposed` | `proved-unwitnessed` | ∅ ⊢ OpenTheory.Assumptions.Holds (OpenTheory.Assumptions.Re… | `OpenTheory.Assumptions.Holds.satisfies_iff` | `∅` |
 | `seq:OpenTheory_Assumptions_Holds_union` | `ctx_setting_wellposed` | `proved-unwitnessed` | ∅ ⊢ OpenTheory.Assumptions.Holds (v_Region ∪ v_Region_1) f … | `OpenTheory.Assumptions.Holds.union` | `∅` |
 | `seq:OpenTheory_Assumptions_Holds_univ_iff` | `ctx_setting_wellposed` | `proved-unwitnessed` | ∅ ⊢ OpenTheory.Assumptions.Holds Set.univ f ↔ ∀ (s : OpenTh… | `OpenTheory.Assumptions.Holds.univ_iff` | `Quot.sound, propext` |
+| `seq:OpenTheory_Assumptions_Instances_RelabelledModularAddition_permEquiv_refl` | `ctx_instance_relabelledmodularaddition` | `proved-unwitnessed` | ∅ ⊢ OpenTheory.Assumptions.Instances.RelabelledModularAddit… | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv_refl` | `Quot.sound, propext` |
+| `seq:OpenTheory_Assumptions_Instances_RelabelledModularAddition_permEquiv_symm` | `ctx_instance_relabelledmodularaddition` | `proved-unwitnessed` | OpenTheory.Assumptions.Instances.RelabelledModularAddition.… | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv_symm` | `Quot.sound, propext` |
+| `seq:OpenTheory_Assumptions_Instances_RelabelledModularAddition_permEquiv_trans` | `ctx_instance_relabelledmodularaddition` | `proved-unwitnessed` | OpenTheory.Assumptions.Instances.RelabelledModularAddition.… | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.permEquiv_trans` | `Quot.sound, propext` |
+| `seq:OpenTheory_Assumptions_Instances_RelabelledModularAddition_relabelTarget_left_cancel` | `ctx_instance_relabelledmodularaddition` | `proved-unwitnessed` | OpenTheory.Assumptions.Instances.RelabelledModularAddition.… | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget_left_cancel` | `Quot.sound, propext` |
+| `seq:OpenTheory_Assumptions_Instances_RelabelledModularAddition_relabelTarget_right_cancel` | `ctx_instance_relabelledmodularaddition` | `proved-unwitnessed` | OpenTheory.Assumptions.Instances.RelabelledModularAddition.… | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget_right_cancel` | `Quot.sound, propext` |
 | `seq:OpenTheory_DeepResidualScaling_residualStep_zero_of_branchOutput_zero` | `ctx_training_dynamics` | `proved-unwitnessed` | (OpenTheory.DeepResidualScaling.branchOutput v_ResidualBran… | `OpenTheory.DeepResidualScaling.residualStep_zero_of_branchOutput_zero` | `Classical.choice, Quot.sound, propext` |
 | `seq:OpenTheory_Generative_ContinuousFeatureLearning_blindZeroInitNet_forward_zero` | `ctx_feature_learning` | `proved-unwitnessed` | v_ActivationFunction.σ 0 = 0 ⊢ (OpenTheory.Generative.Conti… | `OpenTheory.Generative.ContinuousFeatureLearning.blindZeroInitNet_forward_zero` | `Classical.choice, Quot.sound, propext` |
 | `seq:OpenTheory_Generative_ContinuousFeatureLearning_gramL_rankOneTeacher_apply` | `ctx_feature_learning` | `proved-unwitnessed` | OpenTheory.Generative.ContinuousFeatureLearning.vecNormSq g… | `OpenTheory.Generative.ContinuousFeatureLearning.gramL_rankOneTeacher_apply` | `Classical.choice, Quot.sound, propext` |
@@ -77,7 +82,7 @@
 
 | Countermodel Sequent | Context | Backs Minimal Theorem(s) | Lean Countermodel | Axioms |
 |---|---|---|---|---|
-| `seq_disproved_cm_bounded01_nonneg_drop_bounded01` | `ctx_setting_iid` | `auto_dag_0bc87816e2124d73`, `auto_dag_6303fe28173695d2`, `seq:OpenTheory_Generative_bounded01_nonneg_of_setting`, `seq:OpenTheory_Generative_zeroOne_nonneg_of_setting` | `OpenTheory.Generative.cm_bounded01_nonneg_drop_bounded01` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_cm_bounded01_nonneg_drop_bounded01` | `ctx_setting_iid` | `auto_dag_6303fe28173695d2`, `seq:OpenTheory_Generative_bounded01_nonneg_of_setting`, `seq:OpenTheory_Generative_zeroOne_nonneg_of_setting` | `OpenTheory.Generative.cm_bounded01_nonneg_drop_bounded01` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_cm_det_unif_law_drop_det` | `ctx_setting_iid` | *(floor boundary)* | `OpenTheory.Generative.cm_deterministic_uniform_law_drop_deterministic` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_cm_det_unif_law_drop_uniform` | `ctx_setting_iid` | *(floor boundary)* | `OpenTheory.Generative.cm_deterministic_uniform_law_drop_uniform` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_cm_lip_cont_drop_lip` | `ctx_training_dynamics` | `seq:OpenTheory_Generative_lipschitz_implies_continuous` | `OpenTheory.Generative.cm_lipschitz_continuous_drop_lipschitz` | `Classical.choice, Quot.sound, propext` |
@@ -96,13 +101,23 @@
 | `seq_disproved_nseq_disproved_bridgeProp_wb_precond_drop_chk` | `ctx_setting_bridge_near` | `seq:OpenTheory_Bridge_Generative_BridgePropagation_bridge_whitebox_rat_preconditioned_curvature` | `OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_precond_drop_chk` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_bridgeProp_wb_trajectoryBall_drop_chk` | `ctx_setting_bridge_near` | `seq:OpenTheory_Bridge_Generative_BridgePropagation_bridge_whitebox_rat_trajectoryBall` | `OpenTheory.Bridge.Generative.BridgePropagation.cm_bridgeProp_wb_trajectoryBall_drop_chk` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_bridge_bounded01_finite_wb_drop_chk` | `ctx_setting_bridge_near` | `seq:OpenTheory_Bridge_Generative_bridge_bounded01_finite_whitebox_checkable` | `OpenTheory.Bridge.Generative.BridgePropagation.cm_bridge_bounded01_finite_whitebox_drop_chk` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_circularConv_relabel_drop_ge4` | `ctx_relabelled_modadd` | *(floor boundary)* | `OpenTheory.Instances.ModArith.MinimalityCountermodels.cm_circularConv_relabel_drop_ge4` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_cnn_drop_locality` | `ctx_training_dynamics` | *(floor boundary)* | `OpenTheory.Generative.CoreDLWitnesses.disproved_cnn_separation_drop_locality` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_cnn_sample_ratio_drop_C_axis_gt_one` | `ctx_training_dynamics` | *(floor boundary)* | `OpenTheory.Generative.MinimalityCountermodels.cm_cnn_sample_ratio_drop_C_axis_gt_one` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_cnn_sample_ratio_drop_c_pos` | `ctx_training_dynamics` | *(floor boundary)* | `OpenTheory.Generative.MinimalityCountermodels.cm_cnn_sample_ratio_drop_c_pos` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_covering_drop_bounded01` | `ctx_setting_iid` | *(floor boundary)* | `OpenTheory.Generative.CoreDLWitnesses.disproved_covering_drop_bounded01` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_degree_kernel_parity_drop_deg_lt` | `ctx_feature_learning` | `seq:OpenTheory_Generative_SparseParityFeatureLearning_degree_lt_kernel_parity_mse_lower_bound` | `OpenTheory.Generative.MinimalityCountermodels.cm_degree_kernel_parity_drop_deg_lt` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_descent_drop_safe_step` | `ctx_training_dynamics` | *(floor boundary)* | `OpenTheory.Generative.CoreDLWitnesses.disproved_descent_drop_safe_step` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_drop_certified_robust_radius` | `ctx_relabelled_modadd` | *(floor boundary)* | `OpenTheory.Instances.ModArith.ExpandedWitnesses.countermodel_drop_certified_robust_radius` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_drop_lr_stability_bound` | `ctx_setting_iid` | *(floor boundary)* | `OpenTheory.Instances.ModArith.ExpandedWitnesses.countermodel_drop_lr_stability_bound` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_drop_pretrained_backbone_task2` | `ctx_relabelled_modadd` | *(floor boundary)* | `OpenTheory.Instances.ModArith.ExpandedWitnesses.countermodel_drop_pretrained_backbone_task2` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_drop_supercritical_scaling` | `ctx_relabelled_modadd` | `seq:OpenTheory_Instances_ModArith_ExpandedAssumptions_task1_scaling_law_supercritical_tendsto_zero` | `OpenTheory.Instances.ModArith.ExpandedWitnesses.countermodel_drop_supercritical_scaling` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_drop_task2_contamination_lt_4q` | `ctx_relabelled_modadd` | *(floor boundary)* | `OpenTheory.Instances.ModArith.ExpandedWitnesses.countermodel_drop_task2_contamination_lt_4q_div_psq` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_drop_weight_decay_positive` | `ctx_setting_iid` | *(floor boundary)* | `OpenTheory.Instances.ModArith.ExpandedWitnesses.countermodel_drop_weight_decay_positive` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_ennRisk_drop_nonneg` | `ctx_setting_wellposed` | *(floor boundary)* | `OpenTheory.Generative.MinimalityCountermodels.cm_ennRisk_drop_nonneg` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_folded_aperiodic_drop_not_dvd` | `ctx_instance_foldedmodularaddition` | *(floor boundary)* | `OpenTheory.Instances.ModArith.MinimalityCountermodels.cm_folded_aperiodic_drop_not_dvd` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_folded_groupLaw_rejects_drop_q_lt_p` | `ctx_relabelled_modadd` | *(floor boundary)* | `OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical.cm_folded_groupLawTester_rejects_drop_q_lt_p` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_folded_not_isAddHom_drop_q_lt_p` | `ctx_instance_foldedmodularaddition` | *(floor boundary)* | `OpenTheory.Instances.ModArith.MinimalityCountermodels.cm_folded_not_isAddHom_drop_q_lt_p` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_grammar_mlp_posHom_drop_bias2` | `ctx_l3_contexts` | `seq:OpenTheory_Grammar_Properties_mlp_isPositivelyHomogeneous` | `OpenTheory.Generative.MinimalityCountermodels.cm_grammar_mlp_posHom_drop_bias2` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_grammar_mlp_posHom_drop_bias_zero` | `ctx_l3_contexts` | `seq:OpenTheory_Grammar_Properties_mlp_isPositivelyHomogeneous` | `OpenTheory.Generative.MinimalityCountermodels.cm_grammar_mlp_posHom_drop_bias_zero` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_guarded_contaminated_prob_drop_guard` | `ctx_l3_contexts` | `seq:OpenTheory_Generative_GuardedContaminated_isProbabilityMeasure`, `seq:OpenTheory_Generative_GuardedSelectionBiased_isProbabilityMeasure` | `OpenTheory.Generative.MinimalityCountermodels.cm_guarded_contaminated_prob_drop_guard` | `Classical.choice, Quot.sound, propext` |
@@ -123,9 +138,15 @@
 | `seq_disproved_nseq_disproved_precond_anisotropic_drop_quad` | `ctx_training_dynamics` | `seq:OpenTheory_PreconditionedDescent_anisotropic_sharpness_descent` | `OpenTheory.Generative.MinimalityCountermodels.cm_precond_anisotropic_drop_quad` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_precond_pl_drop_pl` | `ctx_training_dynamics` | *(floor boundary)* | `OpenTheory.Generative.CoreDLWitnesses.disproved_preconditioned_pl_drop_pl` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_precond_signGD_beats_sgd_drop_ratio` | `ctx_training_dynamics` | `seq:OpenTheory_PreconditionedDescent_signGD_strictly_beats_scalar_sgd` | `OpenTheory.Generative.MinimalityCountermodels.cm_precond_signGD_beats_sgd_drop_ratio` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_relabel_blr_fails_drop_ge2` | `ctx_relabelled_modadd` | `seq:OpenTheory_Bridge_Generative_GroupLawTester_blr_linearityCheck_fails_under_relabel` | `OpenTheory.Bridge.Instances.ModArith.TransferAndEmpirical.cm_relabel_blr_fails_drop_ge2` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_relabel_not_identifiable_perm_drop_ge3` | `ctx_instance_relabelledmodularaddition` | *(floor boundary)* | `OpenTheory.Instances.ModArith.MinimalityCountermodels.cm_relabel_not_identifiable_perm_drop_ge3` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_softmaxCE_margin_drop_lt_log2` | `ctx_coupled_stability_robustness` | `seq:OpenTheory_Generative_CoupledStabilityAndRobustness_softmaxCE_controls_zeroOne_margin` | `OpenTheory.Generative.MinimalityCountermodels.cm_softmaxCE_margin_drop_lt_log2` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_statBridge_excessRisk_drop_dev` | `ctx_setting_iid` | `seq:OpenTheory_Population_supervised_excessRisk_le` | `OpenTheory.Generative.MinimalityCountermodels.cm_statBridge_excessRisk_drop_dev` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_statBridge_excessRisk_drop_erm` | `ctx_setting_iid` | `seq:OpenTheory_Population_supervised_excessRisk_le` | `OpenTheory.Generative.MinimalityCountermodels.cm_statBridge_excessRisk_drop_erm` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_task1_drop_contamination_small` | `ctx_relabelled_modadd` | *(floor boundary)* | `OpenTheory.Generative.ModArithWitnesses.countermodel_task1_drop_contamination_small` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_task1_drop_withoutReplacement_le_card` | `ctx_l3_contexts` | *(floor boundary)* | `OpenTheory.Generative.ModArithWitnesses.countermodel_task1_drop_withoutReplacement_le_card` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_task2_drop_coprime` | `ctx_instance_foldedmodularaddition` | *(floor boundary)* | `OpenTheory.Generative.ModArithWitnesses.countermodel_task2_drop_coprime` | `Classical.choice, Quot.sound, propext` |
+| `seq_disproved_nseq_disproved_task2_drop_q_lt_p` | `ctx_instance_foldedmodularaddition` | *(floor boundary)* | `OpenTheory.Generative.ModArithWitnesses.countermodel_task2_drop_q_lt_p` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_twoLayerAttn_causal_drop_lt` | `ctx_training_dynamics` | `seq:OpenTheory_Generative_SequenceArchSeparation_twoLayerAttn_strictly_causal` | `OpenTheory.Generative.MinimalityCountermodels.cm_twoLayerAttn_causal_drop_lt` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_nseq_disproved_zeroOne_bounded01_drop_zeroOne` | `ctx_setting_iid` | `seq:OpenTheory_Assumptions_Objective_ZeroOne_bounded01` | `OpenTheory.Generative.MinimalityCountermodels.cm_zeroOne_bounded01_drop_zeroOne` | `Classical.choice, Quot.sound, propext` |
 | `seq_disproved_prob_union_drop_e1` | `ctx_full` | `seq_prob_union` | `OpenTheory.Generative.disproved_probUnion_drop_e1` | `Classical.choice, Quot.sound, propext` |
@@ -135,20 +156,22 @@
 
 - **Isolation Theorems:** 10
 - **Enumeration & Soundness Theorems:** 12
-- **Loaded Pure-Lean Manifests:** 4
+- **Loaded Pure-Lean Manifests:** 5
 
 ## 6. Honest Scope Separation (Core General DL/SLT vs. Task-Instance Labs vs. M1 Frozen Logic)
 
 | Scope Bucket | Total Sequents | `proved-nonvacuous` | `proved-unwitnessed` | `native-composed` | `disproved` | `proved_subset_minimal` |
 |---|---:|---:|---:|---:|---:|---:|
-| Core General DL / SLT (`Setting`, `Contexts`, `Bridge`, `Dynamics`, `Learning`) | 2250 | 575 | 1625 | 26 | 46 | 33 |
-| Task-Instance Lab `modularaddition` (`ctx_instance_modularaddition`) | 6 | 5 | 1 | 0 | 0 | 0 |
+| Core General DL / SLT (`Setting`, `Contexts`, `Bridge`, `Dynamics`, `Learning`) | 2254 | 576 | 1625 | 27 | 49 | 32 |
+| Task-Instance Lab `foldedmodularaddition` (`ctx_instance_foldedmodularaddition`) | 72 | 18 | 50 | 0 | 4 | 0 |
+| Task-Instance Lab `modarith` (`ctx_folded_modadd`, `ctx_relabelled_modadd`, `ctx_sota_architectures`) | 605 | 52 | 540 | 0 | 8 | 2 |
 | Task-Instance Lab `parity` (`ctx_instance_parity`) | 4 | 0 | 4 | 0 | 0 | 0 |
+| Task-Instance Lab `relabelledmodularaddition` (`ctx_instance_relabelledmodularaddition`) | 34 | 6 | 27 | 0 | 1 | 0 |
 | M1 Frozen Logic & Isolation Foundation (`sig0`) | 20 | 9 | 0 | 0 | 7 | 3 |
 
 ## 7. Missing Minimality Countermodel Queue (Source: `lean-graph`)
 
-- **Queued Drop-One Targets:** 510 (125 one countermodel away from sealing `proved_subset_minimal = true`)
+- **Queued Drop-One Targets:** 620 (145 one countermodel away from sealing `proved_subset_minimal = true`)
 
 | Remaining | Sequent ID | Context | Dropped Premise | Lean Declaration |
 |---:|---|---|---|---|
@@ -160,6 +183,7 @@
 | 1 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_sawtoothArch_eval_exact` | `ctx_depth_hierarchy` | 1 ≤ k | `OpenTheory.Generative.DepthSeparationAndHierarchy.sawtoothArch_eval_exact` |
 | 1 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_sawtoothArch_numParams_le` | `ctx_depth_hierarchy` | 1 ≤ k | `OpenTheory.Generative.DepthSeparationAndHierarchy.sawtoothArch_numParams_le` |
 | 1 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_sawtoothArch_zero_error_and_cost` | `ctx_depth_hierarchy` | 1 ≤ k | `OpenTheory.Generative.DepthSeparationAndHierarchy.sawtoothArch_zero_error_and_cost` |
+| 1 | `auto_dag_a7766ac6d3daebb7` | `ctx_expanded_assumptions` | NeZero p | `auto_dag_a7766ac6d3daebb7` |
 | 1 | `seq:OpenTheory_FeatureLearningAdvantage_ridgeWeights_objective_eq_minRidgeObj` | `ctx_feature_learning` | 0 < r_1 | `OpenTheory.FeatureLearningAdvantage.ridgeWeights_objective_eq_minRidgeObj` |
 | 1 | `seq:OpenTheory_Generative_ContinuousFeatureLearning_cosSim_smul_left` | `ctx_feature_learning` | 0 < r | `OpenTheory.Generative.ContinuousFeatureLearning.cosSim_smul_left` |
 | 1 | `seq:OpenTheory_Generative_ContinuousFeatureLearning_vecNorm_smul_pos` | `ctx_feature_learning` | 0 < r | `OpenTheory.Generative.ContinuousFeatureLearning.vecNorm_smul_pos` |
@@ -171,7 +195,26 @@
 | 1 | `seq_lip_cont_f` | `ctx_full` | LipschitzXY(L₁, f) | `OpenTheory.Generative.valid_lipContF` |
 | 1 | `seq_lip_cont_gf` | `ctx_full` | LipschitzXZ(nnrealMul(L₂, L₁), compXYZ(g, f)) | `OpenTheory.Generative.valid_lipContGF` |
 | 1 | `seq:MeasureTheory_tvDist_triangle` | `ctx_info_theory` | MeasureTheory.IsFiniteMeasure μ_1 | `MeasureTheory.tvDist_triangle` |
-| 1 | `seq:OpenTheory_Assumptions_Instances_ModularAddition_task_deterministic` | `ctx_instance_modularaddition` | NeZero p | `OpenTheory.Assumptions.Instances.ModularAddition.task_deterministic` |
+| 1 | `seq:OpenTheory_Assumptions_Instances_ModularAddition_task_deterministic` | `ctx_instance_foldedmodularaddition` | NeZero p | `OpenTheory.Assumptions.Instances.ModularAddition.task_deterministic` |
+| 1 | `seq:OpenTheory_Assumptions_Instances_RelabelledModularAddition_card_hypothesisClass` | `ctx_instance_relabelledmodularaddition` | NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.card_hypothesisClass` |
+| 1 | `seq:OpenTheory_Assumptions_Instances_RelabelledModularAddition_card_hypothesisClass_mul_totient` | `ctx_instance_relabelledmodularaddition` | NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.card_hypothesisClass_mul_totient` |
+| 1 | `seq:OpenTheory_Assumptions_Instances_RelabelledModularAddition_card_stabilizer` | `ctx_instance_relabelledmodularaddition` | NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.card_stabilizer` |
+| 1 | `seq:OpenTheory_Assumptions_Instances_RelabelledModularAddition_fintypeCard_hypothesisClass` | `ctx_instance_relabelledmodularaddition` | NeZero p | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.fintypeCard_hypothesisClass` |
+| 1 | `seq:OpenTheory_Bridge_Generative_FoldedModTester_foldedCommCheck_localToGlobal_half` | `ctx_relabelled_modadd` | NeZero p | `OpenTheory.Bridge.Generative.FoldedModTester.foldedCommCheck_localToGlobal_half` |
+| 1 | `seq:OpenTheory_Bridge_Generative_GroupLawTester_commCheck_localToGlobal_const` | `ctx_relabelled_modadd` | NeZero p | `OpenTheory.Bridge.Generative.GroupLawTester.commCheck_localToGlobal_const` |
+| 1 | `seq:OpenTheory_Bridge_Generative_GroupLawTester_commCheck_localToGlobal_half` | `ctx_relabelled_modadd` | NeZero p | `OpenTheory.Bridge.Generative.GroupLawTester.commCheck_localToGlobal_half` |
+| 1 | `seq:OpenTheory_Bridge_Generative_GroupLawTester_hypothesisClass_subset_symmetricClass` | `ctx_relabelled_modadd` | NeZero p | `OpenTheory.Bridge.Generative.GroupLawTester.hypothesisClass_subset_symmetricClass` |
+| 1 | `seq:OpenTheory_Generative_ModArithDynamics_softmaxCrossEntropyLossGrad_permEquivariant` | `ctx_relabelled_modadd` | NeZero k | `OpenTheory.Generative.ModArithDynamics.softmaxCrossEntropyLossGrad_permEquivariant` |
+| 1 | `seq:OpenTheory_Generative_ModArithSOTAArchs_circConvFeatureMap_isSpectralProjGram` | `ctx_relabelled_modadd` | NeZero p | `OpenTheory.Generative.ModArithSOTAArchs.circConvFeatureMap_isSpectralProjGram` |
+| 1 | `seq:OpenTheory_Generative_ModArithSOTAArchs_resL2Norm_smul_nonneg` | `ctx_relabelled_modadd` | 0 ≤ r | `OpenTheory.Generative.ModArithSOTAArchs.resL2Norm_smul_nonneg` |
+| 1 | `seq:OpenTheory_Generative_ModArithSOTAArchs_smoothSiLU_approx_relu` | `ctx_relabelled_modadd` | 0 < r | `OpenTheory.Generative.ModArithSOTAArchs.smoothSiLU_approx_relu` |
+| 1 | `seq:OpenTheory_Generative_RelabelledModAddNeural_softmaxCrossEntropyLoss_permInvariant` | `ctx_relabelled_modadd` | NeZero k | `OpenTheory.Generative.RelabelledModAddNeural.softmaxCrossEntropyLoss_permInvariant` |
+| 1 | `seq:OpenTheory_Generative_RelabelledModAddNeural_sqOneHotLoss_permInvariant` | `ctx_relabelled_modadd` | NeZero k | `OpenTheory.Generative.RelabelledModAddNeural.sqOneHotLoss_permInvariant` |
+| 1 | `seq:OpenTheory_Generative_RelabelledModAddSampling_pi_uniformOn_eq_uniformOn` | `ctx_relabelled_modadd` | NeZero p | `OpenTheory.Generative.RelabelledModAddSampling.pi_uniformOn_eq_uniformOn` |
+| 1 | `seq:OpenTheory_Generative_RelabelledModAdd_card_perm_movedPoints_eq_le` | `ctx_relabelled_modadd` | NeZero p | `OpenTheory.Generative.RelabelledModAdd.card_perm_movedPoints_eq_le` |
+| 1 | `seq:OpenTheory_Instances_ModArith_ExpandedAssumptions_task1HypothesisFinset_nonempty` | `ctx_relabelled_modadd` | NeZero p | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1HypothesisFinset_nonempty` |
+| 1 | `seq:OpenTheory_Instances_ModArith_ExpandedAssumptions_task1_shattered_set` | `ctx_relabelled_modadd` | NeZero p | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1_shattered_set` |
+| 1 | `seq:OpenTheory_Specs_Generative_ModArithMaster_tractableArch_param_ordering` | `ctx_relabelled_modadd` | 1 ≤ k | `OpenTheory.Specs.Generative.ModArithMaster.tractableArch_param_ordering` |
 | 1 | `auto_dag_3dcf61ac41b46c0a` | `ctx_setting_bridge_near` | NeZero p | `auto_dag_3dcf61ac41b46c0a` |
 | 1 | `seq:OpenTheory_Bridge_Generative_BridgePropagation_bridge_untestable_wor_det_vs_mixture` | `ctx_setting_bridge_near` | 1 ≤ n | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_untestable_wor_det_vs_mixture` |
 | 1 | `seq:OpenTheory_Bridge_Generative_BridgePropagation_bridge_whitebox_nat_arith_decidable` | `ctx_setting_bridge_near` | OpenTheory.Bridge.Generative.BridgePropagation.chec… | `OpenTheory.Bridge.Generative.BridgePropagation.bridge_whitebox_nat_arith_decidable` |
@@ -182,31 +225,11 @@
 | 1 | `seq:OpenTheory_Assumptions_Architecture_softmaxLaw_singleton_ne_zero` | `ctx_setting_iid` | Nonempty α | `OpenTheory.Assumptions.Architecture.softmaxLaw_singleton_ne_zero` |
 | 1 | `seq:OpenTheory_BallCover_radialProj_norm_le` | `ctx_setting_iid` | 0 ≤ r | `OpenTheory.BallCover.radialProj_norm_le` |
 | 1 | `seq:OpenTheory_Generative_FiniteWithoutReplacement_pow_one_sub_le_exp` | `ctx_setting_iid` | r ≤ 1 | `OpenTheory.Generative.FiniteWithoutReplacement.pow_one_sub_le_exp` |
-| 1 | `seq:OpenTheory_Generative_GenerativeModelingTheory_bernZMod2_one_toReal` | `ctx_setting_iid` | r ≤ 1 | `OpenTheory.Generative.GenerativeModelingTheory.bernZMod2_one_toReal` |
-| 1 | `seq:OpenTheory_Generative_GenerativeModelingTheory_bernZMod2_zero_toReal` | `ctx_setting_iid` | 0 ≤ r | `OpenTheory.Generative.GenerativeModelingTheory.bernZMod2_zero_toReal` |
-| 1 | `seq:OpenTheory_Generative_SequenceArchSeparation_canonicalDistinctKeys_injective` | `ctx_setting_iid` | k_1 ≤ k | `OpenTheory.Generative.SequenceArchSeparation.canonicalDistinctKeys_injective` |
-| 1 | `seq:OpenTheory_Generative_finiteClass_countableClass_of_setting` | `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.m… | `OpenTheory.Generative.finiteClass_countableClass_of_setting` |
-| 1 | `seq:OpenTheory_Generative_ge1_implies_pos` | `ctx_setting_iid` | 1 ≤ k | `OpenTheory.Generative.ge1_implies_pos` |
-| 1 | `seq:OpenTheory_Generative_pos_real_implies_nonneg` | `ctx_setting_iid` | 0 < r | `OpenTheory.Generative.pos_real_implies_nonneg` |
-| 1 | `seq:OpenTheory_Generative_probMeasure_implies_finiteMeasure` | `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | `OpenTheory.Generative.probMeasure_implies_finiteMeasure` |
-| 1 | `seq:OpenTheory_PoolRate_Claim_of_poolCheck` | `ctx_setting_iid` | OpenTheory.Checks.poolCheck k k_1 k_2 k_3 k_4 k_5 k… | `OpenTheory.PoolRate.Claim.of_poolCheck` |
-| 1 | `seq:OpenTheory_PoolRate_lt_of_shiftRight_eq_zero` | `ctx_setting_iid` | k >>> k_1 = 0 | `OpenTheory.PoolRate.lt_of_shiftRight_eq_zero` |
-| 1 | `seq:OpenTheory_PoolRate_tailFast_eq` | `ctx_setting_iid` | k_2 ≤ k_3 | `OpenTheory.PoolRate.tailFast_eq` |
-| 1 | `seq:OpenTheory_TrajectoryGeneralization_clippedSqLoss_lipschitz` | `ctx_setting_iid` | 0 < r | `OpenTheory.TrajectoryGeneralization.clippedSqLoss_lipschitz` |
-| 1 | `seq:OpenTheory_isRademacherVec_neg` | `ctx_setting_iid` | OpenTheory.IsRademacherVec f | `OpenTheory.isRademacherVec_neg` |
-| 1 | `seq:OpenTheory_layer_lipschitz_of_lip` | `ctx_setting_iid` | ∀ (a b : ℝ), \|v_ActivationFunction.σ a - v_Activat… | `OpenTheory.layer_lipschitz_of_lip` |
-| 1 | `seq:OpenTheory_lipschitz_const_nonneg` | `ctx_setting_iid` | ∀ (a b : ℝ), \|f a - f b\| ≤ r * \|a - b\| | `OpenTheory.lipschitz_const_nonneg` |
-| 1 | `auto_dag_3b18a83452a174ab` | `ctx_setting_wellposed` | NeZero p | `auto_dag_3b18a83452a174ab` |
-| 1 | `auto_dag_63b77edeb9eaff98` | `ctx_setting_wellposed` | OpenTheory.Generative.WellPosedSetting s | `auto_dag_63b77edeb9eaff98` |
-| 1 | `auto_dag_7019a214af3e5671` | `ctx_setting_wellposed` | k ≤ Fintype.card Bool | `auto_dag_7019a214af3e5671` |
-| 1 | `auto_dag_73681987a8d473b7` | `ctx_setting_wellposed` | k ≤ Fintype.card Bool | `auto_dag_73681987a8d473b7` |
-| 1 | `auto_dag_745d573aa9cfb5b6` | `ctx_setting_wellposed` | k ≤ Fintype.card Bool | `auto_dag_745d573aa9cfb5b6` |
-| 1 | `auto_dag_775f2150c36417e0` | `ctx_setting_wellposed` | k ≤ Fintype.card Bool | `auto_dag_775f2150c36417e0` |
-| … | *(460 additional queued items in `audit-view.json`)* | — | — | — |
+| … | *(570 additional queued items in `audit-view.json`)* | — | — | — |
 
 ## 8. Missing Tier-A Kernel Witness Queue (Source: `lean-graph`)
 
-- **`proved-unwitnessed` Theorems Awaiting Tier-A Kernel Witness:** 1630
+- **`proved-unwitnessed` Theorems Awaiting Tier-A Kernel Witness:** 2246
 
 | Sequent ID | Context | Lean Declaration | Unmet Carriers / Predicates / Bounds |
 |---|---|---|---|
@@ -260,4 +283,4 @@
 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_HierTreeSpec_heightState_walsh_structure` | `ctx_depth_hierarchy` | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.heightState_walsh_structure` | preds: OpenTheory.Generative.DepthSeparationAndHierarchy.HierTr… |
 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_HierTreeSpec_paramCount_eq` | `ctx_depth_hierarchy` | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.paramCount_eq` | *(awaiting Tier-A instantiation)* |
 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_HierTreeSpec_weightProd_sign` | `ctx_depth_hierarchy` | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.weightProd_sign` | preds: OpenTheory.Generative.DepthSeparationAndHierarchy.HierTr… |
-| *(1580 additional unwitnessed items in `audit-view.json`)* | — | — | — |
+| *(2196 additional unwitnessed items in `audit-view.json`)* | — | — | — |

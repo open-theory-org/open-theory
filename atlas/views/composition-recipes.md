@@ -4,23 +4,63 @@
 
 > **Separation Principle:** **Structural composition** builds new composed architectures and tasks from atomic primitives using closed combinators (`seq`, `par`, `scan`, `reparam`, `comp`) plus Lean-proved preservation rules. **Logical nesting** (`R₂ ⊂ R₁`) adds assumptions to restrict an assumption region so ceilings inherit downward without constructing a new object.
 
-- **Recipes Source:** `lean-graph` · **Structural Recipes:** 13 (architecture=4, bridge-transfer=1, computational-cost=1, depth-composition=1, empirical-bridge=1, functional-analysis=1, generative-and-dro=1, hierarchical-learning=1, sequence-attention=1, stability-transfer=1)
-- **Logical Nesting Edges (`R₂ ⊂ R₁`):** 1439 Hasse cover inclusions across 14 contexts
+- **Recipes Source:** `lean-graph` · **Structural Recipes:** 25 (architecture=14, bridge-transfer=1, computational-cost=1, depth-composition=1, dynamics-composition=1, empirical-bridge=1, functional-analysis=1, generative-and-dro=1, hierarchical-learning=1, sequence-attention=1, stability-transfer=1, transfer-composition=1)
+- **Logical Nesting Edges (`R₂ ⊂ R₁`):** 1818 Hasse cover inclusions across 17 contexts
 
 ## 1. Closed Structural Combinators & Preservation Rules
 
 | Combinator | Lean Syntax Anchor | Recipes | Semantics |
 |---|---|---|---|
-| `seq` | `Models.Grammar.Arch.seq` | 6 | Sequential layer/block composition (f₂ ∘ f₁ with concatenated parameter ABI `ps ++ qs`) |
-| `par` | `Models.Grammar.Arch.par` | 2 | Parallel branch/residual composition (`par`, `fork`, `residual`) |
-| `scan` | `Models.Grammar.Arch.scan` | 1 | Fixed-horizon unrolled recurrence / trajectory scan |
-| `reparam` | `Models.Grammar.Arch.reparam` | 1 | Closed parameter reindexing / weight tying / gauge reindexing (`ParamMap`) |
-| `comp` | `Function.comp` | 1 | Task / map functional composition (`g ∘ f` preserving Lipschitz, continuity, measurability, sub… |
+| `seq` | `Models.Grammar.Arch.seq` | 17 | Sequential layer/block composition (f₂ ∘ f₁ with concatenated parameter ABI `ps ++ qs`) |
+| `par` | `Models.Grammar.Arch.par` | 8 | Parallel branch/residual composition (`par`, `fork`, `residual`) |
+| `scan` | `Models.Grammar.Arch.scan` | 2 | Fixed-horizon unrolled recurrence / trajectory scan |
+| `reparam` | `Models.Grammar.Arch.reparam` | 4 | Closed parameter reindexing / weight tying / gauge reindexing (`ParamMap`) |
+| `comp` | `Function.comp` | 3 | Task / map functional composition (`g ∘ f` preserving Lipschitz, continuity, measurability, sub… |
 | `union` | `MeasureTheory.measure_union_le` | 0 | Shared-measure failure event union composition (`δ₁ + δ₂`) |
 | `kernel-comp` | `ProbabilityTheory.Kernel.comp` | 0 | Markov kernel / pushforward data-processing composition (`klDiv` / `dataLaw`) |
 | `product-coupling` | `OpenTheory.Bridge.Holds.near` | 0 | Quantitative Near-ball & coupled localization-plus-training transfer composition |
 
 ## 2. Clickable Composition Recipes (Architectures, Tasks & Multi-Step Derivations)
+
+<details><summary><strong>[architecture]</strong>  (`seq` · <code>ctx_folded_modadd</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_folded_deepReLUMLP_grammar_seq` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithArchitectures.deepReLUMLP_exact_relabelTarget`
+
+</details>
+
+<details><summary><strong>[architecture]</strong>  (`comp`, `seq` · <code>ctx_folded_modadd</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_folded_quadMLP_foldMod_comp` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithArchitectures.quadMLP_exact_relabelTarget`
+
+</details>
+
+<details><summary><strong>[architecture]</strong>  (`scan`, `seq` · <code>ctx_folded_modadd</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_folded_ssm_scan_foldMod_comp` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithArchitectures.selectiveSSM_exact_relabelTarget`
+
+</details>
+
+<details><summary><strong>[architecture]</strong>  (`par`, `seq` · <code>ctx_folded_modadd</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_folded_transformer_foldMod_comp` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithArchitectures.transformer_exact_relabelTarget`
+
+</details>
 
 <details><summary><strong>[architecture]</strong>  (`par` · <code>ctx_l3_contexts</code> · <code>lean-backed</code>)</summary>
 
@@ -62,6 +102,66 @@
 
 </details>
 
+<details><summary><strong>[architecture]</strong>  (`par`, `seq` · <code>ctx_sota_architectures</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_sota_cayleyGNN_msg_passing` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithSOTAArchs.cayleyGNN_permutation_symmetric`
+
+</details>
+
+<details><summary><strong>[architecture]</strong>  (`reparam`, `seq` · <code>ctx_sota_architectures</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_sota_circularConv_dft_comp` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithSOTAArchs.circularConv_fourier_diagonalization`
+
+</details>
+
+<details><summary><strong>[architecture]</strong>  (`par`, `seq` · <code>ctx_sota_architectures</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_sota_glu_swiglu_gating` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithSOTAArchs.gluNet_half_width_of_quadMLP`
+
+</details>
+
+<details><summary><strong>[architecture]</strong>  (`par`, `seq` · <code>ctx_sota_architectures</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_sota_scaledResNet_depth_comp` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithSOTAArchs.scaledResNet_all_layers_active`
+
+</details>
+
+<details><summary><strong>[architecture]</strong>  (`par`, `seq` · <code>ctx_sota_architectures</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_sota_softmaxTransformer_rope_ffn` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithSOTAArchs.ropeRotate2D_orthogonal_and_relative`
+
+</details>
+
+<details><summary><strong>[architecture]</strong>  (`par`, `reparam` · <code>ctx_sota_architectures</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_sota_sparseMoE_top1_routing` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithSOTAArchs.tokenRoutedMoE_valid_top1`
+
+</details>
+
 <details><summary><strong>[bridge-transfer]</strong>  (`bridge_coupling`, `par` · <code>ctx_setting_bridge_near</code> · <code>lean-backed</code>)</summary>
 
 - **Recipe ID:** `recipe_bridge_coupled_transfer` (Sequent: `—`)
@@ -89,6 +189,16 @@
 - **Composed Output:** 
 - **Preservation Steps:**
 - **Lean Anchors:** `OpenTheory.Generative.DepthSeparationAndHierarchy.sawtoothArch_zero_error_and_cost`
+
+</details>
+
+<details><summary><strong>[dynamics-composition]</strong>  (`comp`, `seq` · <code>ctx_folded_modadd</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_folded_twoStage_rep_emergence` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Generative.ModArithDynamics.nonUniform_internal_fourier_rep_emergence_task1`
 
 </details>
 
@@ -149,6 +259,16 @@
 - **Composed Output:** 
 - **Preservation Steps:**
 - **Lean Anchors:** `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.empRidge_uniform_replaceOne_stability`
+
+</details>
+
+<details><summary><strong>[transfer-composition]</strong>  (`reparam`, `seq` · <code>ctx_folded_modadd</code> · <code>lean-backed</code>)</summary>
+
+- **Recipe ID:** `recipe_adaptContext_task1_to_task2_transfer` (Sequent: `—`)
+- **Atomic Inputs:** ∅
+- **Composed Output:** 
+- **Preservation Steps:**
+- **Lean Anchors:** `OpenTheory.Instances.ModArith.ExpandedAssumptions.transfer_adaptContext_zero_risk`
 
 </details>
 
@@ -232,6 +352,7 @@
 | `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ v_Fin_1 ≠ v_Fin_2 | v_HierTreeSpec.IsSignTree ∧ v_Fin_1 ≠ v_Fin_2 ∧ k_1 < k | +5 | `non-tree` |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) | E ⊆ E_1 | +2 | `yes` |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) | OpenTheory.Generative.GuardedSymmetricLabelNoi… [661ea7] | +4 | `yes` |
+| `ctx_expanded_assumptions` | ⊤ (empty assumptions) | NeZero p | +2 | `yes` |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) | ∀ (b : Fin k → Bool), ∃ h ∈ v_Finset, ∀ (i : F… [591e95] | +3 | `yes` |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) | OpenTheory.Generative.ExpandedAssumptionsTheor… [03724b] | +6 | `yes` |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) | ∀ (i : α), ProbabilityTheory.IsMarkovKernel (c… [23bfaf] | +6 | `yes` |
@@ -239,6 +360,7 @@
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) | v_Finset.Nonempty | +2 | `yes` |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) | NeZero k | +2 | `yes` |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure P | +2 | `yes` |
+| `ctx_expanded_assumptions` | NeZero p | NeZero q ∧ NeZero p | +2 | `yes` |
 | `ctx_expanded_assumptions` | MeasureTheory.IsProbabilityMeasure P | MeasureTheory.IsProbabilityMeasure P ∧ 1 ≤ k_1 | +2 | `yes` |
 | `ctx_expanded_assumptions` | MeasureTheory.IsProbabilityMeasure P | ∀ (j : Fin (n / k)), MeasureTheory.Measure.map… [686132] | +5 | `yes` |
 | `ctx_expanded_assumptions` | MeasureTheory.IsProbabilityMeasure P | OpenTheory.Assumptions.Sampling.IID P S ∧ Meas… [0d623f] | +3 | `yes` |
@@ -320,6 +442,7 @@
 | `ctx_feature_learning` | OpenTheory.Generative.ContinuousFeatureLearnin… [0d33fc] | ∀ (j : Fin n), ∫ (x : Fin n → ℝ), x j ∂S = 0 ∧… [34cdac] | +12 | `yes` |
 | `ctx_feature_learning` | deriv v_ActivationFunction.σ 0 = r ∧ v_Activat… [48401e] | ∀ (j : Fin k), MeasureTheory.Integrable (fun z… [483494] | +21 | `non-tree` |
 | `ctx_feature_learning` | deriv v_ActivationFunction.σ 0 = r ∧ v_Activat… [48401e] | deriv v_ActivationFunction.σ 0 = r ∧ v_Activat… [9b2f0f] | +2 | `yes` |
+| `ctx_folded_modadd` | ⊤ (empty assumptions) | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 2 ≤ k ∧ 5… [ee3d1b] | +8 | `yes` |
 | `ctx_full` | ContinuousXY(f) | ContinuousYZ(g) ∧ ContinuousXY(f) | +3 | `yes` |
 | `ctx_full` | ContinuousXY(f) | LipschitzXY(L₁, f) | +1 | `yes` |
 | `ctx_full` | CostLeYZ(g, B₂) | CostLeYZ(g, B₂) ∧ CostLeXY(f, B₁) | +2 | `yes` |
@@ -451,8 +574,40 @@
 | `ctx_info_theory` | Measurable f | ∀ (x : α), f x ≤ r ∧ ∀ (x : α), 0 ≤ f x ∧ Meas… [4f4d5e] | +16 | `non-tree` |
 | `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ MeasureTheo… [c72fd9] | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ OpenTheory.… [c53ef2] | +4 | `yes` |
 | `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ MeasureTheo… [c72fd9] | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ r < StatLea… [d73887] | +5 | `yes` |
-| `ctx_instance_modularaddition` | ⊤ (empty assumptions) | NeZero p | +2 | `yes` |
-| `ctx_instance_modularaddition` | NeZero p | NeZero p ∧ OpenTheory.Assumptions.Population.Uniform P | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ ¬q ∣ p | NeZero q ∧ NeZero p ∧ ¬q ∣ p ∧ 1 < p | +3 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [766190] | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | s_1 ∈ OpenTheory.Assumptions.Instances.FoldedM… [5a0e3d] | +6 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ OpenTheory.Assumptions.Instances.Fo… [a52fc9] | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero p | NeZero p ∧ OpenTheory.Assumptions.Population.Uniform P | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero p | NeZero p ∧ OpenTheory.Assumptions.Instances.Fo… [d699e7] | +4 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero p | NeZero q ∧ NeZero p | +24 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ p ≤ q | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.I… [b19d10] | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ ¬q ∣ p | +6 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ q ≤ p | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p | Odd p ∧ NeZero q ∧ NeZero p | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ p ≤ q | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k | +5 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p | OpenTheory.Assumptions.Instances.FoldedModular… [bee126] | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ q < p | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | +12 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | +13 | `non-tree` |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | 3 ≤ p | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | NeZero p | +2 | `yes` |
+| `ctx_instance_foldedmodularaddition` | ⊤ (empty assumptions) | Nat.Prime k ∧ Nat.Prime k_1 ∧ k_1 < k | +4 | `yes` |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime q ∧ q < p | +1 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) | NeZero p | +12 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Instances.RelabelledMod… [016fd0] | +2 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Instances.RelabelledMod… [b6ecc0] | +2 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) | ∀ (b : ZMod p), b ≠ π 0 → OpenTheory.Assumptio… [f91e3e] | +3 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Instances.RelabelledMod… [4d87cd] | +2 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | NeZero p | NeZero p ∧ s_1 ∈ OpenTheory.Assumptions.Instan… [f95056] | +9 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | NeZero p | NeZero p ∧ 3 ≤ p | +2 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | NeZero p | NeZero p ∧ k ≤ p * p ∧ 1 ≤ k | +3 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | NeZero p | ∀ (b : ZMod p), b ≠ z_1 → OpenTheory.Assumptio… [edf974] | +3 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | NeZero p | ∀ (b : ZMod p), OpenTheory.Assumptions.Instanc… [6c3da5] | +3 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | OpenTheory.Assumptions.Instances.RelabelledMod… [b6ecc0] | OpenTheory.Assumptions.Instances.RelabelledMod… [1c80fe] | +2 | `yes` |
+| `ctx_instance_relabelledmodularaddition` | OpenTheory.Assumptions.Instances.RelabelledMod… [b6ecc0] | NeZero p ∧ s_1 ∈ OpenTheory.Assumptions.Instan… [f95056] | +19 | `non-tree` |
 | `ctx_l3_contexts` | v_MLP.first.bias = 0 ∧ v_MLP.second.bias = 0 [e2a7b1] | v_MLP.first.bias = 0 ∧ v_MLP.second.bias = 0 ∧ 0 < r | +2 | `yes` |
 | `ctx_l3_contexts` | v_List.length = k | OpenTheory.OnRegion.certify v_Net v_Rules v_Pa… [a6f8c4] | +3 | `yes` |
 | `ctx_l3_contexts` | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k), (f i).bias = 0 | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k), (f i).b… [4b2c4e] | +3 | `yes` |
@@ -482,6 +637,7 @@
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (i : Fin k), (f i).bias = 0 | +2 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.ResidualMLP k k_1 f | +2 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | k_1 > 0 ∧ OpenTheory.Assumptions.Architecture.… [bd8cf6] | +5 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ProbabilityTheory.IsMarkovKernel κ | +1 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.CausalAtte… [8819ed] | +2 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (θ : α), (g θ).second.bias = 0 ∧ ∀ (θ : α),… [002029] | +5 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Generative.GuardedSelectionBiased P f S | +3 | `yes` |
@@ -493,7 +649,6 @@
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Activation… [c8900e] | +3 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Architectu… [962d84] | +2 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Exact.InBox v_Box v_Tensor ∧ OpenTh… [298b22] | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Generative.GuardedWithoutReplacemen… [1147a8] | +3 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | ∃ hstar ∈ v_Finset, ∀ (t : Fin k), hstar (f ↑t… [48aae3] | +6 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (θ : α), (g θ).first.bias = 0 ∧ ∀ (θ : α), f… [fd658c] | +5 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.OnRegion.certify v_Net v_Rules v_Pa… [63a507] | +2 | `yes` |
@@ -505,10 +660,352 @@
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.RNN k k_1… [c8630d] | +3 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (θ : α), (f_2 θ).bias = 0 ∧ ∀ (θ : α), f θ =… [79d9a3] | +5 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.SingleHead… [56aee4] | +2 | `yes` |
+| `ctx_l3_contexts` | ProbabilityTheory.IsMarkovKernel κ | OpenTheory.Generative.GuardedWithoutReplacemen… [1147a8] | +2 | `yes` |
 | `ctx_l3_contexts` | v_Tensor_3 = 0 | v_Tensor_3 = 0 ∧ v_Tensor_1 = 0 | +2 | `yes` |
 | `ctx_l3_contexts` | v_Tensor_1 = 0 | v_Tensor_1 = 0 ∧ v_Tensor_3 = 0 | +3 | `yes` |
 | `ctx_l3_contexts` | v_Tensor_1 = 0 | v_Tensor_3 = 0 ∧ v_Tensor_1 = 0 | +2 | `non-tree` |
 | `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.RNN k k_1… [c8630d] | OpenTheory.Assumptions.Architecture.RNN k k_1… [9a58af] | +2 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.WithoutReplace… [ce2806] | OpenTheory.Assumptions.Sampling.WithoutReplace… [b9ace2] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p | NeZero q ∧ NeZero p ∧ q ≤ p ∧ ↑q * ↑q * Real.l… [8894cc] | +7 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 0 < r ∧ ↑q * Rea… [67d82b] | +6 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ q | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p | NeZero q ∧ NeZero p ∧ q ≤ p ∧ π_1 ≠ π_2 | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ e ≠ ⊤ ∧ 0 ≤ r_1 | s ∈ OpenTheory.Bridge.RetaskBound (OpenTheory.… [779d17] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.Assumptio… [1bc08e] | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.Assumptio… [08a565] | +15 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.WithoutReplace… [47ea0e] | OpenTheory.Assumptions.Sampling.WithoutReplace… [ce2806] | +16 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.WithoutReplace… [47ea0e] | OpenTheory.Assumptions.Sampling.WithoutReplace… [2a00e0] | +2 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.WithoutReplace… [47ea0e] | OpenTheory.Assumptions.Sampling.WithoutReplace… [6780a1] | +4 | `yes` |
+| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [6b8b7c] | MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [40c57f] | +4 | `yes` |
+| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [6b8b7c] | MeasureTheory.IsProbabilityMeasure μ_1 ∧ e ≤ 1… [bc646c] | +2 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.WithoutReplace… [2a00e0] | OpenTheory.Assumptions.Sampling.WithoutReplace… [5f688c] | +9 | `yes` |
+| `ctx_relabelled_modadd` | 0 ≤ r | NeZero p ∧ f ∈ OpenTheory.Assumptions.Instance… [f47a6d] | +156 | `yes` |
+| `ctx_relabelled_modadd` | 0 ≤ r | 0 ≤ r ∧ r ≤ 1 | +2 | `yes` |
+| `ctx_relabelled_modadd` | 0 ≤ r | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.Assumptio… [08a565] | +222 | `non-tree` |
+| `ctx_relabelled_modadd` | 0 ≤ r | NeZero p ∧ OpenTheory.Instances.ModArith.Robus… [09977e] | +156 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Generative.RelabelledMod… [b53092] | NeZero q ∧ NeZero p ∧ OpenTheory.Generative.Re… [488a21] | +53 | `yes` |
+| `ctx_relabelled_modadd` | Real.log ((∑ c, ∑ j, (0 - 1 / (1 + r_1) * Open… [11db30] | Real.log ((∑ c, ∑ j, (0 - 1 / (1 + r_1) * Open… [3d1b22] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 | NeZero p ∧ 6 ≤ p ∧ z ≠ z_1 | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 | OpenTheory.Assumptions.Sampling.WithoutReplace… [5f688c] | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 | NeZero p ∧ z ≠ z_1 ∧ 5 ≤ p | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2 ∧ 2 ≤ p ∧ r… [f6ece6] | NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2… [89067b] | +63 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ 0… [26d566] | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), (∀… [607a45] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ 0… [26d566] | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ r… [730213] | +12 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ q ∧ 2 ≤ p | NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ 0 < r_2 ∧ 1… [761f05] | +13 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ q ∧ 2 ≤ p | NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 <… [72baff] | +12 | `yes` |
+| `ctx_relabelled_modadd` | 2 ≤ p | NeZero p ∧ 2 ≤ p | +159 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 3 ≤ p | +2 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [6b8b7c] | +4 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 0 ≤ r | +2 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | Nonempty β ∧ e ≤ 1 | +3 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 2 ≤ p | +3 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | Nat.Prime k ∧ k < p | +3 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 1 ≤ r ∧ MeasurableSet E ∧ MeasureTheory.IsProb… [236d68] | +4 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | v_String ∈ OpenTheory.Bridge.Instances.ModArit… [5ca419] | +2 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | ∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * Real.log… [6f9fe9] | +3 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | OpenTheory.Generative.GuardedContaminated P Q e S | +3 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | OpenTheory.Generative.GuardedSymmetricLabelNoi… [e8cdaf] | +3 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | v_TwoLayerFactorState.b x = √(f x) ∧ v_TwoLaye… [414e28] | +4 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | NeZero p | +153 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | NeZero k | +9 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 5 ≤ k ∧ Nat.Prime k ∧ Nat.Prime k_1 ∧ k_1 < k | +5 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | MeasurableSet {x \| ∀ (i : Fin n), f (x i) = g… [9c1709] | +5 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 0 ≤ r_1 | +3 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | ∀ᶠ (p : ℕ) in Filter.atTop, ↑(f p) ≤ ↑p / 24 *… [51320e] | +2 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 1 ≤ k | +2 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k | +4 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 2 ≤ k | +4 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 2 * k_1 ≤ k * k ∧ 8 ≤ k | +3 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 12 ≤ k ∧ 2 * k_1 ≤ k * k | +3 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | NeZero q ∧ Differentiable ℝ f | +3 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | k_2 ≤ k * k ∧ 2 * (3 * k - 3) - 6 ≤ k_2 ∧ 6 ≤ k | +4 | `yes` |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | 0 < r | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ q | ∀ (a b : ZMod p), OpenTheory.Generative.Couple… [2288fe] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ q | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ p ∧ 2 ≤ q | +12 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Generative.GuardedSymmet… [641c63] | NeZero q ∧ OpenTheory.Generative.GuardedSymmet… [a7fe13] | +25 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Generative.GuardedSymmet… [641c63] | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), A… [dd6925] | +24 | `yes` |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod p), (∀… [f95923] | OpenTheory.Assumptions.Sampling.WithoutReplace… [b9ace2] | +5 | `non-tree` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelectionBiased (… [d5f084] | OpenTheory.Generative.GuardedSelectionBiased (… [7f1921] | +16 | `yes` |
+| `ctx_relabelled_modadd` | ∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * Real.log… [6f9fe9] | ∀ᶠ (p : ℕ) in Filter.atTop, ↑(g p) ≤ ↑p / 24 *… [2ffdfb] | +2 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelectionBiased (… [d3496b] | OpenTheory.Generative.GuardedSelectionBiased (… [e61d85] | +13 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContaminated (Ope… [b2ef18] | OpenTheory.Generative.GuardedContaminated (Ope… [8b60cd] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p ∧ 2 ≤ q ∧ q < p | NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2… [89067b] | +13 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [a9c579] | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [1d9cec] | +36 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetricLabelNoi… [e8cdaf] | OpenTheory.Generative.GuardedSymmetricLabelNoi… [6bf783] | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ ↑… [9bcf30] | +66 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ 0… [26d566] | +71 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p | ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [4b857b] | +72 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p /… [ef034b] | +68 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [30b8cc] | +68 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ r_4 ^ 2 < 1… [ef9d7d] | +15 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p | ∀ (π_in : Equiv.Perm (ZMod p)), OpenTheory.Ass… [cb9c42] | +68 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ 1 ∧ ∀ (c :… [9dadb8] | +11 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k | OpenTheory.Generative.ExpandedAssumptionsTheor… [4fff8e] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k | NeZero p ∧ 2 * p ≤ k_1 ∧ 1 ≤ k | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k | NeZero q ∧ NeZero p ∧ 1 ≤ k | +53 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 < r_2 ∧ r * (… [3c7d4d] | NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 <… [72baff] | +65 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 < r_2 ∧ r * (… [3c7d4d] | Real.log ((∑ c, ∑ j, (0 - 1 / (1 + r_1) * Open… [11db30] | +9 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 < r_2 ∧ r * (… [3c7d4d] | NeZero q ∧ Real.log ((∑ y, ∑ j, (0 - 1 / (1 +… [814c11] | +60 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ 0 < r ∧ r ≤ 1 | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ 0… [26d566] | +69 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ 0 < r ∧ r ≤ 1 | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ r_4 ^ 2 < 1… [ef9d7d] | +13 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ ∀ (a b c : ZMod p), OpenTheory.Gene… [a3a0d7] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | OpenTheory.Assumptions.Sampling.WithoutReplace… [47ea0e] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ k_1 ≤ k | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 8 * OpenTheory.Generative.FiniteWit… [d07afc] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ ∀ (s : Fin (4 * p)), ↑s < 2 * p → f… [c31247] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ OpenTheory.Generative.RelabelledMod… [b53092] | +8 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ z ≠ z_1 | +8 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ ↑k * (6 / ↑p) ≤ Real.log ↑(Nat.card… [3c3859] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (a b : ZMod p), OpenTheory.Generative.Relabe… [f6d686] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 1 ≤ k | +8 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [851a59] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (π : Equiv.Perm (ZMod p)), OpenTheory.Assump… [3daa0c] | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | OpenTheory.Generative.RelabelledModAddNeural.P… [9f5e5e] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 2 ≤ p | +9 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_… [995d33] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ OpenTheory.Generative.GuardedSymmet… [0aabb4] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | OpenTheory.Assumptions.Sampling.WithoutReplace… [168d61] | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 17 ≤ p ∧ ↑n ≤ ↑p / 12 * Real.log ↑(p - 1) | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 4 ≤ p | +6 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | OpenTheory.Generative.GuardedSelectionBiased (… [2ce606] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (b : ZMod p), v_SparseMoE.route (z, b) = {v_… [6c9870] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (k : Fin p), v_TwoLayerFactorState.b (OpenTh… [eb2e23] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (i : Fin k), f i ∉ OpenTheory.Generative.Rel… [8500c5] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero q ∧ NeZero p | +51 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 17 ≤ p ∧ ↑k ≤ ↑p / 12 * Real.log ↑(p - 1) | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ f ∈ OpenTheory.Assumptions.Instance… [6b626e] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (π : Equiv.Perm (ZMod p)), e ≤ (f π) {d \| 2… [4ae4a0] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ r + (↑p - 1) * r_1 ≠ 0 ∧ r ≠ r_1 | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (i : ZMod p), \|g i\| ≤ 1 / (50 * ↑p) ∧ NeZe… [5c3c0a] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 2 * 3 ^ 14 ≤ p | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 0 < r | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 0 ≤ r_1 | +7 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (u : ℝ), HasDerivAt f (g u) u ∧ NeZero p | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ ↑v_Fin ≠ 0 | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero k ∧ NeZero p | +11 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [54ecb2] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 6 ≤ p | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ z ≠ π 0 | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ r_1 ≠ 0 | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ Nat.Prime p | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | OpenTheory.Instances.ModArith.Robustness.l2Nor… [6eb016] | +1 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [16862f] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ ∀ (i : Fin k), v_LTISSM.A_diag i =… [57eeca] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ OpenTheory.Instances.ModArith.Robus… [09977e] | +5 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p | ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_1 (a, b) j… [9b0977] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ ∀ (a b c : ZMod p), OpenTheory.Gene… [0efe57] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | OpenTheory.Bridge.Instances.ModArith.TransferA… [33921a] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 | +8 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ ∃ f_1 ∈ OpenTheory.Assumptions.Inst… [fa8fb8] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p | NeZero p ∧ Nat.Prime p ∧ 5 ≤ p | +1 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.RelabelledModAddNeural.P… [9f5e5e] | NeZero q ∧ OpenTheory.Generative.RelabelledMod… [0c3973] | +52 | `yes` |
+| `ctx_relabelled_modadd` | NeZero k | NeZero k ∧ NeZero p | +155 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero k | NeZero k ∧ 2 ≤ k | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2 ∧ 2 ≤ p ∧ r… [f6ece6] | +10 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | OpenTheory.Generative.ExpandedAssumptionsTheor… [9c846c] | +16 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | OpenTheory.Generative.GuardedContaminated (Ope… [b2ef18] | +6 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | NeZero p ∧ r ≤ 1 / 2 ∧ 0 < r_2 ∧ r * (1 + r_1)… [a77907] | +12 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | OpenTheory.Generative.GuardedSelectionBiased (… [e61d85] | +11 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ 8 * ↑p * Real.log (… [05bad3] | +6 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | NeZero p ∧ r ≠ 0 ∧ 2 ≤ p | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | NeZero q ∧ NeZero p ∧ 2 ≤ p | +53 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | NeZero p ∧ 8 * ↑p * Real.log (4 * ↑p / r) ≤ r_… [e56cb9] | +6 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ r < r_1 | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p | ∀ (a b : ZMod p), OpenTheory.Generative.Couple… [a6e444] | +2 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.ExpandedAssumptionsTheor… [4fff8e] | OpenTheory.Generative.ExpandedAssumptionsTheor… [9c846c] | +15 | `non-tree` |
+| `ctx_relabelled_modadd` | 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1) - 2 ≤ k_2 | 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1) - 2 ≤ k_… [bae114] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ q ∧ q < p | NeZero q ∧ NeZero p ∧ ¬q ∣ p ∧ 2 ≤ q ∧ q < p | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ q ∧ q < p | NeZero q ∧ NeZero p ∧ 2 ≤ p ∧ 2 ≤ q ∧ q < p | +12 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r * (1 + r_1) ∧ r * (1 + r_1) <… [249826] | Real.log ((∑ c, ∑ j, (0 - 1 / (1 + r_1) * Open… [11db30] | +9 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r * (1 + r_1) ∧ r * (1 + r_1) <… [249826] | NeZero q ∧ Real.log ((∑ y, ∑ j, (0 - 1 / (1 +… [814c11] | +60 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_… [995d33] | NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_… [aced21] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Generative.GuardedSymmet… [0aabb4] | OpenTheory.Generative.GuardedSymmetricLabelNoi… [65d685] | +14 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Generative.GuardedSymmet… [0aabb4] | NeZero p ∧ ∀ (d : StatLean.StatisticalLearning… [d7f1c7] | +8 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ 8 * ↑p * Real.log (… [05bad3] | OpenTheory.Assumptions.Sampling.WithoutReplace… [ce2806] | +4 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ 8 * ↑p * Real.log (… [05bad3] | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod p), (∀… [f95923] | +3 | `yes` |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), (∀… [607a45] | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), (∀… [8df7a8] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ q ≤ p ∧ ↑q * ↑q * Real.l… [8894cc] | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2… [89067b] | +27 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0 < r ∧ Na… [ebeaec] | +18 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0 < r ∧ Na… [424598] | +17 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 0 < r ∧ ↑q * Rea… [67d82b] | +5 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ 0 < r_2 ∧ 1… [761f05] | +22 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ 0… [26d566] | +20 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | OpenTheory.Generative.GuardedContaminated (Ope… [8c39d7] | +24 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [4b857b] | +21 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | OpenTheory.Generative.GuardedSelectionBiased (… [d5f084] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ 144 * q < p ∧ Nat.Prime… [7f7896] | +7 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | OpenTheory.Generative.GuardedWithoutReplacemen… [b69f1d] | +17 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | ∀ (y : ZMod q) (j : Fin (2 * p)), OpenTheory.G… [09cadf] | +18 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ r * (1 + r_1) < 1 ∧ Real… [0406e8] | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [2678f5] | +19 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), A… [dd6925] | +22 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | ∀ (k : Fin p), v_TwoLayerFactorState.a k ≤ r_2… [b92c5e] | +17 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ (OpenTheory.Probability.… [b99aa5] | +6 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | OpenTheory.Generative.GuardedContaminated (Ope… [cc1b07] | +22 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod p), ℓ (a… [f6dd62] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 4 ≤ p | NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 / ↑p) ≤ e ∧ 4 ≤ p | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 4 ≤ p | NeZero q ∧ NeZero p ∧ 4 ≤ p | +52 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelectionBiased (… [2ce606] | OpenTheory.Generative.GuardedSelectionBiased (… [61923b] | +11 | `yes` |
+| `ctx_relabelled_modadd` | 0 ≤ r_1 | NeZero p ∧ 0 ≤ r_1 | +157 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ π_1 ≠ π_2 | NeZero q ∧ NeZero p ∧ q ≤ p ∧ π_1 ≠ π_2 | +4 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z ≠ z_1 ∧… [0352d5] | OpenTheory.Generative.GuardedSelectionBiased (… [421ec7] | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z ≠ z_1 ∧… [0352d5] | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [1d9cec] | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p | NeZero q ∧ NeZero p ∧ 1 ≤ q ∧ 2 ≤ p | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p | NeZero q ∧ NeZero p ∧ 2 ≤ p ∧ 2 ≤ q ∧ q < p | +7 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ p ∧ 2 ≤ q | +8 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.Assumptio… [91186a] | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p *… [609267] | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [c09f56] | +3 | `yes` |
+| `ctx_relabelled_modadd` | 1 ≤ k | NeZero p ∧ 1 ≤ k | +159 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ q ≤ p | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ e ≠ ⊤ ∧ 0 ≤ r_1 | +9 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ OpenTheory.Generative.Re… [488a21] | +10 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ Real.log ((∑ y, ∑ s, (0… [ae1b17] | +13 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ OpenTheory.Generative.GuardedSymmet… [641c63] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ OpenTheory.Bridge.Instances.ModArit… [8303d9] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ r + r_1 ≤ (OpenTheory.Br… [8af140] | +9 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ OpenTheory.Generative.RelabelledMod… [0c3973] | +3 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ 0 < r | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | ∀ (f : ZMod p × ZMod p → ZMod q) (π_in : Equiv… [2d5a57] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | v_Prod ∉ OpenTheory.Generative.FoldedModAdd.in… [2122dc] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ π_1 ≠ π_2 | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ 2 ≤ p | +11 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | Real.log ((∑ y, ∑ j, (0 - 1 / ↑p ^ 2 / (1 / ↑p… [cdb4ad] | +13 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ 4 ≤ p | +7 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p *… [93d0c6] | +7 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), A… [111146] | +7 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ q < p | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod p), ℓ (a… [9f2ed7] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ 2 ≤ q | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ ↑n ≤ ↑p / 8 * Real.log ↑p ∧ 17 ≤ p | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [be9fef] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | OpenTheory.Assumptions.Architecture.Architectu… [a873f1] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ OpenTheory.Instances.ModArith.Robus… [38bb2f] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | OpenTheory.Generative.GuardedSelectionBiased (… [693e35] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [b33328] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ Real.log ((∑ y, ∑ j, (0 - 1 / (1 +… [814c11] | +20 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | OpenTheory.Generative.GuardedContaminated (Ope… [071840] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ 1 ≤ k | +10 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p | NeZero q ∧ NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 | +9 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetricLabelNoi… [6bf783] | OpenTheory.Generative.GuardedSymmetricLabelNoi… [e60126] | +3 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetricLabelNoi… [6bf783] | ∀ (d : StatLean.StatisticalLearning.Sample (α… [54c590] | +8 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContaminated (Ope… [2e6e77] | OpenTheory.Generative.GuardedContaminated (Ope… [1708ce] | +2 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutReplacemen… [8bbd2b] | OpenTheory.Generative.GuardedWithoutReplacemen… [2790ef] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ f ∈ OpenTheory.Assumptions.Instance… [6b626e] | NeZero p ∧ f ∈ OpenTheory.Assumptions.Instance… [f47a6d] | +3 | `non-tree` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetricLabelNoi… [e60126] | OpenTheory.Generative.GuardedSymmetricLabelNoi… [a1f522] | +4 | `yes` |
+| `ctx_relabelled_modadd` | ∀ (d : StatLean.StatisticalLearning.Sample (α… [54c590] | ∀ (d : StatLean.StatisticalLearning.Sample (α… [b63e39] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ r + (↑p - 1) * r_1 ≠ 0 ∧ r ≠ r_1 | ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [29c86f] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ r + (↑p - 1) * r_1 ≠ 0 ∧ r ≠ r_1 | NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_… [aced21] | +3 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ r + (↑p - 1) * r_1 ≠ 0 ∧ r ≠ r_1 | NeZero p ∧ ∀ (a b c : ZMod p), OpenTheory.Gene… [f5abaa] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ r + (↑p - 1) * r_1 ≠ 0 ∧ r ≠ r_1 | ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [c90f80] | +2 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutReplacemen… [b69f1d] | OpenTheory.Generative.GuardedWithoutReplacemen… [059b68] | +3 | `yes` |
+| `ctx_relabelled_modadd` | 2 ≤ k | 2 ≤ k ∧ 0 < r ∧ r ≤ 1 | +4 | `yes` |
+| `ctx_relabelled_modadd` | 2 ≤ k | 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1) - 2 ≤ k_2 | +3 | `yes` |
+| `ctx_relabelled_modadd` | 2 ≤ k | NeZero k ∧ 2 ≤ k | +10 | `non-tree` |
+| `ctx_relabelled_modadd` | 2 ≤ k | NeZero p ∧ Nat.Prime p ∧ 2 ≤ k ∧ 5 ≤ p ∧ 4 * p ≤ k_1 | +157 | `yes` |
+| `ctx_relabelled_modadd` | 2 ≤ k | NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 | +157 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | ∀ (k : Fin p), v_TwoLayerFactorState.a k ≤ r_2… [6443d9] | +9 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | NeZero p ∧ Real.log (1 / r_1) / (8 * r ^ 2) ≤… [1be4d3] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2 ∧ 2 ≤ p ∧ r… [f6ece6] | +16 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | OpenTheory.Generative.GuardedSelectionBiased (… [d3496b] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | OpenTheory.Generative.ExpandedAssumptionsTheor… [9c846c] | +22 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | OpenTheory.Generative.GuardedContaminated (Ope… [b2ef18] | +12 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ 1 ∧ ∀ (c :… [9dadb8] | +16 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | NeZero p ∧ 17 ≤ p ∧ 0 < r ∧ r ≤ 1 | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | NeZero p ∧ r ≤ 1 / 2 ∧ 0 < r_2 ∧ r * (1 + r_1)… [a77907] | +18 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ 8 * ↑p * Real.log (… [05bad3] | +12 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | NeZero q ∧ NeZero p ∧ 0 < r | +52 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | NeZero p ∧ 8 * ↑p * Real.log (4 * ↑p / r) ≤ r_… [e56cb9] | +12 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | NeZero p ∧ ∀ (d : StatLean.StatisticalLearning… [d7f1c7] | +7 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | NeZero p ∧ (OpenTheory.Probability.tvDist P Q)… [da4e14] | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ r < r_1 | +11 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | NeZero q ∧ NeZero p ∧ e ≠ ⊤ ∧ 0 ≤ r_1 | +53 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | NeZero q ∧ NeZero p ∧ Real.log ((∑ y, ∑ s, (0… [ae1b17] | +57 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | NeZero p ∧ s ∈ OpenTheory.Assumptions.Near e (… [2ed8a0] | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | Real.log ((∑ c, ∑ j, (0 - 1 / ↑p ^ 2 / (1 / ↑p… [e66699] | +6 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 < r_2 ∧ r * (… [3c7d4d] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | NeZero p ∧ 0 < r * (1 + r_1) ∧ r * (1 + r_1) <… [249826] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | NeZero q ∧ NeZero p ∧ r + r_1 ≤ (OpenTheory.Br… [8af140] | +53 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | Real.log ((∑ y, ∑ j, (0 - 1 / ↑p ^ 2 / (1 / ↑p… [cdb4ad] | +57 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1) ∧ Real… [3caf7c] | +65 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | NeZero p ∧ r + r_1 ≤ (OpenTheory.Bridge.rej (P… [7b4b29] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 ≤ r_1 | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime… [667ca6] | +68 | `yes` |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), A… [111146] | OpenTheory.Assumptions.Architecture.Architectu… [79ca4e] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q < p | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.Assumptio… [1bc08e] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q < p | NeZero q ∧ NeZero p ∧ 2 ≤ q ∧ q < p | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | +12 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod p), ℓ (a… [9f2ed7] | NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod p), ℓ (a… [f6dd62] | +5 | `non-tree` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutReplacemen… [059b68] | OpenTheory.Generative.GuardedWithoutReplacemen… [8bbd2b] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero k ∧ NeZero p | NeZero k ∧ NeZero p ∧ k < p | +2 | `yes` |
+| `ctx_relabelled_modadd` | ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [2678f5] | OpenTheory.Generative.GuardedWithoutReplacemen… [8bbd2b] | +4 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ q | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ q | +5 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ q | NeZero q ∧ NeZero p ∧ 2 ≤ q ∧ q < p | +4 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ (OpenTheory.Probability.tvDist P Q)… [da4e14] | NeZero q ∧ NeZero p ∧ (OpenTheory.Probability.… [b99aa5] | +53 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ↑n ≤ ↑p / 8 * Real.log ↑p ∧ 17 ≤ p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p /… [ef034b] | +18 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 6 ≤ p | NeZero p ∧ 6 ≤ p ∧ z ≠ z_1 | +9 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [be9fef] | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [ac7708] | +17 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [be9fef] | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [a9c579] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [be9fef] | NeZero q ∧ NeZero p ∧ 1 ≤ OpenTheory.Generativ… [b87949] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [ac7708] | +5 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0 < r ∧ Na… [ebeaec] | +7 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0 < r ∧ Na… [424598] | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ ↑… [9bcf30] | +4 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ 0… [26d566] | +9 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | OpenTheory.Generative.GuardedContaminated (Ope… [8c39d7] | +13 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [4b857b] | +10 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p /… [ef034b] | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ ∃ f_1 ∈ OpenTheory.Assum… [7a8cee] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [30b8cc] | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.Assumptio… [08a565] | +5 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | ∀ (π_in : Equiv.Perm (ZMod p)), OpenTheory.Ass… [cb9c42] | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | OpenTheory.Generative.GuardedContaminated (Ope… [2e6e77] | +5 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | OpenTheory.Generative.GuardedWithoutReplacemen… [b69f1d] | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [2678f5] | +8 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | OpenTheory.Generative.ExpandedAssumptionsTheor… [1741a8] | +12 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | OpenTheory.Generative.GuardedSelectionBiased (… [7f1921] | +9 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | +6 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMod q), A… [dd6925] | +11 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | OpenTheory.Generative.GuardedContaminated (Ope… [cc1b07] | +11 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime… [667ca6] | +9 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 ∧ 5 ≤ p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z ≠ z_1 ∧… [0352d5] | +76 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 ∧ 5 ≤ p | OpenTheory.Generative.GuardedSelectionBiased (… [61923b] | +5 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 ∧ 5 ≤ p | OpenTheory.Generative.GuardedSymmetricLabelNoi… [65d685] | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelectionBiased (… [7f1921] | OpenTheory.Generative.GuardedSelectionBiased (… [6a677c] | +5 | `yes` |
+| `ctx_relabelled_modadd` | k_2 ≤ k * k ∧ 2 * (3 * k - 3) - 6 ≤ k_2 ∧ 6 ≤ k | k_2 ≤ k * k ∧ k_1 ≤ k * k ∧ 2 * (3 * k - 3) -… [cfda4f] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p | NeZero q ∧ NeZero p ∧ 144 * q < p ∧ Nat.Prime… [7f7896] | +60 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p *… [93d0c6] | +56 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | +64 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p | NeZero p ∧ Nat.Prime p ∧ 2 ≤ k ∧ 5 ≤ p ∧ 4 * p ≤ k_1 | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | OpenTheory.Instances.ModArith.Robustness.l2Nor… [6eb016] | OpenTheory.Instances.ModArith.Robustness.l2Nor… [fdffe8] | +2 | `yes` |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [16862f] | ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [1a1ac4] | +4 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetricLabelNoi… [a1f522] | ↑n * (↑(Fintype.card β) / e.toReal) * (1 - e.t… [6bc1df] | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | OpenTheory.Generative.GuardedContaminated (Ope… [b53ffc] | +7 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e ≤ 1 ∧ 5… [ea4c62] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z ≠ z_1 ∧… [0352d5] | +14 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e ≤ 1 ∧ 5… [7cbb10] | +4 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n ≤ ↑p *… [609267] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | NeZero q ∧ OpenTheory.Generative.GuardedSymmet… [a7fe13] | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [164158] | +3 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContaminated (Ope… [8b60cd] | OpenTheory.Generative.GuardedContaminated (Ope… [0fbd25] | +3 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelectionBiased (… [693e35] | OpenTheory.Generative.GuardedSelectionBiased (… [421ec7] | +36 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [b33328] | NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [30b8cc] | +17 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ Real.log ((∑ y, ∑ j, (0 - 1 / (1 +… [814c11] | NeZero q ∧ ℓ = OpenTheory.Generative.ModArithD… [726d34] | +2 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 * p ≤ k_1 ∧ 1 ≤ k | NeZero q ∧ NeZero p ∧ 2 * p ≤ k_1 ∧ 1 ≤ k | +54 | `yes` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContaminated (Ope… [071840] | OpenTheory.Generative.GuardedContaminated (Ope… [b53ffc] | +26 | `non-tree` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContaminated (Ope… [071840] | OpenTheory.Generative.GuardedContaminated (Ope… [8c39d7] | +26 | `non-tree` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContaminated (Ope… [071840] | OpenTheory.Generative.GuardedContaminated (Ope… [2e6e77] | +18 | `non-tree` |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContaminated (Ope… [071840] | OpenTheory.Generative.GuardedContaminated (Ope… [cc1b07] | +24 | `non-tree` |
+| `ctx_relabelled_modadd` | 0 < r | v_Fin ≠ v_Fin_1 ∧ r_1 ≤ f v_Fin - f v_Fin_1 ∧ 0 < r | +3 | `yes` |
+| `ctx_relabelled_modadd` | 0 < r | 2 ≤ k ∧ 0 < r ∧ r ≤ 1 | +6 | `non-tree` |
+| `ctx_relabelled_modadd` | 0 < r | ∀ (d : StatLean.StatisticalLearning.Sample (α… [54c590] | +14 | `non-tree` |
+| `ctx_relabelled_modadd` | 0 < r | NeZero p ∧ 0 < r | +154 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ k | NeZero q ∧ NeZero p ∧ 2 * p ≤ k_1 ∧ 1 ≤ k | +5 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ k | NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1) ∧ Real… [3caf7c] | +11 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ k | ∀ (y : ZMod q) (j : Fin (2 * p)), OpenTheory.G… [09cadf] | +12 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ k | OpenTheory.Generative.ExpandedAssumptionsTheor… [1741a8] | +17 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ k | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k | +3 | `yes` |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 | NeZero q ∧ NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 | +52 | `non-tree` |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∃ f_1 ∈ OpenTheory.Assumptions.Inst… [fa8fb8] | NeZero p ∧ OpenTheory.Bridge.Instances.ModArit… [d54db1] | +1 | `yes` |
 | `ctx_setting_bridge_near` | NeZero p | OpenTheory.Bridge.LinearityZMod.voteRate f v_P… [936670] | +3 | `yes` |
 | `ctx_setting_bridge_near` | NeZero p | OpenTheory.Bridge.rej (ProbabilityTheory.unifo… [e1eb08] | +4 | `yes` |
 | `ctx_setting_bridge_near` | NeZero p | NeZero p ∧ OpenTheory.Bridge.LinearityZMod.rej… [b9c7d0] | +5 | `yes` |
@@ -841,6 +1338,7 @@
 | `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [e150c8] | +14 | `non-tree` |
 | `ctx_setting_iid` | 0 < Fintype.card α ∧ n ≤ Fintype.card α | ProbabilityTheory.IsFiniteKernel κ ∧ 0 < Finty… [151f75] | +7 | `yes` |
 | `ctx_setting_iid` | ∀ (i : Fin k), OpenTheory.PACBayes.IsDist (ℓ i) | ∀ (i : Fin k) (v : Fin k_1), 0 < ℓ_1 i v ∧ ∀ (… [14f85f] | +2 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [84637c] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [d55422] | +2 | `yes` |
 | `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure S | OpenTheory.Assumptions.Sampling.WithoutReplace… [7850da] | +4 | `yes` |
 | `ctx_setting_iid` | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [2cdd2a] | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [9ef765] | +2 | `yes` |
 | `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [f3236d] | ∀ (s : StatLean.StatisticalLearning.Sample β n… [a0b6d9] | +2 | `yes` |
@@ -850,9 +1348,9 @@
 | `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.po… [ff1e73] | OpenTheory.Assumptions.Sampling.WithoutReplace… [6e9a77] | +20 | `non-tree` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.po… [ff1e73] | OpenTheory.Assumptions.Population.Uniform s.po… [e6c4e4] | +7 | `non-tree` |
 | `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [321f46] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [150943] | +3 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [321f46] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [8e059b] | +2 | `yes` |
 | `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [321f46] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [610dd1] | +4 | `yes` |
 | `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [321f46] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [3f7058] | +2 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [321f46] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [c35da5] | +4 | `yes` |
 | `ctx_setting_iid` | v_VecAdamState.m1 x = 0 ∧ v_VecAdamState.v2 x… [b8c497] | v_VecAdamState.m1 x = 0 ∧ v_VecAdamState.v2 x… [bf72bd] | +3 | `yes` |
 | `ctx_setting_iid` | Measurable f | ∀ (θ : α), 0 ≤ f θ ∧ f θ ≤ r_1 ∧ ∀ (E : Set α)… [57d2b7] | +8 | `yes` |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.WithoutReplace… [7850da] | OpenTheory.Assumptions.Sampling.WithoutReplace… [8992c6] | +1 | `yes` |
@@ -869,9 +1367,9 @@
 | `ctx_setting_iid` | ∑ j, ℓ x j ^ 2 ≤ r | ∑ j, ℓ x j ^ 2 ≤ r ∧ 0 ≤ r | +4 | `yes` |
 | `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [c003ad] | ProbabilityTheory.IsFiniteKernel κ ∧ 0 < Finty… [151f75] | +4 | `non-tree` |
 | `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [c003ad] | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [de5c30] | +8 | `non-tree` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [150943] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [84637c] | +1 | `yes` |
 | `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [150943] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [c8651b] | +3 | `yes` |
 | `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [150943] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [1c9414] | +2 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [150943] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [d55422] | +3 | `yes` |
 | `ctx_setting_iid` | 2 ≤ k | v_Finset.Nonempty ∧ 2 ≤ k ∧ 0 < r | +10 | `non-tree` |
 | `ctx_setting_iid` | 2 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [c98313] | +5 | `yes` |
 | `ctx_setting_iid` | 2 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [20d8d4] | +4 | `yes` |
@@ -885,6 +1383,7 @@
 | `ctx_setting_iid` | NeZero k ∧ NeZero k_1 | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [caa95d] | +12 | `yes` |
 | `ctx_setting_iid` | NeZero k ∧ NeZero k_1 | NeZero k ∧ NeZero k_1 ∧ OpenTheory.RateGap.Cla… [d82fdc] | +2 | `yes` |
 | `ctx_setting_iid` | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [2c0e74] | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [d76ff0] | +2 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [8e059b] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [c35da5] | +2 | `yes` |
 | `ctx_setting_iid` | Nonempty α ∧ OpenTheory.Assumptions.Task.Deter… [0816de] | OpenTheory.Assumptions.Population.Uniform s.po… [e6c4e4] | +3 | `non-tree` |
 | `ctx_setting_iid` | 1 ≤ k | ∀ (z : α), \|ℓ x z - ℓ y z\| ≤ r ∧ 1 ≤ k | +2 | `yes` |
 | `ctx_setting_iid` | 1 ≤ k | 0 ≤ r ∧ \|r_1\| ≤ r ∧ 1 ≤ k | +5 | `yes` |
