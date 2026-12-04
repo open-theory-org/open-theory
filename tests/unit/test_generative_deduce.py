@@ -1903,6 +1903,31 @@ class CompositionalDagDiscoveryTests(unittest.TestCase):
         errs4, _ = check_generative.validate_graph(g4, known_lean_decls=known_decls)
         self.assertTrue(any("reflexive tautology" in e for e in errs4), errs4)
 
+    def test_treemap_display_title_and_struct_cleanup(self):
+        self.assertEqual(
+            view_proj.format_context_display_title({"id": "ctx_setting_iid", "description": ""}, "core_general_dl"),
+            "Setting i.i.d.",
+        )
+        self.assertEqual(
+            view_proj.format_context_display_title(
+                {"id": "ctx_instance_sampletask", "description": "Auto-discovered Layer 3 task instance context for SampleTask"},
+                "task_instance",
+            ),
+            "Sample Task (Instance)",
+        )
+        self.assertEqual(
+            view_proj.clean_display_structs([
+                "MeasurableSpace α_9",
+                "MeasurableSpace α_3",
+                "MeasureTheory.IsProbabilityMeasure μ_1",
+                "DecidablePred fun x => x ≠ 0",
+                "(o : α) → (y : β) → Decidable (0 ≤ ℓ o y)",
+                "BorelSpace[X]",
+                "Nonempty α",
+            ]),
+            ["BorelSpace", "IsProbabilityMeasure", "MeasurableSpace", "Nonempty"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
