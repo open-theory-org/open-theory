@@ -1,0 +1,191 @@
+# Explicit Repo-Wide Exclusions Manifest for OpenTheory Completeness Gate
+# (`tools/generative/coverage_gate.py`)
+#
+# Invariant: EVERY file under `formal/core/**/*.lean` MUST either:
+#   (a) be backed by at least one Lean-kernel-certified declaration in `atlas/graph.json`, OR
+#   (b) match an explicit, non-stale entry below with an honest category and rationale.
+#
+# Policy:
+# - Zero theorem modules in `Theory/`, `Bridge/`, `Specs/`, or `Assumptions/Instances/`
+#   may appear here: all theorem modules (including Singular Learning Theory sub-modules)
+#   are auto-discovered and kernel-certified directly in `atlas/graph.json`.
+
+[meta]
+schema_version = "1.0"
+allowed_categories = [
+  "deferred-slt",
+  "generated-atlas",
+  "m1-frozen-foundation",
+  "foundation-infra",
+  "model-defs",
+  "assumptions-defs",
+  "checks-defs",
+  "properties-defs",
+  "scopes-defs",
+  "specs-defs",
+  "theory-defs",
+]
+
+# 1. Auto-generated Mathlib / TorchLean assumption primitives (120 files, 100% audited by check_atlas.py)
+[[prefix_exclusion]]
+prefix = "Assumptions/Generated/"
+category = "generated-atlas"
+reason = "Auto-generated Mathlib/TorchLean primitive catalog (120 files), 100% audited separately by tools/atlas/coverage.json and tests/regression/check_atlas.py."
+
+# 2. Frozen Milestone 1 syntactic foundation definitions (used by Soundness, Milestone1, and CertifyGraph reflective proofs)
+[[file_exclusion]]
+path = "Foundations/Generative/Signature.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 finite budgeted signature definitions (exercised via Foundations/Generative/Soundness and Milestone1)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/Context.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 telescopic de Bruijn context definitions (exercised via Milestone1 and CertifyGraph)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/Syntax.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 stratified RawNode syntax definitions (exercised via Enumerate and Milestone1)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/Typing.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 typing judgment definitions (exercised via Soundness and Milestone1)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/Subst.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 substitution definitions and shifting lemmas (exercised via Soundness)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/Enumerate.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 exact-size enumeration definitions (exercised via Milestone1 enumeration theorems in graph.json)."
+
+[[file_exclusion]]
+path = "Foundations/Generative/CheckDeriv.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 computable syntactic proof checker (exercised via reflective-deriv Eq.refl true checks in graph.json)."
+
+[[file_exclusion]]
+path = "Assumptions/Generative/InitialSig.lean"
+category = "m1-frozen-foundation"
+reason = "Frozen M1 initial signature sig0 definition (exercised via Milestone1 isolation/enumeration theorems)."
+
+# 3. Core infrastructure, probability/linear-algebra/optimization primitives, and pure definition files
+[[file_exclusion]]
+path = "Foundations/Generative/AtlasMeta.lean"
+category = "foundation-infra"
+reason = "Pure Init-only Layer-2/3 Atlas manifest data schema (0 MetaM/unsafe/partial; evaluated by Layer-2 engine after axiom audit)."
+
+[[file_exclusion]]
+path = "Checks/Bits.lean"
+category = "checks-defs"
+reason = "Executable bit-encoding primitive for Layer-0 Checks."
+
+[[file_exclusion]]
+path = "Checks/Budget.lean"
+category = "checks-defs"
+reason = "Executable budget-accounting primitive for Layer-0 Checks."
+
+[[file_exclusion]]
+path = "Checks/PoolRate.lean"
+category = "checks-defs"
+reason = "Executable pool-rate checker primitive (verified via Specs/PoolRate in spec_claims[])."
+
+[[file_exclusion]]
+path = "Checks/Registry.lean"
+category = "checks-defs"
+reason = "Layer-0 executable checker registry glue."
+
+[[file_exclusion]]
+path = "Foundations/Arithmetic/Kronecker.lean"
+category = "foundation-infra"
+reason = "Low-level Kronecker delta arithmetic helpers."
+
+[[file_exclusion]]
+path = "Foundations/Data/Foundation.lean"
+category = "foundation-infra"
+reason = "Low-level data/measure/risk foundation definitions."
+
+[[file_exclusion]]
+path = "Foundations/Data/Model.lean"
+category = "foundation-infra"
+reason = "Low-level spiked data model definitions."
+
+[[file_exclusion]]
+path = "Foundations/Data/Sample.lean"
+category = "foundation-infra"
+reason = "Low-level Sample structure definition."
+
+[[file_exclusion]]
+path = "Foundations/Data/Spectrum.lean"
+category = "foundation-infra"
+reason = "Low-level SpectralGap and eigenmode definitions."
+
+[[file_exclusion]]
+path = "Foundations/LinearAlgebra/HilbertSchmidt.lean"
+category = "foundation-infra"
+reason = "Low-level Hilbert-Schmidt norm helpers."
+
+[[file_exclusion]]
+path = "Foundations/LinearAlgebra/Perturbation.lean"
+category = "foundation-infra"
+reason = "Low-level matrix perturbation helpers."
+
+[[file_exclusion]]
+path = "Foundations/LinearAlgebra/RankTruncation.lean"
+category = "foundation-infra"
+reason = "Low-level SVD rank truncation helpers."
+
+[[file_exclusion]]
+path = "Foundations/Optimization/FiniteRidge.lean"
+category = "foundation-infra"
+reason = "Low-level finite-sample ridge optimization helpers."
+
+[[file_exclusion]]
+path = "Foundations/Optimization/Optimizers.lean"
+category = "foundation-infra"
+reason = "Low-level optimizer update definitions (GD/Momentum/Adam/SGD)."
+
+[[file_exclusion]]
+path = "Foundations/Optimization/Ridge.lean"
+category = "foundation-infra"
+reason = "Low-level Hilbert-space ridge optimization helpers."
+
+[[file_exclusion]]
+path = "Foundations/Probability/ChernoffWitness.lean"
+category = "foundation-infra"
+reason = "Low-level Chernoff/Hoeffding concentration helpers."
+
+[[prefix_exclusion]]
+prefix = "Models/"
+category = "model-defs"
+reason = "Model representation definitions (TwoLayerNet, Torch.MLP, Grammar.Arch, Exact, QuantizedMLP, Attention, Residual, Transformer), exercised via ContextCanonical, Grammar.Properties, and all certified architecture/MLP theorems."
+
+[[file_exclusion]]
+path = "Properties/Basic.lean"
+category = "properties-defs"
+reason = "Layer-4 basic property predicates."
+
+[[file_exclusion]]
+path = "Properties/Prediction.lean"
+category = "properties-defs"
+reason = "Layer-4 prediction property predicates."
+
+[[file_exclusion]]
+path = "Theory/Representation/Gram.lean"
+category = "theory-defs"
+reason = "Gram matrix and feature-kernel definitions (pure definitions, used by FeatureLearningAdvantage and MultiStepSpectralBias)."
+
+[[file_exclusion]]
+path = "Theory/Training/Optimization/GradientFlow.lean"
+category = "theory-defs"
+reason = "DescentPath gradient-flow trajectory definition (0 theorems, exercised via Convergence and Dynamics)."
+
+[[file_exclusion]]
+path = "Theory/Training/Optimization/Loss.lean"
+category = "theory-defs"
+reason = "Empirical loss and residual definitions (pure definitions)."
+
