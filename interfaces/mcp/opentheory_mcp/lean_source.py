@@ -12,20 +12,20 @@ from pathlib import Path
 
 DECL = re.compile(
     r"^(?P<indent>[ \t]*)(?:@\[[^\]\n]*\][ \t]*)?"
-    r"(?:(?:private|protected|noncomputable|partial|unsafe|nonrec|public)[ \t]+)*"
+    r"(?:(?:private|protected|noncomputable|partial|unsafe|nonrec|public|scoped|local)[ \t]+)*"
     r"(?P<kind>theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)[ \t]+"
     r"(?P<name>[^\s:({\[⦃]+)",
     re.MULTILINE,
 )
 SCOPE = re.compile(
-    r"^[ \t]*(?:noncomputable[ \t]+)?(namespace|section|end)\b(?:[ \t]+([^\s]+))?", re.MULTILINE
+    r"^[ \t]*(?:noncomputable[ \t]+)?(namespace|section|mutual|end)\b(?:[ \t]+([^\s]+))?", re.MULTILINE
 )
 # Lines at the declaration's own indentation that still belong to it.
 CONTINUATION = re.compile(r"(?:by|:=|\||where|deriving|termination_by|decreasing_by)\b")
 TRAILER = re.compile(r"^[ \t]*(?:where|termination_by|decreasing_by)\b", re.MULTILINE)
 
 # Not a finished proof: a hole, or a tactic that trusts the compiler through an extra axiom.
-INCOMPLETE = re.compile(r"\b(sorry|sorryAx|admit|native_decide|ofReduceBool|ofReduceNat)\b|\bdecide\s*\+\s*native\b")
+INCOMPLETE = re.compile(r"\b(sorry|sorryAx|admit|native_decide|ofReduceBool|ofReduceNat|decide\s*\+\s*native)\b")
 # A proof is one term or `by` block; anything that opens a new command could change the file
 # around the target, so it is refused rather than spliced in.
 COMMAND = re.compile(
@@ -220,13 +220,34 @@ def splice_proof(text: str, decl: Decl, proof: str) -> str:
     return f"{text[:decl.start]}{header} := {rendered}{text[decl.end:]}"
 
 
+LOCAL_BIND = re.compile(r"\b(?:let|letI|let_fun|have|haveI)\b")
+
+
 def top_level_assign(masked: str) -> int | None:
     depth = 0
-    for i, ch in enumerate(masked):
+    pending_local = 0
+    i = 0
+    n = len(masked)
+    while i < n:
+        ch = masked[i]
         if ch in OPEN:
             depth += 1
+            i += 1
         elif ch in CLOSE:
             depth = max(depth - 1, 0)
-        elif depth == 0 and masked.startswith(":=", i):
-            return i
+            i += 1
+        elif depth == 0:
+            if masked.startswith(":=", i):
+                if pending_local > 0:
+                    pending_local -= 1
+                    i += 2
+                    continue
+                return i
+            if (m := LOCAL_BIND.match(masked, i)) and (i == 0 or not (masked[i - 1].isalnum() or masked[i - 1] in "_'.")):
+                pending_local += 1
+                i = m.end()
+                continue
+            i += 1
+        else:
+            i += 1
     return None

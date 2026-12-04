@@ -324,8 +324,12 @@ def _commit(changed: list[Path], branch: str, message: str) -> str:
 def audit_repository(build: bool = True, timeout_s: int = 3600) -> dict:
     py = sys.executable
     steps = [
+        ("formal/core layering & reachability", [py, "tests/regression/check_layers.py"]),
         ("blueprint \\lean names exist", [py, "tests/regression/check_lean_decls.py"]),
         ("method catalog", [py, "tests/regression/check_catalog.py"]),
+        ("specs registry", [py, "tests/regression/check_specs.py"]),
+        ("atlas registry", [py, "tests/regression/check_atlas.py"]),
+        ("bibliography references", [py, "tests/regression/check_references.py"]),
         ("blueprint.json is current", [py, "blueprint/export_blueprint.py", "--check"]),
         ("statements unchanged since origin/main", [py, "tests/regression/check_statement_lock.py"]),
     ]
