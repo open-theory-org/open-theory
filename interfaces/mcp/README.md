@@ -75,5 +75,6 @@ CI (`check_statement_lock.py`) fails a pull request that proves a node without t
 
 - `server.py`: the MCP surface (tool schemas and descriptions), on the official `mcp` SDK.
 - `opentheory_mcp/`: the logic, standard library only. It reads the blueprint with
-  `blueprint/export_blueprint.py` and verifies certificates with `verifier/core`, so CI, the
+  `blueprint/export_blueprint.py` and delegates certificate verification to `open-theory-verifier`
+  (installed or at `../open-theory-verifier` / `$OPENTHEORY_VERIFIER`), so CI, the
   platform feed and agents share one parser. Tested by `tests/regression/test_mcp_server.py`.

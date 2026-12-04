@@ -32,7 +32,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  COMPARATOR: verifier/backends/formal/comparator
+  COMPARATOR: tools/comparator
   # The base: the base branch's commit the merge was made against, or the pushed commit.
   BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
   # The change: for a pull request, GitHub's merge commit (what main becomes), else the pushed commit.
@@ -85,12 +85,14 @@ jobs:
         # Bootstrap: only while the base predates comparator (the pull request that introduces it)
         # do the change's own scripts run. Once comparator is on the base, they never do.
         run: |
-          if [ -f trusted/$COMPARATOR/claims.py ]; then src=trusted; else
-            echo "::warning::the base has no comparator scripts: bootstrapping from the change"; src=head; fi
-          mkdir -p scripts && cp -R "$src/$COMPARATOR/." scripts/
+          if [ -f trusted/$COMPARATOR/claims.py ]; then src=trusted; sdir=$COMPARATOR;
+          elif [ -f trusted/verifier/backends/formal/comparator/claims.py ]; then src=trusted; sdir=verifier/backends/formal/comparator;
+          else echo "::warning::the base has no comparator scripts: bootstrapping from the change"; src=head; sdir=$COMPARATOR; fi
+          mkdir -p scripts && cp -R "$src/$sdir/." scripts/
           echo "SCRIPTS_FROM=$src" >> "$GITHUB_ENV"
+          echo "SCRIPTS_DIR=$sdir" >> "$GITHUB_ENV"
       - name: Extract claims, lock metadata
-        run: python3 $SCRIPTS_FROM/$COMPARATOR/claims.py --base trusted --head head --out claims
+        run: python3 "$SCRIPTS_FROM/$SCRIPTS_DIR/claims.py" --base trusted --head head --out claims
       - uses: actions/upload-artifact@v4
         with:
           name: claims

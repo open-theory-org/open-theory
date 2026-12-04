@@ -18,6 +18,8 @@ jobs:
     env:
       # The untrusted producers that ot certify and the conformance tests run (tests/README.md).
       OPENTHEORY_METHODS: ${{ github.workspace }}/.methods
+      # The standalone verifier repo (catalog conformance path checks).
+      OPENTHEORY_VERIFIER: ${{ github.workspace }}/.verifier
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,6 +30,13 @@ jobs:
           repository: open-theory-org/open-theory-methods
           ref: f647d907c3b57dbb868d79046bbdace7e459a4de
           path: .methods
+
+      - name: Checkout the verifier (open-theory-verifier, pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: open-theory-org/open-theory-verifier
+          ref: 1a0383d793862ba8ddf2f135eb34a86908987f64
+          path: .verifier
 
       - name: Install Elan
         run: |
@@ -80,7 +89,7 @@ jobs:
           key: ${{ steps.deps-cache.outputs.cache-primary-key }}
 
       - name: Axiom audit
-        run: lake env lean --run verifier/backends/formal/audit_axioms.lean
+        run: lake env lean --run tools/audit_axioms.lean
 
       - name: Check blueprint Lean names
         run: python3 tests/regression/check_lean_decls.py
@@ -123,25 +132,14 @@ jobs:
       - name: "Conformance: bridge testers on planted structure, local-to-global exhaustive checks"
         run: python3 tests/conformance/bridge/run.py
 
-      - name: "Conformance: ot verify (1 accept, 14 rejects)"
-        run: python3 tests/conformance/heldout_verify.py
-
       - name: "Conformance: demo (1 accept, 4 rejects)"
         run: tests/conformance/certified_accuracy.sh
 
       - name: "Conformance: fast checks, kernel and compiled lanes agree"
         run: |
-          lake build ot_kernel
+          lake build ot_kernel ot_check
           python3 tests/conformance/fast_check.py
           python3 tests/conformance/pool_check_lanes.py
-
-      - name: "Conformance: pool-rate and judged-rate certificates (recorded drand rounds)"
-        run: |
-          lake build ot_check
-          python3 -m pip install py_arkworks_bls12381 || python3 -m pip install py_ecc
-          python3 tests/conformance/pool_rate_verify.py
-          python3 tests/conformance/judged_rate_verify.py
-          python3 tests/conformance/rate_gap_verify.py
 
       - name: Upload blueprint graph
         uses: actions/upload-artifact@v4

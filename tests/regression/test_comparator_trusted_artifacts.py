@@ -1,4 +1,4 @@
-"""Regression and adversarial tests for verifier/backends/formal/comparator/fetch_trusted_artifact.py.
+"""Regression and adversarial tests for tools/comparator/fetch_trusted_artifact.py.
 
 Verifies key determinism, deps pack/extract round-trips, strict 6-point push-to-main trust checks,
 byte-for-byte challenge names.txt verification, two-pass tar/zip attack rejection (zero partial
@@ -26,7 +26,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "verifier/backends/formal/comparator/fetch_trusted_artifact.py"
+SCRIPT = ROOT / "tools/comparator/fetch_trusted_artifact.py"
 COMPARATOR_YML = ROOT / ".github/workflows/comparator.yml"
 
 _SPEC = importlib.util.spec_from_file_location("fetch_trusted_artifact", SCRIPT)

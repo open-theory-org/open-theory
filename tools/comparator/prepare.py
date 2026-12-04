@@ -24,7 +24,7 @@ from pathlib import Path
 PINNED = ["lean-toolchain", "lakefile.lean", "lake-manifest.json"]
 ROOT_DIR = ".comparator"
 ROOT_LIB = f"""
--- Added by verifier/backends/formal/comparator/prepare.py: imports every module that declares a
+-- Added by tools/comparator/prepare.py: imports every module that declares a
 -- claimed theorem.
 lean_lib ComparatorRoot where
   srcDir := "{ROOT_DIR}"

@@ -40,7 +40,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-TRUSTED = Path(__file__).resolve().parents[4]
+TRUSTED = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(TRUSTED / "interfaces/mcp"))
 from opentheory_mcp.lean_source import declarations  # noqa: E402
 

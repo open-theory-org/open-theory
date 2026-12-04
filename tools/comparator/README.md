@@ -6,13 +6,14 @@ permitted axioms, and is accepted by the kernel after a replay of the export. Th
 built and exported inside a bubblewrap sandbox.
 
 Here the challenge is the base commit, the solution is the pull request, and the named theorems are
-everything the repository credits. CI: [`.github/workflows/comparator.yml`](../../../../.github/workflows/comparator.yml).
+everything the repository credits. CI: [`.github/workflows/comparator.yml`](../../.github/workflows/comparator.yml).
 
 | Step | Script | Runs on |
 | --- | --- | --- |
 | What is claimed; blueprint and catalog metadata locked against the base | `claims.py` | base scripts, pull request as data |
 | Base toolchain and dependencies, generated `ComparatorRoot` | `prepare.py` | both checkouts |
 | Challenge export of the base | `export_challenge.py` | base checkout |
+| Trusted push-to-main challenge/deps artifact fetch & packing | `fetch_trusted_artifact.py` | base & judge jobs |
 | Judge | `lake comparator --challenge-from-export` | pull request, sandboxed |
 | Sandbox on Ubuntu 24.04 | `setup_sandbox.sh` | runner |
 
@@ -25,7 +26,7 @@ Mathlib bump may rename or drop it, and it may not carry a `% proved-by:` line. 
 runs with `--paranoid`: every checker bundled with Lean must accept too. Branch protection requires
 the one check `Comparator gate`, which fails unless every job succeeded.
 
-What it rejects is pinned by [`tests/conformance/comparator_conformance.py`](../../../../tests/conformance/comparator_conformance.py):
+What it rejects is pinned by [`tests/conformance/comparator_conformance.py`](../../tests/conformance/comparator_conformance.py):
 same text with a changed meaning (a local macro), a changed definition, `sorry`, an extra axiom,
 `native_decide`, a declaration added with the kernel check switched off, a definition claimed as a
 theorem.
@@ -38,6 +39,6 @@ Not judged by comparator, by design:
 Locally (macOS has no bubblewrap), only on your own code:
 
 ```bash
-python3 verifier/backends/formal/comparator/claims.py --base . --head . --out /tmp/claims
+python3 tools/comparator/claims.py --base . --head . --out /tmp/claims
 python3 tests/conformance/comparator_conformance.py --no-sandbox
 ```

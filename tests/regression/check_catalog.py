@@ -6,7 +6,7 @@ than its methods. Producers live in other repositories (a method's `repository`)
 is at hand ($OPENTHEORY_METHODS / $OPENTHEORY_RESEARCH, else a sibling of this repository), also
 that the implementation paths exist and that every file in open-theory-methods' methods/ is covered
 by a manifest.
-Sorry-freedom and axioms are enforced separately by verifier/backends/formal/audit_axioms.lean,
+Sorry-freedom and axioms are enforced separately by tools/audit_axioms.lean,
 which audits every OpenTheory declaration.
 
   python3 tests/regression/check_catalog.py            # check
@@ -26,11 +26,14 @@ LEVELS = ["experimental", "specified", "verified"]
 MODES = {"verified-implementation", "verified-checker"}
 METHOD_KEYS = {"id", "name", "level", "kind", "summary", "repository", "implementation", "assumptions", "trusted",
                "conformance"}
-# Where producers live, and the variable naming a local checkout (default: a sibling of this repository).
+# Where producers and the standalone verifier live, and the variable naming a local checkout
+# (default: a sibling of this repository).
 REPOSITORIES = {"open-theory-org/open-theory-methods": "OPENTHEORY_METHODS",
                 "open-theory-org/open-theory-research": "OPENTHEORY_RESEARCH"}
 METHODS_REPO = "open-theory-org/open-theory-methods"
 RESEARCH_REPO = "open-theory-org/open-theory-research"
+VERIFIER_REPO = "open-theory-org/open-theory-verifier"
+ALL_CHECKOUTS = {**REPOSITORIES, VERIFIER_REPO: "OPENTHEORY_VERIFIER"}
 # Legacy methods whose Lean proofs live in open-theory while their scripts await migration
 # out of open-theory-research (see specs/protocols/assurance-levels.md, AUDIT.md B4).
 LEGACY_RESEARCH_MIGRATION = {"packed-mlp-kernel-inference", "plateau-stopping-rule"}
@@ -44,7 +47,7 @@ def load(kind):
 
 def checkout(repo):
     """A local checkout of `repo`, or None."""
-    path = Path(os.environ.get(REPOSITORIES[repo]) or ROOT.parent / repo.split("/")[1])
+    path = Path(os.environ.get(ALL_CHECKOUTS[repo]) or ROOT.parent / repo.split("/")[1])
     return path if path.is_dir() else None
 
 
@@ -81,6 +84,7 @@ def check():
     unchecked = set()
     by_id = {}
     producers = checkout(METHODS_REPO)
+    verifier = checkout(VERIFIER_REPO)
     for path, m in methods.items():
         check_common(path, m, METHOD_KEYS)
         by_id[m.get("id")] = m
@@ -96,8 +100,14 @@ def check():
                     err(path, f"path does not exist in {repo}: {f}")
             covered |= {(home / f).resolve() for f in m.get("implementation", [])}
         for f in m.get("conformance", []):
-            if not (ROOT / f).exists():
-                err(path, f"path does not exist: {f}")
+            if (ROOT / f).exists():
+                continue
+            if verifier is not None and (verifier / f).exists():
+                continue
+            if verifier is None:
+                unchecked.add(VERIFIER_REPO)
+            else:
+                err(path, f"path does not exist in open-theory or {VERIFIER_REPO}: {f}")
         if m.get("kind") and producers and not (producers / "methods" / m["kind"]).is_dir():
             err(path, f"kind '{m['kind']}' has no methods/{m['kind']}/ folder in {METHODS_REPO}")
         level = m.get("level")
@@ -171,7 +181,7 @@ def main():
     if errors:
         return 1
     for repo in sorted(unchecked):
-        print(f"[SKIP] implementation paths in {repo}: no checkout (set {REPOSITORIES[repo]})")
+        print(f"[SKIP] paths in {repo}: no checkout (set {ALL_CHECKOUTS[repo]})")
     counts = {lvl: sum(m["level"] == lvl for m in methods.values()) for lvl in reversed(LEVELS)}
     print(f"[OK] {len(methods)} methods ({counts}), {len(guarantees)} guarantees")
     return 0

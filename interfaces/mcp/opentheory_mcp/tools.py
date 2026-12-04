@@ -4,7 +4,7 @@ Bad input (an unknown target) raises ValueError; a proof that fails is a normal 
 """
 from __future__ import annotations
 
-import importlib.util
+import os
 import re
 import sys
 import tempfile
@@ -17,18 +17,31 @@ from .lean_source import (PROOF_KINDS, Decl, Index, SpliceError, declarations, i
                           statement_text)
 
 
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
 def _load_sdk():
-    """interfaces/python/opentheory, loaded the way its own tests load it (nothing added to sys.path)."""
-    if "opentheory" not in sys.modules:
-        init = ROOT / "interfaces/python/opentheory/__init__.py"
-        spec = importlib.util.spec_from_file_location("opentheory", init, submodule_search_locations=[str(init.parent)])
-        sys.modules["opentheory"] = module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-    return sys.modules["opentheory"]
-
-
-_load_sdk()
-from opentheory_verifier.engine import ALLOWED_AXIOMS  # noqa: E402
+    """Load `opentheory` from an installed package or sibling `open-theory-verifier` checkout."""
+    if "opentheory" in sys.modules:
+        return sys.modules["opentheory"]
+    try:
+        import opentheory
+        return opentheory
+    except ImportError:
+        pass
+    verifier_env = os.environ.get("OPENTHEORY_VERIFIER")
+    verifier_root = Path(verifier_env).expanduser() if verifier_env else ROOT.parent / "open-theory-verifier"
+    src = verifier_root / "src"
+    if not (src / "opentheory" / "__init__.py").is_file():
+        raise RuntimeError(
+            f"open-theory-verifier not installed and not found at {verifier_root}: "
+            "install `opentheory-verifier` or clone open-theory-org/open-theory-verifier next to this repo "
+            "(or set OPENTHEORY_VERIFIER)"
+        )
+    if str(src) not in sys.path:
+        sys.path.insert(0, str(src))
+    import opentheory
+    return opentheory
 
 INDEX = Index(LEAN_ROOTS)
 DIAGNOSTIC = re.compile(r"^(?P<file>.+?):(?P<line>\d+):(?P<col>\d+): (?P<severity>error|warning|info)\b[^:]*: ",
@@ -336,7 +349,7 @@ def audit_repository(build: bool = True, timeout_s: int = 3600) -> dict:
     ]
     if build:
         steps.append(("lake build", ["lake", "build"]))
-    steps.append(("axiom audit", ["lake", "env", "lean", "--run", "verifier/backends/formal/audit_axioms.lean"]))
+    steps.append(("axiom audit", ["lake", "env", "lean", "--run", "tools/audit_axioms.lean"]))
     results = []
     for name, cmd in steps:
         res = run(cmd, timeout_s)
@@ -346,4 +359,4 @@ def audit_repository(build: bool = True, timeout_s: int = 3600) -> dict:
 
 def verify_certificate(bundle: str, timeout_s: int = 1800) -> dict:
     path = Path(bundle).expanduser()
-    return _load_sdk().verify(path if path.is_absolute() else ROOT / path, timeout=timeout_s).to_dict()
+    return _load_sdk().verify(path if path.is_absolute() else ROOT / path, timeout=timeout_s, core=ROOT).to_dict()

@@ -190,7 +190,7 @@ lake build
 lake env lean tests/QuantizedMLPSmoke.lean
 lake env lean tests/PACBayesSmoke.lean
 lake env lean tests/BinomialTailSmoke.lean
-lake env lean --run verifier/backends/formal/audit_axioms.lean
+lake env lean --run tools/audit_axioms.lean
 ```
 
 Retraining needs NumPy, PyTorch and scikit-learn; the second artifact records

@@ -25,7 +25,7 @@ CI refuses `\lean` names that are not declarations.
 ```bash
 lake exe cache get
 lake build
-lake env lean --run verifier/backends/formal/audit_axioms.lean
+lake env lean --run tools/audit_axioms.lean
 python3 tests/regression/check_lean_decls.py
 python3 tests/regression/check_catalog.py
 python3 blueprint/export_blueprint.py
