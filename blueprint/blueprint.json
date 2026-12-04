@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T16:21:32.789457+00:00",
+  "generatedAt": "2026-12-04T01:07:06.242983+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
   "nodesCount": 649,
@@ -19751,8 +19751,8 @@
         "OpenTheory.Regions.rademacher_uniformDeviation_tail"
       ],
       "statementFormalized": true,
-      "proofFormalized": false,
-      "isVerified": false,
+      "proofFormalized": true,
+      "isVerified": true,
       "dependencies": [],
       "bountyUsd": null,
       "informalSketch": "StatsMLlib's \\texttt{uniform\\_deviation\\_tail\\_bound\\_countable\\_of\\_empirical\\_le\\_delta}\nwith the law of one example, the loss class and the identity observation\n(bound $b=1$). The supremum over parameters dominates each of them because\nevery deviation lies in $[-1,1]$.",
@@ -19776,7 +19776,12 @@
         "atlas:sampling:iid",
         "atlas:objective:bounded01",
         "atlas:architecture:countable-class"
-      ]
+      ],
+      "provedBy": {
+        "author": "Matthieu Moullec",
+        "github": "matthieu-perso",
+        "date": "2026-12-03"
+      }
     },
     {
       "id": "lem:statsmllib_dudley",
@@ -19787,8 +19792,8 @@
         "OpenTheory.Regions.dudley_uniformDeviation_tail"
       ],
       "statementFormalized": true,
-      "proofFormalized": false,
-      "isVerified": false,
+      "proofFormalized": true,
+      "isVerified": true,
       "dependencies": [
         "lem:statsmllib_rademacher"
       ],
@@ -19814,7 +19819,12 @@
         "atlas:sampling:iid",
         "atlas:objective:bounded01",
         "atlas:architecture:countable-class"
-      ]
+      ],
+      "provedBy": {
+        "author": "Matthieu Moullec",
+        "github": "matthieu-perso",
+        "date": "2026-12-03"
+      }
     },
     {
       "id": "lem:statsmllib_approx_erm",
@@ -19825,8 +19835,8 @@
         "OpenTheory.Regions.approxERM_excessRisk_tail"
       ],
       "statementFormalized": true,
-      "proofFormalized": false,
-      "isVerified": false,
+      "proofFormalized": true,
+      "isVerified": true,
       "dependencies": [
         "lem:statsmllib_rademacher"
       ],
@@ -19852,7 +19862,12 @@
         "atlas:sampling:iid",
         "atlas:objective:bounded01",
         "atlas:architecture:countable-class"
-      ]
+      ],
+      "provedBy": {
+        "author": "Matthieu Moullec",
+        "github": "matthieu-perso",
+        "date": "2026-12-03"
+      }
     },
     {
       "id": "lem:reuse_ridge_objective",
