@@ -176,6 +176,9 @@ def main(argv: list[str] | None = None) -> int:
         views_py = GEN_DIR / "views.py"
         if not args.skip_views and views_py.exists():
             run_python_script(views_py, [])
+        proj6_py = GEN_DIR / "project_6axis.py"
+        if not args.skip_views and proj6_py.exists():
+            run_python_script(proj6_py, [])
         return 0
 
     return 0
