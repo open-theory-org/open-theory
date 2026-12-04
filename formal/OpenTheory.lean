@@ -169,4 +169,7 @@ import Assumptions.Generative.Isolation
 import Assumptions.Generative.ContextCanonical
 import Assumptions.Generative.Optimizers
 import Theory.Generative.Countermodels
+import Theory.Generative.CoreWitnesses
 import Bridge.Generative.Rules
+import Bridge.Generative.CoreBridgeManifest
+import Specs.Generative.SpecClaimsManifest
