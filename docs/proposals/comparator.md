@@ -60,10 +60,14 @@ workflow that runs it, theorems that do not exist on `main` yet.
 - The run is repeated when a pull request changes its base branch (`edited`).
 - `statement-change` never relaxes any of the above, and is removed on every new push (follow-up).
 
-**D2. The challenge is built from the base commit in every run**, in its own job that never sees
-the change. No `actions/cache`: a pull request run can write a cache entry that a later run would
-restore. (Reusing an export from the last push to `main` would save one build per run; it is not
-needed at the measured cost.)
+**D2. The challenge is built from the base commit**, in its own job that never sees the change,
+with zero `actions/cache` (a pull request run can write a cache entry that a later run would
+restore). To avoid rebuilding unchanged base exports and third-party dependencies on every pull
+request, `fetch_trusted_artifact.py` may fetch read-only `push`-to-`main` artifacts —
+`trusted-challenge-*` keyed by `(BASE_SHA, sha256(names.txt))` and `trusted-deps-*` keyed by
+`sha256(lean-toolchain, lakefile.lean, lake-manifest.json)` — exclusively from runs with
+`event=push`, `branch=main`, and `status=success` on this repository, with strict archive and
+`names.txt` verification and automatic fallback to a full build on any miss or rejection.
 
 **D3. Claims are extracted from the blueprint and catalog, with no state.**
 - `content.tex` is read exactly as `export_blueprint.py` reads it, so whatever the exporter
@@ -108,7 +112,7 @@ Before enforcement: one human pass over the existing `\leanok` nodes and `verifi
 | --- | --- |
 | D0 toolchain | `lean-toolchain`, `lakefile.lean`, `lake-manifest.json` |
 | D1 control plane | `.github/CODEOWNERS`; `comparator.yml` runs base scripts on pull request data; `prepare.py` refuses toolchain and dependency changes |
-| D2 challenge from the base, no cache | `comparator.yml` job `challenge`, `export_challenge.py` |
+| D2 challenge from the base, no cache | `comparator.yml` job `challenge`, `export_challenge.py`, `fetch_trusted_artifact.py` |
 | Gate | `comparator.yml` job `gate`: fails unless every job succeeded |
 | D3 claims and metadata lock | `claims.py`, pinned by `tests/regression/test_comparator_claims.py` (27 cases) |
 | D4 every claim on every pull request | `comparator.yml` job `judge` |
