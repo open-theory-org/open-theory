@@ -28,19 +28,17 @@ It accepts the honest claim and rejects four forgeries (`tests/conformance/certi
 
 ```text
 specs/       DEFINE      claim types, assumptions, evidence, certificate formats, assurance levels, protocols
-formal/      PROVE       Lean (`formal/core/<Area>/`): Foundations, LearningTheory, Representations,
-                         Interpretability, CausalInference, DecisionTheory, Alignment, AgentSystems, Verification
-verifier/    CHECK       verify engine (`ot verify`), axiom audit; attestations planned
-interfaces/  ACCESS      `ot` CLI, Python SDK, MCP (local stdio)
+formal/      PROVE       Lean (`formal/core/<Layer>/`): Checks → Foundations → Models → Assumptions →
+                         Properties → Theory → Bridge → Scopes → Specs
+tools/       GOVERN      axiom audit (`tools/audit_axioms.lean`), `lake comparator` glue, `ot_kernel`/`ot_check`, generative atlas
+interfaces/  ACCESS      MCP (local stdio for Lean proof authoring)
 catalog/     DISCOVER    method and guarantee manifests with levels
-tests/       QUALITY     conformance, integration, adversarial, regression
+tests/       QUALITY     conformance, integration, regression
 docs/        EXPLAIN     concepts, tutorials, architecture, contributing, PLAN
 blueprint/   leanblueprint source (content.tex) and blueprint.json
 ```
 
-Two repositories sit next to this one. [open-theory-methods](https://github.com/open-theory-org/open-theory-methods) holds the untrusted evidence
-producers and the examples, and `open-theory-research` holds experiments, literature and hypotheses
-(experimental by definition).
+Three repositories sit next to this one: [open-theory-verifier](https://github.com/open-theory-org/open-theory-verifier) holds the standalone certificate verifier, `ot` CLI, and Python SDK; [open-theory-methods](https://github.com/open-theory-org/open-theory-methods) holds the untrusted evidence producers and the examples; and `open-theory-research` holds experiments, literature and hypotheses (experimental by definition).
 
 Details: [docs/architecture/repository.md](docs/architecture/repository.md). Roadmap: [docs/PLAN.md](docs/PLAN.md).
 
@@ -50,19 +48,22 @@ Details: [docs/architecture/repository.md](docs/architecture/repository.md). Roa
 curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
 lake exe cache get
 lake build
-lake env lean --run verifier/backends/formal/audit_axioms.lean   # no sorry, standard axioms only
+lake env lean --run tools/audit_axioms.lean   # no sorry, standard axioms only
 python3 tests/regression/check_lean_decls.py                     # blueprint names are real
 python3 tests/regression/check_catalog.py                        # assurance levels hold
-git clone https://github.com/open-theory-org/open-theory-methods ../open-theory-methods   # the producers that certify and the conformance tests run
+git clone https://github.com/open-theory-org/open-theory-methods ../open-theory-methods   # untrusted producers
+git clone https://github.com/open-theory-org/open-theory-verifier ../open-theory-verifier # standalone `ot` verifier
 tests/conformance/certified_accuracy.sh                          # 1 accept, 4 rejects (~2 min)
-python3 tests/conformance/heldout_verify.py                      # ot verify: 1 accept, 14 rejects (~3 min)
+python3 ../open-theory-verifier/tests/conformance/heldout_verify.py  # ot verify: 1 accept, 14 rejects (~3 min)
 ```
 
 ## Check a certificate
 
+Certificate verification lives in [open-theory-verifier](https://github.com/open-theory-org/open-theory-verifier) (`pip install -e ../open-theory-verifier` or `../open-theory-verifier/bin/ot`):
+
 ```bash
-interfaces/cli/ot certify heldout ../open-theory-methods/examples/certified_accuracy/model/pacbayes_digits64.json --out /tmp/cert
-interfaces/cli/ot verify /tmp/cert      # ACCEPTED, the claim, its level, assumptions, trusted base, scope
+ot certify heldout ../open-theory-methods/examples/certified_accuracy/model/pacbayes_digits64.json --out /tmp/cert
+ot verify /tmp/cert      # ACCEPTED, the claim, its level, assumptions, trusted base, scope
 ```
 
 A certificate is a folder of data (`certificate.json`, `model.json`, `heldout.json`) with no Lean code in it.

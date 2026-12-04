@@ -64,8 +64,8 @@ signature, previous signature), `sample.json` (`items` with `index`, `leaf`, `pr
 ## Verifier checks
 
 1. The RFC 3161 token is over this `commitment.json`, chains to a root in the verifier's trust
-   directory (`verifier/attestations/tsa_roots/` or `$OT_TSA_ROOTS`), and is dated before round `r`.
-2. The drand signature of round `r` on the chain pinned in `verifier/attestations/drand.py`
+   directory (`opentheory_verifier/attestations/tsa_roots/` in `open-theory-verifier`, or `$OT_TSA_ROOTS`), and is dated before round `r`.
+2. The drand signature of round `r` on the chain pinned in `opentheory_verifier/attestations/drand.py`
    (`py_arkworks_bls12381`, ~3 ms, or `py_ecc`, ~0.4 s).
    Steps 1 and 2 are not optional: without a BLS library or `openssl` the verifier reports that it could
    not run (exit code 2), never a verdict, because an unchecked beacon or ordering lets the issuer

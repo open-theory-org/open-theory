@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BIB = ROOT / "blueprint" / "src" / "references.bib"
 RELATIONS = {"implements", "adapts", "formalizes", "background", "contrasts"}
-SCANNED = ["formal", "specs", "catalog", "docs", "verifier"]
+SCANNED = ["formal", "specs", "catalog", "docs", "tools"]
 
 
 def main() -> int:

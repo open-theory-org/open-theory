@@ -4,7 +4,7 @@
     python3 tests/conformance/comparator_conformance.py [--no-sandbox]
 
 Builds the toy challenge in tests/conformance/comparator/, exports it the way the comparator job
-does (verifier/backends/formal/comparator/export_challenge.py), then judges each solution against
+does (tools/comparator/export_challenge.py), then judges each solution against
 it. Each case names the cheat and the verdict it must get. In CI it runs inside the bubblewrap
 sandbox, so it also shows the sandbox works on the runner. `--no-sandbox` is for machines without
 bubblewrap (macOS); use it only on this suite, never on code you did not write.
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SUITE = ROOT / "tests/conformance/comparator"
-EXPORT = ROOT / "verifier/backends/formal/comparator/export_challenge.py"
+EXPORT = ROOT / "tools/comparator/export_challenge.py"
 AXIOMS = ["propext", "Quot.sound", "Classical.choice"]
 ALL = ["OpenTheory.target", "OpenTheory.proved", "OpenTheory.hard"]
 

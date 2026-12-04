@@ -41,11 +41,11 @@ require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 lean_exe audit_axioms where
-  root := `verifier.backends.formal.audit_axioms
+  root := `tools.audit_axioms
 
 -- Certificate decision procedures as compiled code (core Lean only, no Mathlib).
 lean_exe ot_check where
-  root := `verifier.backends.formal.ot_check
+  root := `tools.kernel.ot_check
 
 -- Narrow, provenance-recorded StatLean port for finite-class PAC bounds.
 lean_lib StatLean where
@@ -59,4 +59,4 @@ lean_lib SLT where
 -- The kernel lane of the fast verifier: certificate checks from `Checks.Registry`, evaluated by
 -- the kernel in a core-only environment.
 lean_exe ot_kernel where
-  root := `verifier.backends.formal.kernel_check
+  root := `tools.kernel.kernel_check

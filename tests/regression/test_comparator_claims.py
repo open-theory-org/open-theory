@@ -9,8 +9,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CLAIMS = ROOT / "verifier/backends/formal/comparator/claims.py"
-PREPARE = ROOT / "verifier/backends/formal/comparator/prepare.py"
+CLAIMS = ROOT / "tools/comparator/claims.py"
+PREPARE = ROOT / "tools/comparator/prepare.py"
 
 LEAN = """namespace OpenTheory
 def Spec : Prop := True

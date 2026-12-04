@@ -4,7 +4,7 @@
 # protection of main.
 
 /.github/                      @matthieu-perso
-/verifier/                     @matthieu-perso
+/tools/                        @matthieu-perso
 /tests/                        @matthieu-perso
 /interfaces/                   @matthieu-perso
 /blueprint/*.py                @matthieu-perso
