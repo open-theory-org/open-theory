@@ -1,5 +1,10 @@
 # atlas/
 
+> **Single-source hierarchy:**
+> - **Lean-certified generative source of truth ([graph.json](graph.json) + [views/](views/summary.md)):** Built by the task-agnostic Layer 2 Lean Engine (`tools/generative/Engine/` + `tools/generative/CertifyGraph.lean`, orchestrated via `python3 tools/generative/run_engine.py pipeline` with Python strictly outside the TCB). This is the sole kernel-certified source of truth for the Assumption Lattice, Theorem Space, Frontier & `[L_R, U_R]` sharp-rate brackets, Composition Recipes, Bridge Overlay, and Audit views (`tests/regression/check_generative.py`, `tools/generative/coverage_gate.py`).
+> - **Upstream primitive-catalog enumerator (`tools/atlas/`):** Strictly enumerates Mathlib and TorchLean primitives into `formal/core/Assumptions/Generated/` and `atlas/assumptions/*/generated/` (see the generated-primitives section below).
+> - **Legacy card registry ([map.md](map.md), [atlas.json](atlas.json)):** Maintained below for backward compatibility and blueprint card indexing via `tests/regression/check_atlas.py`; its descriptive tags (`T1`–`T4`, modalities, `atlas/programme/`) never constrain the formal theorem space.
+
 The registry of the assumption space, the theorem space and the bridge between real tasks and
 regions ([docs/atlas.md](../docs/atlas.md)).
 The generated overview is [map.md](map.md), and its machine-readable form [atlas.json](atlas.json) (cells
