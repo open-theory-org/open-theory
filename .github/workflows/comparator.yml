@@ -5,13 +5,15 @@ name: Comparator
 # Code of the change is only ever built and exported inside comparator's bubblewrap sandbox.
 #
 # Trust: the scripts that decide what is judged (claims.py, prepare.py, export_challenge.py,
-# setup_sandbox.sh) run from a checkout of the base commit; the change is read as data. (Only on
-# the pull request that introduces them, when the base has none, do the change's own scripts run.) The job
-# `conformance` alone runs the change's own scripts: it tests them, it decides nothing. This file
-# itself comes from the change, so a maintainer must review changes to it: .github/CODEOWNERS, and
-# branch protection on main requiring code-owner review, dismissal of stale approvals, up-to-date
-# branches and the single check `Comparator gate`. No actions/cache anywhere: a pull request run can
-# write a cache entry that a later run would restore. Design: docs/proposals/comparator.md.
+# fetch_trusted_artifact.py, setup_sandbox.sh) run from a checkout of the base commit; the change is
+# read as data. (Only on the pull request that introduces them, when the base has none, do the
+# change's own scripts run.) The job `conformance` alone runs the change's own scripts: it tests
+# them, it decides nothing. This file itself comes from the change, so a maintainer must review
+# changes to it: .github/CODEOWNERS, and branch protection on main requiring code-owner review,
+# dismissal of stale approvals, up-to-date branches and the single check `Comparator gate`. No
+# GitHub Actions cache anywhere: a pull request run can write a cache entry that a later run would
+# restore. Only read-only artifacts from successful `push` runs on `main` may be fetched.
+# Design: docs/proposals/comparator.md.
 
 on:
   pull_request:
@@ -23,6 +25,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: comparator-${{ github.event.pull_request.number || github.sha }}
@@ -105,14 +108,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.0
-        with:
-          tool-cache: false
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: false
       - name: Checkout the base (trusted)
         uses: actions/checkout@v4
         with:
@@ -126,22 +121,109 @@ jobs:
         with:
           name: scripts
           path: ${{ runner.temp }}/scripts
+      - name: Compute trusted artifact keys
+        id: keys
+        run: |
+          if [ -f "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" ]; then
+            python3 "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" keys \
+              --trusted . \
+              --names "$RUNNER_TEMP/claims/names.txt" \
+              --base-sha "$BASE_SHA" \
+              --github-output "$GITHUB_OUTPUT"
+          else
+            echo "deps_sha=" >> "$GITHUB_OUTPUT"
+            echo "names_sha=" >> "$GITHUB_OUTPUT"
+            echo "base_short=${BASE_SHA:0:12}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Try trusted challenge artifact
+        id: trusted_challenge
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" ]; then
+            python3 "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" fetch \
+              --mode challenge \
+              --repo "$GITHUB_REPOSITORY" \
+              --base-sha "$BASE_SHA" \
+              --deps-sha "${{ steps.keys.outputs.deps_sha }}" \
+              --names "$RUNNER_TEMP/claims/names.txt" \
+              --names-sha "${{ steps.keys.outputs.names_sha }}" \
+              --out "$RUNNER_TEMP/challenge.ndjson" \
+              --github-output "$GITHUB_OUTPUT"
+          else
+            echo "hit=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Free disk space
+        if: steps.trusted_challenge.outputs.hit != 'true'
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.0
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
       - name: Install elan
+        if: steps.trusted_challenge.outputs.hit != 'true'
         run: |
           curl -sSf "$ELAN_INIT" | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build the claimed theorems of the base
+        if: steps.trusted_challenge.outputs.hit != 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 "$RUNNER_TEMP/scripts/prepare.py" --trusted . --project . --root "$RUNNER_TEMP/claims/BaseRoot.lean"
           lake exe cache get
+          if [ -f "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" ]; then
+            python3 "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" fetch \
+              --mode deps \
+              --repo "$GITHUB_REPOSITORY" \
+              --base-sha "$BASE_SHA" \
+              --deps-sha "${{ steps.keys.outputs.deps_sha }}" \
+              --out .
+          fi
           lake build ComparatorRoot
       - name: Export
+        if: steps.trusted_challenge.outputs.hit != 'true'
         run: python3 "$RUNNER_TEMP/scripts/export_challenge.py" --names "$RUNNER_TEMP/claims/names.txt" --out "$RUNNER_TEMP/challenge.ndjson"
       - uses: actions/upload-artifact@v4
         with:
           name: challenge
           path: ${{ runner.temp }}/challenge.ndjson
           retention-days: 1
+      - name: Pack trusted dependency builds
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -f "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" ]; then
+            rm -rf "$RUNNER_TEMP/trusted-deps"
+            mkdir -p "$RUNNER_TEMP/trusted-deps"
+            python3 "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" pack-deps \
+              --project . \
+              --out "$RUNNER_TEMP/trusted-deps/deps.tar.zst"
+          fi
+      - name: Upload trusted dependency builds
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.keys.outputs.deps_sha != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: trusted-deps-${{ steps.keys.outputs.deps_sha }}
+          path: ${{ runner.temp }}/trusted-deps/
+          retention-days: 30
+          compression-level: 0
+      - name: Stage trusted challenge artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.keys.outputs.names_sha != ''
+        run: |
+          rm -rf "$RUNNER_TEMP/trusted-challenge"
+          mkdir -p "$RUNNER_TEMP/trusted-challenge"
+          cp "$RUNNER_TEMP/challenge.ndjson" "$RUNNER_TEMP/trusted-challenge/challenge.ndjson"
+          cp "$RUNNER_TEMP/claims/names.txt" "$RUNNER_TEMP/trusted-challenge/names.txt"
+      - name: Upload trusted challenge artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.keys.outputs.names_sha != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: trusted-challenge-${{ steps.keys.outputs.base_short }}-${{ steps.keys.outputs.names_sha }}
+          path: ${{ runner.temp }}/trusted-challenge/
+          retention-days: 14
 
   judge:
     name: Comparator (credited proofs)
@@ -190,6 +272,20 @@ jobs:
       - name: Dependencies, fetched in the trusted checkout
         working-directory: trusted
         run: lake exe cache get
+      - name: Restore trusted dependency builds into trusted checkout
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" ]; then
+            KEYS_OUT="$(python3 "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" keys --trusted trusted)"
+            DEPS_SHA="$(printf '%s\n' "$KEYS_OUT" | sed -n 's/^DEPS_SHA=//p')"
+            python3 "$RUNNER_TEMP/scripts/fetch_trusted_artifact.py" fetch \
+              --mode deps \
+              --repo "$GITHUB_REPOSITORY" \
+              --base-sha "$BASE_SHA" \
+              --deps-sha "$DEPS_SHA" \
+              --out trusted
+          fi
       - name: Base toolchain and dependencies in the change, generated root
         run: |
           python3 "$RUNNER_TEMP/scripts/prepare.py" --trusted trusted --project solution --root "$RUNNER_TEMP/claims/HeadRoot.lean"
