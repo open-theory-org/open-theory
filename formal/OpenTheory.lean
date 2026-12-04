@@ -163,3 +163,10 @@ import Bridge.Demo.ModularAddition
 import Bridge.Demo.RealWorld
 import Bridge.Demo.Thresholds
 import Bridge.Demo.GroupLaw
+import Foundations.Probability.Pinsker
+import Foundations.Probability.Wasserstein
+import Assumptions.Generative.Isolation
+import Assumptions.Generative.ContextCanonical
+import Assumptions.Generative.Optimizers
+import Theory.Generative.Countermodels
+import Bridge.Generative.Rules
