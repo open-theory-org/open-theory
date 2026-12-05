@@ -704,6 +704,8 @@ The full atlas card catalogue retains its original regions and proof status.
 | [`depth-separation-beyond-three`](../theorems/depth-separation-beyond-three.md) | T2 | lower | sourced-open |
 | [`design-judged-rate`](../theorems/design-judged-rate.md) | T4 | upper | lean-proved |
 | [`design-pool-rate`](../theorems/design-pool-rate.md) | T4 | upper | lean-proved |
+| [`design-rate-gap`](../theorems/design-rate-gap.md) | T4 | upper | lean-proved |
+| [`design-rate-ratio`](../theorems/design-rate-ratio.md) | T4 | upper | lean-proved |
 | [`dudley-uniform-deviation`](../theorems/dudley-uniform-deviation.md) | T4 | upper | lean-proved |
 | [`excess-risk-split`](../theorems/excess-risk-split.md) | T4 | upper | lean-proved |
 | [`finite-class-deviation`](../theorems/finite-class-deviation.md) | T4 | upper | lean-proved |

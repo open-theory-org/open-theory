@@ -309,6 +309,7 @@ def extractTheoremMeta (env : Environment) (declName : Name) (modName : String)
       let premIds := dedupSorted (extractedPrems.map (·.propId))
       let tier ← classifyTheoremTier declName xs body premIds cPropId
       let tmpl := inferClaimTemplate templates declName.toString cHead cPretty
+      let role := classifySequentRole tier tmpl
       let fullPretty ← ppStr ci.type
 
       return some {
@@ -317,6 +318,7 @@ def extractTheoremMeta (env : Environment) (declName : Name) (modName : String)
         moduleName := modName
         contextId := ctxId
         claimTemplate := tmpl
+        sequentRole := role
         tier := tier
         reqTypeclasses := dedupSorted reqTCs
         structHypotheses := dedupSorted structHyps
@@ -551,7 +553,8 @@ unsafe def discoverAll (env : Environment) (auditTheorems : Bool := true) :
         let ctxId := match env.find? on with
           | some ci => inferTheoremContext modName on ci.type [] contexts
           | none => "ctx_setting_iid"
-        let tmpl := inferClaimTemplate templates on.toString "" ""
+        let rawTmpl := inferClaimTemplate templates on.toString "" ""
+        let tmpl := if rawTmpl == "supporting_lemma" then "risk_upper" else rawTmpl
         auditedOpens := auditedOpens ++ [(s!"open_{on.toString.replace "." "_"}", on, ctxId, tmpl, s!"Open frontier {on}", axs)]
 
   return {

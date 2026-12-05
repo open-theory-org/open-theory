@@ -1,5 +1,6 @@
 import Lean
 import Foundations.Generative.AtlasMeta
+import Foundations.Generative.ClaimGrammar
 import Engine.Types
 
 /-! # Shared-Telescope Canonicalizer, Universal Base Context DAG & v2.0 Claim Templates (`tools/generative/Engine/Canonicalize.lean`)
@@ -1023,6 +1024,30 @@ def defaultClaimTemplates : List ClaimTemplateSpec :=
       headPatterns := ["Assumptions.Near", "Bridge.Holds.near", "Bridge.Sampling.risk_transfer"],
       declPatterns := ["near_transfer", "risk_transfer", "sampling_transfer", "tv_transfer", "ipm_event_transfer", "Bridge.Holds.near", "Bridge.Transfer"] } ]
 
+/-- Internal Lean/Mathlib/proof-plumbing heads that are NEVER scalar learning-theory observables
+eligible for `[L_R, U_R]` sharp brackets. -/
+def isPlumbingObservableHead (obsHead : String) : Bool :=
+  let exactHeads : List String := [
+    "Norm.norm", "Inner.inner", "Singleton.singleton", "Measurable",
+    "MeasureTheory.Integrable", "MeasureTheory.IsProbabilityMeasure",
+    "MeasureTheory.IsFiniteMeasure", "ProbabilityTheory.IsMarkovKernel",
+    "Real.cos", "Real.sin", "Real.exp", "Real.log", "HSMul.hSMul", "Finsupp.prod",
+    "Nat.decLe", "Nat.fact_prime_two", "Function.Injective", "Continuous", "Monotone",
+    "StrictMono", "HasDerivAt", "deriv", "Set.Icc", "Finset.card", "Fintype.card",
+    "Eq", "LE.le", "LT.lt", "Ne", "And", "Or", "Exists", "Not", "True", "False"
+  ]
+  if exactHeads.contains obsHead then true
+  else
+    let short := match (obsHead.splitOn ".").reverse with | h :: _ => h | [] => obsHead
+    let helperShorts : List String := [
+      "bitToSign", "prefixFinset", "mirror", "pm1", "bpBucket", "toL2", "embedBool",
+      "card_boolCube", "vecDot", "vecNorm", "vecNormSq", "cosSim", "walshChar",
+      "unifCube", "cubeExpect", "HBool", "HasBreakpoints", "oddSupport"
+    ]
+    helperShorts.contains short
+
+/-- Classify a theorem into a canonical claim template, or `"supporting_lemma"` when it does
+not match any registered canonical template (eliminating the legacy catch-all `risk_upper` bug). -/
 def inferClaimTemplate (templates : List ClaimTemplateSpec) (declName : String)
     (conclHead : String) (conclPretty : String) : String := Id.run do
   -- Priority order: Bridge no-go/transfer/whitebox/blackbox -> Minimax -> Sample -> Stability ->
@@ -1039,7 +1064,69 @@ def inferClaimTemplate (templates : List ClaimTemplateSpec) (declName : String)
     if t.declPatterns.any (containsSubstr declName) ||
        t.headPatterns.any (fun p => containsSubstr conclHead p || containsSubstr conclPretty p) then
       return t.id
-  return "risk_upper"
+  return "supporting_lemma"
+
+/-- Separate canonical Atlas claims from internal supporting lemmas and logical helpers. -/
+def classifySequentRole (tier : String) (claimTemplate : String) : String :=
+  if tier == "tier1-logical" then SequentRole.logicalHelper.toKey
+  else if claimTemplate == "supporting_lemma" || claimTemplate == "" then
+    SequentRole.supportingLemma.toKey
+  else SequentRole.canonicalClaim.toKey
+
+/-- Map a context ID to its primary `SettingKind` in `ClaimGrammar`. -/
+def contextSettingKind (contextId : String) : SettingKind :=
+  if contextId == "ctx_setting_bridge_near" || contextId == "ctx_coupled_stability_robustness" then
+    .twoLawShift
+  else if contextId == "ctx_generative_dro" then
+    .multiDistribution
+  else if contextId == "ctx_expanded_assumptions" then
+    .stream
+  else
+    .fixedSample
+
+/-- Deterministically map a canonical `claimTemplate` + `contextId` + `status` into
+the closed algebraic `ClaimForm = SettingKind × ObservableKind × ClaimModality` grammar. -/
+def mapTemplateToClaimForm (claimTemplate : String) (contextId : String)
+    (status : String) : Option ClaimForm :=
+  let sk := contextSettingKind contextId
+  let isDisproved := status == "disproved"
+  match claimTemplate with
+  | "identifiable" =>
+      some { setting := sk, observable := .identifiability,
+             modality := if isDisproved then .nogo else .exact }
+  | "approx_error" =>
+      some { setting := sk, observable := .approximation,
+             modality := if isDisproved then .lower else .upper }
+  | "opt_error" =>
+      some { setting := sk, observable := .optimization,
+             modality := if isDisproved then .lower else .upper }
+  | "gen_gap" =>
+      some { setting := sk, observable := .generalization,
+             modality := if isDisproved then .lower else .upper }
+  | "risk_upper" =>
+      some { setting := sk, observable := .populationRisk,
+             modality := if isDisproved then .lower else .upper }
+  | "minimax_lower" =>
+      some { setting := sk, observable := .populationRisk, modality := .lower }
+  | "sample_complexity" =>
+      some { setting := sk, observable := .sampleOrQueryComplexity,
+             modality := if isDisproved then .lower else .upper }
+  | "stability_robustness" =>
+      some { setting := sk, observable := .stabilityOrPrivacy,
+             modality := if isDisproved then .nogo else .upper }
+  | "bridge_whitebox" =>
+      some { setting := sk, observable := .bridgeTestability, modality := .upper }
+  | "bridge_blackbox" =>
+      some { setting := sk, observable := .bridgeTestability,
+             modality := if isDisproved then .lower else .upper }
+  | "bridge_untestable" =>
+      some { setting := sk, observable := .bridgeTestability, modality := .nogo }
+  | "bridge_near_transfer" =>
+      some { setting := .twoLawShift, observable := .populationRisk, modality := .upper }
+  | "transfer" =>
+      some { setting := .twoLawShift, observable := .populationRisk,
+             modality := if isDisproved then .lower else .upper }
+  | _ => none
 
 /-- Pure `Expr`-shape tier classifier (NO hardcoded task names!).
 Marks reflexive/symmetric/transitive equivalence lemmas, reflexive tautologies

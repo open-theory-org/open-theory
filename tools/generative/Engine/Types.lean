@@ -1,5 +1,6 @@
 import Lean
 import Foundations.Generative.AtlasMeta
+import Foundations.Generative.ClaimGrammar
 
 /-! # Shared Engine Types, JSON Helpers & Pure-Lean SHA-256 (`tools/generative/Engine/Types.lean`)
 
@@ -187,6 +188,7 @@ structure DiscoveredTheorem where
   moduleName : String
   contextId : String
   claimTemplate : String
+  sequentRole : String := "canonical-claim"
   tier : String
   reqTypeclasses : List String
   structHypotheses : List String
@@ -256,7 +258,8 @@ structure FrontierSeqInfo where
   closurePropIds : List String
   observableHead : String
   conclusionId : String
-  claimTemplate : String := "risk_upper"
+  claimTemplate : String := "supporting_lemma"
+  sequentRole : String := "canonical-claim"
   status : String
   tier : String
   provedSubsetMin : Bool := false
