@@ -16,7 +16,7 @@ Concise procedure for clean, kernel-sound, Comparator-compatible contributions t
 ## 1. Pre-Flight PR Hygiene
 
 1. **Branch off latest `origin/main`** and keep each PR focused on a single concern.
-2. **Isolate dependency/toolchain diffs**: NEVER bundle changes to `lean-toolchain`, `lakefile.lean`, or `lake-manifest.json` into formal theory, engine, or atlas PRs. `verifier/backends/formal/comparator/prepare.py` intentionally rejects those diffs on PRs so maintainers review them by hand. Land dependency bumps alone first and wait for `--paranoid` Comparator on `main`.
+2. **Isolate dependency/toolchain diffs**: NEVER bundle changes to `lean-toolchain`, `lakefile.lean`, or `lake-manifest.json` into formal theory, engine, or atlas PRs. `tools/comparator/prepare.py` intentionally rejects those diffs on PRs so maintainers review them by hand. Land dependency bumps alone first and wait for `--paranoid` Comparator on `main`.
 3. **Follow the zero-`sorry` two-PR Comparator workflow** for credited proofs (`\leanok` proofs or `verified` catalog entries):
    - **PR 1**: Land fully proved Lean code (zero `sorry`) + statement-only `\leanok` in `blueprint/src/content.tex`.
    - **PR 2**: Add `\leanok` inside `\begin{proof}` + `% proved-by:` so `lake comparator` replays against `base`.
@@ -36,7 +36,7 @@ Run the commands that cover your touched layers (for full Lean/engine/atlas PRs,
 ```bash
 # 1. Lean build & axiom audit (strictly {propext, Classical.choice, Quot.sound})
 lake build
-lake env lean --run verifier/backends/formal/audit_axioms.lean
+lake env lean --run tools/audit_axioms.lean
 
 # 2. Layer 2 Engine incremental build & full certification pipeline
 python3 tools/generative/run_engine.py build
@@ -64,7 +64,7 @@ python3 -m unittest discover -s tests/integration -p 'test_*.py'
 python3 -m unittest discover -s tests/unit -p 'test_*.py'
 
 # 5. Preview what CI's lake comparator will judge (for proof/claim PRs)
-python3 verifier/backends/formal/comparator/claims.py --base . --head . --out /tmp/claims
+python3 tools/comparator/claims.py --base . --head . --out /tmp/claims
 ```
 
 Validation check: every command must exit `0`, and `git diff --name-only origin/main..HEAD` must contain only files in your PR's declared scope.
