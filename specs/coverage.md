@@ -7,26 +7,33 @@ levels in `catalog/`. Do not edit by hand. A claim is an observable × a domain 
 | Observable | Domain | all | meanLe | meanGe | quantileLe | gapLe | ratioGe |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | property | region | [`mlp-exact`](claims/mlp-exact.md) (**experimental**, no `Sound` bridge yet)<br>[`robust-region`](claims/robust-region.md) (theorem) | n/a | n/a | n/a | n/a | n/a |
-| property | pool | open | [`judged-rate`](claims/judged-rate.md) (**verified**)<br>[`pool-rate`](claims/pool-rate.md) (**verified**) | open | open | n/a | n/a |
-| property | distribution | open | [`heldout-error`](claims/heldout-error.md) (**verified**)<br>[`occam-code-error`](claims/occam-code-error.md) (**verified**)<br>[`pacbayes-error`](claims/pacbayes-error.md) (**verified**) | open | open | n/a | n/a |
-| property | pool × pool | open | n/a | n/a | n/a | [`rate-gap`](claims/rate-gap.md) (**verified**) | [`rate-ratio`](claims/rate-ratio.md) (**verified**) |
-| property | distribution × distribution | open | n/a | n/a | n/a | open | open |
-| property | pool × distribution | open | n/a | n/a | n/a | open | open |
-| property | pair with a region | open | n/a | n/a | n/a | n/a | n/a |
-| quantity | region | open | n/a | n/a | n/a | n/a | n/a |
-| quantity | pool | open | open | open | open | n/a | n/a |
-| quantity | distribution | open | open | open | open | n/a | n/a |
-| quantity | pool × pool | open | n/a | n/a | n/a | open | open |
-| quantity | distribution × distribution | open | n/a | n/a | n/a | open | open |
-| quantity | pool × distribution | open | n/a | n/a | n/a | open | open |
-| quantity | pair with a region | open | n/a | n/a | n/a | n/a | n/a |
+| property | pool | open (white-box / enum) | [`judged-rate`](claims/judged-rate.md) (**verified**)<br>[`pool-rate`](claims/pool-rate.md) (**verified**) | open (black-box) | open (black-box) | n/a | n/a |
+| property | distribution | open (white-box; sample-impossible) | [`heldout-error`](claims/heldout-error.md) (**verified**)<br>[`occam-code-error`](claims/occam-code-error.md) (**verified**)<br>[`pacbayes-error`](claims/pacbayes-error.md) (**verified**) | open (black-box) | open (black-box) | n/a | n/a |
+| property | pool × pool | open (white-box / enum) | n/a | n/a | n/a | [`rate-gap`](claims/rate-gap.md) (**verified**) | [`rate-ratio`](claims/rate-ratio.md) (**verified**) |
+| property | distribution × distribution | open (white-box) | n/a | n/a | n/a | open (black-box) | open (black-box) |
+| property | pool × distribution | open (white-box) | n/a | n/a | n/a | open (black-box) | open (black-box) |
+| property | pair with a region | open (white-box) | n/a | n/a | n/a | n/a | n/a |
+| quantity | region | open (white-box) | n/a | n/a | n/a | n/a | n/a |
+| quantity | pool | open (white-box / enum) | open (black-box) | open (black-box) | open (black-box) | n/a | n/a |
+| quantity | distribution | open (white-box; sample-impossible) | open (black-box) | open (black-box) | open (black-box) | n/a | n/a |
+| quantity | pool × pool | open (white-box / enum) | n/a | n/a | n/a | open (black-box) | open (black-box) |
+| quantity | distribution × distribution | open (white-box) | n/a | n/a | n/a | open (black-box) | open (black-box) |
+| quantity | pool × distribution | open (white-box) | n/a | n/a | n/a | open (black-box) | open (black-box) |
+| quantity | pair with a region | open (white-box) | n/a | n/a | n/a | n/a | n/a |
 
-meaningful cells: 38 (5 with a claim, 33 open); n/a: 46, each proved in `formal/core/Specs/Cells.lean`.
+meaningful cells: 38 (5 with a claim, 33 open [of which 2 are sample-impossible from finite IID data alone]); n/a: 46, each proved in `formal/core/Specs/Cells.lean`.
 
 Open cells (33):
 
-- **property** (14): `(pool, all)`, `(pool, meanGe)`, `(pool, quantileLe)`, `(distribution, all)`, `(distribution, meanGe)`, `(distribution, quantileLe)`, `(pool × pool, all)`, `(distribution × distribution, all)`, `(distribution × distribution, gapLe)`, `(distribution × distribution, ratioGe)`, `(pool × distribution, all)`, `(pool × distribution, gapLe)`, `(pool × distribution, ratioGe)`, `(pair with a region, all)`.
-- **quantity** (19): `(region, all)`, `(pool, all)`, `(pool, meanLe)`, `(pool, meanGe)`, `(pool, quantileLe)`, `(distribution, all)`, `(distribution, meanLe)`, `(distribution, meanGe)`, `(distribution, quantileLe)`, `(pool × pool, all)`, `(pool × pool, gapLe)`, `(pool × pool, ratioGe)`, `(distribution × distribution, all)`, `(distribution × distribution, gapLe)`, `(distribution × distribution, ratioGe)`, `(pool × distribution, all)`, `(pool × distribution, gapLe)`, `(pool × distribution, ratioGe)`, `(pair with a region, all)`.
+- **property** (14): `(pool, all)` [white-box / enum], `(pool, meanGe)` [black-box], `(pool, quantileLe)` [black-box], `(distribution, all)` [white-box; sample-impossible], `(distribution, meanGe)` [black-box], `(distribution, quantileLe)` [black-box], `(pool × pool, all)` [white-box / enum], `(distribution × distribution, all)` [white-box], `(distribution × distribution, gapLe)` [black-box], `(distribution × distribution, ratioGe)` [black-box], `(pool × distribution, all)` [white-box], `(pool × distribution, gapLe)` [black-box], `(pool × distribution, ratioGe)` [black-box], `(pair with a region, all)` [white-box].
+- **quantity** (19): `(region, all)` [white-box], `(pool, all)` [white-box / enum], `(pool, meanLe)` [black-box], `(pool, meanGe)` [black-box], `(pool, quantileLe)` [black-box], `(distribution, all)` [white-box; sample-impossible], `(distribution, meanLe)` [black-box], `(distribution, meanGe)` [black-box], `(distribution, quantileLe)` [black-box], `(pool × pool, all)` [white-box / enum], `(pool × pool, gapLe)` [black-box], `(pool × pool, ratioGe)` [black-box], `(distribution × distribution, all)` [white-box], `(distribution × distribution, gapLe)` [black-box], `(distribution × distribution, ratioGe)` [black-box], `(pool × distribution, all)` [white-box], `(pool × distribution, gapLe)` [black-box], `(pool × distribution, ratioGe)` [black-box], `(pair with a region, all)` [white-box].
+
+Statistically impossible from finite IID samples alone (proved in [`formal/core/Specs/Cells.lean`](../formal/core/Specs/Cells.lean); reachable only via white-box proofs over `supp(D)`):
+
+| Observable | Domain | Aggregate | Lemma |
+| --- | --- | --- | --- |
+| property | distribution | all | `Spec.distribution_all_sample_untestable_property` |
+| quantity | distribution | all | `Spec.distribution_all_sample_untestable_quantity` |
 
 Why each n/a cell is empty: its target is `False` for every observable, proved in
 [`formal/core/Specs/Cells.lean`](../formal/core/Specs/Cells.lean).
@@ -57,11 +64,15 @@ Why each n/a cell is empty: its target is `False` for every observable, proved i
 | ratioGe | distribution | `Spec.not_target_ratioGe_distribution` |
 | ratioGe | pair with a region | `Spec.not_target_ratioGe_pair_region_left`, `Spec.not_target_ratioGe_pair_region_right` |
 
-By model:
+By model (`ModelFamily × Key Spec Cells`):
 
-- [`any-system`](models/any-system.md): `(property, pool, meanLe)` (`judged-rate`, `pool-rate`), `(property, pool × pool, gapLe)` (`rate-gap`), `(property, pool × pool, ratioGe)` (`rate-ratio`).
-- [`quantized-mlp`](models/quantized-mlp.md): `(property, distribution, meanLe)` (`heldout-error`, `occam-code-error`, `pacbayes-error`).
-- [`relu-mlp`](models/relu-mlp.md): `(property, region, all)` (`mlp-exact`, `robust-region`).
+| Model | `(property, region, all)` | `(property, pool, meanLe)` | `(property, distribution, meanLe)` | `(property, pool × pool, gapLe)` | `(property, pool × pool, ratioGe)` | `(quantity, pool, meanLe)` | `(quantity, pool, quantileLe)` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [`any-system`](models/any-system.md) | open | `judged-rate`, `pool-rate` | open | `rate-gap` | `rate-ratio` | open | open |
+| [`quantized-mlp`](models/quantized-mlp.md) | open | open | `heldout-error`, `occam-code-error`, `pacbayes-error` | open | open | open | open |
+| [`relu-mlp`](models/relu-mlp.md) | `mlp-exact`, `robust-region` | open | open | open | open | open | open |
+| [`sequence-model`](models/sequence-model.md) | open | open | open | open | open | open | open |
+| [`tree-ensemble`](models/tree-ensemble.md) | open | open | open | open | open | open | open |
 
 Status: the best level of the claim's catalog methods; `theorem`: the bridge to the generic
 guarantee `Sound` is proved but no method uses it yet; `statement`: the template exists only.
