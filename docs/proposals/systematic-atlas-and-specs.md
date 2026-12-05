@@ -125,16 +125,30 @@ Despite that strong core, `specs/` is **not yet fully systematic or up to date**
 
 ---
 
-## 4. Target Architecture: Two Systematic Spaces, One Formal Seam
+## 4. Target Architecture: Three Clean Spaces, One Formal Seam
 
-### 4.1 Keep Theory Space and Certificate Space distinct, connected by one functor
+### 4.1 The 3-way division of labor: `atlas/` vs. `specs/` vs. `catalog/`
+
+Much of the current friction comes from blurring **three distinct jobs**. Each top-level registry should own exactly one question:
+
+| Folder | One-line job | What belongs inside | What does **not** belong inside |
+| --- | --- | --- | --- |
+| **`atlas/`** | **The science:** general theorems, 6+1 assumption lattice, Bridge testers/limits, and open mathematical problems | Canonical Lean theorems over `Assumptions.Setting` / `Extensions` / `Models.Grammar`, sharp `[L_R, U_R]` brackets, Bridge cards, and the *a priori* open-claim grid | Certificate JSON schemas, Python producer paths, `verified`/`experimental` code ratings |
+| **`specs/`** | **The standard:** *what* a verifiable claim about one real system means, which assumptions are allowed, and the certificate wire format (`schema.json`, `ot verify` protocol) | Closed `Spec = Observable × Domain × Aggregate` + `Sound` semantics, canonical claim types, typed assumption IDs (`region` / `protocol` / `binding`), `schema.json`, verification protocols, and `coverage.md` | Pointers to individual Python scripts or duplicate specs that differ only by proof technique |
+| **`catalog/`** | **The certified directory:** *which* real code/methods exist (in `open-theory-methods` / `open-theory-research`) to establish a spec, and what assurance level each earns | `catalog/methods/*.toml` (producer/checker paths, Lean correctness theorem, conformance test, assurance level `verified` / `specified` / `experimental`) and composite multi-method recipes in `catalog/guarantees/` | Re-defining claim semantics or 1-to-1 wrappers duplicating a single method and single spec card |
+
+**Simplification principle for `specs/claims/` vs. `catalog/`:**
+- Semantically, `heldout-error`, `occam-code-error`, and `pacbayes-error` all establish the **same** specification cell `(wrong, distribution, meanLe)` using three different statistical **methods** (held-out split vs. Occam code bound vs. Catoni PAC-Bayes). Existing claim IDs stay backward-compatible in `v0.1` for `open-theory-verifier`, while v0.2 treats proof-technique variants as **methods in `catalog/`** sharing one canonical semantic claim spec.
+- `catalog/guarantees/` should only exist when genuinely **composing multiple independent methods** (e.g., `quantized-mlp-kernel-inference` + `heldout-binomial-bound`); new single-method claims should not duplicate a 1-to-1 guarantee wrapper, and the unused `catalog/contracts/` placeholder should stay removed from active requirements until multi-party contracts exist.
+
+### 4.2 How Theory Space (`atlas/`) and Certificate Space (`specs/`) formally connect
 
 | Dimension | **Space I: Theory & Open-Claim Atlas (`atlas/`)** | **Space II: Verification Specifications (`specs/`)** |
 | --- | --- | --- |
 | **Subject** | Regions $R \subseteq \mathrm{Setting}_{\mathrm{ext}}$ of learning problems (universal / existential / minimax statements) | One concrete deployed artifact $m : M$ (or concrete training run) + evidence bundle $\omega$ |
 | **Truth semantics** | Kernel-checked Lean theorem / countermodel over $R$ (with Tier-A non-vacuity & drop-one minimality) | `Sound P accepts (Spec.Target σ m) δ` under explicit `(region, protocol, binding)` assumptions |
 | **Open unit** | Unfilled `(Canonical Region R, ClaimForm f)` cell in the *a priori* grid (plus `[L_R, U_R]` bracket gaps) | Unfilled `(ObservableKind, DomainKind, Aggregate, ModelFamily, Access)` cell lacking a `Sound` rule |
-| **How they connect** | **Atlas → Specs functor:** an Atlas region theorem on $R$ + a Bridge/Protocol soundness theorem yields a `Sound` establishment rule for a `Spec` cell (generalizing `Specs/Regions.lean`). | **Specs → Atlas feedback:** every real verification need (`specs/coverage.md`) induces concrete open targets in the Atlas (e.g., tighter transfer constants, new local-to-global testers, bounded-mean concentration). |
+| **Formal seam** | **Atlas → Specs functor:** an Atlas region theorem on $R$ + a Bridge/Protocol soundness theorem yields a `Sound` establishment rule for a `Spec` cell (`formal/core/Specs/Regions.lean`). | **Specs → Atlas feedback:** every real verification need (`specs/coverage.md`) induces concrete open targets in the Atlas (tighter transfer constants, local-to-global testers, bounded-mean concentration). |
 
 ---
 
