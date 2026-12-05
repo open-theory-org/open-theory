@@ -5,12 +5,12 @@ domain = "distribution"
 aggregate = "meanLe"
 models = ["quantized-mlp"]
 lean = ["OpenTheory.QuantizedMLP.selected_code_certificate"]
-sound = []         # bridge to `Sound` planned: the bound is uniform over every code the learner may select
+sound = ["OpenTheory.occamCode_sound", "OpenTheory.occamCode_sound_setting"]
 methods = ["occam-code-certificate"]
 checks = []
 assumptions = ["A1-iid", "A4-labels"]
 region = ["iid"]
-region_lean = "informal"
+region_lean = "statement"
 atlas = ["occam-binomial"]
 references = [{ key = "blumer1987occam", relation = "implements" }]
 +++
@@ -19,4 +19,4 @@ references = [{ key = "blumer1987occam", relation = "implements" }]
 **Statement.** For a model selected from a finite code family using the training data, the
 population error is at most the training error plus `ε`, with probability at least `1 − δ`.
 
-**Atlas.** Region [`iid`](../../atlas/assumptions/sampling/iid.md) (informal); atlas theorem [`occam-binomial`](../../atlas/theorems/occam-binomial.md).
+**Atlas.** Region [`iid`](../../atlas/assumptions/sampling/iid.md), stated on `Assumptions.Setting` by `OpenTheory.occamCode_sound_setting` (`formal/core/Specs/Regions.lean`); atlas theorem [`occam-binomial`](../../atlas/theorems/occam-binomial.md).

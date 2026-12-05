@@ -6,6 +6,7 @@ import Specs.HeldOut
 import Specs.PoolRate
 import Specs.JudgedRate
 import Specs.RateGap
+import Specs.Regions
 import Specs.QuantizedMLP.Occam
 import Specs.QuantizedMLP.PACBayes
 
@@ -194,5 +195,90 @@ def specClaimsManifest : AtlasModuleManifest :=
             [ "OpenTheory.OnRegion.certify", "OpenTheory.OnRegion.certify_sound",
               "OpenTheory.OnRegion.robust_of_certify", "OpenTheory.onRegion_sound" ],
           sequentDecls := ["OpenTheory.onRegion_sound", "OpenTheory.OnRegion.certify_sound"] } ] }
+
+/-- Additive manifest upgrading the 6 formerly-informal `specs/claims/` cards with their proved
+`Sound` bridges and `region_lean = "statement"` theorems from `Specs.Regions`. Keeps the locked
+`specClaimsManifest` untouched; `BridgeClassify.buildSpecClaimsJson` unions entries by claim id. -/
+def specClaimsRegionsManifest : AtlasModuleManifest :=
+  { manifestId := "core-spec-claims-regions"
+    scope := .coreGeneral
+    coveredModules := ["Specs.Regions", "Specs.Cells"]
+    specClaims :=
+      [ { id := "judged-rate",
+          cardPath := "specs/claims/judged-rate.md",
+          observable := "event",
+          domain := "pool",
+          aggregate := "meanLe",
+          assuranceLevel := "verified",
+          region := ["design-based"],
+          regionLean := "statement",
+          atlasCards := ["design-judged-rate"],
+          soundLeanDecls :=
+            [ "OpenTheory.judgedRate_sound", "OpenTheory.judgedRate_alarms_sound",
+              "OpenTheory.judgedRate_sound_design", "OpenTheory.judgedRate_alarms_sound_design" ],
+          leanDecls :=
+            [ "OpenTheory.judgedRate_sound_design", "OpenTheory.judgedRate_alarms_sound_design" ],
+          sequentDecls :=
+            [ "OpenTheory.judgedRate_sound_design", "OpenTheory.judgedRate_alarms_sound_design" ] },
+        { id := "occam-code-error",
+          cardPath := "specs/claims/occam-code-error.md",
+          observable := "wrong",
+          domain := "distribution",
+          aggregate := "meanLe",
+          assuranceLevel := "verified",
+          region := ["iid"],
+          regionLean := "statement",
+          atlasCards := ["occam-binomial"],
+          soundLeanDecls := ["OpenTheory.occamCode_sound", "OpenTheory.occamCode_sound_setting"],
+          leanDecls := ["OpenTheory.occamCode_sound", "OpenTheory.occamCode_sound_setting"],
+          sequentDecls := ["OpenTheory.occamCode_sound", "OpenTheory.occamCode_sound_setting"] },
+        { id := "pacbayes-error",
+          cardPath := "specs/claims/pacbayes-error.md",
+          observable := "wrong",
+          domain := "distribution",
+          aggregate := "meanLe",
+          assuranceLevel := "verified",
+          region := ["iid"],
+          regionLean := "statement",
+          atlasCards := ["catoni-pac-bayes"],
+          soundLeanDecls := ["OpenTheory.pacBayes_sound", "OpenTheory.pacBayes_sound_setting"],
+          leanDecls := ["OpenTheory.pacBayes_sound", "OpenTheory.pacBayes_sound_setting"],
+          sequentDecls := ["OpenTheory.pacBayes_sound", "OpenTheory.pacBayes_sound_setting"] },
+        { id := "pool-rate",
+          cardPath := "specs/claims/pool-rate.md",
+          observable := "event",
+          domain := "pool",
+          aggregate := "meanLe",
+          assuranceLevel := "verified",
+          region := ["design-based"],
+          regionLean := "statement",
+          atlasCards := ["design-pool-rate"],
+          soundLeanDecls := ["OpenTheory.poolRate_sound", "OpenTheory.poolRate_sound_design"],
+          leanDecls := ["OpenTheory.poolRate_sound_design"],
+          sequentDecls := ["OpenTheory.poolRate_sound_design"] },
+        { id := "rate-gap",
+          cardPath := "specs/claims/rate-gap.md",
+          observable := "event",
+          domain := "pool × pool",
+          aggregate := "gapLe",
+          assuranceLevel := "verified",
+          region := ["design-based"],
+          regionLean := "statement",
+          atlasCards := ["design-rate-gap"],
+          soundLeanDecls := ["OpenTheory.RateGap.gap_sound", "OpenTheory.gap_sound_design"],
+          leanDecls := ["OpenTheory.gap_sound_design"],
+          sequentDecls := ["OpenTheory.gap_sound_design"] },
+        { id := "rate-ratio",
+          cardPath := "specs/claims/rate-ratio.md",
+          observable := "event",
+          domain := "pool × pool",
+          aggregate := "ratioGe",
+          assuranceLevel := "verified",
+          region := ["design-based"],
+          regionLean := "statement",
+          atlasCards := ["design-rate-ratio"],
+          soundLeanDecls := ["OpenTheory.RateGap.ratio_sound", "OpenTheory.ratio_sound_design"],
+          leanDecls := ["OpenTheory.ratio_sound_design"],
+          sequentDecls := ["OpenTheory.ratio_sound_design"] } ] }
 
 end OpenTheory.Specs.Generative
