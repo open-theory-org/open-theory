@@ -49,6 +49,13 @@ TOOLS_GEN_DIR = ROOT / "tools" / "generative"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 ALLOWED_PROOF_KINDS = {"direct-lean", "reflective-deriv", "native-composed"}
 ALLOWED_BRACKET_STATUSES = {"sealed", "open-gap", "upper-only", "lower-only", "open"}
+ALLOWED_OPEN_GRID_STATUSES = {"n/a", "proved-direct", "disproved", "formal-open", "unexplored-open"}
+FORBIDDEN_BRACKET_PLUMBING_HEADS = frozenset({
+    "Norm.norm", "Inner.inner", "Singleton.singleton", "Measurable", "Real.cos", "Real.sin",
+    "HSMul.hSMul", "Finsupp.prod", "HMul.hMul", "HAdd.hAdd", "HSub.hSub", "HDiv.hDiv",
+    "HPow.hPow", "OfNat.ofNat", "Finset.sum", "Finset.card", "Set.mem", "Membership.mem",
+    "And", "Or", "Not", "Eq", "Iff", "Exists",
+})
 ALLOWED_GRID_CELL_STATUSES = {
     "covered-proved",
     "inherited-proved",
@@ -85,6 +92,8 @@ REQUIRED_VIEWS = {
     "audit-view.md",
     "programme-coverage.json",
     "programme-coverage.md",
+    "open-claims.json",
+    "open-claims.md",
     "summary.md",
 }
 
@@ -868,6 +877,88 @@ def validate_graph(
         for sid in sc.get("sequent_ids", []):
             if sid not in seqs_by_id:
                 errors.append(f"spec_claims[{sc.get('id', idx)}]: unknown sequent_id {sid!r}")
+        if check_views_on_disk and sc.get("assurance_level") == "verified":
+            if sc.get("region_lean") != "statement":
+                errors.append(
+                    f"spec_claims[{sc.get('id', idx)}]: verified spec claim must have region_lean='statement' "
+                    f"(got {sc.get('region_lean')!r})"
+                )
+            if not sc.get("sound_lean_decls"):
+                errors.append(
+                    f"spec_claims[{sc.get('id', idx)}]: verified spec claim must have non-empty sound_lean_decls"
+                )
+
+    # 6a-quater. Validate closed algebraic ClaimGrammar & a priori systematic_open_grid (when present / on disk)
+    raw_cg = graph.get("claim_grammar")
+    if raw_cg is None:
+        if check_views_on_disk:
+            errors.append("graph.json: missing Lean-certified claim_grammar section")
+    elif not isinstance(raw_cg, dict):
+        errors.append("graph.json: claim_grammar must be an object")
+    else:
+        tot_f = raw_cg.get("total_forms")
+        adm_f = raw_cg.get("admissible_forms")
+        inadm_f = raw_cg.get("inadmissible_forms")
+        if tot_f != 468:
+            errors.append(f"claim_grammar: expected total_forms=468 (6×13×6), got {tot_f!r}")
+        if not isinstance(adm_f, int) or not isinstance(inadm_f, int) or adm_f + inadm_f != tot_f:
+            errors.append(
+                f"claim_grammar: partition mismatch admissible ({adm_f!r}) + inadmissible ({inadm_f!r}) != total ({tot_f!r})"
+            )
+        if raw_cg.get("partition_theorem"):
+            check_lean_name(raw_cg.get("partition_theorem"), "claim_grammar.partition_theorem")
+        inadm_cat = raw_cg.get("inadmissible_catalog", [])
+        if len(inadm_cat) != inadm_f:
+            errors.append(
+                f"claim_grammar: inadmissible_catalog length {len(inadm_cat)} != inadmissible_forms {inadm_f!r}"
+            )
+        for idx, row in enumerate(inadm_cat):
+            if not isinstance(row, dict) or not str(row.get("na_reason") or "").strip():
+                errors.append(f"claim_grammar.inadmissible_catalog[{idx}]: missing non-empty na_reason")
+
+    raw_sog = graph.get("systematic_open_grid")
+    if raw_sog is None:
+        if check_views_on_disk:
+            errors.append("graph.json: missing Lean-certified systematic_open_grid section")
+    elif not isinstance(raw_sog, dict):
+        errors.append("graph.json: systematic_open_grid must be an object")
+    else:
+        sog_regions = raw_sog.get("regions", [])
+        sog_cells = raw_sog.get("cells", [])
+        sog_sum = raw_sog.get("summary", {})
+        expected_cells = len(sog_regions) * 78
+        if len(sog_cells) != expected_cells or sog_sum.get("total_cells") != expected_cells:
+            errors.append(
+                f"systematic_open_grid: expected {expected_cells} cells ({len(sog_regions)}×78), "
+                f"got len={len(sog_cells)} summary.total_cells={sog_sum.get('total_cells')!r}"
+            )
+        na_c = sog_sum.get("na_cells", -1)
+        adm_c = sog_sum.get("admissible_cells", -1)
+        if na_c + adm_c != expected_cells:
+            errors.append(
+                f"systematic_open_grid: na_cells ({na_c}) + admissible_cells ({adm_c}) != {expected_cells}"
+            )
+        status_sum = (
+            sog_sum.get("proved_direct", 0)
+            + sog_sum.get("disproved", 0)
+            + sog_sum.get("formal_open", 0)
+            + sog_sum.get("unexplored_open", 0)
+        )
+        if status_sum != adm_c:
+            errors.append(
+                f"systematic_open_grid: status sum ({status_sum}) != admissible_cells ({adm_c})"
+            )
+        for idx, cell in enumerate(sog_cells):
+            if not isinstance(cell, dict):
+                errors.append(f"systematic_open_grid.cells[{idx}]: must be an object")
+                continue
+            cst = cell.get("status")
+            if cst not in ALLOWED_OPEN_GRID_STATUSES:
+                errors.append(f"systematic_open_grid.cells[{idx}]: invalid status {cst!r}")
+            if cst == "n/a" and not str(cell.get("na_reason") or "").strip():
+                errors.append(f"systematic_open_grid.cells[{idx}]: n/a cell missing na_reason")
+            for fdecl in cell.get("formal_open_decls", []) or []:
+                check_lean_name(fdecl, f"systematic_open_grid.cells[{idx}].formal_open_decls")
 
     # 6b. Optional Lean-supplied frontiers, sharp_brackets, and composition_recipes sections (when present)
     for opt_name in ("frontiers", "sharp_brackets", "composition_recipes"):
@@ -1222,6 +1313,11 @@ def validate_graph(
 
     brackets_by_ctx_obs: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for idx, b in enumerate(fb_brackets):
+        b_obs = str(b.get("observable_head") or "")
+        if b_obs in FORBIDDEN_BRACKET_PLUMBING_HEADS:
+            errors.append(
+                f"BRACKET PLUMBING REGRESSION: sharp_brackets[{idx}] contains forbidden algebraic plumbing head {b_obs!r}"
+            )
         b_st = b.get("bracket_status")
         if b_st not in ALLOWED_BRACKET_STATUSES:
             errors.append(f"frontier-brackets.json: bracket[{idx}] invalid status {b_st!r}")
@@ -1513,6 +1609,24 @@ def validate_graph(
         errors.append(
             f"MISSING WITNESS QUEUE MISMATCH: queued={sorted(actual_unwit_ids)} != "
             f"proved-unwitnessed sequents={sorted(expected_unwit_ids)}"
+        )
+
+    # 7e. Open-Claims view Zero-TCB & formal OpenFrontier_* completeness check
+    oc_view = fresh_views.get("open-claims.json", {})
+    if oc_view.get("trusted") is not False:
+        errors.append("ZERO-TCB VIOLATION: open-claims.json must stamp trusted=false")
+    expected_open_decls = sorted({
+        str((s.get("proof") or {}).get("open_frontier_decl")).strip()
+        for s in seqs
+        if s.get("status") == "uninvestigated"
+        and isinstance((s.get("proof") or {}).get("open_frontier_decl"), str)
+        and str((s.get("proof") or {}).get("open_frontier_decl")).strip()
+    })
+    actual_open_decls = sorted(str(x.get("lean_decl", "")) for x in oc_view.get("lean_open_frontiers", []))
+    if actual_open_decls != expected_open_decls:
+        errors.append(
+            f"OPEN-CLAIMS COMPLETENESS MISMATCH: open-claims.json lists {len(actual_open_decls)} "
+            f"OpenFrontier_* decls != {len(expected_open_decls)} in graph.json"
         )
 
     # 8. Mandatory Tag-Stripping Invariance across ALL 15 views (SPEC.md §7.2 & §8.6)

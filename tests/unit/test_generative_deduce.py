@@ -1535,7 +1535,7 @@ class FrontierSharpBracketsDagTests(unittest.TestCase):
                 text=True,
                 check=True,
             )
-            self.assertIn("Projected 17 derived views", proc.stdout)
+            self.assertIn(f"Projected {len(check_generative.REQUIRED_VIEWS)} derived views", proc.stdout)
             for fname in check_generative.REQUIRED_VIEWS:
                 self.assertTrue((out_dir / fname).exists(), f"Missing projected view {fname}")
 
@@ -1546,7 +1546,7 @@ class FrontierSharpBracketsDagTests(unittest.TestCase):
                 views_dir=out_dir,
             )
             self.assertEqual(errs, [])
-            self.assertEqual(summary["views_count"], 17)
+            self.assertEqual(summary["views_count"], len(check_generative.REQUIRED_VIEWS))
 
         # 2. Verify Audit toggle leaves, substantive-by-default Markdown, and 100% tag invariance
         v_raw = view_proj.project_all(self.base_graph, strip_tags=False)

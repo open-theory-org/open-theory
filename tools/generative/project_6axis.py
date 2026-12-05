@@ -784,6 +784,8 @@ def build_unified_6axis(root: Path = ROOT) -> dict[str, Any]:
     fb = json.loads(fb_path.read_text(encoding="utf-8")) if fb_path.exists() else {}
     bo_path = root / "atlas" / "views" / "bridge-overlay.json"
     bo = json.loads(bo_path.read_text(encoding="utf-8")) if bo_path.exists() else {}
+    oc_path = root / "atlas" / "views" / "open-claims.json"
+    oc = json.loads(oc_path.read_text(encoding="utf-8")) if oc_path.exists() else {}
 
     props_by_id = {p["id"]: p for p in graph.get("propositions", [])}
     seq_by_decl: dict[str, dict[str, Any]] = {}
@@ -864,6 +866,8 @@ def build_unified_6axis(root: Path = ROOT) -> dict[str, Any]:
             "id": s["id"],
             "lean_decl": decl or None,
             "status": s["status"],
+            "sequent_role": str(s.get("sequent_role") or "canonical-claim"),
+            "claim_template": str(s.get("claim_template") or ""),
             "certified_by_lean": certified,
             "nonvacuity_kernel_certified": bool(proof.get("nonvacuity_kernel_certified", False)),
             "proved_subset_minimal": bool(s.get("proved_subset_minimal", False)),
@@ -913,29 +917,82 @@ def build_unified_6axis(root: Path = ROOT) -> dict[str, Any]:
                     break
             card_certificates[cid] = cert_obj
 
-    # 3 · Collect open frontiers (both Lean-registered OpenFrontier_* cells & open theorem cards)
+    # 3 · Collect ALL open frontiers (ALL Lean-registered OpenFrontier_* sequents + open theorem cards)
+    # Build task-agnostic context -> 6+1 primitives map from Lean-certified `systematic_open_grid.regions`
+    # and the context DAG (`contexts[].parent_ids`) so every Lean OpenFrontier_* inherits exact 6+1 primitives.
+    ctxs_by_id = {c["id"]: c for c in graph.get("contexts", []) if isinstance(c, dict) and "id" in c}
+    ctx_direct_prims: dict[str, set[str]] = defaultdict(set)
+    for reg in (graph.get("systematic_open_grid") or {}).get("regions", []) or []:
+        valid_r_prims = {str(p) for p in (reg.get("axes_primitives") or []) if str(p) in prims}
+        for rcid in reg.get("context_ids") or []:
+            ctx_direct_prims[str(rcid)].update(valid_r_prims)
+
+    def _primitives_for_open_sequent(seq_obj: dict[str, Any]) -> list[str]:
+        found: set[str] = set()
+        for pid in seq_obj.get("premise_ids") or []:
+            prop = props_by_id.get(pid)
+            if not prop:
+                continue
+            hay = f"{prop.get('canonical_ast', '')} {prop.get('pretty', '')}"
+            for lname, pat, pids in lean_patterns:
+                if lname in hay and pat.search(hay):
+                    found.update(p for p in pids if p in prims)
+        # Also walk context DAG upward to canonical region primitives (task-agnostic)
+        start_ctx = str(seq_obj.get("context_id") or "")
+        visited: set[str] = set()
+        queue: list[str] = [start_ctx] if start_ctx else []
+        while queue:
+            cur = queue.pop(0)
+            if cur in visited:
+                continue
+            visited.add(cur)
+            if ctx_direct_prims.get(cur):
+                found.update(ctx_direct_prims[cur])
+                if len(found) >= 2:
+                    break
+            cobj = ctxs_by_id.get(cur) or {}
+            for par in cobj.get("parent_ids") or []:
+                if str(par) not in visited:
+                    queue.append(str(par))
+        if not found:
+            # Universal fallback: every native ML learning setting in OpenTheory rests on IID / bounded loss
+            for fb_p in ("iid", "bounded01"):
+                if fb_p in prims:
+                    found.add(fb_p)
+        return sorted(found)
+
     open_frontiers: list[dict[str, Any]] = []
-    for cell in fb.get("frontier_grid", []):
-        if cell.get("cell_status") != "open-frontier":
+    seen_open_decls: set[str] = set()
+    for s in sorted(graph.get("sequents", []), key=lambda x: x["id"]):
+        if s.get("status") != "uninvestigated":
             continue
-        obs_head = str(cell.get("observable_head") or "")
-        tmpl = str(cell.get("claim_template") or "")
+        proof = s.get("proof") or {}
+        of_decl = proof.get("open_frontier_decl")
+        if not isinstance(of_decl, str) or not of_decl.strip() or of_decl in seen_open_decls:
+            continue
+        seen_open_decls.add(of_decl)
+        tmpl = str(s.get("claim_template") or "")
         obs_id, obs_label, mod = TEMPLATE_TO_OBSERVABLE.get(tmpl, ("T4", "T4 · Statistics & Generalization", "upper"))
-        if obs_head.startswith("OpenTheory."):
-            open_frontiers.append({
-                "id": obs_head,
-                "source": "lean-open-frontier",
-                "title": obs_head.split(".")[-1].replace("_", " "),
-                "lean_decl": obs_head,
-                "context_id": str(cell.get("context_id") or ""),
-                "observable_id": obs_id,
-                "observable_label": obs_label,
-                "modality": mod,
-                "primitives": [],
-            })
+        of_prims = _primitives_for_open_sequent(s)
+        open_frontiers.append({
+            "id": of_decl,
+            "sequent_id": s["id"],
+            "source": "lean-open-frontier",
+            "title": of_decl.split(".")[-1].replace("_", " "),
+            "lean_decl": of_decl,
+            "context_id": str(s.get("context_id") or ""),
+            "claim_template": tmpl,
+            "description": str(proof.get("description") or ""),
+            "observable_id": obs_id,
+            "observable_label": obs_label,
+            "modality": mod,
+            "primitives": of_prims,
+            "axes": sorted({prims[p]["axis"] for p in of_prims if p in prims}),
+        })
     for t in core_atlas.get("theorems", []):
         if t.get("status") == "open":
             q = str(t.get("quantity") or "T4")
+            t_prims = sorted(str(p) for p in (t.get("region") or []) if p in prims)
             open_frontiers.append({
                 "id": str(t["id"]),
                 "source": "atlas-open-card",
@@ -945,13 +1002,23 @@ def build_unified_6axis(root: Path = ROOT) -> dict[str, Any]:
                 "observable_id": q,
                 "observable_label": f"{q} · {core_atlas.get('quantities', {}).get(q, q)}",
                 "modality": str(t.get("modality") or "upper"),
-                "primitives": sorted(str(p) for p in (t.get("region") or []) if p in prims),
+                "primitives": t_prims,
+                "axes": sorted({prims[p]["axis"] for p in t_prims if p in prims}),
             })
     open_frontiers.sort(key=lambda x: (x["observable_id"], x["modality"], x["id"]))
 
     # 4 · Summary metrics
     fb_sum = fb.get("summary_counts", {})
     bo_sum = bo.get("summary_counts", {})
+    oc_sum = oc.get("summary_counts", {})
+    cg_raw = graph.get("claim_grammar") or {}
+    cg_summary = {
+        "lean_module": cg_raw.get("lean_module"),
+        "partition_theorem": cg_raw.get("partition_theorem"),
+        "total_forms": int(cg_raw.get("total_forms", 0)),
+        "admissible_forms": int(cg_raw.get("admissible_forms", 0)),
+        "inadmissible_forms": int(cg_raw.get("inadmissible_forms", 0)),
+    } if cg_raw else None
     summary = {
         "primitives": sum(1 for p in prims.values() if not p["generated"]),
         "generated_primitives": sum(1 for p in prims.values() if p["generated"]),
@@ -960,9 +1027,19 @@ def build_unified_6axis(root: Path = ROOT) -> dict[str, Any]:
         "specializes_edges": len(specializes_edges),
         "curated_theorems": len(core_atlas.get("theorems", [])),
         "lean_6axis_theorems": len(lean_theorems),
+        "lean_6axis_canonical_claims": sum(1 for t in lean_theorems if t.get("sequent_role") == "canonical-claim"),
+        "lean_6axis_supporting_lemmas": sum(1 for t in lean_theorems if t.get("sequent_role") == "supporting-lemma"),
         "lean_6axis_nonvacuous": sum(1 for t in lean_theorems if t["nonvacuity_kernel_certified"]),
         "lean_6axis_minimal": sum(1 for t in lean_theorems if t["proved_subset_minimal"]),
         "open_frontiers": len(open_frontiers),
+        "lean_open_frontiers": sum(1 for o in open_frontiers if o["source"] == "lean-open-frontier"),
+        "atlas_open_cards": sum(1 for o in open_frontiers if o["source"] == "atlas-open-card"),
+        "programme_open_targets": int(oc_sum.get("total_programme_open_targets", 0)),
+        "open_grid_total_cells": int(oc_sum.get("total_cells", 0)),
+        "open_grid_admissible_cells": int(oc_sum.get("admissible_cells", 0)),
+        "open_grid_proved_direct": int(oc_sum.get("effective_proved_direct", 0)),
+        "open_grid_prose_open": int(oc_sum.get("effective_prose_open", 0)),
+        "open_grid_unexplored_open": int(oc_sum.get("effective_unexplored_open", 0)),
         "brackets_total": int(fb_sum.get("total_brackets", 0)),
         "brackets_sealed": int(fb_sum.get("sealed_brackets", 0)),
         "brackets_open_gap": int(fb_sum.get("open_gap_brackets", 0)),
@@ -977,6 +1054,8 @@ def build_unified_6axis(root: Path = ROOT) -> dict[str, Any]:
         "schema_version": "1.0",
         "kind": "unified-6axis-atlas",
         "summary": summary,
+        "claim_grammar": cg_summary,
+        "systematic_open_grid_summary": oc_sum if oc_sum else None,
         "axes": list(AXES),
         "implications": implies_edges,
         "specializations": specializes_edges,
