@@ -167,6 +167,29 @@ def na_lemmas(agg: str, dkind: str) -> list[str]:
     raise ValueError(f"unexpected n/a cell ({agg!r}, {dkind!r})")
 
 
+def sample_impossible_lemmas(ok: str, dk: str, agg: str) -> list[str]:
+    """Lean lemma(s) in `formal/core/Specs/Cells.lean` proving finite-sample untestability, or `[]`."""
+    if dk == "distribution" and agg == "all":
+        if ok == "property":
+            return ["Spec.distribution_all_sample_untestable_property"]
+        if ok == "quantity":
+            return ["Spec.distribution_all_sample_untestable_quantity"]
+    return []
+
+
+def cell_access(ok: str, dk: str, agg: str) -> str:
+    """Checkability/access classification for a meaningful cell."""
+    if sample_impossible_lemmas(ok, dk, agg):
+        return "white-box; sample-impossible"
+    if "region" in dk:
+        return "white-box"
+    if agg == "all":
+        if "distribution" in dk:
+            return "white-box"
+        return "white-box / enum"
+    return "black-box"
+
+
 def main() -> int:
     errors: list[str] = []
     declared = module(ROOT / "tests/regression/check_lean_decls.py").declared_names()
@@ -204,6 +227,20 @@ def main() -> int:
                             f"formal/core/Specs/Cells.lean: missing n/a lemma "
                             f"OpenTheory.{lemma} for ({agg}, {dk})"
                         )
+
+    # Every sample-impossible cell's lemma must also be declared in Lean (`formal/core/Specs/Cells.lean`).
+    checked_imp: set[str] = set()
+    for ok in OBSERVABLE_KINDS:
+        for dk in DOMAIN_KINDS:
+            for agg in AGGREGATES:
+                for lemma in sample_impossible_lemmas(ok, dk, agg):
+                    if lemma not in checked_imp:
+                        checked_imp.add(lemma)
+                        if f"OpenTheory.{lemma}" not in declared:
+                            errors.append(
+                                f"formal/core/Specs/Cells.lean: missing sample-impossibility lemma "
+                                f"OpenTheory.{lemma} for ({ok}, {dk}, {agg})"
+                            )
 
     reg = {kind: cards(kind) for kind in FIELDS}
     for kind, entries in reg.items():
@@ -382,8 +419,8 @@ def coverage(reg: dict, methods: dict, atlas_prims: dict, atlas_thms: dict) -> s
         "| Observable | Domain | " + " | ".join(aggs) + " |",
         "| --- | --- | " + " | ".join("---" for _ in aggs) + " |",
     ]
-    n_meaningful = n_claimed = n_open = n_na = 0
-    open_by_obs: dict[str, list[tuple[str, str]]] = {ok: [] for ok in OBSERVABLE_KINDS}
+    n_meaningful = n_claimed = n_open = n_na = n_sample_imp = 0
+    open_by_obs: dict[str, list[tuple[str, str, str]]] = {ok: [] for ok in OBSERVABLE_KINDS}
     for ok in OBSERVABLE_KINDS:
         for dk in DOMAIN_KINDS:
             row = []
@@ -403,21 +440,44 @@ def coverage(reg: dict, methods: dict, atlas_prims: dict, atlas_thms: dict) -> s
                         ))
                     else:
                         n_open += 1
-                        open_by_obs[ok].append((dk, agg))
-                        row.append("open")
+                        access = cell_access(ok, dk, agg)
+                        if sample_impossible_lemmas(ok, dk, agg):
+                            n_sample_imp += 1
+                        open_by_obs[ok].append((dk, agg, access))
+                        row.append(f"open ({access})")
             lines.append(f"| {ok} | {dk} | " + " | ".join(row) + " |")
 
     lines += [
         "",
-        f"meaningful cells: {n_meaningful} ({n_claimed} with a claim, {n_open} open); "
+        f"meaningful cells: {n_meaningful} ({n_claimed} with a claim, {n_open} open "
+        f"[of which {n_sample_imp} are sample-impossible from finite IID data alone]); "
         f"n/a: {n_na}, each proved in `formal/core/Specs/Cells.lean`.",
         "",
         f"Open cells ({n_open}):",
         "",
     ]
     for ok in OBSERVABLE_KINDS:
-        items = ", ".join(f"`({dk}, {agg})`" for dk, agg in open_by_obs[ok]) or "none"
+        items = ", ".join(f"`({dk}, {agg})` [{acc}]" for dk, agg, acc in open_by_obs[ok]) or "none"
         lines.append(f"- **{ok}** ({len(open_by_obs[ok])}): {items}.")
+    lines += [
+        "",
+        "Statistically impossible from finite IID samples alone (proved in "
+        "[`formal/core/Specs/Cells.lean`](../formal/core/Specs/Cells.lean); reachable only via "
+        "white-box proofs over `supp(D)`):",
+        "",
+        "| Observable | Domain | Aggregate | Lemma |",
+        "| --- | --- | --- | --- |",
+    ]
+    for ok in OBSERVABLE_KINDS:
+        for dk in DOMAIN_KINDS:
+            for agg in aggs:
+                imp_lemmas = sample_impossible_lemmas(ok, dk, agg)
+                if imp_lemmas:
+                    lines.append(
+                        f"| {ok} | {dk} | {agg} | "
+                        + ", ".join(f"`{l.removeprefix('OpenTheory.')}`" for l in imp_lemmas)
+                        + " |"
+                    )
     lines += [
         "",
         "Why each n/a cell is empty: its target is `False` for every observable, proved in",
@@ -438,14 +498,24 @@ def coverage(reg: dict, methods: dict, atlas_prims: dict, atlas_thms: dict) -> s
         for j, dk in enumerate(DOMAIN_KINDS)
         for k, agg in enumerate(aggs)
     }
-    lines += ["", "By model:", ""]
+    lines += ["", "By model (`ModelFamily × Key Spec Cells`):", ""]
+    key_cells = [
+        ("property", "region", "all"),
+        ("property", "pool", "meanLe"),
+        ("property", "distribution", "meanLe"),
+        ("property", "pool × pool", "gapLe"),
+        ("property", "pool × pool", "ratioGe"),
+        ("quantity", "pool", "meanLe"),
+        ("quantity", "pool", "quantileLe"),
+    ]
+    lines.append("| Model | " + " | ".join(f"`({ok}, {dk}, {agg})`" for ok, dk, agg in key_cells) + " |")
+    lines.append("| --- | " + " | ".join("---" for _ in key_cells) + " |")
     for m in sorted(by_model):
-        entries = []
-        for cell in sorted(by_model[m], key=lambda x: cell_order[x]):
-            ok, dk, agg = cell
-            cids = ", ".join(f"`{cid}`" for cid in sorted(by_model[m][cell]))
-            entries.append(f"`({ok}, {dk}, {agg})` ({cids})")
-        lines.append(f"- [`{m}`](models/{m}.md): " + (", ".join(entries) or "none") + ".")
+        cells_str = []
+        for cell in key_cells:
+            cids = sorted(by_model[m].get(cell, []))
+            cells_str.append(", ".join(f"`{cid}`" for cid in cids) if cids else "open")
+        lines.append(f"| [`{m}`](models/{m}.md) | " + " | ".join(cells_str) + " |")
 
     lines += [
         "",

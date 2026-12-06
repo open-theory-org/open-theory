@@ -664,6 +664,8 @@
   {"id": "depth-separation-beyond-three", "title": "T2 lower bound (open): depth separation beyond depth three", "quantity": "T2", "modality": "lower", "status": "sourced-open", "path": "../theorems/depth-separation-beyond-three.md"},
   {"id": "design-judged-rate", "title": "T4 upper bound: a failure rate from a judge and a few gold labels", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/design-judged-rate.md"},
   {"id": "design-pool-rate", "title": "T4 upper bound: the rate of a property in a committed pool", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/design-pool-rate.md"},
+  {"id": "design-rate-gap", "title": "T4 upper bound: rate gap between two committed pools", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/design-rate-gap.md"},
+  {"id": "design-rate-ratio", "title": "T4 upper bound: rate ratio between two committed pools", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/design-rate-ratio.md"},
   {"id": "dudley-uniform-deviation", "title": "T4: Uniform deviation through Dudley's entropy integral", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/dudley-uniform-deviation.md"},
   {"id": "excess-risk-split", "title": "T4: Excess risk ≤ approximation + optimization + generalization", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/excess-risk-split.md"},
   {"id": "finite-class-deviation", "title": "T4: Uniform deviation for a finite class", "quantity": "T4", "modality": "upper", "status": "lean-proved", "path": "../theorems/finite-class-deviation.md"},

@@ -1,5 +1,7 @@
 # The spec language: extension of `docs/specs.md` (v0.1, approved 2026-10-31)
 
+> For the current audit of `specs/` alongside the theorem/open-claim atlas and the v0.2 roadmap, see [docs/proposals/systematic-atlas-and-specs.md](../docs/proposals/systematic-atlas-and-specs.md).
+
 `docs/specs.md` defines the language: a **property** is a yes/no test of a model on one input, a
 **scope** says where it must hold (`region R` or `population p`), a **spec** is the pair, and every
 certificate gives one guarantee, `Sound`: over the randomness of how the evidence was collected,
@@ -47,7 +49,7 @@ its class.
 | # | Aggregate | Domain | Property class | Family | Method | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | R1 | rate ≤ p | committed pool | any decidable | any (black box) | beacon sample, exact binomial tail | proved (`poolRate_sound`) |
-| R2 | rate ∈ [q, p], gap, ratio | one or two pools | any decidable | any | two rate claims per pool | statements drafted (`Specs/RateGap`) |
+| R2 | rate ∈ [q, p], gap, ratio | one or two pools | any decidable | any | two rate claims per pool | proved (`gap_sound`, `ratio_sound`) |
 | R3 | rate ≤ p, graded by a judge | committed pool | judged + gold labels | any | rectifier identity | proved (`judgedRate_sound`) |
 | R4 | rate ≤ p | distribution | any decidable | any | R1 + `A1-iid` | proved (`heldOut_sound`) |
 | R5 | ∀ | region | prediction | ReLU MLP | integer intervals | proved (`onRegion_sound`) |
@@ -101,7 +103,7 @@ Each line places one known claim in the language. Coverage of the bank milestone
 | differential privacy, unlearning | training procedure | neighbouring datasets | outputs close | — | ∀ | outside v0.1 |
 | helpfulness, truthfulness | f | x | not decidable | — | — | only as a judged property (R3) |
 
-Every claim of the bank milestone fits. Open for it: R2 (proofs), R6, R8, R9, R10.
+Every claim of the bank milestone fits. Open for it: R6, R8, R9, R10 (R2 is proved).
 
 ## 5. Decisions (approved 2026-10-31)
 

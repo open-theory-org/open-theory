@@ -794,10 +794,35 @@ class TestAdversarialGraphRejection(unittest.TestCase):
     def test_valid_pr4_fixture_passes_cleanly(self) -> None:
         errs, summary = check_generative.validate_graph(self.base_graph, known_lean_decls=self.known_decls)
         self.assertEqual(errs, [])
-        self.assertEqual(summary["views_count"], 17)
+        self.assertEqual(summary["views_count"], len(check_generative.REQUIRED_VIEWS))
         self.assertGreater(summary["frontier_grid_cells"], 0)
         self.assertEqual(summary["missing_witness_queue"], 1)
         self.assertEqual(summary["manifests"], 2)
+
+    def test_rejects_plumbing_head_in_sharp_brackets(self) -> None:
+        g = copy.deepcopy(self.base_graph)
+        g["sharp_brackets"] = [{
+            "context_id": "ctx_setting_iid",
+            "closure_class_id": "cls_iid_a",
+            "observable_head": "Norm.norm",
+            "bracket_status": "upper-only",
+            "upper_bounds": [{"sequent_id": g["sequents"][0]["id"], "rate_expr": "O(1)"}],
+            "lower_bounds": [],
+            "certified_by_lean": False,
+        }]
+        errs, _ = check_generative.validate_graph(g, known_lean_decls=self.known_decls)
+        self.assertTrue(any("BRACKET PLUMBING REGRESSION" in e for e in errs), errs)
+
+    def test_rejects_corrupted_claim_grammar_partition(self) -> None:
+        g = copy.deepcopy(self.base_graph)
+        g["claim_grammar"] = {
+            "total_forms": 468,
+            "admissible_forms": 300,
+            "inadmissible_forms": 100,
+            "inadmissible_catalog": [],
+        }
+        errs, _ = check_generative.validate_graph(g, known_lean_decls=self.known_decls)
+        self.assertTrue(any("claim_grammar: partition mismatch" in e for e in errs), errs)
 
     def test_rejects_sorry_axiom(self) -> None:
         g = copy.deepcopy(self.base_graph)
@@ -1217,7 +1242,7 @@ class TestAdversarialGraphRejection(unittest.TestCase):
         # 1. Compressed graph passes 100% of validate_graph & exact Moore closure reconstruction!
         errs, summary = check_generative.validate_graph(g, known_lean_decls=self.known_decls)
         self.assertEqual(errs, [], errs)
-        self.assertEqual(summary["views_count"], 17)
+        self.assertEqual(summary["views_count"], len(check_generative.REQUIRED_VIEWS))
         full_orig, _, _ = view_proj.reconstruct_assumption_closures(self.base_graph)
         full_comp, _, comp_errs = view_proj.reconstruct_assumption_closures(g)
         self.assertEqual(comp_errs, [])

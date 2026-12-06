@@ -5,13 +5,13 @@ domain = ["pool", "pool"]
 aggregate = "gapLe"
 models = ["any-system"]
 lean = ["OpenTheory.RateGap.Claim", "OpenTheory.RateGap.target_gap", "OpenTheory.PoolRate.Claim.of_poolCheck"]
-sound = ["OpenTheory.RateGap.gap_sound"]
+sound = ["OpenTheory.RateGap.gap_sound", "OpenTheory.gap_sound_design"]
 checks = ["pool", "pool-witness"]
 methods = ["rate-gap-certificate"]
 assumptions = ["A5-beacon", "A6-timestamp", "A7-issuer-identity", "A10-group-membership"]
 region = ["design-based"]
-region_lean = "informal"
-atlas = []
+region_lean = "statement"
+atlas = ["design-rate-gap"]
 references = [{ key = "clopper1934use", relation = "implements" }, { key = "luck2026certified", relation = "background" }]
 +++
 # Claim: Rate gap between two committed pools (`rate-gap`, v0.1)
@@ -40,7 +40,7 @@ uniform by `DesignSampling.seedFrac_restrict`.
 aggregate's inequality on the four bounds.
 
 **Assumptions.** `A5-beacon`, `A6-timestamp`, `A7-issuer-identity`, `A10-group-membership`.
-Atlas region: [`design-based`](../../atlas/assumptions/sampling/design-based.md) (informal).
+Atlas region: [`design-based`](../../atlas/assumptions/sampling/design-based.md) (`OpenTheory.gap_sound_design`).
 
 **Does not cover.** Applications outside the committed pools; whether the pools are the right
 groups (`A10`) or the rate the right metric; why the rates differ.

@@ -5,12 +5,12 @@ domain = "pool"
 aggregate = "meanLe"
 models = ["any-system"]
 lean = ["OpenTheory.PoolRate.Claim", "OpenTheory.PoolRate.Claim.of_poolCheck"]
-sound = ["OpenTheory.poolRate_sound"]
+sound = ["OpenTheory.poolRate_sound", "OpenTheory.poolRate_sound_design"]
 checks = ["pool", "pool-witness"]
 methods = ["pool-rate-certificate"]
 assumptions = ["A5-beacon", "A6-timestamp", "A7-issuer-identity"]
 region = ["design-based"]
-region_lean = "informal"
+region_lean = "statement"
 atlas = ["design-pool-rate"]
 references = [{ key = "clopper1934use", relation = "implements" }, { key = "luck2026certified", relation = "background" }]
 +++
@@ -87,7 +87,7 @@ signature, previous signature), `sample.json` (`items` with `index`, `leaf`, `pr
 `A5-beacon`, `A6-timestamp`, `A7-issuer-identity`. To read the rate as a rate on a period's
 traffic, add `A8-log-complete`. When the bits come from a harness that the verifier does not
 re-run, add `A3-model-binding`. Labels or a grader define what the bit means; that is the scope of
-the claim, not an assumption. Atlas region: [`design-based`](../../atlas/assumptions/sampling/design-based.md) (informal).
+the claim, not an assumption. Atlas region: [`design-based`](../../atlas/assumptions/sampling/design-based.md) (`OpenTheory.poolRate_sound_design`).
 
 ## Does not cover
 

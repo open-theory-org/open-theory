@@ -5,12 +5,12 @@ domain = "distribution"
 aggregate = "meanLe"
 models = ["quantized-mlp"]
 lean = ["OpenTheory.PACBayes.catoni_pacBayes"]
-sound = []         # bridge to `Sound` planned
+sound = ["OpenTheory.pacBayes_sound", "OpenTheory.pacBayes_sound_setting"]
 methods = ["pacbayes-catoni-certificate"]
 checks = []
 assumptions = ["A1-iid", "A2-heldout-independent", "A4-labels"]
 region = ["iid"]
-region_lean = "informal"
+region_lean = "statement"
 atlas = ["catoni-pac-bayes"]
 references = [{ key = "catoni2007pac", relation = "implements" }]
 +++
@@ -19,4 +19,4 @@ references = [{ key = "catoni2007pac", relation = "implements" }]
 **Statement.** Catoni's bound for a posterior over a finite code space, with a prior learned on
 separate data.
 
-**Atlas.** Region [`iid`](../../atlas/assumptions/sampling/iid.md) (informal); atlas theorem [`catoni-pac-bayes`](../../atlas/theorems/catoni-pac-bayes.md).
+**Atlas.** Region [`iid`](../../atlas/assumptions/sampling/iid.md), stated on `Assumptions.Setting` by `OpenTheory.pacBayes_sound_setting` (`formal/core/Specs/Regions.lean`); atlas theorem [`catoni-pac-bayes`](../../atlas/theorems/catoni-pac-bayes.md).

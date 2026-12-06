@@ -7,26 +7,33 @@ levels in `catalog/`. Do not edit by hand. A claim is an observable × a domain 
 | Observable | Domain | all | meanLe | meanGe | quantileLe | gapLe | ratioGe |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | property | region | [`mlp-exact`](claims/mlp-exact.md) (**experimental**, no `Sound` bridge yet)<br>[`robust-region`](claims/robust-region.md) (theorem) | n/a | n/a | n/a | n/a | n/a |
-| property | pool | open | [`judged-rate`](claims/judged-rate.md) (**verified**)<br>[`pool-rate`](claims/pool-rate.md) (**verified**) | open | open | n/a | n/a |
-| property | distribution | open | [`heldout-error`](claims/heldout-error.md) (**verified**)<br>[`occam-code-error`](claims/occam-code-error.md) (**verified**, no `Sound` bridge yet)<br>[`pacbayes-error`](claims/pacbayes-error.md) (**verified**, no `Sound` bridge yet) | open | open | n/a | n/a |
-| property | pool × pool | open | n/a | n/a | n/a | [`rate-gap`](claims/rate-gap.md) (**verified**) | [`rate-ratio`](claims/rate-ratio.md) (**verified**) |
-| property | distribution × distribution | open | n/a | n/a | n/a | open | open |
-| property | pool × distribution | open | n/a | n/a | n/a | open | open |
-| property | pair with a region | open | n/a | n/a | n/a | n/a | n/a |
-| quantity | region | open | n/a | n/a | n/a | n/a | n/a |
-| quantity | pool | open | open | open | open | n/a | n/a |
-| quantity | distribution | open | open | open | open | n/a | n/a |
-| quantity | pool × pool | open | n/a | n/a | n/a | open | open |
-| quantity | distribution × distribution | open | n/a | n/a | n/a | open | open |
-| quantity | pool × distribution | open | n/a | n/a | n/a | open | open |
-| quantity | pair with a region | open | n/a | n/a | n/a | n/a | n/a |
+| property | pool | open (white-box / enum) | [`judged-rate`](claims/judged-rate.md) (**verified**)<br>[`pool-rate`](claims/pool-rate.md) (**verified**) | open (black-box) | open (black-box) | n/a | n/a |
+| property | distribution | open (white-box; sample-impossible) | [`heldout-error`](claims/heldout-error.md) (**verified**)<br>[`occam-code-error`](claims/occam-code-error.md) (**verified**)<br>[`pacbayes-error`](claims/pacbayes-error.md) (**verified**) | open (black-box) | open (black-box) | n/a | n/a |
+| property | pool × pool | open (white-box / enum) | n/a | n/a | n/a | [`rate-gap`](claims/rate-gap.md) (**verified**) | [`rate-ratio`](claims/rate-ratio.md) (**verified**) |
+| property | distribution × distribution | open (white-box) | n/a | n/a | n/a | open (black-box) | open (black-box) |
+| property | pool × distribution | open (white-box) | n/a | n/a | n/a | open (black-box) | open (black-box) |
+| property | pair with a region | open (white-box) | n/a | n/a | n/a | n/a | n/a |
+| quantity | region | open (white-box) | n/a | n/a | n/a | n/a | n/a |
+| quantity | pool | open (white-box / enum) | open (black-box) | open (black-box) | open (black-box) | n/a | n/a |
+| quantity | distribution | open (white-box; sample-impossible) | open (black-box) | open (black-box) | open (black-box) | n/a | n/a |
+| quantity | pool × pool | open (white-box / enum) | n/a | n/a | n/a | open (black-box) | open (black-box) |
+| quantity | distribution × distribution | open (white-box) | n/a | n/a | n/a | open (black-box) | open (black-box) |
+| quantity | pool × distribution | open (white-box) | n/a | n/a | n/a | open (black-box) | open (black-box) |
+| quantity | pair with a region | open (white-box) | n/a | n/a | n/a | n/a | n/a |
 
-meaningful cells: 38 (5 with a claim, 33 open); n/a: 46, each proved in `formal/core/Specs/Cells.lean`.
+meaningful cells: 38 (5 with a claim, 33 open [of which 2 are sample-impossible from finite IID data alone]); n/a: 46, each proved in `formal/core/Specs/Cells.lean`.
 
 Open cells (33):
 
-- **property** (14): `(pool, all)`, `(pool, meanGe)`, `(pool, quantileLe)`, `(distribution, all)`, `(distribution, meanGe)`, `(distribution, quantileLe)`, `(pool × pool, all)`, `(distribution × distribution, all)`, `(distribution × distribution, gapLe)`, `(distribution × distribution, ratioGe)`, `(pool × distribution, all)`, `(pool × distribution, gapLe)`, `(pool × distribution, ratioGe)`, `(pair with a region, all)`.
-- **quantity** (19): `(region, all)`, `(pool, all)`, `(pool, meanLe)`, `(pool, meanGe)`, `(pool, quantileLe)`, `(distribution, all)`, `(distribution, meanLe)`, `(distribution, meanGe)`, `(distribution, quantileLe)`, `(pool × pool, all)`, `(pool × pool, gapLe)`, `(pool × pool, ratioGe)`, `(distribution × distribution, all)`, `(distribution × distribution, gapLe)`, `(distribution × distribution, ratioGe)`, `(pool × distribution, all)`, `(pool × distribution, gapLe)`, `(pool × distribution, ratioGe)`, `(pair with a region, all)`.
+- **property** (14): `(pool, all)` [white-box / enum], `(pool, meanGe)` [black-box], `(pool, quantileLe)` [black-box], `(distribution, all)` [white-box; sample-impossible], `(distribution, meanGe)` [black-box], `(distribution, quantileLe)` [black-box], `(pool × pool, all)` [white-box / enum], `(distribution × distribution, all)` [white-box], `(distribution × distribution, gapLe)` [black-box], `(distribution × distribution, ratioGe)` [black-box], `(pool × distribution, all)` [white-box], `(pool × distribution, gapLe)` [black-box], `(pool × distribution, ratioGe)` [black-box], `(pair with a region, all)` [white-box].
+- **quantity** (19): `(region, all)` [white-box], `(pool, all)` [white-box / enum], `(pool, meanLe)` [black-box], `(pool, meanGe)` [black-box], `(pool, quantileLe)` [black-box], `(distribution, all)` [white-box; sample-impossible], `(distribution, meanLe)` [black-box], `(distribution, meanGe)` [black-box], `(distribution, quantileLe)` [black-box], `(pool × pool, all)` [white-box / enum], `(pool × pool, gapLe)` [black-box], `(pool × pool, ratioGe)` [black-box], `(distribution × distribution, all)` [white-box], `(distribution × distribution, gapLe)` [black-box], `(distribution × distribution, ratioGe)` [black-box], `(pool × distribution, all)` [white-box], `(pool × distribution, gapLe)` [black-box], `(pool × distribution, ratioGe)` [black-box], `(pair with a region, all)` [white-box].
+
+Statistically impossible from finite IID samples alone (proved in [`formal/core/Specs/Cells.lean`](../formal/core/Specs/Cells.lean); reachable only via white-box proofs over `supp(D)`):
+
+| Observable | Domain | Aggregate | Lemma |
+| --- | --- | --- | --- |
+| property | distribution | all | `Spec.distribution_all_sample_untestable_property` |
+| quantity | distribution | all | `Spec.distribution_all_sample_untestable_quantity` |
 
 Why each n/a cell is empty: its target is `False` for every observable, proved in
 [`formal/core/Specs/Cells.lean`](../formal/core/Specs/Cells.lean).
@@ -57,11 +64,15 @@ Why each n/a cell is empty: its target is `False` for every observable, proved i
 | ratioGe | distribution | `Spec.not_target_ratioGe_distribution` |
 | ratioGe | pair with a region | `Spec.not_target_ratioGe_pair_region_left`, `Spec.not_target_ratioGe_pair_region_right` |
 
-By model:
+By model (`ModelFamily × Key Spec Cells`):
 
-- [`any-system`](models/any-system.md): `(property, pool, meanLe)` (`judged-rate`, `pool-rate`), `(property, pool × pool, gapLe)` (`rate-gap`), `(property, pool × pool, ratioGe)` (`rate-ratio`).
-- [`quantized-mlp`](models/quantized-mlp.md): `(property, distribution, meanLe)` (`heldout-error`, `occam-code-error`, `pacbayes-error`).
-- [`relu-mlp`](models/relu-mlp.md): `(property, region, all)` (`mlp-exact`, `robust-region`).
+| Model | `(property, region, all)` | `(property, pool, meanLe)` | `(property, distribution, meanLe)` | `(property, pool × pool, gapLe)` | `(property, pool × pool, ratioGe)` | `(quantity, pool, meanLe)` | `(quantity, pool, quantileLe)` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [`any-system`](models/any-system.md) | open | `judged-rate`, `pool-rate` | open | `rate-gap` | `rate-ratio` | open | open |
+| [`quantized-mlp`](models/quantized-mlp.md) | open | open | `heldout-error`, `occam-code-error`, `pacbayes-error` | open | open | open | open |
+| [`relu-mlp`](models/relu-mlp.md) | `mlp-exact`, `robust-region` | open | open | open | open | open | open |
+| [`sequence-model`](models/sequence-model.md) | open | open | open | open | open | open | open |
+| [`tree-ensemble`](models/tree-ensemble.md) | open | open | open | open | open | open | open |
 
 Status: the best level of the claim's catalog methods; `theorem`: the bridge to the generic
 guarantee `Sound` is proved but no method uses it yet; `statement`: the template exists only.
@@ -69,11 +80,11 @@ guarantee `Sound` is proved but no method uses it yet; `statement`: the template
 | Claim | Observable | Domain | Aggregate | Region | Atlas theorem | Guarantee (`formal/core/Specs/`) | Fast checks | Methods | Assumptions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`heldout-error`](claims/heldout-error.md) | wrong | distribution | meanLe | [`iid`](../atlas/assumptions/sampling/iid.md) | [`demo-heldout-certificate`](../atlas/theorems/demo-heldout-certificate.md) | `heldOut_sound`, `heldOut_sound_setting` | — | heldout-binomial-bound, quantized-mlp-kernel-inference | A1-iid, A2-heldout-independent, A3-model-binding, A4-labels |
-| [`judged-rate`](claims/judged-rate.md) | event | pool | meanLe | [`design-based`](../atlas/assumptions/sampling/design-based.md) *(informal)* | [`design-judged-rate`](../atlas/theorems/design-judged-rate.md) | `judgedRate_sound`, `judgedRate_alarms_sound` | `pool`, `pool-witness` | judged-rate-certificate | A5-beacon, A6-timestamp, A7-issuer-identity, A9-gold-labels |
+| [`judged-rate`](claims/judged-rate.md) | event | pool | meanLe | [`design-based`](../atlas/assumptions/sampling/design-based.md) | [`design-judged-rate`](../atlas/theorems/design-judged-rate.md) | `judgedRate_sound`, `judgedRate_alarms_sound`, `judgedRate_sound_design`, `judgedRate_alarms_sound_design` | `pool`, `pool-witness` | judged-rate-certificate | A5-beacon, A6-timestamp, A7-issuer-identity, A9-gold-labels |
 | [`mlp-exact`](claims/mlp-exact.md) | exact-output | region | all | — | — | open | `mlp-exact` | mlp-exact-kernel-check | A3-model-binding |
-| [`occam-code-error`](claims/occam-code-error.md) | wrong | distribution | meanLe | [`iid`](../atlas/assumptions/sampling/iid.md) *(informal)* | [`occam-binomial`](../atlas/theorems/occam-binomial.md) | open | — | occam-code-certificate | A1-iid, A4-labels |
-| [`pacbayes-error`](claims/pacbayes-error.md) | wrong | distribution | meanLe | [`iid`](../atlas/assumptions/sampling/iid.md) *(informal)* | [`catoni-pac-bayes`](../atlas/theorems/catoni-pac-bayes.md) | open | — | pacbayes-catoni-certificate | A1-iid, A2-heldout-independent, A4-labels |
-| [`pool-rate`](claims/pool-rate.md) | event | pool | meanLe | [`design-based`](../atlas/assumptions/sampling/design-based.md) *(informal)* | [`design-pool-rate`](../atlas/theorems/design-pool-rate.md) | `poolRate_sound` | `pool`, `pool-witness` | pool-rate-certificate | A5-beacon, A6-timestamp, A7-issuer-identity |
-| [`rate-gap`](claims/rate-gap.md) | event | pool × pool | gapLe | [`design-based`](../atlas/assumptions/sampling/design-based.md) *(informal)* | — | `gap_sound` | `pool`, `pool-witness` | rate-gap-certificate | A5-beacon, A6-timestamp, A7-issuer-identity, A10-group-membership |
-| [`rate-ratio`](claims/rate-ratio.md) | event | pool × pool | ratioGe | [`design-based`](../atlas/assumptions/sampling/design-based.md) *(informal)* | — | `ratio_sound` | `pool`, `pool-witness` | rate-gap-certificate | A5-beacon, A6-timestamp, A7-issuer-identity, A10-group-membership |
+| [`occam-code-error`](claims/occam-code-error.md) | wrong | distribution | meanLe | [`iid`](../atlas/assumptions/sampling/iid.md) | [`occam-binomial`](../atlas/theorems/occam-binomial.md) | `occamCode_sound`, `occamCode_sound_setting` | — | occam-code-certificate | A1-iid, A4-labels |
+| [`pacbayes-error`](claims/pacbayes-error.md) | wrong | distribution | meanLe | [`iid`](../atlas/assumptions/sampling/iid.md) | [`catoni-pac-bayes`](../atlas/theorems/catoni-pac-bayes.md) | `pacBayes_sound`, `pacBayes_sound_setting` | — | pacbayes-catoni-certificate | A1-iid, A2-heldout-independent, A4-labels |
+| [`pool-rate`](claims/pool-rate.md) | event | pool | meanLe | [`design-based`](../atlas/assumptions/sampling/design-based.md) | [`design-pool-rate`](../atlas/theorems/design-pool-rate.md) | `poolRate_sound`, `poolRate_sound_design` | `pool`, `pool-witness` | pool-rate-certificate | A5-beacon, A6-timestamp, A7-issuer-identity |
+| [`rate-gap`](claims/rate-gap.md) | event | pool × pool | gapLe | [`design-based`](../atlas/assumptions/sampling/design-based.md) | [`design-rate-gap`](../atlas/theorems/design-rate-gap.md) | `gap_sound`, `gap_sound_design` | `pool`, `pool-witness` | rate-gap-certificate | A5-beacon, A6-timestamp, A7-issuer-identity, A10-group-membership |
+| [`rate-ratio`](claims/rate-ratio.md) | event | pool × pool | ratioGe | [`design-based`](../atlas/assumptions/sampling/design-based.md) | [`design-rate-ratio`](../atlas/theorems/design-rate-ratio.md) | `ratio_sound`, `ratio_sound_design` | `pool`, `pool-witness` | rate-gap-certificate | A5-beacon, A6-timestamp, A7-issuer-identity, A10-group-membership |
 | [`robust-region`](claims/robust-region.md) | predicts | region | all | — | — | `onRegion_sound` | — | — | A3-model-binding |

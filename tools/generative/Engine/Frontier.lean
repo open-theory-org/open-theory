@@ -1,7 +1,9 @@
 import Lean
 import Foundations.Generative.AtlasMeta
+import Foundations.Generative.ClaimGrammar
 import Engine.Types
 import Engine.KernelCert
+import Engine.Canonicalize
 
 /-! # Per-Proposition Frontiers, Multi-Polarity `(Region × Template)` Grid, `[L_R, U_R]` Brackets & Queues (`tools/generative/Engine/Frontier.lean`)
 
@@ -357,13 +359,18 @@ def buildSharpBracketsJson (env : Environment) (manifests : List ManifestRecord)
           bm.sealedRate, upItems, loItems, bm.upperRate, bm.lowerRate, bm.gapNote)]
 
   -- 2. Auto-discovered quantitative brackets on `(ctxId, closureClassId, observableHead)`
+  -- Strictly restrict to canonical-claim quantitative theorems (NEVER supporting lemmas or plumbing heads!)
   let mut autoGroups : Std.HashMap (String × String × String) (List FrontierSeqInfo) := {}
   for s in allSeqs do
     if (s.status == "proved-nonvacuous" || s.status == "proved-unwitnessed") &&
        s.tier == "tier2-substantive" &&
+       s.sequentRole == SequentRole.canonicalClaim.toKey &&
+       !isPlumbingObservableHead s.observableHead &&
        (clsConsistent.getD (s.contextId, s.closureClassId) true) &&
        (s.claimTemplate == "risk_upper" || s.claimTemplate == "gen_gap" ||
-        s.claimTemplate == "minimax_lower" || s.claimTemplate == "sample_complexity") then
+        s.claimTemplate == "minimax_lower" || s.claimTemplate == "sample_complexity" ||
+        s.claimTemplate == "regret" || s.claimTemplate == "distribution_discrepancy" ||
+        s.claimTemplate == "representation" || s.claimTemplate == "resource_tradeoff") then
       if let some _ := s.leanDecl then
         let key := (s.contextId, s.closureClassId, s.observableHead)
         if !seenKeys.contains key then
@@ -380,7 +387,11 @@ def buildSharpBracketsJson (env : Environment) (manifests : List ManifestRecord)
     for m in mems do
       if let some ds := m.leanDecl then
         if (env.find? ds.toName).isSome then
-          if m.claimTemplate == "minimax_lower" then
+          let isLower :=
+            m.claimTemplate == "minimax_lower" ||
+            ((m.claimTemplate == "regret" || m.claimTemplate == "representation") &&
+              (containsSubstr ds "lower" || containsSubstr ds "minimax" || containsSubstr ds "anti_learner"))
+          if isLower then
             loItems := mergeNamedDecls loItems [(m.sequentId, ds.toName)]
           else
             upItems := mergeNamedDecls upItems [(m.sequentId, ds.toName)]
@@ -531,5 +542,178 @@ def missingWitQueueToJson (items : List MissingWitItem) : Json :=
     ("unmet_nat_bounds", jsonStrArr it.unmetNatBounds),
     ("witness_hint", optStrJson it.witnessHint)
   ]).toArray
+
+/-! ## 5. Closed Algebraic `ClaimGrammar` & *A Priori* `systematic_open_grid[]` -/
+
+/-- Serialize the closed algebraic `ClaimGrammar` (`6 × 13 × 6 = 468` cells, kernel-proved partition). -/
+def buildClaimGrammarJson : Json :=
+  let naRows := inadmissibleClaimForms.map fun f => Json.mkObj [
+    ("id", f.id),
+    ("setting", f.setting.toKey),
+    ("observable", f.observable.toKey),
+    ("modality", f.modality.toKey),
+    ("na_reason", (ClaimForm.naReason f.setting f.observable f.modality).getD "")
+  ]
+  Json.mkObj [
+    ("schema_version", "1.0"),
+    ("lean_module", "Foundations.Generative.ClaimGrammar"),
+    ("partition_theorem", "OpenTheory.Generative.claimForms_partition"),
+    ("total_forms", allClaimForms.length),
+    ("admissible_forms", admissibleClaimForms.length),
+    ("inadmissible_forms", inadmissibleClaimForms.length),
+    ("setting_kinds", jsonStrArr (allSettingKinds.map SettingKind.toKey)),
+    ("observable_kinds", jsonStrArr (allObservableKinds.map ObservableKind.toKey)),
+    ("modalities", jsonStrArr (allClaimModalities.map ClaimModality.toKey)),
+    ("inadmissible_catalog", Json.arr naRows.toArray)
+  ]
+
+/-- Check whether a canonical sequent structurally matches a region's formal assumption/model tokens. -/
+private def seqMatchesRegionTokens (reg : CanonicalRegionSpec) (declStr : String)
+    (obsHead : String) (premHeads : List String) : Bool :=
+  reg.structuralTokens.any fun tok =>
+    containsSubstr declStr tok ||
+    containsSubstr obsHead tok ||
+    premHeads.any (fun h => containsSubstr h tok)
+
+/-- Resolve which canonical regions a non-task-instance sequent genuinely belongs to:
+  1. First match by formal structural assumption/model/context tokens (`structuralTokens`),
+  2. Only when no structural token matches any region, fall back to disjoint `contextIds`.
+This eliminates cross-region leakage from coarse shared contexts. -/
+private def resolveCanonicalRegions (ctxId : String) (declStr : String)
+    (obsHead : String) (premHeads : List String) : List String :=
+  let tokHits := (canonicalRegionSpine.filter fun reg =>
+    seqMatchesRegionTokens reg declStr obsHead premHeads).map (·.id)
+  if !tokHits.isEmpty then tokHits
+  else (canonicalRegionSpine.filter fun reg => reg.contextIds.contains ctxId).map (·.id)
+
+/-- Mechanically enumerate the *a priori* `(CanonicalRegion × ObservableKind × ClaimModality)`
+Open-Claim Grid across `canonicalRegionSpine` (13 regions × 13 observables × 6 modalities = 1,014 cells).
+Every cell has an explicit status: `n/a`, `proved-direct`, `disproved`, `formal-open`, or
+`unexplored-open` — grounded in structural Lean premise/declaration matching with zero context leakage. -/
+def buildSystematicOpenGridJson (allSeqs : List FrontierSeqInfo)
+    (openFrontiers : List (String × Name × String × String × String × List String))
+    (taskInstanceCtxs : Std.HashSet String := {}) : Json := Id.run do
+  -- Index canonical proved/disproved sequents and Lean OpenFrontier_* by `(regionId, obsKey, modKey)`
+  let mut provedByKey : Std.HashMap (String × String × String) (List String) := {}
+  let mut disprovedByKey : Std.HashMap (String × String × String) (List String) := {}
+  let mut openByKey : Std.HashMap (String × String × String) (List String) := {}
+
+  for s in allSeqs do
+    if s.sequentRole == SequentRole.canonicalClaim.toKey &&
+       !taskInstanceCtxs.contains s.contextId then
+      let dStr := s.leanDecl.getD s.sequentId
+      if let some cf := mapTemplateToClaimForm s.claimTemplate s.contextId s.status dStr then
+        let regIds := resolveCanonicalRegions s.contextId dStr s.observableHead s.premiseHeads
+        for rid in regIds do
+          let k := (rid, cf.observable.toKey, cf.modality.toKey)
+          if s.status == "proved-nonvacuous" || s.status == "proved-unwitnessed" then
+            let prev := provedByKey.getD k []
+            unless prev.contains s.sequentId do
+              provedByKey := provedByKey.insert k (s.sequentId :: prev)
+          else if s.status == "disproved" then
+            let prev := disprovedByKey.getD k []
+            unless prev.contains s.sequentId do
+              disprovedByKey := disprovedByKey.insert k (s.sequentId :: prev)
+
+  for (_, declName, ctxId, tmpl, _, _) in openFrontiers do
+    if !taskInstanceCtxs.contains ctxId then
+      let ds := declName.toString
+      if let some cf := mapTemplateToClaimForm tmpl ctxId "uninvestigated" ds then
+        let regIds := resolveCanonicalRegions ctxId ds "" []
+        for rid in regIds do
+          let k := (rid, cf.observable.toKey, cf.modality.toKey)
+          let prev := openByKey.getD k []
+          unless prev.contains ds do
+            openByKey := openByKey.insert k (ds :: prev)
+
+  let mut cells : List Json := []
+  let mut nNA : Nat := 0
+  let mut nProved : Nat := 0
+  let mut nDisproved : Nat := 0
+  let mut nFormalOpen : Nat := 0
+  let mut nUnexplored : Nat := 0
+
+  for reg in canonicalRegionSpine do
+    for obs in allObservableKinds do
+      for mod in allClaimModalities do
+        let cf : ClaimForm := { setting := reg.settingKind, observable := obs, modality := mod }
+        let obsK := obs.toKey
+        let modK := mod.toKey
+        match ClaimForm.naReason reg.settingKind obs mod with
+        | some why =>
+            nNA := nNA + 1
+            cells := cells ++ [Json.mkObj [
+              ("cell_id", s!"{reg.id}:{obsK}:{modK}"),
+              ("region_id", reg.id),
+              ("region_label", reg.label),
+              ("setting_kind", reg.settingKind.toKey),
+              ("axes_primitives", jsonStrArr reg.axesPrimitives),
+              ("context_ids", jsonStrArr reg.contextIds),
+              ("observable", obsK),
+              ("modality", modK),
+              ("claim_form_id", cf.id),
+              ("status", "n/a"),
+              ("na_reason", why),
+              ("proved_sequents", Json.arr #[]),
+              ("disproved_sequents", Json.arr #[]),
+              ("formal_open_decls", Json.arr #[]),
+              ("certified_by_lean", true)
+            ]]
+        | none =>
+            let pU := dedupSorted (provedByKey.getD (reg.id, obsK, modK) [])
+            let dU := dedupSorted (disprovedByKey.getD (reg.id, obsK, modK) [])
+            let oU := dedupSorted (openByKey.getD (reg.id, obsK, modK) [])
+            let st :=
+              if !pU.isEmpty then "proved-direct"
+              else if !dU.isEmpty then "disproved"
+              else if !oU.isEmpty then "formal-open"
+              else "unexplored-open"
+            if st == "proved-direct" then nProved := nProved + 1
+            else if st == "disproved" then nDisproved := nDisproved + 1
+            else if st == "formal-open" then nFormalOpen := nFormalOpen + 1
+            else nUnexplored := nUnexplored + 1
+            cells := cells ++ [Json.mkObj [
+              ("cell_id", s!"{reg.id}:{obsK}:{modK}"),
+              ("region_id", reg.id),
+              ("region_label", reg.label),
+              ("setting_kind", reg.settingKind.toKey),
+              ("axes_primitives", jsonStrArr reg.axesPrimitives),
+              ("context_ids", jsonStrArr reg.contextIds),
+              ("observable", obsK),
+              ("modality", modK),
+              ("claim_form_id", cf.id),
+              ("status", st),
+              ("proved_count", pU.length),
+              ("proved_sequents", jsonStrArr (pU.take 25)),
+              ("disproved_sequents", jsonStrArr (dU.take 10)),
+              ("formal_open_decls", jsonStrArr oU),
+              ("certified_by_lean", !pU.isEmpty || !dU.isEmpty)
+            ]]
+
+  let total := nNA + nProved + nDisproved + nFormalOpen + nUnexplored
+  let admissible := total - nNA
+  return Json.mkObj [
+    ("schema_version", "1.0"),
+    ("source", "lean-graph"),
+    ("regions_count", canonicalRegionSpine.length),
+    ("summary", Json.mkObj [
+      ("total_cells", total),
+      ("na_cells", nNA),
+      ("admissible_cells", admissible),
+      ("proved_direct", nProved),
+      ("disproved", nDisproved),
+      ("formal_open", nFormalOpen),
+      ("unexplored_open", nUnexplored)
+    ]),
+    ("regions", Json.arr (canonicalRegionSpine.map fun r => Json.mkObj [
+      ("id", r.id),
+      ("label", r.label),
+      ("setting_kind", r.settingKind.toKey),
+      ("axes_primitives", jsonStrArr r.axesPrimitives),
+      ("context_ids", jsonStrArr r.contextIds),
+      ("description", r.description)
+    ]).toArray),
+    ("cells", Json.arr cells.toArray)
+  ]
 
 end OpenTheory.Generative.Engine

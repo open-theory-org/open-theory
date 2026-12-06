@@ -5,12 +5,12 @@ domain = "pool"
 aggregate = "meanLe"
 models = ["any-system"]
 lean = ["OpenTheory.JudgedRate.Claim"]
-sound = ["OpenTheory.judgedRate_sound", "OpenTheory.judgedRate_alarms_sound"]
+sound = ["OpenTheory.judgedRate_sound", "OpenTheory.judgedRate_alarms_sound", "OpenTheory.judgedRate_sound_design", "OpenTheory.judgedRate_alarms_sound_design"]
 checks = ["pool", "pool-witness"]
 methods = ["judged-rate-certificate"]
 assumptions = ["A5-beacon", "A6-timestamp", "A7-issuer-identity", "A9-gold-labels"]
 region = ["design-based"]
-region_lean = "informal"
+region_lean = "statement"
 atlas = ["design-judged-rate"]
 references = [{ key = "clopper1934use", relation = "implements" }]
 +++
@@ -61,7 +61,7 @@ The report also prints the gold-only failure rate on the audited items, for comp
 ## Assumptions
 
 `A5-beacon`, `A6-timestamp`, `A7-issuer-identity`, `A9-gold-labels`. The judge needs no
-assumption: a bad judge loosens the bound, it never makes it wrong. Atlas region: [`design-based`](../../atlas/assumptions/sampling/design-based.md) (informal).
+assumption: a bad judge loosens the bound, it never makes it wrong. Atlas region: [`design-based`](../../atlas/assumptions/sampling/design-based.md) (`OpenTheory.judgedRate_sound_design`).
 
 ## Does not cover
 
