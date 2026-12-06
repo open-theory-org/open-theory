@@ -9,6 +9,7 @@ not_verified_because = "Python runs discrete float gradient descent; the theorem
 assumptions = []
 trusted = ["Python/NumPy implementation"]
 conformance = []
+references = [{ key = "aoyagi2005stochastic", relation = "background" }]
 
 [lean]
 spec = ["OpenTheory.Plateau.hitTime", "OpenTheory.Plateau.trainLoss"]

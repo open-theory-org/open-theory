@@ -15,4 +15,4 @@
 - Step 3 checks file digests only. Transparency-log timestamps are planned.
 - Step 1 enforces the toolchain, but only warns on the OpenTheory commit until the first tagged release.
 
-Conformance: `tests/conformance/heldout_verify.py`.
+Conformance: `tests/conformance/heldout_verify.py` (in `open-theory-verifier`).
