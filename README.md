@@ -3,7 +3,7 @@
 Open foundations for **verifiable claims about AI systems**: the mathematics in Lean 4, the
 claim and certificate specifications, a verifier anyone can run, and conformance tests.
 
-[![Lean 4](https://img.shields.io/badge/Lean_4-v4.34.0-blue.svg)](https://leanprover.github.io/)
+[![Lean 4](https://img.shields.io/badge/Lean_4-v4.35.0-blue.svg)](https://leanprover.github.io/)
 [![Mathlib 4](https://img.shields.io/badge/Mathlib_4-pinned-brightgreen.svg)](https://github.com/leanprover-community/mathlib4)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-yellow.svg)](LICENCE)
 

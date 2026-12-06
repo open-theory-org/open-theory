@@ -9,6 +9,7 @@ implementation = ["methods/statistical/quantized_mlp_certificate.py"]
 assumptions = ["A3-model-binding"]
 trusted = ["Lean kernel", "definition OpenTheory.QuantizedMLP.scoresOfWeights"]
 conformance = ["tests/conformance/heldout_verify.py", "tests/conformance/certified_accuracy.sh", "tests/integration/test_quantized_mlp_certificate.py"]
+references = [{ key = "desmartin2024checker", relation = "background" }]
 
 [lean]
 spec = ["OpenTheory.QuantizedMLP.scoresOfWeights", "OpenTheory.QuantizedMLP.errorCountOfWeights"]
