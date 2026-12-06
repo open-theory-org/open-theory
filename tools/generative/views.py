@@ -3580,9 +3580,10 @@ def build_open_claims_view(
             or "Assumptions.Joint." in prem_blob
             or "Assumptions.Setting" in prem_blob
             or "Assumptions.Near" in prem_blob
+            or "Assumptions.Grammar." in prem_blob
         ):
             core_canon_assumptions += 1
-        if "Grammar." in full_blob or "Models.Grammar" in full_blob:
+        if "Grammar." in full_blob or "Models.Grammar" in full_blob or "Assumptions.Grammar." in full_blob:
             core_canon_grammar += 1
 
     grounding_audit = {
@@ -3595,6 +3596,11 @@ def build_open_claims_view(
         "task_instance_canonical_claims": task_inst_canon_total,
     }
 
+    raw_ca2 = graph.get("claim_algebra_v2")
+    raw_sog2 = graph.get("systematic_open_grid_v2")
+    ca2_out = dict(raw_ca2) if isinstance(raw_ca2, dict) else None
+    sog2_out = dict(raw_sog2) if isinstance(raw_sog2, dict) else None
+
     return {
         "schema_version": "1.0",
         "kind": "open-claims",
@@ -3602,6 +3608,8 @@ def build_open_claims_view(
         "source": "lean-certified-grid+untrusted-prose-overlay",
         "prose_overlay_source": "atlas/programme/claims.toml + atlas/theorems/*.md",
         "claim_grammar": cg_summary,
+        "claim_algebra_v2": ca2_out,
+        "systematic_open_grid_v2": sog2_out,
         "grounding_audit": grounding_audit,
         "summary_counts": {
             "total_cells": len(merged_cells),
@@ -3696,6 +3704,42 @@ def render_open_claims_markdown(oc: dict[str, Any]) -> str:
         )
     if not oc.get("atlas_open_cards"):
         lines.append("| *(none)* | — | — | — | — |")
+
+    ca2 = oc.get("claim_algebra_v2")
+    sog2 = oc.get("systematic_open_grid_v2")
+    if isinstance(ca2, dict) and isinstance(sog2, dict):
+        s2 = sog2.get("summary") or {}
+        lines += [
+            "",
+            "## 6. 4-Stage × 5-Operator Lifecycle Claim Algebra (`Foundations.Generative.ClaimAlgebra`, v2)",
+            "",
+            f"- **Product Space:** `SettingKind` ({len(ca2.get('setting_kinds', []))}) × `ObservableV2` ({len(ca2.get('observables', []))}) × `ClaimModality` ({len(ca2.get('modalities', []))}) = **{ca2.get('total_forms', 0)}** claim forms (`{ca2.get('admissible_forms', 0)}` admissible + `{ca2.get('inadmissible_forms', 0)}` `n/a`, proved by `{ca2.get('partition_theorem', '—')}`)",
+            f"- **Lifecycle Open Grid (`13 regions × 21 observables × 6 modalities`):** **{s2.get('total_cells', 0)}** total cells ({s2.get('admissible_cells', 0)} admissible, {s2.get('na_cells', 0)} `n/a`; Lean-certified: `proved-direct`={s2.get('proved_direct', 0)}, `disproved`={s2.get('disproved', 0)}, `formal-open`={s2.get('formal_open', 0)}, `unexplored-open`={s2.get('unexplored_open', 0)})",
+            "",
+            "### 6.1 Coverage by Lifecycle Stage",
+            "",
+            "| Lifecycle Stage | Admissible | `proved-direct` | `disproved` | `formal-open` | `unexplored-open` | `n/a` |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for st in sog2.get("stage_summary", []) or []:
+            lines.append(
+                f"| {st['stage_label']} | {st['admissible_cells']} | {st['proved_direct']} "
+                f"| {st['disproved']} | {st['formal_open']} | {st['unexplored_open']} | {st['na_cells']} |"
+            )
+        lines += [
+            "",
+            "### 6.2 Coverage Across All 21 Lifecycle Observables",
+            "",
+            "| Stage | Observable | Primary Operator | Tier | `proved-direct` | `disproved` | `formal-open` | `unexplored-open` | `n/a` |",
+            "|---|---|---|---|---:|---:|---:|---:|---:|",
+        ]
+        for ob in sog2.get("observable_summary", []) or []:
+            tier_lbl = "Core (T1)" if ob.get("is_tier1_core") else "Derived (T2)"
+            lines.append(
+                f"| {ob['stage_label']} | `{ob['observable_id']}` | `{ob['primary_operator']}` | {tier_lbl} "
+                f"| {ob['proved_direct']} | {ob['disproved']} | {ob['formal_open']} "
+                f"| {ob['unexplored_open']} | {ob['na_cells']} |"
+            )
 
     lines.append("")
     return "\n".join(lines)

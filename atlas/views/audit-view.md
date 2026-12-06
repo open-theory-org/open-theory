@@ -6,17 +6,19 @@
 
 - **Certifier Tool:** `tools/generative/CertifyGraph.lean` (`certified_by_lean=True`)
 - **Kernel Modes:** reflective=`env.addDeclCore + Eq.refl true`, direct=`env.addDeclCore typed wrapper + MetaM Expr extraction`, native-compose=`MetaM multi-premise DAG abstractMVars + env.addDeclCore`
-- **Audit Toggle Split:** 2947 `substantive` leaves + 54 `audit`-only leaves = 3001 total sequents (20 `inherited-true` collapsed in default frontier view)
-- **Sequent Role Separation (`ClaimGrammar`):** `canonical-claim`=693, `supporting-lemma`=2236, `logical-helper`=54
+- **Audit Toggle Split:** 2971 `substantive` leaves + 56 `audit`-only leaves = 3027 total sequents (20 `inherited-true` collapsed in default frontier view)
+- **Sequent Role Separation (`ClaimGrammar`):** `canonical-claim`=695, `supporting-lemma`=2258, `logical-helper`=56
 - **Allowed Axioms:** `Classical.choice`, `Quot.sound`, `propext`
-- **Observed Axioms:** `Classical.choice` (7919), `Quot.sound` (7990), `propext` (7998) (zero-axiom items: 38)
+- **Observed Axioms:** `Classical.choice` (7942), `Quot.sound` (8013), `propext` (8033) (zero-axiom items: 39)
 - **Unauthorized Axioms:** **NONE (0)**
-- **Proof Kind Counts:** `direct-lean`=2883, `formal-countermodel`=69, `native-composed`=27, `none`=11, `reflective-deriv`=11
+- **Proof Kind Counts:** `direct-lean`=2909, `formal-countermodel`=69, `native-composed`=27, `none`=11, `reflective-deriv`=11
 
 ## 2. `tier1-logical` Helpers
 
 | Sequent ID | Context | Status | Statement | Lean Declaration | Axioms |
 |---|---|---|---|---|---|
+| `seq:OpenTheory_Assumptions_Grammar_ProblemDescriptor_settingKind_adaptive_of_not_minimax` | `ctx_setting_wellposed` | `proved-unwitnessed` | v_ObjectiveExpr.isMinimax = false ⊢ { protocol := OpenTheor… | `OpenTheory.Assumptions.Grammar.ProblemDescriptor.settingKind_adaptive_of_not_minimax` | `propext` |
+| `seq:OpenTheory_Assumptions_Grammar_ProblemDescriptor_settingKind_fixedSample_of_not_minimax` | `ctx_setting_wellposed` | `proved-unwitnessed` | v_ObjectiveExpr.isMinimax = false ⊢ { protocol := OpenTheor… | `OpenTheory.Assumptions.Grammar.ProblemDescriptor.settingKind_fixedSample_of_not_minimax` | `propext` |
 | `seq:OpenTheory_Assumptions_Holds_and` | `ctx_setting_wellposed` | `proved-unwitnessed` | OpenTheory.Assumptions.Holds v_Region f, OpenTheory.Assumpt… | `OpenTheory.Assumptions.Holds.and` | `∅` |
 | `seq:OpenTheory_Assumptions_Holds_and_iff` | `ctx_setting_wellposed` | `proved-unwitnessed` | ∅ ⊢ (OpenTheory.Assumptions.Holds v_Region fun s => f s ∧ g… | `OpenTheory.Assumptions.Holds.and_iff` | `∅` |
 | `seq:OpenTheory_Assumptions_Holds_compl_union` | `ctx_setting_wellposed` | `proved-unwitnessed` | OpenTheory.Assumptions.Holds v_Region f, OpenTheory.Assumpt… | `OpenTheory.Assumptions.Holds.compl_union` | `Classical.choice, Quot.sound, propext` |
@@ -157,13 +159,13 @@
 
 - **Isolation Theorems:** 10
 - **Enumeration & Soundness Theorems:** 12
-- **Loaded Pure-Lean Manifests:** 6
+- **Loaded Pure-Lean Manifests:** 7
 
 ## 6. Honest Scope Separation (Core General DL/SLT vs. Task-Instance Labs vs. M1 Frozen Logic)
 
 | Scope Bucket | Total Sequents | `proved-nonvacuous` | `proved-unwitnessed` | `native-composed` | `disproved` | `proved_subset_minimal` |
 |---|---:|---:|---:|---:|---:|---:|
-| Core General DL / SLT (`Setting`, `Contexts`, `Bridge`, `Dynamics`, `Learning`) | 2266 | 576 | 1637 | 27 | 49 | 32 |
+| Core General DL / SLT (`Setting`, `Contexts`, `Bridge`, `Dynamics`, `Learning`) | 2292 | 585 | 1654 | 27 | 49 | 32 |
 | Task-Instance Lab `foldedmodularaddition` (`ctx_instance_foldedmodularaddition`) | 72 | 18 | 50 | 0 | 4 | 0 |
 | Task-Instance Lab `modarith` (`ctx_folded_modadd`, `ctx_relabelled_modadd`, `ctx_sota_architectures`) | 605 | 52 | 540 | 0 | 8 | 2 |
 | Task-Instance Lab `parity` (`ctx_instance_parity`) | 4 | 0 | 4 | 0 | 0 | 0 |
@@ -172,7 +174,7 @@
 
 ## 7. Missing Minimality Countermodel Queue (Source: `lean-graph`)
 
-- **Queued Drop-One Targets:** 620 (145 one countermodel away from sealing `proved_subset_minimal = true`)
+- **Queued Drop-One Targets:** 621 (146 one countermodel away from sealing `proved_subset_minimal = true`)
 
 | Remaining | Sequent ID | Context | Dropped Premise | Lean Declaration |
 |---:|---|---|---|---|
@@ -226,11 +228,11 @@
 | 1 | `seq:OpenTheory_Assumptions_Architecture_softmaxLaw_singleton_ne_zero` | `ctx_setting_iid` | Nonempty α | `OpenTheory.Assumptions.Architecture.softmaxLaw_singleton_ne_zero` |
 | 1 | `seq:OpenTheory_BallCover_radialProj_norm_le` | `ctx_setting_iid` | 0 ≤ r | `OpenTheory.BallCover.radialProj_norm_le` |
 | 1 | `seq:OpenTheory_Generative_FiniteWithoutReplacement_pow_one_sub_le_exp` | `ctx_setting_iid` | r ≤ 1 | `OpenTheory.Generative.FiniteWithoutReplacement.pow_one_sub_le_exp` |
-| … | *(570 additional queued items in `audit-view.json`)* | — | — | — |
+| … | *(571 additional queued items in `audit-view.json`)* | — | — | — |
 
 ## 8. Missing Tier-A Kernel Witness Queue (Source: `lean-graph`)
 
-- **`proved-unwitnessed` Theorems Awaiting Tier-A Kernel Witness:** 2258
+- **`proved-unwitnessed` Theorems Awaiting Tier-A Kernel Witness:** 2275
 
 | Sequent ID | Context | Lean Declaration | Unmet Carriers / Predicates / Bounds |
 |---|---|---|---|
@@ -284,4 +286,4 @@
 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_HierTreeSpec_heightState_walsh_structure` | `ctx_depth_hierarchy` | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.heightState_walsh_structure` | preds: OpenTheory.Generative.DepthSeparationAndHierarchy.HierTr… |
 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_HierTreeSpec_paramCount_eq` | `ctx_depth_hierarchy` | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.paramCount_eq` | *(awaiting Tier-A instantiation)* |
 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_HierTreeSpec_weightProd_sign` | `ctx_depth_hierarchy` | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.weightProd_sign` | preds: OpenTheory.Generative.DepthSeparationAndHierarchy.HierTr… |
-| *(2208 additional unwitnessed items in `audit-view.json`)* | — | — | — |
+| *(2225 additional unwitnessed items in `audit-view.json`)* | — | — | — |

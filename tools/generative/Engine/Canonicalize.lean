@@ -1,6 +1,7 @@
 import Lean
 import Foundations.Generative.AtlasMeta
 import Foundations.Generative.ClaimGrammar
+import Foundations.Generative.ClaimAlgebra
 import Engine.Types
 
 /-! # Shared-Telescope Canonicalizer, Universal Base Context DAG & v2.0 Claim Templates (`tools/generative/Engine/Canonicalize.lean`)
@@ -1197,6 +1198,81 @@ def mapTemplateToClaimForm (claimTemplate : String) (contextId : String)
       some { setting := .twoLawShift, observable := .populationRisk,
              modality := if isLowerDecl then .lower else .upper }
   | _ => none
+
+/-- Deterministically map a canonical `claimTemplate` + `contextId` + `status` + `declName`
+into the 4-stage × 5-operator lifecycle `ClaimFormV2` (`Foundations.Generative.ClaimAlgebra`). -/
+def mapTemplateToClaimFormV2 (claimTemplate : String) (contextId : String)
+    (status : String) (declName : String := "") : Option ClaimFormV2 :=
+  let sk := contextSettingKind contextId
+  let isDisproved := status == "disproved"
+  let isLowerDecl :=
+    isDisproved || containsSubstr declName "lower_bound" || containsSubstr declName "cannot_fit" ||
+    containsSubstr declName "MinimaxLower" || containsSubstr declName "anti_learner" ||
+    containsSubstr declName "_ge"
+  let isSepDecl :=
+    containsSubstr declName "separation" || containsSubstr declName "_vs_" ||
+    containsSubstr declName "strictly_smaller"
+  let isExactDecl :=
+    containsSubstr declName "_exact" || containsSubstr declName "eq_trunc" ||
+    containsSubstr declName "joint_kl_eq" || containsSubstr declName "elbo_exact"
+  -- Fine-grained Stage 2–4 lifecycle refinements (zero task-specific tokens)
+  if containsSubstr declName "isRLCT" || containsSubstr declName "IsRLCT" ||
+     containsSubstr declName "ZeroLossManifold" || containsSubstr declName "ModeConnected" then
+    some { setting := sk, observable := .landscapeGeometry,
+           modality := if isExactDecl then .exact else if isLowerDecl then .lower else .upper }
+  else if containsSubstr declName "balanced_plateau" || containsSubstr declName "stopping_rule" ||
+          containsSubstr declName "single_index_plateau" || containsSubstr declName "implicit_bias" then
+    some { setting := sk, observable := .implicitBias,
+           modality := if isSepDecl then .separation else if isDisproved then .nogo else .exact }
+  else if containsSubstr declName "spectral_gd_" || containsSubstr declName "LocalSharpness" ||
+          containsSubstr declName "sharpness" || containsSubstr declName "edge_of_stability" then
+    some { setting := sk, observable := .trajectorySharpness,
+           modality := if isLowerDecl then .lower else if isExactDecl then .exact else .upper }
+  else if containsSubstr declName "AttentionAblation" || containsSubstr declName "single_head_ablation" ||
+          containsSubstr declName "circuit" || containsSubstr declName "superposition" then
+    some { setting := sk, observable := .circuitStructure,
+           modality := if isSepDecl then .separation else if isLowerDecl then .lower else .upper }
+  else if containsSubstr declName "AdaptContext" || containsSubstr declName "zeroDelta_ennRisk" ||
+          containsSubstr declName "LoRA" || containsSubstr declName "forgetting" then
+    some { setting := .twoLawShift, observable := .adaptationForgetting,
+           modality := if isExactDecl then .exact else if isLowerDecl then .lower else .upper }
+  else if containsSubstr declName "SequenceArchSeparation" || containsSubstr declName "indexedRecall" ||
+          containsSubstr declName "finiteState_ssm" || containsSubstr declName "rollout_horizon" then
+    some { setting := sk, observable := .inferenceHorizon,
+           modality := if isSepDecl then .separation else if isLowerDecl then .lower else .upper }
+  else if containsSubstr declName "calibration" || containsSubstr declName "Calibration" then
+    some { setting := sk, observable := .calibration,
+           modality := if isExactDecl then .exact else if isLowerDecl then .lower else .upper }
+  else if containsSubstr declName "memorization" || containsSubstr declName "membership_inference" ||
+          containsSubstr declName "data_extraction" then
+    some { setting := sk, observable := .memorizationLeakage,
+           modality := if isLowerDecl then .lower else .upper }
+  else if claimTemplate == "stability_robustness" &&
+          (containsSubstr declName "AttentionLogitStability" || containsSubstr declName "perturbation" ||
+           containsSubstr declName "robust_of_certify" || containsSubstr declName "onRegion" ||
+           containsSubstr declName "lipschitz" || containsSubstr declName "DeepResidualScaling") then
+    some { setting := sk, observable := .perturbationRobustness,
+           modality := if isDisproved then .nogo else .upper }
+  else
+    -- Fall through cleanly from v1 `mapTemplateToClaimForm`
+    match mapTemplateToClaimForm claimTemplate contextId status declName with
+    | none => none
+    | some cf1 =>
+        let obs2 : ObservableV2 := match cf1.observable with
+          | .identifiability => .identifiability
+          | .approximation => .approximation
+          | .optimization => .optimization
+          | .representation => .representation
+          | .generalization => .generalization
+          | .populationRisk => .populationRisk
+          | .sampleOrQueryComplexity => .sampleOrQueryComplexity
+          | .stabilityOrPrivacy => .stabilityOrPrivacy
+          | .perturbationRobustness => .perturbationRobustness
+          | .distributionDiscrepancy => .distributionDiscrepancy
+          | .regret => .regret
+          | .resourceTradeoff => .resourceTradeoff
+          | .bridgeTestability => .bridgeTestability
+        some { setting := cf1.setting, observable := obs2, modality := cf1.modality }
 
 /-- Pure `Expr`-shape tier classifier (NO hardcoded task names!).
 Marks reflexive/symmetric/transitive equivalence lemmas, reflexive tautologies

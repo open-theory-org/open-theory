@@ -1,6 +1,7 @@
 import Lean
 import Foundations.Generative.AtlasMeta
 import Foundations.Generative.ClaimGrammar
+import Foundations.Generative.ClaimAlgebra
 import Engine.Types
 import Engine.KernelCert
 import Engine.Canonicalize
@@ -714,6 +715,188 @@ def buildSystematicOpenGridJson (allSeqs : List FrontierSeqInfo)
       ("description", r.description)
     ]).toArray),
     ("cells", Json.arr cells.toArray)
+  ]
+
+/-! ## 6. 4-Stage × 5-Operator Lifecycle `ClaimAlgebra` (v2) & `systematic_open_grid_v2` -/
+
+/-- Serialize the 4-stage × 5-operator `ClaimAlgebra` (`6 × 21 × 6 = 756` forms, kernel-proved partition). -/
+def buildClaimAlgebraV2Json : Json :=
+  let stagesJson := allLifecycleStages.map fun st =>
+    let obsInStage := allObservableV2.filter fun o => o.stage == st
+    Json.mkObj [
+      ("id", st.toKey),
+      ("label", st.label),
+      ("observables", jsonStrArr (obsInStage.map ObservableV2.toKey)),
+      ("observable_count", obsInStage.length)
+    ]
+  let obsCatalog := allObservableV2.map fun o => Json.mkObj [
+    ("id", o.toKey),
+    ("stage", o.stage.toKey),
+    ("stage_label", o.stage.label),
+    ("primary_operator", o.primaryOperator.toKey),
+    ("is_tier1_core", o.isTier1Core),
+    ("v1_observable", o.toV1.toKey)
+  ]
+  Json.mkObj [
+    ("schema_version", "2.0"),
+    ("lean_module", "Foundations.Generative.ClaimAlgebra"),
+    ("partition_theorem", "OpenTheory.Generative.claimFormsV2_partition"),
+    ("total_forms", allClaimFormsV2.length),
+    ("admissible_forms", admissibleClaimFormsV2.length),
+    ("inadmissible_forms", inadmissibleClaimFormsV2.length),
+    ("setting_kinds", jsonStrArr (allSettingKinds.map SettingKind.toKey)),
+    ("stages", Json.arr stagesJson.toArray),
+    ("operators", jsonStrArr (allClaimOperators.map ClaimOperator.toKey)),
+    ("observables", Json.arr obsCatalog.toArray),
+    ("modalities", jsonStrArr (allClaimModalities.map ClaimModality.toKey))
+  ]
+
+/-- Mechanically enumerate the 4-stage × 21-observable × 6-modality Open-Claim Grid v2
+across `canonicalRegionSpine` (`13 × 21 × 6 = 1,638` cells) with per-stage and per-observable
+coverage rollups, preserving zero cross-region context leakage. -/
+def buildSystematicOpenGridV2Json (allSeqs : List FrontierSeqInfo)
+    (openFrontiers : List (String × Name × String × String × String × List String))
+    (taskInstanceCtxs : Std.HashSet String := {}) : Json := Id.run do
+  let mut provedByKey : Std.HashMap (String × String × String) (List String) := {}
+  let mut disprovedByKey : Std.HashMap (String × String × String) (List String) := {}
+  let mut openByKey : Std.HashMap (String × String × String) (List String) := {}
+
+  for s in allSeqs do
+    if s.sequentRole == SequentRole.canonicalClaim.toKey &&
+       !taskInstanceCtxs.contains s.contextId then
+      let dStr := s.leanDecl.getD s.sequentId
+      if let some cf := mapTemplateToClaimFormV2 s.claimTemplate s.contextId s.status dStr then
+        let regIds := resolveCanonicalRegions s.contextId dStr s.observableHead s.premiseHeads
+        for rid in regIds do
+          let k := (rid, cf.observable.toKey, cf.modality.toKey)
+          if s.status == "proved-nonvacuous" || s.status == "proved-unwitnessed" then
+            let prev := provedByKey.getD k []
+            unless prev.contains s.sequentId do
+              provedByKey := provedByKey.insert k (s.sequentId :: prev)
+          else if s.status == "disproved" then
+            let prev := disprovedByKey.getD k []
+            unless prev.contains s.sequentId do
+              disprovedByKey := disprovedByKey.insert k (s.sequentId :: prev)
+
+  for (_, declName, ctxId, tmpl, _, _) in openFrontiers do
+    if !taskInstanceCtxs.contains ctxId then
+      let ds := declName.toString
+      if let some cf := mapTemplateToClaimFormV2 tmpl ctxId "uninvestigated" ds then
+        let regIds := resolveCanonicalRegions ctxId ds "" []
+        for rid in regIds do
+          let k := (rid, cf.observable.toKey, cf.modality.toKey)
+          let prev := openByKey.getD k []
+          unless prev.contains ds do
+            openByKey := openByKey.insert k (ds :: prev)
+
+  let mut nNA : Nat := 0
+  let mut nProved : Nat := 0
+  let mut nDisproved : Nat := 0
+  let mut nFormalOpen : Nat := 0
+  let mut nUnexplored : Nat := 0
+  -- Per-stage and per-observable counters: (total, na, proved, disproved, formalOpen, unexplored)
+  let mut stageCounts : Std.HashMap String (Nat × Nat × Nat × Nat × Nat × Nat) := {}
+  let mut obsCounts : Std.HashMap String (Nat × Nat × Nat × Nat × Nat × Nat) := {}
+  let bump (m : Std.HashMap String (Nat × Nat × Nat × Nat × Nat × Nat)) (k : String) (st : String) :=
+    let (t, na, p, d, f, u) := m.getD k (0, 0, 0, 0, 0, 0)
+    if st == "n/a" then m.insert k (t + 1, na + 1, p, d, f, u)
+    else if st == "proved-direct" then m.insert k (t + 1, na, p + 1, d, f, u)
+    else if st == "disproved" then m.insert k (t + 1, na, p, d + 1, f, u)
+    else if st == "formal-open" then m.insert k (t + 1, na, p, d, f + 1, u)
+    else m.insert k (t + 1, na, p, d, f, u + 1)
+
+  let mut activeCells : List Json := []
+  for reg in canonicalRegionSpine do
+    for obs in allObservableV2 do
+      for mod in allClaimModalities do
+        let obsK := obs.toKey
+        let modK := mod.toKey
+        let stK := obs.stage.toKey
+        match ClaimFormV2.naReason reg.settingKind obs mod with
+        | some _ =>
+            nNA := nNA + 1
+            stageCounts := bump stageCounts stK "n/a"
+            obsCounts := bump obsCounts obsK "n/a"
+        | none =>
+            let pU := dedupSorted (provedByKey.getD (reg.id, obsK, modK) [])
+            let dU := dedupSorted (disprovedByKey.getD (reg.id, obsK, modK) [])
+            let oU := dedupSorted (openByKey.getD (reg.id, obsK, modK) [])
+            let st :=
+              if !pU.isEmpty then "proved-direct"
+              else if !dU.isEmpty then "disproved"
+              else if !oU.isEmpty then "formal-open"
+              else "unexplored-open"
+            if st == "proved-direct" then nProved := nProved + 1
+            else if st == "disproved" then nDisproved := nDisproved + 1
+            else if st == "formal-open" then nFormalOpen := nFormalOpen + 1
+            else nUnexplored := nUnexplored + 1
+            stageCounts := bump stageCounts stK st
+            obsCounts := bump obsCounts obsK st
+            if st != "unexplored-open" then
+              activeCells := activeCells ++ [Json.mkObj [
+                ("cell_id", s!"{reg.id}:{obsK}:{modK}"),
+                ("region_id", reg.id),
+                ("stage", stK),
+                ("observable", obsK),
+                ("operator", obs.primaryOperator.toKey),
+                ("is_tier1_core", obs.isTier1Core),
+                ("modality", modK),
+                ("status", st),
+                ("proved_count", pU.length),
+                ("proved_sequents", jsonStrArr (pU.take 10)),
+                ("disproved_sequents", jsonStrArr (dU.take 5)),
+                ("formal_open_decls", jsonStrArr oU),
+                ("certified_by_lean", !pU.isEmpty || !dU.isEmpty)
+              ]]
+
+  let total := nNA + nProved + nDisproved + nFormalOpen + nUnexplored
+  let admissible := total - nNA
+  let stageSummaryJson := allLifecycleStages.map fun st =>
+    let (t, na, p, d, f, u) := stageCounts.getD st.toKey (0, 0, 0, 0, 0, 0)
+    Json.mkObj [
+      ("stage_id", st.toKey),
+      ("stage_label", st.label),
+      ("total_cells", t),
+      ("na_cells", na),
+      ("admissible_cells", t - na),
+      ("proved_direct", p),
+      ("disproved", d),
+      ("formal_open", f),
+      ("unexplored_open", u)
+    ]
+  let obsSummaryJson := allObservableV2.map fun o =>
+    let (t, na, p, d, f, u) := obsCounts.getD o.toKey (0, 0, 0, 0, 0, 0)
+    Json.mkObj [
+      ("observable_id", o.toKey),
+      ("stage_id", o.stage.toKey),
+      ("stage_label", o.stage.label),
+      ("primary_operator", o.primaryOperator.toKey),
+      ("is_tier1_core", o.isTier1Core),
+      ("total_cells", t),
+      ("na_cells", na),
+      ("admissible_cells", t - na),
+      ("proved_direct", p),
+      ("disproved", d),
+      ("formal_open", f),
+      ("unexplored_open", u)
+    ]
+  return Json.mkObj [
+    ("schema_version", "2.0"),
+    ("source", "lean-graph"),
+    ("regions_count", canonicalRegionSpine.length),
+    ("observables_count", allObservableV2.length),
+    ("summary", Json.mkObj [
+      ("total_cells", total),
+      ("na_cells", nNA),
+      ("admissible_cells", admissible),
+      ("proved_direct", nProved),
+      ("disproved", nDisproved),
+      ("formal_open", nFormalOpen),
+      ("unexplored_open", nUnexplored)
+    ]),
+    ("stage_summary", Json.arr stageSummaryJson.toArray),
+    ("observable_summary", Json.arr obsSummaryJson.toArray),
+    ("populated_cells", Json.arr activeCells.toArray)
   ]
 
 end OpenTheory.Generative.Engine
