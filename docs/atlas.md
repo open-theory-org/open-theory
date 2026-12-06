@@ -1,6 +1,6 @@
 # The atlas: assumptions, theorems, bridge
 
-OpenTheory organizes the mathematics of deep learning in three parts.
+OpenTheory organizes the mathematics of deep learning in three parts. For the ground-up mathematical foundations (compositional grammars, derived dynamical/geometric tower, 4-stage × 5-operator claim algebra, and the four mechanical open-theorem frontiers), see [architecture/mathematical-approach.md](architecture/mathematical-approach.md).
 
 | Part | Holds | Organized by | Lean |
 | --- | --- | --- | --- |
