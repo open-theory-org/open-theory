@@ -824,6 +824,20 @@ class TestAdversarialGraphRejection(unittest.TestCase):
         errs, _ = check_generative.validate_graph(g, known_lean_decls=self.known_decls)
         self.assertTrue(any("claim_grammar: partition mismatch" in e for e in errs), errs)
 
+    def test_rejects_corrupted_claim_algebra_v2(self) -> None:
+        g = copy.deepcopy(self.base_graph)
+        g["claim_algebra_v2"] = {
+            "total_forms": 756,
+            "admissible_forms": 400,
+            "inadmissible_forms": 100,
+            "stages": [],
+            "operators": [],
+            "observables": [],
+        }
+        errs, _ = check_generative.validate_graph(g, known_lean_decls=self.known_decls)
+        self.assertTrue(any("claim_algebra_v2: partition mismatch" in e for e in errs), errs)
+        self.assertTrue(any("claim_algebra_v2: expected 4 lifecycle stages" in e for e in errs), errs)
+
     def test_rejects_sorry_axiom(self) -> None:
         g = copy.deepcopy(self.base_graph)
         g["sequents"][0]["proof"]["axioms"].append("sorryAx")

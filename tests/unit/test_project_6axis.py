@@ -48,6 +48,10 @@ class Unified6AxisProjectorTests(unittest.TestCase):
             on_disk["summary"]["lean_open_frontiers"] + on_disk["summary"]["atlas_open_cards"],
         )
         self.assertEqual(on_disk["claim_grammar"]["total_forms"], 468)
+        self.assertEqual(on_disk["claim_algebra_v2"]["total_forms"], 756)
+        self.assertEqual(on_disk["claim_algebra_v2"]["stages_count"], 4)
+        self.assertEqual(on_disk["claim_algebra_v2"]["operators_count"], 5)
+        self.assertEqual(on_disk["claim_algebra_v2"]["observables_count"], 21)
         self.assertEqual(on_disk["systematic_open_grid_summary"]["total_cells"], 1014)
         self.assertLess(on_disk["summary"]["brackets_total"], 500)
 

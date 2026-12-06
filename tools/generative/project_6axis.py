@@ -1024,6 +1024,17 @@ def build_unified_6axis(root: Path = ROOT) -> dict[str, Any]:
         "admissible_forms": int(cg_raw.get("admissible_forms", 0)),
         "inadmissible_forms": int(cg_raw.get("inadmissible_forms", 0)),
     } if cg_raw else None
+    ca2_raw = graph.get("claim_algebra_v2") or {}
+    ca2_summary = {
+        "lean_module": ca2_raw.get("lean_module"),
+        "partition_theorem": ca2_raw.get("partition_theorem"),
+        "total_forms": int(ca2_raw.get("total_forms", 0)),
+        "admissible_forms": int(ca2_raw.get("admissible_forms", 0)),
+        "inadmissible_forms": int(ca2_raw.get("inadmissible_forms", 0)),
+        "stages_count": len(ca2_raw.get("stages") or []),
+        "operators_count": len(ca2_raw.get("operators") or []),
+        "observables_count": len(ca2_raw.get("observables") or []),
+    } if ca2_raw else None
     summary = {
         "primitives": sum(1 for p in prims.values() if not p["generated"]),
         "generated_primitives": sum(1 for p in prims.values() if p["generated"]),
@@ -1062,6 +1073,7 @@ def build_unified_6axis(root: Path = ROOT) -> dict[str, Any]:
         "kind": "unified-6axis-atlas",
         "summary": summary,
         "claim_grammar": cg_summary,
+        "claim_algebra_v2": ca2_summary,
         "systematic_open_grid_summary": oc_sum if oc_sum else None,
         "axes": list(AXES),
         "implications": implies_edges,

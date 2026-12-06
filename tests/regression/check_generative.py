@@ -50,6 +50,7 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 ALLOWED_PROOF_KINDS = {"direct-lean", "reflective-deriv", "native-composed"}
 ALLOWED_BRACKET_STATUSES = {"sealed", "open-gap", "upper-only", "lower-only", "open"}
 ALLOWED_OPEN_GRID_STATUSES = {"n/a", "proved-direct", "disproved", "formal-open", "unexplored-open"}
+MIN_CORE_ASSUMPTIONS_GROUNDING_PCT = 10.0
 FORBIDDEN_BRACKET_PLUMBING_HEADS = frozenset({
     "Norm.norm", "Inner.inner", "Singleton.singleton", "Measurable", "Real.cos", "Real.sin",
     "HSMul.hSMul", "Finsupp.prod", "HMul.hMul", "HAdd.hAdd", "HSub.hSub", "HDiv.hDiv",
@@ -973,6 +974,62 @@ def validate_graph(
             for fdecl in cell.get("formal_open_decls", []) or []:
                 check_lean_name(fdecl, f"systematic_open_grid.cells[{idx}].formal_open_decls")
 
+    # 6a-quinquies. Validate 4-stage × 5-operator ClaimAlgebra v2 & systematic_open_grid_v2
+    raw_ca2 = graph.get("claim_algebra_v2")
+    if raw_ca2 is None:
+        if check_views_on_disk:
+            errors.append("graph.json: missing Lean-certified claim_algebra_v2 section")
+    elif not isinstance(raw_ca2, dict):
+        errors.append("graph.json: claim_algebra_v2 must be an object")
+    else:
+        tot2 = raw_ca2.get("total_forms")
+        adm2 = raw_ca2.get("admissible_forms")
+        inadm2 = raw_ca2.get("inadmissible_forms")
+        if tot2 != 756:
+            errors.append(f"claim_algebra_v2: expected total_forms=756 (6×21×6), got {tot2!r}")
+        if not isinstance(adm2, int) or not isinstance(inadm2, int) or adm2 + inadm2 != tot2:
+            errors.append(
+                f"claim_algebra_v2: partition mismatch admissible ({adm2!r}) + inadmissible ({inadm2!r}) != total ({tot2!r})"
+            )
+        if raw_ca2.get("partition_theorem"):
+            check_lean_name(raw_ca2.get("partition_theorem"), "claim_algebra_v2.partition_theorem")
+        if len(raw_ca2.get("stages") or []) != 4:
+            errors.append(f"claim_algebra_v2: expected 4 lifecycle stages, got {len(raw_ca2.get('stages') or [])}")
+        if len(raw_ca2.get("operators") or []) != 5:
+            errors.append(f"claim_algebra_v2: expected 5 claim operators, got {len(raw_ca2.get('operators') or [])}")
+        if len(raw_ca2.get("observables") or []) != 21:
+            errors.append(f"claim_algebra_v2: expected 21 lifecycle observables, got {len(raw_ca2.get('observables') or [])}")
+
+    raw_sog2 = graph.get("systematic_open_grid_v2")
+    if raw_sog2 is None:
+        if check_views_on_disk:
+            errors.append("graph.json: missing Lean-certified systematic_open_grid_v2 section")
+    elif not isinstance(raw_sog2, dict):
+        errors.append("graph.json: systematic_open_grid_v2 must be an object")
+    else:
+        sog2_sum = raw_sog2.get("summary") or {}
+        exp_c2 = int(raw_sog2.get("regions_count", 0)) * int(raw_sog2.get("observables_count", 0)) * 6
+        if sog2_sum.get("total_cells") != exp_c2 or exp_c2 <= 0:
+            errors.append(
+                f"systematic_open_grid_v2: expected {exp_c2} cells, got {sog2_sum.get('total_cells')!r}"
+            )
+        na2 = sog2_sum.get("na_cells", -1)
+        adm2_c = sog2_sum.get("admissible_cells", -1)
+        if na2 + adm2_c != exp_c2:
+            errors.append(f"systematic_open_grid_v2: na_cells ({na2}) + admissible_cells ({adm2_c}) != {exp_c2}")
+        st2_sum = (
+            sog2_sum.get("proved_direct", 0)
+            + sog2_sum.get("disproved", 0)
+            + sog2_sum.get("formal_open", 0)
+            + sog2_sum.get("unexplored_open", 0)
+        )
+        if st2_sum != adm2_c:
+            errors.append(f"systematic_open_grid_v2: status sum ({st2_sum}) != admissible_cells ({adm2_c})")
+        if len(raw_sog2.get("stage_summary") or []) != 4:
+            errors.append("systematic_open_grid_v2: expected 4 entries in stage_summary")
+        if len(raw_sog2.get("observable_summary") or []) != 21:
+            errors.append("systematic_open_grid_v2: expected 21 entries in observable_summary")
+
     # 6b. Optional Lean-supplied frontiers, sharp_brackets, and composition_recipes sections (when present)
     for opt_name in ("frontiers", "sharp_brackets", "composition_recipes"):
         opt_items = graph.get(opt_name)
@@ -1641,6 +1698,14 @@ def validate_graph(
             f"OPEN-CLAIMS COMPLETENESS MISMATCH: open-claims.json lists {len(actual_open_decls)} "
             f"OpenFrontier_* decls != {len(expected_open_decls)} in graph.json"
         )
+    if check_views_on_disk:
+        ga = oc_view.get("grounding_audit") or {}
+        gpct = float(ga.get("core_general_assumptions_grounding_pct", 0.0))
+        if gpct < MIN_CORE_ASSUMPTIONS_GROUNDING_PCT:
+            errors.append(
+                f"GROUNDING RATCHET REGRESSION: core_general_assumptions_grounding_pct={gpct}% "
+                f"< floor {MIN_CORE_ASSUMPTIONS_GROUNDING_PCT}% (do not add ungrounded standalone Theory structs)"
+            )
 
     # 8. Mandatory Tag-Stripping Invariance across ALL 15 views (SPEC.md §7.2 & §8.6)
     for fname in sorted(fresh_views.keys()):

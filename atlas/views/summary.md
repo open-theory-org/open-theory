@@ -6,32 +6,32 @@
 
 - **Signatures:** 2
 - **Structural Extension DAG Contexts:** 27
-- **Unified Propositions:** 4550
-- **Moore-Closure Assumption Classes:** 1426
-- **Total Sequents:** 3001
-  - `proved-nonvacuous`: 661
+- **Unified Propositions:** 4576
+- **Moore-Closure Assumption Classes:** 1429
+- **Total Sequents:** 3027
+  - `proved-nonvacuous`: 670
   - `proved-antecedent-vacuous`: 1
-  - `proved-unwitnessed`: 2258
+  - `proved-unwitnessed`: 2275
   - `proved-vacuous`: 1
   - `disproved` (polymorphic countermodels): 69
   - `counterexample-candidate`: 0
   - `unresolved` (budget-scoped): 1
   - `uninvestigated`: 10
   - `informal-target`: 0
-- **Substantive Compositional Leverage (`DL-1`):** `tier2-substantive` nonvacuous minimal = 656 (total `tier2-substantive` = 2867, `tier1-logical` = 54)
+- **Substantive Compositional Leverage (`DL-1`):** `tier2-substantive` nonvacuous minimal = 665 (total `tier2-substantive` = 2891, `tier1-logical` = 56)
 - **Permanently Subset-Minimal Sequents (`proved_subset_minimal = true`):** 37
-- **Bridge Region Classifications:** 5028 (white-box=1266, testable=596, untestable=2875, bridge-open=291)
+- **Bridge Region Classifications:** 5037 (white-box=1268, testable=596, untestable=2882, bridge-open=291)
 - **Lean-Certified Bridge Transfers:** 18
 - **Lean-Certified Bridge Cards (`atlas/bridge/`):** 16
 - **Lean-Certified Spec Claims (`specs/claims/`):** 9
 - **Lean-Certified Isolation Theorems:** 10
 - **Lean-Certified Enumeration & Soundness Theorems:** 12
-- **Frontier Compression & `[L_R, U_R]` Sharp Brackets (`frontier-brackets.md`):** 2792 per-proposition frontiers (collapsed `inherited_true`=164526, `open_frontier`=11); 5201 `(Region × Template)` grid cells (`covered-proved`=1367, `inherited-proved`=3726, `covered-disproved`=15, `inherited-disproved`=16, `covered-mixed`=70, `open-frontier`=7); 265 brackets (`sealed`=22, `open-gap`=13, `upper-only`=158, `lower-only`=72, `open`=0)
-- **Composition Recipes vs. Logical Nesting (`composition-recipes.md`):** 25 structural recipes (`seq`/`par`/`scan`/`reparam`/`comp`) separated from 1828 logical nesting edges (`R₂ ⊂ R₁`)
-- **3-View Audit Toggle (`audit-view.md`):** 2947 substantive leaves vs. 54 audit-only leaves (`tier1-logical`=54, vacuity=2, drop-one countermodels=69); roles: `canonical-claim`=693, `supporting-lemma`=2236, `logical-helper`=54
-- **Closed `ClaimGrammar` & *A Priori* Open-Claim Grid (`open-claims.md`):** 468 algebraic forms (315 admissible, 153 `n/a`); 1014 `(Region × Observable × Modality)` cells (`proved-direct`=71, `disproved`=4, `formal-open`=1, `prose-open`=27, `unexplored-open`=583, `n/a`=328); unified inventory: 9 Lean `OpenFrontier_*`, 4 open atlas cards, 74 open programme targets
-- **Research Work Queues (`audit-view.md`):** missing-minimality=620 (145 one countermodel away from sealing), missing-tierA-witness=2258
-- **Scope Separation (General Core vs. Task-Instance Labs vs. M1 Frozen):** core-general-dl=2266 (27 composed, 32 minimal), task-instance[foldedmodularaddition]=72 (0 composed, 0 minimal), task-instance[modarith]=605 (0 composed, 2 minimal), task-instance[parity]=4 (0 composed, 0 minimal), task-instance[relabelledmodularaddition]=34 (0 composed, 0 minimal), m1-frozen-logic=20 (3 minimal)
+- **Frontier Compression & `[L_R, U_R]` Sharp Brackets (`frontier-brackets.md`):** 2813 per-proposition frontiers (collapsed `inherited_true`=167238, `open_frontier`=11); 5358 `(Region × Template)` grid cells (`covered-proved`=1371, `inherited-proved`=3879, `covered-disproved`=15, `inherited-disproved`=16, `covered-mixed`=70, `open-frontier`=7); 267 brackets (`sealed`=22, `open-gap`=13, `upper-only`=159, `lower-only`=73, `open`=0)
+- **Composition Recipes vs. Logical Nesting (`composition-recipes.md`):** 28 structural recipes (`seq`/`par`/`scan`/`reparam`/`comp`) separated from 1831 logical nesting edges (`R₂ ⊂ R₁`)
+- **3-View Audit Toggle (`audit-view.md`):** 2971 substantive leaves vs. 56 audit-only leaves (`tier1-logical`=56, vacuity=2, drop-one countermodels=69); roles: `canonical-claim`=695, `supporting-lemma`=2258, `logical-helper`=56
+- **Closed `ClaimGrammar` & *A Priori* Open-Claim Grid (`open-claims.md`):** 468 algebraic forms (315 admissible, 153 `n/a`); 1014 `(Region × Observable × Modality)` cells (`proved-direct`=72, `disproved`=4, `formal-open`=1, `prose-open`=27, `unexplored-open`=582, `n/a`=328); unified inventory: 9 Lean `OpenFrontier_*`, 4 open atlas cards, 74 open programme targets
+- **Research Work Queues (`audit-view.md`):** missing-minimality=621 (146 one countermodel away from sealing), missing-tierA-witness=2275
+- **Scope Separation (General Core vs. Task-Instance Labs vs. M1 Frozen):** core-general-dl=2292 (27 composed, 32 minimal), task-instance[foldedmodularaddition]=72 (0 composed, 0 minimal), task-instance[modarith]=605 (0 composed, 2 minimal), task-instance[parity]=4 (0 composed, 0 minimal), task-instance[relabelledmodularaddition]=34 (0 composed, 0 minimal), m1-frozen-logic=20 (3 minimal)
 
 ## Exact Lean-Computed Bounded Space Counts ($G_{k,b} = \mathcal{P}_{k,b}$)
 

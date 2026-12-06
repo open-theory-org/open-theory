@@ -64,8 +64,8 @@ def _is_stale(mod: str, built_mtimes: dict[str, float]) -> bool:
     out_mtime = olean.stat().st_mtime
     if src.stat().st_mtime > out_mtime:
         return True
-    # Also rebuild if AtlasMeta.olean or ClaimGrammar.olean was updated.
-    for core_name in ("AtlasMeta.olean", "ClaimGrammar.olean"):
+    # Also rebuild if AtlasMeta.olean, ClaimGrammar.olean, or ClaimAlgebra.olean was updated.
+    for core_name in ("AtlasMeta.olean", "ClaimGrammar.olean", "ClaimAlgebra.olean"):
         core_olean = ROOT / ".lake" / "build" / "lib" / "lean" / "Foundations" / "Generative" / core_name
         if core_olean.exists() and core_olean.stat().st_mtime > out_mtime:
             return True

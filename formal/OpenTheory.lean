@@ -166,6 +166,10 @@ import Bridge.Demo.GroupLaw
 import Foundations.Probability.Pinsker
 import Foundations.Probability.Wasserstein
 import Foundations.Generative.ClaimGrammar
+import Foundations.Generative.ClaimAlgebra
+import Assumptions.Grammar.Optimizer
+import Assumptions.Grammar.Objective
+import Assumptions.Grammar.ProblemSetting
 import Assumptions.Generative.Isolation
 import Assumptions.Generative.ContextCanonical
 import Assumptions.Generative.Optimizers

@@ -746,6 +746,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
     let sharpBracketsJson ← buildSharpBracketsJson env bundle.manifests allFrontierSeqs allClasses
       seqIdByDecl anchorClassByDecl
     let claimGrammarJson := buildClaimGrammarJson
+    let claimAlgebraV2Json := buildClaimAlgebraV2Json
     let mut taskInstCtxSet : Std.HashSet String := {}
     for mr in bundle.manifests do
       if mr.scope.toKey == "task_instance" then
@@ -755,6 +756,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
       if c.id.startsWith "ctx_instance_" then
         taskInstCtxSet := taskInstCtxSet.insert c.id
     let systematicOpenGridJson := buildSystematicOpenGridJson allFrontierSeqs bundle.openFrontiers taskInstCtxSet
+    let systematicOpenGridV2Json := buildSystematicOpenGridV2Json allFrontierSeqs bundle.openFrontiers taskInstCtxSet
     let missingMinItems := buildMissingMinimalityQueue allFrontierSeqs propPrettyMap
 
     -- 11. Manifests JSON & final `atlas/graph.json` assembly
@@ -811,6 +813,8 @@ unsafe def main (argv : List String) : IO UInt32 := do
       ("sharp_brackets", Json.arr sharpBracketsJson.toArray),
       ("claim_grammar", claimGrammarJson),
       ("systematic_open_grid", systematicOpenGridJson),
+      ("claim_algebra_v2", claimAlgebraV2Json),
+      ("systematic_open_grid_v2", systematicOpenGridV2Json),
       ("composition_recipes", Json.arr recipesJson.toArray),
       ("frontiers", Json.arr frontiersJson.toArray),
       ("frontier_grid", Json.arr frontierGridJson.toArray),
