@@ -17,7 +17,10 @@ This script NEVER stamps verification statuses or axioms. It reads Lean-certifie
   - atlas/views/audit-view.json + .md (3-View Audit Toggle lens: `tier1-logical` helpers,
     `proved-vacuous` / `proved-antecedent-vacuous` checks, drop-one minimality countermodels,
     axioms, and `CertifyGraph` provenance)
-  - atlas/views/summary.md (dashboard + anti-tautology, frontier, bracket & audit metrics)
+  - atlas/views/open-claims.json + .md (Unified *a priori* `ClaimGrammar` Open-Claim Grid
+    reconciling Lean-certified `systematic_open_grid`, all formal `OpenFrontier_*` sequents,
+    open `atlas/theorems/` cards, and `atlas/programme/claims.toml` targets)
+  - atlas/views/summary.md (dashboard + anti-tautology, frontier, bracket, open-claims & audit metrics)
 
 All structural grouping and ordering is strictly tag-independent (T1-T6 / T1-T4 are
 optional visual metadata only and never alter hierarchy, membership, or node counts).
@@ -2204,12 +2207,17 @@ def build_audit_view(
     drop_one_countermodels: list[dict[str, Any]] = []
     all_sequent_provenance: list[dict[str, Any]] = []
     proof_kind_counts: dict[str, int] = defaultdict(int)
+    sequent_role_counts: dict[str, int] = defaultdict(int)
 
     substantive_count = 0
     audit_only_count = 0
     inherited_collapsed_count = 0
 
     for s in seqs:
+        srole = str(s.get("sequent_role") or (
+            "logical-helper" if s.get("tier") == "tier1-logical" else "unspecified"
+        ))
+        sequent_role_counts[srole] += 1
         layer = classify_view_layer(s)
         if layer == "substantive":
             substantive_count += 1
@@ -2426,11 +2434,15 @@ def build_audit_view(
         "kind": "audit-view",
         "source_graph_schema": graph.get("schema_version", "1.0"),
         "scope_breakdown": scope_breakdown,
+        "sequent_role_counts": {k: sequent_role_counts[k] for k in sorted(sequent_role_counts.keys())},
         "toggle_summary": {
             "total_sequents": len(seqs),
             "substantive_count": substantive_count,
             "audit_only_count": audit_only_count,
             "inherited_collapsed_count": inherited_collapsed_count,
+            "canonical_claim_count": sequent_role_counts["canonical-claim"],
+            "supporting_lemma_count": sequent_role_counts["supporting-lemma"],
+            "logical_helper_count": sequent_role_counts["logical-helper"],
             "tier1_logical_count": len(tier1_helpers),
             "vacuous_count": len(vacuity_checks),
             "drop_one_countermodel_count": len(drop_one_countermodels),
@@ -2491,6 +2503,7 @@ def render_audit_view_markdown(audit: dict[str, Any]) -> str:
         f"- **Certifier Tool:** `{cert.get('tool', 'unknown')}` (`certified_by_lean={prov['certified_by_lean']}`)",
         f"- **Kernel Modes:** reflective=`{cert.get('kernel_reflective_mode', '—')}`, direct=`{cert.get('kernel_direct_mode', '—')}`, native-compose=`{cert.get('kernel_native_compose_mode', '—')}`",
         f"- **Audit Toggle Split:** {ts['substantive_count']} `substantive` leaves + {ts['audit_only_count']} `audit`-only leaves = {ts['total_sequents']} total sequents ({ts['inherited_collapsed_count']} `inherited-true` collapsed in default frontier view)",
+        f"- **Sequent Role Separation (`ClaimGrammar`):** `canonical-claim`={ts.get('canonical_claim_count', 0)}, `supporting-lemma`={ts.get('supporting_lemma_count', 0)}, `logical-helper`={ts.get('logical_helper_count', 0)}",
         f"- **Allowed Axioms:** {', '.join(f'`{a}`' for a in aa['allowed_axioms'])}",
         f"- **Observed Axioms:** {obs_axioms_str} (zero-axiom items: {aa['zero_axiom_count']})",
         f"- **Unauthorized Axioms:** {', '.join(f'`{a}`' for a in aa['unauthorized_axioms']) or '**NONE (0)**'}",
@@ -2798,6 +2811,7 @@ def render_summary_markdown(
     frontier_brackets: dict[str, Any] | None = None,
     composition_recipes: dict[str, Any] | None = None,
     audit_view: dict[str, Any] | None = None,
+    open_claims: dict[str, Any] | None = None,
 ) -> str:
     seqs = graph.get("sequents", [])
     status_counts: dict[str, int] = defaultdict(int)
@@ -2860,8 +2874,24 @@ def render_summary_markdown(
         au_ts = audit_view["toggle_summary"]
         lines.append(
             f"- **3-View Audit Toggle (`audit-view.md`):** "
-            f"{au_ts['substantive_count']} substantive leaves vs. {au_ts['audit_only_count']} audit-only leaves (`tier1-logical`={au_ts['tier1_logical_count']}, vacuity={au_ts['vacuous_count']}, drop-one countermodels={au_ts['drop_one_countermodel_count']})"
+            f"{au_ts['substantive_count']} substantive leaves vs. {au_ts['audit_only_count']} audit-only leaves (`tier1-logical`={au_ts['tier1_logical_count']}, vacuity={au_ts['vacuous_count']}, drop-one countermodels={au_ts['drop_one_countermodel_count']}); "
+            f"roles: `canonical-claim`={au_ts.get('canonical_claim_count', 0)}, `supporting-lemma`={au_ts.get('supporting_lemma_count', 0)}, `logical-helper`={au_ts.get('logical_helper_count', 0)}"
         )
+    if open_claims is not None:
+        oc_sc = open_claims["summary_counts"]
+        oc_cg = open_claims.get("claim_grammar") or {}
+        lines.append(
+            f"- **Closed `ClaimGrammar` & *A Priori* Open-Claim Grid (`open-claims.md`):** "
+            f"{oc_cg.get('total_forms', 0)} algebraic forms ({oc_cg.get('admissible_forms', 0)} admissible, {oc_cg.get('inadmissible_forms', 0)} `n/a`); "
+            f"{oc_sc['total_cells']} `(Region × Observable × Modality)` cells "
+            f"(`proved-direct`={oc_sc['effective_proved_direct']}, `disproved`={oc_sc['effective_disproved']}, "
+            f"`formal-open`={oc_sc['effective_formal_open']}, `prose-open`={oc_sc['effective_prose_open']}, "
+            f"`unexplored-open`={oc_sc['effective_unexplored_open']}, `n/a`={oc_sc['na_cells']}); "
+            f"unified inventory: {oc_sc['total_lean_open_frontiers']} Lean `OpenFrontier_*`, "
+            f"{oc_sc['total_atlas_open_cards']} open atlas cards, {oc_sc['total_programme_open_targets']} open programme targets"
+        )
+    if audit_view is not None:
+        au_ts = audit_view["toggle_summary"]
         lines.append(
             f"- **Research Work Queues (`audit-view.md`):** "
             f"missing-minimality={au_ts.get('missing_minimality_queue_count', 0)} ({au_ts.get('missing_minimality_one_away_count', 0)} one countermodel away from sealing), "
@@ -3154,6 +3184,523 @@ def render_programme_coverage_markdown(prog: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+_PROGRAMME_FORM_TO_CELL: dict[str, tuple[str, str]] = {
+    "recover-law": ("identifiability", "universal"),
+    "approximation": ("approximation", "upper"),
+    "separation": ("approximation", "separation"),
+    "training-rate": ("optimization", "upper"),
+    "endpoint": ("optimization", "exact"),
+    "feature-learning": ("representation", "lower"),
+    "risk": ("population-risk", "upper"),
+    "risk-lower": ("population-risk", "lower"),
+    "risk-limit": ("population-risk", "exact"),
+    "heldout-law": ("generalization", "universal"),
+    "robustness": ("perturbation-robustness", "upper"),
+    "comparison": ("resource-tradeoff", "separation"),
+    "width-limit": ("representation", "exact"),
+    "compute-frontier": ("resource-tradeoff", "upper"),
+    "horizon": ("population-risk", "upper"),
+    "generation": ("distribution-discrepancy", "upper"),
+    "regret": ("regret", "upper"),
+    "structure-test": ("bridge-testability", "upper"),
+    "shift-risk": ("population-risk", "upper"),
+    "initialization-scale": ("representation", "exact"),
+    "internal-intervention": ("perturbation-robustness", "upper"),
+    "calibration": ("generalization", "upper"),
+    "dataset-stability": ("stability-privacy", "upper"),
+    "sample-scaling": ("sample-query-complexity", "upper"),
+}
+
+_PROGRAMME_PROFILE_TO_REGION: dict[str, str] = {
+    "linear-plateau": "reg_singular_slt",
+    "finite-mlp": "reg_arch_depth_hierarchy",
+    "conv-residual": "reg_arch_depth_hierarchy",
+    "transformer-sequence": "reg_sequence_icl",
+    "recurrent-state": "reg_sequence_icl",
+    "wide-feature": "reg_feature_learning",
+    "latent-variable": "reg_generative_models",
+    "score-diffusion": "reg_generative_models",
+    "online-neural": "reg_adaptive_interactive",
+    "structured-tasks": "reg_iid_finite_class",
+    "pretrained-adaptation": "reg_two_law_shift",
+}
+
+
+def _load_open_atlas_theorem_cards() -> list[dict[str, Any]]:
+    """Read open/sourced-open cards from `atlas/theorems/*.md` deterministically (tag-independent)."""
+    cards_dir = ROOT / "atlas" / "theorems"
+    if not cards_dir.exists():
+        return []
+    out: list[dict[str, Any]] = []
+    for path in sorted(cards_dir.glob("*.md")):
+        if path.name == "README.md":
+            continue
+        text = path.read_text(encoding="utf-8")
+        parts = text.split("+++")
+        if len(parts) < 3:
+            continue
+        try:
+            meta = tomllib.loads(parts[1])
+        except Exception:
+            continue
+        status = str(meta.get("status") or "")
+        if status not in ("open", "sourced-open", "conjecture"):
+            continue
+        out.append({
+            "id": str(meta.get("id") or path.stem),
+            "title": str(meta.get("title") or path.stem.replace("-", " ")),
+            "status": status,
+            "quantity": str(meta.get("quantity") or "T4"),
+            "modality": str(meta.get("modality") or "upper"),
+            "region": sorted(str(r) for r in (meta.get("region") or []) if isinstance(r, str)),
+            "card_path": str(path.relative_to(ROOT)),
+        })
+    return out
+
+
+def build_open_claims_view(
+    graph: dict[str, Any],
+    prog_cov: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Deterministically project the unified *a priori* Open-Claim Grid (`open-claims.json`).
+
+    Reconciles:
+      1. Lean-certified `claim_grammar` (6 × 13 × 6 = 468 forms) and `systematic_open_grid`
+         (13 canonical regions × 78 forms = 1,014 cells) from `atlas/graph.json`,
+      2. ALL formal Lean `OpenFrontier_*` sequents in `graph['sequents']` (general core + task instances),
+      3. Open `atlas/theorems/*.md` cards and open `atlas/programme/claims.toml` targets as
+         strictly untrusted `prose-open` overlays (`trusted: False`, zero Python TCB).
+    """
+    if prog_cov is None:
+        prog_cov = build_programme_coverage(graph)
+
+    raw_cg = graph.get("claim_grammar")
+    raw_sog = graph.get("systematic_open_grid")
+    has_lean_grid = isinstance(raw_cg, dict) and isinstance(raw_sog, dict)
+
+    ctxs_by_id = {c["id"]: c for c in graph.get("contexts", []) if isinstance(c, dict) and "id" in c}
+    manifests_by_ctx = _manifests_by_context(graph)
+
+    # 1. Collect ALL Lean-registered OpenFrontier_* sequents from graph['sequents'] (zero dropped!)
+    lean_open_frontiers: list[dict[str, Any]] = []
+    for s in sorted(graph.get("sequents", []), key=lambda x: x["id"]):
+        if s.get("status") != "uninvestigated":
+            continue
+        proof = s.get("proof") or {}
+        decl = proof.get("open_frontier_decl")
+        if not isinstance(decl, str) or not decl.strip():
+            continue
+        ctx_id = str(s.get("context_id") or "")
+        sc_kind, inst_name = classify_context_scope(
+            ctx_id, ctxs_by_id, manifests_by_ctx, signature_id=s.get("signature_id")
+        )
+        lean_open_frontiers.append({
+            "id": decl.strip(),
+            "sequent_id": s["id"],
+            "lean_decl": decl.strip(),
+            "context_id": ctx_id,
+            "scope": sc_kind,
+            "instance_name": inst_name,
+            "claim_template": str(s.get("claim_template") or ""),
+            "description": str(proof.get("description") or ""),
+            "premise_ids": list(s.get("premise_ids") or []),
+            "conclusion_id": str(s.get("conclusion_id") or ""),
+            "certified_by_lean": False,
+        })
+
+    # 2. Load open atlas cards and open programme targets
+    atlas_open_cards = _load_open_atlas_theorem_cards()
+    open_prog_targets = [
+        t for t in prog_cov.get("targets", [])
+        if t.get("unified_status") != "lean-certified-in-graph"
+    ]
+
+    if not has_lean_grid:
+        return {
+            "schema_version": "1.0",
+            "kind": "open-claims",
+            "trusted": False,
+            "source": "untrusted-projection",
+            "prose_overlay_source": "atlas/programme/claims.toml + atlas/theorems/*.md",
+            "claim_grammar": None,
+            "summary_counts": {
+                "total_cells": 0,
+                "na_cells": 0,
+                "admissible_cells": 0,
+                "lean_proved_direct": 0,
+                "lean_disproved": 0,
+                "lean_formal_open": 0,
+                "lean_unexplored_open": 0,
+                "effective_proved_direct": 0,
+                "effective_disproved": 0,
+                "effective_formal_open": 0,
+                "effective_prose_open": 0,
+                "effective_unexplored_open": 0,
+                "cells_with_active_open_frontiers": 0,
+                "total_lean_open_frontiers": len(lean_open_frontiers),
+                "lean_open_frontiers_core": sum(1 for x in lean_open_frontiers if x["scope"] != "task_instance"),
+                "lean_open_frontiers_task_instance": sum(1 for x in lean_open_frontiers if x["scope"] == "task_instance"),
+                "total_atlas_open_cards": len(atlas_open_cards),
+                "reconciled_atlas_open_cards": 0,
+                "total_programme_open_targets": len(open_prog_targets),
+                "reconciled_programme_targets": 0,
+            },
+            "lean_open_frontiers": lean_open_frontiers,
+            "atlas_open_cards": atlas_open_cards,
+            "region_summary": [],
+            "cells": [],
+        }
+
+    # 3. Index Lean-certified cells by (region_id, observable, modality)
+    raw_regions = list(raw_sog.get("regions") or [])
+    regions_by_id = {str(r["id"]): r for r in raw_regions if isinstance(r, dict) and "id" in r}
+    raw_cells = list(raw_sog.get("cells") or [])
+    admissible_by_key: dict[tuple[str, str, str], dict[str, Any]] = {}
+    admissible_by_obs_mod: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for c in raw_cells:
+        if not isinstance(c, dict):
+            continue
+        rk = (str(c["region_id"]), str(c["observable"]), str(c["modality"]))
+        if c.get("status") != "n/a":
+            admissible_by_key[rk] = c
+            admissible_by_obs_mod[(rk[1], rk[2])].append(rk[0])
+
+    def _pick_admissible_key(preferred_reg: str, obs: str, mod: str) -> tuple[str, str, str] | None:
+        if (preferred_reg, obs, mod) in admissible_by_key:
+            return (preferred_reg, obs, mod)
+        cands = admissible_by_obs_mod.get((obs, mod), [])
+        if "reg_iid_general" in cands:
+            return ("reg_iid_general", obs, mod)
+        if cands:
+            return (sorted(cands)[0], obs, mod)
+        return None
+
+    # 4. Reconcile open programme targets onto admissible grid cells
+    prog_by_key: dict[tuple[str, str, str], list[str]] = defaultdict(list)
+    reconciled_prog = 0
+    for t in open_prog_targets:
+        tid = str(t["target_id"])
+        prof = str(t.get("profile_id") or "")
+        form = str(t.get("form_id") or "")
+        obs, mod = _PROGRAMME_FORM_TO_CELL.get(form, ("population-risk", "upper"))
+        if form in ("shift-risk", "dataset-stability"):
+            pref_reg = "reg_two_law_shift"
+        elif prof == "finite-mlp" and form in ("heldout-law", "calibration", "risk", "risk-lower", "sample-scaling"):
+            pref_reg = "reg_iid_general"
+        else:
+            pref_reg = _PROGRAMME_PROFILE_TO_REGION.get(prof, "reg_iid_general")
+        chosen = _pick_admissible_key(pref_reg, obs, mod)
+        if chosen is not None:
+            prog_by_key[chosen].append(tid)
+            reconciled_prog += 1
+
+    # 5. Reconcile open atlas theorem cards onto admissible grid cells
+    cards_by_key: dict[tuple[str, str, str], list[str]] = defaultdict(list)
+    cards_out: list[dict[str, Any]] = []
+    reconciled_cards = 0
+    qty_to_obs = {
+        "T1": "identifiability",
+        "T2": "approximation",
+        "T3": "optimization",
+        "T4": "population-risk",
+    }
+    for card in atlas_open_cards:
+        qty = card["quantity"]
+        obs = qty_to_obs.get(qty, "population-risk")
+        mod = card["modality"]
+        if obs == "identifiability" and mod not in ("exact", "universal", "nogo"):
+            mod = "universal"
+        card_prims = set(card["region"])
+        best_reg = "reg_iid_general"
+        best_score = (-1, "")
+        for r in raw_regions:
+            rid = str(r["id"])
+            if (rid, obs, mod) not in admissible_by_key:
+                continue
+            r_prims = set(r.get("axes_primitives") or [])
+            overlap = len(card_prims & r_prims)
+            if qty == "T3" and rid == "reg_training_dynamics":
+                overlap += 2
+            elif qty == "T2" and rid == "reg_arch_depth_hierarchy":
+                overlap += 1
+            score = (overlap, -len(rid))
+            if score > best_score:
+                best_score = score
+                best_reg = rid
+        chosen = _pick_admissible_key(best_reg, obs, mod)
+        mapped_cell_id = f"{chosen[0]}:{chosen[1]}:{chosen[2]}" if chosen is not None else None
+        if chosen is not None:
+            cards_by_key[chosen].append(card["id"])
+            reconciled_cards += 1
+        cards_out.append({**card, "mapped_cell_id": mapped_cell_id})
+
+    # 6. Assemble unified cells & per-region rollups
+    merged_cells: list[dict[str, Any]] = []
+    lean_counts: dict[str, int] = defaultdict(int)
+    eff_counts: dict[str, int] = defaultdict(int)
+    active_open_cells = 0
+    reg_rollup: dict[str, dict[str, Any]] = {}
+    for r in raw_regions:
+        rid = str(r["id"])
+        reg_rollup[rid] = {
+            "region_id": rid,
+            "region_label": str(r.get("label") or rid),
+            "setting_kind": str(r.get("setting_kind") or ""),
+            "axes_primitives": list(r.get("axes_primitives") or []),
+            "context_ids": list(r.get("context_ids") or []),
+            "total_cells": 0,
+            "na_cells": 0,
+            "proved_direct": 0,
+            "disproved": 0,
+            "formal_open": 0,
+            "prose_open": 0,
+            "unexplored_open": 0,
+            "active_open_cells": 0,
+            "formal_open_count": 0,
+            "prose_open_count": 0,
+        }
+
+    for c in sorted(raw_cells, key=lambda x: str(x.get("cell_id", ""))):
+        rid = str(c["region_id"])
+        obs = str(c["observable"])
+        mod = str(c["modality"])
+        rk = (rid, obs, mod)
+        lean_st = str(c.get("status") or "unexplored-open")
+        lean_counts[lean_st] += 1
+        f_decls = sorted(str(x) for x in (c.get("formal_open_decls") or []))
+        p_targs = sorted(set(prog_by_key.get(rk, [])))
+        a_cards = sorted(set(cards_by_key.get(rk, [])))
+
+        if lean_st == "n/a":
+            eff_st = "n/a"
+        elif lean_st == "proved-direct":
+            eff_st = "proved-direct"
+        elif lean_st == "disproved":
+            eff_st = "disproved"
+        elif f_decls:
+            eff_st = "formal-open"
+        elif p_targs or a_cards:
+            eff_st = "prose-open"
+        else:
+            eff_st = "unexplored-open"
+
+        eff_counts[eff_st] += 1
+        has_active_open = (lean_st != "n/a") and bool(f_decls or p_targs or a_cards)
+        if has_active_open:
+            active_open_cells += 1
+
+        rr = reg_rollup.get(rid)
+        if rr is not None:
+            rr["total_cells"] += 1
+            if eff_st == "n/a":
+                rr["na_cells"] += 1
+            elif eff_st == "proved-direct":
+                rr["proved_direct"] += 1
+            elif eff_st == "disproved":
+                rr["disproved"] += 1
+            elif eff_st == "formal-open":
+                rr["formal_open"] += 1
+            elif eff_st == "prose-open":
+                rr["prose_open"] += 1
+            else:
+                rr["unexplored_open"] += 1
+            if has_active_open:
+                rr["active_open_cells"] += 1
+            rr["formal_open_count"] += len(f_decls)
+            rr["prose_open_count"] += len(p_targs) + len(a_cards)
+
+        merged_cells.append({
+            "cell_id": str(c["cell_id"]),
+            "region_id": rid,
+            "region_label": str(c.get("region_label") or rid),
+            "setting_kind": str(c.get("setting_kind") or ""),
+            "observable": obs,
+            "modality": mod,
+            "claim_form_id": str(c.get("claim_form_id") or ""),
+            "lean_status": lean_st,
+            "effective_status": eff_st,
+            "na_reason": c.get("na_reason"),
+            "proved_count": int(c.get("proved_count", len(c.get("proved_sequents") or []))),
+            "disproved_count": len(c.get("disproved_sequents") or []),
+            "formal_open_decls": f_decls,
+            "prose_open_targets": p_targs,
+            "atlas_open_cards": a_cards,
+            "has_active_open_frontiers": has_active_open,
+            "lean_cell_certified": bool(c.get("certified_by_lean", False)),
+        })
+
+    cg_summary = {
+        "lean_module": str(raw_cg.get("lean_module") or "Foundations.Generative.ClaimGrammar"),
+        "partition_theorem": str(raw_cg.get("partition_theorem") or ""),
+        "total_forms": int(raw_cg.get("total_forms", 0)),
+        "admissible_forms": int(raw_cg.get("admissible_forms", 0)),
+        "inadmissible_forms": int(raw_cg.get("inadmissible_forms", 0)),
+        "setting_kinds": list(raw_cg.get("setting_kinds") or []),
+        "observable_kinds": list(raw_cg.get("observable_kinds") or []),
+        "modalities": list(raw_cg.get("modalities") or []),
+    }
+
+    # 7. Honest 6+1 Assumption-Vocabulary Grounding Audit across canonical claims
+    props_by_id = {p["id"]: p for p in graph.get("propositions", []) if isinstance(p, dict) and "id" in p}
+    core_canon_total = 0
+    core_canon_assumptions = 0
+    core_canon_grammar = 0
+    task_inst_canon_total = 0
+    for s in graph.get("sequents", []):
+        if s.get("sequent_role") != "canonical-claim":
+            continue
+        if s.get("status") not in ("proved-nonvacuous", "proved-unwitnessed", "disproved"):
+            continue
+        sc_kind, _ = classify_context_scope(
+            str(s.get("context_id") or ""), ctxs_by_id, manifests_by_ctx, signature_id=s.get("signature_id")
+        )
+        if sc_kind == "task_instance":
+            task_inst_canon_total += 1
+            continue
+        if sc_kind == "m1_frozen_logic":
+            continue
+        core_canon_total += 1
+        decl_str = str((s.get("proof") or {}).get("lean_decl") or (s.get("counterexample") or {}).get("lean_decl") or "")
+        prem_blob = " ".join(
+            f"{(props_by_id.get(pid) or {}).get('canonical_ast', '')} {(props_by_id.get(pid) or {}).get('pretty', '')}"
+            for pid in (s.get("premise_ids") or [])
+        )
+        concl_blob = (
+            f"{(props_by_id.get(s.get('conclusion_id', '')) or {}).get('canonical_ast', '')} "
+            f"{(props_by_id.get(s.get('conclusion_id', '')) or {}).get('pretty', '')}"
+        )
+        full_blob = f"{decl_str} {prem_blob} {concl_blob}"
+        if (
+            "Assumptions.Task." in prem_blob
+            or "Assumptions.Population." in prem_blob
+            or "Assumptions.Sampling." in prem_blob
+            or "Assumptions.Architecture." in prem_blob
+            or "Assumptions.Algorithm." in prem_blob
+            or "Assumptions.Objective." in prem_blob
+            or "Assumptions.Joint." in prem_blob
+            or "Assumptions.Setting" in prem_blob
+            or "Assumptions.Near" in prem_blob
+        ):
+            core_canon_assumptions += 1
+        if "Grammar." in full_blob or "Models.Grammar" in full_blob:
+            core_canon_grammar += 1
+
+    grounding_audit = {
+        "core_general_canonical_claims": core_canon_total,
+        "core_general_assumptions_axis_grounded": core_canon_assumptions,
+        "core_general_grammar_grounded": core_canon_grammar,
+        "core_general_assumptions_grounding_pct": (
+            round(100.0 * core_canon_assumptions / core_canon_total, 1) if core_canon_total else 0.0
+        ),
+        "task_instance_canonical_claims": task_inst_canon_total,
+    }
+
+    return {
+        "schema_version": "1.0",
+        "kind": "open-claims",
+        "trusted": False,
+        "source": "lean-certified-grid+untrusted-prose-overlay",
+        "prose_overlay_source": "atlas/programme/claims.toml + atlas/theorems/*.md",
+        "claim_grammar": cg_summary,
+        "grounding_audit": grounding_audit,
+        "summary_counts": {
+            "total_cells": len(merged_cells),
+            "na_cells": lean_counts["n/a"],
+            "admissible_cells": len(merged_cells) - lean_counts["n/a"],
+            "lean_proved_direct": lean_counts["proved-direct"],
+            "lean_disproved": lean_counts["disproved"],
+            "lean_formal_open": lean_counts["formal-open"],
+            "lean_unexplored_open": lean_counts["unexplored-open"],
+            "effective_proved_direct": eff_counts["proved-direct"],
+            "effective_disproved": eff_counts["disproved"],
+            "effective_formal_open": eff_counts["formal-open"],
+            "effective_prose_open": eff_counts["prose-open"],
+            "effective_unexplored_open": eff_counts["unexplored-open"],
+            "cells_with_active_open_frontiers": active_open_cells,
+            "total_lean_open_frontiers": len(lean_open_frontiers),
+            "lean_open_frontiers_core": sum(1 for x in lean_open_frontiers if x["scope"] != "task_instance"),
+            "lean_open_frontiers_task_instance": sum(1 for x in lean_open_frontiers if x["scope"] == "task_instance"),
+            "total_atlas_open_cards": len(cards_out),
+            "reconciled_atlas_open_cards": reconciled_cards,
+            "total_programme_open_targets": len(open_prog_targets),
+            "reconciled_programme_targets": reconciled_prog,
+        },
+        "lean_open_frontiers": lean_open_frontiers,
+        "atlas_open_cards": cards_out,
+        "region_summary": [reg_rollup[str(r["id"])] for r in raw_regions if str(r["id"]) in reg_rollup],
+        "cells": merged_cells,
+    }
+
+
+def render_open_claims_markdown(oc: dict[str, Any]) -> str:
+    sc = oc["summary_counts"]
+    cg = oc.get("claim_grammar") or {}
+    lines = [
+        "# OpenTheory Systematic Open-Claim Atlas (`ClaimGrammar` Grid)",
+        "",
+        "<!-- Generated deterministically from Lean-certified atlas/graph.json + prose overlays by tools/generative/views.py -->",
+        "",
+        "## 1. Closed Algebraic Claim Grammar (`Foundations.Generative.ClaimGrammar`)",
+        "",
+        f"- **Product Space:** `SettingKind` ({len(cg.get('setting_kinds', []))}) × `ObservableKind` ({len(cg.get('observable_kinds', []))}) × `ClaimModality` ({len(cg.get('modalities', []))}) = **{cg.get('total_forms', 0)}** claim forms",
+        f"- **Kernel-Proved Partition (`{cg.get('partition_theorem', '—')}`):** **{cg.get('admissible_forms', 0)}** admissible + **{cg.get('inadmissible_forms', 0)}** `n/a` (every `n/a` cell carries an explicit mathematical justification)",
+        "",
+        "## 2. *A Priori* `(Canonical Region × Observable × Modality)` Grid Summary",
+        "",
+        f"- **Total Enumerated Grid Cells:** {sc['total_cells']} ({sc['admissible_cells']} admissible, {sc['na_cells']} `n/a`)",
+        f"- **Lean-Certified Statuses (`atlas/graph.json`):** `proved-direct`={sc['lean_proved_direct']}, `disproved`={sc['lean_disproved']}, `formal-open`={sc['lean_formal_open']}, `unexplored-open`={sc['lean_unexplored_open']}",
+        f"- **Unified Statuses (with untrusted prose overlay):** `proved-direct`={sc['effective_proved_direct']}, `disproved`={sc['effective_disproved']}, `formal-open`={sc['effective_formal_open']}, `prose-open`={sc['effective_prose_open']}, `unexplored-open`={sc['effective_unexplored_open']} ({sc['cells_with_active_open_frontiers']} admissible cells carry active open frontiers)",
+        f"- **Reconciled Open Inventory:** {sc['total_lean_open_frontiers']} Lean `OpenFrontier_*` ({sc['lean_open_frontiers_core']} core-general + {sc['lean_open_frontiers_task_instance']} task-instance), {sc['reconciled_atlas_open_cards']}/{sc['total_atlas_open_cards']} open `atlas/theorems/` cards, {sc['reconciled_programme_targets']}/{sc['total_programme_open_targets']} open `atlas/programme/claims.toml` targets",
+        f"- **6+1 Assumption-Lattice Grounding (Honesty Metric):** {(oc.get('grounding_audit') or {}).get('core_general_assumptions_axis_grounded', 0)}/{(oc.get('grounding_audit') or {}).get('core_general_canonical_claims', 0)} ({(oc.get('grounding_audit') or {}).get('core_general_assumptions_grounding_pct', 0.0)}%) proved/disproved core-general canonical claims phrase their Lean premises directly via `Assumptions.<Axis>` / `Setting` / `Near` (plus {(oc.get('grounding_audit') or {}).get('core_general_grammar_grounded', 0)} touching `Models.Grammar`; {(oc.get('grounding_audit') or {}).get('task_instance_canonical_claims', 0)} task-instance lab claims excluded from the general grid)",
+        "",
+        "## 3. Per-Region Coverage Rollup",
+        "",
+        "| Region | Setting Kind | `proved-direct` | `disproved` | `formal-open` | `prose-open` | `unexplored-open` | `n/a` | Active Open Cells |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for r in oc.get("region_summary", []):
+        lines.append(
+            f"| `{r['region_id']}` ({r['region_label']}) | `{r['setting_kind']}` "
+            f"| {r['proved_direct']} | {r['disproved']} | {r['formal_open']} "
+            f"| {r['prose_open']} | {r['unexplored_open']} | {r['na_cells']} | {r['active_open_cells']} |"
+        )
+    if not oc.get("region_summary"):
+        lines.append("| *(no Lean-certified systematic_open_grid in source graph)* | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 |")
+
+    lines += [
+        "",
+        "## 4. Formal Lean `OpenFrontier_*` Declarations (All Registered Targets)",
+        "",
+        "| Lean Declaration | Scope | Context | Claim Template |",
+        "|---|---|---|---|",
+    ]
+    for f in oc.get("lean_open_frontiers", []):
+        scope_label = f"`{f['scope']}`" + (f" (`{f['instance_name']}`)" if f.get("instance_name") else "")
+        lines.append(
+            f"| `{f['lean_decl']}` | {scope_label} | `{f['context_id']}` | `{f['claim_template']}` |"
+        )
+    if not oc.get("lean_open_frontiers"):
+        lines.append("| *(none)* | — | — | — |")
+
+    lines += [
+        "",
+        "## 5. Open `atlas/theorems/` Cards Mapped to Grid Cells",
+        "",
+        "| Card ID | Quantity | Modality | Mapped Grid Cell | Status |",
+        "|---|---|---|---|---|",
+    ]
+    for card in oc.get("atlas_open_cards", []):
+        mcell = f"`{card['mapped_cell_id']}`" if card.get("mapped_cell_id") else "*(unmapped)*"
+        lines.append(
+            f"| `{card['id']}` | `{card['quantity']}` | `{card['modality']}` | {mcell} | `{card['status']}` |"
+        )
+    if not oc.get("atlas_open_cards"):
+        lines.append("| *(none)* | — | — | — | — |")
+
+    lines.append("")
+    return "\n".join(lines)
+
+
 def project_all(graph: dict[str, Any], strip_tags: bool = False) -> dict[str, Any]:
     """Deterministically project all derived view objects from an in-memory `graph` dict."""
     g = strip_all_tags(graph) if strip_tags else graph
@@ -3180,6 +3727,7 @@ def project_all(graph: dict[str, Any], strip_tags: bool = False) -> dict[str, An
     comp_recipes = build_composition_recipes(g, classes_by_id, hasse_edges)
     audit_view = build_audit_view(g, classes_by_id, frontiers)
     prog_cov = build_programme_coverage(g)
+    open_claims = build_open_claims_view(g, prog_cov=prog_cov)
 
     return {
         "assumptions-treemap.json": assumptions_tm,
@@ -3198,8 +3746,10 @@ def project_all(graph: dict[str, Any], strip_tags: bool = False) -> dict[str, An
         "audit-view.md": render_audit_view_markdown(audit_view),
         "programme-coverage.json": prog_cov,
         "programme-coverage.md": render_programme_coverage_markdown(prog_cov),
+        "open-claims.json": open_claims,
+        "open-claims.md": render_open_claims_markdown(open_claims),
         "summary.md": render_summary_markdown(
-            g, assumptions_tm, theorems_tm, bridge_ov, frontier_br, comp_recipes, audit_view
+            g, assumptions_tm, theorems_tm, bridge_ov, frontier_br, comp_recipes, audit_view, open_claims
         ),
     }
 

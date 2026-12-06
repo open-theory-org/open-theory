@@ -41,7 +41,18 @@ class Unified6AxisProjectorTests(unittest.TestCase):
         self.assertEqual(on_disk["kind"], "unified-6axis-atlas")
         self.assertGreater(on_disk["summary"]["implies_edges"], 2500)
         self.assertGreater(on_disk["summary"]["lean_6axis_theorems"], 100)
-        self.assertGreater(on_disk["summary"]["open_frontiers"], 0)
+        self.assertGreaterEqual(on_disk["summary"]["lean_open_frontiers"], 9)
+        self.assertGreaterEqual(on_disk["summary"]["atlas_open_cards"], 4)
+        self.assertEqual(
+            on_disk["summary"]["open_frontiers"],
+            on_disk["summary"]["lean_open_frontiers"] + on_disk["summary"]["atlas_open_cards"],
+        )
+        self.assertEqual(on_disk["claim_grammar"]["total_forms"], 468)
+        self.assertEqual(on_disk["systematic_open_grid_summary"]["total_cells"], 1014)
+        self.assertLess(on_disk["summary"]["brackets_total"], 500)
+
+        for of in on_disk["open_frontiers"]:
+            self.assertTrue(of["primitives"], f"Open frontier {of['id']} has empty 6+1 primitives")
 
         allowed = {"propext", "Classical.choice", "Quot.sound"}
         for thm in on_disk["lean_theorems"]:

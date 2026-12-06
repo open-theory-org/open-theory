@@ -550,6 +550,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
         ("req_typeclasses", jsonStrArr reqStructsAll),
         ("req_structs", jsonStrArr reqStructsAll),
         ("claim_template", t.claimTemplate),
+        ("sequent_role", t.sequentRole),
         ("status", stStr), ("tier", t.tier),
         ("proof", proofObj), ("counterexample", Json.null),
         ("currently_subset_minimal_in_R", curSubMin),
@@ -559,11 +560,14 @@ unsafe def main (argv : List String) : IO UInt32 := do
       ]]
       seqIdByDecl := seqIdByDecl.insert t.leanDecl.toString t.seqId
       anchorClassByDecl := anchorClassByDecl.insert t.leanDecl.toString cid
+      let pHeads := dedupSorted (t.premises.flatMap fun pr => [pr.headConst, pr.targetHead])
       allFrontierSeqs := allFrontierSeqs ++ [{
         sequentId := t.seqId, leanDecl := some t.leanDecl.toString,
         contextId := t.contextId, closureClassId := cid, premiseIds := pids,
+        premiseHeads := pHeads,
         closurePropIds := cl, observableHead := t.conclTargetHead,
         conclusionId := t.conclPropId, claimTemplate := t.claimTemplate,
+        sequentRole := t.sequentRole,
         status := stStr, tier := t.tier, provedSubsetMin := provedSubMin,
         certifiedByLean := true, nonvacuityKernelCertified := wr.kernelCertified
       }]
@@ -618,6 +622,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
         ("req_typeclasses", jsonStrArr reqStructsAll),
         ("req_structs", jsonStrArr reqStructsAll),
         ("claim_template", ap.claimTemplate),
+        ("sequent_role", classifySequentRole "tier2-substantive" ap.claimTemplate),
         ("status", "proved-nonvacuous"), ("tier", "tier2-substantive"),
         ("proof", proofObj), ("counterexample", Json.null),
         ("currently_subset_minimal_in_R", curSubMin),
@@ -630,6 +635,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
         contextId := ap.contextId, closureClassId := cid, premiseIds := pids,
         closurePropIds := cl, observableHead := ap.conclTargetHead,
         conclusionId := ap.conclPropId, claimTemplate := ap.claimTemplate,
+        sequentRole := classifySequentRole "tier2-substantive" ap.claimTemplate,
         status := "proved-nonvacuous", tier := "tier2-substantive",
         provedSubsetMin := provedSubMin, certifiedByLean := true,
         nonvacuityKernelCertified := true
@@ -647,6 +653,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
         ("premise_ids", jsonStrArr kept), ("conclusion_id", conclId),
         ("req_structs", Json.arr #[]),
         ("claim_template", tmpl),
+        ("sequent_role", classifySequentRole "none" tmpl),
         ("status", "disproved"), ("tier", "none"),
         ("proof", Json.mkObj [("certified_by_lean", false), ("nonvacuity_kernel_certified", false)]),
         ("counterexample", Json.mkObj [
@@ -663,6 +670,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
         sequentId := sid, leanDecl := some cmDecl, contextId := ctxId,
         closureClassId := cid, premiseIds := kept, closurePropIds := cl,
         observableHead := obsHead, conclusionId := conclId, claimTemplate := tmpl,
+        sequentRole := classifySequentRole "none" tmpl,
         status := "disproved", tier := "none", provedSubsetMin := false,
         counterDecl := some cmDecl, certifiedByLean := true, nonvacuityKernelCertified := false
       }]
@@ -689,6 +697,7 @@ unsafe def main (argv : List String) : IO UInt32 := do
         ("req_typeclasses", jsonStrArr reqStructsAll),
         ("req_structs", jsonStrArr reqStructsAll),
         ("claim_template", ofr.claimTemplate),
+        ("sequent_role", SequentRole.canonicalClaim.toKey),
         ("status", "uninvestigated"), ("tier", "none"),
         ("proof", Json.mkObj [
           ("certified_by_lean", false),
@@ -706,7 +715,8 @@ unsafe def main (argv : List String) : IO UInt32 := do
         sequentId := sid, leanDecl := none, contextId := ofr.contextId,
         closureClassId := cid, premiseIds := pids, closurePropIds := cl,
         observableHead := ofr.conclTargetHead, conclusionId := ofr.conclPropId,
-        claimTemplate := ofr.claimTemplate, status := "uninvestigated", tier := "none",
+        claimTemplate := ofr.claimTemplate, sequentRole := SequentRole.canonicalClaim.toKey,
+        status := "uninvestigated", tier := "none",
         provedSubsetMin := false, certifiedByLean := false, nonvacuityKernelCertified := false
       }]
 
@@ -735,6 +745,16 @@ unsafe def main (argv : List String) : IO UInt32 := do
     let frontierGridJson := buildFrontierGridJson computedFrontiers allClasses
     let sharpBracketsJson ← buildSharpBracketsJson env bundle.manifests allFrontierSeqs allClasses
       seqIdByDecl anchorClassByDecl
+    let claimGrammarJson := buildClaimGrammarJson
+    let mut taskInstCtxSet : Std.HashSet String := {}
+    for mr in bundle.manifests do
+      if mr.scope.toKey == "task_instance" then
+        for cid in mr.contextIds do
+          taskInstCtxSet := taskInstCtxSet.insert cid
+    for c in finalContexts do
+      if c.id.startsWith "ctx_instance_" then
+        taskInstCtxSet := taskInstCtxSet.insert c.id
+    let systematicOpenGridJson := buildSystematicOpenGridJson allFrontierSeqs bundle.openFrontiers taskInstCtxSet
     let missingMinItems := buildMissingMinimalityQueue allFrontierSeqs propPrettyMap
 
     -- 11. Manifests JSON & final `atlas/graph.json` assembly
@@ -789,6 +809,8 @@ unsafe def main (argv : List String) : IO UInt32 := do
       ("bridge_cards", Json.arr bridgeCardsJson.toArray),
       ("spec_claims", Json.arr specClaimsJson.toArray),
       ("sharp_brackets", Json.arr sharpBracketsJson.toArray),
+      ("claim_grammar", claimGrammarJson),
+      ("systematic_open_grid", systematicOpenGridJson),
       ("composition_recipes", Json.arr recipesJson.toArray),
       ("frontiers", Json.arr frontiersJson.toArray),
       ("frontier_grid", Json.arr frontierGridJson.toArray),

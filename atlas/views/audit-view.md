@@ -6,11 +6,12 @@
 
 - **Certifier Tool:** `tools/generative/CertifyGraph.lean` (`certified_by_lean=True`)
 - **Kernel Modes:** reflective=`env.addDeclCore + Eq.refl true`, direct=`env.addDeclCore typed wrapper + MetaM Expr extraction`, native-compose=`MetaM multi-premise DAG abstractMVars + env.addDeclCore`
-- **Audit Toggle Split:** 2935 `substantive` leaves + 54 `audit`-only leaves = 2989 total sequents (20 `inherited-true` collapsed in default frontier view)
+- **Audit Toggle Split:** 2947 `substantive` leaves + 54 `audit`-only leaves = 3001 total sequents (20 `inherited-true` collapsed in default frontier view)
+- **Sequent Role Separation (`ClaimGrammar`):** `canonical-claim`=693, `supporting-lemma`=2236, `logical-helper`=54
 - **Allowed Axioms:** `Classical.choice`, `Quot.sound`, `propext`
-- **Observed Axioms:** `Classical.choice` (7882), `Quot.sound` (7953), `propext` (7961) (zero-axiom items: 37)
+- **Observed Axioms:** `Classical.choice` (7919), `Quot.sound` (7990), `propext` (7998) (zero-axiom items: 38)
 - **Unauthorized Axioms:** **NONE (0)**
-- **Proof Kind Counts:** `direct-lean`=2871, `formal-countermodel`=69, `native-composed`=27, `none`=11, `reflective-deriv`=11
+- **Proof Kind Counts:** `direct-lean`=2883, `formal-countermodel`=69, `native-composed`=27, `none`=11, `reflective-deriv`=11
 
 ## 2. `tier1-logical` Helpers
 
@@ -50,7 +51,7 @@
 | `seq:OpenTheory_Generative_pmfCrossEntropy_one` | `ctx_setting_iid` | `proved-unwitnessed` | v_PMF x = 1 ⊢ OpenTheory.Generative.pmfCrossEntropy v_PMF x… | `OpenTheory.Generative.pmfCrossEntropy_one` | `Classical.choice, Quot.sound, propext` |
 | `seq:OpenTheory_Generative_pmfCrossEntropy_zero` | `ctx_setting_iid` | `proved-unwitnessed` | v_PMF x = 0 ⊢ OpenTheory.Generative.pmfCrossEntropy v_PMF x… | `OpenTheory.Generative.pmfCrossEntropy_zero` | `Classical.choice, Quot.sound, propext` |
 | `seq:OpenTheory_Grammar_Properties_linearSpec_smul_weights` | `ctx_l3_contexts` | `proved-unwitnessed` | v_LinearSpec.bias = 0 ⊢ Spec.linearSpec { weights := r • v_… | `OpenTheory.Grammar.Properties.linearSpec_smul_weights` | `Classical.choice, Quot.sound, propext` |
-| `seq:OpenTheory_MLPRisk_affine_noise_mse` | `ctx_setting_iid` | `proved-unwitnessed` | ∑ w, f w * g w = 0, ∑ w, f w * g w ^ 2 = r ^ 2, ∑ θ, f θ = … | `OpenTheory.MLPRisk.affine_noise_mse` | `Classical.choice, Quot.sound, propext` |
+| `seq:OpenTheory_MLPRisk_affine_noise_mse` | `ctx_setting_iid` | `proved-unwitnessed` | ∑ w, f w * g w = 0, ∑ w, f w * g w ^ 2 = r ^ 2, ∑ h, f h = … | `OpenTheory.MLPRisk.affine_noise_mse` | `Classical.choice, Quot.sound, propext` |
 | `seq:OpenTheory_Plateau_Zmat_grad` | `ctx_singular_slt` | `proved-unwitnessed` | OpenTheory.Plateau.gap v_State = 0 ⊢ OpenTheory.Plateau.Zma… | `OpenTheory.Plateau.Zmat_grad` | `Classical.choice, Quot.sound, propext` |
 | `seq:OpenTheory_Plateau_gap_rotate` | `ctx_singular_slt` | `proved-unwitnessed` | v_Matrix_1 * v_Matrix_1.transpose = 1, v_Matrix * v_Matrix.… | `OpenTheory.Plateau.gap_rotate` | `Classical.choice, Quot.sound, propext` |
 | `seq:OpenTheory_Plateau_gradField_rotate` | `ctx_singular_slt` | `proved-unwitnessed` | v_Matrix_1 * v_Matrix_1.transpose = 1, v_Matrix * v_Matrix.… | `OpenTheory.Plateau.gradField_rotate` | `Classical.choice, Quot.sound, propext` |
@@ -156,13 +157,13 @@
 
 - **Isolation Theorems:** 10
 - **Enumeration & Soundness Theorems:** 12
-- **Loaded Pure-Lean Manifests:** 5
+- **Loaded Pure-Lean Manifests:** 6
 
 ## 6. Honest Scope Separation (Core General DL/SLT vs. Task-Instance Labs vs. M1 Frozen Logic)
 
 | Scope Bucket | Total Sequents | `proved-nonvacuous` | `proved-unwitnessed` | `native-composed` | `disproved` | `proved_subset_minimal` |
 |---|---:|---:|---:|---:|---:|---:|
-| Core General DL / SLT (`Setting`, `Contexts`, `Bridge`, `Dynamics`, `Learning`) | 2254 | 576 | 1625 | 27 | 49 | 32 |
+| Core General DL / SLT (`Setting`, `Contexts`, `Bridge`, `Dynamics`, `Learning`) | 2266 | 576 | 1637 | 27 | 49 | 32 |
 | Task-Instance Lab `foldedmodularaddition` (`ctx_instance_foldedmodularaddition`) | 72 | 18 | 50 | 0 | 4 | 0 |
 | Task-Instance Lab `modarith` (`ctx_folded_modadd`, `ctx_relabelled_modadd`, `ctx_sota_architectures`) | 605 | 52 | 540 | 0 | 8 | 2 |
 | Task-Instance Lab `parity` (`ctx_instance_parity`) | 4 | 0 | 4 | 0 | 0 | 0 |
@@ -229,7 +230,7 @@
 
 ## 8. Missing Tier-A Kernel Witness Queue (Source: `lean-graph`)
 
-- **`proved-unwitnessed` Theorems Awaiting Tier-A Kernel Witness:** 2246
+- **`proved-unwitnessed` Theorems Awaiting Tier-A Kernel Witness:** 2258
 
 | Sequent ID | Context | Lean Declaration | Unmet Carriers / Predicates / Bounds |
 |---|---|---|---|
@@ -283,4 +284,4 @@
 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_HierTreeSpec_heightState_walsh_structure` | `ctx_depth_hierarchy` | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.heightState_walsh_structure` | preds: OpenTheory.Generative.DepthSeparationAndHierarchy.HierTr… |
 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_HierTreeSpec_paramCount_eq` | `ctx_depth_hierarchy` | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.paramCount_eq` | *(awaiting Tier-A instantiation)* |
 | `seq:OpenTheory_Generative_DepthSeparationAndHierarchy_HierTreeSpec_weightProd_sign` | `ctx_depth_hierarchy` | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.weightProd_sign` | preds: OpenTheory.Generative.DepthSeparationAndHierarchy.HierTr… |
-| *(2196 additional unwitnessed items in `audit-view.json`)* | — | — | — |
+| *(2208 additional unwitnessed items in `audit-view.json`)* | — | — | — |

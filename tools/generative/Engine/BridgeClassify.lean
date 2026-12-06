@@ -258,15 +258,36 @@ def classifyNativeBridgeRegions (env : Environment) (manifests : List ManifestRe
   return out
 
 /-- Audit and serialize all `specs/claims/*.md` cards from manifests into `spec_claims[]`,
-dynamically resolving `sequentDecls` to discovered `sequent_ids`! -/
+merging additive manifest upgrades by claim `id` (unioning `soundLeanDecls`, `leanDecls`,
+`sequentDecls`, `atlasCards`, and upgrading `regionLean` to `"statement"` when verified)
+and dynamically resolving `sequentDecls` to discovered `sequent_ids`! -/
 def buildSpecClaimsJson (env : Environment) (manifests : List ManifestRecord)
     (seqIdByDecl : Std.HashMap String String) : CertM (List Json) := do
   let claims := manifests.flatMap fun m => m.manifest.specClaims
-  let mut out : List Json := []
-  let mut seenIds : Std.HashSet String := {}
+  let mut order : List String := []
+  let mut merged : Std.HashMap String AtlasSpecClaimMeta := {}
   for sc in claims do
-    if seenIds.contains sc.id then continue
-    seenIds := seenIds.insert sc.id
+    match merged.get? sc.id with
+    | none =>
+        order := order ++ [sc.id]
+        merged := merged.insert sc.id sc
+    | some prev =>
+        let bestRegionLean :=
+          if prev.regionLean == "statement" || sc.regionLean == "statement" then "statement"
+          else sc.regionLean
+        let upd : AtlasSpecClaimMeta := {
+          prev with
+          region := dedupSorted (prev.region ++ sc.region)
+          regionLean := bestRegionLean
+          atlasCards := dedupSorted (prev.atlasCards ++ sc.atlasCards)
+          soundLeanDecls := dedupSorted (prev.soundLeanDecls ++ sc.soundLeanDecls)
+          leanDecls := dedupSorted (prev.leanDecls ++ sc.leanDecls)
+          sequentDecls := dedupSorted (prev.sequentDecls ++ sc.sequentDecls)
+        }
+        merged := merged.insert sc.id upd
+  let mut out : List Json := []
+  for cid in order do
+    let some sc := merged.get? cid | continue
     let mut allAxs : List String := []
     let mut verifiedSound : List String := []
     for ds in sc.leanDecls do

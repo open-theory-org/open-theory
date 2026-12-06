@@ -80,6 +80,11 @@ category = "foundation-infra"
 reason = "Pure Init-only Layer-2/3 Atlas manifest data schema (0 MetaM/unsafe/partial; evaluated by Layer-2 engine after axiom audit)."
 
 [[file_exclusion]]
+path = "Foundations/Generative/ClaimGrammar.lean"
+category = "foundation-infra"
+reason = "Pure Init-only closed algebraic ClaimGrammar and canonical region spine for the a priori open-claim grid (0 MetaM/unsafe/partial)."
+
+[[file_exclusion]]
 path = "Checks/Bits.lean"
 category = "checks-defs"
 reason = "Executable bit-encoding primitive for Layer-0 Checks."
