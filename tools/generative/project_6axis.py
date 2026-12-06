@@ -44,11 +44,15 @@ TEMPLATE_TO_OBSERVABLE: dict[str, tuple[str, str, str]] = {
     "identifiable": ("T1", "T1 · Identifiability", "universal"),
     "approx_error": ("T2", "T2 · Approximation", "upper"),
     "opt_error": ("T3", "T3 · Optimization", "upper"),
+    "representation": ("representation", "Representation & Feature Learning", "upper"),
     "training_dynamics": ("dynamics", "Dynamics & Trajectories", "upper"),
     "gen_gap": ("T4", "T4 · Statistics & Generalization", "upper"),
     "risk_upper": ("T4", "T4 · Statistics & Generalization", "upper"),
     "sample_complexity": ("T4", "T4 · Statistics & Generalization", "upper"),
     "minimax_lower": ("T4", "T4 · Statistics & Generalization", "lower"),
+    "distribution_discrepancy": ("generative", "Generative Discrepancy & ELBO", "upper"),
+    "regret": ("regret", "Online & Adaptive Regret", "upper"),
+    "resource_tradeoff": ("resource", "Resource & Scaling Trade-offs", "upper"),
     "stability_robustness": ("stability", "Stability & Robustness", "upper"),
     "transfer": ("bridge", "Bridge & Transfer", "upper"),
     "bridge_near_transfer": ("bridge", "Bridge & Transfer", "upper"),
@@ -1011,6 +1015,7 @@ def build_unified_6axis(root: Path = ROOT) -> dict[str, Any]:
     fb_sum = fb.get("summary_counts", {})
     bo_sum = bo.get("summary_counts", {})
     oc_sum = oc.get("summary_counts", {})
+    oc_ga = oc.get("grounding_audit") or {}
     cg_raw = graph.get("claim_grammar") or {}
     cg_summary = {
         "lean_module": cg_raw.get("lean_module"),
@@ -1029,6 +1034,8 @@ def build_unified_6axis(root: Path = ROOT) -> dict[str, Any]:
         "lean_6axis_theorems": len(lean_theorems),
         "lean_6axis_canonical_claims": sum(1 for t in lean_theorems if t.get("sequent_role") == "canonical-claim"),
         "lean_6axis_supporting_lemmas": sum(1 for t in lean_theorems if t.get("sequent_role") == "supporting-lemma"),
+        "core_general_canonical_claims": int(oc_ga.get("core_general_canonical_claims", 0)),
+        "core_general_assumptions_grounding_pct": float(oc_ga.get("core_general_assumptions_grounding_pct", 0.0)),
         "lean_6axis_nonvacuous": sum(1 for t in lean_theorems if t["nonvacuity_kernel_certified"]),
         "lean_6axis_minimal": sum(1 for t in lean_theorems if t["proved_subset_minimal"]),
         "open_frontiers": len(open_frontiers),

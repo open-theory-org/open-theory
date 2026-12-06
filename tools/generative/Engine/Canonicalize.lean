@@ -973,32 +973,49 @@ def canonicalAtomInfoWithStateMeta (env : Environment) (fallbackCtx : String) (s
 
 /-! ## 5. Extensible v2.0 Claim Template Catalog & Structural Tier Classifier -/
 
-/-- Versioned v2.0 12-template catalog (`#17` §3.1). -/
+/-- Versioned v2.1 16-template catalog aligned with closed algebraic `ClaimGrammar`.
+Separates genuine mathematical claims from measure-validity/algebraic helpers (`supporting_lemma`). -/
 def defaultClaimTemplates : List ClaimTemplateSpec :=
-  [ { id := "risk_upper", description := "Population/Bayes/excess risk upper bounds and exact characterizations",
+  [ { id := "risk_upper", description := "Population/Bayes/excess risk upper bounds, separations, and exact characterizations",
       direction := "upper",
       headPatterns := ["Setting.risk", "Population.risk", "ennRisk", "bayesRisk", "excessRisk", "popMSE", "worstGroupRisk"],
-      declPatterns := ["risk", "excessRisk", "bayesRisk", "heldOut", "poolRate", "judgedRate", "RateGap"] },
+      declPatterns := ["excessRisk", "bayesRisk", "heldOut", "poolRate_sound", "judgedRate_sound", "RateGap", "gap_sound", "ratio_sound", "multiDist_erm_vs_dro", "multiDist_mixture_duality", "multiDist_worstGroup_pac", "singleGroup_eq_setting", "attentionRisk_le", "ablation_population_mse", "fixed_design_risk", "trained_ridge_tail", "staircase_end_to_end", "trainedStaircaseNet_exact_popMSE", "finiteMetaTask_empiricalGD_excess_risk"] },
     { id := "gen_gap", description := "Generalization gap, uniform deviation, Rademacher, Dudley, PAC-Bayes, Occam",
       direction := "upper",
       headPatterns := ["empRisk", "uniformDeviation", "PACBayes.badEvent", "occamEvent", "rademacherAvg", "entropyIntegral", "uniformBatchGap"],
-      declPatterns := ["Deviation", "pacBayes", "occam", "rademacher", "dudley", "symmetrization", "genGap", "sampling_count", "universal_heldout"] },
-    { id := "approx_error", description := "Approximation error, expressivity, RLCT, Lipschitz, piecewise-affine representation",
+      declPatterns := ["Deviation", "pacBayes", "occam_binomial", "occamCode_sound", "rademacher", "dudley", "symmetrization", "genGap", "sampling_count", "universal_heldout", "contractive_batch_expected_mse", "contractive_batch_trained_ridge_gap", "testSet_bound"] },
+    { id := "approx_error", description := "Approximation error, expressivity, depth separation, RLCT, piecewise-affine representation",
       direction := "upper",
       headPatterns := ["classRisk", "approxError", "IsRLCT", "transformerStackLip", "IsPiecewiseAffine", "IsPositivelyHomogeneous"],
-      declPatterns := ["RLCT", "lip_bound", "PiecewiseAffine", "PositivelyHomogeneous", "expressiv", "approx", "sawtooth", "depth_scaled"] },
-    { id := "opt_error", description := "Optimization dynamics, gradient flow, descent, muP scaling, spectral bias, plateaus",
+      declPatterns := ["exists_isRLCT", "lip_bound", "PiecewiseAffine", "PositivelyHomogeneous", "expressiv", "approx_learner", "approx_select", "approxERM", "conv_approx_erm", "subspace_approximation", "focused_rowOutput_approx", "sawtoothArch_eval", "sawtoothArch_zero_error", "sawtoothArch_continuous", "sawtooth_L1_lower_bound", "dyadicMisclassCount_lower_bound", "exponential_depth_separation", "grammar_mlp_lower_bound", "attentionVsSSM_separation", "depth_scaled"] },
+    { id := "opt_error", description := "Optimization dynamics, gradient flow, descent, plateaus, minimax weak duality",
       direction := "upper",
-      headPatterns := ["EmpiricalRisk", "DescentPath", "MuPScaling", "Plateau", "coordProgress"],
-      declPatterns := ["plateau", "stopping_rule", "MuP", "preactivation_shift", "convergence", "descent", "spectral_bias", "phase_diagram", "contractive"] },
-    { id := "identifiable", description := "Identifiability, measurability, well-posed probability laws and canonical disintegration",
+      headPatterns := ["EmpiricalRisk", "DescentPath"],
+      declPatterns := ["balanced_plateau", "stopping_rule", "convergence", "descent", "escape_and_convergence", "phase_diagram", "contractive_nonlinear", "adamW_sign", "spectral_gd_converges", "spectral_gd_diverges", "coupled_matrix_factor_balance", "maximin_le_minimax", "rankOne_single_index_plateau"] },
+    { id := "representation", description := "Internal representation displacement, feature learning, muP vs NTK scaling, spectral alignment",
+      direction := "two-sided",
+      headPatterns := ["MuPScaling", "coordProgress"],
+      declPatterns := ["mup_preactivation", "ntk_preactivation", "preactivation_step", "preactivation_shift", "blind_mup_batch_preactivation", "feature_learning_preactivation", "alignment_lower_bound", "biasSq_reduction_lower_bound", "spectral_bias"] },
+    { id := "distribution_discrepancy", description := "Generative modeling ELBO/KL decompositions, score-matching and diffusion TV/Wasserstein error bounds",
+      direction := "upper",
+      headPatterns := ["ELBO", "ScoreMatch"],
+      declPatterns := ["elbo_exact_decomposition", "genDiff_scoreError", "genLatent_joint_kl", "genLatent_kl_le", "genLatent_tv_and_expectation", "genMeas_tv_and_expectation", "genMetric_kl_to_wasserstein1", "genMetric_lipschitz_eval_transfer"] },
+    { id := "regret", description := "Sequential and adversarial online learning regret upper and minimax lower bounds",
+      direction := "two-sided",
+      headPatterns := ["minimaxRegret", "seqRegret", "AdvOnlineContext.minimaxRegret"],
+      declPatterns := ["minimaxRegret", "seqRegret", "adversarial_online_minimaxRegret", "adversarial_online_mistake_lower_bound"] },
+    { id := "resource_tradeoff", description := "Sample/parameter/depth/architecture resource trade-offs and covering separations",
+      direction := "two-sided",
+      headPatterns := ["ComputeFrontier"],
+      declPatterns := ["cnn_vs_mlp_sample_complexity_ratio", "cnn_covering_strictly_smaller", "compute_frontier", "depth_vs_width"] },
+    { id := "identifiable", description := "Statistical and latent-variable identifiability and non-identifiability theorems",
       direction := "boolean",
-      headPatterns := ["Identifiable", "IsProbabilityMeasure", "IsMarkovKernel", "WellPosedSetting", "canonical"],
-      declPatterns := ["identifiable", "isProbabilityMeasure_law", "isMarkovKernel", "canonical", "task_ae_eq", "wellPosed"] },
-    { id := "minimax_lower", description := "Minimax excess-risk, information-theoretic KL/TV/Le Cam, and query lower bounds",
+      headPatterns := ["Identifiable"],
+      declPatterns := ["identifiable", "not_identifiable", "task_ae_eq"] },
+    { id := "minimax_lower", description := "Minimax excess-risk, Le Cam/Fano/CSQ information-theoretic and query lower bounds",
       direction := "lower",
-      headPatterns := ["minimaxExcess", "klDiv", "tvDist", "etvDist", "leCam", "csq"],
-      declPatterns := ["minimax", "klDiv", "tvDist", "etvDist", "pinsker", "leCam", "lower_bound", "cannot_fit"] },
+      headPatterns := ["minimaxExcess", "leCam", "csq"],
+      declPatterns := ["minimax", "leCam_", "pinsker_ineq", "csq_query_complexity", "lower_bound", "cannot_fit"] },
     { id := "sample_complexity", description := "Explicit finite-sample and query complexity bounds n(eps, delta)",
       direction := "two-sided",
       headPatterns := ["sampleComplexity", "queryComplexity"],
@@ -1006,11 +1023,11 @@ def defaultClaimTemplates : List ClaimTemplateSpec :=
     { id := "stability_robustness", description := "Algorithmic stability, differential privacy, Wasserstein, Lipschitz, adversarial robustness",
       direction := "upper",
       headPatterns := ["UniformLossStable", "PureDP", "wasserstein1", "LipschitzWith", "DeepResidualScaling"],
-      declPatterns := ["stable", "stability", "PureDP", "wasserstein", "lipschitz", "robust", "onRegion"] },
+      declPatterns := ["uniform_replaceOne_stability", "stability", "PureDP", "wasserstein", "lipschitz", "robust_of_certify", "onRegion", "perturbation_stability"] },
     { id := "bridge_whitebox", description := "Exact deterministic white-box checkable certificates (eps = 0, delta = 0)",
       direction := "boolean",
-      headPatterns := ["checkNatCostBudget", "OnRegion.certify", "Arch.numParams"],
-      declPatterns := ["whitebox", "whiteBox", "certify_sound", "onRegion_sound"] },
+      headPatterns := ["checkNatCostBudget", "OnRegion.certify"],
+      declPatterns := ["bridge_whitebox", "whitebox", "whiteBox", "certify_sound", "onRegion_sound"] },
     { id := "bridge_blackbox", description := "Black-box sample/query testable localization certificates (Bridge.Accepts / LocalToGlobal)",
       direction := "upper",
       headPatterns := ["Bridge.Accepts", "Bridge.LocalToGlobal", "Bridge.Sampling.soundness"],
@@ -1022,7 +1039,7 @@ def defaultClaimTemplates : List ClaimTemplateSpec :=
     { id := "bridge_near_transfer", description := "Quantitative Near / TV / IPM neighborhood risk and event transfer bounds",
       direction := "transfer",
       headPatterns := ["Assumptions.Near", "Bridge.Holds.near", "Bridge.Sampling.risk_transfer"],
-      declPatterns := ["near_transfer", "risk_transfer", "sampling_transfer", "tv_transfer", "ipm_event_transfer", "Bridge.Holds.near", "Bridge.Transfer"] } ]
+      declPatterns := ["near_transfer", "risk_transfer", "sampling_transfer", "tv_transfer", "ipm_event_transfer", "Bridge.Holds.near", "Bridge.Transfer", "zeroDelta_ennRisk_eq_pretrain"] } ]
 
 /-- Internal Lean/Mathlib/proof-plumbing heads that are NEVER scalar learning-theory observables
 eligible for `[L_R, U_R]` sharp brackets. -/
@@ -1050,12 +1067,14 @@ def isPlumbingObservableHead (obsHead : String) : Bool :=
 not match any registered canonical template (eliminating the legacy catch-all `risk_upper` bug). -/
 def inferClaimTemplate (templates : List ClaimTemplateSpec) (declName : String)
     (conclHead : String) (conclPretty : String) : String := Id.run do
-  -- Priority order: Bridge no-go/transfer/whitebox/blackbox -> Minimax -> Sample -> Stability ->
-  -- Identifiable -> GenGap -> Opt -> Approx -> RiskUpper
+  -- Priority order: Bridge -> Regret -> DistributionDiscrepancy -> ResourceTradeoff ->
+  -- Representation -> Approx (incl. depth separation) -> Opt -> Sample -> Minimax -> Stability ->
+  -- Identifiable -> GenGap -> RiskUpper
   let priority : List String := [
     "bridge_untestable", "bridge_near_transfer", "bridge_whitebox", "bridge_blackbox",
-    "minimax_lower", "sample_complexity", "stability_robustness", "identifiable",
-    "gen_gap", "opt_error", "approx_error", "risk_upper"
+    "regret", "distribution_discrepancy", "resource_tradeoff", "representation",
+    "approx_error", "opt_error", "sample_complexity", "minimax_lower",
+    "stability_robustness", "identifiable", "gen_gap", "risk_upper"
   ]
   let ordered :=
     (priority.filterMap fun pid => templates.find? (·.id == pid)) ++
@@ -1084,33 +1103,83 @@ def contextSettingKind (contextId : String) : SettingKind :=
   else
     .fixedSample
 
-/-- Deterministically map a canonical `claimTemplate` + `contextId` + `status` into
+/-- Deterministically map a canonical `claimTemplate` + `contextId` + `status` + `declName` into
 the closed algebraic `ClaimForm = SettingKind × ObservableKind × ClaimModality` grammar. -/
 def mapTemplateToClaimForm (claimTemplate : String) (contextId : String)
-    (status : String) : Option ClaimForm :=
+    (status : String) (declName : String := "") : Option ClaimForm :=
   let sk := contextSettingKind contextId
   let isDisproved := status == "disproved"
+  let isLowerDecl :=
+    isDisproved || containsSubstr declName "lower_bound" || containsSubstr declName "cannot_fit" ||
+    containsSubstr declName "MinimaxLower" || containsSubstr declName "anti_learner" ||
+    containsSubstr declName "_ge"
+  let isSepDecl :=
+    containsSubstr declName "separation" || containsSubstr declName "_vs_" ||
+    containsSubstr declName "strictly_smaller"
+  let isExactDecl :=
+    containsSubstr declName "_exact" || containsSubstr declName "eq_trunc" ||
+    containsSubstr declName "joint_kl_eq" || containsSubstr declName "elbo_exact"
   match claimTemplate with
   | "identifiable" =>
       some { setting := sk, observable := .identifiability,
-             modality := if isDisproved then .nogo else .exact }
+             modality := if isDisproved || containsSubstr declName "not_identifiable" then .nogo else .exact }
   | "approx_error" =>
-      some { setting := sk, observable := .approximation,
-             modality := if isDisproved then .lower else .upper }
+      let m : ClaimModality :=
+        if isSepDecl then .separation
+        else if isLowerDecl then .lower
+        else if isExactDecl then .exact
+        else .upper
+      some { setting := sk, observable := .approximation, modality := m }
   | "opt_error" =>
-      some { setting := sk, observable := .optimization,
-             modality := if isDisproved then .lower else .upper }
+      let m : ClaimModality :=
+        if containsSubstr declName "maximin_le_minimax" then .universal
+        else if isExactDecl then .exact
+        else if isLowerDecl then .lower
+        else .upper
+      some { setting := sk, observable := .optimization, modality := m }
+  | "representation" =>
+      let m : ClaimModality :=
+        if isExactDecl then .exact
+        else if isSepDecl then .separation
+        else if isLowerDecl then .lower
+        else .upper
+      some { setting := sk, observable := .representation, modality := m }
+  | "distribution_discrepancy" =>
+      let m : ClaimModality :=
+        if isExactDecl then .exact
+        else if isLowerDecl then .lower
+        else .upper
+      some { setting := sk, observable := .distributionDiscrepancy, modality := m }
+  | "regret" =>
+      let m : ClaimModality :=
+        if isDisproved || containsSubstr declName "minimax" || containsSubstr declName "lower" ||
+           containsSubstr declName "anti_learner" || containsSubstr declName "_ge" then .lower
+        else .upper
+      some { setting := .stream, observable := .regret, modality := m }
+  | "resource_tradeoff" =>
+      let m : ClaimModality :=
+        if isSepDecl then .separation
+        else if isLowerDecl then .lower
+        else .upper
+      some { setting := sk, observable := .resourceTradeoff, modality := m }
   | "gen_gap" =>
-      some { setting := sk, observable := .generalization,
-             modality := if isDisproved then .lower else .upper }
+      let m : ClaimModality :=
+        if containsSubstr declName "universal_" || containsSubstr declName "sampling_count" then .universal
+        else if isDisproved then .lower
+        else .upper
+      some { setting := sk, observable := .generalization, modality := m }
   | "risk_upper" =>
-      some { setting := sk, observable := .populationRisk,
-             modality := if isDisproved then .lower else .upper }
+      let m : ClaimModality :=
+        if isSepDecl then .separation
+        else if isExactDecl then .exact
+        else if isDisproved then .lower
+        else .upper
+      some { setting := sk, observable := .populationRisk, modality := m }
   | "minimax_lower" =>
       some { setting := sk, observable := .populationRisk, modality := .lower }
   | "sample_complexity" =>
       some { setting := sk, observable := .sampleOrQueryComplexity,
-             modality := if isDisproved then .lower else .upper }
+             modality := if isLowerDecl then .lower else .upper }
   | "stability_robustness" =>
       some { setting := sk, observable := .stabilityOrPrivacy,
              modality := if isDisproved then .nogo else .upper }
@@ -1122,10 +1191,11 @@ def mapTemplateToClaimForm (claimTemplate : String) (contextId : String)
   | "bridge_untestable" =>
       some { setting := sk, observable := .bridgeTestability, modality := .nogo }
   | "bridge_near_transfer" =>
-      some { setting := .twoLawShift, observable := .populationRisk, modality := .upper }
+      some { setting := .twoLawShift, observable := .populationRisk,
+             modality := if isLowerDecl then .lower else .upper }
   | "transfer" =>
       some { setting := .twoLawShift, observable := .populationRisk,
-             modality := if isDisproved then .lower else .upper }
+             modality := if isLowerDecl then .lower else .upper }
   | _ => none
 
 /-- Pure `Expr`-shape tier classifier (NO hardcoded task names!).

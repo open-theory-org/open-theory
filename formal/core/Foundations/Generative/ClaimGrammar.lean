@@ -72,13 +72,17 @@ structure ClaimForm where
   modality : ClaimModality
   deriving DecidableEq, Repr
 
-/-- A canonical region row for the *a priori* `(Canonical Region × ClaimForm)` Open-Claim Grid. -/
+/-- A canonical region row for the *a priori* `(Canonical Region × ClaimForm)` Open-Claim Grid.
+`contextIds` holds non-overlapping fallback contexts, while `structuralTokens` matches formal Lean
+`Assumptions` / `Models.Grammar` / `Contexts` / module declarations directly so coarse shared
+contexts never leak unrelated theorems across regions. -/
 structure CanonicalRegionSpec where
   id : String
   label : String
   settingKind : SettingKind
   axesPrimitives : List String
   contextIds : List String
+  structuralTokens : List String
   description : String
   deriving DecidableEq, Repr
 
@@ -264,85 +268,143 @@ theorem inadmissible_has_reason :
   | some _ => rfl
 
 /-- Task-agnostic canonical region spine spanning all 6 `SettingKind`s and canonical 6+1 axes.
-Every `(region, observable, modality)` cell is enumerated *a priori* in `systematic_open_grid[]`. -/
+Every `(region, observable, modality)` cell is enumerated *a priori* in `systematic_open_grid[]`.
+`contextIds` are strictly pairwise-disjoint fallback contexts, and `structuralTokens` match
+explicit formal Lean assumption/model/context signatures before any context fallback applies. -/
 def canonicalRegionSpine : List CanonicalRegionSpec :=
   [ { id := "reg_iid_general",
       label := "IID Bounded Supervised Learning",
       settingKind := .fixedSample,
       axesPrimitives := ["iid", "bounded01"],
-      contextIds := ["ctx_setting_wellposed", "ctx_setting_iid"],
+      contextIds := ["ctx_setting_wellposed"],
+      structuralTokens := [
+        "Assumptions.Setting", "WellPosedSetting", "HeldOut", "DesignSampling",
+        "OpenTheory.Regions.", "OpenTheory.Spec."
+      ],
       description := "General fixed-sample IID learning with bounded loss on WellPosedSetting" },
     { id := "reg_iid_finite_class",
       label := "IID Finite-Class / Metric-Entropy Learning",
       settingKind := .fixedSample,
       axesPrimitives := ["iid", "bounded01", "finite-class"],
-      contextIds := ["ctx_setting_iid", "ctx_info_theory"],
+      contextIds := ["ctx_setting_iid"],
+      structuralTokens := [
+        "FiniteLearning", "FiniteClass", "Covering", "entropyIntegral", "dudley",
+        "rademacher", "BinomialTail", "PACBayes", "pacBayes", "occam", "finiteClass",
+        "OpenTheory.Probability.leCam"
+      ],
       description := "IID learning over finite or covering-number-controlled hypothesis classes" },
     { id := "reg_arch_depth_hierarchy",
       label := "Piecewise-Affine & Deep Architecture Hierarchy",
       settingKind := .fixedSample,
       axesPrimitives := ["piecewise-affine", "deep-mlp", "depth-le", "width-le"],
-      contextIds := ["ctx_l3_contexts", "ctx_depth_hierarchy"],
+      contextIds := ["ctx_depth_hierarchy"],
+      structuralTokens := [
+        "DepthSeparation", "Grammar.Properties", "Grammar.Arch", "ConvolutionalGeneralization",
+        "IsPiecewiseAffine", "IsPositivelyHomogeneous", "sawtoothArch", "sawtooth_L1",
+        "dyadicMisclass", "hierTree", "grammar_mlp", "exponential_depth_separation",
+        "cnn_vs_mlp", "cnn_covering"
+      ],
       description := "Models.Grammar compositional architectures, depth separation, and expressivity" },
     { id := "reg_feature_learning",
       label := "Nonlinear Two-Layer Feature Learning (muP / SGD)",
       settingKind := .fixedSample,
       axesPrimitives := ["iid", "two-layer", "sgd", "squared"],
       contextIds := ["ctx_feature_learning"],
+      structuralTokens := [
+        "FeatureLearning", "FeatureStep", "MultiStepSpectral", "ContinuousFeatureLearning",
+        "FeatureLearningAdvantage", "MultiIndex", "MuPScaling", "mup_preactivation",
+        "preactivation_shift", "staircase_", "alignment_lower_bound"
+      ],
       description := "Beyond-NTK feature learning, representation displacement, and staircase/multi-index recovery" },
     { id := "reg_singular_slt",
       label := "Singular Learning & Deep Linear Plateaus",
       settingKind := .fixedSample,
       axesPrimitives := ["fixed-design", "deep-linear", "gradient-flow", "small-init", "squared"],
       contextIds := ["ctx_singular_slt"],
+      structuralTokens := [
+        "OpenTheory.Singular.", "OpenTheory.Plateau.", "IsRLCT", "balanced_plateau"
+      ],
       description := "Singular learning theory (RLCT, resolution of singularities) and saddle-to-saddle plateaus" },
     { id := "reg_training_dynamics",
       label := "Smooth / Preconditioned Gradient Dynamics",
       settingKind := .fixedSample,
       axesPrimitives := ["gradient-descent", "smooth-in-params", "pl-condition"],
       contextIds := ["ctx_training_dynamics"],
+      structuralTokens := [
+        "EmpiricalRidgeAndSpectralGD", "MLPContractive", "RidgeRisk", "TrainedRidge",
+        "adamW", "spectral_gd", "coupled_matrix_factor", "DescentPath", "Preconditioned"
+      ],
       description := "First-order optimization, local sharpness, preconditioned descent, and edge of stability" },
     { id := "reg_sequence_icl",
       label := "Causal Attention & Sequence In-Context Learning",
       settingKind := .fixedSample,
       axesPrimitives := ["uses-attention", "causal-attention", "recurrent"],
       contextIds := ["ctx_sequence_icl"],
+      structuralTokens := [
+        "SeqContext", "ICLContext", "UsesAttention", "CausalAttention",
+        "AttentionAblation", "AttentionLogitStability", "ICLLinearAttention",
+        "SequenceArchSeparation", "attentionRisk", "IsRecurrent", "IsStatefulScan",
+        "finiteState_ssm", "transformerStackLip"
+      ],
       description := "Autoregressive attention, recurrent/SSM horizons, and in-context retrieval/GD" },
     { id := "reg_generative_models",
       label := "Generative & Latent-Variable Modeling",
       settingKind := .fixedSample,
       axesPrimitives := ["iid", "kl-divergence", "tv-distance"],
-      contextIds := ["ctx_info_theory", "ctx_generative_dro"],
+      contextIds := ["ctx_generative_dro"],
+      structuralTokens := [
+        "GenLatent", "GenDiff", "GenMetric", "GenMeas", "elbo_", "genDiff_",
+        "genLatent_", "genMeas_", "genMetric_", "scoreError", "posterior_kl"
+      ],
       description := "Latent-variable identifiability, ELBO/KL identities, and score/diffusion sampling error" },
     { id := "reg_two_law_shift",
       label := "Distribution Shift, Coupled Stability & Bridge Transfer",
       settingKind := .twoLawShift,
       axesPrimitives := ["shifted", "tv-distance", "lipschitz"],
       contextIds := ["ctx_setting_bridge_near", "ctx_coupled_stability_robustness"],
+      structuralTokens := [
+        "MeasureStabilityTransfer", "CoupledStability", "CoupledContext", "AdaptContext",
+        "UniformLossStable", "PureDP", "Assumptions.Near", "Bridge.Holds.near",
+        "Bridge.Sampling.", "Bridge.Transfer", "Bridge.Limits", "Bridge.Generative."
+      ],
       description := "Near-region risk transfer, covariate/joint shift, algorithmic stability, and DP channels" },
     { id := "reg_multi_dist_dro",
       label := "Multi-Distribution & Group-Robust (DRO) Learning",
       settingKind := .multiDistribution,
       axesPrimitives := ["iid", "bounded01"],
-      contextIds := ["ctx_generative_dro"],
+      contextIds := [],
+      structuralTokens := [
+        "MultiDistContext", "multiDist_", "worstGroup", "groupRisk", "groupEnnRisk"
+      ],
       description := "Worst-group and multi-distribution risk minimization over finite population families" },
     { id := "reg_stream_online",
       label := "Online Stream & Sequential Learning",
       settingKind := .stream,
       axesPrimitives := ["stream-prefix", "markov-chain"],
-      contextIds := ["ctx_expanded_assumptions"],
+      contextIds := [],
+      structuralTokens := [
+        "StreamContext", "AdvOnlineContext", "Assumptions.Stream",
+        "adversarial_online", "minimaxRegret", "seqRegret"
+      ],
       description := "StreamSampling sequential prediction, adversarial online regret, and stopping rules" },
     { id := "reg_adaptive_interactive",
       label := "Adaptive / Interactive Protocol Learning",
       settingKind := .adaptive,
       axesPrimitives := ["protocol-prefix", "adaptive"],
-      contextIds := ["ctx_expanded_assumptions"],
+      contextIds := [],
+      structuralTokens := [
+        "AdaptiveProtocol", "AdaptiveFactoredContext", "InteractiveFeedback",
+        "Bandit", "ActiveLearning"
+      ],
       description := "AdaptiveProtocol active learning, contextual bandits, and interactive feedback" },
     { id := "reg_minimax_game",
       label := "Minimax Saddle & Adversarial Training Objectives",
       settingKind := .minimaxGame,
       axesPrimitives := ["smooth-in-params", "gradient-descent"],
-      contextIds := ["ctx_expanded_assumptions", "ctx_training_dynamics"],
+      contextIds := [],
+      structuralTokens := [
+        "SaddleContext", "maximin_le_minimax", "MinimaxGame", "dualityGap", "Nash"
+      ],
       description := "Two-player saddle problems, adversarial training, and Nash/duality gap dynamics" } ]
 
 end OpenTheory.Generative

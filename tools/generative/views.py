@@ -3540,6 +3540,61 @@ def build_open_claims_view(
         "modalities": list(raw_cg.get("modalities") or []),
     }
 
+    # 7. Honest 6+1 Assumption-Vocabulary Grounding Audit across canonical claims
+    props_by_id = {p["id"]: p for p in graph.get("propositions", []) if isinstance(p, dict) and "id" in p}
+    core_canon_total = 0
+    core_canon_assumptions = 0
+    core_canon_grammar = 0
+    task_inst_canon_total = 0
+    for s in graph.get("sequents", []):
+        if s.get("sequent_role") != "canonical-claim":
+            continue
+        if s.get("status") not in ("proved-nonvacuous", "proved-unwitnessed", "disproved"):
+            continue
+        sc_kind, _ = classify_context_scope(
+            str(s.get("context_id") or ""), ctxs_by_id, manifests_by_ctx, signature_id=s.get("signature_id")
+        )
+        if sc_kind == "task_instance":
+            task_inst_canon_total += 1
+            continue
+        if sc_kind == "m1_frozen_logic":
+            continue
+        core_canon_total += 1
+        decl_str = str((s.get("proof") or {}).get("lean_decl") or (s.get("counterexample") or {}).get("lean_decl") or "")
+        prem_blob = " ".join(
+            f"{(props_by_id.get(pid) or {}).get('canonical_ast', '')} {(props_by_id.get(pid) or {}).get('pretty', '')}"
+            for pid in (s.get("premise_ids") or [])
+        )
+        concl_blob = (
+            f"{(props_by_id.get(s.get('conclusion_id', '')) or {}).get('canonical_ast', '')} "
+            f"{(props_by_id.get(s.get('conclusion_id', '')) or {}).get('pretty', '')}"
+        )
+        full_blob = f"{decl_str} {prem_blob} {concl_blob}"
+        if (
+            "Assumptions.Task." in prem_blob
+            or "Assumptions.Population." in prem_blob
+            or "Assumptions.Sampling." in prem_blob
+            or "Assumptions.Architecture." in prem_blob
+            or "Assumptions.Algorithm." in prem_blob
+            or "Assumptions.Objective." in prem_blob
+            or "Assumptions.Joint." in prem_blob
+            or "Assumptions.Setting" in prem_blob
+            or "Assumptions.Near" in prem_blob
+        ):
+            core_canon_assumptions += 1
+        if "Grammar." in full_blob or "Models.Grammar" in full_blob:
+            core_canon_grammar += 1
+
+    grounding_audit = {
+        "core_general_canonical_claims": core_canon_total,
+        "core_general_assumptions_axis_grounded": core_canon_assumptions,
+        "core_general_grammar_grounded": core_canon_grammar,
+        "core_general_assumptions_grounding_pct": (
+            round(100.0 * core_canon_assumptions / core_canon_total, 1) if core_canon_total else 0.0
+        ),
+        "task_instance_canonical_claims": task_inst_canon_total,
+    }
+
     return {
         "schema_version": "1.0",
         "kind": "open-claims",
@@ -3547,6 +3602,7 @@ def build_open_claims_view(
         "source": "lean-certified-grid+untrusted-prose-overlay",
         "prose_overlay_source": "atlas/programme/claims.toml + atlas/theorems/*.md",
         "claim_grammar": cg_summary,
+        "grounding_audit": grounding_audit,
         "summary_counts": {
             "total_cells": len(merged_cells),
             "na_cells": lean_counts["n/a"],
@@ -3595,6 +3651,7 @@ def render_open_claims_markdown(oc: dict[str, Any]) -> str:
         f"- **Lean-Certified Statuses (`atlas/graph.json`):** `proved-direct`={sc['lean_proved_direct']}, `disproved`={sc['lean_disproved']}, `formal-open`={sc['lean_formal_open']}, `unexplored-open`={sc['lean_unexplored_open']}",
         f"- **Unified Statuses (with untrusted prose overlay):** `proved-direct`={sc['effective_proved_direct']}, `disproved`={sc['effective_disproved']}, `formal-open`={sc['effective_formal_open']}, `prose-open`={sc['effective_prose_open']}, `unexplored-open`={sc['effective_unexplored_open']} ({sc['cells_with_active_open_frontiers']} admissible cells carry active open frontiers)",
         f"- **Reconciled Open Inventory:** {sc['total_lean_open_frontiers']} Lean `OpenFrontier_*` ({sc['lean_open_frontiers_core']} core-general + {sc['lean_open_frontiers_task_instance']} task-instance), {sc['reconciled_atlas_open_cards']}/{sc['total_atlas_open_cards']} open `atlas/theorems/` cards, {sc['reconciled_programme_targets']}/{sc['total_programme_open_targets']} open `atlas/programme/claims.toml` targets",
+        f"- **6+1 Assumption-Lattice Grounding (Honesty Metric):** {(oc.get('grounding_audit') or {}).get('core_general_assumptions_axis_grounded', 0)}/{(oc.get('grounding_audit') or {}).get('core_general_canonical_claims', 0)} ({(oc.get('grounding_audit') or {}).get('core_general_assumptions_grounding_pct', 0.0)}%) proved/disproved core-general canonical claims phrase their Lean premises directly via `Assumptions.<Axis>` / `Setting` / `Near` (plus {(oc.get('grounding_audit') or {}).get('core_general_grammar_grounded', 0)} touching `Models.Grammar`; {(oc.get('grounding_audit') or {}).get('task_instance_canonical_claims', 0)} task-instance lab claims excluded from the general grid)",
         "",
         "## 3. Per-Region Coverage Rollup",
         "",

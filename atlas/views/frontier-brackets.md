@@ -6,8 +6,8 @@
 
 - **Frontiers Source:** `lean-graph` · **Frontier Grid Source:** `lean-graph` · **Brackets Source:** `lean-graph`
 - **Top-Down Per-Proposition Frontiers:** 2792 targets (`true_ceiling`=2831, collapsed `inherited_true`=164526, `false_floor`=68, `open_frontier`=11)
-- **Multi-Polarity `(Region × Claim Template)` Grid:** 6279 cells (`covered-proved`=1416, `inherited-proved`=4750, `covered-disproved`=14, `inherited-disproved`=15, `covered-mixed`=77, `open-frontier`=7)
-- **`[L_R, U_R]` Sharp Brackets:** 313 cells (`sealed`=22, `open-gap`=14, `upper-only`=140, `lower-only`=137, `open`=0)
+- **Multi-Polarity `(Region × Claim Template)` Grid:** 5201 cells (`covered-proved`=1367, `inherited-proved`=3726, `covered-disproved`=15, `inherited-disproved`=16, `covered-mixed`=70, `open-frontier`=7)
+- **`[L_R, U_R]` Sharp Brackets:** 265 cells (`sealed`=22, `open-gap`=13, `upper-only`=158, `lower-only`=72, `open`=0)
 - **Boundary Matrix Rows (Frontier-Compressed):** 2334 boundary/bracket rows (`85484` pure `inherited-ceiling` interior rows losslessly collapsed)
 - **Collapsed Audit Items (`tier1-logical` & vacuity checks):** 54 *(see `audit-view.md` for full Audit Toggle view)*
 
@@ -28,7 +28,7 @@
 | `ctx_coupled_stability_robustness` | ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ Ope… [9fcec8] | `OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_coupled_stability_robustness` | ↳ OpenTheory.Generative.CoupledStabilityAndRobus… [732f74] | `OpenTheory.Generative.CoupledStabilityAndRobustness.datasetHammingCount` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_coupled_stability_robustness` | ↳ 0 < r ∧ 1 ≤ k_2 | `OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable` | direct (1) | — | — | `provably-untestable` (samples) |
-| `ctx_coupled_stability_robustness` | ↳ 0 ≤ r | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_coupled_stability_robustness` | ↳ 0 ≤ r | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_coupled_stability_robustness` | ↳ 0 ≤ r | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_coupled_stability_robustness` | ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ ∀ (… [03fda0] | `OpenTheory.Generative.CoupledStabilityAndRobustness.UniformLossStable` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_coupled_stability_robustness` | ↳ MeasureTheory.IsFiniteMeasure P | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `provably-untestable` (samples) |
@@ -41,7 +41,7 @@
 | `ctx_coupled_stability_robustness` | ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ (Op… [cc171c] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_coupled_stability_robustness` | ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ Ope… [f27a67] | `StatLean.StatisticalLearning.empRisk` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
 | `ctx_coupled_stability_robustness` | ↳ ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ Ope… [cd61e0] | `StatLean.StatisticalLearning.empRisk` | direct (1) | `upper-only` (U=2) | — | `provably-untestable` (samples) |
-| `ctx_coupled_stability_robustness` | ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ Inf… [21be0f] | `StatLean.StatisticalLearning.risk` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples) |
+| `ctx_coupled_stability_robustness` | ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ Inf… [21be0f] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_coupled_stability_robustness` | ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ (Op… [75d16f] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_coupled_stability_robustness` | ↳ ↳ OpenTheory.Generative.CoupledStabilityAndRobus… [5b8cae] | `StatLean.StatisticalLearning.empRisk` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
 | `ctx_coupled_stability_robustness` | ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ Ope… [75f7b8] | `StatLean.StatisticalLearning.empRisk` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
@@ -79,12 +79,12 @@
 | `ctx_depth_hierarchy` | ⊤ (empty assumptions) | `StrictMono` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_depth_hierarchy` | ↳ 1 ≤ k | `OpenTheory.Generative.CostVector.params` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ 1 ≤ k | `OpenTheory.Generative.DepthSeparationAndHierarchy.IsDegreeLtFullPoly` | direct (2) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
-| `ctx_depth_hierarchy` | ↳ 1 ≤ k | `OpenTheory.Generative.DepthSeparationAndHierarchy.sawtooth` | `inherited-ceiling` | **sealed** `Exponential depth separation: O(D) para…` (L=4, U=2) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
+| `ctx_depth_hierarchy` | ↳ 1 ≤ k | `OpenTheory.Generative.DepthSeparationAndHierarchy.sawtooth` | `inherited-ceiling` | **sealed** `Exponential depth separation: O(D) para…` (L=3, U=2) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ 1 ≤ k | `OpenTheory.Grammar.Arch.numParams` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ 1 ≤ k | `TorchLean.Tensor.getScalar` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ ↳ v_HierTreeSpec.IsSignTree ∧ 1 ≤ k | `OpenTheory.Generative.DepthSeparationAndHierarchy.hypercubeMean` | direct (2) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ ↳ ↳ v_HierTreeSpec.IsSignTree ∧ r_1 ≤ 1 ∧ 0 < r ∧… [5e2633] | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.heightNodePair` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
-| `ctx_depth_hierarchy` | ↳ ↳ OpenTheory.Generative.DepthSeparationAndHierar… [d26fb6] | `OpenTheory.Generative.DepthSeparationAndHierarchy.sawtooth` | direct (1) | `open-gap` (L=1, U=2) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
+| `ctx_depth_hierarchy` | ↳ ↳ OpenTheory.Generative.DepthSeparationAndHierar… [d26fb6] | `OpenTheory.Generative.DepthSeparationAndHierarchy.sawtooth` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ 2 ≤ k ∧ (k_2 + 1) ^ (k_1 + 1) ≤ 2 ^ (k - 2) | `OpenTheory.Generative.DepthSeparationAndHierarchy.dyadicMisclassCount` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ r_2 ∈ v_Finset ∧ OpenTheory.Generative.DepthSe… [dda5e3] | `OpenTheory.Generative.DepthSeparationAndHierarchy.bpBucket` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ k_1 < k | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec.heightNodePair` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
@@ -102,7 +102,7 @@
 | `ctx_depth_hierarchy` | ↳ ∀ (ℓ : ℕ) (u v w : f ℓ), g ℓ u w ≤ g ℓ u v + g… [71009a] | `OpenTheory.Generative.DepthSeparationAndHierarchy.composeStages` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ ↳ ∀ j < k, f_4 j ≤ 1 ∧ ∀ (ℓ : ℕ) (u v w : f ℓ),… [fc86f5] | `OpenTheory.Generative.DepthSeparationAndHierarchy.composeStages` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ r = 1 ∨ r = -1 ∧ r_1 = 1 ∨ r_1 = -1 | `OpenTheory.Generative.DepthSeparationAndHierarchy.reluXorGate` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
-| `ctx_depth_hierarchy` | ↳ 2 ≤ k ∧ k_1 + 1 ≤ 2 ^ (k - 2) | `OpenTheory.Generative.DepthSeparationAndHierarchy.dyadicMisclassRate` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
+| `ctx_depth_hierarchy` | ↳ 2 ≤ k ∧ k_1 + 1 ≤ 2 ^ (k - 2) | `OpenTheory.Generative.DepthSeparationAndHierarchy.dyadicMisclassRate` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ 2 ≤ k ∧ k_1 + 1 ≤ 2 ^ (k - 2) | `OpenTheory.Grammar.Arch.numParams` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ v_HierTreeSpec.IsSignTree | `OpenTheory.Generative.CostVector.params` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ v_HierTreeSpec.IsSignTree | `OpenTheory.Generative.DepthSeparationAndHierarchy.HierTreeSpec` | `none` | **sealed** `Doubly-exponential parameter separation…` (L=3, U=4) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
@@ -114,7 +114,7 @@
 | `ctx_depth_hierarchy` | ↳ ↳ v_HierTreeSpec.IsSignTree ∧ v_Fin_1 ≠ v_Fin_2 | `OpenTheory.Generative.DepthSeparationAndHierarchy.hypercubeMean` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ ↳ v_HierTreeSpec.IsSignTree ∧ 8 * (2 ^ k) ^ 2 *… [f160af] | `OpenTheory.Generative.DepthSeparationAndHierarchy.HBool` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ OpenTheory.Generative.DepthSeparationAndHierar… [96c5b2] | `OpenTheory.Generative.DepthSeparationAndHierarchy.HasBreakpoints` | direct (2) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
-| `ctx_depth_hierarchy` | ↳ OpenTheory.Generative.DepthSeparationAndHierar… [96c5b2] | `OpenTheory.Generative.DepthSeparationAndHierarchy.dyadicMisclassCount` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
+| `ctx_depth_hierarchy` | ↳ OpenTheory.Generative.DepthSeparationAndHierar… [96c5b2] | `OpenTheory.Generative.DepthSeparationAndHierarchy.dyadicMisclassCount` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ ↳ OpenTheory.Generative.DepthSeparationAndHierar… [816bde] | `OpenTheory.Generative.DepthSeparationAndHierarchy.HasBreakpoints` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ ↳ OpenTheory.Generative.DepthSeparationAndHierar… [6ebe87] | `OpenTheory.Generative.DepthSeparationAndHierarchy.HasBreakpoints` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ ↳ OpenTheory.Generative.DepthSeparationAndHierar… [11b0fc] | `OpenTheory.Generative.DepthSeparationAndHierarchy.dyadicMisclassCount` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
@@ -126,7 +126,7 @@
 | `ctx_depth_hierarchy` | ↳ r_1 ∈ E ∧ r_3 ∈ E ∧ r_2 ∈ E ∧ OpenTheory.Gener… [f7191f] | `OpenTheory.Generative.DepthSeparationAndHierarchy.IsAffineOn` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_depth_hierarchy` | ↳ v_Finset.Nonempty | `OpenTheory.Generative.DepthSeparationAndHierarchy.walshChar` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) | `OpenTheory.Generative.AdaptContext.adaptedModel` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_expanded_assumptions` | ⊤ (empty assumptions) | `OpenTheory.Generative.AdvOnlineContext.seqRegret` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_expanded_assumptions` | ⊤ (empty assumptions) | `OpenTheory.Generative.AdvOnlineContext.seqRegret` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) | `OpenTheory.Generative.ennClassRisk` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_expanded_assumptions` | ↳ E ⊆ E_1 | `OpenTheory.Generative.AdvOnlineContext.minimaxRegret` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (queries) |
 | `ctx_expanded_assumptions` | ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [661ea7] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `provably-untestable` (queries) |
@@ -136,7 +136,7 @@
 | `ctx_expanded_assumptions` | ↳ ∀ (b : Fin k → Bool), ∃ h ∈ v_Finset, ∀ (i : F… [591e95] | `OpenTheory.Generative.AdvOnlineContext.minimaxRegret` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (queries) |
 | `ctx_expanded_assumptions` | ↳ OpenTheory.Generative.ExpandedAssumptionsTheor… [03724b] | `OpenTheory.Assumptions.Task.Deterministic` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_expanded_assumptions` | ↳ ∀ (i : α), ProbabilityTheory.IsMarkovKernel (c… [23bfaf] | `Measurable` | direct (1) | — | — | `provably-untestable` (queries) |
-| `ctx_expanded_assumptions` | ↳ ctx.adaptLaw = ctx.pretrainSetting.law | `OpenTheory.Generative.AdaptContext.adaptEnnRisk` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries) |
+| `ctx_expanded_assumptions` | ↳ ctx.adaptLaw = ctx.pretrainSetting.law | `OpenTheory.Generative.AdaptContext.adaptEnnRisk` | direct (1) | — | — | `provably-untestable` (queries) |
 | `ctx_expanded_assumptions` | ↳ v_Finset.Nonempty | `OpenTheory.Generative.AdvOnlineContext.worstCaseRegret` | direct (1) | — | — | `provably-untestable` (queries) |
 | `ctx_expanded_assumptions` | ↳ NeZero k | `OpenTheory.Generative.ScaleContext.limitFilter` | direct (1) | — | — | `provably-untestable` (queries) |
 | `ctx_expanded_assumptions` | ↳ MeasureTheory.IsProbabilityMeasure P | `OpenTheory.Generative.ExpandedAssumptionsTheory.BlockSubsampledLaw` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
@@ -158,9 +158,9 @@
 | `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Population.Uniform` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.Junta` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.FeatureStep.inputEnergy` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.FeatureStep.preactivation` | direct (2) | — | — | `bridge-open` (samples) |
+| `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.FeatureStep.preactivation` | direct (2) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.Generative.ContinuousFeatureLearning.IsIsotropicPop` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.Generative.ContinuousFeatureLearning.batch_ntk_preactivation_bound_tendsto_zero` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.Generative.ContinuousFeatureLearning.batch_ntk_preactivation_bound_tendsto_zero` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.Generative.ContinuousFeatureLearning.cosSim` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.Generative.ContinuousFeatureLearning.symmIsotropicCube` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_feature_learning` | ⊤ (empty assumptions) | `OpenTheory.Generative.ContinuousFeatureLearning.symmUnitInterval` | direct (2) | — | — | `bridge-open` (samples) |
@@ -195,7 +195,7 @@
 | `ctx_feature_learning` | ↳ ∫ (z : α), f z ∂μ = 0 ∧ v_Fin ≠ v_Fin_1 ∧ Meas… [60e26a] | `OpenTheory.Generative.ContinuousFeatureLearning.iid_cross_term_integral_zero` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ 0 ≤ r | `OpenTheory.Generative.SparseParityFeatureLearning.exp_neg_mul_le_inv_pow` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ ↳ (OpenTheory.Generative.ContinuousFeatureLearni… [d05380] | `Norm.norm` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
-| `ctx_feature_learning` | ↳ ↳ \|v_TwoLayerNet.W₂ 0 v_Fin\| ≤ (OpenTheory.NTK… [a7bff4] | `OpenTheory.FeatureStep.preactivation` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
+| `ctx_feature_learning` | ↳ ↳ \|v_TwoLayerNet.W₂ 0 v_Fin\| ≤ (OpenTheory.NTK… [a7bff4] | `OpenTheory.FeatureStep.preactivation` | direct (1) | `upper-only` (U=2) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ ↳ 0 < r_2 ∧ r + r_2 ≤ r_1 ∧ 0 ≤ r ∧ 0 < r_3 | `OpenTheory.FeatureLearningAdvantage.biasSq` | direct (1) | `lower-only` (L=1) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ ↳ 0 < r_2 ∧ r * r_4 ^ 2 < r_2 * r_3 ^ 2 ∧ 0 ≤ r… [0b503b] | `OpenTheory.FeatureLearningAdvantage.ridgeExpectedMSE` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ ↳ ↳ OpenTheory.IsOrthoProjector v_Matrix_2 ∧ OpenT… [04430a] | `OpenTheory.FeatureLearningAdvantage.ridgeExpectedMSE` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
@@ -226,7 +226,7 @@
 | `ctx_feature_learning` | ↳ ∀ (r_1 : Fin k_1), OpenTheory.Generative.Spars… [8512f0] | `OpenTheory.Generative.SparseParityFeatureLearning.staircaseTarget` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ v_EuclideanSpace ∈ v_Submodule | `Inner.inner` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ ↳ deriv v_ActivationFunction.σ 0 = r ∧ v_Activat… [48401e] | `OpenTheory.TwoLayerNet.W₁` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
-| `ctx_feature_learning` | ↳ ↳ ↳ deriv v_ActivationFunction.σ 0 = r ∧ v_Activat… [9b2f0f] | `OpenTheory.FeatureStep.preactivation` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
+| `ctx_feature_learning` | ↳ ↳ ↳ deriv v_ActivationFunction.σ 0 = r ∧ v_Activat… [9b2f0f] | `OpenTheory.FeatureStep.preactivation` | direct (1) | `upper-only` (U=2) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ Odd k_1 | `OpenTheory.Generative.SparseParityFeatureLearning.staircaseTarget` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ ∀ (r : Fin k_1) (j : Fin k), \|(↑k_2)⁻¹ * ∑ i,… [5dc473] | `OpenTheory.Generative.SparseParityFeatureLearning.learnedWeightsAfter` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ v_Finset.card < k_1 | `OpenTheory.Generative.SparseParityFeatureLearning.cubeExpect` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
@@ -238,14 +238,14 @@
 | `ctx_feature_learning` | ↳ r + r_2 ≠ 0 ∧ r_1 + r_2 ≠ 0 | `OpenTheory.FeatureLearningAdvantage.ridgeExpectedMSE` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ v_Fin ∈ v_Finset | `OpenTheory.Generative.SparseParityFeatureLearning.walshChar` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ v_Fin_1 ∉ OpenTheory.Generative.SparseParityFe… [636c01] | `OpenTheory.Generative.SparseParityFeatureLearning.cubeExpect` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
-| `ctx_feature_learning` | ↳ deriv v_TwoLayerNet.act.σ (OpenTheory.FeatureS… [740ebb] | `OpenTheory.FeatureStep.preactivation` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
+| `ctx_feature_learning` | ↳ deriv v_TwoLayerNet.act.σ (OpenTheory.FeatureS… [740ebb] | `OpenTheory.FeatureStep.preactivation` | direct (1) | `upper-only` (U=2) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ 0 < OpenTheory.Generative.ContinuousFeatureLea… [510e4c] | `OpenTheory.Generative.ContinuousFeatureLearning.vecNormSq` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ ∀ (x : Fin k → ZMod 2), f x ≤ g x | `OpenTheory.Generative.SparseParityFeatureLearning.cubeExpect` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ ∃ i₀, v_TwoLayerNet.W₂ 0 i₀ ≠ 0 ∧ deriv v_TwoL… [c3ac9c] | `OpenTheory.MLPComparison.kernel` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
-| `ctx_feature_learning` | ↳ deriv v_TwoLayerNet.act.σ (OpenTheory.FeatureS… [bf729f] | `OpenTheory.FeatureStep.preactivation` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
-| `ctx_feature_learning` | ↳ ↳ deriv v_TwoLayerNet.act.σ (OpenTheory.FeatureS… [375557] | `OpenTheory.FeatureStep.preactivation` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
-| `ctx_feature_learning` | ↳ ↳ ↳ deriv v_TwoLayerNet.act.σ (OpenTheory.FeatureS… [2709fc] | `OpenTheory.FeatureStep.inputEnergy` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
-| `ctx_feature_learning` | ↳ ↳ deriv v_TwoLayerNet.act.σ (OpenTheory.FeatureS… [eec51b] | `OpenTheory.FeatureStep.preactivation` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
+| `ctx_feature_learning` | ↳ deriv v_TwoLayerNet.act.σ (OpenTheory.FeatureS… [bf729f] | `OpenTheory.FeatureStep.preactivation` | direct (1) | `upper-only` (U=2) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
+| `ctx_feature_learning` | ↳ ↳ deriv v_TwoLayerNet.act.σ (OpenTheory.FeatureS… [375557] | `OpenTheory.FeatureStep.preactivation` | direct (1) | `upper-only` (U=3) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
+| `ctx_feature_learning` | ↳ ↳ ↳ deriv v_TwoLayerNet.act.σ (OpenTheory.FeatureS… [2709fc] | `OpenTheory.FeatureStep.inputEnergy` | direct (1) | `upper-only` (U=1) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
+| `ctx_feature_learning` | ↳ ↳ deriv v_TwoLayerNet.act.σ (OpenTheory.FeatureS… [eec51b] | `OpenTheory.FeatureStep.preactivation` | direct (1) | `upper-only` (U=3) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ 0 < r_1 | `OpenTheory.Ridge.objective` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ ↳ ∑ w, g w = 1 ∧ ∑ w, g w * f_2 w ^ 2 = r_2 ^ 2… [fa8605] | `OpenTheory.MLPEndpoint.endpoint` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_feature_learning` | ↳ k_2 ≤ k | `Nat.choose` | direct (2) | `lower-only` (L=3) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
@@ -290,25 +290,25 @@
 | `ctx_generative_dro` | ⊤ (empty assumptions) | `MeasureTheory.Measure.map` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ⊤ (empty assumptions) | `OpenTheory.Generative.MultiDistContext.groupEnnRisk` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ⊤ (empty assumptions) | `OpenTheory.Generative.MultiDistContext.worstGroupEnnRisk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
-| `ctx_generative_dro` | ↳ ∀ (x_1 : α) (z : β), 0 < OpenTheory.Generative… [52a53e] | `OpenTheory.Generative.GenerativeModelingTheory.discreteELBO` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_generative_dro` | ↳ ↳ ∀ (x_1 : α) (z : β), 0 < OpenTheory.Generative… [042c7f] | `OpenTheory.Generative.GenerativeModelingTheory.discreteExpectedLogLik` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples) |
+| `ctx_generative_dro` | ↳ ∀ (x_1 : α) (z : β), 0 < OpenTheory.Generative… [52a53e] | `OpenTheory.Generative.GenerativeModelingTheory.discreteELBO` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_generative_dro` | ↳ ↳ ∀ (x_1 : α) (z : β), 0 < OpenTheory.Generative… [042c7f] | `OpenTheory.Generative.GenerativeModelingTheory.discreteExpectedLogLik` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
 | `ctx_generative_dro` | ↳ ProbabilityTheory.IsMarkovKernel (ctx.decoder… [40914d] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ↳ ProbabilityTheory.IsMarkovKernel (ctx.decoder… [40914d] | `OpenTheory.Generative.GenerativeModelingTheory.marginalGenProb` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_generative_dro` | ↳ ↳ InformationTheory.klDiv (OpenTheory.Generative… [d3d26f] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples) |
+| `ctx_generative_dro` | ↳ ↳ InformationTheory.klDiv (OpenTheory.Generative… [d3d26f] | `InformationTheory.klDiv` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
 | `ctx_generative_dro` | ↳ ProbabilityTheory.IsMarkovKernel (ctx.decoder… [d82318] | `Singleton.singleton` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_generative_dro` | ↳ ↳ ProbabilityTheory.IsMarkovKernel (ctx.decoder… [a3cbf5] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=3) | — | `provably-untestable` (samples) |
-| `ctx_generative_dro` | ↳ ↳ ↳ (ctx.marginalGen x).compProd κ = OpenTheory.Ge… [8de569] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples) |
-| `ctx_generative_dro` | ↳ ↳ ↳ Nonempty β ∧ ProbabilityTheory.IsMarkovKernel… [d781da] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples) |
-| `ctx_generative_dro` | ↳ MeasureTheory.IsProbabilityMeasure (ctx.toMeas… [925b45] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_generative_dro` | ↳ ↳ ProbabilityTheory.IsMarkovKernel (ctx.decoder… [a3cbf5] | `InformationTheory.klDiv` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
+| `ctx_generative_dro` | ↳ ↳ ↳ (ctx.marginalGen x).compProd κ = OpenTheory.Ge… [8de569] | `InformationTheory.klDiv` | direct (1) | `upper-only` (U=2) | — | `provably-untestable` (samples) |
+| `ctx_generative_dro` | ↳ ↳ ↳ Nonempty β ∧ ProbabilityTheory.IsMarkovKernel… [d781da] | `InformationTheory.klDiv` | direct (1) | `upper-only` (U=2) | — | `provably-untestable` (samples) |
+| `ctx_generative_dro` | ↳ MeasureTheory.IsProbabilityMeasure (ctx.toMeas… [925b45] | `OpenTheory.Probability.wasserstein1` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_generative_dro` | ↳ Nonempty β | `Measurable` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ↳ ↳ Nonempty γ ∧ Nonempty β | `Measurable` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ↳ ↳ Nonempty α ∧ Nonempty β ∧ MeasureTheory.IsProb… [3a62e9] | `Measurable` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_generative_dro` | ↳ ∀ (z : α), edist (f z) (g z) ≤ e ∧ ctx.toMeas.… [19c830] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
+| `ctx_generative_dro` | ↳ ∀ (z : α), edist (f z) (g z) ≤ e ∧ ctx.toMeas.… [19c830] | `OpenTheory.Probability.wasserstein1` | direct (1) | `upper-only` (U=1) | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_generative_dro` | ↳ ProbabilityTheory.IsMarkovKernel (ctx.encoder x) | `MeasureTheory.Measure.map` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ↳ ProbabilityTheory.IsMarkovKernel (ctx.encoder x) | `OpenTheory.Generative.GenerativeModelingTheory.encoderProb` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ↳ ↳ MeasureTheory.IsFiniteMeasure ctx.dataLaw ∧ Pr… [51f089] | `Singleton.singleton` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ↳ Nonempty α | `OpenTheory.Generative.GenerativeModelingTheory.groupRisk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
-| `ctx_generative_dro` | ↳ Nonempty α | `OpenTheory.Generative.GenerativeModelingTheory.mixtureEnnRisk` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_generative_dro` | ↳ Nonempty α | `OpenTheory.Generative.GenerativeModelingTheory.mixtureEnnRisk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ↳ Nonempty α | `OpenTheory.Generative.GenerativeModelingTheory.uniformAvgEnnRisk` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ↳ ↳ ∀ θ ∈ v_Finset, ∀ (z : β × γ), OpenTheory.Gene… [1a8515] | `OpenTheory.Generative.GenerativeModelingTheory.groupRisk` | direct (1) | `upper-only` (U=2) | — | `provably-untestable` (samples) |
 | `ctx_generative_dro` | ↳ ↳ ∀ θ ∈ v_Finset, ∀ (z : β × γ), OpenTheory.Gene… [1a8515] | `OpenTheory.Generative.GenerativeModelingTheory.worstGroupRisk` | `none` | **sealed** `Exact factor-K worst-vs-average ratio (…` (L=1, U=2) | — | `provably-untestable` (samples) |
@@ -317,61 +317,61 @@
 | `ctx_generative_dro` | ↳ NeZero k | `MeasureTheory.IsProbabilityMeasure` | `false-floor` | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ↳ ↳ NeZero k ∧ 2 ≤ k | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_generative_dro` | ↳ ∀ θ ∈ v_Finset, ∀ (z : β × γ), OpenTheory.Gene… [b5c131] | `OpenTheory.Generative.GenerativeModelingTheory.groupRisk` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
-| `ctx_generative_dro` | ↳ InformationTheory.klDiv ctx.dataLaw (ctx.genLa… [f36c7a] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples) |
+| `ctx_generative_dro` | ↳ InformationTheory.klDiv ctx.dataLaw (ctx.genLa… [f36c7a] | `OpenTheory.Probability.tvDist` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
 | `ctx_generative_dro` | ↳ ctx.toMetric.toMeas.dataLaw = OpenTheory.Gener… [bb1ce9] | `OpenTheory.Generative.GenerativeModelingTheory.reverseChain_tvDist_le_sqrt_sum` | `none` | `upper-only` (U=4) | — | `provably-untestable` (samples) |
-| `ctx_generative_dro` | ↳ ctx.toMetric.toMeas.dataLaw = OpenTheory.Gener… [bb1ce9] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples) |
+| `ctx_generative_dro` | ↳ ctx.toMetric.toMeas.dataLaw = OpenTheory.Gener… [bb1ce9] | `OpenTheory.Probability.tvDist` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `AntitoneOn` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `Finset.filter` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_info_theory` | ⊤ (empty assumptions) | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=12) | — | `bridge-open` (samples) |
+| `ctx_info_theory` | ⊤ (empty assumptions) | `InformationTheory.klDiv` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `Inner.inner` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `MeasureTheory.Integrable` | direct (4) | — | — | `bridge-open` (samples) |
-| `ctx_info_theory` | ⊤ (empty assumptions) | `MeasureTheory.tvDist` | direct (2) | `lower-only` (L=4) | — | `bridge-open` (samples) |
+| `ctx_info_theory` | ⊤ (empty assumptions) | `MeasureTheory.tvDist` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `Norm.norm` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.BinomialTail.binomCdf` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.BinomialTail.count` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.BinomialTail.cylinder` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.BinomialTail.tailNumerator` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.DesignSampling.poolRate` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
+| `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.DesignSampling.poolRate` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.DesignSampling.seedFrac` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.Probability.IsCoupling` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.Probability.tvDist` | direct (3) | `lower-only` (L=28) | — | `bridge-open` (samples) |
+| `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.Probability.tvDist` | direct (3) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.Probability.wasserstein1` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.Probability.wasserstein2` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `OpenTheory.Probability.wasserstein2Sq` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ⊤ (empty assumptions) | `bernsteinPolynomial` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_info_theory` | ↳ MeasureTheory.IsProbabilityMeasure μ_1 | `OpenTheory.Probability.tvDist` | `false-floor` | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [2f83b8] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=6) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [2f83b8] | `OpenTheory.Probability.IsCoupling` | direct (2) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [2f83b8] | `OpenTheory.Probability.tvDist` | direct (6) | `lower-only` (L=18) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [2f83b8] | `InformationTheory.klDiv` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [2f83b8] | `OpenTheory.Probability.IsCoupling` | direct (2) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [2f83b8] | `OpenTheory.Probability.tvDist` | direct (6) | `lower-only` (L=5) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [2f83b8] | `Singleton.singleton` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ (Op… [3674d9] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x_2 y : α), edist x_2 y ≤ e ∧ MeasureTheory… [b5d5e2] | `OpenTheory.Probability.wasserstein1` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x_2 y : α), edist x_2 y ≤ e ∧ MeasureTheory… [b5d5e2] | `OpenTheory.Probability.wasserstein2Sq` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ ∀ t < k, InformationTheory.klDiv ((OpenTheory.… [793ebc] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ MeasureThe… [5ca786] | `OpenTheory.Probability.tvDist` | direct (3) | `lower-only` (L=3) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x_2 y : α), edist x_2 y ≤ e ∧ MeasureTheory… [b5d5e2] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x_2 y : α), edist x_2 y ≤ e ∧ MeasureTheory… [b5d5e2] | `OpenTheory.Probability.wasserstein2Sq` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ ∀ t < k, InformationTheory.klDiv ((OpenTheory.… [793ebc] | `InformationTheory.klDiv` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ MeasureThe… [5ca786] | `OpenTheory.Probability.tvDist` | direct (3) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ↳ InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ ∀ (θ : β),… [462377] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ↳ InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ MeasureThe… [9fd876] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ↳ InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ ∀ (θ : β),… [07c32f] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x : α), μ {x} ≠ 0 → μ_1 {x} ≠ 0 ∧ MeasureTh… [87301c] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x : α), μ {x} ≠ 0 → μ_1 {x} ≠ 0 ∧ MeasureTh… [87301c] | `InformationTheory.klDiv` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ Measurable fun p => edist p.1 p.2 ∧ MeasureThe… [2975f1] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ∀ (θ : β), r ≤ f θ + g θ ∧ Measurable fun ω =>… [e9ff43] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x : α), f x ≤ 1 ∧ ∀ (x : α), 0 ≤ f x ∧ Meas… [2a9787] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ ∀ (ω : α), e ≤ f ω + g ω ∧ MeasureTheory.IsPro… [f2514e] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x : α), f x ≤ 1 ∧ ∀ (x : α), 0 ≤ f x ∧ Meas… [2a9787] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ ∀ (ω : α), e ≤ f ω + g ω ∧ MeasureTheory.IsPro… [f2514e] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ LipschitzWith c f ∧ ∀ (x : α), \|f x\| ≤ r ∧ M… [5f49b8] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ LipschitzWith c f ∧ MeasureTheory.IsProbabilit… [c1a14b] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ↳ LipschitzWith c f ∧ MeasureTheory.IsProbabilit… [fd00f9] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ↳ LipschitzWith c f ∧ OpenTheory.Probability.was… [5b7388] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Proba… [55b6cc] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=2) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x : α), 0 ≤ f x ∧ f x ≤ r ∧ MeasureTheory.I… [15db36] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x : α), f x ≤ r ∧ ∀ (x : α), 0 ≤ f x ∧ Meas… [4f4d5e] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Proba… [55b6cc] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x : α), 0 ≤ f x ∧ f x ≤ r ∧ MeasureTheory.I… [15db36] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ ∀ (x : α), f x ≤ r ∧ ∀ (x : α), 0 ≤ f x ∧ Meas… [4f4d5e] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ Function.Injective f | `OpenTheory.DesignSampling.seedFrac` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ MeasureTheory.IsFiniteMeasure s_1.population ∧… [88211a] | `MeasureTheory.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsFiniteMeasure s_1.population ∧… [99d87b] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsFiniteMeasure s_1.population ∧… [c28bf0] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ MeasureTheory.IsFiniteMeasure s_1.population ∧… [88211a] | `MeasureTheory.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsFiniteMeasure s_1.population ∧… [99d87b] | `InformationTheory.klDiv` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsFiniteMeasure s_1.population ∧… [c28bf0] | `InformationTheory.klDiv` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ k ≤ k_1 | `OpenTheory.DesignSampling.seedFrac` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 | `OpenTheory.BinomialTail.numErrors` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 | `Set.indicator` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Measurable (ℓ x) | `StatLean.StatisticalLearning.risk` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Measurable (ℓ x) | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ MeasureTheo… [c72fd9] | `OpenTheory.BinomialTail.binomCdf` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ↳ ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ OpenTheory.… [c53ef2] | `StatLean.StatisticalLearning.empRisk` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ↳ ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ r < StatLea… [d73887] | `OpenTheory.BinomialTail.binomCdf` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -379,23 +379,23 @@
 | `ctx_info_theory` | ↳ Measurable (ℓ x) | `Measurable` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ r ∈ Set.Icc 0 1 | `OpenTheory.BinomialTail.binomCdf` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ r ∈ Set.Icc 0 1 ∧ k_1 ≤ k_2 | `OpenTheory.BinomialTail.binomCdf` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ MeasurableSet E | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=4) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ MeasurableSet E | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ MeasurableSet E ∧ MeasureTheory.IsProbabilityMeasure μ | `OpenTheory.BinomialTail.binomCdf` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ MeasurableSet E ∧ MeasureTheory.IsProbabilityMeasure μ | `OpenTheory.BinomialTail.count` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ MeasurableSet E ∧ MeasureTheory.IsProbabilityMeasure μ | `OpenTheory.BinomialTail.cylinder` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [e1ba94] | `OpenTheory.Probability.tvDist` | direct (2) | `lower-only` (L=2) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ OpenTheory.BinomialTail.binomCdf n k r ≤ r_1 ∧… [ed0982] | `OpenTheory.BinomialTail.count` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ MeasureTheory.IsFiniteMeasure μ_1 | `MeasureTheory.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ OpenTheory.BinomialTail.binomCdf n k r ≤ r_1 ∧… [ed0982] | `OpenTheory.BinomialTail.count` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ MeasureTheory.IsFiniteMeasure μ_1 | `MeasureTheory.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ ∧ Measure… [4b8c6e] | `MeasureTheory.etvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ ∧ Measure… [4b8c6e] | `OpenTheory.Probability.tvDist` | direct (3) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ μ Set.univ = μ_1 Set.univ ∧ MeasureTheory.IsPr… [6c3c00] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsFiniteMeasure μ ∧ MeasureTheor… [b4c81b] | `MeasureTheory.etvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsFiniteMeasure μ ∧ MeasureTheor… [b4c81b] | `OpenTheory.Probability.tvDist` | direct (3) | `lower-only` (L=5) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ MeasureTheory.IsFiniteMeasure μ ∧ ProbabilityT… [89253e] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=2) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ ↳ ProbabilityTheory.IsMarkovKernel κ_1 ∧ Measure… [ffbbb0] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ MeasureTheory.IsFiniteMeasure μ ∧ Measurable f… [4919b7] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ μ Set.univ = μ_1 Set.univ ∧ MeasureTheory.IsFi… [38d6cf] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ ↳ ↳ MeasurableSet E ∧ MeasureTheory.IsFiniteMeasur… [663d56] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsFiniteMeasure μ ∧ MeasureTheor… [b4c81b] | `MeasureTheory.etvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ MeasureTheory.IsFiniteMeasure μ ∧ MeasureTheor… [b4c81b] | `OpenTheory.Probability.tvDist` | direct (3) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ MeasureTheory.IsFiniteMeasure μ ∧ ProbabilityT… [89253e] | `InformationTheory.klDiv` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ ↳ ProbabilityTheory.IsMarkovKernel κ_1 ∧ Measure… [ffbbb0] | `InformationTheory.klDiv` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ MeasureTheory.IsFiniteMeasure μ ∧ Measurable f… [4919b7] | `InformationTheory.klDiv` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ μ Set.univ = μ_1 Set.univ ∧ MeasureTheory.IsFi… [38d6cf] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ ↳ ↳ MeasurableSet E ∧ MeasureTheory.IsFiniteMeasur… [663d56] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ MeasureTheory.IsProbabilityMeasure μ | `OpenTheory.BinomialTail.measureReal_mem_Icc` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ MeasureTheory.IsProbabilityMeasure μ | `OpenTheory.Probability.tvDist` | `false-floor` | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ OpenTheory.Probability.IsCoupling μ μ_1 P ∧ Me… [67492f] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -406,12 +406,12 @@
 | `ctx_info_theory` | ↳ OpenTheory.Probability.IsCoupling μ μ_1 P | `OpenTheory.Probability.wasserstein2Sq` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ NeZero k | `Finset.filter` | direct (2) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ NeZero k | `OpenTheory.DesignSampling.bad` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ NeZero k | `OpenTheory.DesignSampling.poolRate` | direct (1) | `upper-only` (U=3) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ NeZero k | `OpenTheory.DesignSampling.poolRate` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ NeZero k | `OpenTheory.DesignSampling.uniformPool` | direct (2) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ NeZero k ∧ ∀ (j : Fin k_3), 0 ≤ g j | `OpenTheory.DesignSampling.seedFrac` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ NeZero k ∧ 0 ≤ r | `Finset.filter` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ NeZero k ∧ 0 ≤ r | `OpenTheory.DesignSampling.seedFrac` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_info_theory` | ↳ Measurable f | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=5) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_info_theory` | ↳ Measurable f | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ Measurable f ∧ Measurable g | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ∀ (z : α), edist (f z) (g z) ≤ e ∧ Measurable… [5a148a] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_info_theory` | ↳ ↳ ↳ ↳ ∀ (z : α), edist (f z) (g z) ≤ e ∧ LipschitzWi… [2d1527] | `OpenTheory.Probability.wasserstein1` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (samples) |
@@ -509,7 +509,7 @@
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Generative.CoupledContext.swap` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Generative.PairedContext.left` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Generative.PairedContext.right` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Generative.SaddleContext.maximinVal` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Generative.SaddleContext.maximinVal` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Grammar.Arch.apply` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Grammar.Arch.numParams` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | `OpenTheory.Grammar.Properties.IsPiecewiseAffine` | direct (12) | — | — | `bridge-open` (samples) |
@@ -619,16 +619,16 @@
 | `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRFailureProb` | `false-floor` | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRMinimaxErr` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Instances.ModArith.Robustness.quadLogitsVec` | `inherited-false` | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=16) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Specs.Generative.ModArithExpandedMaster.sotaTask1Cost` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Specs.Generative.ModArithMaster.task1RequiredSamples` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ⊤ (empty assumptions) | `OpenTheory.Specs.Generative.ModArithMaster.task2RequiredSamples` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ 3 ≤ p | `OpenTheory.Generative.RelabelledModAddNeural.valEncoding` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [6b8b7c] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=2) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [6b8b7c] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=3) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [40c57f] | `InformationTheory.klDiv` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [40c57f] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ e ≤ 1… [bc646c] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [6b8b7c] | `InformationTheory.klDiv` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [6b8b7c] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [40c57f] | `InformationTheory.klDiv` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ Measu… [40c57f] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ e ≤ 1… [bc646c] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ 0 ≤ r | `OpenTheory.Generative.ModArithSOTAArchs.resL2Norm` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ f ∈ OpenTheory.Assumptions.Instance… [f47a6d] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ 0 ≤ r ∧ r ≤ 1 | `OpenTheory.Generative.Task2TightAndNoise.one_sub_mul_le_pow_one_sub` | direct (1) | — | — | `bridge-open` (samples) |
@@ -672,13 +672,13 @@
 | `ctx_relabelled_modadd` | ↳ ∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * Real.log… [6f9fe9] | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1ScaleContext` | `none` | **sealed** `Theta(p log p) asymptotic Filter.Tendst…` (L=1, U=1) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * Real.log… [6f9fe9] | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRFailureProb` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ∀ᶠ (p : ℕ) in Filter.atTop, ↑(g p) ≤ ↑p / 24 *… [2ffdfb] | `OpenTheory.Generative.ScaleContext.limitFilter` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ OpenTheory.Generative.GuardedContaminated P Q e S | `OpenTheory.Probability.tvDist` | direct (2) | `lower-only` (L=2) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ OpenTheory.Generative.GuardedContaminated P Q e S | `OpenTheory.Probability.tvDist` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [e8cdaf] | `Singleton.singleton` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [6bf783] | `Singleton.singleton` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [6bf783] | `StatLean.StatisticalLearning.bestRisk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [6bf783] | `StatLean.StatisticalLearning.risk` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [e60126] | `OpenTheory.Probability.tvDist` | direct (2) | `lower-only` (L=2) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [a1f522] | `InformationTheory.klDiv` | direct (3) | `lower-only` (L=3) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [6bf783] | `StatLean.StatisticalLearning.risk` | direct (2) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [e60126] | `OpenTheory.Probability.tvDist` | direct (2) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSymmetricLabelNoi… [a1f522] | `InformationTheory.klDiv` | direct (3) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ↑n * (↑(Fintype.card β) / e.toReal) * (1 - e.t… [6bc1df] | `OpenTheory.Assumptions.dataLaw` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ∀ (d : StatLean.StatisticalLearning.Sample (α… [54c590] | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ (d : StatLean.StatisticalLearning.Sample (α… [b63e39] | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
@@ -773,7 +773,7 @@
 | `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [47ea0e] | `OpenTheory.Generative.RelabelledModAddSampling.iidDatasetLaw` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [ce2806] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.hypothesisClass` | direct (1) | **sealed** `Theta(p log p)` (L=2, U=3) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [b9ace2] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [2a00e0] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [2a00e0] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [5f688c] | `Nat.descFactorial` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [6780a1] | `OpenTheory.Generative.RelabelledModAddSampling.iidDatasetLaw` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ k_1 ≤ k | `OpenTheory.Generative.ModArithSOTAArchs.scaledResNetStateAt` | direct (1) | — | — | `bridge-open` (samples) |
@@ -838,8 +838,8 @@
 | `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 4 ≤ p | `OpenTheory.Generative.ModArithSOTAArchs.circConvNetLogits` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 / ↑p) ≤ e ∧ 4 ≤ p | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 / ↑p) ≤ e ∧ 4 ≤ p | `OpenTheory.Generative.GuardedContaminated` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 4 ≤ p | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [2ce606] | `OpenTheory.Generative.GuardedSelectionBiased` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 4 ≤ p | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [2ce606] | `OpenTheory.Generative.GuardedSelectionBiased` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [61923b] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ∀ (b : ZMod p), v_SparseMoE.route (z, b) = {v_… [6c9870] | `OpenTheory.Generative.ModArithArchitectures.depthLTransformerLogits` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ∀ (b : ZMod p), v_SparseMoE.route (z, b) = {v_… [6c9870] | `OpenTheory.Generative.ModArithSOTAArchs.SparseMoE.route` | `inherited-ceiling` | `lower-only` (L=1) | — | `bridge-open` (samples) |
@@ -883,7 +883,7 @@
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ p ∧ 2 ≤ q | `OpenTheory.Specs.Generative.ModArithExpandedMaster.StabilityTransferRobustnessCert` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ q ≤ p ∧ π_1 ≠ π_2 | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ e ≠ ⊤ ∧ 0 ≤ r_1 | `OpenTheory.Assumptions.Holds` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ s ∈ OpenTheory.Bridge.RetaskBound (OpenTheory.… [779d17] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ s ∈ OpenTheory.Bridge.RetaskBound (OpenTheory.… [779d17] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Real.log ((∑ y, ∑ s, (0… [ae1b17] | `OpenTheory.Generative.ModArithArchitectures.foldModMatrix` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ OpenTheory.Generative.GuardedSymmet… [641c63] | `StatLean.StatisticalLearning.risk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ OpenTheory.Generative.GuardedSymmet… [a7fe13] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
@@ -898,7 +898,7 @@
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [d5f084] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [7f1921] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [6a677c] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 144 * q < p ∧ Nat.Prime… [7f7896] | `Set.Ioo` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 144 * q < p ∧ Nat.Prime… [7f7896] | `Set.Ioo` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedWithoutReplacemen… [b69f1d] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedWithoutReplacemen… [059b68] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedWithoutReplacemen… [8bbd2b] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | — | — | `bridge-open` (samples) |
@@ -938,14 +938,14 @@
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Nat.Prime q ∧ q < p | `OpenTheory.Specs.Generative.ModArithMaster.Task2ImplicitBiasAndEquivariance` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ∃ f_1 ∈ OpenTheory.Assum… [7a8cee] | `OpenTheory.Generative.ExpandedAssumptionsTheory.onlineMistakeCount` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [2e6e77] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | `false-floor` | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [1708ce] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [1708ce] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.ExpandedAssumptionsTheor… [1741a8] | `OpenTheory.Assumptions.Instances.FoldedModularAddition.foldedHypothesisClass` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Generative.GuardedContaminated` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Specs.Generative.ModArithExpandedMaster.ExpandedAssumptionsCert` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Specs.Generative.ModArithExpandedMaster.Task2TightAndNoiseCert` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5 ≤ p ∧ Na… [da3691] | `OpenTheory.Specs.Generative.ModArithMaster.Task2Identifiability` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [b53ffc] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [b53ffc] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e ≤ 1 ∧ 5… [ea4c62] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e ≤ 1 ∧ 5… [ea4c62] | `OpenTheory.Generative.GuardedContaminated` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e ≤ 1 ∧ 5… [7cbb10] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `bridge-open` (samples) |
@@ -954,19 +954,19 @@
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [c09f56] | `Nat.descFactorial` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ ∀ h ∈ OpenTheory.Assumptions.Instances.FoldedM… [164158] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod p), ℓ (a… [9f2ed7] | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 2 ≤ q | `OpenTheory.Generative.ModArithArchitectures.foldModMatrix` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 2 ≤ q | `OpenTheory.Generative.ModArithArchitectures.foldModMatrix` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ ↑n ≤ ↑p / 8 * Real.log ↑p ∧ 17 ≤ p | `OpenTheory.Generative.FoldedModAdd.absentInputTokens` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [be9fef] | `OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [ac7708] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [a9c579] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [ac7708] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [a9c579] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [1d9cec] | `Nat.descFactorial` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 1 ≤ OpenTheory.Generativ… [b87949] | `OpenTheory.Generative.FoldedModAdd.foldedIidDatasetLaw` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Assumptions.Architecture.Architectu… [a873f1] | `OpenTheory.Assumptions.Architecture.DepthLE` | direct (1) | — | — | `white-box-checkable` (white-box), `white-box-checkable` (white-box) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ OpenTheory.Instances.ModArith.Robus… [38bb2f] | `OpenTheory.Generative.ModArithArchitectures.foldModHead` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [693e35] | `OpenTheory.Generative.GuardedSelectionBiased` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedSelectionBiased (… [693e35] | `OpenTheory.Generative.GuardedSelectionBiased` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ OpenTheory.Assumptions.S… [b33328] | `OpenTheory.Generative.FoldedModAdd.absentInputTokens` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [071840] | `OpenTheory.Generative.FoldedModAdd.foldedDisagreeFrac` | `inherited-false` | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [071840] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ ↳ OpenTheory.Generative.GuardedContaminated (Ope… [071840] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero q ∧ NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 | `TorchLean.Tensor.getScalar` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 17 ≤ p ∧ ↑k ≤ ↑p / 12 * Real.log ↑(p - 1) | `OpenTheory.Generative.FiniteWithoutReplacement.disagreeFrac` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ f ∈ OpenTheory.Assumptions.Instance… [6b626e] | `OpenTheory.Bridge.Generative.GroupLawTester.relabelGroupCheck` | direct (1) | — | — | `bridge-open` (samples) |
@@ -1007,7 +1007,7 @@
 | `ctx_relabelled_modadd` | ↳ ↳ ↳ NeZero k ∧ NeZero p ∧ k < p | `OpenTheory.Bridge.Generative.FoldedModTester.liftFoldedModAdd` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [54ecb2] | `OpenTheory.Assumptions.Instances.RelabelledModularAddition.relabelTarget` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ ∀ (a b c : ZMod p), OpenTheory.Generative.ModA… [54ecb2] | `OpenTheory.Generative.ModArithSOTAArchs.cayleyGNNLogits` | `inherited-ceiling` | `lower-only` (L=1) | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 6 ≤ p | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ 6 ≤ p | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ z ≠ π 0 | `OpenTheory.Generative.RelabelledModAdd.touchSet` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ r_1 ≠ 0 | `OpenTheory.Generative.ModArithArchitectures.quadLogits` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ NeZero p ∧ Nat.Prime p | `OpenTheory.Assumptions.Instances.FoldedModularAddition.relabelFoldedTarget` | `inherited-false` | — | — | `bridge-open` (samples) |
@@ -1056,7 +1056,7 @@
 | `ctx_relabelled_modadd` | ↳ NeZero k | `Real.sin` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_relabelled_modadd` | ↳ ↳ NeZero k ∧ 2 ≤ k | `OpenTheory.Specs.Generative.ModArithExpandedMaster.SOTAArchHierarchy` | direct (1) | — | — | `provably-untestable` (samples) |
 | `ctx_relabelled_modadd` | ↳ 5 ≤ k ∧ Nat.Prime k ∧ Nat.Prime k_1 ∧ k_1 < k | `Nat.Prime` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_relabelled_modadd` | ↳ MeasurableSet {x \| ∀ (i : Fin n), f (x i) = g… [9c1709] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
+| `ctx_relabelled_modadd` | ↳ MeasurableSet {x \| ∀ (i : Fin n), f (x i) = g… [9c1709] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ 0 ≤ r_1 | `OpenTheory.Bridge.Accepts` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ ∀ᶠ (p : ℕ) in Filter.atTop, ↑(f p) ≤ ↑p / 24 *… [51320e] | `OpenTheory.Instances.ModArith.ExpandedAssumptions.task1WoRMinimaxErr` | direct (1) | `lower-only` (L=1) | — | `bridge-open` (samples) |
 | `ctx_relabelled_modadd` | ↳ 1 ≤ k | `OpenTheory.Specs.Generative.ModArithMaster.task1PredictedParams` | direct (1) | — | — | `bridge-open` (samples) |
@@ -1139,7 +1139,7 @@
 | `ctx_setting_bridge_near` | ↳ ↳ 0 ≤ r_1 ∧ Measurable f ∧ MeasureTheory.IsProba… [568544] | `OpenTheory.Bridge.Accepts` | direct (3) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ↳ OpenTheory.Assumptions.taskDist μ f g ≤ ENNRea… [83727e] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ 0 ≤ r_1 ∧ MeasureTheory.IsProbabilityMeasure S… [c3c122] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ Measurable f ∧ MeasureTheory.IsProbabilityMeas… [032042] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ Measurable f ∧ MeasureTheory.IsProbabilityMeas… [032042] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ᵐ (x : Fin n → α) ∂S, ∀ (i : Fin n), f (x i)… [b80020] | `MeasureTheory.Measure.bind` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ f ∈ E ∧ Measurable f | `OpenTheory.Bridge.retask` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∫⁻ (p : StatLean.StatisticalLearning.Sample α… [d80f8f] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
@@ -1155,9 +1155,9 @@
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ g ∈ E, OpenTheory.Assumptions.Architecture.R… [9a7bcf] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ s ∈ v_Region ∧ OpenTheory.Assumptions.Sampling… [7890fb] | `OpenTheory.Assumptions.taskDist` | direct (1) | `lower-only` (L=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ s.model = OpenTheory.Bridge.Demo.parity ∧ ∀ (S… [edcc9d] | `OpenTheory.Bridge.Demo.FirstAccepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ OpenTheory.Assumptions.Objective.ZeroOne s.los… [6cec38] | `OpenTheory.Assumptions.Setting.risk` | direct (2) | `upper-only` (U=3) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ ∀ g ∈ E, OpenTheory.Assumptions.Architecture.R… [f43619] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | `upper-only` (U=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ ↳ ∀ g ∈ E, OpenTheory.Assumptions.Architecture.R… [20ae7a] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | `upper-only` (U=2) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ OpenTheory.Assumptions.Objective.ZeroOne s.los… [6cec38] | `OpenTheory.Assumptions.Setting.risk` | direct (2) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ ∀ g ∈ E, OpenTheory.Assumptions.Architecture.R… [f43619] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ ↳ ∀ g ∈ E, OpenTheory.Assumptions.Architecture.R… [20ae7a] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ s.model = OpenTheory.Bridge.Demo.pairLinear ∧… [6e4bdd] | `OpenTheory.Bridge.Accepts` | direct (2) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ s.model = OpenTheory.Bridge.Demo.parity ∧ ∀ (S… [efc7ab] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ g ∈ E, OpenTheory.Assumptions.Architecture.R… [af87db] | `OpenTheory.Bridge.Demo.FirstAccepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
@@ -1171,12 +1171,12 @@
 | `ctx_setting_bridge_near` | ↳ ↳ ↳ f ∈ v_TestClass.tests ∧ MeasureTheory.IsFinite… [7fbe63] | `OpenTheory.Assumptions.ipmDist` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ↳ μ E ≤ e ∧ MeasureTheory.IsFiniteMeasure μ ∧ EN… [104598] | `OpenTheory.Bridge.Generative.bridge_dataset_tv_transfer` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ s ∈ OpenTheory.Assumptions.Near e E ∧ e ≠ ⊤ | `Set.Nonempty` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ ∀ g ∈ E, Measurable g ∧ s ∈ OpenTheory.Assumpt… [892d3c] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | `upper-only` (U=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ ∀ g ∈ E, Measurable g ∧ s ∈ OpenTheory.Assumpt… [892d3c] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ g ∈ E, ∫ (S : StatLean.StatisticalLearning.S… [d71eba] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ s ∈ OpenTheory.Assumptions.Near e E ∧ E.Finite ∧ e ≠ ⊤ | `OpenTheory.Assumptions.Task.Deterministic` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ↳ ∀ g ∈ E, OpenTheory.Assumptions.Architecture.R… [46737c] | `Nonempty` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ s ∈ OpenTheory.Bridge.RiskRegular r_1 y ∧ ∀ g… [36a889] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | `upper-only` (U=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ℓ x ∈ v_Finset ∧ ∀ (z : α × β), ℓ x z = 0 ∨ ℓ… [0fa493] | `StatLean.StatisticalLearning.empRisk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ s ∈ OpenTheory.Bridge.RiskRegular r_1 y ∧ ∀ g… [36a889] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ℓ x ∈ v_Finset ∧ ∀ (z : α × β), ℓ x z = 0 ∨ ℓ… [0fa493] | `StatLean.StatisticalLearning.empRisk` | direct (1) | `upper-only` (U=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ 0 < r_2 ∧ 0 < r ∧ 0 < r_3 ∧ 0 ≤ r_1 | `OpenTheory.Bridge.Generative.EmpiricalBridgeCert.ridge_vs_naive_tv_ratio_tendsto_atTop` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ MeasureTheory.IsFiniteMeasure P | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ Nonempty β ∧ MeasureTheory.IsFiniteMeasure P | `ProbabilityTheory.IsMarkovKernel` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
@@ -1225,18 +1225,18 @@
 | `ctx_setting_bridge_near` | ↳ ↳ OpenTheory.Generative.CoupledStabilityAndRobus… [75651d] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ (θ : α_3) (z : α × β), 0 ≤ s.pointLoss θ z ∧… [3ce0ad] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ (θ : α_3) (z : α × β), 0 ≤ s.pointLoss θ z ∧… [3ce0ad] | `OpenTheory.Bridge.Generative.EmpiricalBridgeCert.empirical_bridge_end_to_end_guarantee` | `none` | **sealed** `O(1) n-independent stability ceiling b …` (L=2, U=2) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ OpenTheory.Generative.CoupledStabilityAndRobus… [7efff8] | `StatLean.StatisticalLearning.risk` | direct (1) | `upper-only` (U=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ OpenTheory.Generative.CoupledStabilityAndRobus… [7efff8] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ 0 ≤ r ∧ 1 ≤ n | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ MeasureTheor… [39a4c5] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ↳ (OpenTheory.Probability.tvDist P Q).toReal ≤ r… [eb6cc7] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ↳ ∀ (W W' : β → γ → ℝ) (z : α × β), \|ℓ_2 W z -… [6a75b7] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ s ∈ OpenTheory.Assumptions.Instances.Parity.re… [8fa2be] | `OpenTheory.Assumptions.Near` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ MeasureTheory.IsProbabilityMeasure μ | `OpenTheory.Assumptions.taskDist` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ MeasureTheory.IsProbabilityMeasure μ | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=4) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ MeasureTheory.IsProbabilityMeasure μ | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ OpenTheory.Bridge.rej μ f g < e_1 → OpenTheory… [378157] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ OpenTheory.Bridge.LocalToGlobal μ_1 μ f E e ∧… [d10571] | `OpenTheory.Bridge.Accepts` | direct (2) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ MeasurableSet E ∧ 0 ≤ r ∧ MeasureTheory.IsProb… [439b41] | `OpenTheory.BinomialTail.count` | direct (2) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ ℓ x ∈ v_Finset ∧ ∀ t ∈ v_Finset, Measurable t… [d8c9be] | `StatLean.StatisticalLearning.risk` | direct (1) | `upper-only` (U=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ ℓ x ∈ v_Finset ∧ ∀ t ∈ v_Finset, Measurable t… [d8c9be] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ (S : Fin n → α) (i : Fin n) (z' : α), \|A S… [0f135b] | `ProbabilityTheory.HasSubgaussianMGF` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ v_Prop → E_2 ⊆ E ×ˢ Set.univ ∪ Set.univ ×ˢ E_1… [cf5c13] | `MeasureTheory.Measure.prod` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ r + r_1 ≤ (OpenTheory.Bridge.rej μ f g).toReal… [b19906] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
@@ -1244,14 +1244,14 @@
 | `ctx_setting_bridge_near` | ↳ ↳ μ {ω₁ \| f ω₁ ∧ s ∉ OpenTheory.Assumptions.Nea… [8e902f] | `Inter.inter` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ Nonempty α ∧ MeasureTheory.IsProbabilityMeasure μ | `Measurable` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ OpenTheory.Assumptions.distToSet μ_1 g E ≤ e *… [90a928] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ Inf… [cdd5da] | `StatLean.StatisticalLearning.risk` | direct (1) | `lower-only` (L=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ Inf… [cdd5da] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ (Op… [19287e] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ OpenTheory.Assumptions.taskDist μ f g ≤ ENNRea… [814f5a] | `StatLean.StatisticalLearning.risk` | direct (2) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ (OpenTheory.Bridge.rej μ f g).toReal ≤ r - r_1… [741371] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ OpenTheory.Bridge.rej μ f g = 0 ∧ 0 ≤ r ∧ Meas… [9d9b6f] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ 0 < (μ {x}).toReal ∧ MeasureTheory.IsProbabili… [d3de86] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ 0 < (μ {x}).toReal ∧ MeasureTheory.IsProbabili… [d3de86] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ 0 ≤ r… [17eb68] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ 0 ≤ r… [17eb68] | `OpenTheory.Probability.tvDist` | direct (1) | `lower-only` (L=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ MeasureTheory.IsProbabilityMeasure μ_1 ∧ 0 ≤ r… [17eb68] | `OpenTheory.Probability.tvDist` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤ r ∧ (Op… [be23c3] | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ↳ ∀ (d : Fin n → α), A d ≤ 1 ∧ ∫⁻ (d : StatLean.… [d03562] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ v_Prop → v_Prop_1 ∧ u = true → v_Prop ∧ u = true | `Bool.true` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
@@ -1259,8 +1259,8 @@
 | `ctx_setting_bridge_near` | ↳ 2 ≤ n | `OpenTheory.Assumptions.Sampling.MixtureOfIID` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ OpenTheory.Assumptions.Task.Invariant f g | `OpenTheory.Bridge.invarianceCheck` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ Nonempty β ∧ ProbabilityTheory.IsMarkovKernel κ | `Measurable` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ OpenTheory.Assumptions.Task.Deterministic s.ta… [a12365] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | `upper-only` (U=1) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
-| `ctx_setting_bridge_near` | ↳ ↳ s_1.model = s.model ∧ ∀ (o : γ) (y : β), 0 ≤ s… [4207a3] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | `upper-only` (U=2) | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ OpenTheory.Assumptions.Task.Deterministic s.ta… [a12365] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
+| `ctx_setting_bridge_near` | ↳ ↳ s_1.model = s.model ∧ ∀ (o : γ) (y : β), 0 ≤ s… [4207a3] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ∀ g ∈ E, ∀ (hg : Measurable g), OpenTheory.Bri… [79ca76] | `OpenTheory.Bridge.RetaskBound` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ ∀ (s : Fin n_1 → Fin n → ℝ), A s ≤ 1 ∧ ∫⁻ (s :… [5e5df0] | `MeasureTheory.IsProbabilityMeasure` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
 | `ctx_setting_bridge_near` | ↳ OpenTheory.Bridge.rej μ_1 f g < ENNReal.ofReal… [d780ba] | `OpenTheory.Bridge.Accepts` | direct (1) | — | — | `black-box-testable` (queries), `black-box-testable` (queries) |
@@ -1326,7 +1326,7 @@
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Checks.popTree` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Checks.popWord` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Dataset.empiricalRisk` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.DesignSampling.poolRate` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.DesignSampling.poolRate` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Generative.CostVector.params` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobInner` | direct (10) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | direct (10) | — | — | `bridge-open` (samples) |
@@ -1355,7 +1355,7 @@
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.PACBayes.kl` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.PACBayes.prodDist` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Pillars.Identifiable` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Pillars.Universal` | direct (1) | — | — | `bridge-open` (samples) |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Pillars.Universal` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.Population.risk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.QuantizedMLP.centredPrior` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_iid` | ⊤ (empty assumptions) | `OpenTheory.QuantizedMLP.centredWeight` | direct (1) | — | — | `bridge-open` (samples) |
@@ -1394,9 +1394,9 @@
 | `ctx_setting_iid` | ↳ ↳ NeZero k ∧ NeZero k_1 | `OpenTheory.Spec.Target` | direct (2) | `upper-only` (U=2) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ NeZero k ∧ NeZero k_1 ∧ OpenTheory.RateGap.Cla… [2b9184] | `OpenTheory.RateGap.Params.qA` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [702cb6] | `OpenTheory.DesignSampling.seedFrac` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [702cb6] | `OpenTheory.Sound` | direct (3) | `upper-only` (U=4) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ NeZero k ∧ NeZero k_1 ∧ ∀ (s : Fin (k_2 + k_3)… [e197cc] | `OpenTheory.Sound` | direct (1) | `upper-only` (U=5) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [0c2c00] | `OpenTheory.Sound` | direct (2) | `upper-only` (U=5) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [702cb6] | `OpenTheory.Sound` | direct (3) | `upper-only` (U=5) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ ↳ NeZero k ∧ NeZero k_1 ∧ ∀ (s : Fin (k_2 + k_3)… [e197cc] | `OpenTheory.Sound` | direct (1) | `upper-only` (U=6) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ ↳ NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [0c2c00] | `OpenTheory.Sound` | direct (2) | `upper-only` (U=7) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ NeZero k ∧ ∀ (c : Fin k), c ≠ v_Fin → f c < f v_Fin | `OpenTheory.Generative.SequenceArchSeparation.argmaxToken` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ NeZero k ∧ OpenTheory.JudgedRate.Claim (fun i… [52d74b] | `OpenTheory.DesignSampling.poolRate` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ NeZero k ∧ 2 ≤ k | `OpenTheory.Generative.SequenceArchSeparation.argmaxToken` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -1461,7 +1461,7 @@
 | `ctx_setting_iid` | ↳ ∀ (h : β) (z : α), ℓ h z ∈ Set.Icc 0 1 | `OpenTheory.PACBayes.sum_loss_mem` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [9f37d8] | `MeasureTheory.Integrable` | direct (2) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [9f37d8] | `OpenTheory.PACBayes.catoni` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [9f37d8] | `StatLean.StatisticalLearning.risk` | direct (2) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [9f37d8] | `StatLean.StatisticalLearning.risk` | direct (2) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [a5cee9] | `Set.iUnion` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [316198] | `OpenTheory.PACBayes.badEvent` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [316198] | `StatLean.StatisticalLearning.empRisk` | direct (1) | `upper-only` (U=4) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -1548,7 +1548,7 @@
 | `ctx_setting_iid` | ↳ 0 ≤ r | `OpenTheory.subGaussianOpTail` | `false-floor` | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ 0 ≤ r | `Singleton.singleton` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ 0 < k ∧ 0 < k_1 ∧ 0 ≤ r | `OpenTheory.gordonThreshold` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 0 < r ∧ 0 < r_1 | `OpenTheory.BallCover.coverAxis` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 0 < r ∧ 0 < r_1 | `OpenTheory.BallCover.coverAxis` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ∀ (a b : ℝ), \|f a - f b\| ≤ r * \|a - b\| | `OpenTheory.Generative.pos_real_implies_nonneg` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ v_Fin ≠ ⟨2 * ↑v_UniqueQueryPrompt.queryIdx + 1… [4aabed] | `OpenTheory.Generative.SequenceArchSeparation.layer2RawScore` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ 0 ≤ r ∧ ‖v_Parameters_1‖ ≤ r | `Norm.norm` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -1572,7 +1572,7 @@
 | `ctx_setting_iid` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.WithoutReplace… [50798f] | `OpenTheory.Generative.ExpandedAssumptionsTheory.groupHypothesisClass` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (h : OpenTheory.QuantizedMLP.Code k k_1), Me… [d0bc91] | `StatLean.StatisticalLearning.empRisk` | direct (2) | `upper-only` (U=6) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ Real.log (r_1 / r_2) / r < ↑k ∧ 0 < r_2 ∧ r <… [ca0d58] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.one_sub_pow_mul_lt_of_log` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ r_2 ∈ Set.Icc 0 1 ∧ OpenTheory.PACBayes.catoni… [2ecc12] | `OpenTheory.PACBayes.catoni` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ r_2 ∈ Set.Icc 0 1 ∧ OpenTheory.PACBayes.catoni… [2ecc12] | `OpenTheory.PACBayes.catoni` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ r_1 ∈ Set.Icc 0 1 ∧ 0 < r | `OpenTheory.PACBayes.catoni` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ∀ (z : α), f z ∈ Set.Icc (-r) r ∧ 0 < r ∧ 0 ≤… [6dffc2] | `OpenTheory.Generative.DepthSeparationAndHierarchy.sampleMean_abs_sub_ge_le` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ 0 < r_2 ∧ r < 1 ∧ Real.log (r_1 / r_2) / r ≤ ↑… [310d22] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.one_sub_pow_mul_le_of_log` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -1581,13 +1581,13 @@
 | `ctx_setting_iid` | ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [874c42] | `OpenTheory.BinomialTail.occamEvent` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [f66269] | `OpenTheory.TransformerGeneralization.transformerParamLoss` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [99f458] | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [f3236d] | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [f3236d] | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (s : StatLean.StatisticalLearning.Sample β n… [a0b6d9] | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ∀ (z : β), ℓ x z = 0 ∨ ℓ x z = 1 ∧ OpenTheory.… [80599f] | `OpenTheory.HeldOut.Claim` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [c81eb7] | `OpenTheory.BinomialTail.occamEvent` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ 0 ≤ r ∧ 0 ≤ r_1 | `Norm.norm` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | `OpenTheory.TrajectoryGeneralization.paramLossLipConst` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ ↳ NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | `OpenTheory.Sound` | direct (2) | `upper-only` (U=6) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ ↳ NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | `OpenTheory.Sound` | direct (2) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ↳ NeZero k ∧ k_1 ≤ k_2 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | `OpenTheory.DesignSampling.seedFrac` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ r_1 ∈ Set.Icc 0 1 | `OpenTheory.PACBayes.catoni_base_pos` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ r_1 ∈ Set.Icc 0 1 | `OpenTheory.PACBayes.exp_neg_mul_le` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -1652,7 +1652,7 @@
 | `ctx_setting_iid` | ↳ ↳ ↳ ↳ ∀ (c : β) (j : γ), OpenTheory.Generative.Empir… [393bea] | `OpenTheory.Generative.EmpiricalRidgeAndSpectralGD.frobNormSq` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ↳ OpenTheory.Assumptions.Sampling.IID s.law s.sa… [3a7bd3] | `OpenTheory.Sound` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ↳ ∀ (vals : Fin k_1 → Fin k) (q : Fin k_1), v_In… [6043b3] | `OpenTheory.Generative.SequenceArchSeparation.IndexedRecurrentModel.readout` | direct (1) | `lower-only` (L=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_iid` | ↳ ↳ ↳ k_1 ≤ k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 1 ≤ k ∧ 0 ≤ r_4 | `OpenTheory.TransformerGeneralization.iclTotalRiskBound` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_iid` | ↳ ↳ ↳ k_1 ≤ k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 1 ≤ k ∧ 0 ≤ r_4 | `OpenTheory.TransformerGeneralization.iclTotalRiskBound` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ ↳ ∀ (x : α), \|f_2 x\| ≤ 1 ∧ OpenTheory.IsRadema… [f7027e] | `OpenTheory.rademacherAvg` | direct (1) | `upper-only` (U=7) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ k_3 * OpenTheory.BinomialTail.tailNumerator v_… [b2c052] | `OpenTheory.HeldOut.Claim` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_iid` | ↳ OpenTheory.Assumptions.Objective.Squared ℓ | `OpenTheory.Assumptions.Objective.Nonneg` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -1687,7 +1687,7 @@
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Setting.empRisk` | direct (2) | `upper-only` (U=2) | — | `bridge-open` (samples) |
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Setting.excessRisk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Setting.law` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Setting.risk` | direct (5) | `upper-only` (U=5) | — | `bridge-open` (samples) |
+| `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Setting.risk` | direct (5) | `upper-only` (U=3) | — | `bridge-open` (samples) |
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Setting.sampling` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Setting.task` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Assumptions.Task.Deterministic` | direct (2) | — | — | `bridge-open` (samples) |
@@ -1701,7 +1701,7 @@
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Generative.ennClassRisk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Generative.ennRisk` | `inherited-false` | — | — | `bridge-open` (samples) |
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) | `OpenTheory.Generative.seqRolloutLaw` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_setting_wellposed` | ⊤ (empty assumptions) | `StatLean.StatisticalLearning.risk` | direct (1) | `upper-only` (U=1) | — | `bridge-open` (samples) |
+| `ctx_setting_wellposed` | ⊤ (empty assumptions) | `StatLean.StatisticalLearning.risk` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_setting_wellposed` | ↳ ↳ OpenTheory.Assumptions.Holds v_Region f ∧ Open… [7a7703] | `OpenTheory.Generative.NativeSequentNonVacuous` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_wellposed` | ↳ OpenTheory.Assumptions.Population.Dirac x μ | `OpenTheory.Assumptions.Population.Probability` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_wellposed` | ↳ Measurable f | `OpenTheory.Assumptions.RandomSize.sizeLaw` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -1739,7 +1739,7 @@
 | `ctx_setting_wellposed` | ↳ ProbabilityTheory.IsMarkovKernel s.task | `MeasureTheory.IsProbabilityMeasure` | `false-floor` | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_wellposed` | ↳ ↳ OpenTheory.Assumptions.Task.Deterministic s.task f | `OpenTheory.Assumptions.Setting.law` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_wellposed` | ↳ ↳ OpenTheory.Assumptions.Task.Deterministic s.task f | `ProbabilityTheory.IsMarkovKernel` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
-| `ctx_setting_wellposed` | ↳ ↳ ↳ OpenTheory.Assumptions.Task.Deterministic s.ta… [e6da76] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | `upper-only` (U=6) | — | `provably-untestable` (samples), `provably-untestable` (samples) |
+| `ctx_setting_wellposed` | ↳ ↳ ↳ OpenTheory.Assumptions.Task.Deterministic s.ta… [e6da76] | `OpenTheory.Assumptions.Setting.risk` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_wellposed` | ↳ Nonempty β | `OpenTheory.Assumptions.Task.FactorsThrough` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_wellposed` | ↳ NeZero p | `Measurable` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
 | `ctx_setting_wellposed` | ↳ NeZero p | `ProbabilityTheory.IsMarkovKernel` | direct (1) | — | — | `provably-untestable` (samples), `provably-untestable` (samples) |
@@ -1905,14 +1905,14 @@
 | `ctx_singular_slt` | ↳ \|r\| ≤ r_2 | `OpenTheory.BayesToy.exp_shift_le` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ 0 < r_1 | `MeasureTheory.Measure.restrict` | direct (2) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ 0 < r_1 | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
-| `ctx_singular_slt` | ↳ ↳ r_1 < r ∧ 0 < r_1 ∧ Module.finrank ℝ α = k ∧ ∀… [5d4a7c] | `OpenTheory.TruncationRank.countIn` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
+| `ctx_singular_slt` | ↳ ↳ r_1 < r ∧ 0 < r_1 ∧ Module.finrank ℝ α = k ∧ ∀… [5d4a7c] | `OpenTheory.TruncationRank.countIn` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ ↳ ↳ r_1 < r ∧ 1 ≤ r_2 ∧ 0 < r_1 ∧ Module.finrank ℝ… [92c96d] | `OpenTheory.HilbertSchmidt.hs` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ ↳ r_1 ^ 2 < r ∧ 0 < r_1 | `HasDerivAt` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ ↳ r_1 ^ 2 < r ∧ 0 < r_1 | `OpenTheory.Plateau.coef_pos` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ ↳ r_1 ^ 2 < r ∧ 0 < r_1 | `OpenTheory.Plateau.denom_ge_one` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ ↳ r_1 ^ 2 < r ∧ 0 < r_1 | `OpenTheory.Plateau.mode` | direct (2) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ ↳ 0 < r_1 ∧ r = 0 | `MeasureTheory.Measure.restrict` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
-| `ctx_singular_slt` | ↳ ↳ r_1 < r ∧ 0 < r_1 ∧ ∀ (i : Fin k_1), ⋯.eigenva… [215b61] | `OpenTheory.HilbertSchmidt.hs` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (samples) |
+| `ctx_singular_slt` | ↳ ↳ r_1 < r ∧ 0 < r_1 ∧ ∀ (i : Fin k_1), ⋯.eigenva… [215b61] | `OpenTheory.HilbertSchmidt.hs` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ 1 ≤ r ∧ 0 < f v_Fin | `Finset.prod` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ 1 ≤ r ∧ 0 < f v_Fin | `OpenTheory.Singular.partition` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
 | `ctx_singular_slt` | ↳ ↳ 0 < r_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ OpenTheory.Plateau… [796ff5] | `Set.Ioi` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (samples) |
@@ -1983,7 +1983,7 @@
 | `ctx_training_dynamics` | ⊤ (empty assumptions) | `OpenTheory.ConvolutionalGeneralization.unflattenConv` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_training_dynamics` | ⊤ (empty assumptions) | `OpenTheory.DeepResidualScaling.deepResidual` | direct (2) | — | — | `bridge-open` (samples) |
 | `ctx_training_dynamics` | ⊤ (empty assumptions) | `OpenTheory.FeatureStep.inputEnergy` | direct (1) | — | — | `bridge-open` (samples) |
-| `ctx_training_dynamics` | ⊤ (empty assumptions) | `OpenTheory.FeatureStep.preactivation` | direct (5) | — | — | `bridge-open` (samples) |
+| `ctx_training_dynamics` | ⊤ (empty assumptions) | `OpenTheory.FeatureStep.preactivation` | direct (5) | `upper-only` (U=2) | — | `bridge-open` (samples) |
 | `ctx_training_dynamics` | ⊤ (empty assumptions) | `OpenTheory.FeatureStep.replaceEntry` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_training_dynamics` | ⊤ (empty assumptions) | `OpenTheory.Generative.ICLLinearAttentionGD.ICLRegime.WStar` | direct (1) | — | — | `bridge-open` (samples) |
 | `ctx_training_dynamics` | ⊤ (empty assumptions) | `OpenTheory.Generative.ICLLinearAttentionGD.ICLRegime.cEff` | direct (3) | — | — | `bridge-open` (samples) |
@@ -2081,13 +2081,13 @@
 | `ctx_training_dynamics` | ↳ ↳ 0 < r_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\… [da1058] | `OpenTheory.TwoLayerNet.forward` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 < r_2 ∧ 0 < r ∧ r < r_1 | `OpenTheory.LocalSharpnessDescent.stepProgress` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 < k ∧ r_1 ^ 2 / ↑k ≤ r_2 ∧ 0 < r_2 ∧ 0 < r ∧… [fe3742] | `OpenTheory.JointPLConvergence.feature_learning_contraction_rate_strict_improvement` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ∀ (i : Fin k), 0 < f i | `OpenTheory.PreconditionedDescent.coordProgress` | direct (2) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ 0 < r ∧ ∀ (i : Fin k), 0 < f i | `OpenTheory.PreconditionedDescent.scalarMaxProgress` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ 0 < r ∧ ∀ (i : Fin k), 0 < f i | `WithLp.ofLp` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ ↳ 0 < r ∧ ∀ (i : Fin k), 0 < f i ∧ ∀ (i : Fin k), f i ≤ r | `OpenTheory.PreconditionedDescent.scalarMaxProgress` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ ↳ 0 < r ∧ ∀ (i : Fin k), 0 < f i ∧ ∀ (i : Fin k), f i ≤ r | `WithLp.ofLp` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ v_Parameters.ofLp v_Fin ≠ 0 ∧ f v_Fin < r ∧ ∀… [d087ff] | `OpenTheory.PreconditionedDescent.scalarMaxProgress` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ v_Parameters.ofLp v_Fin ≠ 0 ∧ f v_Fin < r ∧ ∀… [d087ff] | `WithLp.ofLp` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ∀ (i : Fin k), 0 < f i | `OpenTheory.PreconditionedDescent.coordProgress` | direct (2) | `upper-only` (U=2) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ 0 < r ∧ ∀ (i : Fin k), 0 < f i | `OpenTheory.PreconditionedDescent.scalarMaxProgress` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ 0 < r ∧ ∀ (i : Fin k), 0 < f i | `WithLp.ofLp` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ ↳ 0 < r ∧ ∀ (i : Fin k), 0 < f i ∧ ∀ (i : Fin k), f i ≤ r | `OpenTheory.PreconditionedDescent.scalarMaxProgress` | direct (1) | `upper-only` (U=2) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ ↳ 0 < r ∧ ∀ (i : Fin k), 0 < f i ∧ ∀ (i : Fin k), f i ≤ r | `WithLp.ofLp` | direct (1) | `upper-only` (U=2) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ v_Parameters.ofLp v_Fin ≠ 0 ∧ f v_Fin < r ∧ ∀… [d087ff] | `OpenTheory.PreconditionedDescent.scalarMaxProgress` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ v_Parameters.ofLp v_Fin ≠ 0 ∧ f v_Fin < r ∧ ∀… [d087ff] | `WithLp.ofLp` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ v_TwoLayerNet.act = v_ActivationFunction ∧ ∀ (… [1b6130] | `OpenTheory.empiricalApproxError` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ k_1 ≤ k | `OpenTheory.subspaceLiftWeights` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ MeasureTheory.AEStronglyMeasurable (fun z => ‖… [1010b3] | `OpenTheory.Population.IntegrableLoss` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
@@ -2108,7 +2108,7 @@
 | `ctx_training_dynamics` | ↳ ↳ ↳ ↳ 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2… [730528] | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | direct (1) | — | — | `black-box-testable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1… [33abf7] | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ ↳ 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2… [65518a] | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ ↳ ↳ 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2… [7ffb7f] | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ ↳ ↳ 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2… [7ffb7f] | `OpenTheory.TrajectoryGeneralization.trajectoryBall` | direct (1) | `upper-only` (U=2) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 ≤ r_3 ∧ 0 < r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (z : α… [be6dde] | `OpenTheory.TrajectoryGeneralization.paramLoss` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 ≤ r_2 ∧ ∀ (a b : ℝ), \|deriv v_TwoLayerNet.a… [280e69] | `OpenTheory.TangentStep.tangentOutput` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 < k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1… [597137] | `OpenTheory.JointPLConvergence.unregMSE` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
@@ -2118,7 +2118,7 @@
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 < k_2 ∧ 0 < k_1 ∧ 0 < r_5 ∧ 0 < r ∧ 0 < r_3… [a3d7de] | `OpenTheory.JointPLConvergence.unregMSE` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : Fin k_1),… [161304] | `OpenTheory.MLPComparison.kernel` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 < k_1 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (i : Fin k_1),… [77803f] | `OpenTheory.TangentStep.tangentOutput` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ ↳ 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (i :… [6b02db] | `OpenTheory.TangentStep.tangentOutput` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ ↳ 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (i :… [6b02db] | `OpenTheory.TangentStep.tangentOutput` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_4… [c4d53c] | `OpenTheory.MLPContractive.uniformNormEnvelope` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_4… [c4d53c] | `OpenTheory.MLPContractive.uniformResidualEnvelope` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_4… [c4d53c] | `OpenTheory.MLPContractive.uniformShiftEnvelope` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
@@ -2165,8 +2165,8 @@
 | `ctx_training_dynamics` | ↳ ↳ ↳ ↳ 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r * r_1\|… [612670] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r * r_1\|… [9b56f2] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 < r ∧ 0 ≤ r_2… [d42b52] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ ↳ 0 < r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ (1 + r * v_Spectra… [1c5796] | `OpenTheory.SpectralGap.bulk` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ ↳ 0 < r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ (1 + r * v_Spectra… [1c5796] | `OpenTheory.SpectralGap.leading` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ ↳ 0 < r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ (1 + r * v_Spectra… [1c5796] | `OpenTheory.SpectralGap.bulk` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ ↳ 0 < r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ (1 + r * v_Spectra… [1c5796] | `OpenTheory.SpectralGap.leading` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ MeasureTheory.Integrable (fun z => ‖OpenTheory… [c134cb] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ ↳ MeasureTheory.Integrable (fun z => ‖OpenTheory… [02618a] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ MeasureTheory.Integrable (fun z => ‖OpenTheory… [d62dac] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
@@ -2209,13 +2209,13 @@
 | `ctx_training_dynamics` | ↳ ↳ 0 < k_2 ∧ 0 < r ∧ MeasureTheory.IsProbabilityM… [7d4bfb] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 < k_1 ∧ 0 < r ∧ MeasureTheory.IsProbabilityM… [a718e2] | `Norm.norm` | direct (2) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 < k_1 ∧ 0 < r ∧ MeasureTheory.IsProbabilityM… [6ae417] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ∀ (i : Fin k), 0 < g i | `OpenTheory.PreconditionedDescent.coordProgress` | direct (2) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ∀ (i : Fin k), 0 < g i | `OpenTheory.PreconditionedDescent.coordProgress` | direct (2) | `upper-only` (U=2) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ f (OpenTheory.PreconditionedDescent.preconditi… [fe32de] | `OpenTheory.PreconditionedDescent.preconditionedStep` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 2 * r_1 * (f v_Parameters - r) ≤ ∑ i, v_Parame… [da83b1] | `OpenTheory.PreconditionedDescent.preconditionedStep` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ 0 ≤ r_1 ∧ ‖OpenTheory.MLPFixedDesign.initialOu… [78c809] | `OpenTheory.LocalSharpnessDescent.batchRegularizedObjective` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 < k_2 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ ‖OpenTheory.MLPFix… [5af7ae] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ∀ (t : Fin k), 0 ≤ g t ∧ f (OpenTheory.Precond… [9b8ca2] | `OpenTheory.PreconditionedDescent.signStep` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_1 ∧ \|deriv v_TwoLay… [851cb6] | `OpenTheory.FeatureStep.preactivation` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_1 ∧ \|deriv v_TwoLay… [851cb6] | `OpenTheory.FeatureStep.preactivation` | direct (1) | `upper-only` (U=3) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ 0 ≤ r | `Norm.norm` | `inherited-false` | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ 0 ≤ r | `OpenTheory.LocalSharpnessDescent.batchRegularizedObjective` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 < k_1 ∧ 0 ≤ r ∧ ∀ t < k_1, ∀ (a b : ℝ), \|(f… [fb28aa] | `OpenTheory.l2Norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
@@ -2238,8 +2238,8 @@
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2… [bc332d] | `OpenTheory.LocalSharpnessDescent.batchRegularizedObjective` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 ≤ r ∧ 0 < r_1 ∧ OpenTheory.KernelRidge.kerne… [10f5d5] | `OpenTheory.KernelRidge.kernelSmoother` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ r ≤ 2 / r_1 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 | `OpenTheory.LocalSharpnessDescent.stepProgress` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ ↳ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ OpenTheory.frobeni… [f8bb97] | `OpenTheory.SpectralGap.gap` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ ↳ ↳ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ 0 < v_MuPScaling.l… [1b8f90] | `OpenTheory.SpectralGap.gap` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ ↳ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ OpenTheory.frobeni… [f8bb97] | `OpenTheory.SpectralGap.gap` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ ↳ ↳ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ 0 < v_MuPScaling.l… [1b8f90] | `OpenTheory.SpectralGap.gap` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 ≤ r ∧ ∀ (a b : ℝ), \|v_ResidualBranch.act.σ… [b2a108] | `OpenTheory.l2Norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 < k_1 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ r * √(OpenTheory.f… [61a215] | `OpenTheory.l2Norm` | direct (3) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ 0 ≤ r_3 ∧ 0 ≤ r ∧ r_1 ≤ r_2 | `OpenTheory.MultiStepSpectralBias.modeAmpCont` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
@@ -2282,7 +2282,7 @@
 | `ctx_training_dynamics` | ↳ ↳ ∃ i, v_Tensor_2.getScalar i = true ∧ ∀ (i : Fi… [382c11] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ ∃ i, v_Tensor_2.getScalar i = true ∧ ∀ (i : Fi… [9407df] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ 0 ≤ r_1 ∧ ∀ t < k_1, ∀ (a b : ℝ), \|(f t).act.… [60a15b] | `OpenTheory.l2Norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_1 ∧ \|v_TwoLayerNet.… [d3f837] | `OpenTheory.FeatureStep.preactivation` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_1 ∧ \|v_TwoLayerNet.… [d3f837] | `OpenTheory.FeatureStep.preactivation` | direct (1) | `upper-only` (U=3) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ∀ (i j : Fin k_1), ∑ l, ℓ i l * OpenTheory.coo… [2fd94d] | `OpenTheory.TwoLayerNet.act` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ∃ i, (g v_Fin).getScalar i = true ∧ ∀ (i : Fin… [5b13cf] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 | `OpenTheory.ConvolutionalGeneralization.archComplexity` | `false-floor` | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
@@ -2297,7 +2297,7 @@
 | `ctx_training_dynamics` | ↳ ∀ (t : Fin k), LipschitzWith (f_2 t) (f t) ∧ ∀… [3f8755] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ r ≠ 0 | `Module.finrank` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ r ≠ 0 | `OpenTheory.LocalSharpnessDescent.stepProgress` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ r ≠ 0 | `OpenTheory.PreconditionedDescent.coordProgress` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ r ≠ 0 | `OpenTheory.PreconditionedDescent.coordProgress` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ r ≠ 0 ∧ f (x - OpenTheory.LocalSharpnessDescen… [cd0026] | `HSMul.hSMul` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ r_1 ≠ 0 ∧ r ≠ 0 | `OpenTheory.LocalSharpnessDescent.stepProgress` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t | `OpenTheory.AttentionAblation.residualPerturbationEnvelope` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
@@ -2305,7 +2305,7 @@
 | `ctx_training_dynamics` | ↳ ↳ 0 ≤ r_1 ∧ ∀ (a b : ℝ), \|v_ResidualBranch.act.… [3ab8e3] | `OpenTheory.l2Norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 ≤ r_1 ∧ ∀ (a b : ℝ), \|v_ResidualBranch.act.… [90d074] | `OpenTheory.l2Norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ r_1 ≠ 0 | `OpenTheory.LocalSharpnessDescent.stepProgress` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ 0 < k_1 ∧ 0 ≤ r_1 ∧ \|deriv v_TwoLayerNet.act.… [1efd5f] | `OpenTheory.FeatureStep.preactivation` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ 0 < k_1 ∧ 0 ≤ r_1 ∧ \|deriv v_TwoLayerNet.act.… [1efd5f] | `OpenTheory.FeatureStep.preactivation` | direct (1) | `upper-only` (U=3) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ OpenTheory.Generative.ICLLinearAttentionGD.fro… [952fa0] | `OpenTheory.Generative.ICLLinearAttentionGD.iclPromptLoss` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ∀ h ∈ v_Finsetᶜ, ∀ (i : Fin k_1), ‖f_2 x h i‖… [e19406] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ OpenTheory.IsOrthoProjector v_Matrix_1 | `Matrix` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
@@ -2326,7 +2326,7 @@
 | `ctx_training_dynamics` | ↳ ∀ (t : Fin k_1) (y : α), ‖f v_Parameters t y -… [b916fe] | `Norm.norm` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ∀ (i : Fin k_1), v_Dataset i ∈ OpenTheory.Trai… [4be25c] | `StatLean.StatisticalLearning.empRisk` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↑v_Fin < ↑v_Fin_1 | `OpenTheory.InContextRetrieval.iclRowWeights` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ f (OpenTheory.PreconditionedDescent.preconditi… [233c4c] | `OpenTheory.PreconditionedDescent.preconditionedStep` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ f (OpenTheory.PreconditionedDescent.preconditi… [233c4c] | `OpenTheory.PreconditionedDescent.preconditionedStep` | direct (1) | `upper-only` (U=1) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ 0 < k_1 ∧ k_1 < k_2 ∧ 1 < r | `OpenTheory.ConvolutionalGeneralization.archComplexity` | `false-floor` | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ Continuous f | `Measurable` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ LipschitzWith c f | `Continuous` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
@@ -2348,7 +2348,7 @@
 | `ctx_training_dynamics` | ↳ ↳ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\| ≤ 1 ∧ 0… [54102b] | `OpenTheory.MLPTrajectory.preShift` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\| ≤ 1 ∧ 0… [97b42e] | `OpenTheory.MLPTrajectory.linearizedForward` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 | `ctx_training_dynamics` | ↳ ↳ ↳ ↳ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\| ≤ 1 ∧ 0… [b8af2e] | `OpenTheory.MLPComparison.linearPrediction` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
-| `ctx_training_dynamics` | ↳ 0 < k_1 ∧ 0 ≤ r_1 ∧ r_1 ≤ \|deriv v_TwoLayerNe… [4ad0dc] | `OpenTheory.FeatureStep.preactivation` | direct (1) | — | — | `provably-untestable` (queries), `provably-untestable` (queries) |
+| `ctx_training_dynamics` | ↳ 0 < k_1 ∧ 0 ≤ r_1 ∧ r_1 ≤ \|deriv v_TwoLayerNe… [4ad0dc] | `OpenTheory.FeatureStep.preactivation` | direct (1) | `upper-only` (U=3) | — | `provably-untestable` (queries), `provably-untestable` (queries) |
 
 ## Top-Down Frontier Compression Summary
 
@@ -5149,7 +5149,7 @@
 
 ## Multi-Polarity `(Region × Claim Template)` Generative Frontier Grid
 
-*Showing 1529 boundary cells (4750 purely `inherited-proved` interior cells collapsed — see `frontier-brackets.json` for full cell index).*
+*Showing 1475 boundary cells (3726 purely `inherited-proved` interior cells collapsed — see `frontier-brackets.json` for full cell index).*
 
 | Context | Region | Claim Template | Cell Status | Proved / Inherited+ | Disproved / Inherited− | Open Conjectures |
 |---|---|---|---|---:|---:|---:|
@@ -5167,88 +5167,82 @@
 | `ctx_coupled_stability_robustness` | ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤… [9370a9] | `gen_gap` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | ∀ (ω : α_5), OpenTheory.Generative.Cou… [9f517e] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | OpenTheory.Generative.CoupledStability… [bbef68] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | ⊤ (empty assumptions) [0e7b2c] | `identifiable` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | 0 ≤ r [7963ff] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤… [21be0f] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | ⊤ (empty assumptions) [0e7b2c] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤… [9fcec8] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | 0 < r ∧ 1 ≤ k_2 [6b4f3e] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | 0 ≤ r [7963ff] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_coupled_stability_robustness` | ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤… [21be0f] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤… [03fda0] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | LipschitzWith 1 f [12b04f] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | 0 < r ∧ 1 ≤ k [301d73] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | ∀ (θ : β), LipschitzWith c (ℓ θ) ∧ ∀ (… [d450d3] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | ⊤ (empty assumptions) [0e7b2c] | `supporting_lemma` | `covered-mixed` | 6 / 0 | 1 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | OpenTheory.Generative.CoupledStability… [732f74] | `supporting_lemma` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | LipschitzWith 1 f ∧ 0 < r ∧ 1 ≤ k [bcf8dc] | `supporting_lemma` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | MeasureTheory.IsFiniteMeasure P [f5fd46] | `supporting_lemma` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | OpenTheory.Probability.IsCoupling μ μ_… [4fb433] | `supporting_lemma` | `covered-proved` | 1 / 7 | 0 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | OpenTheory.Generative.CoupledStability… [86b24a] | `supporting_lemma` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | MeasureTheory.IsProbabilityMeasure μ [c8c431] | `supporting_lemma` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_coupled_stability_robustness` | MeasureTheory.Integrable (fun xy => Op… [b8ed2b] | `supporting_lemma` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
+| `ctx_coupled_stability_robustness` | ⊤ (empty assumptions) [0e7b2c] | `supporting_lemma` | `covered-mixed` | 8 / 0 | 1 / 0 | 0 |
+| `ctx_coupled_stability_robustness` | OpenTheory.Generative.CoupledStability… [732f74] | `supporting_lemma` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
+| `ctx_coupled_stability_robustness` | LipschitzWith 1 f ∧ 0 < r ∧ 1 ≤ k [bcf8dc] | `supporting_lemma` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
+| `ctx_coupled_stability_robustness` | 0 ≤ r [7963ff] | `supporting_lemma` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
+| `ctx_coupled_stability_robustness` | MeasureTheory.IsFiniteMeasure P [f5fd46] | `supporting_lemma` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
+| `ctx_coupled_stability_robustness` | OpenTheory.Probability.IsCoupling μ μ_… [4fb433] | `supporting_lemma` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
+| `ctx_coupled_stability_robustness` | OpenTheory.Generative.CoupledStability… [86b24a] | `supporting_lemma` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
+| `ctx_coupled_stability_robustness` | MeasureTheory.IsProbabilityMeasure μ [c8c431] | `supporting_lemma` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
+| `ctx_coupled_stability_robustness` | MeasureTheory.Integrable (fun xy => Op… [b8ed2b] | `supporting_lemma` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
 | `ctx_coupled_stability_robustness` | ⊤ (empty assumptions) [0e7b2c] | `transfer` | `open-frontier` | 0 / 0 | 0 / 0 | 1 |
-| `ctx_depth_hierarchy` | 1 ≤ k [761a98] | `approx_error` | `covered-proved` | 1 / 5 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | r ∈ Set.Icc 0 1 [9a2160] | `approx_error` | `covered-proved` | 1 / 5 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | ⊤ (empty assumptions) [e6db60] | `approx_error` | `covered-proved` | 5 / 0 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | r ∈ Set.Icc 0 1 ∧ k_1 < 2 ^ k [4794bf] | `approx_error` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | 1 ≤ k [761a98] | `bridge_whitebox` | `covered-proved` | 2 / 2 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | ⊤ (empty assumptions) [e6db60] | `bridge_whitebox` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | 2 ≤ k ∧ k_1 + 1 ≤ 2 ^ (k - 2) [7d6857] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | 2 ≤ k ∧ k_1 + 1 ≤ 2 ^ (k - 2) [7d6857] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [96c5b2] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [d26fb6] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | ∀ j < k, f_4 j ≤ 1 ∧ ∀ (ℓ : ℕ) (u v w… [fc86f5] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | 1 ≤ k [761a98] | `approx_error` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | 2 ≤ k ∧ (k_2 + 1) ^ (k_1 + 1) ≤ 2 ^ (k… [e75921] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | ⊤ (empty assumptions) [e6db60] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | 2 ≤ k ∧ k_1 + 1 ≤ 2 ^ (k - 2) [7d6857] | `approx_error` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [96c5b2] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [d26fb6] | `approx_error` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
 | `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ r_1 ≤ 1 ∧… [5e2633] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_depth_hierarchy` | ∀ ℓ < k_1, 0 ≤ f_3 ℓ ∧ ∀ ℓ < k_1, f_3… [7910ae] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ ∀ (h : ℕ)… [8b7342] | `supporting_lemma` | `covered-proved` | 1 / 35 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | 1 ≤ k [761a98] | `supporting_lemma` | `covered-proved` | 2 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | 2 ≤ k ∧ (k_2 + 1) ^ (k_1 + 1) ≤ 2 ^ (k… [e75921] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | r_2 ∈ v_Finset ∧ OpenTheory.Generative… [dda5e3] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | k_1 < k [08a647] | `supporting_lemma` | `covered-proved` | 2 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ ∀ (i : Fin… [914d62] | `supporting_lemma` | `covered-proved` | 1 / 35 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | r ∈ Set.Icc 0 1 [9a2160] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | k_1 ≤ k [1a3da4] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | ∀ (ℓ : ℕ) (u v w : f ℓ), g ℓ u w ≤ g ℓ… [273774] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ k_1 < k [72a13e] | `supporting_lemma` | `covered-proved` | 1 / 37 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | ∀ (ℓ : ℕ) (u v w : f ℓ), g ℓ u w ≤ g ℓ… [71009a] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | r = 1 ∨ r = -1 ∧ r_1 = 1 ∨ r_1 = -1 [6bb37b] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | ⊤ (empty assumptions) [e6db60] | `supporting_lemma` | `covered-proved` | 32 / 0 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ 1 ≤ k [32d76e] | `supporting_lemma` | `covered-proved` | 2 / 37 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree [fa8899] | `supporting_lemma` | `covered-proved` | 3 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ OpenTheory… [95def2] | `supporting_lemma` | `covered-proved` | 1 / 35 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [816bde] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [96c5b2] | `supporting_lemma` | `covered-proved` | 2 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | k_2 ≤ k [a34f17] | `supporting_lemma` | `covered-proved` | 2 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ v_Fin_1 ≠… [c5ab6d] | `supporting_lemma` | `covered-proved` | 1 / 35 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [6ebe87] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ k_1 ≤ k [12d338] | `supporting_lemma` | `covered-proved` | 2 / 36 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_Finset ≠ v_Finset_1 [a61807] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | ∀ (x : Fin k → Bool), 0 ≤ f x [3f5815] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ 8 * (2 ^ k… [f160af] | `supporting_lemma` | `covered-proved` | 1 / 35 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | ∀ i ∈ v_Finset, OpenTheory.Generative.… [3a6d32] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [11b0fc] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ v_Fin_1 ≠… [c2ef16] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | r_1 ∈ E ∧ r_3 ∈ E ∧ r_2 ∈ E ∧ OpenTheo… [f7191f] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_depth_hierarchy` | v_Finset.Nonempty [c30d2e] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ ∀ (h : ℕ)… [8b7342] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | ∀ j < k, f_4 j ≤ 1 ∧ ∀ (ℓ : ℕ) (u v w… [fc86f5] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | 1 ≤ k [761a98] | `supporting_lemma` | `covered-proved` | 3 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | r_2 ∈ v_Finset ∧ OpenTheory.Generative… [dda5e3] | `supporting_lemma` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | k_1 < k [08a647] | `supporting_lemma` | `covered-proved` | 2 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ ∀ (i : Fin… [914d62] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | r ∈ Set.Icc 0 1 [9a2160] | `supporting_lemma` | `covered-proved` | 2 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | k_1 ≤ k [1a3da4] | `supporting_lemma` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | ∀ (ℓ : ℕ) (u v w : f ℓ), g ℓ u w ≤ g ℓ… [273774] | `supporting_lemma` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ k_1 < k [72a13e] | `supporting_lemma` | `covered-proved` | 1 / 43 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | ∀ (ℓ : ℕ) (u v w : f ℓ), g ℓ u w ≤ g ℓ… [71009a] | `supporting_lemma` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | r = 1 ∨ r = -1 ∧ r_1 = 1 ∨ r_1 = -1 [6bb37b] | `supporting_lemma` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | ⊤ (empty assumptions) [e6db60] | `supporting_lemma` | `covered-proved` | 38 / 0 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ 1 ≤ k [32d76e] | `supporting_lemma` | `covered-proved` | 2 / 44 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree [fa8899] | `supporting_lemma` | `covered-proved` | 3 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ OpenTheory… [95def2] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [816bde] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [96c5b2] | `supporting_lemma` | `covered-proved` | 2 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | r ∈ Set.Icc 0 1 ∧ k_1 < 2 ^ k [4794bf] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | k_2 ≤ k [a34f17] | `supporting_lemma` | `covered-proved` | 2 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ v_Fin_1 ≠… [c5ab6d] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [6ebe87] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ k_1 ≤ k [12d338] | `supporting_lemma` | `covered-proved` | 2 / 42 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_Finset ≠ v_Finset_1 [a61807] | `supporting_lemma` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | ∀ (x : Fin k → Bool), 0 ≤ f x [3f5815] | `supporting_lemma` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ 8 * (2 ^ k… [f160af] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | ∀ i ∈ v_Finset, OpenTheory.Generative.… [3a6d32] | `supporting_lemma` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | OpenTheory.Generative.DepthSeparationA… [11b0fc] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_HierTreeSpec.IsSignTree ∧ v_Fin_1 ≠… [c2ef16] | `supporting_lemma` | `covered-proved` | 1 / 45 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | r_1 ∈ E ∧ r_3 ∈ E ∧ r_2 ∈ E ∧ OpenTheo… [f7191f] | `supporting_lemma` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
+| `ctx_depth_hierarchy` | v_Finset.Nonempty [c30d2e] | `supporting_lemma` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
 | `ctx_expanded_assumptions` | ⊤ (empty assumptions) [b7fa9a] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_expanded_assumptions` | NeZero k [034fff] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | OpenTheory.Generative.GuardedSymmetric… [661ea7] | `identifiable` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | ∀ (i : α), ProbabilityTheory.IsMarkovK… [23bfaf] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | E ⊆ E_1 [572acf] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | ∀ (b : Fin k → Bool), ∃ h ∈ v_Finset,… [591e95] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | ctx.adaptLaw = ctx.pretrainSetting.law [ad750f] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | MeasureTheory.IsProbabilityMeasure P ∧… [7558b1] | `supporting_lemma` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | ⊤ (empty assumptions) [b7fa9a] | `supporting_lemma` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | NeZero p [160532] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | OpenTheory.Generative.ExpandedAssumpti… [03724b] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | ∀ (j : Fin (n / k)), MeasureTheory.Mea… [686132] | `supporting_lemma` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | v_Finset.Nonempty [00cdbf] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | NeZero q ∧ NeZero p [bbfc4b] | `supporting_lemma` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | OpenTheory.Assumptions.Sampling.IID P… [0d623f] | `supporting_lemma` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_expanded_assumptions` | MeasureTheory.IsProbabilityMeasure P [c82689] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ⊤ (empty assumptions) [732a18] | `identifiable` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | ctx.adaptLaw = ctx.pretrainSetting.law [ad750f] | `bridge_near_transfer` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | ⊤ (empty assumptions) [b7fa9a] | `regret` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | E ⊆ E_1 [572acf] | `regret` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | ∀ (b : Fin k → Bool), ∃ h ∈ v_Finset,… [591e95] | `regret` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | MeasureTheory.IsProbabilityMeasure P ∧… [7558b1] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | ⊤ (empty assumptions) [b7fa9a] | `supporting_lemma` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | OpenTheory.Generative.GuardedSymmetric… [661ea7] | `supporting_lemma` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | NeZero p [160532] | `supporting_lemma` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | OpenTheory.Generative.ExpandedAssumpti… [03724b] | `supporting_lemma` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | ∀ (i : α), ProbabilityTheory.IsMarkovK… [23bfaf] | `supporting_lemma` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | ∀ (j : Fin (n / k)), MeasureTheory.Mea… [686132] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | v_Finset.Nonempty [00cdbf] | `supporting_lemma` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | NeZero q ∧ NeZero p [bbfc4b] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | OpenTheory.Assumptions.Sampling.IID P… [0d623f] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_expanded_assumptions` | MeasureTheory.IsProbabilityMeasure P [c82689] | `supporting_lemma` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_feature_learning` | ∀ u ∈ v_Finset_1, (g u).totalDegree <… [9599fa] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_feature_learning` | 0 < r_2 ∧ r + r_2 ≤ r_1 ∧ 0 ≤ r ∧ 0 <… [aac4bd] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_feature_learning` | v_EuclideanSpace ∈ v_Submodule [990859] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_feature_learning` | ⊤ (empty assumptions) [732a18] | `minimax_lower` | `covered-mixed` | 1 / 0 | 2 / 0 | 0 |
 | `ctx_feature_learning` | k_2 ≤ k [4b9911] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
@@ -5256,64 +5250,65 @@
 | `ctx_feature_learning` | 2 ≤ v_Finset.card [c23f5a] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_feature_learning` | OpenTheory.IsOrthoProjector v_Matrix ∧… [b5234d] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_feature_learning` | k_2 ≤ k ∧ 1 ≤ k_2 [2ac7b7] | `minimax_lower` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ (t : Fin k_1), (OpenTheory.Generativ… [6ce646] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_feature_learning` | OpenTheory.Generative.ContinuousFeatur… [dc419a] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_feature_learning` | deriv v_TwoLayerNet.act.σ (OpenTheory.… [740ebb] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ⊤ (empty assumptions) [732a18] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_feature_learning` | deriv v_ActivationFunction.σ 0 = r ∧ v… [9b2f0f] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_feature_learning` | deriv v_TwoLayerNet.act.σ (OpenTheory.… [375557] | `opt_error` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_feature_learning` | deriv v_TwoLayerNet.act.σ (OpenTheory.… [bf729f] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_feature_learning` | deriv v_TwoLayerNet.act.σ (OpenTheory.… [eec51b] | `opt_error` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_feature_learning` | OpenTheory.Generative.ContinuousFeatur… [dc419a] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_feature_learning` | \|v_TwoLayerNet.W₂ 0 v_Fin\| ≤ (OpenTh… [a7bff4] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_feature_learning` | 0 < r_2 ∧ r + r_2 ≤ r_1 ∧ 0 ≤ r ∧ 0 <… [aac4bd] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_feature_learning` | deriv v_TwoLayerNet.act.σ (OpenTheory.… [2709fc] | `representation` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
+| `ctx_feature_learning` | deriv v_TwoLayerNet.act.σ (OpenTheory.… [740ebb] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ⊤ (empty assumptions) [732a18] | `representation` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_feature_learning` | deriv v_ActivationFunction.σ 0 = r ∧ v… [9b2f0f] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_feature_learning` | deriv v_TwoLayerNet.act.σ (OpenTheory.… [375557] | `representation` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_feature_learning` | deriv v_TwoLayerNet.act.σ (OpenTheory.… [bf729f] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_feature_learning` | deriv v_TwoLayerNet.act.σ (OpenTheory.… [eec51b] | `representation` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_feature_learning` | (OpenTheory.Generative.ContinuousFeatu… [d05380] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_feature_learning` | ∀ (x : Fin k → ZMod 2), r_4 ≤ \|OpenTh… [2d43c8] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
 | `ctx_feature_learning` | ∀ (x : Fin k → ZMod 2), \|OpenTheory.G… [ca6878] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_feature_learning` | ∀ (r_1 : Fin k_1), OpenTheory.Generati… [8512f0] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_feature_learning` | ⊤ (empty assumptions) [732a18] | `risk_upper` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
 | `ctx_feature_learning` | ∀ (x : Fin k → ZMod 2), \|OpenTheory.G… [7284d8] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_feature_learning` | ⊤ (empty assumptions) [732a18] | `sample_complexity` | `open-frontier` | 0 / 0 | 0 / 0 | 2 |
+| `ctx_feature_learning` | ∀ (t : Fin k_1), (OpenTheory.Generativ… [6ce646] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_feature_learning` | OpenTheory.Generative.ContinuousFeatur… [97c182] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_feature_learning` | (OpenTheory.Generative.ContinuousFeatu… [d05380] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∫ (z : α), f z ∂μ = 0 ∧ v_Fin ≠ v_Fin_… [60e26a] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | 0 ≤ r [c22664] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | \|v_TwoLayerNet.W₂ 0 v_Fin\| ≤ (OpenTh… [a7bff4] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ j ∈ v_Finset, r_1 ≤ \|OpenTheory.Gen… [0e1945] | `supporting_lemma` | `covered-proved` | 1 / 97 | 0 / 0 | 0 |
-| `ctx_feature_learning` | 0 < r [9a4379] | `supporting_lemma` | `covered-proved` | 2 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | k_2 ≤ k_1 [ce4ee4] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ (j : Fin k), MeasureTheory.Integrabl… [73c516] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∑ w, g w = 1 ∧ ∑ w, g w * f_2 w ^ 2 =… [fa8605] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
-| `ctx_feature_learning` | (1 + r * v_SpectralGap.leading) ^ (2 *… [0d2cdc] | `supporting_lemma` | `covered-proved` | 1 / 98 | 0 / 0 | 0 |
-| `ctx_feature_learning` | 0 < r_2 ∧ r * r_4 ^ 2 < r_2 * r_3 ^ 2… [0b503b] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ (r_1 : Fin k_1), OpenTheory.Generati… [8512f0] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | deriv v_TwoLayerNet.act.σ (OpenTheory.… [2709fc] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
-| `ctx_feature_learning` | Odd k_1 [4acec6] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ (r : Fin k_1) (j : Fin k), \|(↑k_2)⁻… [5dc473] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | OpenTheory.IsOrthoProjector v_Matrix_2… [04430a] | `supporting_lemma` | `covered-proved` | 1 / 99 | 0 / 0 | 0 |
-| `ctx_feature_learning` | v_Finset.card < k_1 [d5de6b] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ (x : Fin k → ZMod 2), 0 ≤ f x [13a39e] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ h ∈ v_Finset, Measurable (ℓ h) ∧ ∀ h… [00e7ad] | `supporting_lemma` | `covered-proved` | 1 / 98 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ (x : Fin k → ZMod 2), \|f x - g x\|… [0b378c] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | r + r_2 ≠ 0 ∧ r_1 + r_2 ≠ 0 [a9125b] | `supporting_lemma` | `covered-proved` | 3 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | v_Fin ∈ v_Finset [fbff6e] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | 0 < r_2 ∧ 0 ≤ r ∧ r < r_1 ∧ r_3 ≠ 0 [d3d9d3] | `supporting_lemma` | `covered-proved` | 2 / 96 | 0 / 0 | 0 |
-| `ctx_feature_learning` | v_Fin_1 ∉ OpenTheory.Generative.Sparse… [636c01] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ (j : Fin k), MeasureTheory.Integrabl… [b8a638] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ⊤ (empty assumptions) [732a18] | `supporting_lemma` | `covered-proved` | 95 / 0 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ (j : Fin k), MeasureTheory.Integrabl… [483494] | `supporting_lemma` | `covered-proved` | 1 / 99 | 0 / 0 | 0 |
-| `ctx_feature_learning` | 0 < OpenTheory.Generative.ContinuousFe… [510e4c] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ (x : Fin k → ZMod 2), f x ≤ g x [81b678] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∃ i₀, v_TwoLayerNet.W₂ 0 i₀ ≠ 0 ∧ deri… [c3ac9c] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | 0 < r_1 [5013ac] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | v_MvPolynomial.totalDegree < v_Finset.… [6f4d6f] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | (OpenTheory.Generative.ContinuousFeatu… [ccc4fd] | `supporting_lemma` | `covered-proved` | 1 / 98 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∫ (z : α), f z ∂μ = 0 ∧ MeasureTheory.… [09b047] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | 2 ≤ v_Finset.card [c23f5a] | `supporting_lemma` | `covered-proved` | 2 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | OpenTheory.IsOrthoProjector v_Matrix_2… [395fd5] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | ∀ (j : Fin n), ∫ (x : Fin n → ℝ), x j… [34cdac] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | OpenTheory.IsOrthoProjector v_Matrix_2… [cd5fc0] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
-| `ctx_feature_learning` | OpenTheory.IsOrthoProjector v_Matrix_1 [2a45fb] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | deriv v_ActivationFunction.σ 0 = r ∧ v… [48401e] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
-| `ctx_feature_learning` | 0 < r_2 ∧ (r_1 * (r + r_2) + r * (r_1… [f12644] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
-| `ctx_feature_learning` | OpenTheory.Generative.ContinuousFeatur… [26bdff] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
-| `ctx_feature_learning` | (StatLean.StatisticalLearning.sampleLa… [2bcb31] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∫ (z : α), f z ∂μ = 0 ∧ v_Fin ≠ v_Fin_… [60e26a] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | 0 ≤ r [c22664] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ j ∈ v_Finset, r_1 ≤ \|OpenTheory.Gen… [0e1945] | `supporting_lemma` | `covered-proved` | 1 / 98 | 0 / 0 | 0 |
+| `ctx_feature_learning` | 0 < r [9a4379] | `supporting_lemma` | `covered-proved` | 2 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | k_2 ≤ k_1 [ce4ee4] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ (j : Fin k), MeasureTheory.Integrabl… [73c516] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∑ w, g w = 1 ∧ ∑ w, g w * f_2 w ^ 2 =… [fa8605] | `supporting_lemma` | `covered-proved` | 1 / 97 | 0 / 0 | 0 |
+| `ctx_feature_learning` | (1 + r * v_SpectralGap.leading) ^ (2 *… [0d2cdc] | `supporting_lemma` | `covered-proved` | 1 / 99 | 0 / 0 | 0 |
+| `ctx_feature_learning` | 0 < r_2 ∧ r * r_4 ^ 2 < r_2 * r_3 ^ 2… [0b503b] | `supporting_lemma` | `covered-proved` | 1 / 97 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ (r_1 : Fin k_1), OpenTheory.Generati… [8512f0] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | Odd k_1 [4acec6] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ (r : Fin k_1) (j : Fin k), \|(↑k_2)⁻… [5dc473] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | OpenTheory.IsOrthoProjector v_Matrix_2… [04430a] | `supporting_lemma` | `covered-proved` | 1 / 100 | 0 / 0 | 0 |
+| `ctx_feature_learning` | v_Finset.card < k_1 [d5de6b] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ (x : Fin k → ZMod 2), 0 ≤ f x [13a39e] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ h ∈ v_Finset, Measurable (ℓ h) ∧ ∀ h… [00e7ad] | `supporting_lemma` | `covered-proved` | 1 / 99 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ (x : Fin k → ZMod 2), \|f x - g x\|… [0b378c] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | r + r_2 ≠ 0 ∧ r_1 + r_2 ≠ 0 [a9125b] | `supporting_lemma` | `covered-proved` | 3 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | v_Fin ∈ v_Finset [fbff6e] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | 0 < r_2 ∧ 0 ≤ r ∧ r < r_1 ∧ r_3 ≠ 0 [d3d9d3] | `supporting_lemma` | `covered-proved` | 2 / 97 | 0 / 0 | 0 |
+| `ctx_feature_learning` | v_Fin_1 ∉ OpenTheory.Generative.Sparse… [636c01] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ (j : Fin k), MeasureTheory.Integrabl… [b8a638] | `supporting_lemma` | `covered-proved` | 1 / 97 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ⊤ (empty assumptions) [732a18] | `supporting_lemma` | `covered-proved` | 96 / 0 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ (j : Fin k), MeasureTheory.Integrabl… [483494] | `supporting_lemma` | `covered-proved` | 1 / 100 | 0 / 0 | 0 |
+| `ctx_feature_learning` | 0 < OpenTheory.Generative.ContinuousFe… [510e4c] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ (x : Fin k → ZMod 2), f x ≤ g x [81b678] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∃ i₀, v_TwoLayerNet.W₂ 0 i₀ ≠ 0 ∧ deri… [c3ac9c] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | 0 < r_1 [5013ac] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | v_MvPolynomial.totalDegree < v_Finset.… [6f4d6f] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | (OpenTheory.Generative.ContinuousFeatu… [ccc4fd] | `supporting_lemma` | `covered-proved` | 1 / 99 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∫ (z : α), f z ∂μ = 0 ∧ MeasureTheory.… [09b047] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | 2 ≤ v_Finset.card [c23f5a] | `supporting_lemma` | `covered-proved` | 2 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | OpenTheory.IsOrthoProjector v_Matrix_2… [395fd5] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | ∀ (j : Fin n), ∫ (x : Fin n → ℝ), x j… [34cdac] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | OpenTheory.IsOrthoProjector v_Matrix_2… [cd5fc0] | `supporting_lemma` | `covered-proved` | 1 / 97 | 0 / 0 | 0 |
+| `ctx_feature_learning` | OpenTheory.IsOrthoProjector v_Matrix_1 [2a45fb] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | deriv v_ActivationFunction.σ 0 = r ∧ v… [48401e] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_feature_learning` | 0 < r_2 ∧ (r_1 * (r + r_2) + r * (r_1… [f12644] | `supporting_lemma` | `covered-proved` | 1 / 97 | 0 / 0 | 0 |
+| `ctx_feature_learning` | OpenTheory.Generative.ContinuousFeatur… [26bdff] | `supporting_lemma` | `covered-proved` | 1 / 97 | 0 / 0 | 0 |
+| `ctx_feature_learning` | (StatLean.StatisticalLearning.sampleLa… [2bcb31] | `supporting_lemma` | `covered-proved` | 1 / 97 | 0 / 0 | 0 |
 | `ctx_folded_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 2… [ee3d1b] | `opt_error` | `open-frontier` | 0 / 0 | 0 / 0 | 1 |
 | `ctx_folded_modadd` | ⊤ (empty assumptions) [43fb16] | `sample_complexity` | `open-frontier` | 0 / 0 | 0 / 0 | 1 |
 | `ctx_full` | ContinuousYZ(g) ∧ ContinuousXY(f) [7c8da0] | `stability_robustness` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
@@ -5331,76 +5326,49 @@
 | `ctx_full` | LipschitzXY(L₁, f) [8fbda5] | `stability_robustness` | `covered-mixed` | 1 / 1 | 1 / 0 | 1 |
 | `ctx_full` | ⊤ (empty assumptions) [1657e8] | `stability_robustness` | `inherited-disproved` | 0 / 0 | 0 / 4 | 0 |
 | `ctx_full` | ProbLeX(E₁, δ₁) [7fd217] | `stability_robustness` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
+| `ctx_generative_dro` | ∀ (x_1 : α) (z : β), 0 < OpenTheory.Ge… [52a53e] | `distribution_discrepancy` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_generative_dro` | MeasureTheory.IsProbabilityMeasure (ct… [925b45] | `distribution_discrepancy` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_generative_dro` | ∀ (x_1 : α) (z : β), 0 < OpenTheory.Ge… [042c7f] | `distribution_discrepancy` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_generative_dro` | ProbabilityTheory.IsMarkovKernel (ctx.… [a3cbf5] | `distribution_discrepancy` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_generative_dro` | (ctx.marginalGen x).compProd κ = OpenT… [8de569] | `distribution_discrepancy` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_generative_dro` | ∀ (z : α), edist (f z) (g z) ≤ e ∧ ctx… [19c830] | `distribution_discrepancy` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_generative_dro` | InformationTheory.klDiv (OpenTheory.Ge… [d3d26f] | `distribution_discrepancy` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_generative_dro` | Nonempty β ∧ ProbabilityTheory.IsMarko… [d781da] | `distribution_discrepancy` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_generative_dro` | InformationTheory.klDiv ctx.dataLaw (c… [f36c7a] | `distribution_discrepancy` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_generative_dro` | ctx.toMetric.toMeas.dataLaw = OpenTheo… [bb1ce9] | `distribution_discrepancy` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_generative_dro` | ∀ θ ∈ v_Finset, ∀ (z : β × γ), OpenThe… [b1ae84] | `gen_gap` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_generative_dro` | ∀ θ ∈ v_Finset, ∀ (z : β × γ), OpenThe… [b5c131] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | ProbabilityTheory.IsMarkovKernel (ctx.… [40914d] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | Nonempty γ ∧ Nonempty β [51ffdb] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_generative_dro` | NeZero k ∧ 2 ≤ k [a68f04] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | ⊤ (empty assumptions) [8f626b] | `identifiable` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
-| `ctx_generative_dro` | Nonempty β [aaaa83] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | NeZero k [ba9393] | `identifiable` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
-| `ctx_generative_dro` | Nonempty α ∧ MeasureTheory.IsProbabili… [d426da] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | ∀ (x_1 : α) (z : β), 0 < OpenTheory.Ge… [042c7f] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | ProbabilityTheory.IsMarkovKernel (ctx.… [a3cbf5] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | (ctx.marginalGen x).compProd κ = OpenT… [8de569] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_generative_dro` | InformationTheory.klDiv (OpenTheory.Ge… [d3d26f] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | Nonempty β ∧ ProbabilityTheory.IsMarko… [d781da] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_generative_dro` | InformationTheory.klDiv ctx.dataLaw (c… [f36c7a] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | ctx.toMetric.toMeas.dataLaw = OpenTheo… [bb1ce9] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | ∀ θ ∈ v_Finset, ∀ (z : β × γ), OpenThe… [1a8515] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_generative_dro` | ⊤ (empty assumptions) [8f626b] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | Nonempty α [abfe45] | `risk_upper` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_generative_dro` | MeasureTheory.IsProbabilityMeasure (ct… [925b45] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | ∀ (z : α), edist (f z) (g z) ≤ e ∧ ctx… [19c830] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_generative_dro` | ∀ (x_1 : α) (z : β), 0 < OpenTheory.Ge… [52a53e] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_generative_dro` | ProbabilityTheory.IsMarkovKernel (ctx.… [40914d] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_generative_dro` | NeZero k ∧ 2 ≤ k [a68f04] | `risk_upper` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_generative_dro` | ∀ θ ∈ v_Finset, ∀ (z : β × γ), OpenThe… [1a8515] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_generative_dro` | ⊤ (empty assumptions) [8f626b] | `risk_upper` | `covered-mixed` | 1 / 0 | 0 / 1 | 0 |
+| `ctx_generative_dro` | Nonempty α [abfe45] | `risk_upper` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_generative_dro` | NeZero k [ba9393] | `risk_upper` | `covered-mixed` | 0 / 1 | 1 / 0 | 0 |
+| `ctx_generative_dro` | ProbabilityTheory.IsMarkovKernel (ctx.… [40914d] | `supporting_lemma` | `covered-proved` | 2 / 2 | 0 / 0 | 0 |
+| `ctx_generative_dro` | Nonempty γ ∧ Nonempty β [51ffdb] | `supporting_lemma` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
 | `ctx_generative_dro` | ProbabilityTheory.IsMarkovKernel (ctx.… [d82318] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_generative_dro` | ⊤ (empty assumptions) [8f626b] | `supporting_lemma` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
 | `ctx_generative_dro` | Nonempty α ∧ Nonempty β ∧ MeasureTheor… [3a62e9] | `supporting_lemma` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
+| `ctx_generative_dro` | Nonempty β [aaaa83] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_generative_dro` | MeasureTheory.IsFiniteMeasure ctx.data… [51f089] | `supporting_lemma` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
 | `ctx_generative_dro` | ProbabilityTheory.IsMarkovKernel (ctx.… [7e6805] | `supporting_lemma` | `covered-proved` | 2 / 2 | 0 / 0 | 0 |
-| `ctx_generative_dro` | Nonempty α [abfe45] | `supporting_lemma` | `covered-proved` | 2 / 2 | 0 / 0 | 0 |
+| `ctx_generative_dro` | Nonempty α [abfe45] | `supporting_lemma` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_generative_dro` | Nonempty α ∧ MeasureTheory.IsProbabili… [d426da] | `supporting_lemma` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
 | `ctx_info_theory` | ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤… [3674d9] | `bridge_near_transfer` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 [926132] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Ope… [c53ef2] | `gen_gap` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_info_theory` | OpenTheory.Probability.IsCoupling μ μ_… [67492f] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_info_theory` | InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ ∀… [462377] | `minimax_lower` | `covered-proved` | 1 / 18 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ ∧… [4b8c6e] | `minimax_lower` | `covered-proved` | 4 / 7 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (x_2 y : α), edist x_2 y ≤ e ∧ Measu… [b5d5e2] | `minimax_lower` | `covered-proved` | 2 / 14 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ t < k, InformationTheory.klDiv ((Ope… [793ebc] | `minimax_lower` | `covered-proved` | 1 / 14 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ_1 [d22745] | `minimax_lower` | `covered-mixed` | 0 / 6 | 1 / 0 | 0 |
-| `ctx_info_theory` | InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ Me… [5ca786] | `minimax_lower` | `covered-proved` | 3 / 14 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (x : α), μ {x} ≠ 0 → μ_1 {x} ≠ 0 ∧ M… [87301c] | `minimax_lower` | `covered-proved` | 1 / 14 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ_1… [e1ba94] | `minimax_lower` | `covered-proved` | 2 / 15 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure s_1.popu… [88211a] | `minimax_lower` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (θ : β), r ≤ f θ + g θ ∧ Measurable… [e9ff43] | `minimax_lower` | `covered-proved` | 1 / 14 | 0 / 0 | 0 |
-| `ctx_info_theory` | ⊤ (empty assumptions) [f1aff1] | `minimax_lower` | `covered-mixed` | 6 / 0 | 0 / 1 | 0 |
-| `ctx_info_theory` | ∀ (x : α), f x ≤ 1 ∧ ∀ (x : α), 0 ≤ f… [2a9787] | `minimax_lower` | `covered-proved` | 1 / 15 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure s_1.popu… [99d87b] | `minimax_lower` | `covered-proved` | 1 / 7 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure s_1.popu… [c28bf0] | `minimax_lower` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (ω : α), e ≤ f ω + g ω ∧ MeasureTheo… [f2514e] | `minimax_lower` | `covered-proved` | 1 / 14 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure μ ∧ Prob… [89253e] | `minimax_lower` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure μ ∧ Meas… [b4c81b] | `minimax_lower` | `covered-proved` | 4 / 7 | 0 / 0 | 0 |
-| `ctx_info_theory` | ProbabilityTheory.IsMarkovKernel κ_1 ∧… [ffbbb0] | `minimax_lower` | `covered-proved` | 1 / 12 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure μ ∧ Meas… [4919b7] | `minimax_lower` | `covered-proved` | 1 / 12 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasurableSet E [d6bdda] | `minimax_lower` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure μ_1 [961cd0] | `minimax_lower` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_info_theory` | InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ Me… [9fd876] | `minimax_lower` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_info_theory` | μ Set.univ = μ_1 Set.univ ∧ MeasureThe… [38d6cf] | `minimax_lower` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (θ : β), r ≤ f θ + g θ ∧ MeasureTheo… [624bb4] | `minimax_lower` | `covered-proved` | 1 / 16 | 0 / 0 | 0 |
-| `ctx_info_theory` | μ Set.univ = μ_1 Set.univ ∧ MeasureThe… [6c3c00] | `minimax_lower` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ [ef2045] | `minimax_lower` | `covered-mixed` | 0 / 6 | 1 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ_1… [55b6cc] | `minimax_lower` | `covered-proved` | 1 / 14 | 0 / 0 | 0 |
-| `ctx_info_theory` | InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ ∀… [07c32f] | `minimax_lower` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ_1… [2f83b8] | `minimax_lower` | `covered-proved` | 8 / 6 | 0 / 0 | 0 |
-| `ctx_info_theory` | Measurable f [c42928] | `minimax_lower` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (x : α), 0 ≤ f x ∧ f x ≤ r ∧ Measure… [15db36] | `minimax_lower` | `covered-proved` | 1 / 15 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasurableSet E ∧ MeasureTheory.IsFini… [663d56] | `minimax_lower` | `covered-proved` | 1 / 12 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (x : α), f x ≤ r ∧ ∀ (x : α), 0 ≤ f… [4f4d5e] | `minimax_lower` | `covered-proved` | 1 / 15 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Mea… [2b3189] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_info_theory` | ⊤ (empty assumptions) [f1aff1] | `risk_upper` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_info_theory` | NeZero k [c7ea66] | `risk_upper` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_info_theory` | OpenTheory.BinomialTail.binomCdf n k r… [ed0982] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_info_theory` | InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ ∀… [462377] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ_1 [d22745] | `minimax_lower` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ_1… [e1ba94] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (θ : β), r ≤ f θ + g θ ∧ Measurable… [e9ff43] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_info_theory` | ⊤ (empty assumptions) [f1aff1] | `minimax_lower` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_info_theory` | InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ Me… [9fd876] | `minimax_lower` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (θ : β), r ≤ f θ + g θ ∧ MeasureTheo… [624bb4] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ [ef2045] | `minimax_lower` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
+| `ctx_info_theory` | InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ ∀… [07c32f] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ_1… [2f83b8] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_info_theory` | Measurable f ∧ Measurable g [b45a70] | `stability_robustness` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (x_2 y : α), edist x_2 y ≤ e ∧ Measu… [b5d5e2] | `stability_robustness` | `covered-proved` | 2 / 6 | 0 / 0 | 0 |
 | `ctx_info_theory` | Measurable fun p => edist p.1 p.2 ∧ Me… [2975f1] | `stability_robustness` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
 | `ctx_info_theory` | LipschitzWith c f ∧ MeasureTheory.IsPr… [fd00f9] | `stability_robustness` | `covered-proved` | 1 / 7 | 0 / 0 | 0 |
 | `ctx_info_theory` | ⊤ (empty assumptions) [f1aff1] | `stability_robustness` | `covered-proved` | 6 / 0 | 0 / 0 | 0 |
@@ -5410,29 +5378,51 @@
 | `ctx_info_theory` | LipschitzWith c f ∧ MeasureTheory.IsPr… [c1a14b] | `stability_robustness` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
 | `ctx_info_theory` | OpenTheory.Probability.IsCoupling μ μ_… [5978de] | `stability_robustness` | `covered-proved` | 2 / 6 | 0 / 0 | 0 |
 | `ctx_info_theory` | LipschitzWith c f ∧ OpenTheory.Probabi… [5b7388] | `stability_robustness` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
-| `ctx_info_theory` | NeZero k ∧ ∀ (j : Fin k_3), 0 ≤ g j [a05080] | `supporting_lemma` | `covered-proved` | 1 / 22 | 0 / 0 | 0 |
-| `ctx_info_theory` | Function.Injective f [e1af8b] | `supporting_lemma` | `covered-proved` | 1 / 17 | 0 / 0 | 0 |
-| `ctx_info_theory` | k ≤ k_1 [0d8399] | `supporting_lemma` | `covered-proved` | 1 / 17 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 [926132] | `supporting_lemma` | `covered-proved` | 1 / 17 | 0 / 0 | 0 |
-| `ctx_info_theory` | ⊤ (empty assumptions) [f1aff1] | `supporting_lemma` | `covered-proved` | 17 / 0 | 0 / 0 | 0 |
-| `ctx_info_theory` | 0 < k_3 ∧ k_2 ≤ k_3 [9ccf61] | `supporting_lemma` | `covered-proved` | 1 / 17 | 0 / 0 | 0 |
-| `ctx_info_theory` | Measurable (ℓ x) [b0e261] | `supporting_lemma` | `covered-proved` | 1 / 17 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasurableSet E ∧ MeasureTheory.IsProb… [d70c19] | `supporting_lemma` | `covered-proved` | 3 / 18 | 0 / 0 | 0 |
-| `ctx_info_theory` | r ∈ Set.Icc 0 1 [b5a88f] | `supporting_lemma` | `covered-proved` | 1 / 17 | 0 / 0 | 0 |
-| `ctx_info_theory` | OpenTheory.Probability.tvDist (Measure… [d85e0e] | `supporting_lemma` | `covered-proved` | 1 / 18 | 0 / 0 | 0 |
-| `ctx_info_theory` | r ∈ Set.Icc 0 1 ∧ k_1 ≤ k_2 [97b941] | `supporting_lemma` | `covered-proved` | 1 / 18 | 0 / 0 | 0 |
-| `ctx_info_theory` | OpenTheory.BinomialTail.binomCdf n k r… [ed0982] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ [ef2045] | `supporting_lemma` | `covered-proved` | 1 / 17 | 0 / 0 | 0 |
-| `ctx_info_theory` | OpenTheory.Probability.IsCoupling μ μ_… [5978de] | `supporting_lemma` | `covered-proved` | 1 / 17 | 0 / 0 | 0 |
-| `ctx_info_theory` | NeZero k ∧ 0 ≤ r [0897b1] | `supporting_lemma` | `covered-proved` | 2 / 22 | 0 / 0 | 0 |
-| `ctx_info_theory` | OpenTheory.BinomialTail.count E v_Samp… [cb43c7] | `supporting_lemma` | `covered-proved` | 1 / 18 | 0 / 0 | 0 |
-| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ_1… [2f83b8] | `supporting_lemma` | `covered-proved` | 1 / 18 | 0 / 0 | 0 |
-| `ctx_info_theory` | NeZero k [c7ea66] | `supporting_lemma` | `covered-proved` | 5 / 17 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ r <… [d73887] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
-| `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Mea… [c72fd9] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ ∧… [4b8c6e] | `supporting_lemma` | `covered-proved` | 4 / 27 | 0 / 0 | 0 |
+| `ctx_info_theory` | NeZero k ∧ ∀ (j : Fin k_3), 0 ≤ g j [a05080] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ t < k, InformationTheory.klDiv ((Ope… [793ebc] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
+| `ctx_info_theory` | InformationTheory.klDiv μ μ_1 ≠ ⊤ ∧ Me… [5ca786] | `supporting_lemma` | `covered-proved` | 3 / 34 | 0 / 0 | 0 |
+| `ctx_info_theory` | Function.Injective f [e1af8b] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (x : α), μ {x} ≠ 0 → μ_1 {x} ≠ 0 ∧ M… [87301c] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure s_1.popu… [88211a] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | k ≤ k_1 [0d8399] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | OpenTheory.Probability.IsCoupling μ μ_… [67492f] | `supporting_lemma` | `covered-proved` | 1 / 27 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 [926132] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Mea… [2b3189] | `supporting_lemma` | `covered-proved` | 1 / 27 | 0 / 0 | 0 |
+| `ctx_info_theory` | ⊤ (empty assumptions) [f1aff1] | `supporting_lemma` | `covered-proved` | 25 / 0 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (x : α), f x ≤ 1 ∧ ∀ (x : α), 0 ≤ f… [2a9787] | `supporting_lemma` | `covered-proved` | 1 / 35 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure s_1.popu… [99d87b] | `supporting_lemma` | `covered-proved` | 1 / 26 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure s_1.popu… [c28bf0] | `supporting_lemma` | `covered-proved` | 1 / 27 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (ω : α), e ≤ f ω + g ω ∧ MeasureTheo… [f2514e] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
+| `ctx_info_theory` | 0 < k_3 ∧ k_2 ≤ k_3 [9ccf61] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure μ ∧ Prob… [89253e] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure μ ∧ Meas… [b4c81b] | `supporting_lemma` | `covered-proved` | 4 / 26 | 0 / 0 | 0 |
+| `ctx_info_theory` | ProbabilityTheory.IsMarkovKernel κ_1 ∧… [ffbbb0] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_info_theory` | Measurable (ℓ x) [b0e261] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure μ ∧ Meas… [4919b7] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasurableSet E ∧ MeasureTheory.IsProb… [d70c19] | `supporting_lemma` | `covered-proved` | 3 / 27 | 0 / 0 | 0 |
+| `ctx_info_theory` | r ∈ Set.Icc 0 1 [b5a88f] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | OpenTheory.Probability.tvDist (Measure… [d85e0e] | `supporting_lemma` | `covered-proved` | 1 / 26 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasurableSet E [d6bdda] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | r ∈ Set.Icc 0 1 ∧ k_1 ≤ k_2 [97b941] | `supporting_lemma` | `covered-proved` | 1 / 26 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsFiniteMeasure μ_1 [961cd0] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | μ Set.univ = μ_1 Set.univ ∧ MeasureThe… [38d6cf] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_info_theory` | μ Set.univ = μ_1 Set.univ ∧ MeasureThe… [6c3c00] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ [ef2045] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | OpenTheory.Probability.IsCoupling μ μ_… [5978de] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | NeZero k ∧ 0 ≤ r [0897b1] | `supporting_lemma` | `covered-proved` | 2 / 31 | 0 / 0 | 0 |
+| `ctx_info_theory` | OpenTheory.BinomialTail.count E v_Samp… [cb43c7] | `supporting_lemma` | `covered-proved` | 1 / 26 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ_1… [55b6cc] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasureTheory.IsProbabilityMeasure μ_1… [2f83b8] | `supporting_lemma` | `covered-proved` | 8 / 26 | 0 / 0 | 0 |
+| `ctx_info_theory` | NeZero k [c7ea66] | `supporting_lemma` | `covered-proved` | 6 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ r <… [d73887] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_info_theory` | Measurable f [c42928] | `supporting_lemma` | `covered-proved` | 1 / 25 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (z : α), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Mea… [c72fd9] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (x : α), 0 ≤ f x ∧ f x ≤ r ∧ Measure… [15db36] | `supporting_lemma` | `covered-proved` | 1 / 35 | 0 / 0 | 0 |
+| `ctx_info_theory` | MeasurableSet E ∧ MeasureTheory.IsFini… [663d56] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_info_theory` | ∀ (x : α), f x ≤ r ∧ ∀ (x : α), 0 ≤ f… [4f4d5e] | `supporting_lemma` | `covered-proved` | 1 / 35 | 0 / 0 | 0 |
 | `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [b706d8] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_instance_foldedmodularaddition` | s_1 ∈ OpenTheory.Assumptions.Instances… [5a0e3d] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [18210e] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p [8218f9] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p [8218f9] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ ¬q ∣ p [81b4d0] | `supporting_lemma` | `covered-proved` | 5 / 32 | 0 / 0 | 0 |
@@ -5447,7 +5437,7 @@
 | `ctx_instance_foldedmodularaddition` | Odd p ∧ NeZero q ∧ NeZero p [b85dd8] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
 | `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [b19d10] | `supporting_lemma` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
 | `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ p ≤ q [d10342] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [18210e] | `supporting_lemma` | `covered-proved` | 2 / 32 | 0 / 0 | 0 |
+| `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [18210e] | `supporting_lemma` | `covered-proved` | 3 / 32 | 0 / 0 | 0 |
 | `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p [8218f9] | `supporting_lemma` | `covered-mixed` | 21 / 11 | 2 / 1 | 0 |
 | `ctx_instance_foldedmodularaddition` | NeZero q ∧ OpenTheory.Assumptions.Inst… [a52fc9] | `supporting_lemma` | `covered-proved` | 1 / 43 | 0 / 0 | 0 |
 | `ctx_instance_foldedmodularaddition` | NeZero q ∧ NeZero p ∧ Nat.Prime q ∧ q… [502894] | `supporting_lemma` | `covered-mixed` | 0 / 33 | 1 / 0 | 0 |
@@ -5479,57 +5469,55 @@
 | `ctx_l3_contexts` | OpenTheory.Grammar.Properties.IsPositi… [efc118] | `approx_error` | `covered-proved` | 2 / 15 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | v_MLP.first.bias = 0 ∧ v_MLP.second.bi… [07a478] | `approx_error` | `covered-proved` | 1 / 15 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | v_Tensor_1 = 0 [7747fb] | `approx_error` | `covered-mixed` | 0 / 15 | 1 / 0 | 0 |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) [8a6efd] | `bridge_whitebox` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.OnRegion.certify v_Net v_Ru… [63a507] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | Nonempty α ∧ Nonempty β ∧ MeasureTheor… [dc4087] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Generative.GuardedContamina… [b2a198] | `identifiable` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) [8a6efd] | `identifiable` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
-| `ctx_l3_contexts` | ProbabilityTheory.IsMarkovKernel κ [d4cd34] | `identifiable` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Generative.GuardedSelection… [b98d5c] | `identifiable` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | MeasureTheory.IsProbabilityMeasure ctx… [87662a] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Generative.GuardedWithoutRe… [1147a8] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | MeasureTheory.IsProbabilityMeasure ctx… [c0c637] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) [8a6efd] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) [8a6efd] | `bridge_whitebox` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.OnRegion.certify v_Net v_Ru… [63a507] | `bridge_whitebox` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) [8a6efd] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_l3_contexts` | OpenTheory.OnRegion.certify v_Net v_Ru… [a6f8c4] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ac… [0dc0ca] | `supporting_lemma` | `covered-proved` | 2 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Gr… [cbc8f0] | `supporting_lemma` | `covered-proved` | 3 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ga… [1a164a] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Tr… [abf608] | `supporting_lemma` | `covered-proved` | 2 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.De… [9d7960] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | k_2 > 0 ∧ k > 0 ∧ OpenTheory.Assumptio… [64b17f] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Si… [b3b5bd] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ∃ decode, ∀ (θ : α), f θ = (OpenTheory… [5af2a7] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | v_List.length = k [f3b694] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.LS… [fdb750] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ar… [d73839] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | v_MLP.first.bias = 0 ∧ v_MLP.second.bi… [7248b1] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ∃ decode, ∀ (θ : α), f θ = (OpenTheory… [f85a73] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ∀ (t : ℕ) (h : Fin t → α × β), ctx.lea… [80a205] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | k_1 > 0 ∧ k_3 > 0 ∧ OpenTheory.Assumpt… [b58b9f] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.He… [caf15d] | `supporting_lemma` | `covered-proved` | 2 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Re… [460687] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ∀ (i : Fin k), (f i).bias = 0 ∧ 0 < r [0a22a5] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) [8a6efd] | `supporting_lemma` | `covered-proved` | 20 / 0 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | k_1 > 0 ∧ OpenTheory.Assumptions.Archi… [bd8cf6] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ca… [8819ed] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ∀ (θ : α), (g θ).second.bias = 0 ∧ ∀ (… [002029] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ∃ decode, ∀ (θ : α), f θ = (OpenTheory… [120546] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ca… [1281ba] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k),… [4b2c4e] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ac… [c8900e] | `supporting_lemma` | `covered-proved` | 2 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.RN… [9a58af] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ar… [962d84] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Exact.InBox v_Box v_Tensor… [298b22] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ∃ hstar ∈ v_Finset, ∀ (t : Fin k), hst… [48aae3] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ∀ (θ : α), (g θ).first.bias = 0 ∧ ∀ (θ… [fd658c] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.He… [9fd40c] | `supporting_lemma` | `covered-proved` | 2 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.GR… [210b0f] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.RN… [c8630d] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | ∀ (θ : α), (f_2 θ).bias = 0 ∧ ∀ (θ : α… [79d9a3] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Si… [56aee4] | `supporting_lemma` | `covered-proved` | 1 / 20 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ac… [0dc0ca] | `supporting_lemma` | `covered-proved` | 2 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Gr… [cbc8f0] | `supporting_lemma` | `covered-proved` | 3 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ga… [1a164a] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Tr… [abf608] | `supporting_lemma` | `covered-proved` | 2 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.De… [9d7960] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | k_2 > 0 ∧ k > 0 ∧ OpenTheory.Assumptio… [64b17f] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Si… [b3b5bd] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | Nonempty α ∧ Nonempty β ∧ MeasureTheor… [dc4087] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ∃ decode, ∀ (θ : α), f θ = (OpenTheory… [5af2a7] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | v_List.length = k [f3b694] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.LS… [fdb750] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ar… [d73839] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | v_MLP.first.bias = 0 ∧ v_MLP.second.bi… [7248b1] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ∃ decode, ∀ (θ : α), f θ = (OpenTheory… [f85a73] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ∀ (t : ℕ) (h : Fin t → α × β), ctx.lea… [80a205] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | k_1 > 0 ∧ k_3 > 0 ∧ OpenTheory.Assumpt… [b58b9f] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.He… [caf15d] | `supporting_lemma` | `covered-proved` | 2 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Generative.GuardedContamina… [b2a198] | `supporting_lemma` | `covered-proved` | 2 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Re… [460687] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ∀ (i : Fin k), (f i).bias = 0 ∧ 0 < r [0a22a5] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) [8a6efd] | `supporting_lemma` | `covered-mixed` | 21 / 0 | 0 / 1 | 0 |
+| `ctx_l3_contexts` | k_1 > 0 ∧ OpenTheory.Assumptions.Archi… [bd8cf6] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ProbabilityTheory.IsMarkovKernel κ [d4cd34] | `supporting_lemma` | `covered-mixed` | 0 / 21 | 1 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ca… [8819ed] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ∀ (θ : α), (g θ).second.bias = 0 ∧ ∀ (… [002029] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Generative.GuardedSelection… [b98d5c] | `supporting_lemma` | `covered-proved` | 2 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ∃ decode, ∀ (θ : α), f θ = (OpenTheory… [120546] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ca… [1281ba] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k),… [4b2c4e] | `supporting_lemma` | `covered-proved` | 1 / 22 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | MeasureTheory.IsProbabilityMeasure ctx… [87662a] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ac… [c8900e] | `supporting_lemma` | `covered-proved` | 2 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.RN… [9a58af] | `supporting_lemma` | `covered-proved` | 1 / 22 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Ar… [962d84] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Exact.InBox v_Box v_Tensor… [298b22] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Generative.GuardedWithoutRe… [1147a8] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ∃ hstar ∈ v_Finset, ∀ (t : Fin k), hst… [48aae3] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ∀ (θ : α), (g θ).first.bias = 0 ∧ ∀ (θ… [fd658c] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.He… [9fd40c] | `supporting_lemma` | `covered-proved` | 2 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.GR… [210b0f] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | MeasureTheory.IsProbabilityMeasure ctx… [c0c637] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.RN… [c8630d] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | ∀ (θ : α), (f_2 θ).bias = 0 ∧ ∀ (θ : α… [79d9a3] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.Si… [56aee4] | `supporting_lemma` | `covered-proved` | 1 / 21 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero k [d8c603] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | ∀ᶠ (p : ℕ) in Filter.atTop, ↑(g p) ≤ ↑… [2ffdfb] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 0 < r [a6a053] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ k ∧ 2 * p ≤… [01a2ac] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero p ∧ Real.log (1 / r_1) / (8 * r… [1be4d3] | `bridge_blackbox` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `bridge_blackbox` | `covered-proved` | 5 / 0 | 0 / 0 | 0 |
@@ -5547,81 +5535,53 @@
 | `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [667ca6] | `bridge_near_transfer` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [111146] | `bridge_untestable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | OpenTheory.Assumptions.Architecture.Ar… [79ca4e] | `bridge_untestable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Bridge.Instances… [d54db1] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `bridge_whitebox` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Bridge.Instances… [8303d9] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Architecture.Ar… [a873f1] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Bridge.Instances.ModArith.T… [33921a] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 [55159c] | `bridge_whitebox` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 /… [aab774] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k [52a81a] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p [0caff9] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [ea4c62] | `identifiable` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [7cbb10] | `identifiable` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p [4799ac] | `identifiable` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [ca16c8] | `identifiable` | `covered-proved` | 1 / 5 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ k [2d4ba4] | `identifiable` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [ac7708] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), OpenThe… [a3a0d7] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1… [6b8b7c] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [2a00e0] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [29c86f] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17… [9bcf30] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 /… [aab774] | `minimax_lower` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ… [aced21] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (a b : ZMod p), OpenTheory.Generativ… [f6d686] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ¬q ∣ p ∧ 2 ≤ q ∧… [ec651b] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [1a1ac4] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n… [ef034b] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 6 ≤ p ∧ z ≠ z_1 [051b83] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [1f0cf0] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [a9c579] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1… [40c57f] | `minimax_lower` | `covered-proved` | 2 / 3 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [851a59] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (π : Equiv.Perm (ZMod p)), OpenTheor… [3daa0c] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p [502643] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ… [995d33] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), OpenThe… [f5abaa] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | MeasurableSet {x \| ∀ (i : Fin n), f (… [9c1709] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [30b8cc] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [168d61] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [ea4c62] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ ↑n ≤ ↑p / 12 * Rea… [ce08f3] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 4 ≤ p [0c5a60] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (f : ZMod p × ZMod p → ZMod q) (π_in… [2d5a57] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [2ce606] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (b : ZMod p), v_SparseMoE.route (z,… [6c9870] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ↑n * (↑(Fintype.card β) / e.toReal) *… [6bc1df] | `minimax_lower` | `covered-proved` | 1 / 6 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ᶠ (p : ℕ) in Filter.atTop, ↑(f p) ≤ ↑… [51320e] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z… [0352d5] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 144 * q < p ∧ Na… [7f7896] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [7cbb10] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n… [609267] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 4 ≤ p [363933] | `minimax_lower` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (π_in : Equiv.Perm (ZMod p)), OpenTh… [cb9c42] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [61923b] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ ↑k ≤ ↑p / 12 * Rea… [4b82c6] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [e60126] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (π : Equiv.Perm (ZMod p)), e ≤ (f π)… [4ae4a0] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n… [93d0c6] | `minimax_lower` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1… [bc646c] | `minimax_lower` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [65d685] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [54ecb2] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 6 ≤ p [5d74fd] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [5f688c] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [c90f80] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [16862f] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [a1f522] | `minimax_lower` | `covered-proved` | 3 / 3 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [421ec7] | `minimax_lower` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5… [da3691] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [1d9cec] | `minimax_lower` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_1 (… [9b0977] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [693e35] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Generative.Guard… [a7fe13] | `minimax_lower` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), OpenThe… [0efe57] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [071840] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [c09f56] | `minimax_lower` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Bridge.Instances… [d54db1] | `bridge_whitebox` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `bridge_whitebox` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Bridge.Instances… [8303d9] | `bridge_whitebox` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Architecture.Ar… [a873f1] | `bridge_whitebox` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Bridge.Instances.ModArith.T… [33921a] | `bridge_whitebox` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), OpenThe… [a3a0d7] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [29c86f] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17… [9bcf30] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 /… [aab774] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ… [aced21] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b : ZMod p), OpenTheory.Generativ… [f6d686] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ¬q ∣ p ∧ 2 ≤ q ∧… [ec651b] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [1a1ac4] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n… [ef034b] | `minimax_lower` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 6 ≤ p ∧ z ≠ z_1 [051b83] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [851a59] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (π : Equiv.Perm (ZMod p)), OpenTheor… [3daa0c] | `minimax_lower` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p [502643] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), ∑ j, ℓ… [995d33] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), OpenThe… [f5abaa] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [30b8cc] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [168d61] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [ea4c62] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ ↑n ≤ ↑p / 12 * Rea… [ce08f3] | `minimax_lower` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (f : ZMod p × ZMod p → ZMod q) (π_in… [2d5a57] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (b : ZMod p), v_SparseMoE.route (z,… [6c9870] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ↑n * (↑(Fintype.card β) / e.toReal) *… [6bc1df] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ᶠ (p : ℕ) in Filter.atTop, ↑(f p) ≤ ↑… [51320e] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z… [0352d5] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [7cbb10] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n… [609267] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (π_in : Equiv.Perm (ZMod p)), OpenTh… [cb9c42] | `minimax_lower` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [61923b] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ ↑k ≤ ↑p / 12 * Rea… [4b82c6] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (π : Equiv.Perm (ZMod p)), e ≤ (f π)… [4ae4a0] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ ↑n… [93d0c6] | `minimax_lower` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [65d685] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [54ecb2] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [5f688c] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [c90f80] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), OpenTheory.Generat… [16862f] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [421ec7] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [1d9cec] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b c : ZMod p), ∑ j, ℓ c j * ℓ_1 (… [9b0977] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Generative.Guard… [a7fe13] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (a b c : ZMod p), OpenThe… [0efe57] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [c09f56] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero q ∧ ℓ = OpenTheory.Generative.M… [726d34] | `opt_error` | `covered-proved` | 1 / 7 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ r_3… [89067b] | `opt_error` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Real.log ((∑ y,… [ae1b17] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
@@ -5633,179 +5593,189 @@
 | `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1… [3caf7c] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 2 ≤ k ∧ 5 ≤ p… [75db42] | `opt_error` | `open-frontier` | 0 / 0 | 0 / 0 | 1 |
 | `ctx_relabelled_modadd` | NeZero q ∧ Real.log ((∑ y, ∑ j, (0 - 1… [814c11] | `opt_error` | `covered-proved` | 6 / 1 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [b53ffc] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ s ∈ OpenTheory.Assumptions.… [2ed8a0] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `risk_upper` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 4 ≤ p [0c5a60] | `regret` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Generative.Guard… [641c63] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p [0caff9] | `risk_upper` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
 | `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Generative.Guard… [0aabb4] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | s ∈ OpenTheory.Bridge.RetaskBound (Ope… [779d17] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p [4799ac] | `risk_upper` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [6bf783] | `risk_upper` | `covered-proved` | 3 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [2e6e77] | `risk_upper` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [1708ce] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q < p [97d01c] | `risk_upper` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ q [168d17] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [5ab112] | `risk_upper` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p [e79553] | `risk_upper` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [071840] | `risk_upper` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [6bf783] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ ↑q * ↑q… [8894cc] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 0 < r ∧… [67d82b] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | ∀ (d : StatLean.StatisticalLearning.Sa… [b63e39] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `stability_robustness` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ q [fdda9a] | `stability_robustness` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Instances.ModArith.Robustne… [fdffe8] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k [52a81a] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p [0caff9] | `stability_robustness` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p [502643] | `stability_robustness` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ p ∧… [0d405f] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (i : ZMod p), \|g i\| ≤ 1 / (50 * ↑p… [5c3c0a] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Instances.ModArith.Robustne… [6eb016] | `stability_robustness` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Instances.ModAri… [38bb2f] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [ce2806] | `supporting_lemma` | `covered-proved` | 1 / 195 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p [8f8f84] | `supporting_lemma` | `covered-proved` | 2 / 235 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (k : Fin p), v_TwoLayerFactorState.a… [6443d9] | `supporting_lemma` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [b9ace2] | `supporting_lemma` | `covered-proved` | 1 / 197 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 3 ≤ p [152c30] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [2790ef] | `supporting_lemma` | `covered-proved` | 1 / 251 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.A… [1bc08e] | `supporting_lemma` | `covered-proved` | 1 / 237 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [47ea0e] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Gener… [488a21] | `supporting_lemma` | `covered-proved` | 2 / 242 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ k_1 ≤ k [a32dbb] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0… [ebeaec] | `supporting_lemma` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 8 * OpenTheory.Generative.F… [d07afc] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0… [424598] | `supporting_lemma` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 0 ≤ r [8e811c] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ 0 <… [761f05] | `supporting_lemma` | `covered-proved` | 1 / 245 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (s : Fin (4 * p)), ↑s < 2… [c31247] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1… [72baff] | `supporting_lemma` | `covered-proved` | 1 / 244 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Generative.Relab… [b53092] | `supporting_lemma` | `covered-proved` | 7 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 [515563] | `supporting_lemma` | `covered-proved` | 7 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ↑k * (6 / ↑p) ≤ Real.log ↑(… [3c3859] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2 ∧ 2… [f6ece6] | `supporting_lemma` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17… [26d566] | `supporting_lemma` | `covered-mixed` | 1 / 249 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [8c39d7] | `supporting_lemma` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ q ∧ 2 ≤ p [2071a4] | `supporting_lemma` | `covered-proved` | 1 / 242 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | Nonempty β ∧ e ≤ 1 [e8e143] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 2 ≤ p [5b43f0] | `supporting_lemma` | `covered-mixed` | 2 / 39 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | Nat.Prime k ∧ k < p [d8c604] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 1 ≤ r ∧ MeasurableSet E ∧ MeasureTheor… [236d68] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | v_String ∈ OpenTheory.Bridge.Instances… [5ca419] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `supporting_lemma` | `covered-mixed` | 39 / 0 | 2 / 4 | 0 |
-| `ctx_relabelled_modadd` | ∀ h ∈ OpenTheory.Assumptions.Instances… [4b857b] | `supporting_lemma` | `covered-proved` | 1 / 248 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [0fbd25] | `supporting_lemma` | `covered-proved` | 1 / 194 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [f95923] | `supporting_lemma` | `covered-proved` | 1 / 194 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [d5f084] | `supporting_lemma` | `covered-proved` | 1 / 237 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * R… [6f9fe9] | `supporting_lemma` | `covered-proved` | 2 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [d3496b] | `supporting_lemma` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.ExpandedAssumpti… [9c846c] | `supporting_lemma` | `covered-proved` | 1 / 199 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [b2ef18] | `supporting_lemma` | `covered-mixed` | 0 / 193 | 1 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p ∧ 2 ≤ q ∧… [e5c894] | `supporting_lemma` | `covered-proved` | 1 / 245 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | v_Fin ≠ v_Fin_1 ∧ r_1 ≤ f v_Fin - f v_… [4db4f4] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ 1… [9dadb8] | `supporting_lemma` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [e8cdaf] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p [9281ba] | `supporting_lemma` | `covered-mixed` | 1 / 188 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k [52a81a] | `supporting_lemma` | `covered-proved` | 4 / 188 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 2 ≤ k ∧ 0 < r ∧ r ≤ 1 [3c0dd4] | `supporting_lemma` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | v_TwoLayerFactorState.b x = √(f x) ∧ v… [414e28] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 < r_2… [3c7d4d] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ 0 < r ∧ r ≤ 1 [3321be] | `supporting_lemma` | `covered-mixed` | 1 / 188 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero p [0caff9] | `supporting_lemma` | `covered-mixed` | 148 / 39 | 1 / 3 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ∃ f_1 ∈ OpenTheo… [7a8cee] | `supporting_lemma` | `covered-proved` | 1 / 245 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ π_1 ≠ π_2 [bdf125] | `supporting_lemma` | `covered-proved` | 1 / 238 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.RelabelledModAdd… [9f5e5e] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero k [d8c603] | `supporting_lemma` | `covered-proved` | 7 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p [502643] | `supporting_lemma` | `covered-mixed` | 3 / 189 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.ExpandedAssumpti… [4fff8e] | `supporting_lemma` | `covered-proved` | 1 / 192 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (a b : ZMod p), OpenTheory.Generativ… [2288fe] | `supporting_lemma` | `covered-proved` | 1 / 237 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1)… [1d9ef6] | `supporting_lemma` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ q ∧ q < p [80ac23] | `supporting_lemma` | `covered-proved` | 1 / 237 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ r ≤ 1 / 2 ∧ 0 < r_2 ∧ r * (… [a77907] | `supporting_lemma` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [e61d85] | `supporting_lemma` | `covered-proved` | 1 / 194 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Generative.Relab… [0c3973] | `supporting_lemma` | `covered-proved` | 1 / 236 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ 8 * ↑p * Re… [05bad3] | `supporting_lemma` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 5 ≤ k ∧ Nat.Prime k ∧ Nat.Prime k_1 ∧… [a8c4c7] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1)… [bae114] | `supporting_lemma` | `covered-proved` | 1 / 43 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [168d61] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [607a45] | `supporting_lemma` | `covered-mixed` | 0 / 250 | 1 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r [2bee73] | `supporting_lemma` | `covered-mixed` | 1 / 236 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ ↑n ≤ ↑p / 12 * Rea… [ce08f3] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | k_2 ≤ k * k ∧ k_1 ≤ k * k ∧ 2 * (3 * k… [cfda4f] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 4 ≤ p [0c5a60] | `supporting_lemma` | `covered-proved` | 3 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 0 ≤ r ∧ r ≤ 1 [1dcc7f] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ r_4… [ef9d7d] | `supporting_lemma` | `covered-proved` | 1 / 191 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (k : Fin p), v_TwoLayerFactorState.b… [eb2e23] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (i : Fin k), f i ∉ OpenTheory.Genera… [8500c5] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | v_Prod ∉ OpenTheory.Generative.FoldedM… [2122dc] | `supporting_lemma` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ r ≠ 0 ∧ 2 ≤ p [21ea69] | `supporting_lemma` | `covered-proved` | 1 / 192 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ π_1 ≠ π_2 [62b06a] | `supporting_lemma` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z… [0352d5] | `supporting_lemma` | `covered-proved` | 4 / 257 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p [1b899a] | `supporting_lemma` | `covered-proved` | 2 / 240 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 8 * ↑p * Real.log (4 * ↑p /… [e56cb9] | `supporting_lemma` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 1 ≤ k [41ef94] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p [4799ac] | `supporting_lemma` | `covered-mixed` | 48 / 187 | 1 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 * p ≤ k_1 ∧ 1… [29ef90] | `supporting_lemma` | `covered-proved` | 1 / 244 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [6bf783] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [6a677c] | `supporting_lemma` | `covered-proved` | 1 / 249 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [8bbd2b] | `supporting_lemma` | `covered-proved` | 1 / 250 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ f ∈ OpenTheory.Assumptions.… [6b626e] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (d : StatLean.StatisticalLearning.Sa… [54c590] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k [af2d45] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ r + (↑p - 1) * r_1 ≠ 0 ∧ r… [d30b98] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [b69f1d] | `supporting_lemma` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 2 * 3 ^ 14 ≤ p [a23d9e] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 2 ≤ k [a8f0dc] | `supporting_lemma` | `covered-proved` | 3 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (y : ZMod q) (j : Fin (2 * p)), Open… [09cadf] | `supporting_lemma` | `covered-proved` | 1 / 243 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r [95c725] | `supporting_lemma` | `covered-mixed` | 1 / 187 | 0 / 2 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ r * (1 + r_1) <… [0406e8] | `supporting_lemma` | `covered-proved` | 1 / 237 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (u : ℝ), HasDerivAt f (g u) u ∧ NeZe… [fa32cb] | `supporting_lemma` | `covered-proved` | 3 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ↑v_Fin ≠ 0 [fc0d60] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 2 * k_1 ≤ k * k ∧ 8 ≤ k [b248a1] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q < p [97d01c] | `supporting_lemma` | `covered-mixed` | 2 / 235 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero k ∧ NeZero p ∧ k < p [fd1bda] | `supporting_lemma` | `covered-proved` | 1 / 196 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod… [9f2ed7] | `supporting_lemma` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [059b68] | `supporting_lemma` | `covered-proved` | 1 / 248 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero k ∧ NeZero p [b09fb3] | `supporting_lemma` | `covered-proved` | 2 / 194 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.A… [91186a] | `supporting_lemma` | `covered-proved` | 2 / 242 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ h ∈ OpenTheory.Assumptions.Instances… [2678f5] | `supporting_lemma` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 12 ≤ k ∧ 2 * k_1 ≤ k * k [fb9805] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.ExpandedAssumpti… [1741a8] | `supporting_lemma` | `covered-proved` | 1 / 251 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (d : StatLean.Statistical… [d7f1c7] | `supporting_lemma` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ (OpenTheory.Probability.tvD… [da4e14] | `supporting_lemma` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [6780a1] | `supporting_lemma` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero k ∧ 2 ≤ k [3e8236] | `supporting_lemma` | `covered-proved` | 1 / 49 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ r < r_1 [a617e3] | `supporting_lemma` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ↑n ≤ ↑p / 8 * Re… [3c99bb] | `supporting_lemma` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [be9fef] | `supporting_lemma` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [8df7a8] | `supporting_lemma` | `covered-proved` | 2 / 250 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [5ab112] | `supporting_lemma` | `covered-mixed` | 7 / 238 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ π 0 [dac923] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ Differentiable ℝ f [2014bc] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 ∧ 5 ≤ p [61fb4c] | `supporting_lemma` | `covered-proved` | 1 / 194 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ r_1 ≠ 0 [7d3f4a] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [7f1921] | `supporting_lemma` | `covered-proved` | 1 / 248 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | k_2 ≤ k * k ∧ 2 * (3 * k - 3) - 6 ≤ k_… [f66203] | `supporting_lemma` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p [e79553] | `supporting_lemma` | `covered-mixed` | 1 / 187 | 0 / 1 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17… [730213] | `supporting_lemma` | `covered-proved` | 3 / 250 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (i : Fin k), v_LTISSM.A_d… [57eeca] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Instances.ModAri… [09977e] | `supporting_lemma` | `covered-proved` | 1 / 188 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5… [da3691] | `supporting_lemma` | `covered-proved` | 4 / 245 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (a b : ZMod p), OpenTheory.Generativ… [a6e444] | `supporting_lemma` | `covered-proved` | 1 / 192 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [8b60cd] | `supporting_lemma` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [ca16c8] | `supporting_lemma` | `covered-proved` | 1 / 241 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [b33328] | `supporting_lemma` | `covered-proved` | 1 / 235 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [dd6925] | `supporting_lemma` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | ∀ (k : Fin p), v_TwoLayerFactorState.a… [b92c5e] | `supporting_lemma` | `covered-proved` | 1 / 237 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 2 * p ≤ k_1 ∧ 1 ≤ k [d340e0] | `supporting_lemma` | `covered-proved` | 3 / 192 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | 0 < r [a6a053] | `supporting_lemma` | `covered-mixed` | 0 / 39 | 0 / 2 | 0 |
-| `ctx_relabelled_modadd` | ∀ h ∈ OpenTheory.Assumptions.Instances… [164158] | `supporting_lemma` | `covered-proved` | 2 / 249 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ (OpenTheory.Prob… [b99aa5] | `supporting_lemma` | `covered-proved` | 1 / 238 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ k [2d4ba4] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [cc1b07] | `supporting_lemma` | `covered-proved` | 1 / 247 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 [55159c] | `supporting_lemma` | `covered-proved` | 2 / 190 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod… [f6dd62] | `supporting_lemma` | `covered-proved` | 1 / 238 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero p ∧ ∃ f_1 ∈ OpenTheory.Assumpti… [fa8fb8] | `supporting_lemma` | `covered-proved` | 1 / 187 | 0 / 0 | 0 |
-| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ OpenTheory.G… [b87949] | `supporting_lemma` | `covered-proved` | 1 / 236 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ p ∧… [0d405f] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [ac7708] | `supporting_lemma` | `covered-proved` | 1 / 251 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [ce2806] | `supporting_lemma` | `covered-proved` | 1 / 201 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p [8f8f84] | `supporting_lemma` | `covered-proved` | 2 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (k : Fin p), v_TwoLayerFactorState.a… [6443d9] | `supporting_lemma` | `covered-proved` | 1 / 192 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [b9ace2] | `supporting_lemma` | `covered-proved` | 1 / 203 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 3 ≤ p [152c30] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [2790ef] | `supporting_lemma` | `covered-proved` | 1 / 257 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.A… [1bc08e] | `supporting_lemma` | `covered-proved` | 1 / 242 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [47ea0e] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1… [6b8b7c] | `supporting_lemma` | `covered-proved` | 2 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [b53ffc] | `supporting_lemma` | `covered-proved` | 1 / 256 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Gener… [488a21] | `supporting_lemma` | `covered-proved` | 2 / 247 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ k_1 ≤ k [a32dbb] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0… [ebeaec] | `supporting_lemma` | `covered-proved` | 1 / 253 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 8 * OpenTheory.Generative.F… [d07afc] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 0… [424598] | `supporting_lemma` | `covered-proved` | 1 / 253 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [2a00e0] | `supporting_lemma` | `covered-proved` | 1 / 191 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 0 ≤ r [8e811c] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ r ≤ 1 / 2 ∧ 0 <… [761f05] | `supporting_lemma` | `covered-proved` | 1 / 253 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (s : Fin (4 * p)), ↑s < 2… [c31247] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r * (1 + r_1… [72baff] | `supporting_lemma` | `covered-proved` | 1 / 251 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Generative.Relab… [b53092] | `supporting_lemma` | `covered-proved` | 7 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 [515563] | `supporting_lemma` | `covered-proved` | 7 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ↑k * (6 / ↑p) ≤ Real.log ↑(… [3c3859] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r ≤ 1 / 2 ∧ r_3 < 1 / 2 ∧ 2… [f6ece6] | `supporting_lemma` | `covered-proved` | 1 / 199 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ e ≤ 1 ∧ ENNReal.ofReal (6 /… [aab774] | `supporting_lemma` | `covered-proved` | 1 / 193 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17… [26d566] | `supporting_lemma` | `covered-mixed` | 1 / 255 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [8c39d7] | `supporting_lemma` | `covered-proved` | 1 / 254 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ q ∧ 2 ≤ p [2071a4] | `supporting_lemma` | `covered-proved` | 1 / 249 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | Nonempty β ∧ e ≤ 1 [e8e143] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 ≤ p [5b43f0] | `supporting_lemma` | `covered-mixed` | 2 / 41 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | Nat.Prime k ∧ k < p [d8c604] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 1 ≤ r ∧ MeasurableSet E ∧ MeasureTheor… [236d68] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ s ∈ OpenTheory.Assumptions.… [2ed8a0] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | v_String ∈ OpenTheory.Bridge.Instances… [5ca419] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ⊤ (empty assumptions) [55a92e] | `supporting_lemma` | `covered-mixed` | 41 / 0 | 2 / 6 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 2 ≤ q [fdda9a] | `supporting_lemma` | `covered-proved` | 2 / 243 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ h ∈ OpenTheory.Assumptions.Instances… [4b857b] | `supporting_lemma` | `covered-proved` | 1 / 254 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [0fbd25] | `supporting_lemma` | `covered-proved` | 1 / 200 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [f95923] | `supporting_lemma` | `covered-proved` | 1 / 200 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [d5f084] | `supporting_lemma` | `covered-proved` | 1 / 243 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ᶠ (p : ℕ) in Filter.atTop, 8 * ↑p * R… [6f9fe9] | `supporting_lemma` | `covered-proved` | 2 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [d3496b] | `supporting_lemma` | `covered-proved` | 1 / 192 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.ExpandedAssumpti… [9c846c] | `supporting_lemma` | `covered-proved` | 1 / 206 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [b2ef18] | `supporting_lemma` | `covered-mixed` | 0 / 199 | 1 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [1f0cf0] | `supporting_lemma` | `covered-proved` | 2 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p ∧ 2 ≤ q ∧… [e5c894] | `supporting_lemma` | `covered-proved` | 1 / 253 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [a9c579] | `supporting_lemma` | `covered-proved` | 1 / 241 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | v_Fin ≠ v_Fin_1 ∧ r_1 ≤ f v_Fin - f v_… [4db4f4] | `supporting_lemma` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ 1… [9dadb8] | `supporting_lemma` | `covered-proved` | 1 / 198 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [e8cdaf] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p [9281ba] | `supporting_lemma` | `covered-mixed` | 1 / 191 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Instances.ModArith.Robustne… [fdffe8] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 1 ≤ k [52a81a] | `supporting_lemma` | `covered-proved` | 5 / 191 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 ≤ k ∧ 0 < r ∧ r ≤ 1 [3c0dd4] | `supporting_lemma` | `covered-proved` | 1 / 45 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | v_TwoLayerFactorState.b x = √(f x) ∧ v… [414e28] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r * (1 + r_1) ∧ 0 < r_2… [3c7d4d] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1… [40c57f] | `supporting_lemma` | `covered-proved` | 2 / 43 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ 0 < r ∧ r ≤ 1 [3321be] | `supporting_lemma` | `covered-mixed` | 1 / 192 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | NeZero p [0caff9] | `supporting_lemma` | `covered-mixed` | 149 / 41 | 1 / 5 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ∃ f_1 ∈ OpenTheo… [7a8cee] | `supporting_lemma` | `covered-proved` | 1 / 250 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p ∧ π_1 ≠ π_2 [bdf125] | `supporting_lemma` | `covered-proved` | 1 / 243 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.RelabelledModAdd… [9f5e5e] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero k [d8c603] | `supporting_lemma` | `covered-proved` | 7 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p [502643] | `supporting_lemma` | `covered-mixed` | 5 / 192 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.ExpandedAssumpti… [4fff8e] | `supporting_lemma` | `covered-proved` | 1 / 196 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b : ZMod p), OpenTheory.Generativ… [2288fe] | `supporting_lemma` | `covered-proved` | 1 / 245 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1)… [1d9ef6] | `supporting_lemma` | `covered-proved` | 1 / 44 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ q ∧ q < p [80ac23] | `supporting_lemma` | `covered-proved` | 1 / 243 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r ≤ 1 / 2 ∧ 0 < r_2 ∧ r * (… [a77907] | `supporting_lemma` | `covered-proved` | 1 / 199 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [e61d85] | `supporting_lemma` | `covered-proved` | 1 / 200 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Generative.Relab… [0c3973] | `supporting_lemma` | `covered-proved` | 1 / 241 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ 8 * ↑p * Re… [05bad3] | `supporting_lemma` | `covered-proved` | 1 / 199 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 5 ≤ k ∧ Nat.Prime k ∧ Nat.Prime k_1 ∧… [a8c4c7] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | MeasurableSet {x \| ∀ (i : Fin n), f (… [9c1709] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 ≤ k ∧ k_2 ≤ k * k ∧ 2 * (2 * k - 1)… [bae114] | `supporting_lemma` | `covered-proved` | 1 / 45 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [168d61] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [ea4c62] | `supporting_lemma` | `covered-proved` | 1 / 255 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [607a45] | `supporting_lemma` | `covered-mixed` | 0 / 256 | 1 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 0 < r [2bee73] | `supporting_lemma` | `covered-mixed` | 1 / 242 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 17 ≤ p ∧ ↑n ≤ ↑p / 12 * Rea… [ce08f3] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | k_2 ≤ k * k ∧ k_1 ≤ k * k ∧ 2 * (3 * k… [cfda4f] | `supporting_lemma` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 4 ≤ p [0c5a60] | `supporting_lemma` | `covered-proved` | 3 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 0 ≤ r ∧ r ≤ 1 [1dcc7f] | `supporting_lemma` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p ∧ 17 ≤ p ∧ r_4… [ef9d7d] | `supporting_lemma` | `covered-proved` | 1 / 195 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [2ce606] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | s ∈ OpenTheory.Bridge.RetaskBound (Ope… [779d17] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (k : Fin p), v_TwoLayerFactorState.b… [eb2e23] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (i : Fin k), f i ∉ OpenTheory.Genera… [8500c5] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | v_Prod ∉ OpenTheory.Generative.FoldedM… [2122dc] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r ≠ 0 ∧ 2 ≤ p [21ea69] | `supporting_lemma` | `covered-proved` | 1 / 197 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ π_1 ≠ π_2 [62b06a] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ z… [0352d5] | `supporting_lemma` | `covered-proved` | 4 / 263 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 144 * q < p ∧ Na… [7f7896] | `supporting_lemma` | `covered-proved` | 1 / 244 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ p [1b899a] | `supporting_lemma` | `covered-proved` | 2 / 247 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ e… [7cbb10] | `supporting_lemma` | `covered-proved` | 1 / 255 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 8 * ↑p * Real.log (4 * ↑p /… [e56cb9] | `supporting_lemma` | `covered-proved` | 1 / 199 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 1 ≤ k [41ef94] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 4 ≤ p [363933] | `supporting_lemma` | `covered-proved` | 1 / 243 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p [4799ac] | `supporting_lemma` | `covered-mixed` | 50 / 190 | 1 / 2 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 * p ≤ k_1 ∧ 1… [29ef90] | `supporting_lemma` | `covered-proved` | 1 / 251 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [6bf783] | `supporting_lemma` | `covered-proved` | 3 / 42 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [2e6e77] | `supporting_lemma` | `covered-mixed` | 0 / 251 | 1 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [1708ce] | `supporting_lemma` | `covered-proved` | 1 / 251 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [6a677c] | `supporting_lemma` | `covered-proved` | 1 / 255 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [8bbd2b] | `supporting_lemma` | `covered-proved` | 1 / 256 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ f ∈ OpenTheory.Assumptions.… [6b626e] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [e60126] | `supporting_lemma` | `covered-proved` | 2 / 45 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : StatLean.StatisticalLearning.Sa… [54c590] | `supporting_lemma` | `covered-proved` | 1 / 46 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k [af2d45] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r + (↑p - 1) * r_1 ≠ 0 ∧ r… [d30b98] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (i : ZMod p), \|g i\| ≤ 1 / (50 * ↑p… [5c3c0a] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [b69f1d] | `supporting_lemma` | `covered-proved` | 1 / 253 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 * 3 ^ 14 ≤ p [a23d9e] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 ≤ k [a8f0dc] | `supporting_lemma` | `covered-proved` | 3 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | MeasureTheory.IsProbabilityMeasure μ_1… [bc646c] | `supporting_lemma` | `covered-proved` | 1 / 43 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (y : ZMod q) (j : Fin (2 * p)), Open… [09cadf] | `supporting_lemma` | `covered-proved` | 1 / 251 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 0 < r [95c725] | `supporting_lemma` | `covered-mixed` | 1 / 191 | 0 / 2 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ r * (1 + r_1) <… [0406e8] | `supporting_lemma` | `covered-proved` | 1 / 243 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (u : ℝ), HasDerivAt f (g u) u ∧ NeZe… [fa32cb] | `supporting_lemma` | `covered-proved` | 3 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ↑v_Fin ≠ 0 [fc0d60] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 2 * k_1 ≤ k * k ∧ 8 ≤ k [b248a1] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q < p [97d01c] | `supporting_lemma` | `covered-mixed` | 2 / 240 | 0 / 2 | 0 |
+| `ctx_relabelled_modadd` | NeZero k ∧ NeZero p ∧ k < p [fd1bda] | `supporting_lemma` | `covered-proved` | 1 / 199 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod… [9f2ed7] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedWithoutRe… [059b68] | `supporting_lemma` | `covered-proved` | 1 / 254 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero k ∧ NeZero p [b09fb3] | `supporting_lemma` | `covered-proved` | 2 / 197 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ f ∈ OpenTheory.A… [91186a] | `supporting_lemma` | `covered-proved` | 2 / 249 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ h ∈ OpenTheory.Assumptions.Instances… [2678f5] | `supporting_lemma` | `covered-proved` | 1 / 253 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | 12 ≤ k ∧ 2 * k_1 ≤ k * k [fb9805] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.ExpandedAssumpti… [1741a8] | `supporting_lemma` | `covered-proved` | 1 / 258 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (d : StatLean.Statistical… [d7f1c7] | `supporting_lemma` | `covered-proved` | 1 / 192 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 2 ≤ q [168d17] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ (OpenTheory.Probability.tvD… [da4e14] | `supporting_lemma` | `covered-proved` | 1 / 192 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.Withou… [6780a1] | `supporting_lemma` | `covered-proved` | 1 / 191 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero k ∧ 2 ≤ k [3e8236] | `supporting_lemma` | `covered-proved` | 1 / 51 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ p ∧ 0 < r ∧ r < r_1 [a617e3] | `supporting_lemma` | `covered-proved` | 1 / 199 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ↑n ≤ ↑p / 8 * Re… [3c99bb] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 6 ≤ p [5d74fd] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [be9fef] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [8df7a8] | `supporting_lemma` | `covered-proved` | 2 / 256 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ Na… [5ab112] | `supporting_lemma` | `covered-mixed` | 7 / 243 | 0 / 2 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ π 0 [dac923] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ Differentiable ℝ f [2014bc] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ z ≠ z_1 ∧ 5 ≤ p [61fb4c] | `supporting_lemma` | `covered-proved` | 1 / 197 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ r_1 ≠ 0 [7d3f4a] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [7f1921] | `supporting_lemma` | `covered-proved` | 1 / 254 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | k_2 ≤ k * k ∧ 2 * (3 * k - 3) - 6 ≤ k_… [f66203] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ Nat.Prime p [e79553] | `supporting_lemma` | `covered-mixed` | 1 / 190 | 0 / 2 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Instances.ModArith.Robustne… [6eb016] | `supporting_lemma` | `covered-mixed` | 0 / 190 | 1 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSymmetric… [a1f522] | `supporting_lemma` | `covered-proved` | 3 / 47 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ OpenTheory.Instances.ModAri… [38bb2f] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 17… [730213] | `supporting_lemma` | `covered-proved` | 3 / 256 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∀ (i : Fin k), v_LTISSM.A_d… [57eeca] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ OpenTheory.Instances.ModAri… [09977e] | `supporting_lemma` | `covered-proved` | 1 / 191 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ Nat.Prime p ∧ 5… [da3691] | `supporting_lemma` | `covered-proved` | 5 / 250 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (a b : ZMod p), OpenTheory.Generativ… [a6e444] | `supporting_lemma` | `covered-proved` | 1 / 197 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [8b60cd] | `supporting_lemma` | `covered-proved` | 1 / 199 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ k ≤ p * p ∧ 1 ≤ k [ca16c8] | `supporting_lemma` | `covered-proved` | 2 / 248 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedSelection… [693e35] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ OpenTheory.Assum… [b33328] | `supporting_lemma` | `covered-proved` | 1 / 240 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (d : Fin n → (ZMod p × ZMod p) × ZMo… [dd6925] | `supporting_lemma` | `covered-proved` | 1 / 253 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | ∀ (k : Fin p), v_TwoLayerFactorState.a… [b92c5e] | `supporting_lemma` | `covered-proved` | 1 / 243 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 * p ≤ k_1 ∧ 1 ≤ k [d340e0] | `supporting_lemma` | `covered-proved` | 3 / 196 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [071840] | `supporting_lemma` | `covered-mixed` | 1 / 240 | 0 / 1 | 0 |
+| `ctx_relabelled_modadd` | 0 < r [a6a053] | `supporting_lemma` | `covered-mixed` | 1 / 41 | 0 / 2 | 0 |
+| `ctx_relabelled_modadd` | ∀ h ∈ OpenTheory.Assumptions.Instances… [164158] | `supporting_lemma` | `covered-proved` | 2 / 255 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ (OpenTheory.Prob… [b99aa5] | `supporting_lemma` | `covered-proved` | 1 / 244 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ k [2d4ba4] | `supporting_lemma` | `covered-proved` | 2 / 246 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | OpenTheory.Generative.GuardedContamina… [cc1b07] | `supporting_lemma` | `covered-proved` | 1 / 254 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ 2 ≤ k ∧ 2 * p ≤ k_1 [55159c] | `supporting_lemma` | `covered-proved` | 3 / 193 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ ∀ (a b s : ZMod… [f6dd62] | `supporting_lemma` | `covered-proved` | 1 / 244 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero p ∧ ∃ f_1 ∈ OpenTheory.Assumpti… [fa8fb8] | `supporting_lemma` | `covered-proved` | 1 / 190 | 0 / 0 | 0 |
+| `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ 1 ≤ OpenTheory.G… [b87949] | `supporting_lemma` | `covered-proved` | 1 / 241 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | NeZero p [ca2831] | `bridge_blackbox` | `covered-proved` | 1 / 23 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | Nonempty α ∧ 0 ≤ r_1 [6a9db6] | `bridge_blackbox` | `covered-proved` | 1 / 23 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | OpenTheory.Bridge.LinearityZMod.voteRa… [936670] | `bridge_blackbox` | `covered-proved` | 1 / 24 | 0 / 0 | 0 |
@@ -5908,522 +5878,499 @@
 | `ctx_setting_bridge_near` | OpenTheory.Assumptions.Architecture.Ar… [c99c34] | `bridge_whitebox` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | decide (∀ (p : α × β), 0 ≤ ℓ p.1 p.2 ∧… [ef1661] | `bridge_whitebox` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | OpenTheory.Bridge.Generative.BridgePro… [6ff1ec] | `bridge_whitebox` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ℓ x ∈ v_Finset ∧ ∀ (z : α × β), ℓ x z… [0fa493] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | v_EmpiricalDatasetLocalizationCert.los… [d51a77] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | NeZero p [ca2831] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ℓ x ∈ v_Finset ∧ ∀ (z : α × β), ℓ x z… [0fa493] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | Nonempty α ∧ MeasureTheory.IsProbabili… [964055] | `identifiable` | `covered-proved` | 5 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Determinis… [70224c] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | Nonempty γ ∧ Nonempty α ∧ Nonempty β ∧… [b32593] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | Nonempty α ∧ MeasureTheory.IsProbabili… [f77394] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | Nonempty β ∧ MeasureTheory.IsFiniteMea… [65f60d] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | Nonempty β ∧ ProbabilityTheory.IsMarko… [ff8dae] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Determinis… [6b4501] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ⊤ (empty assumptions) [90a7e6] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | MeasureTheory.IsProbabilityMeasure μ_1… [17eb68] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | Nonempty α ∧ Nonempty β ∧ MeasureTheor… [7cc6d4] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∫⁻ (p : StatLean.StatisticalLearning.S… [d80f8f] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ (d : Fin n → α), A d ≤ 1 ∧ ∫⁻ (d : S… [d03562] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | s ∈ v_Region ∧ OpenTheory.Assumptions.… [7890fb] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | Measurable f ∧ MeasureTheory.IsProbabi… [032042] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤… [cdd5da] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | MeasureTheory.IsProbabilityMeasure μ [3666b0] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | 0 < (μ {x}).toReal ∧ MeasureTheory.IsP… [d3de86] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | MeasureTheory.IsProbabilityMeasure μ_1… [17eb68] | `minimax_lower` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ g ∈ E, Measurable g ∧ s ∈ OpenTheory… [892d3c] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ℓ x ∈ v_Finset ∧ ∀ t ∈ v_Finset, Measu… [d8c9be] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Objective.ZeroO… [6cec38] | `risk_upper` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ g ∈ E, OpenTheory.Assumptions.Archit… [f43619] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ g ∈ E, OpenTheory.Assumptions.Archit… [20ae7a] | `risk_upper` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Generative.CoupledStability… [7efff8] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Determinis… [a12365] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | s_1.model = s.model ∧ ∀ (o : γ) (y : β… [4207a3] | `risk_upper` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | s ∈ OpenTheory.Bridge.RiskRegular r_1… [36a889] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | s ∈ v_Region ∧ OpenTheory.Assumptions.… [7890fb] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | OpenTheory.Generative.CoupledStability… [75651d] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Lipschitz… [a9385b] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_bridge_near` | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ Meas… [39a4c5] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | (OpenTheory.Probability.tvDist P Q).to… [eb6cc7] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | 0 < r_2 ∧ (r_3 - r) / (r_1 * r_2) - 1… [37f043] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | g ∈ E [07868e] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | Measurable f [320382] | `supporting_lemma` | `covered-proved` | 4 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | v_TestClass.tests ⊆ v_TestClass_1.test… [0c462b] | `supporting_lemma` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | (fun x => 1) ∈ v_TestClass.tests ∧ Mea… [a7fd0a] | `supporting_lemma` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ g ∈ E, Measurable g ∧ s ∈ OpenTheory… [690447] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Objective.ZeroO… [5b64df] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | MeasurableSet E ∧ 0 ≤ r ∧ MeasureTheor… [439b41] | `supporting_lemma` | `covered-proved` | 2 / 29 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | MeasureTheory.IsFiniteMeasure μ [f85a38] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | s ∈ OpenTheory.Assumptions.Near e E ∧… [87ce42] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ (S : Fin n → α) (i : Fin n) (z' : α)… [495dea] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | 0 < r_2 ∧ 0 < r ∧ 0 < r_3 ∧ 0 ≤ r_1 [5bcc09] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ (S : Fin n → α) (i : Fin n) (z' : α)… [0f135b] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | MeasureTheory.IsFiniteMeasure P [85274a] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.distToSet μ f E… [67ff32] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ g ∈ E, ∫ (S : StatLean.StatisticalLe… [d71eba] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Population.StdG… [fd6c0f] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ (q : γ), f g q [34b6f1] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ t ∈ v_TestClass.tests, ∀ (x : α), \|… [77b091] | `supporting_lemma` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | r_4 < (r_5 - r) / (r_1 + r_2 / r_3) ∧… [66e69c] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Bridge.rej (ProbabilityTheo… [470649] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ (y : β), ∑ c, ℓ_1 y c ^ 2 ≤ r_1 ^ 2… [16b137] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.IsAddHom f [274946] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Bridge.rej (ProbabilityTheo… [e1eb08] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | 0 < k [d47afb] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | MeasureTheory.IsFiniteMeasure μ ∧ Meas… [60c86c] | `supporting_lemma` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | f ∈ v_TestClass.tests ∧ MeasureTheory.… [7fbe63] | `supporting_lemma` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.taskDist μ f g… [814f5a] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | MeasureTheory.IsProbabilityMeasure μ [3666b0] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Invariant… [dc10e1] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | s ∈ OpenTheory.Assumptions.Near e E ∧… [0feb59] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Invariant… [67192a] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ g ∈ E, ∀ (hg : Measurable g), OpenTh… [79ca76] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Junta v_Fi… [b6508e] | `supporting_lemma` | `covered-proved` | 2 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | v_String ∈ OpenTheory.Bridge.Generativ… [0bf64c] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | MeasureTheory.IsFiniteMeasure μ ∧ Meas… [45554e] | `supporting_lemma` | `covered-proved` | 4 / 29 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ⊤ (empty assumptions) [90a7e6] | `supporting_lemma` | `covered-proved` | 28 / 0 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ (y : β), ∑ c, ℓ_1 y c ^ 2 ≤ r_2 ^ 2… [868d57] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ t ∈ v_Finset, Measurable t ∧ ∀ t ∈ v… [3a59d3] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | f ∈ E ∧ Measurable f [b67b8e] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | 0 < r ∧ 1 ≤ k [885814] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤… [be23c3] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ g ∈ E, OpenTheory.Assumptions.Archit… [46737c] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
-| `ctx_setting_bridge_near` | ∀ (W W' : β → γ → ℝ) (z : α × β), \|ℓ_… [6a75b7] | `supporting_lemma` | `covered-proved` | 1 / 28 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | NeZero p [ca2831] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | (OpenTheory.Probability.tvDist P Q).to… [eb6cc7] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | 0 < r_2 ∧ (r_3 - r) / (r_1 * r_2) - 1… [37f043] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | g ∈ E [07868e] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | Measurable f [320382] | `supporting_lemma` | `covered-proved` | 4 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | v_TestClass.tests ⊆ v_TestClass_1.test… [0c462b] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | (fun x => 1) ∈ v_TestClass.tests ∧ Mea… [a7fd0a] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ g ∈ E, Measurable g ∧ s ∈ OpenTheory… [690447] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Objective.ZeroO… [5b64df] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | MeasurableSet E ∧ 0 ≤ r ∧ MeasureTheor… [439b41] | `supporting_lemma` | `covered-proved` | 2 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | MeasureTheory.IsFiniteMeasure μ [f85a38] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ g ∈ E, Measurable g ∧ s ∈ OpenTheory… [892d3c] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | s ∈ OpenTheory.Assumptions.Near e E ∧… [87ce42] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ (S : Fin n → α) (i : Fin n) (z' : α)… [495dea] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ℓ x ∈ v_Finset ∧ ∀ t ∈ v_Finset, Measu… [d8c9be] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | 0 < r_2 ∧ 0 < r ∧ 0 < r_3 ∧ 0 ≤ r_1 [5bcc09] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ (S : Fin n → α) (i : Fin n) (z' : α)… [0f135b] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | MeasureTheory.IsFiniteMeasure P [85274a] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.distToSet μ f E… [67ff32] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Objective.ZeroO… [6cec38] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ g ∈ E, ∫ (S : StatLean.StatisticalLe… [d71eba] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | Nonempty α ∧ MeasureTheory.IsProbabili… [964055] | `supporting_lemma` | `covered-proved` | 5 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Determinis… [70224c] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Population.StdG… [fd6c0f] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ (q : γ), f g q [34b6f1] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ g ∈ E, OpenTheory.Assumptions.Archit… [f43619] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ t ∈ v_TestClass.tests, ∀ (x : α), \|… [77b091] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | Nonempty γ ∧ Nonempty α ∧ Nonempty β ∧… [b32593] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | r_4 < (r_5 - r) / (r_1 + r_2 / r_3) ∧… [66e69c] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | Measurable f ∧ MeasureTheory.IsProbabi… [032042] | `supporting_lemma` | `covered-proved` | 1 / 35 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Bridge.rej (ProbabilityTheo… [470649] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ (y : β), ∑ c, ℓ_1 y c ^ 2 ≤ r_1 ^ 2… [16b137] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | Nonempty α ∧ MeasureTheory.IsProbabili… [f77394] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.IsAddHom f [274946] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Bridge.rej (ProbabilityTheo… [e1eb08] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤… [cdd5da] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | 0 < k [d47afb] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ g ∈ E, OpenTheory.Assumptions.Archit… [20ae7a] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | MeasureTheory.IsFiniteMeasure μ ∧ Meas… [60c86c] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | f ∈ v_TestClass.tests ∧ MeasureTheory.… [7fbe63] | `supporting_lemma` | `covered-proved` | 1 / 34 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.taskDist μ f g… [814f5a] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | MeasureTheory.IsProbabilityMeasure μ [3666b0] | `supporting_lemma` | `covered-proved` | 2 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Generative.CoupledStability… [7efff8] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | Nonempty β ∧ MeasureTheory.IsFiniteMea… [65f60d] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Invariant… [dc10e1] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | s ∈ OpenTheory.Assumptions.Near e E ∧… [0feb59] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Invariant… [67192a] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | Nonempty β ∧ ProbabilityTheory.IsMarko… [ff8dae] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Determinis… [a12365] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ g ∈ E, ∀ (hg : Measurable g), OpenTh… [79ca76] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | 0 < (μ {x}).toReal ∧ MeasureTheory.IsP… [d3de86] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Junta v_Fi… [b6508e] | `supporting_lemma` | `covered-proved` | 2 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | v_String ∈ OpenTheory.Bridge.Generativ… [0bf64c] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | OpenTheory.Assumptions.Task.Determinis… [6b4501] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | MeasureTheory.IsFiniteMeasure μ ∧ Meas… [45554e] | `supporting_lemma` | `covered-proved` | 4 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ⊤ (empty assumptions) [90a7e6] | `supporting_lemma` | `covered-proved` | 29 / 0 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | MeasureTheory.IsProbabilityMeasure μ_1… [17eb68] | `supporting_lemma` | `covered-proved` | 2 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ (y : β), ∑ c, ℓ_1 y c ^ 2 ≤ r_2 ^ 2… [868d57] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | s_1.model = s.model ∧ ∀ (o : γ) (y : β… [4207a3] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ t ∈ v_Finset, Measurable t ∧ ∀ t ∈ v… [3a59d3] | `supporting_lemma` | `covered-proved` | 1 / 32 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | f ∈ E ∧ Measurable f [b67b8e] | `supporting_lemma` | `covered-proved` | 1 / 33 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | Nonempty α ∧ Nonempty β ∧ MeasureTheor… [7cc6d4] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∫⁻ (p : StatLean.StatisticalLearning.S… [d80f8f] | `supporting_lemma` | `covered-proved` | 1 / 35 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | s ∈ OpenTheory.Bridge.RiskRegular r_1… [36a889] | `supporting_lemma` | `covered-proved` | 1 / 30 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | 0 < r ∧ 1 ≤ k [885814] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ (θ : β) (z : α), 0 ≤ ℓ θ z ∧ ℓ θ z ≤… [be23c3] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ g ∈ E, OpenTheory.Assumptions.Archit… [46737c] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ (W W' : β → γ → ℝ) (z : α × β), \|ℓ_… [6a75b7] | `supporting_lemma` | `covered-proved` | 1 / 29 | 0 / 0 | 0 |
+| `ctx_setting_bridge_near` | ∀ (d : Fin n → α), A d ≤ 1 ∧ ∫⁻ (d : S… [d03562] | `supporting_lemma` | `covered-proved` | 1 / 31 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤… [f3236d] | `approx_error` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (M : ℕ) (p : OpenTheory.Generative.S… [b38583] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k)… [2f726c] | `approx_error` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤… [99f458] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤… [99f458] | `approx_error` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k)… [0dbd0a] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [7008b6] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ 2 ≤ k [2f5b1f] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤… [f66269] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measu… [d76ff0] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ h ∈ v_Finset, ∀ (z : α), ℓ h z ∈ Set… [22e116] | `approx_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (s : StatLean.StatisticalLearning.Sa… [a0b6d9] | `approx_error` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (s : StatLean.StatisticalLearning.Sa… [a0b6d9] | `approx_error` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
 | `ctx_setting_iid` | A (fun x => true) () ∧ r < 1 [5b2803] | `bridge_untestable` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `gen_gap` | `covered-mixed` | 9 / 0 | 0 / 1 | 0 |
-| `ctx_setting_iid` | v_Finset.Nonempty ∧ 2 ≤ k ∧ 0 < r [710fa8] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n [7e6836] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [3417fd] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (z : α), \|ℓ x z - ℓ y z\| ≤ r ∧ 1 ≤… [8726dd] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_Finset.Nonempty ∧ r_1 * r_2 + (↑v_Ar… [23f923] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [12b12e] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : OpenTheory.QuantizedMLP.Code 11… [131ab8] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assu… [3d1948] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤… [f3236d] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.Withou… [6e9a77] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : α), Measurable (ℓ h) ∧ ∀ (h : α… [d613d4] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measu… [2c0e74] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (θ : α), 0 ≤ f θ ∧ ∑ h, f h = 1 [5b0849] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.BinomialTail.binomCdf n k r… [54677a] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β… [a5cee9] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [e42a8a] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | \|OpenTheory.rademacherAvg g (fun i =>… [9258de] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measu… [aad61a] | `gen_gap` | `covered-mixed` | 0 / 9 | 1 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : α), Measurable (ℓ h) ∧ ∀ (h : α… [94a1d9] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [3a7bd3] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [874c42] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assu… [8dbeba] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β… [316198] | `gen_gap` | `covered-proved` | 2 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [275486] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [e150c8] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : OpenTheory.QuantizedMLP.Code k… [d0bc91] | `gen_gap` | `covered-proved` | 2 / 10 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (x : α), \|f_2 x\| ≤ 1 ∧ OpenTheory.… [f7027e] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β… [c81eb7] | `gen_gap` | `covered-proved` | 1 / 9 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `identifiable` | `covered-mixed` | 2 / 0 | 2 / 2 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID P… [094e84] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | Nonempty α ∧ 0 < k [c01458] | `identifiable` | `covered-proved` | 1 / 5 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 ≤ r ∧ r ≤ 1 [ff54da] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure ctx… [4a03ab] | `identifiable` | `covered-proved` | 2 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Determinis… [1adefa] | `identifiable` | `covered-mixed` | 0 / 2 | 0 / 1 | 0 |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure S [6dc151] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [ff1e73] | `identifiable` | `covered-mixed` | 0 / 2 | 1 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.Withou… [7850da] | `identifiable` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 2 ≤ k [b1580d] | `identifiable` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | Nonempty α ∧ OpenTheory.Assumptions.Ta… [0816de] | `identifiable` | `covered-mixed` | 0 / 3 | 1 / 0 | 0 |
-| `ctx_setting_iid` | s ∈ {s \| OpenTheory.Assumptions.Sampl… [0a09d1] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | Nonempty α [3922d7] | `identifiable` | `covered-mixed` | 1 / 2 | 1 / 1 | 0 |
-| `ctx_setting_iid` | 2 ≤ Fintype.card (AddAut α) [fac4e6] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ProbabilityTheory.IsMarkovKernel (ctx.… [e1a35f] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [bd6df7] | `identifiable` | `covered-mixed` | 0 / 2 | 0 / 1 | 0 |
-| `ctx_setting_iid` | k_1 ≤ k [f49370] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∃ g, g + g ≠ 0 [63cae3] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [3fd878] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k ≤ Fintype.card α [4c3f20] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (a : ZMod 2), 0 ≤ f a ∧ ∀ (a : ZMod… [d892ee] | `identifiable` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 < k [86c416] | `identifiable` | `covered-proved` | 2 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_Chain.IgnoresPast ∧ v_Chain.Identica… [b79e4c] | `identifiable` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [e6c4e4] | `identifiable` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k ≤ Fintype.card α ∧ ProbabilityTheory… [8a2eaf] | `identifiable` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `gen_gap` | `covered-mixed` | 10 / 0 | 0 / 1 | 0 |
+| `ctx_setting_iid` | v_Finset.Nonempty ∧ 2 ≤ k ∧ 0 < r [710fa8] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n [7e6836] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [3417fd] | `gen_gap` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (z : α), \|ℓ x z - ℓ y z\| ≤ r ∧ 1 ≤… [8726dd] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_Finset.Nonempty ∧ r_1 * r_2 + (↑v_Ar… [23f923] | `gen_gap` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [12b12e] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : OpenTheory.QuantizedMLP.Code 11… [131ab8] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assu… [3d1948] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.Withou… [6e9a77] | `gen_gap` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : α), Measurable (ℓ h) ∧ ∀ (h : α… [d613d4] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measu… [2c0e74] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (θ : α), 0 ≤ f θ ∧ ∑ h, f h = 1 [5b0849] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.BinomialTail.binomCdf n k r… [54677a] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β… [a5cee9] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [e42a8a] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | \|OpenTheory.rademacherAvg g (fun i =>… [9258de] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measu… [aad61a] | `gen_gap` | `covered-mixed` | 0 / 10 | 1 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : α), Measurable (ℓ h) ∧ ∀ (h : α… [94a1d9] | `gen_gap` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [3a7bd3] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [874c42] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assu… [8dbeba] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β… [316198] | `gen_gap` | `covered-proved` | 2 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [275486] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [e150c8] | `gen_gap` | `covered-proved` | 1 / 11 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : OpenTheory.QuantizedMLP.Code k… [d0bc91] | `gen_gap` | `covered-proved` | 2 / 11 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (x : α), \|f_2 x\| ≤ 1 ∧ OpenTheory.… [f7027e] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β… [c81eb7] | `gen_gap` | `covered-proved` | 1 / 10 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `identifiable` | `covered-mixed` | 1 / 0 | 2 / 1 | 0 |
+| `ctx_setting_iid` | Nonempty α ∧ 0 < k [c01458] | `identifiable` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 2 ≤ k [b1580d] | `identifiable` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | s ∈ {s \| OpenTheory.Assumptions.Sampl… [0a09d1] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_setting_iid` | Nonempty α [3922d7] | `identifiable` | `covered-mixed` | 0 / 1 | 1 / 0 | 0 |
+| `ctx_setting_iid` | 2 ≤ Fintype.card (AddAut α) [fac4e6] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∃ g, g + g ≠ 0 [63cae3] | `identifiable` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 < k [86c416] | `identifiable` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (p : OpenTheory.Generative.SequenceA… [c98313] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (b : Fin k → Bool), ∃ h ∈ E, ∀ (i :… [b149d7] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (p : OpenTheory.Generative.SequenceA… [20d8d4] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (vals : Fin k_1 → Fin k) (q : Fin k_… [0d8a82] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (p : OpenTheory.Generative.SequenceA… [846b6a] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (vals : Fin k_1 → Fin k) (q : Fin k_… [6043b3] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_iid` | r_2 < 1 ∧ 0 < r ∧ 0 ≤ r_2 ∧ r * r_1 <… [f8e504] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
 | `ctx_setting_iid` | v_TwoLayerFactorState.a x ^ 2 < f x /… [8fa27e] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [321f46] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [150943] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [84637c] | `opt_error` | `covered-mixed` | 0 / 2 | 1 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [321f46] | `opt_error` | `covered-mixed` | 1 / 0 | 0 / 1 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [150943] | `opt_error` | `covered-mixed` | 1 / 1 | 0 / 1 | 0 |
 | `ctx_setting_iid` | Real.log ((∑ y, ∑ j, (ℓ_4 y j - r / (r… [b0b03b] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [c8651b] | `opt_error` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (y… [45071a] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (c : β) (j : γ), OpenTheory.Generati… [1d44b5] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [d55422] | `opt_error` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheor… [119a39] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
 | `ctx_setting_iid` | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (… [6795cd] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (… [683132] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β… [9f37d8] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `risk_upper` | `covered-mixed` | 4 / 0 | 0 / 2 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_2… [2eed36] | `risk_upper` | `covered-proved` | 2 / 8 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 [6b0ed2] | `risk_upper` | `covered-proved` | 4 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Determinis… [1adefa] | `risk_upper` | `covered-mixed` | 0 / 4 | 1 / 0 | 0 |
-| `ctx_setting_iid` | ∀ h ∈ v_Finset, ∀ (z : α), ℓ h z ∈ Set… [c006da] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | MeasureTheory.AEStronglyMeasurable (Op… [c9aff7] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : β), \|v_Dataset.empiricalRisk (… [2cdd2a] | `risk_upper` | `covered-mixed` | 0 / 4 | 1 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (z : β), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Mea… [ead13c] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : β), v_Dataset.empiricalRisk (ℓ… [55c327] | `risk_upper` | `covered-mixed` | 0 / 4 | 1 / 0 | 0 |
-| `ctx_setting_iid` | r_2 ∈ Set.Icc 0 1 ∧ OpenTheory.PACBaye… [2ecc12] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (b : Fin k → Bool), ∃ h ∈ E, ∀ (i :… [b149d7] | `regret` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 0 < r ∧… [10081c] | `resource_tradeoff` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `risk_upper` | `covered-mixed` | 3 / 0 | 0 / 2 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 [6b0ed2] | `risk_upper` | `covered-proved` | 4 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Determinis… [1adefa] | `risk_upper` | `covered-mixed` | 0 / 3 | 1 / 0 | 0 |
+| `ctx_setting_iid` | ∀ h ∈ v_Finset, ∀ (z : α), ℓ h z ∈ Set… [c006da] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | MeasureTheory.AEStronglyMeasurable (Op… [c9aff7] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : β), \|v_Dataset.empiricalRisk (… [2cdd2a] | `risk_upper` | `covered-mixed` | 0 / 3 | 1 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (z : β), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Mea… [ead13c] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : β), v_Dataset.empiricalRisk (ℓ… [55c327] | `risk_upper` | `covered-mixed` | 0 / 3 | 1 / 0 | 0 |
 | `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ ∀ (s : Fin (k_… [e197cc] | `risk_upper` | `covered-proved` | 1 / 13 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (z : α), \|f z - g z\| ≤ r ∧ Measure… [8b4f71] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ᵐ (z : α) ∂v_Population.law, 0 ≤ f z… [d010cf] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ h ∈ v_Finset, Measurable (supervised… [9c4311] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤… [0c2c00] | `risk_upper` | `covered-proved` | 1 / 13 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Nonne… [65a98a] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroO… [908344] | `risk_upper` | `covered-proved` | 2 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_1 [669dc4] | `risk_upper` | `covered-proved` | 2 / 6 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ OpenTheory.Rat… [2b9184] | `risk_upper` | `covered-proved` | 1 / 8 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : β), \|v_Dataset.empiricalRisk (… [9ef765] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [7c453f] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤… [702cb6] | `risk_upper` | `covered-proved` | 3 / 10 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k_1 ≤ k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 1 ≤ k… [8273c3] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r [583866] | `risk_upper` | `covered-proved` | 2 / 4 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `stability_robustness` | `covered-mixed` | 1 / 0 | 0 / 1 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [84637c] | `stability_robustness` | `covered-mixed` | 0 / 1 | 1 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [321f46] | `stability_robustness` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [150943] | `stability_robustness` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
+| `ctx_setting_iid` | ∀ (z : α), \|f z - g z\| ≤ r ∧ Measure… [8b4f71] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ᵐ (z : α) ∂v_Population.law, 0 ≤ f z… [d010cf] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ h ∈ v_Finset, Measurable (supervised… [9c4311] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤… [0c2c00] | `risk_upper` | `covered-proved` | 2 / 13 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Nonne… [65a98a] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroO… [908344] | `risk_upper` | `covered-proved` | 2 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_1 [669dc4] | `risk_upper` | `covered-proved` | 2 / 5 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ OpenTheory.Rat… [2b9184] | `risk_upper` | `covered-proved` | 1 / 7 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : β), \|v_Dataset.empiricalRisk (… [9ef765] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [7c453f] | `risk_upper` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤… [702cb6] | `risk_upper` | `covered-proved` | 4 / 9 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r [583866] | `risk_upper` | `covered-proved` | 2 / 3 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `stability_robustness` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_iid` | 0 < r [c44791] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [c8651b] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [d55422] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤… [f66269] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
 | `ctx_setting_iid` | ∀ (a b : ℝ), \|v_ActivationFunction.σ… [7d11c3] | `stability_robustness` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheor… [119a39] | `stability_robustness` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
 | `ctx_setting_iid` | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ r_… [536cae] | `stability_robustness` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β… [9f37d8] | `supporting_lemma` | `covered-proved` | 4 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k [3d050f] | `supporting_lemma` | `covered-proved` | 3 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_Finset.Nonempty [3fc2a8] | `supporting_lemma` | `covered-proved` | 2 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bound… [1d7293] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `supporting_lemma` | `covered-mixed` | 146 / 0 | 5 / 3 | 0 |
-| `ctx_setting_iid` | v_VecAdamState.m1 x = 0 ∧ v_VecAdamSta… [bf72bd] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 ∧ 0 < 1 - 2… [119cc0] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID P… [094e84] | `supporting_lemma` | `covered-proved` | 3 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 < k ∧ 0 < k_1 ∧ 0 ≤ r [4c86f8] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k_4 * OpenTheory.BinomialTail.tailNume… [33e9be] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (a b : ℝ), \|f a - f b\| ≤ r * \|a -… [937bc7] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_Fin ≠ ⟨2 * ↑v_UniqueQueryPrompt.quer… [4aabed] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [e59476] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (i : Fin k) (v : Fin k_1), 0 < ℓ_1 i… [14f85f] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | Real.log (r_1 / r_2) / r < ↑k ∧ 0 < r_… [ca0d58] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_Finset.Nonempty ∧ OpenTheory.Generat… [997997] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure P [b2c3f4] | `supporting_lemma` | `covered-proved` | 2 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 ≤ r ∧ r ≤ r_1 [e14edc] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | MeasureTheory.Integrable f μ [d3cfd5] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∑ j, ℓ x j ^ 2 ≤ r ∧ 0 ≤ r [32dcca] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_TwoLayerFactorState.a x = v_TwoLayer… [546801] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k_2 ≤ k_3 [15ece9] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bound… [986bfe] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 ≤ r ∧ ‖v_Parameters_1‖ ≤ r [d29fc3] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k_4 * OpenTheory.BinomialTail.tailNume… [585287] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.Fi… [e7dc92] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 < Fintype.card α ∧ n ≤ Fintype.card α [7b8801] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (i : α), ∑' (x : f i), ℓ i x ≤ 1 ∧ ∑… [fef4a2] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (i : Fin k), OpenTheory.PACBayes.IsD… [e924d1] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k ≤ k_1 ∧ 0 ≤ r ∧ 0 < r_1 [596a32] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [17643c] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (h : β) (z : α), ℓ h z ∈ Set.Icc 0 1 [d68557] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_Finset.Nonempty ∧ ∃ hstar ∈ v_Finset… [85d33e] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | r ≤ r_1 [6e6e1f] | `supporting_lemma` | `covered-mixed` | 0 / 146 | 1 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (i : Fin k) (j : Fin k_1), \|v_Matri… [f6a314] | `supporting_lemma` | `covered-proved` | 2 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | √(2 * Real.log 2) < r [85fd3a] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (i : Fin k), \|f i\| ≤ 1 ∧ 0 < k [6084ff] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (M : ℕ) (p : OpenTheory.Generative.S… [b38583] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [321f46] | `supporting_lemma` | `covered-mixed` | 1 / 147 | 0 / 1 | 0 |
-| `ctx_setting_iid` | v_VecAdamState.m1 x = 0 ∧ v_VecAdamSta… [b8c497] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.PACBayes.IsDist f ∧ ∀ (h :… [5c6c89] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k_1 ≤ k_2 ∧ k < 2 ^ k_1 [ed6091] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | r_1 ∈ Set.Icc 0 1 ∧ 0 < r [bae350] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_Prod ∈ OpenTheory.Specs.Generative.m… [bf5fcf] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 < r_2 ∧ Real.log (r_1 / r_2) / r ≤ ↑… [bf18c5] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_setting_iid` | Measurable f [31b966] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k >>> k_1 = 0 [3fc986] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 ≤ r ∧ \|r_1\| ≤ r ∧ 1 ≤ k [98ec6a] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.Te… [9a7bf4] | `supporting_lemma` | `covered-proved` | 3 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ O… [635636] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 1 ≤ k_1 [dd3b6c] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (z : α), f z ∈ Set.Icc (-r) r ∧ 0 <… [6dffc2] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 [e6c54b] | `supporting_lemma` | `covered-proved` | 2 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∑ j, ℓ x j ^ 2 ≤ r [5a9d55] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_Algorithm.GradientDescent r f [6aac44] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ O… [c003ad] | `supporting_lemma` | `covered-proved` | 2 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ ∀ (c : Fin k), c ≠ v_Fin →… [78b2c4] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [150943] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 2 ≤ k [b1580d] | `supporting_lemma` | `covered-proved` | 5 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 <… [140136] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [8e059b] | `supporting_lemma` | `covered-mixed` | 0 / 148 | 1 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (t : ℝ) (j : Fin k_1) (k_3 : Fin k_2… [a42ecf] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (c : β) (j : γ), OpenTheory.Generati… [393bea] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 1 ≤ k [362434] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | Nontrivial α [62ad5c] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 1 ≤ ↑v_Fin ∧ 0 ≤ r [9c10f7] | `supporting_lemma` | `covered-proved` | 2 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [341b00] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_2 ∧ ∀ (y… [0f69ac] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.PACBayes.prodDist ℓ f ≠ 0 [024a74] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 < r [c44791] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.IsRademacherVec f [19b3ae] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Dira… [0c842f] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | Nonempty α [3922d7] | `supporting_lemma` | `covered-proved` | 3 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | n ≤ Fintype.card α [1e9a54] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | μ.AbsolutelyContinuous μ_1 ∧ MeasureTh… [304bf9] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ↑k_1 * r_3 * r_4 ≥ Real.log ((↑k - 1)… [fb62c4] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_TwoLayerFactorState.a x ≤ √(f x) ∧ 0… [c3ac56] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | r ≤ 1 [5baa7a] | `supporting_lemma` | `covered-proved` | 2 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | Nat.Prime k [01d126] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero q ∧ NeZero p [d28cf9] | `supporting_lemma` | `covered-proved` | 4 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ OpenTheory.JudgedRate.Claim… [52d74b] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤… [0c2c00] | `supporting_lemma` | `covered-proved` | 1 / 154 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (z : α), \|ℓ x z\| ≤ r ∧ Measurable… [579c3f] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [7fa081] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ k_1 ≤ k_2 ∧ 0 ≤ r ∧ 0 ≤ r_2… [591e13] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
-| `ctx_setting_iid` | Real.log (8 * ↑k) ≤ r ∧ 1 ≤ k [163160] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | f ≠ g [7c3cf8] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ‖v_Prod.1‖ ≤ r_1 ∧ 0 ≤ r ∧ ‖v_Paramete… [99cef0] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Determinis… [24fcbc] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [610dd1] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [1c9414] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.Gr… [3f2489] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k)… [0cd0b8] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.Fi… [580869] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ‖x - y‖ ≤ r ∧ 0 ≤ r [cb8380] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [bd6df7] | `supporting_lemma` | `covered-mixed` | 0 / 146 | 1 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 [8fa2bc] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 ≤ r [bbfc53] | `supporting_lemma` | `covered-mixed` | 2 / 146 | 1 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ 2 ≤ k [2f5b1f] | `supporting_lemma` | `covered-proved` | 1 / 155 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [29019e] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ k [d6f6e9] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ 0… [151f75] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_setting_iid` | r_1 ∈ Set.Icc 0 1 [2db8d1] | `supporting_lemma` | `covered-proved` | 2 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ O… [de5c30] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroO… [ae1986] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 0 < r ∧… [10081c] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k [072534] | `supporting_lemma` | `covered-proved` | 2 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.Withou… [50798f] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ h ∈ E, ∀ g ∈ E, ∀ (z : β), \|ℓ h z -… [84b2b0] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Checks.poolCheck k k_1 k_2… [f26d6a] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (v : Fin k), 0 < f v ∧ v_Finset.None… [6931a9] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (i : Fin k) (j : Fin k_1), HasDerivA… [9cf036] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ OpenTheory.PoolRate.Claim (… [6f91e5] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_2 y) = ℓ_2 y ∧ OpenT… [ca05df] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroO… [b0678c] | `supporting_lemma` | `covered-proved` | 3 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤… [702cb6] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (i : Fin k) (j : Fin k_1), \|v_Matri… [e83f0d] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k ≤ Fintype.card α [4c3f20] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (θ : α), 0 ≤ f θ ∧ f θ ≤ r_1 ∧ ∀ (E… [57d2b7] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [3f7058] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheor… [119a39] | `supporting_lemma` | `covered-mixed` | 1 / 146 | 0 / 1 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [cb43db] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bound… [123910] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [c35da5] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ [f65a78] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (z : β), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Ope… [80599f] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_setting_iid` | k_3 * OpenTheory.BinomialTail.tailNume… [b2c052] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Squar… [d21c6b] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (i : Fin k), ∑ v, ℓ i v = 1 [40e453] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | ∀ (i : Fin k) (v : Fin k_1), 0 < ℓ i v [151409] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.IsRademacherSignVec f [d8cb04] | `supporting_lemma` | `covered-proved` | 3 / 147 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 2 ≤ k ∧ 0 < P E ∧ MeasurableSet E ∧ P… [6899fd] | `supporting_lemma` | `covered-proved` | 1 / 154 | 0 / 0 | 0 |
-| `ctx_setting_iid` | LipschitzWith c f [3c7843] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 < r_2 ∧ r < 1 ∧ Real.log (r_1 / r_2)… [310d22] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_setting_iid` | NeZero k ∧ OpenTheory.PoolRate.Claim (… [6335d1] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 5 ≤ k [845004] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_setting_iid` | v_Matrix.transpose * v_Matrix = 1 ∧ v_… [54e85e] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | OpenTheory.PACBayes.uniformOn v_Finset… [a64ee4] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 [0bb6a5] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β… [9f37d8] | `supporting_lemma` | `covered-proved` | 5 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k [3d050f] | `supporting_lemma` | `covered-proved` | 3 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_Finset.Nonempty [3fc2a8] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bound… [1d7293] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ⊤ (empty assumptions) [6b09e4] | `supporting_lemma` | `covered-mixed` | 147 / 0 | 5 / 4 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_2… [2eed36] | `supporting_lemma` | `covered-proved` | 2 / 154 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_VecAdamState.m1 x = 0 ∧ v_VecAdamSta… [bf72bd] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 ∧ 0 < 1 - 2… [119cc0] | `supporting_lemma` | `covered-proved` | 1 / 154 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID P… [094e84] | `supporting_lemma` | `covered-proved` | 4 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 < k ∧ 0 < k_1 ∧ 0 ≤ r [4c86f8] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | k_4 * OpenTheory.BinomialTail.tailNume… [33e9be] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 ≤ r ∧ r ≤ 1 [ff54da] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (a b : ℝ), \|f a - f b\| ≤ r * \|a -… [937bc7] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure ctx… [4a03ab] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_Fin ≠ ⟨2 * ↑v_UniqueQueryPrompt.quer… [4aabed] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [e59476] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (i : Fin k) (v : Fin k_1), 0 < ℓ_1 i… [14f85f] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | Real.log (r_1 / r_2) / r < ↑k ∧ 0 < r_… [ca0d58] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_Finset.Nonempty ∧ OpenTheory.Generat… [997997] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure P [b2c3f4] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 ≤ r ∧ r ≤ r_1 [e14edc] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | MeasureTheory.Integrable f μ [d3cfd5] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∑ j, ℓ x j ^ 2 ≤ r ∧ 0 ≤ r [32dcca] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_TwoLayerFactorState.a x = v_TwoLayer… [546801] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Determinis… [1adefa] | `supporting_lemma` | `covered-mixed` | 0 / 147 | 0 / 1 | 0 |
+| `ctx_setting_iid` | k_2 ≤ k_3 [15ece9] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bound… [986bfe] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 ≤ r ∧ ‖v_Parameters_1‖ ≤ r [d29fc3] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | k_4 * OpenTheory.BinomialTail.tailNume… [585287] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.Fi… [e7dc92] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 < Fintype.card α ∧ n ≤ Fintype.card α [7b8801] | `supporting_lemma` | `covered-proved` | 2 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (i : α), ∑' (x : f i), ℓ i x ≤ 1 ∧ ∑… [fef4a2] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (i : Fin k), OpenTheory.PACBayes.IsD… [e924d1] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | k ≤ k_1 ∧ 0 ≤ r ∧ 0 < r_1 [596a32] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure S [6dc151] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [17643c] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (h : β) (z : α), ℓ h z ∈ Set.Icc 0 1 [d68557] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_Finset.Nonempty ∧ ∃ hstar ∈ v_Finset… [85d33e] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | r ≤ r_1 [6e6e1f] | `supporting_lemma` | `covered-mixed` | 0 / 147 | 1 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (i : Fin k) (j : Fin k_1), \|v_Matri… [f6a314] | `supporting_lemma` | `covered-proved` | 2 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | √(2 * Real.log 2) < r [85fd3a] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (i : Fin k), \|f i\| ≤ 1 ∧ 0 < k [6084ff] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [ff1e73] | `supporting_lemma` | `covered-mixed` | 0 / 147 | 1 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [321f46] | `supporting_lemma` | `covered-mixed` | 1 / 148 | 0 / 1 | 0 |
+| `ctx_setting_iid` | v_VecAdamState.m1 x = 0 ∧ v_VecAdamSta… [b8c497] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.PACBayes.IsDist f ∧ ∀ (h :… [5c6c89] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | r_2 ∈ Set.Icc 0 1 ∧ OpenTheory.PACBaye… [2ecc12] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | k_1 ≤ k_2 ∧ k < 2 ^ k_1 [ed6091] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | r_1 ∈ Set.Icc 0 1 ∧ 0 < r [bae350] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_Prod ∈ OpenTheory.Specs.Generative.m… [bf5fcf] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 < r_2 ∧ Real.log (r_1 / r_2) / r ≤ ↑… [bf18c5] | `supporting_lemma` | `covered-proved` | 1 / 154 | 0 / 0 | 0 |
+| `ctx_setting_iid` | Measurable f [31b966] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.Withou… [7850da] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | k >>> k_1 = 0 [3fc986] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 ≤ r ∧ \|r_1\| ≤ r ∧ 1 ≤ k [98ec6a] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.Te… [9a7bf4] | `supporting_lemma` | `covered-proved` | 3 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ O… [635636] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 1 ≤ k_1 [dd3b6c] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (z : α), f z ∈ Set.Icc (-r) r ∧ 0 <… [6dffc2] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 [e6c54b] | `supporting_lemma` | `covered-proved` | 2 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∑ j, ℓ x j ^ 2 ≤ r [5a9d55] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_Algorithm.GradientDescent r f [6aac44] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ O… [c003ad] | `supporting_lemma` | `covered-proved` | 2 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ ∀ (c : Fin k), c ≠ v_Fin →… [78b2c4] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [150943] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 2 ≤ k [b1580d] | `supporting_lemma` | `covered-proved` | 5 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 <… [140136] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [8e059b] | `supporting_lemma` | `covered-mixed` | 0 / 149 | 1 / 0 | 0 |
+| `ctx_setting_iid` | Nonempty α ∧ OpenTheory.Assumptions.Ta… [0816de] | `supporting_lemma` | `covered-mixed` | 0 / 151 | 1 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (t : ℝ) (j : Fin k_1) (k_3 : Fin k_2… [a42ecf] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (c : β) (j : γ), OpenTheory.Generati… [393bea] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 1 ≤ k [362434] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | Nontrivial α [62ad5c] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 1 ≤ ↑v_Fin ∧ 0 ≤ r [9c10f7] | `supporting_lemma` | `covered-proved` | 2 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [341b00] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_2 ∧ ∀ (y… [0f69ac] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.PACBayes.prodDist ℓ f ≠ 0 [024a74] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 < r [c44791] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.IsRademacherVec f [19b3ae] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Dira… [0c842f] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | Nonempty α [3922d7] | `supporting_lemma` | `covered-mixed` | 4 / 147 | 0 / 1 | 0 |
+| `ctx_setting_iid` | n ≤ Fintype.card α [1e9a54] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | μ.AbsolutelyContinuous μ_1 ∧ MeasureTh… [304bf9] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ↑k_1 * r_3 * r_4 ≥ Real.log ((↑k - 1)… [fb62c4] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_TwoLayerFactorState.a x ≤ √(f x) ∧ 0… [c3ac56] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | r ≤ 1 [5baa7a] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | Nat.Prime k [01d126] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero q ∧ NeZero p [d28cf9] | `supporting_lemma` | `covered-proved` | 4 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ OpenTheory.JudgedRate.Claim… [52d74b] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (z : α), \|ℓ x z\| ≤ r ∧ Measurable… [579c3f] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ProbabilityTheory.IsMarkovKernel (ctx.… [e1a35f] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [7fa081] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ k_1 ≤ k_2 ∧ 0 ≤ r ∧ 0 ≤ r_2… [591e13] | `supporting_lemma` | `covered-proved` | 1 / 154 | 0 / 0 | 0 |
+| `ctx_setting_iid` | Real.log (8 * ↑k) ≤ r ∧ 1 ≤ k [163160] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | f ≠ g [7c3cf8] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ‖v_Prod.1‖ ≤ r_1 ∧ 0 ≤ r ∧ ‖v_Paramete… [99cef0] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Determinis… [24fcbc] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [610dd1] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [1c9414] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.Gr… [3f2489] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k)… [0cd0b8] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.Fi… [580869] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ‖x - y‖ ≤ r ∧ 0 ≤ r [cb8380] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [bd6df7] | `supporting_lemma` | `covered-mixed` | 0 / 147 | 1 / 1 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 [8fa2bc] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 ≤ r [bbfc53] | `supporting_lemma` | `covered-mixed` | 2 / 147 | 1 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [29019e] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 < r ∧ 1 ≤ k [d6f6e9] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ 0… [151f75] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
+| `ctx_setting_iid` | r_1 ∈ Set.Icc 0 1 [2db8d1] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ O… [de5c30] | `supporting_lemma` | `covered-proved` | 1 / 154 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroO… [ae1986] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k [072534] | `supporting_lemma` | `covered-proved` | 2 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.Withou… [50798f] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ h ∈ E, ∀ g ∈ E, ∀ (z : β), \|ℓ h z -… [84b2b0] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Checks.poolCheck k k_1 k_2… [f26d6a] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (v : Fin k), 0 < f v ∧ v_Finset.None… [6931a9] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (i : Fin k) (j : Fin k_1), HasDerivA… [9cf036] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ OpenTheory.PoolRate.Claim (… [6f91e5] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_2 y) = ℓ_2 y ∧ OpenT… [ca05df] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroO… [b0678c] | `supporting_lemma` | `covered-proved` | 3 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | k_1 ≤ k [f49370] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (i : Fin k) (j : Fin k_1), \|v_Matri… [e83f0d] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [3fd878] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | k ≤ Fintype.card α [4c3f20] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (θ : α), 0 ≤ f θ ∧ f θ ≤ r_1 ∧ ∀ (E… [57d2b7] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [3f7058] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheor… [119a39] | `supporting_lemma` | `covered-mixed` | 1 / 147 | 0 / 1 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.… [cb43db] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bound… [123910] | `supporting_lemma` | `covered-proved` | 2 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (a : ZMod 2), 0 ≤ f a ∧ ∀ (a : ZMod… [d892ee] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x… [c35da5] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ [f65a78] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_Chain.IgnoresPast ∧ v_Chain.Identica… [b79e4c] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (z : β), ℓ x z = 0 ∨ ℓ x z = 1 ∧ Ope… [80599f] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | k_3 * OpenTheory.BinomialTail.tailNume… [b2c052] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Unif… [e6c4e4] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Squar… [d21c6b] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | k_1 ≤ k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 1 ≤ k… [8273c3] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (i : Fin k), ∑ v, ℓ i v = 1 [40e453] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | ∀ (i : Fin k) (v : Fin k_1), 0 < ℓ i v [151409] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.IsRademacherSignVec f [d8cb04] | `supporting_lemma` | `covered-proved` | 3 / 148 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 2 ≤ k ∧ 0 < P E ∧ MeasurableSet E ∧ P… [6899fd] | `supporting_lemma` | `covered-proved` | 1 / 155 | 0 / 0 | 0 |
+| `ctx_setting_iid` | LipschitzWith c f [3c7843] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 < r_2 ∧ r < 1 ∧ Real.log (r_1 / r_2)… [310d22] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_setting_iid` | NeZero k ∧ OpenTheory.PoolRate.Claim (… [6335d1] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_setting_iid` | k ≤ Fintype.card α ∧ ProbabilityTheory… [8a2eaf] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 5 ≤ k [845004] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
+| `ctx_setting_iid` | v_Matrix.transpose * v_Matrix = 1 ∧ v_… [54e85e] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | OpenTheory.PACBayes.uniformOn v_Finset… [a64ee4] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 [0bb6a5] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
 | `ctx_setting_wellposed` | s.empRisk f x ≤ s.empRisk f y + r_1 ∧… [c36455] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_wellposed` | ⊤ (empty assumptions) [43b091] | `gen_gap` | `covered-proved` | 4 / 0 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | Nonempty α [00efc8] | `identifiable` | `covered-proved` | 1 / 12 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Population.Prob… [0e3ada] | `identifiable` | `covered-mixed` | 0 / 12 | 1 / 0 | 0 |
-| `ctx_setting_wellposed` | ⊤ (empty assumptions) [43b091] | `identifiable` | `covered-mixed` | 12 / 0 | 0 / 1 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [550921] | `identifiable` | `covered-proved` | 1 / 12 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Pillars.Identifiable v_Regi… [a87239] | `identifiable` | `covered-proved` | 1 / 12 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | k ≤ Fintype.card Bool [5f6f37] | `identifiable` | `covered-proved` | 6 / 12 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ProbabilityTheory.IsMarkovKernel s.task [28518e] | `identifiable` | `covered-mixed` | 0 / 12 | 1 / 0 | 0 |
-| `ctx_setting_wellposed` | v_Chain.IgnoresPast ∧ Nonempty α [7f87f1] | `identifiable` | `covered-proved` | 1 / 13 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | NeZero p [05326c] | `identifiable` | `covered-proved` | 1 / 12 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Generative.WellPosedSetting… [9f157d] | `identifiable` | `covered-proved` | 6 / 13 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure P [da8492] | `identifiable` | `covered-proved` | 2 / 12 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure v_A… [f07856] | `identifiable` | `covered-proved` | 2 / 12 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [7d5b66] | `identifiable` | `covered-proved` | 1 / 13 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ProbabilityTheory.IsMarkovKernel (v_Ad… [c39373] | `identifiable` | `covered-proved` | 1 / 12 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ProbabilityTheory.IsMarkovKernel κ [eea910] | `identifiable` | `covered-proved` | 1 / 12 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Population.Prob… [b069e9] | `identifiable` | `covered-proved` | 1 / 12 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Pillars.Identifiable v_Regi… [a87239] | `identifiable` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_wellposed` | s ∈ v_Region ∧ ∀ A ∈ E, MeasureTheory.… [3f69ac] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_wellposed` | E ⊆ E_1 [33811a] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_setting_wellposed` | v_Region ⊆ v_Region_1 [454070] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ∀ (z : α × β), 0 ≤ s.pointLoss x z ∧ M… [3e960b] | `risk_upper` | `covered-proved` | 1 / 7 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ⊤ (empty assumptions) [43b091] | `risk_upper` | `covered-mixed` | 7 / 0 | 0 / 1 | 0 |
-| `ctx_setting_wellposed` | MeasureTheory.Integrable (s.pointLoss… [1bd3a8] | `risk_upper` | `covered-mixed` | 0 / 7 | 1 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [e6da76] | `risk_upper` | `covered-proved` | 1 / 7 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Population.Dira… [ab917d] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | Measurable f ∧ ∀ (x_2 : α), κ x_2 = Me… [8c9293] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | Measurable f [a9af38] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Sampling.Covari… [d4e465] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Population.Prob… [0e3ada] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.FactorsThr… [087d88] | `supporting_lemma` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Architecture.Re… [2d7152] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Junta v_Fi… [5187e1] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ∀ (t : ℕ) (d : α), Measurable (v_Algor… [6aecad] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ⊤ (empty assumptions) [43b091] | `supporting_lemma` | `covered-proved` | 40 / 0 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Generative.NativeRegionInco… [ab921a] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [550921] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ProbabilityTheory.IsFiniteKernel κ ∧ O… [be7422] | `supporting_lemma` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Pillars.Universal v_Region_… [080c24] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | MeasureTheory.IsFiniteMeasure P ∧ Open… [1a73c4] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Architecture.Mo… [0fe81f] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | E ⊆ E_1 [33811a] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Architecture.To… [1a5cca] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.FourierSpa… [91d432] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | k ≤ Fintype.card Bool [5f6f37] | `supporting_lemma` | `covered-proved` | 4 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | Nonempty β [39f9ba] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | NeZero p [05326c] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ∀ (s : OpenTheory.Assumptions.Setting… [41d438] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | MeasurableSet E [48c88c] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | v_Chain.IgnoresPast [c55a8e] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Junta v_Fi… [b58d72] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ∀ (u : γ), v_AdaptiveProtocol.initData… [247fdc] | `supporting_lemma` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | f ∈ E [3ab87b] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [06ac0c] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.GroupLaw f [c6de93] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ∀ (g_1 : α → ↑unitInterval → β), f g_1… [69dcaf] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | ∀ t ∈ E, Measurable t ∧ ∀ t ∈ E, ∀ (x… [b613dc] | `supporting_lemma` | `covered-proved` | 2 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Architecture.Gr… [a0dff2] | `supporting_lemma` | `covered-proved` | 3 / 41 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Generative.WellPosedSetting… [9f157d] | `supporting_lemma` | `covered-proved` | 4 / 42 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Sampling.Bootst… [7e2fdd] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Holds v_Region… [7a7703] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | s.sampling = s_1.sampling [5c6446] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [666365] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.RandomSize.IsSt… [d3acdb] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure S [ccb017] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure P [da8492] | `supporting_lemma` | `covered-proved` | 2 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [7d5b66] | `supporting_lemma` | `covered-proved` | 1 / 41 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure s.s… [c0c55b] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Sampling.Select… [6a6a8d] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure P ∧… [dc2fba] | `supporting_lemma` | `covered-proved` | 1 / 42 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | MeasureTheory.IsFiniteMeasure μ ∧ f ∈… [8bbb54] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
-| `ctx_setting_wellposed` | OpenTheory.Assumptions.Sampling.Import… [e0ef3d] | `supporting_lemma` | `covered-proved` | 1 / 40 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ∀ (z : α × β), 0 ≤ s.pointLoss x z ∧ M… [3e960b] | `risk_upper` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ⊤ (empty assumptions) [43b091] | `risk_upper` | `covered-mixed` | 4 / 0 | 0 / 1 | 0 |
+| `ctx_setting_wellposed` | MeasureTheory.Integrable (s.pointLoss… [1bd3a8] | `risk_upper` | `covered-mixed` | 0 / 4 | 1 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Population.Dira… [ab917d] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | Measurable f ∧ ∀ (x_2 : α), κ x_2 = Me… [8c9293] | `supporting_lemma` | `covered-proved` | 1 / 56 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | Measurable f [a9af38] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Sampling.Covari… [d4e465] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | Nonempty α [00efc8] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Population.Prob… [0e3ada] | `supporting_lemma` | `covered-mixed` | 1 / 55 | 1 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.FactorsThr… [087d88] | `supporting_lemma` | `covered-proved` | 1 / 59 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Architecture.Re… [2d7152] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Junta v_Fi… [5187e1] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ∀ (t : ℕ) (d : α), Measurable (v_Algor… [6aecad] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ⊤ (empty assumptions) [43b091] | `supporting_lemma` | `covered-mixed` | 55 / 0 | 0 / 1 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Generative.NativeRegionInco… [ab921a] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [550921] | `supporting_lemma` | `covered-proved` | 2 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ProbabilityTheory.IsFiniteKernel κ ∧ O… [be7422] | `supporting_lemma` | `covered-proved` | 1 / 59 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Pillars.Universal v_Region_… [080c24] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | MeasureTheory.IsFiniteMeasure P ∧ Open… [1a73c4] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Architecture.Mo… [0fe81f] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | E ⊆ E_1 [33811a] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Architecture.To… [1a5cca] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.FourierSpa… [91d432] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | k ≤ Fintype.card Bool [5f6f37] | `supporting_lemma` | `covered-proved` | 10 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ProbabilityTheory.IsMarkovKernel s.task [28518e] | `supporting_lemma` | `covered-mixed` | 0 / 55 | 1 / 0 | 0 |
+| `ctx_setting_wellposed` | Nonempty β [39f9ba] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | v_Chain.IgnoresPast ∧ Nonempty α [7f87f1] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | NeZero p [05326c] | `supporting_lemma` | `covered-proved` | 2 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ∀ (s : OpenTheory.Assumptions.Setting… [41d438] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [e6da76] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | MeasurableSet E [48c88c] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | v_Chain.IgnoresPast [c55a8e] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Junta v_Fi… [b58d72] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ∀ (u : γ), v_AdaptiveProtocol.initData… [247fdc] | `supporting_lemma` | `covered-proved` | 1 / 61 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | f ∈ E [3ab87b] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [06ac0c] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.GroupLaw f [c6de93] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ∀ (g_1 : α → ↑unitInterval → β), f g_1… [69dcaf] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ∀ t ∈ E, Measurable t ∧ ∀ t ∈ E, ∀ (x… [b613dc] | `supporting_lemma` | `covered-proved` | 2 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Architecture.Gr… [a0dff2] | `supporting_lemma` | `covered-proved` | 3 / 56 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Generative.WellPosedSetting… [9f157d] | `supporting_lemma` | `covered-proved` | 10 / 58 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Sampling.Bootst… [7e2fdd] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Holds v_Region… [7a7703] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | s.sampling = s_1.sampling [5c6446] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [666365] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.RandomSize.IsSt… [d3acdb] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure S [ccb017] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure P [da8492] | `supporting_lemma` | `covered-proved` | 4 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure v_A… [f07856] | `supporting_lemma` | `covered-proved` | 2 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Task.Determinis… [7d5b66] | `supporting_lemma` | `covered-proved` | 2 / 57 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure s.s… [c0c55b] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ProbabilityTheory.IsMarkovKernel (v_Ad… [c39373] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Sampling.Select… [6a6a8d] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | ProbabilityTheory.IsMarkovKernel κ [eea910] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | MeasureTheory.IsProbabilityMeasure P ∧… [dc2fba] | `supporting_lemma` | `covered-proved` | 1 / 61 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Population.Prob… [b069e9] | `supporting_lemma` | `covered-proved` | 1 / 56 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | MeasureTheory.IsFiniteMeasure μ ∧ f ∈… [8bbb54] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
+| `ctx_setting_wellposed` | OpenTheory.Assumptions.Sampling.Import… [e0ef3d] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
 | `ctx_singular_slt` | ∀ (i : Fin k), 0 < f i → r ≤ (↑(g i) +… [a6a4e4] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_singular_slt` | 1 ≤ k [232a3e] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ 0 < r_1 ∧ OpenTheory.Singular.… [89d54e] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_singular_slt` | tsupport g ⊆ ↑v_Opens ∧ Continuous g ∧… [ec84b7] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ r ^ 2 < r_1 [63983f] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r [9ec026] | `opt_error` | `covered-proved` | 1 / 37 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_1 ^ 2 < r ∧ 0 < r_1 [de9c53] | `opt_error` | `covered-proved` | 3 / 37 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ Finite α ∧ ∀ (i : α), g i →… [d60c77] | `opt_error` | `covered-proved` | 1 / 37 | 0 / 0 | 0 |
-| `ctx_singular_slt` | ∀ (t : ℝ), HasDerivAt f (OpenTheory.Pl… [fcabe6] | `opt_error` | `covered-proved` | 2 / 37 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ v_Matrix_2 * v_Matrix_2.transp… [f15706] | `opt_error` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ v_Matrix_2 * v_Matrix_2.transp… [1db9ac] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1 ∧ g 0 = Op… [a89653] | `opt_error` | `covered-proved` | 1 / 45 | 0 / 0 | 0 |
-| `ctx_singular_slt` | k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1 ∧ ∀ (i : ℕ… [e2f782] | `opt_error` | `covered-proved` | 2 / 43 | 0 / 0 | 0 |
-| `ctx_singular_slt` | k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1 ∧ 0 < r_3… [ad66a1] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ 0 < r ∧ 1 < r * r_1 [e6fda8] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_4 ∧ k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1… [25c8ee] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_Matrix_1 * v_Matrix_1.transpose = 1… [1513f4] | `opt_error` | `covered-proved` | 1 / 37 | 0 / 0 | 0 |
-| `ctx_singular_slt` | ⊤ (empty assumptions) [0b4b63] | `opt_error` | `covered-proved` | 37 / 0 | 0 / 0 | 0 |
-| `ctx_singular_slt` | k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1 ∧ 0 < r_1… [3555a2] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ ∀ (k : ℕ), 0 ≤ f k [8d3829] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ ∀ (i : ℕ), r ^ 2 < f i [66b544] | `opt_error` | `covered-proved` | 5 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1… [d448c1] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_Matrix_2 * v_Matrix_2.transpose = 1… [604230] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_Matrix_2 * v_Matrix_2.transpose = 1… [59ea9d] | `opt_error` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 ≤ r ∧ ∀ (i : Fin k_1) (j : Fin k), ↑… [a7879b] | `opt_error` | `covered-proved` | 1 / 37 | 0 / 0 | 0 |
-| `ctx_singular_slt` | ∀ (t : ℝ), HasDerivAt f (OpenTheory.Pl… [83977d] | `opt_error` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_1 ≠ 0 ∧ r ≠ 0 [730d31] | `opt_error` | `covered-proved` | 1 / 37 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_Matrix * v_Matrix.transpose = 1 [462f4c] | `opt_error` | `covered-proved` | 1 / 37 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ 0 < r ∧ r * r_1 < 1 [7c63fe] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ OpenTheory… [796ff5] | `opt_error` | `covered-proved` | 1 / 39 | 0 / 0 | 0 |
-| `ctx_singular_slt` | k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1 ∧ OpenTheo… [3d64d0] | `opt_error` | `covered-proved` | 1 / 38 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_1 < r ∧ 0 < r_1 ∧ Module.finrank ℝ α… [5d4a7c] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_1 < r ∧ 0 < r_1 ∧ ∀ (i : Fin k_1), ⋯… [215b61] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_singular_slt` | OpenTheory.HilbertSchmidt.opn (OpenThe… [be147a] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | ∀ (i : Fin k), -1 < ↑(g i) + 2 * ↑(f i… [3ecff0] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ 0 < r_1 [b4facb] | `supporting_lemma` | `covered-proved` | 2 / 82 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_1 < \|r\| [8414b2] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ -1 < r_1 [5060b2] | `supporting_lemma` | `covered-proved` | 1 / 79 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ hA.eigenvalu… [2673a0] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r [9ec026] | `supporting_lemma` | `covered-proved` | 27 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ Module.finrank ℝ α = k ∧ Modul… [d14201] | `supporting_lemma` | `covered-proved` | 2 / 84 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ x ∈ hA.spect… [0dc8a1] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_1 ^ 2 < r ∧ 0 < r_1 [de9c53] | `supporting_lemma` | `covered-proved` | 2 / 55 | 0 / 0 | 0 |
-| `ctx_singular_slt` | IsMonomialAt k f x [e81847] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | AnalyticOnNhd ℝ f ↑v_Opens ∧ ∀ x ∈ v_O… [2200c3] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | ∀ (i : Fin k), Measurable (ℓ i) [5cb1ca] | `supporting_lemma` | `covered-proved` | 2 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | IsProperMap f ∧ Set.BijOn f (f ⁻¹' {x… [935055] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 ≤ r ∧ 0 ≤ r_1 ∧ ∀ (z : ℝ), \|g z\| ≤… [2e6597] | `supporting_lemma` | `covered-proved` | 1 / 58 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r < 1 ∧ 0 < r [bbd9a5] | `supporting_lemma` | `covered-proved` | 1 / 79 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 ≤ r_1 ∧ -1 < r [7d9d8c] | `supporting_lemma` | `covered-proved` | 1 / 54 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ 0 ≤ r ∧ 0 < r_3 ∧ 0 ≤ r_1 ∧… [db94ef] | `supporting_lemma` | `covered-proved` | 1 / 59 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ ∀ (y : α), v… [6175d5] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | IsUnit v_ContinuousLinearMap ∧ v_Conti… [9b8003] | `supporting_lemma` | `covered-proved` | 2 / 55 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ ∀ a ∉ v_Fi… [3bb0b9] | `supporting_lemma` | `covered-proved` | 1 / 80 | 0 / 0 | 0 |
-| `ctx_singular_slt` | k_3 < k ∧ 0 < r ∧ v_Matrix_2 * v_Matri… [e1c910] | `supporting_lemma` | `covered-proved` | 1 / 79 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_1 ∧ r = 0 [dd015c] | `supporting_lemma` | `covered-proved` | 1 / 55 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_2 < r - r_1 ∧ r_1 < r_2 ∧ OpenTheory… [326b80] | `supporting_lemma` | `covered-proved` | 1 / 53 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r ∉ E ∧ v_LinearMap.IsSymmetric ∧ Modu… [7dfd44] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_2 < r - r_1 ∧ r_1 < r_2 ∧ (OpenTheor… [27e162] | `supporting_lemma` | `covered-proved` | 1 / 54 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ 0 < r ∧ 1 < r * r_1 [e6fda8] | `supporting_lemma` | `covered-proved` | 1 / 79 | 0 / 0 | 0 |
-| `ctx_singular_slt` | -1 < r [11a162] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 1 ≤ r ∧ 0 < r_6 ∧ 0 ≤ r_7 ∧ 0 < r_5 ∧… [41c82e] | `supporting_lemma` | `covered-proved` | 1 / 53 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ r < r_1 / (↑k + 1) [aff37a] | `supporting_lemma` | `covered-proved` | 1 / 79 | 0 / 0 | 0 |
-| `ctx_singular_slt` | Module.finrank ℝ α = k ∧ x ∈ ⋯.spectra… [3b006d] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
-| `ctx_singular_slt` | IsUnit v_ContinuousLinearMap ∧ v_Conti… [b84e03] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_ContinuousLinearMap = ContinuousLine… [8f94b1] | `supporting_lemma` | `covered-proved` | 2 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_Matrix_1 * v_Matrix_1.transpose = 1… [c6238f] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | \|r\| ≤ r_2 [9ad012] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_1 [e81b54] | `supporting_lemma` | `covered-proved` | 3 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 1 ≤ r ∧ 0 < f v_Fin [43d86d] | `supporting_lemma` | `covered-proved` | 2 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < g x ∧ ∀ (c : β), 0 ≤ g c ∧ IsUnit… [a774e0] | `supporting_lemma` | `covered-proved` | 1 / 61 | 0 / 0 | 0 |
-| `ctx_singular_slt` | g r = f_2 r ∧ ContDiff ℝ 1 f ∧ Continu… [6ef9d6] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r * \|∏ i, v_EuclideanSpace.ofLp i ^ f… [a0ea03] | `supporting_lemma` | `covered-proved` | 1 / 79 | 0 / 0 | 0 |
-| `ctx_singular_slt` | ∀ (i : Fin k), v_EuclideanSpace.ofLp i… [aafc40] | `supporting_lemma` | `covered-proved` | 2 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ r_2 ∈ Metric.ball r_1 1 ∧ ∀ (x… [9e100f] | `supporting_lemma` | `covered-proved` | 1 / 79 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ r * r_1 < 1 ∧ 0 ≤ r_1 [a78fe9] | `supporting_lemma` | `covered-proved` | 1 / 54 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ Measurable f ∧ ∀ (u : ℝ), \|f… [f8ecc4] | `supporting_lemma` | `covered-proved` | 1 / 79 | 0 / 0 | 0 |
-| `ctx_singular_slt` | ⊤ (empty assumptions) [0b4b63] | `supporting_lemma` | `covered-proved` | 52 / 0 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 ≤ r_1 [c3a0f4] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | Module.finrank ℝ α = k [5a064e] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ 0 ≤ r ∧ 0 < r_3 ∧ 0 ≤ r_1 ∧… [6d8711] | `supporting_lemma` | `covered-proved` | 1 / 58 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ Module.finra… [ed5cd3] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ Module.finra… [725b0c] | `supporting_lemma` | `covered-proved` | 4 / 53 | 0 / 0 | 0 |
-| `ctx_singular_slt` | f_2 ∈ OpenTheory.Singular.cube k [b2bdff] | `supporting_lemma` | `covered-proved` | 2 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | x ∈ hA.spectralSubspace hn E ∧ v_Linea… [780429] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 ≤ r [efd090] | `supporting_lemma` | `covered-proved` | 5 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ Module.finra… [665012] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ \|r_1\| ≤ r_2 [549f2a] | `supporting_lemma` | `covered-proved` | 1 / 81 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_2 ≠ 0 [138e4f] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_1 ≠ 0 [7bd95a] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | x ∈ hA.spectralSubspace hn E ∧ v_Linea… [a6a8bf] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
-| `ctx_singular_slt` | Module.finrank ℝ α = k ∧ Module.finran… [bfded4] | `supporting_lemma` | `covered-proved` | 4 / 53 | 0 / 0 | 0 |
-| `ctx_singular_slt` | y ∈ (extChartAt (modelWithCornersSelf… [78e215] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r_2 ∧ r * r_1 < 1 [5d047b] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | \|r - r_1\| ≤ r_2 ∧ 0 ≤ r ∧ 0 ≤ r_1 [3d2019] | `supporting_lemma` | `covered-proved` | 1 / 58 | 0 / 0 | 0 |
-| `ctx_singular_slt` | \|r_1\| ≤ r_2 [633b7e] | `supporting_lemma` | `covered-proved` | 2 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ hA.eigenvalu… [18ff04] | `supporting_lemma` | `covered-proved` | 1 / 57 | 0 / 0 | 0 |
-| `ctx_singular_slt` | IsMonomialAt k (fun q => (fderiv ℝ (Su… [cfff14] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_EuclideanSpace ∈ (extChartAt (modelW… [f729c0] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_Matrix * v_Matrix.transpose = 1 [462f4c] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | v_Int_3 < v_Int ∧ v_Int_3 < v_Int_1 ∧… [ddfe39] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | ∀ (c : β), 0 ≤ g c ∧ IsUnit v_Continuo… [c4e8e7] | `supporting_lemma` | `covered-proved` | 4 / 57 | 0 / 0 | 0 |
-| `ctx_singular_slt` | 0 < r ∧ ∀ (i : Fin k), v_EuclideanSpac… [9976f3] | `supporting_lemma` | `covered-proved` | 1 / 79 | 0 / 0 | 0 |
-| `ctx_singular_slt` | ∀ (z : ℝ), \|f z\| ≤ r + r_1 * z ^ 2 ∧… [ed731d] | `supporting_lemma` | `covered-proved` | 1 / 52 | 0 / 0 | 0 |
-| `ctx_singular_slt` | r_1 < r ∧ 1 ≤ r_2 ∧ 0 < r_1 ∧ Module.f… [92c96d] | `supporting_lemma` | `covered-proved` | 1 / 60 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ v_Matrix_2 * v_Matrix_2.transp… [f15706] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_4 ∧ k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1… [25c8ee] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_singular_slt` | k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1 ∧ 0 < r_1… [3555a2] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ OpenTheory… [796ff5] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_singular_slt` | OpenTheory.HilbertSchmidt.opn (OpenThe… [be147a] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | ∀ (i : Fin k), -1 < ↑(g i) + 2 * ↑(f i… [3ecff0] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ 0 < r_1 [b4facb] | `supporting_lemma` | `covered-proved` | 2 / 120 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r_1 < \|r\| [8414b2] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ -1 < r_1 [5060b2] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ r ^ 2 < r_1 [63983f] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ hA.eigenvalu… [2673a0] | `supporting_lemma` | `covered-proved` | 1 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r_1 < r ∧ 0 < r_1 ∧ Module.finrank ℝ α… [5d4a7c] | `supporting_lemma` | `covered-proved` | 1 / 97 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r [9ec026] | `supporting_lemma` | `covered-proved` | 28 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ Module.finrank ℝ α = k ∧ Modul… [d14201] | `supporting_lemma` | `covered-proved` | 2 / 122 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ x ∈ hA.spect… [0dc8a1] | `supporting_lemma` | `covered-proved` | 1 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r_1 ^ 2 < r ∧ 0 < r_1 [de9c53] | `supporting_lemma` | `covered-proved` | 5 / 92 | 0 / 0 | 0 |
+| `ctx_singular_slt` | IsMonomialAt k f x [e81847] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_2 ∧ Finite α ∧ ∀ (i : α), g i →… [d60c77] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | AnalyticOnNhd ℝ f ↑v_Opens ∧ ∀ x ∈ v_O… [2200c3] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | ∀ (i : Fin k), Measurable (ℓ i) [5cb1ca] | `supporting_lemma` | `covered-proved` | 2 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | IsProperMap f ∧ Set.BijOn f (f ⁻¹' {x… [935055] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 ≤ r ∧ 0 ≤ r_1 ∧ ∀ (z : ℝ), \|g z\| ≤… [2e6597] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r < 1 ∧ 0 < r [bbd9a5] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 ≤ r_1 ∧ -1 < r [7d9d8c] | `supporting_lemma` | `covered-proved` | 1 / 91 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_2 ∧ 0 ≤ r ∧ 0 < r_3 ∧ 0 ≤ r_1 ∧… [db94ef] | `supporting_lemma` | `covered-proved` | 1 / 96 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ ∀ (y : α), v… [6175d5] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | ∀ (t : ℝ), HasDerivAt f (OpenTheory.Pl… [fcabe6] | `supporting_lemma` | `covered-proved` | 2 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | IsUnit v_ContinuousLinearMap ∧ v_Conti… [9b8003] | `supporting_lemma` | `covered-proved` | 2 / 92 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ ∀ a ∉ v_Fi… [3bb0b9] | `supporting_lemma` | `covered-proved` | 1 / 118 | 0 / 0 | 0 |
+| `ctx_singular_slt` | k_3 < k ∧ 0 < r ∧ v_Matrix_2 * v_Matri… [e1c910] | `supporting_lemma` | `covered-proved` | 1 / 118 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_1 ∧ r = 0 [dd015c] | `supporting_lemma` | `covered-proved` | 1 / 92 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ v_Matrix_2 * v_Matrix_2.transp… [1db9ac] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1 ∧ g 0 = Op… [a89653] | `supporting_lemma` | `covered-proved` | 1 / 124 | 0 / 0 | 0 |
+| `ctx_singular_slt` | k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1 ∧ ∀ (i : ℕ… [e2f782] | `supporting_lemma` | `covered-proved` | 2 / 122 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r_2 < r - r_1 ∧ r_1 < r_2 ∧ OpenTheory… [326b80] | `supporting_lemma` | `covered-proved` | 1 / 90 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r ∉ E ∧ v_LinearMap.IsSymmetric ∧ Modu… [7dfd44] | `supporting_lemma` | `covered-proved` | 1 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1 ∧ 0 < r_3… [ad66a1] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r_2 < r - r_1 ∧ r_1 < r_2 ∧ (OpenTheor… [27e162] | `supporting_lemma` | `covered-proved` | 1 / 91 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_2 ∧ 0 < r ∧ 1 < r * r_1 [e6fda8] | `supporting_lemma` | `covered-proved` | 2 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | -1 < r [11a162] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 1 ≤ r ∧ 0 < r_6 ∧ 0 ≤ r_7 ∧ 0 < r_5 ∧… [41c82e] | `supporting_lemma` | `covered-proved` | 1 / 90 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ r < r_1 / (↑k + 1) [aff37a] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | Module.finrank ℝ α = k ∧ x ∈ ⋯.spectra… [3b006d] | `supporting_lemma` | `covered-proved` | 1 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | IsUnit v_ContinuousLinearMap ∧ v_Conti… [b84e03] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_ContinuousLinearMap = ContinuousLine… [8f94b1] | `supporting_lemma` | `covered-proved` | 2 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_Matrix_1 * v_Matrix_1.transpose = 1… [1513f4] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_Matrix_1 * v_Matrix_1.transpose = 1… [c6238f] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | \|r\| ≤ r_2 [9ad012] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_1 [e81b54] | `supporting_lemma` | `covered-proved` | 3 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 1 ≤ r ∧ 0 < f v_Fin [43d86d] | `supporting_lemma` | `covered-proved` | 2 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < g x ∧ ∀ (c : β), 0 ≤ g c ∧ IsUnit… [a774e0] | `supporting_lemma` | `covered-proved` | 1 / 98 | 0 / 0 | 0 |
+| `ctx_singular_slt` | g r = f_2 r ∧ ContDiff ℝ 1 f ∧ Continu… [6ef9d6] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r * \|∏ i, v_EuclideanSpace.ofLp i ^ f… [a0ea03] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | ∀ (i : Fin k), v_EuclideanSpace.ofLp i… [aafc40] | `supporting_lemma` | `covered-proved` | 2 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ r_2 ∈ Metric.ball r_1 1 ∧ ∀ (x… [9e100f] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_2 ∧ r * r_1 < 1 ∧ 0 ≤ r_1 [a78fe9] | `supporting_lemma` | `covered-proved` | 1 / 91 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ Measurable f ∧ ∀ (u : ℝ), \|f… [f8ecc4] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | ⊤ (empty assumptions) [0b4b63] | `supporting_lemma` | `covered-proved` | 89 / 0 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 ≤ r_1 [c3a0f4] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | Module.finrank ℝ α = k [5a064e] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_2 ∧ 0 ≤ r ∧ 0 < r_3 ∧ 0 ≤ r_1 ∧… [6d8711] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ Module.finra… [ed5cd3] | `supporting_lemma` | `covered-proved` | 1 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ ∀ (k : ℕ), 0 ≤ f k [8d3829] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ Module.finra… [725b0c] | `supporting_lemma` | `covered-proved` | 4 / 90 | 0 / 0 | 0 |
+| `ctx_singular_slt` | f_2 ∈ OpenTheory.Singular.cube k [b2bdff] | `supporting_lemma` | `covered-proved` | 2 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | x ∈ hA.spectralSubspace hn E ∧ v_Linea… [780429] | `supporting_lemma` | `covered-proved` | 1 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ ∀ (i : ℕ), r ^ 2 < f i [66b544] | `supporting_lemma` | `covered-proved` | 5 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 ≤ r [efd090] | `supporting_lemma` | `covered-proved` | 5 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ Module.finra… [665012] | `supporting_lemma` | `covered-proved` | 1 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ \|r_1\| ≤ r_2 [549f2a] | `supporting_lemma` | `covered-proved` | 1 / 119 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r_2 ≠ 0 [138e4f] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r_1 ≠ 0 [7bd95a] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_2 ∧ k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1… [d448c1] | `supporting_lemma` | `covered-proved` | 1 / 122 | 0 / 0 | 0 |
+| `ctx_singular_slt` | x ∈ hA.spectralSubspace hn E ∧ v_Linea… [a6a8bf] | `supporting_lemma` | `covered-proved` | 1 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | Module.finrank ℝ α = k ∧ Module.finran… [bfded4] | `supporting_lemma` | `covered-proved` | 4 / 90 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_Matrix_2 * v_Matrix_2.transpose = 1… [604230] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_Matrix_2 * v_Matrix_2.transpose = 1… [59ea9d] | `supporting_lemma` | `covered-proved` | 1 / 118 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ 0 < r_1 ∧ OpenTheory.Singular.… [89d54e] | `supporting_lemma` | `covered-proved` | 1 / 122 | 0 / 0 | 0 |
+| `ctx_singular_slt` | y ∈ (extChartAt (modelWithCornersSelf… [78e215] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_2 ∧ r * r_1 < 1 [5d047b] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | \|r - r_1\| ≤ r_2 ∧ 0 ≤ r ∧ 0 ≤ r_1 [3d2019] | `supporting_lemma` | `covered-proved` | 1 / 95 | 0 / 0 | 0 |
+| `ctx_singular_slt` | \|r_1\| ≤ r_2 [633b7e] | `supporting_lemma` | `covered-proved` | 2 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_LinearMap.IsSymmetric ∧ hA.eigenvalu… [18ff04] | `supporting_lemma` | `covered-proved` | 1 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 ≤ r ∧ ∀ (i : Fin k_1) (j : Fin k), ↑… [a7879b] | `supporting_lemma` | `covered-proved` | 1 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | IsMonomialAt k (fun q => (fderiv ℝ (Su… [cfff14] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | ∀ (t : ℝ), HasDerivAt f (OpenTheory.Pl… [83977d] | `supporting_lemma` | `covered-proved` | 1 / 91 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_EuclideanSpace ∈ (extChartAt (modelW… [f729c0] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r_1 ≠ 0 ∧ r ≠ 0 [730d31] | `supporting_lemma` | `covered-proved` | 1 / 90 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r_1 < r ∧ 0 < r_1 ∧ ∀ (i : Fin k_1), ⋯… [215b61] | `supporting_lemma` | `covered-proved` | 1 / 97 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_Matrix * v_Matrix.transpose = 1 [462f4c] | `supporting_lemma` | `covered-proved` | 2 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | v_Int_3 < v_Int ∧ v_Int_3 < v_Int_1 ∧… [ddfe39] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | ∀ (c : β), 0 ≤ g c ∧ IsUnit v_Continuo… [c4e8e7] | `supporting_lemma` | `covered-proved` | 4 / 94 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r_2 ∧ 0 < r ∧ r * r_1 < 1 [7c63fe] | `supporting_lemma` | `covered-proved` | 1 / 118 | 0 / 0 | 0 |
+| `ctx_singular_slt` | 0 < r ∧ ∀ (i : Fin k), v_EuclideanSpac… [9976f3] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | k_2 ≤ k ∧ 0 < r ∧ k_2 ≤ k_1 ∧ OpenTheo… [3d64d0] | `supporting_lemma` | `covered-proved` | 1 / 117 | 0 / 0 | 0 |
+| `ctx_singular_slt` | ∀ (z : ℝ), \|f z\| ≤ r + r_1 * z ^ 2 ∧… [ed731d] | `supporting_lemma` | `covered-proved` | 1 / 89 | 0 / 0 | 0 |
+| `ctx_singular_slt` | r_1 < r ∧ 1 ≤ r_2 ∧ 0 < r_1 ∧ Module.f… [92c96d] | `supporting_lemma` | `covered-proved` | 1 / 98 | 0 / 0 | 0 |
 | `ctx_sota_architectures` | Nat.Prime p ∧ 2 * p ≤ k_1 ∧ 2 * p ≤ k… [4b71f0] | `opt_error` | `open-frontier` | 0 / 0 | 0 / 0 | 1 |
 | `ctx_training_dynamics` | 0 ≤ r_1 ∧ ∃ i, v_Tensor_1.getScalar i… [341922] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [7ffb7f] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [730528] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | v_ActivationFunction.σ 0 ≠ 0 ∧ ∀ (i :… [537d48] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | ∃ i, v_Tensor_1.getScalar i = true ∧ ∀… [b182d3] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | ∃ m net_sig, net_sig.act = v_Activatio… [480a55] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | ∀ (t : Fin k_1) (y : α), ‖f v_Paramete… [b916fe] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ… [587e52] | `approx_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [cdae5b] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [65518a] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 < r ∧… [951c55] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
@@ -6434,67 +6381,68 @@
 | `ctx_training_dynamics` | ∀ (i : Fin k_1), v_Dataset i ∈ OpenThe… [4be25c] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | ⊤ (empty assumptions) [6f2813] | `gen_gap` | `open-frontier` | 0 / 0 | 0 / 0 | 1 |
 | `ctx_training_dynamics` | 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [fc4f00] | `gen_gap` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 0 ≤ r_1 ∧ OpenTheory.IsOrthoPr… [816fad] | `minimax_lower` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4 [98833e] | `opt_error` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_2 ∧ 0 < r_1 ∧ ∀ (t : ℝ), v_Desce… [2f12db] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | r_1 ≤ 1 ∧ 0 < r_1 ∧ ∀ (t : ℕ), f (Open… [a69100] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ ∀ (i : Fin k), 0 < f i [8334f2] | `opt_error` | `covered-proved` | 2 / 3 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [b5a0e5] | `opt_error` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [8c1d8e] | `opt_error` | `covered-mixed` | 0 / 1 | 1 / 0 | 0 |
-| `ctx_training_dynamics` | r_1 ≤ r_2 ∧ 0 < r_1 ∧ ∀ (t : ℕ), f (g… [352791] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | r_1 ≤ 1 ∧ 0 < r_1 ∧ ∀ (t : ℕ), f (Open… [8b174e] | `opt_error` | `covered-mixed` | 0 / 1 | 1 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 ≤ r_2 ∧ f 0 = 0 ∧… [9ca785] | `opt_error` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (i : Fin k), 0 < f i [5acafe] | `opt_error` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_Parameters.ofLp v_Fin ≠ 0 ∧ f v_Fin… [d087ff] | `opt_error` | `covered-proved` | 2 / 3 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [92e2bc] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_2 [758474] | `opt_error` | `covered-mixed` | 0 / 1 | 0 / 2 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_4 ∧… [f1b4ef] | `opt_error` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
-| `ctx_training_dynamics` | ∀ (i : Fin k), 0 < g i [10b5bb] | `opt_error` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r_2… [45def5] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (t : Fin k), 0 ≤ g t ∧ f (OpenTheory… [9b8ca2] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 2 * r * v_ICLRegime.cEff ≤ 1 [2ac622] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_1 ∧ \|deriv… [851cb6] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r [47fbd1] | `opt_error` | `covered-mixed` | 0 / 1 | 0 / 2 | 0 |
-| `ctx_training_dynamics` | f (x - r • y) ≤ f x - r * ‖y‖ ^ 2 + r_… [e2a270] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [4b2fd7] | `opt_error` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [41fc41] | `opt_error` | `covered-mixed` | 0 / 1 | 1 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ OpenTheory… [f8bb97] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1… [dda243] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ (1 + r * v… [1c5796] | `opt_error` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ ‖OpenTheor… [19115e] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < k_1 ∧ 0 < r_5 ∧ 0 < r ∧… [a3d7de] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ 0 < v_MuPS… [1b8f90] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ v_Tensor.getScalar v_Fin = tru… [3f620e] | `opt_error` | `covered-proved` | 2 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ r_1 * OpenTheory.Gen… [2583b5] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ ∀ (i : Fin k), 0 < f i ∧ ∀ (i… [cd5367] | `opt_error` | `covered-proved` | 2 / 5 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 [498939] | `opt_error` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
-| `ctx_training_dynamics` | f (OpenTheory.PreconditionedDescent.pr… [fe32de] | `opt_error` | `covered-proved` | 1 / 3 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | r ≠ 0 [4a60d6] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_1 [1473ec] | `opt_error` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_1 [a2a9f7] | `opt_error` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
-| `ctx_training_dynamics` | f (OpenTheory.PreconditionedDescent.pr… [233c4c] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [ab8490] | `opt_error` | `covered-proved` | 4 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (t : Fin k), 0 ≤ g t ∧ f (OpenTheory… [86fef9] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ⊤ (empty assumptions) [6f2813] | `opt_error` | `covered-mixed` | 1 / 0 | 2 / 3 | 0 |
-| `ctx_training_dynamics` | 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1… [6b02db] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ r * ↑(OpenTheory.Rid… [9ca173] | `opt_error` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 < r ∧ 0 ≤ r_2 ∧… [4a3d4c] | `opt_error` | `covered-proved` | 2 / 2 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4 [1172ae] | `opt_error` | `covered-mixed` | 0 / 1 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4 [98833e] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_2 ∧ 0 < r_1 ∧ ∀ (t : ℝ), v_Desce… [2f12db] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | r_1 ≤ 1 ∧ 0 < r_1 ∧ ∀ (t : ℕ), f (Open… [a69100] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [b5a0e5] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | r_1 ≤ r_2 ∧ 0 < r_1 ∧ ∀ (t : ℕ), f (g… [352791] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | r_1 ≤ 1 ∧ 0 < r_1 ∧ ∀ (t : ℕ), f (Open… [8b174e] | `opt_error` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 ≤ r_2 ∧ f 0 = 0 ∧… [9ca785] | `opt_error` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [92e2bc] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_2 [758474] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r_2… [45def5] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (t : Fin k), 0 ≤ g t ∧ f (OpenTheory… [9b8ca2] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ 2 * r * v_ICLRegime.cEff ≤ 1 [2ac622] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r [47fbd1] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | f (x - r • y) ≤ f x - r * ‖y‖ ^ 2 + r_… [e2a270] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [4b2fd7] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [41fc41] | `opt_error` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1… [dda243] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ ‖OpenTheor… [19115e] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < k_1 ∧ 0 < r_5 ∧ 0 < r ∧… [a3d7de] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ v_Tensor.getScalar v_Fin = tru… [3f620e] | `opt_error` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ r_1 * OpenTheory.Gen… [2583b5] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 [498939] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | f (OpenTheory.PreconditionedDescent.pr… [fe32de] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_1 [1473ec] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_1 [a2a9f7] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | ∀ (t : Fin k), 0 ≤ g t ∧ f (OpenTheory… [86fef9] | `opt_error` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ⊤ (empty assumptions) [6f2813] | `opt_error` | `covered-disproved` | 0 / 0 | 1 / 2 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 < r ∧ 0 ≤ r_2 ∧… [4a3d4c] | `opt_error` | `covered-proved` | 2 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4 [1172ae] | `opt_error` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ ∀ (i : Fin k), 0 < f i [8334f2] | `representation` | `covered-proved` | 2 / 4 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (i : Fin k), 0 < f i [5acafe] | `representation` | `covered-proved` | 2 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_Parameters.ofLp v_Fin ≠ 0 ∧ f v_Fin… [d087ff] | `representation` | `covered-proved` | 2 / 4 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (i : Fin k), 0 < g i [10b5bb] | `representation` | `covered-proved` | 2 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_1 ∧ \|deriv… [851cb6] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ OpenTheory… [f8bb97] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ (1 + r * v… [1c5796] | `representation` | `covered-proved` | 2 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ 0 < v_MuPS… [1b8f90] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ 0 ≤ r_1 ∧ OpenTheory.IsOrthoPr… [816fad] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_1 ∧ \|v_TwoL… [d3f837] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ ∀ (i : Fin k), 0 < f i ∧ ∀ (i… [cd5367] | `representation` | `covered-proved` | 2 / 6 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | r ≠ 0 [4a60d6] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r_1 ∧ \|deriv v_TwoLayer… [1efd5f] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | f (OpenTheory.PreconditionedDescent.pr… [233c4c] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ⊤ (empty assumptions) [6f2813] | `representation` | `covered-mixed` | 2 / 0 | 1 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1… [6b02db] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r_1 ∧ r_1 ≤ \|deriv v_Tw… [4ad0dc] | `representation` | `covered-proved` | 1 / 2 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 1 < r [b701bb] | `resource_tradeoff` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 [6320ec] | `resource_tradeoff` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_1 ∧ k_1 < k_2 ∧ 1 < r [aa0aa7] | `resource_tradeoff` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
+| `ctx_training_dynamics` | ⊤ (empty assumptions) [6f2813] | `resource_tradeoff` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | 0 < k ∧ 0 < k_1 ∧ 1 < r [db51f0] | `resource_tradeoff` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ MeasureTheory.IsProb… [f8c08f] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ ∀ᵐ (z : β) ∂v_Popula… [d8006e] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | MeasureTheory.AEStronglyMeasurable (fu… [1010b3] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ MeasureTheory.IsProb… [6c1508] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_6 ∧ 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [7ffb7f] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | ∀ h ∈ v_Finsetᶜ, 0 ≤ f_4 h ∧ MeasureTh… [95465f] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 ≤ f_4 v_Fin ∧ ∀ᵐ (z : γ) ∂v_Populati… [1908a1] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < r_2 ∧ 0 < r_4 ∧ 0 < r_5 ∧ 0 ≤ r_3… [bd93f3] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | ∀ (z : β) (t : Fin k), LipschitzWith (… [27eaa2] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 ≤ r_1 ∧ 0 ≤ r_4 ∧ v_Population.risk… [b00108] | `risk_upper` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | ∀ (z : γ), ∀ h ∈ v_Finset, v_Continuou… [90f634] | `risk_upper` | `covered-proved` | 1 / 1 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 1 < r [b701bb] | `sample_complexity` | `covered-proved` | 1 / 0 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 [6320ec] | `sample_complexity` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_1 ∧ k_1 < k_2 ∧ 1 < r [aa0aa7] | `sample_complexity` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
-| `ctx_training_dynamics` | ⊤ (empty assumptions) [6f2813] | `sample_complexity` | `inherited-disproved` | 0 / 0 | 0 / 1 | 0 |
-| `ctx_training_dynamics` | 0 < k ∧ 0 < k_1 ∧ 1 < r [db51f0] | `sample_complexity` | `covered-disproved` | 0 / 0 | 1 / 0 | 0 |
 | `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 < r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧… [be6dde] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r ∧ ∀ t < k_1, ∀ (a b :… [fb28aa] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 ≤ r_3 ∧ ‖v_Parameters_1‖ ≤ 2 * r ∧ 0… [fd5102] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
@@ -6509,176 +6457,174 @@
 | `ctx_training_dynamics` | 0 ≤ r_1 ∧ ∀ t < k_1, ∀ (a b : ℝ), \|(f… [60a15b] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | OpenTheory.Generative.ICLLinearAttenti… [952fa0] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧… [7305ef] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ… [587e52] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | ⊤ (empty assumptions) [6f2813] | `stability_robustness` | `covered-mixed` | 4 / 0 | 1 / 0 | 0 |
 | `ctx_training_dynamics` | 0 ≤ r_1 ∧ v_Tensor_1.getScalar v_Fin =… [b688fe] | `stability_robustness` | `covered-proved` | 1 / 4 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ ‖OpenTheor… [a6d8d1] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (i : Fin k_2), \|v_TwoLayerNet.forwa… [7cb0b6] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ t < k_1, ‖g (t + 1) - f (g t)‖ ≤ r ∧… [731c57] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4 [98833e] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (a b : ℝ), \|f a - f b\| ≤ \|a - b\|… [2864bc] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ Real.exp (… [548f1c] | `supporting_lemma` | `covered-proved` | 2 / 155 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ ‖OpenTheor… [a6d8d1] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (i : Fin k_2), \|v_TwoLayerNet.forwa… [7cb0b6] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ t < k_1, ‖g (t + 1) - f (g t)‖ ≤ r ∧… [731c57] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4 [98833e] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (a b : ℝ), \|f a - f b\| ≤ \|a - b\|… [2864bc] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ Real.exp (… [548f1c] | `supporting_lemma` | `covered-proved` | 2 / 154 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r * r_1\| ≤… [6f3ba7] | `supporting_lemma` | `covered-proved` | 2 / 162 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (i : Fin k), ‖f i‖ ≤ r ∧ ∃ i, v_Tens… [192059] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (t : Fin k), 0 ≤ g t ∧ 0 < OpenTheor… [1b6974] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_1 ∧ ∀ (a b : ℝ), \|v_ResidualBra… [3ab8e3] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [597137] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ f_2 v_Fin_1 = true ∧… [799d28] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 ∧ 0 < k_1 ∧ 0 < r_4 ∧ 0 < r_5… [47847a] | `supporting_lemma` | `covered-proved` | 1 / 164 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1… [40edb9] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ Real.exp (… [8372fb] | `supporting_lemma` | `covered-proved` | 1 / 159 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (i : Fin k), ‖f i‖ ≤ r [db3fac] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (i : Fin k), ‖f i‖ ≤ r ∧ ∃ i, v_Tens… [192059] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (t : Fin k), 0 ≤ g t ∧ 0 < OpenTheor… [1b6974] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_1 ∧ ∀ (a b : ℝ), \|v_ResidualBra… [3ab8e3] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [597137] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ f_2 v_Fin_1 = true ∧… [799d28] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 ∧ 0 < k_1 ∧ 0 < r_4 ∧ 0 < r_5… [47847a] | `supporting_lemma` | `covered-proved` | 1 / 163 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1… [40edb9] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ Real.exp (… [8372fb] | `supporting_lemma` | `covered-proved` | 1 / 158 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (i : Fin k), ‖f i‖ ≤ r [db3fac] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r… [9b56f2] | `supporting_lemma` | `covered-proved` | 1 / 163 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [bc332d] | `supporting_lemma` | `covered-proved` | 1 / 156 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ ∀ (j : Fin k), v_Ten… [abc42f] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin [cd079f] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_2 ∧ ∀ (a b : ℝ), \|deriv v_TwoLa… [280e69] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [b5a0e5] | `supporting_lemma` | `covered-proved` | 3 / 147 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ h ∈ v_Finsetᶜ, 0 ≤ g h [bbd6b3] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 < r ∧… [4901a4] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (ch : Fi… [9a870f] | `supporting_lemma` | `covered-proved` | 1 / 161 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ ‖OpenTheor… [5af7ae] | `supporting_lemma` | `covered-proved` | 1 / 145 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ r * ‖OpenT… [1c9983] | `supporting_lemma` | `covered-proved` | 1 / 145 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r_4 [0abcd6] | `supporting_lemma` | `covered-proved` | 2 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [c4d53c] | `supporting_lemma` | `covered-proved` | 3 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | r ≠ 0 ∧ f (x - OpenTheory.LocalSharpne… [cd0026] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (t : Fin k), 0 ≤ f t ∧ ∀ (t : Fin k)… [0860b7] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 [4ac059] | `supporting_lemma` | `covered-proved` | 3 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_1 ∧ MeasureTheory.Integrable (fu… [94d9cb] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_TwoLayerNet.act = v_ActivationFuncti… [1b6130] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_… [4020f9] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : F… [b647c4] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 < r ∧… [23e469] | `supporting_lemma` | `covered-proved` | 2 / 151 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\|… [c7f662] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | k_1 ≤ k [555709] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ ∀ (a b : ℝ), \|deriv v_TwoLaye… [312eef] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ ‖OpenTheor… [32e630] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ r_1 ≤ r_2 ∧ 0 ≤ r_1 [a30967] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ OpenTheory.frobeniusSq v_Matri… [a384bf] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_2 [758474] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ r * √(Open… [61a215] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ ∀ (t : ℕ) (j : Fin k… [ce06d2] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r * r_1\| ≤… [f2210b] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_ICLRegime.κ₄ = 3 [7d7c7d] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ h ∈ v_Finsetᶜ, ∀ (i : Fin k_1), ‖f_2… [b42fc3] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r ∧ r * ‖OpenTheory.MLPB… [d7da8f] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_1 ∧ ∀ (k_3 : Fin k_1), \… [d860b5] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ OpenTheory.KernelRid… [757645] | `supporting_lemma` | `covered-proved` | 1 / 159 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_4 ∧… [f1b4ef] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r [8c99d1] | `supporting_lemma` | `covered-proved` | 5 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 2 * r_1 * (f v_Parameters - r) ≤ ∑ i,… [da83b1] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 ∧ 2 * r_1 * (f x - r) ≤ ‖y‖ ^… [2b2fd6] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 ≤ r_2 ∧ ‖OpenTheor… [173e38] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 < r_1 ∧ OpenTheory.KernelRid… [10f5d5] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_1 ∧ ‖OpenTheory.MLPFixedDesign.i… [78c809] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r_2… [45def5] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 < r_1 [447632] | `supporting_lemma` | `covered-proved` | 9 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_1 ∧ 0 < r ∧ MeasureTheory.IsProb… [6ae417] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [bc332d] | `supporting_lemma` | `covered-proved` | 1 / 155 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ ∀ (j : Fin k), v_Ten… [abc42f] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin [cd079f] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_2 ∧ ∀ (a b : ℝ), \|deriv v_TwoLa… [280e69] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [b5a0e5] | `supporting_lemma` | `covered-proved` | 3 / 146 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ h ∈ v_Finsetᶜ, 0 ≤ g h [bbd6b3] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 < r ∧… [4901a4] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (ch : Fi… [9a870f] | `supporting_lemma` | `covered-proved` | 1 / 160 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ ‖OpenTheor… [5af7ae] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ r * ‖OpenT… [1c9983] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r_4 [0abcd6] | `supporting_lemma` | `covered-proved` | 2 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [c4d53c] | `supporting_lemma` | `covered-proved` | 3 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [8c1d8e] | `supporting_lemma` | `covered-mixed` | 0 / 143 | 1 / 0 | 0 |
+| `ctx_training_dynamics` | r ≠ 0 ∧ f (x - OpenTheory.LocalSharpne… [cd0026] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (t : Fin k), 0 ≤ f t ∧ ∀ (t : Fin k)… [0860b7] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 [4ac059] | `supporting_lemma` | `covered-proved` | 3 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_1 ∧ MeasureTheory.Integrable (fu… [94d9cb] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_TwoLayerNet.act = v_ActivationFuncti… [1b6130] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_… [4020f9] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : F… [b647c4] | `supporting_lemma` | `covered-proved` | 2 / 146 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 < r ∧… [23e469] | `supporting_lemma` | `covered-proved` | 2 / 150 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\|… [c7f662] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | k_1 ≤ k [555709] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ ∀ (a b : ℝ), \|deriv v_TwoLaye… [312eef] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 ≤ r_1 ∧ ‖OpenTheor… [32e630] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ r_1 ≤ r_2 ∧ 0 ≤ r_1 [a30967] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ OpenTheory.frobeniusSq v_Matri… [a384bf] | `supporting_lemma` | `covered-proved` | 1 / 145 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_2 [758474] | `supporting_lemma` | `covered-mixed` | 1 / 140 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ r * √(Open… [61a215] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ ∀ (t : ℕ) (j : Fin k… [ce06d2] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r * r_1\| ≤… [f2210b] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_ICLRegime.κ₄ = 3 [7d7c7d] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ h ∈ v_Finsetᶜ, ∀ (i : Fin k_1), ‖f_2… [b42fc3] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r ∧ r * ‖OpenTheory.MLPB… [d7da8f] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_1 ∧ ∀ (k_3 : Fin k_1), \… [d860b5] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ OpenTheory.KernelRid… [757645] | `supporting_lemma` | `covered-proved` | 1 / 158 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_4 ∧… [f1b4ef] | `supporting_lemma` | `covered-mixed` | 1 / 142 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | 0 < r [8c99d1] | `supporting_lemma` | `covered-proved` | 5 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 2 * r_1 * (f v_Parameters - r) ≤ ∑ i,… [da83b1] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 ∧ 2 * r_1 * (f x - r) ≤ ‖y‖ ^… [2b2fd6] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 ≤ r_2 ∧ ‖OpenTheor… [173e38] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 < r_1 ∧ OpenTheory.KernelRid… [10f5d5] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_1 ∧ ‖OpenTheory.MLPFixedDesign.i… [78c809] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r_2… [45def5] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 < r_1 [447632] | `supporting_lemma` | `covered-proved` | 9 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_1 ∧ 0 < r ∧ MeasureTheory.IsProb… [6ae417] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r… [612670] | `supporting_lemma` | `covered-proved` | 1 / 165 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ r_3 ≤ r_4 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [fcaff1] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 ∧ \|1 - r_1 * (OpenTheory.MLPC… [7a7630] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | (OpenTheory.Attention.rowWeights v_Ten… [4f0b05] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_… [e608af] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 1 ≤ k_2 [5e76f0] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (r : Fin… [dfc129] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r [47fbd1] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∃ i, (g v_Fin).getScalar i = true ∧ ∀… [ee1878] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (N : ℕ), 1 ≤ N → Real.log (↑v_ICLSca… [bffaa4] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ‖v_Parameters_1‖ ≤ r [9718dd] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | r ≤ 2 / r_1 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 [3cd9ed] | `supporting_lemma` | `covered-proved` | 1 / 155 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k ∧ r_1 ^ 2 / ↑k ≤ r_2 ∧ 0 < r_2 ∧… [fe3742] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\|… [54102b] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (i : Fin k_1), (g v_Fin).getScalar i… [421215] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [4b2fd7] | `supporting_lemma` | `covered-proved` | 3 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ r_1 ≤ r_2 [6c8a3c] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : F… [0e1972] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r * r_1\| ≤… [0436fb] | `supporting_lemma` | `covered-proved` | 2 / 145 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ ∀ (a b : ℝ), \|deriv f a - der… [31770a] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ r_5 ≤ r_6 ∧ 0 ≤ r_4 [448678] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_Tensor_1.getScalar v_Fin = true [fdf2f7] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1… [dda243] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [0299a0] | `supporting_lemma` | `covered-proved` | 1 / 165 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_1 ∧ ∀ (ch : Fin k_2), \|… [a5f756] | `supporting_lemma` | `covered-proved` | 1 / 157 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | r_1 ≠ 0 ∧ r ≠ 0 [0212ff] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k ∧ 0 < r_2 ∧ 0 ≤ r_3 ∧ 0 < r ∧ 0… [f49800] | `supporting_lemma` | `covered-proved` | 1 / 162 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ r_3 ≤ r_4 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [fcaff1] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 ∧ \|1 - r_1 * (OpenTheory.MLPC… [7a7630] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | (OpenTheory.Attention.rowWeights v_Ten… [4f0b05] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_… [e608af] | `supporting_lemma` | `covered-proved` | 1 / 145 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ 1 ≤ k_2 [5e76f0] | `supporting_lemma` | `covered-proved` | 1 / 145 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (r : Fin… [dfc129] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r [47fbd1] | `supporting_lemma` | `covered-mixed` | 1 / 140 | 0 / 1 | 0 |
+| `ctx_training_dynamics` | ∃ i, (g v_Fin).getScalar i = true ∧ ∀… [ee1878] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (N : ℕ), 1 ≤ N → Real.log (↑v_ICLSca… [bffaa4] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ‖v_Parameters_1‖ ≤ r [9718dd] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | r ≤ 2 / r_1 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 < r_1 [3cd9ed] | `supporting_lemma` | `covered-proved` | 1 / 154 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k ∧ r_1 ^ 2 / ↑k ≤ r_2 ∧ 0 < r_2 ∧… [fe3742] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\|… [54102b] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (i : Fin k_1), (g v_Fin).getScalar i… [421215] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 [4b2fd7] | `supporting_lemma` | `covered-proved` | 3 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ r_1 ≤ r_2 [6c8a3c] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : F… [0e1972] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r * r_1\| ≤… [0436fb] | `supporting_lemma` | `covered-proved` | 2 / 144 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ ∀ (a b : ℝ), \|deriv f a - der… [31770a] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ r_5 ≤ r_6 ∧ 0 ≤ r_4 [448678] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_Tensor_1.getScalar v_Fin = true [fdf2f7] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1… [dda243] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [0299a0] | `supporting_lemma` | `covered-proved` | 1 / 164 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_1 ∧ ∀ (ch : Fin k_2), \|… [a5f756] | `supporting_lemma` | `covered-proved` | 1 / 156 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | r_1 ≠ 0 ∧ r ≠ 0 [0212ff] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k ∧ 0 < r_2 ∧ 0 ≤ r_3 ∧ 0 < r ∧ 0… [f49800] | `supporting_lemma` | `covered-proved` | 1 / 161 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | MeasureTheory.Integrable (fun z => ‖Op… [02618a] | `supporting_lemma` | `covered-proved` | 1 / 164 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧… [5b46c4] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ 0 ≤ r ∧ g v_Fin_1 =… [16120f] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | NeZero k [95d7c4] | `supporting_lemma` | `covered-proved` | 14 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < k_1 ∧ 0 < r_5 ∧ 0 < r ∧… [a3d7de] | `supporting_lemma` | `covered-proved` | 1 / 165 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\|… [b8af2e] | `supporting_lemma` | `covered-proved` | 1 / 145 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧… [5b46c4] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ 0 ≤ r ∧ g v_Fin_1 =… [16120f] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | NeZero k [95d7c4] | `supporting_lemma` | `covered-proved` | 14 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < k_1 ∧ 0 < r_5 ∧ 0 < r ∧… [a3d7de] | `supporting_lemma` | `covered-proved` | 1 / 164 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\|… [b8af2e] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
 | `ctx_training_dynamics` | MeasureTheory.Integrable (fun z => ‖Op… [c134cb] | `supporting_lemma` | `covered-proved` | 1 / 163 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : F… [f7b69f] | `supporting_lemma` | `covered-proved` | 3 / 147 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∃ i, v_Tensor_2.getScalar i = true [728d55] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_2 ∧ 0 < r_1 [47f399] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k ∧ 0 < k_1 ∧ 0 < r ∧ 0 < r_3 ∧ 0… [c3534f] | `supporting_lemma` | `covered-proved` | 1 / 163 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < ↑k ∧ 0 < ↑k_1 ∧ 0 ≤ r_1 ∧ \|v_TwoL… [d3f837] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_3 ∧ 0 < r ∧ 0 ≤ r_2 ∧… [a0d949] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 < r_1 ∧ r_1 * ↑(Op… [3f5df3] | `supporting_lemma` | `covered-proved` | 1 / 160 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∃ i, v_Tensor_1.getScalar i = true ∧ (… [290694] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k ∧ 0 ≤ r [7001f2] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ v_Tensor_1.getScalar… [2370d4] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (i j : Fin k_1), ∑ l, ℓ i l * OpenTh… [2fd94d] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∃ i, (g v_Fin).getScalar i = true ∧ ∀… [5b13cf] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 ∧ 0 < r ∧ 0 < r_1 ∧ r_2 * ↑(Op… [b8fac1] | `supporting_lemma` | `covered-proved` | 1 / 162 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (h : Fin k), ∃ i, (g h).getScalar i… [c0146c] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 ∧ 0 < r ∧ 0 < r_1 ∧ (1 + r * r… [9740fd] | `supporting_lemma` | `covered-proved` | 1 / 163 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 [b7d208] | `supporting_lemma` | `covered-proved` | 11 / 148 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 [498939] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 < r ∧ 0 ≤ r_1 ∧… [d46acf] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : F… [161304] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (t : Fin k), LipschitzWith (f_2 t) (… [3f8755] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | r ≠ 0 [4a60d6] | `supporting_lemma` | `covered-proved` | 2 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 ∧ 0 < r ∧ 0 < r_1 ∧ 1 ≤ k [d6bc2f] | `supporting_lemma` | `covered-proved` | 1 / 162 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧… [48b187] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ MeasureTheory.IsProb… [7d4bfb] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k)… [add575] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_1 ∧ ∀ (a b : ℝ), \|v_ResidualBra… [76869a] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ 0 ≤ r ∧ f v_Fin_1 =… [b305a8] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | r_1 ≠ 0 [5b7f18] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r_1 ∧ \|deriv v_TwoLayer… [1efd5f] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_1 ∧ 0 < r ∧ MeasureTheory.IsProb… [a718e2] | `supporting_lemma` | `covered-proved` | 2 / 146 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ h ∈ v_Finsetᶜ, ∀ (i : Fin k_1), ‖f_2… [e19406] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | r * r_1 ≤ 1 ∧ 0 < k_1 ∧ 0 < r ∧ ↑k * √… [8442a7] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | OpenTheory.IsOrthoProjector v_Matrix_1 [9dec13] | `supporting_lemma` | `covered-proved` | 4 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\|… [97b42e] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ r_1 * ‖Ope… [f9254b] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_4 ∧ 0 < ↑k - 1 ∧ 0 ≤ r ∧ 0 < r_3… [7bd088] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_1 ∧ ∀ (a b : ℝ), \|v_ResidualBra… [90d074] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | NeZero k ∧ Function.Injective f [79740d] | `supporting_lemma` | `covered-proved` | 1 / 155 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_1 [1473ec] | `supporting_lemma` | `covered-proved` | 2 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [acf621] | `supporting_lemma` | `covered-proved` | 1 / 153 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ r ≤ r_1 ∧ 0 ≤ r_2 [e61c80] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ‖v_Parameters‖ ^ 2 / r < OpenTheory.Pr… [397bed] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | LipschitzWith c f ∧ ∀ (i : Fin k_1), ‖… [a47bd5] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ 0 ≤ r ∧ g v_Fin_1 =… [8747dc] | `supporting_lemma` | `covered-proved` | 1 / 144 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k ∧ 0 < r_2 ∧ 0 < r_3 ∧ (r ^ 2 + r… [ded471] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ h ∈ v_Finset, v_ContinuousLinearMap… [139e6a] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4… [20ffd1] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_… [da1058] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | r < 1 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ ∀ t < k_1, ‖… [1eab9d] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : F… [9deaac] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [b90c57] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∃ i, v_Tensor_2.getScalar i = true ∧ ∀… [382c11] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (i : F… [77803f] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ ‖v_Parameters‖ ≤ 2 * r ∧ 0 ≤ r… [0a989c] | `supporting_lemma` | `covered-proved` | 2 / 147 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_1 [a2a9f7] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ h ∈ v_Finsetᶜ, ∀ (i : Fin k_1), ‖f_3… [92d8e5] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ OpenTheory.RidgeRisk… [f0157b] | `supporting_lemma` | `covered-proved` | 2 / 159 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ↑v_Fin < ↑v_Fin_1 [782b3a] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∃ i, v_Tensor_2.getScalar i = true ∧ ∀… [9407df] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_2 ∧ 0 < r ∧ r < r_1 [727d9b] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_Tensor_1.getScalar v_Fin = true ∧ ∀… [5b0e09] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧… [e2e99d] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ 0 ≤ r ∧ v_Tensor.get… [a475fe] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | Continuous f [1079e1] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ⊤ (empty assumptions) [6f2813] | `supporting_lemma` | `covered-mixed` | 141 / 0 | 3 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [33abf7] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ r_4 ≤ (1 +… [6b1295] | `supporting_lemma` | `covered-proved` | 2 / 161 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | \|1 - r_1 * (OpenTheory.MLPComparison.… [de021b] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∃ i, v_Tensor_1.getScalar i = true [220d8d] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ r * ↑(OpenTheory.Rid… [9ca173] | `supporting_lemma` | `covered-proved` | 1 / 159 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\|… [657466] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | ∀ (h : Fin k) (i : Fin k_1), ‖f_3 h i… [16b6fb] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4 [1172ae] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
-| `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r_1 ∧ r_1 ≤ \|deriv v_Tw… [4ad0dc] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : F… [f7b69f] | `supporting_lemma` | `covered-proved` | 3 / 146 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∃ i, v_Tensor_2.getScalar i = true [728d55] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_2 ∧ 0 < r_1 [47f399] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k ∧ 0 < k_1 ∧ 0 < r ∧ 0 < r_3 ∧ 0… [c3534f] | `supporting_lemma` | `covered-proved` | 1 / 162 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_3 ∧ 0 < r ∧ 0 ≤ r_2 ∧… [a0d949] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ 0 < r_1 ∧ r_1 * ↑(Op… [3f5df3] | `supporting_lemma` | `covered-proved` | 1 / 159 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∃ i, v_Tensor_1.getScalar i = true ∧ (… [290694] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k ∧ 0 ≤ r [7001f2] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ v_Tensor_1.getScalar… [2370d4] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (i j : Fin k_1), ∑ l, ℓ i l * OpenTh… [2fd94d] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∃ i, (g v_Fin).getScalar i = true ∧ ∀… [5b13cf] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 ∧ 0 < r ∧ 0 < r_1 ∧ r_2 * ↑(Op… [b8fac1] | `supporting_lemma` | `covered-proved` | 1 / 161 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (h : Fin k), ∃ i, (g h).getScalar i… [c0146c] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 ∧ 0 < r ∧ 0 < r_1 ∧ (1 + r * r… [9740fd] | `supporting_lemma` | `covered-proved` | 1 / 162 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 [b7d208] | `supporting_lemma` | `covered-proved` | 11 / 147 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 [498939] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 < r ∧ 0 ≤ r_1 ∧… [d46acf] | `supporting_lemma` | `covered-proved` | 1 / 146 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : F… [161304] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (t : Fin k), LipschitzWith (f_2 t) (… [3f8755] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | r ≠ 0 [4a60d6] | `supporting_lemma` | `covered-proved` | 2 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 ∧ 0 < r ∧ 0 < r_1 ∧ 1 ≤ k [d6bc2f] | `supporting_lemma` | `covered-proved` | 1 / 161 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧… [48b187] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 < r ∧ MeasureTheory.IsProb… [7d4bfb] | `supporting_lemma` | `covered-proved` | 2 / 146 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k)… [add575] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_1 ∧ ∀ (a b : ℝ), \|v_ResidualBra… [76869a] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ 0 ≤ r ∧ f v_Fin_1 =… [b305a8] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | r_1 ≠ 0 [5b7f18] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_1 ∧ 0 < r ∧ MeasureTheory.IsProb… [a718e2] | `supporting_lemma` | `covered-proved` | 2 / 145 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ h ∈ v_Finsetᶜ, ∀ (i : Fin k_1), ‖f_2… [e19406] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | r * r_1 ≤ 1 ∧ 0 < k_1 ∧ 0 < r ∧ ↑k * √… [8442a7] | `supporting_lemma` | `covered-proved` | 1 / 147 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | OpenTheory.IsOrthoProjector v_Matrix_1 [9dec13] | `supporting_lemma` | `covered-proved` | 4 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\|… [97b42e] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ r_1 * ‖Ope… [f9254b] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_4 ∧ 0 < ↑k - 1 ∧ 0 ≤ r ∧ 0 < r_3… [7bd088] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_1 ∧ ∀ (a b : ℝ), \|v_ResidualBra… [90d074] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | NeZero k ∧ Function.Injective f [79740d] | `supporting_lemma` | `covered-proved` | 1 / 154 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_1 [1473ec] | `supporting_lemma` | `covered-proved` | 2 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧… [acf621] | `supporting_lemma` | `covered-proved` | 1 / 152 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ r ≤ r_1 ∧ 0 ≤ r_2 [e61c80] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ‖v_Parameters‖ ^ 2 / r < OpenTheory.Pr… [397bed] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | LipschitzWith c f ∧ ∀ (i : Fin k_1), ‖… [a47bd5] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ 0 ≤ r ∧ g v_Fin_1 =… [8747dc] | `supporting_lemma` | `covered-proved` | 1 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k ∧ 0 < r_2 ∧ 0 < r_3 ∧ (r ^ 2 + r… [ded471] | `supporting_lemma` | `covered-proved` | 1 / 145 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ h ∈ v_Finset, v_ContinuousLinearMap… [139e6a] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4… [20ffd1] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 ∧ 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_… [da1058] | `supporting_lemma` | `covered-proved` | 1 / 145 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | r < 1 ∧ 0 ≤ r ∧ 0 ≤ r_1 ∧ ∀ t < k_1, ‖… [1eab9d] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (k_3 : F… [9deaac] | `supporting_lemma` | `covered-proved` | 1 / 149 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [b90c57] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∃ i, v_Tensor_2.getScalar i = true ∧ ∀… [382c11] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < k_1 ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧ ∀ (i : F… [77803f] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ ‖v_Parameters‖ ≤ 2 * r ∧ 0 ≤ r… [0a989c] | `supporting_lemma` | `covered-proved` | 2 / 146 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r ∧ 0 ≤ r_1 [a2a9f7] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ h ∈ v_Finsetᶜ, ∀ (i : Fin k_1), ‖f_3… [92d8e5] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ OpenTheory.RidgeRisk… [f0157b] | `supporting_lemma` | `covered-proved` | 2 / 158 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ↑v_Fin < ↑v_Fin_1 [782b3a] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∃ i, v_Tensor_2.getScalar i = true ∧ ∀… [9407df] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r_2 ∧ 0 < r ∧ r < r_1 [727d9b] | `supporting_lemma` | `covered-proved` | 1 / 148 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [ab8490] | `supporting_lemma` | `covered-proved` | 4 / 143 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_Tensor_1.getScalar v_Fin = true ∧ ∀… [5b0e09] | `supporting_lemma` | `covered-proved` | 1 / 141 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 ∧… [e2e99d] | `supporting_lemma` | `covered-proved` | 1 / 151 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | v_Fin_1 ≠ v_Fin ∧ 0 ≤ r ∧ v_Tensor.get… [a475fe] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | Continuous f [1079e1] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ⊤ (empty assumptions) [6f2813] | `supporting_lemma` | `covered-mixed` | 140 / 0 | 3 / 1 | 0 |
+| `ctx_training_dynamics` | 0 < r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧… [33abf7] | `supporting_lemma` | `covered-proved` | 1 / 150 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ 0 ≤ r_2 ∧ 0 < r_1 ∧ r_4 ≤ (1 +… [6b1295] | `supporting_lemma` | `covered-proved` | 2 / 160 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | \|1 - r_1 * (OpenTheory.MLPComparison.… [de021b] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∃ i, v_Tensor_1.getScalar i = true [220d8d] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 < r ∧ 0 < r_1 ∧ r * ↑(OpenTheory.Rid… [9ca173] | `supporting_lemma` | `covered-proved` | 2 / 158 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ \|1 - r_1 * r_2\|… [657466] | `supporting_lemma` | `covered-proved` | 1 / 142 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | ∀ (h : Fin k) (i : Fin k_1), ‖f_3 h i… [16b6fb] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |
+| `ctx_training_dynamics` | 0 ≤ r_5 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 0 ≤ r_4 [1172ae] | `supporting_lemma` | `covered-proved` | 1 / 140 | 0 / 0 | 0 |

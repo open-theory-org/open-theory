@@ -560,9 +560,11 @@ unsafe def main (argv : List String) : IO UInt32 := do
       ]]
       seqIdByDecl := seqIdByDecl.insert t.leanDecl.toString t.seqId
       anchorClassByDecl := anchorClassByDecl.insert t.leanDecl.toString cid
+      let pHeads := dedupSorted (t.premises.flatMap fun pr => [pr.headConst, pr.targetHead])
       allFrontierSeqs := allFrontierSeqs ++ [{
         sequentId := t.seqId, leanDecl := some t.leanDecl.toString,
         contextId := t.contextId, closureClassId := cid, premiseIds := pids,
+        premiseHeads := pHeads,
         closurePropIds := cl, observableHead := t.conclTargetHead,
         conclusionId := t.conclPropId, claimTemplate := t.claimTemplate,
         sequentRole := t.sequentRole,
@@ -744,7 +746,15 @@ unsafe def main (argv : List String) : IO UInt32 := do
     let sharpBracketsJson ← buildSharpBracketsJson env bundle.manifests allFrontierSeqs allClasses
       seqIdByDecl anchorClassByDecl
     let claimGrammarJson := buildClaimGrammarJson
-    let systematicOpenGridJson := buildSystematicOpenGridJson allFrontierSeqs bundle.openFrontiers
+    let mut taskInstCtxSet : Std.HashSet String := {}
+    for mr in bundle.manifests do
+      if mr.scope.toKey == "task_instance" then
+        for cid in mr.contextIds do
+          taskInstCtxSet := taskInstCtxSet.insert cid
+    for c in finalContexts do
+      if c.id.startsWith "ctx_instance_" then
+        taskInstCtxSet := taskInstCtxSet.insert c.id
+    let systematicOpenGridJson := buildSystematicOpenGridJson allFrontierSeqs bundle.openFrontiers taskInstCtxSet
     let missingMinItems := buildMissingMinimalityQueue allFrontierSeqs propPrettyMap
 
     -- 11. Manifests JSON & final `atlas/graph.json` assembly

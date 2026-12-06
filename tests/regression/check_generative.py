@@ -948,6 +948,19 @@ def validate_graph(
             errors.append(
                 f"systematic_open_grid: status sum ({status_sum}) != admissible_cells ({adm_c})"
             )
+        seen_reg_ctxs: dict[str, str] = {}
+        for reg in sog_regions:
+            if isinstance(reg, dict):
+                rid = str(reg.get("id", ""))
+                for rcid in reg.get("context_ids", []) or []:
+                    rcid_s = str(rcid)
+                    if rcid_s in seen_reg_ctxs:
+                        errors.append(
+                            f"systematic_open_grid: fallback context_id {rcid_s!r} shared by "
+                            f"{seen_reg_ctxs[rcid_s]!r} and {rid!r} (causes cross-region leakage)"
+                        )
+                    else:
+                        seen_reg_ctxs[rcid_s] = rid
         for idx, cell in enumerate(sog_cells):
             if not isinstance(cell, dict):
                 errors.append(f"systematic_open_grid.cells[{idx}]: must be an object")

@@ -7,7 +7,7 @@
 - **Certifier Tool:** `tools/generative/CertifyGraph.lean` (`certified_by_lean=True`)
 - **Kernel Modes:** reflective=`env.addDeclCore + Eq.refl true`, direct=`env.addDeclCore typed wrapper + MetaM Expr extraction`, native-compose=`MetaM multi-premise DAG abstractMVars + env.addDeclCore`
 - **Audit Toggle Split:** 2947 `substantive` leaves + 54 `audit`-only leaves = 3001 total sequents (20 `inherited-true` collapsed in default frontier view)
-- **Sequent Role Separation (`ClaimGrammar`):** `canonical-claim`=988, `supporting-lemma`=1941, `logical-helper`=54
+- **Sequent Role Separation (`ClaimGrammar`):** `canonical-claim`=693, `supporting-lemma`=2236, `logical-helper`=54
 - **Allowed Axioms:** `Classical.choice`, `Quot.sound`, `propext`
 - **Observed Axioms:** `Classical.choice` (7919), `Quot.sound` (7990), `propext` (7998) (zero-axiom items: 38)
 - **Unauthorized Axioms:** **NONE (0)**

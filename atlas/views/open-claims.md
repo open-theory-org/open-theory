@@ -10,27 +10,28 @@
 ## 2. *A Priori* `(Canonical Region × Observable × Modality)` Grid Summary
 
 - **Total Enumerated Grid Cells:** 1014 (686 admissible, 328 `n/a`)
-- **Lean-Certified Statuses (`atlas/graph.json`):** `proved-direct`=72, `disproved`=16, `formal-open`=0, `unexplored-open`=598
-- **Unified Statuses (with untrusted prose overlay):** `proved-direct`=72, `disproved`=16, `formal-open`=0, `prose-open`=35, `unexplored-open`=563 (58 admissible cells carry active open frontiers)
+- **Lean-Certified Statuses (`atlas/graph.json`):** `proved-direct`=71, `disproved`=4, `formal-open`=1, `unexplored-open`=610
+- **Unified Statuses (with untrusted prose overlay):** `proved-direct`=71, `disproved`=4, `formal-open`=1, `prose-open`=27, `unexplored-open`=583 (58 admissible cells carry active open frontiers)
 - **Reconciled Open Inventory:** 9 Lean `OpenFrontier_*` (4 core-general + 5 task-instance), 4/4 open `atlas/theorems/` cards, 74/74 open `atlas/programme/claims.toml` targets
+- **6+1 Assumption-Lattice Grounding (Honesty Metric):** 58/562 (10.3%) proved/disproved core-general canonical claims phrase their Lean premises directly via `Assumptions.<Axis>` / `Setting` / `Near` (plus 36 touching `Models.Grammar`; 122 task-instance lab claims excluded from the general grid)
 
 ## 3. Per-Region Coverage Rollup
 
 | Region | Setting Kind | `proved-direct` | `disproved` | `formal-open` | `prose-open` | `unexplored-open` | `n/a` | Active Open Cells |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| `reg_iid_general` (IID Bounded Supervised Learning) | `fixed-sample` | 8 | 3 | 0 | 2 | 40 | 25 | 5 |
-| `reg_iid_finite_class` (IID Finite-Class / Metric-Entropy Learning) | `fixed-sample` | 8 | 3 | 0 | 2 | 40 | 25 | 6 |
-| `reg_arch_depth_hierarchy` (Piecewise-Affine & Deep Architecture Hierarchy) | `fixed-sample` | 7 | 2 | 0 | 6 | 38 | 25 | 9 |
-| `reg_feature_learning` (Nonlinear Two-Layer Feature Learning (muP / SGD)) | `fixed-sample` | 6 | 0 | 0 | 4 | 43 | 25 | 7 |
+| `reg_iid_general` (IID Bounded Supervised Learning) | `fixed-sample` | 8 | 0 | 0 | 1 | 44 | 25 | 5 |
+| `reg_iid_finite_class` (IID Finite-Class / Metric-Entropy Learning) | `fixed-sample` | 9 | 1 | 0 | 1 | 42 | 25 | 6 |
+| `reg_arch_depth_hierarchy` (Piecewise-Affine & Deep Architecture Hierarchy) | `fixed-sample` | 8 | 1 | 0 | 5 | 39 | 25 | 9 |
+| `reg_feature_learning` (Nonlinear Two-Layer Feature Learning (muP / SGD)) | `fixed-sample` | 12 | 0 | 1 | 2 | 38 | 25 | 7 |
 | `reg_singular_slt` (Singular Learning & Deep Linear Plateaus) | `fixed-sample` | 3 | 0 | 0 | 2 | 48 | 25 | 5 |
-| `reg_training_dynamics` (Smooth / Preconditioned Gradient Dynamics) | `fixed-sample` | 7 | 3 | 0 | 0 | 43 | 25 | 2 |
-| `reg_sequence_icl` (Causal Attention & Sequence In-Context Learning) | `fixed-sample` | 0 | 0 | 0 | 8 | 45 | 25 | 8 |
-| `reg_generative_models` (Generative & Latent-Variable Modeling) | `fixed-sample` | 5 | 1 | 0 | 4 | 43 | 25 | 6 |
-| `reg_two_law_shift` (Distribution Shift, Coupled Stability & Bridge Transfer) | `two-law-shift` | 7 | 0 | 0 | 4 | 42 | 25 | 6 |
-| `reg_multi_dist_dro` (Multi-Distribution & Group-Robust (DRO) Learning) | `multi-distribution` | 5 | 1 | 0 | 0 | 47 | 25 | 0 |
-| `reg_stream_online` (Online Stream & Sequential Learning) | `stream` | 4 | 0 | 0 | 0 | 53 | 21 | 0 |
-| `reg_adaptive_interactive` (Adaptive / Interactive Protocol Learning) | `adaptive` | 4 | 0 | 0 | 3 | 46 | 25 | 3 |
-| `reg_minimax_game` (Minimax Saddle & Adversarial Training Objectives) | `minimax-game` | 8 | 3 | 0 | 0 | 35 | 32 | 1 |
+| `reg_training_dynamics` (Smooth / Preconditioned Gradient Dynamics) | `fixed-sample` | 10 | 2 | 0 | 0 | 41 | 25 | 2 |
+| `reg_sequence_icl` (Causal Attention & Sequence In-Context Learning) | `fixed-sample` | 7 | 0 | 0 | 4 | 42 | 25 | 8 |
+| `reg_generative_models` (Generative & Latent-Variable Modeling) | `fixed-sample` | 2 | 0 | 0 | 5 | 46 | 25 | 6 |
+| `reg_two_law_shift` (Distribution Shift, Coupled Stability & Bridge Transfer) | `two-law-shift` | 6 | 0 | 0 | 4 | 43 | 25 | 7 |
+| `reg_multi_dist_dro` (Multi-Distribution & Group-Robust (DRO) Learning) | `multi-distribution` | 3 | 0 | 0 | 0 | 50 | 25 | 0 |
+| `reg_stream_online` (Online Stream & Sequential Learning) | `stream` | 2 | 0 | 0 | 0 | 55 | 21 | 0 |
+| `reg_adaptive_interactive` (Adaptive / Interactive Protocol Learning) | `adaptive` | 0 | 0 | 0 | 3 | 50 | 25 | 3 |
+| `reg_minimax_game` (Minimax Saddle & Adversarial Training Objectives) | `minimax-game` | 1 | 0 | 0 | 0 | 45 | 32 | 0 |
 
 ## 4. Formal Lean `OpenFrontier_*` Declarations (All Registered Targets)
 

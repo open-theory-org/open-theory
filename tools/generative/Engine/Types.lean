@@ -255,6 +255,7 @@ structure FrontierSeqInfo where
   contextId : String
   closureClassId : String
   premiseIds : List String := []
+  premiseHeads : List String := []
   closurePropIds : List String
   observableHead : String
   conclusionId : String
