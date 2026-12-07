@@ -70,8 +70,6 @@ A certificate is a folder of data (`certificate.json`, `model.json`, `heldout.js
 `ot verify` writes the Lean statement from the claim template, re-runs the network in the Lean kernel
 and checks the binomial bound. See [specs/certificates](specs/certificates/README.md).
 
-Codespaces: `.devcontainer/` (Lean + `leanblueprint`).
-
 ## Blueprint
 
 `\leanok` on a statement means the statement is in Lean (it may still contain `sorry`). `\leanok` inside
