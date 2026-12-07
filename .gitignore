@@ -17,7 +17,9 @@ venv/
 MANAGEMENT/
 LOG.md
 
-# Editor & OS files
+# Editor, agent & OS files
+.agents/
+.devcontainer/
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json

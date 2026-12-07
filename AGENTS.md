@@ -1,7 +1,7 @@
 # OpenTheory
 
 A **Lean 4 + Mathlib** (`v4.35.0`) formal theory-exploration and verifiable-AI repository with a Patrick Massot `leanblueprint`. It is not a Next.js app.
-Layout: [docs/architecture/repository.md](docs/architecture/repository.md) · Atlas: [docs/atlas.md](docs/atlas.md) · Verification: [specs/protocols/verification.md](specs/protocols/verification.md) · Comparator: [docs/proposals/comparator.md](docs/proposals/comparator.md) · Workflow skill: [.agents/skills/opentheory-foundation-workflow/SKILL.md](.agents/skills/opentheory-foundation-workflow/SKILL.md).
+Layout: [docs/architecture/repository.md](docs/architecture/repository.md) · Atlas: [docs/atlas.md](docs/atlas.md) · Verification: [specs/protocols/verification.md](specs/protocols/verification.md) · Comparator: [docs/proposals/comparator.md](docs/proposals/comparator.md).
 
 ## Source of truth
 
