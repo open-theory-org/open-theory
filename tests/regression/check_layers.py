@@ -2,7 +2,7 @@
 """Enforce the bottom-up layering of formal/core (see formal/README.md).
 
 A module in layer L may import only modules of L and of the layers before it:
-Foundations → Models → Objects → Assumptions → Problems → Theory → Bridge → Atlas.
+Foundations → Models → Objects → Assumptions → Problems → Theorems → Theory → Bridge → Atlas.
 
 Certificate-verifier modules (`Checks`, `Models/{Exact,QuantizedMLP}`, `Properties`, `Scopes`,
 `Specs/{Basic,Cells,HeldOut,...}`) live in `open-theory-verifier`.
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "formal" / "core"
 ROOT_MODULE = ROOT / "formal" / "OpenTheory.lean"
-ORDER = ["Foundations", "Models", "Objects", "Assumptions", "Problems", "Theory", "Bridge", "Atlas"]
+ORDER = ["Foundations", "Models", "Objects", "Assumptions", "Problems", "Theorems", "Theory", "Bridge", "Atlas"]
 
 sys.path.insert(0, str(ROOT / "tools" / "mcp"))
 from opentheory_mcp.lean_source import mask as mask_lean  # noqa: E402

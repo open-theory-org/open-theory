@@ -15,10 +15,10 @@ def openTargets : List Name := []
 /-- Local project module roots owned by OpenTheory (closed against the `"OpenTheory"`-prefix bypass). -/
 def localModuleRoots : List Name :=
   [`OpenTheory, `Foundations, `Models, `Objects, `Assumptions,
-   `Problems, `Theory, `Bridge, `Atlas, `FoML, `StatLean, `SLT]
+   `Problems, `Theorems, `Theory, `Bridge, `Atlas, `FoML, `StatLean, `SLT]
 
 def coreModuleRoots : List Name :=
-  [`Foundations, `Models, `Objects, `Assumptions, `Problems, `Theory, `Bridge, `Atlas]
+  [`Foundations, `Models, `Objects, `Assumptions, `Problems, `Theorems, `Theory, `Bridge, `Atlas]
 
 def isLocalModule (modName : Name) : Bool :=
   localModuleRoots.contains modName.getRoot
