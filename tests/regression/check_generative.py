@@ -5,7 +5,7 @@ Verifies:
 1. `atlas/graph.json` schema v1 validity and zero-Python-TCB Lean certification attestation
    (every certified entry has `certified_by_lean == true`, only `{propext, Classical.choice,
    Quot.sound}` axioms, AND every referenced Lean declaration name genuinely exists in
-   `formal/core/` or `formal/certificates/`).
+   `formal/core/`).
 2. Canonical SHA-256 proposition IDs match exact `hashlib.sha256` on canonical AST strings,
    and at least one canonical `prop_id` appears BOTH as a proved conclusion AND as a premise
    of a downstream proved sequent (shared proposition space!).
@@ -227,7 +227,7 @@ def validate_graph(
             errors.append(f"{context_label}: missing Lean declaration name")
             return
         if decl not in known_lean_decls:
-            errors.append(f"{context_label}: Lean declaration {decl!r} not found in formal/core/ or formal/certificates/")
+            errors.append(f"{context_label}: Lean declaration {decl!r} not found in formal/core/")
 
     # 1. Basic schema & Lean certifier stamp
     if graph.get("schema_version") != "1.0":
@@ -444,7 +444,7 @@ def validate_graph(
                                 if step_decl not in known_lean_decls:
                                     errors.append(
                                         f"sequent {sid}: native-composed step[{idx}] lean_decl {step_decl!r} "
-                                        f"not found in formal/core/ or formal/certificates/"
+                                        f"not found in formal/core/"
                                     )
                             elif step_decl not in used_lib and step_decl not in known_lean_decls:
                                 errors.append(

@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["mcp>=1.10,<2"]
 # ///
-"""OpenTheory MCP server (stdio). Run: `uv run interfaces/mcp/server.py`.
+"""OpenTheory MCP server (stdio). Run: `uv run tools/mcp/server.py`.
 
 The tools live in opentheory_mcp/ (standard library only, tested in CI); this file only
 describes them to MCP clients.
@@ -103,17 +103,6 @@ async def audit_repository(
     """Run the repository's own checks, as CI does: blueprint \\lean names, method catalog, blueprint.json
     freshness, statements unchanged since origin/main, lake build and the whole-library axiom audit."""
     return await _call(tools.audit_repository, build, timeout_s)
-
-
-@mcp.tool(annotations=READ)
-async def verify_certificate(
-    bundle: Annotated[str, Field(description="Certificate bundle directory (holding certificate.json), "
-                                             "absolute or relative to the repository")],
-    timeout_s: Annotated[int, Field(ge=10, le=7200, description="Lean kernel time limit in seconds")] = 1800,
-) -> dict[str, Any]:
-    """`ot verify`: check a certificate bundle and report the claim, its assurance level, what was
-    checked, what is assumed and what is trusted."""
-    return await _call(tools.verify_certificate, bundle, timeout_s)
 
 
 if __name__ == "__main__":

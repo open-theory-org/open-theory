@@ -16,20 +16,20 @@ jobs:
     name: Lean kernel, axioms, and blueprint names
     runs-on: ubuntu-latest
     env:
-      # The untrusted producers that ot certify and the conformance tests run (tests/README.md).
-      OPENTHEORY_METHODS: ${{ github.workspace }}/.methods
+      # The certifier repo (Bridge/statistical/ML certification methods and examples, tests/README.md).
+      OPENTHEORY_CERTIFIER: ${{ github.workspace }}/.certifier
       # The standalone verifier repo (catalog conformance path checks).
       OPENTHEORY_VERIFIER: ${{ github.workspace }}/.verifier
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Checkout the producers (open-theory-methods, pinned)
+      - name: Checkout the certifier (open-theory-certifier, pinned)
         uses: actions/checkout@v4
         with:
-          repository: open-theory-org/open-theory-methods
+          repository: open-theory-org/open-theory-certifier
           ref: f647d907c3b57dbb868d79046bbdace7e459a4de
-          path: .methods
+          path: .certifier
 
       - name: Checkout the verifier (open-theory-verifier, pinned)
         uses: actions/checkout@v4

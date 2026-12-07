@@ -45,5 +45,5 @@ Atlas region: [`design-based`](../../atlas/assumptions/sampling/design-based.md)
 **Does not cover.** Applications outside the committed pools; whether the pools are the right
 groups (`A10`) or the rate the right metric; why the rates differ.
 
-**Example.** [`examples/rate_gap/`](https://github.com/open-theory-org/open-theory-methods/tree/main/examples/rate_gap) (open-theory-methods): 5,000 decisions per group certify
+**Example.** [`examples/rate_gap/`](https://github.com/open-theory-org/open-theory-certifier/tree/main/examples/rate_gap) (open-theory-certifier): 5,000 decisions per group certify
 gap ≤ 9.67% and ratio ≥ 0.846 at δ = 10⁻³.

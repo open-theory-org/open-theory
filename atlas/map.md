@@ -656,18 +656,6 @@ downward limit propagation (`via q`).
 - World axes with no distance card: none.
 - Kinds with no card: none.
 
-### III.4 Certificates
-
-Guarantees about one saved artifact (a trained network, a committed pool), checked after
-the fact: each instantiates a theorem card or a spec claim with numbers the kernel checks,
-under the assumptions it lists ([certificates/](certificates/)).
-
-| Certificate | Instantiates | Claim | Assumes |
-| --- | --- | --- | --- |
-| [`digits-binomial-mlp`](certificates/digits-binomial-mlp.md) | [`binomial-test-set`](theorems/binomial-test-set.md) | the saved network's population zero-one error is at most 303/5000 (6.06%) with probability at least 95% | the 397 held-out rows are an IID sample of the deployment law; the held-out rows are independent of the training of the network |
-| [`digits-pacbayes-mlp`](certificates/digits-pacbayes-mlp.md) | [`catoni-pac-bayes`](theorems/catoni-pac-bayes.md) | the saved network's population zero-one error is at most 799/10000 (7.99%) with probability at least 95% | the 397 held-out rows are an IID sample of the deployment law; the held-out rows are independent of the training of the network and of the prior's centre |
-| [`digits-quantized-mlp`](certificates/digits-quantized-mlp.md) | [`finite-class-deviation`](theorems/finite-class-deviation.md) | the saved network's population zero-one error is at most 27/56 (about 48%) with probability at least 95% | the 1400 training rows are an IID sample of the deployment law |
-
 ## IV. Open questions
 
 The units of open work, as opposed to the cells of II.2 and III.2, which index coverage.

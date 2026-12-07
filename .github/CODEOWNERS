@@ -6,7 +6,6 @@
 /.github/                      @matthieu-perso
 /tools/                        @matthieu-perso
 /tests/                        @matthieu-perso
-/interfaces/                   @matthieu-perso
 /blueprint/*.py                @matthieu-perso
 /catalog/                      @matthieu-perso
 /specs/protocols/              @matthieu-perso

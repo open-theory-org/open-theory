@@ -14,7 +14,7 @@ def openTargets : List Name := []
 
 /-- Local project module roots owned by OpenTheory (closed against the `"OpenTheory"`-prefix bypass). -/
 def localModuleRoots : List Name :=
-  [`OpenTheory, `CertifiedDigits, `Checks, `Foundations, `Models, `Assumptions,
+  [`OpenTheory, `Checks, `Foundations, `Models, `Assumptions,
    `Properties, `Theory, `Bridge, `Scopes, `Specs, `FoML, `StatLean, `SLT]
 
 def coreModuleRoots : List Name :=
@@ -150,9 +150,8 @@ def loadImportArts (setupPaths : List System.FilePath) : IO (NameMap ImportArtif
   return arts
 
 def main : IO UInt32 := do
-  let arts ← loadImportArts
-    [".lake/build/ir/OpenTheory.setup.json", ".lake/build/ir/CertifiedDigits.setup.json"]
-  let env ← importModules #[{ module := `OpenTheory }, { module := `CertifiedDigits }]
+  let arts ← loadImportArts [".lake/build/ir/OpenTheory.setup.json"]
+  let env ← importModules #[{ module := `OpenTheory }]
     {} 0 #[] false false .private arts
   let names := blueprintNames (← IO.FS.readFile "blueprint/src/content.tex")
   for name in names do

@@ -201,7 +201,7 @@ def auditDecl (env : Environment) (declName : Name) (extraLibRoots : List Name :
   return (axList, libList)
 
 private def isLocalProjectMod (modName : String) : Bool :=
-  modName == "OpenTheory" || modName == "CertifiedDigits" ||
+  modName == "OpenTheory" ||
   modName.startsWith "Checks." || modName.startsWith "Foundations." ||
   modName.startsWith "Models." || modName.startsWith "Assumptions." ||
   modName.startsWith "Properties." || modName.startsWith "Theory." ||

@@ -1,6 +1,6 @@
 # Assurance levels (v0.1)
 
-Every method (its producer lives in open-theory-methods or open-theory-research) and every guarantee in
+Every method (its implementation lives in open-theory-certifier or open-theory-research) and every guarantee in
 `catalog/` carries exactly one level.
 CI enforces the requirements below with `tests/regression/check_catalog.py` and the axiom audit.
 

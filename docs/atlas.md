@@ -199,7 +199,7 @@ real tasks are at best *near* a region. The bridge makes "near" precise and chec
 | tester | `m` draws estimate the rejection rate: accept ⇒ `Near (c (τ + t)) R`, except with probability `exp (-2 m t²)` (optionally `against` an alternative) | `Bridge.locate` |
 | transfer | a guarantee on `R` holds on `Near ε R` at a stated price in `ε`; along the architecture axis, a guarantee for a model holds for an edited model (heads ablated, a circuit changed) at a stated price in the edit | `Bridge.Transfer`, `AttentionAblation` |
 | limit | no test under its `access` model can locate `R` (optionally `against` an alternative, with `downward` propagation to subregions) | `Bridge.Limits` |
-| certificate | a guarantee about one saved artifact (a trained network, a committed pool), an instance of a theorem or a spec claim with numbers the kernel checks, under stated assumptions (`atlas/certificates/`) | `CertifiedDigits.*` |
+| certificate | a guarantee about one saved artifact (a trained network, a committed pool), checked dynamically from a v0.1 bundle (`open-theory-verifier`) against a spec claim template (`Specs.*`) | `Specs.HeldOut.*`, `Specs.PoolRate.*` |
 
 **Access model (`access` field).** Testability depends on how the task is accessed:
 
@@ -275,11 +275,11 @@ random queries and the IID sample, the event "the tester accepts, but the task i
 has probability at most `max(exp(−2mt²), δ)`. `sparseParity_chain_adaptive` lets the data choose
 `τ` from a grid of `K` thresholds (cost `K·exp(−2mt²) + δ`), `locate_groupLaw` certifies the exact
 modular-addition law with two sampled generator tests, and `heldout_certificate` is the
-structure-free guarantee for a real dataset (the scikit-learn 8×8 digits, `examples/certified_accuracy` in open-theory-methods):
+structure-free guarantee for a real dataset (the scikit-learn 8×8 digits, `examples/certified_accuracy` in open-theory-certifier):
 an upper confidence bound on the error, valid under the explicit assumption that the held-out set
 is an IID sample from the deployment law (the split itself is drawn without replacement from a
 fixed corpus). The
-runnable demo is [examples/bridge_chain/](https://github.com/open-theory-org/open-theory-methods/tree/main/examples/bridge_chain) in open-theory-methods; the conformance harness
+runnable demo is [examples/bridge_chain/](https://github.com/open-theory-org/open-theory-certifier/tree/main/examples/bridge_chain) in open-theory-certifier; the conformance harness
 [tests/conformance/bridge/](../tests/conformance/bridge/) runs the testers on planted structure and
 checks the local-to-global statements on small cases, exhaustively where feasible (e.g. BLR on
 all 65,536 functions `F₂⁴ → F₂`) and on planted pools otherwise (`Z₅²` additivity, Lipschitz); the

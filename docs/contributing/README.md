@@ -6,7 +6,7 @@ OpenTheory distinguishes **verified** methods (a wrong result cannot be accepted
 **specified** and **experimental** ones. Definitions are in
 [specs/protocols/assurance-levels.md](../../specs/protocols/assurance-levels.md). In short:
 
-- A new method goes in `methods/<kind>/` of [open-theory-methods](https://github.com/open-theory-org/open-theory-methods) **with** a manifest in `catalog/methods/` here. CI fails otherwise.
+- A new method goes in `methods/<kind>/` of [open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier) **with** a manifest in `catalog/methods/` here. CI fails otherwise.
 - To claim `verified`, give the Lean specification, the correctness theorem, the mode (`verified-implementation` or `verified-checker`) and a conformance test that rejects a forgery.
 - A floating-point implementation of a theorem about `ℝ` is `specified`, not `verified`.
 - Research code goes in the research repository, `open-theory-research`, and is experimental by definition.
@@ -17,7 +17,7 @@ OpenTheory distinguishes **verified** methods (a wrong result cannot be accepted
 - `\leanok` on a proof means no `sorry`. Do not mark stubs, `True` fillers or trivial `use` proofs as verified.
 - Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`, plus `sorryAx` on declared open targets only. No `native_decide`.
 - Statements are locked: a pull request may replace what follows `:=` in a theorem, not the statement before it, and may not change, rename or remove an existing declaration. A deliberate change needs a maintainer to review it and add the `statement-change` label (`tests/regression/check_statement_lock.py`).
-- A proof that newly verifies a blueprint node carries a `% proved-by: {json}` credit line after the statement's `\leanok`. The MCP tool `commit_proof` writes it; see [interfaces/mcp](../../interfaces/mcp/README.md).
+- A proof that newly verifies a blueprint node carries a `% proved-by: {json}` credit line after the statement's `\leanok`. The MCP tool `commit_proof` writes it; see [tools/mcp](../../tools/mcp/README.md).
 
 ## Before a PR
 

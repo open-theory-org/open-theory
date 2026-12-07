@@ -19,7 +19,7 @@ ROOT_MODULE = ROOT / "formal" / "OpenTheory.lean"
 ORDER = ["Checks", "Foundations", "Models", "Assumptions", "Properties", "Theory", "Bridge", "Scopes", "Specs"]
 CORE_ONLY = ("Init", "Std")
 
-sys.path.insert(0, str(ROOT / "interfaces" / "mcp"))
+sys.path.insert(0, str(ROOT / "tools" / "mcp"))
 from opentheory_mcp.lean_source import mask as mask_lean  # noqa: E402
 
 

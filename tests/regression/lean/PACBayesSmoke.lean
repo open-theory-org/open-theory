@@ -1,4 +1,4 @@
-import CertifiedDigits.PACBayesMLPDigits
+import Specs.QuantizedMLP.PACBayes
 
 -- The PAC-Bayes theorem must hold simultaneously for every posterior on an
 -- arbitrary finite space, for any full-support prior and any temperature.
@@ -26,17 +26,21 @@ example (t p c : ℝ) (ht : 0 < t) (hp : p ∈ Set.Icc (0 : ℝ) 1) :
     catoni t p ≤ c ↔ p ≤ (1 - Real.exp (-c)) / (1 - Real.exp (-t)) :=
   catoni_le_iff ht hp
 
-open OpenTheory.PACBayesMLPDigits OpenTheory.QuantizedMLP
+open OpenTheory.QuantizedMLP
 
--- The certified number refers to the saved network and the saved held-out rows.
-example : errorCount arch network heldoutRows = 16 := heldout_errors
-example (P : OpenTheory.Population Observation) :
-    heldoutSample ∈ {s | empRisk (classificationLoss arch) s network ≤ (16 / 397 : ℝ) ∧
-      (799 / 10000 : ℝ) < P.risk (classificationLoss arch network)} ↔
-      (799 / 10000 : ℝ) < P.risk (classificationLoss arch network) :=
-  heldoutSample_fails_iff P
+-- The generic Dirac-posterior PAC-Bayes certificate for any quantized MLP.
+example (P : OpenTheory.Population Observation) (a : Arch)
+    (c : Code a.parameterCount 4) {m n : ℕ} (hm : 2 ≤ m) (hn : 0 < n) (T : Finset ℝ)
+    (hT : T.Nonempty) {δ t q γ c' E L B : ℝ} (hδ : 0 < δ) (ht : t ∈ T) (ht0 : 0 < t)
+    (hγ : Real.log (1 / (δ / T.card)) ≤ γ)
+    (hc : t * q + (a.parameterCount * ((3 / 2 ^ m) / (1 - 3 / 2 ^ m)) + γ) / n ≤ c')
+    (hc0 : 0 ≤ c') (hE : Real.exp c' ≤ E) (hL : L ≤ Real.exp t) (hL1 : 1 < L)
+    (hB : (1 - 1 / E) / (1 - 1 / L) ≤ B) :
+    sampleLaw P.law n {s | empRisk (classificationLoss a) s c ≤ q ∧
+      B < P.risk (classificationLoss a c)} ≤ ENNReal.ofReal δ :=
+  dirac_certificate P a c hm hn T hT hδ ht ht0 hγ hc hc0 hE hL hL1 hB
 
 #print axioms OpenTheory.PACBayes.catoni_pacBayes
 #print axioms OpenTheory.PACBayes.kl_prodDist
 #print axioms OpenTheory.QuantizedMLP.mlp_pacBayes
-#print axioms OpenTheory.PACBayesMLPDigits.heldout_certificate
+#print axioms OpenTheory.QuantizedMLP.dirac_certificate

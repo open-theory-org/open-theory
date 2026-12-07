@@ -25,14 +25,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-# The untrusted producers: a checkout of open-theory-org/open-theory-methods ($OPENTHEORY_METHODS, else a
-# sibling of this repository). They read this core through $OPENTHEORY_CORE.
-METHODS = Path(os.environ.get("OPENTHEORY_METHODS") or ROOT.parent / "open-theory-methods")
+# The certifier repo: a checkout of open-theory-org/open-theory-certifier ($OPENTHEORY_CERTIFIER,
+# else a sibling of this repository). It reads this core through $OPENTHEORY_CORE.
+CERTIFIER = Path(os.environ.get("OPENTHEORY_CERTIFIER") or ROOT.parent / "open-theory-certifier")
 os.environ["OPENTHEORY_CORE"] = str(ROOT)
-if not (METHODS / "methods").is_dir():
-    print(f"needs a checkout of open-theory-org/open-theory-methods at {METHODS} (or set OPENTHEORY_METHODS). Not run.")
+if not (CERTIFIER / "methods").is_dir():
+    print(f"needs a checkout of open-theory-org/open-theory-certifier at {CERTIFIER} (or set OPENTHEORY_CERTIFIER). Not run.")
     sys.exit(2)
-sys.path.insert(0, str(METHODS / "methods" / "neural"))
+sys.path.insert(0, str(CERTIFIER / "methods" / "neural"))
 from mlp_exact_certificate import certificate, random_network, request, tampered  # noqa: E402
 
 KERNEL = ROOT / ".lake" / "build" / "bin" / "ot_kernel"

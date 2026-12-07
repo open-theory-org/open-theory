@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location("check_statement_lock", ROOT / "tests/regression/check_statement_lock.py")
 lock = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lock)
-sys.path.insert(0, str(ROOT / "interfaces/mcp"))
+sys.path.insert(0, str(ROOT / "tools/mcp"))
 from opentheory_mcp.lean_source import statement_text  # noqa: E402
 
 BASE = """namespace OpenTheory

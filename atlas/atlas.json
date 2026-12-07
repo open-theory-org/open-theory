@@ -617,7 +617,7 @@
   "lem:reuse_attention": {"part": [], "used": ["bridge:bridge-attention-ablation", "theorem:in-context-retrieval", "theorem:param-ball-cover"]},
   "def:reuse_transformer": {"part": ["primitive:transformer"], "used": []},
   "lem:reuse_risk_envelopes": {"part": [], "used": ["bridge:bridge-attention-ablation", "theorem:in-context-retrieval", "theorem:param-ball-cover"]},
-  "lem:reuse_erm_bridge": {"part": [], "used": ["certificate:digits-quantized-mlp", "theorem:demo-modular-addition-chain", "theorem:demo-sparse-parity-chain", "theorem:finite-class-deviation", "theorem:trained-ridge-tail"]},
+  "lem:reuse_erm_bridge": {"part": [], "used": ["spec:heldout-error", "spec:occam-code-error", "theorem:demo-modular-addition-chain", "theorem:demo-sparse-parity-chain", "theorem:finite-class-deviation", "theorem:trained-ridge-tail"]},
   "lem:reuse_finite_class": {"part": ["theorem:finite-class-deviation"], "used": []},
   "lem:statsmllib_rademacher": {"part": ["theorem:rademacher-uniform-deviation"], "used": []},
   "lem:statsmllib_dudley": {"part": ["theorem:dudley-uniform-deviation"], "used": []},
@@ -645,11 +645,11 @@
   "lem:in_context_retrieval": {"part": ["theorem:in-context-retrieval"], "used": []},
   "lem:transformer_generalization": {"part": ["theorem:param-ball-cover"], "used": []},
   "lem:convolutional_generalization": {"part": ["theorem:param-ball-cover"], "used": []},
-  "lem:quantized_mlp_certificate": {"part": ["certificate:digits-quantized-mlp"], "used": []},
+  "lem:quantized_mlp_certificate": {"part": ["spec:occam-code-error"], "used": []},
   "thm:catoni_pac_bayes": {"part": ["spec:pacbayes-error", "theorem:catoni-pac-bayes"], "used": []},
-  "lem:pacbayes_mlp_certificate": {"part": ["certificate:digits-pacbayes-mlp"], "used": []},
+  "lem:pacbayes_mlp_certificate": {"part": ["spec:pacbayes-error"], "used": []},
   "thm:binomial_test_set": {"part": ["theorem:binomial-test-set"], "used": []},
-  "lem:binomial_mlp_certificate": {"part": ["certificate:digits-binomial-mlp"], "used": []},
+  "lem:binomial_mlp_certificate": {"part": ["spec:heldout-error"], "used": []},
   "thm:occam_binomial": {"part": ["theorem:occam-binomial"], "used": []},
   "thm:pool_rate_sound": {"part": ["theorem:design-pool-rate"], "used": []},
   "cor:selective_publication": {"part": ["theorem:design-pool-rate"], "used": []},
@@ -690,11 +690,7 @@
   "thm:sound_exact": {"part": [], "used": ["spec:heldout-error", "spec:judged-rate", "spec:pool-rate", "spec:robust-region"]},
   "thm:spec_instances": {"part": ["spec:heldout-error", "spec:judged-rate", "spec:pool-rate", "spec:robust-region"], "used": []}
  },
- "certificates": [
-  {"id": "digits-binomial-mlp", "claim": "the saved network's population zero-one error is at most 303/5000 (6.06%) with probability at least 95%", "artifact": "formal/certificates/CertifiedDigits/BinomialMLPDigits.lean", "assumes": ["the 397 held-out rows are an IID sample of the deployment law", "the held-out rows are independent of the training of the network"], "status": "proved", "theorem": "binomial-test-set"},
-  {"id": "digits-pacbayes-mlp", "claim": "the saved network's population zero-one error is at most 799/10000 (7.99%) with probability at least 95%", "artifact": "formal/certificates/CertifiedDigits/PACBayesMLPDigits.lean", "assumes": ["the 397 held-out rows are an IID sample of the deployment law", "the held-out rows are independent of the training of the network and of the prior's centre"], "status": "proved", "theorem": "catoni-pac-bayes"},
-  {"id": "digits-quantized-mlp", "claim": "the saved network's population zero-one error is at most 27/56 (about 48%) with probability at least 95%", "artifact": "formal/certificates/CertifiedDigits/QuantizedMLPDigits.lean", "assumes": ["the 1400 training rows are an IID sample of the deployment law"], "status": "proved", "theorem": "finite-class-deviation"}
- ],
+ "certificates": [],
  "theorems": [
   {"id": "analytic-rlct", "quantity": "T4", "modality": "upper", "status": "proved", "region": ["iid", "bayes-posterior"], "region_lean": "informal"},
   {"id": "approx-erm-excess-risk", "quantity": "T4", "modality": "upper", "status": "proved", "region": ["iid", "bounded01", "countable-class"], "region_lean": "statement"},

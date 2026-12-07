@@ -4,9 +4,9 @@ import os
 from pathlib import Path
 import unittest
 
-# The producer lives in open-theory-org/open-theory-methods: $OPENTHEORY_METHODS, else a sibling checkout.
+# The certifier lives in open-theory-org/open-theory-certifier: $OPENTHEORY_CERTIFIER, else a sibling checkout.
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = Path(os.environ.get("OPENTHEORY_METHODS") or ROOT.parent / "open-theory-methods") / "methods/statistical/quantized_mlp_certificate.py"
+SCRIPT = Path(os.environ.get("OPENTHEORY_CERTIFIER") or ROOT.parent / "open-theory-certifier") / "methods/statistical/quantized_mlp_certificate.py"
 spec = importlib.util.spec_from_file_location("certificate", SCRIPT)
 certificate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(certificate)

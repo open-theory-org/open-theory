@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LEAN_ROOT = ROOT / "formal" / "core"
-sys.path.insert(0, str(ROOT / "interfaces" / "mcp"))
+sys.path.insert(0, str(ROOT / "tools" / "mcp"))
 from opentheory_mcp.lean_source import mask as mask_lean, top_level_assign  # noqa: E402
 
 THM = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private |protected )*(?:theorem|lemma)\s+(\S+)")

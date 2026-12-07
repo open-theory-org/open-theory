@@ -1928,7 +1928,7 @@ uniformly in the observed count.
 This is the exact binomial test-set bound applied to the law of one example of $s$.
 \end{proof}
 
-For the scikit-learn $8\times8$ digits certificate (\texttt{examples/certified\_accuracy} in open-theory-methods), the
+For the scikit-learn $8\times8$ digits certificate (\texttt{examples/certified\_accuracy} in open-theory-certifier), the
 held-out rows are a seeded permutation of
 a fixed corpus, drawn without replacement. The bound of $6.06\%$ at $95\%$ is an upper
 confidence bound under an explicit IID superpopulation assumption, which the split does not
@@ -7057,10 +7057,10 @@ Equivariance follows from associativity and commutativity of index addition in $
 
 \chapter{Certified generalization of a trained network}
 
-This chapter is the flagship certificate: a concrete trained network, its exact error count re-computed by the kernel, and a distribution-free bound on its population error. The only unchecked assumption is that the held-out rows are IID and were not used for training.
+This chapter establishes the flagship certificate templates: distribution-free generalization bounds for quantized ReLU networks whose exact integer inference and error counts are re-computed by the kernel. Concrete saved-model bundles live in \texttt{open-theory-certifier} and are checked dynamically against these templates by \texttt{open-theory-verifier} (\texttt{ot verify}); the only unchecked assumption is that the bound rows are IID and (for held-out bounds) independent of training.
 
-\begin{lemma}[Finite-code generalization for a trained quantized MLP]\label{lem:quantized_mlp_certificate}
-\lean{OpenTheory.QuantizedMLP.uniform_code_tail, OpenTheory.QuantizedMLP.selected_code_tail, OpenTheory.QuantizedMLP.mlp_tail, OpenTheory.QuantizedMLP.numerical_tail_le, OpenTheory.QuantizedMLP.digits_certificate, OpenTheory.QuantizedMLP.empiricalRisk_eq_errorCount, OpenTheory.QuantizedMLPDigits.training_errors, OpenTheory.QuantizedMLPDigits.empirical_error}
+\begin{lemma}[Finite-code generalization for a quantized MLP]\label{lem:quantized_mlp_certificate}
+\lean{OpenTheory.QuantizedMLP.uniform_code_tail, OpenTheory.QuantizedMLP.selected_code_tail, OpenTheory.QuantizedMLP.selected_code_certificate, OpenTheory.QuantizedMLP.mlp_tail, OpenTheory.QuantizedMLP.numerical_tail_le, OpenTheory.QuantizedMLP.digits_certificate, OpenTheory.QuantizedMLP.empiricalRisk_eq_errorCount}
 \leanok
 \uses{lem:reuse_finite_class}
 Fix a decoder with $p$ parameters taking $q$ possible values each, a measurable
@@ -7072,25 +7072,22 @@ code, the population risk satisfies
  \le 2q^p\exp(-2n\varepsilon^2),\qquad \varepsilon>0.
 \]
 The executable one-hidden-layer ReLU decoder includes both weight matrices and
-both biases, so $p=dh+h+hc+c$. For the fixed $16$--$4$--$10$ architecture with
-four levels per parameter, $p=118$ and the description length is $236$ bits.
-At $n=1400$ and $\varepsilon=1/4$, the failure probability is at most $1/20$.
-The saved trained network has exactly $325$ errors on its $1400$ saved training
-observations. Its resulting IID-conditional population-error certificate is
-$325/1400+1/4=27/56<1/2$.
-This is a classical finite-class bound, independent of the optimizer. The
-benchmark's IID sampling assumption is external and is not certified by the
-saved observations; no guarantee for new writers or distribution shifts is
-asserted.
+both biases, so $p=dh+h+hc+c$, and its integer error count equals the empirical
+risk appearing in the probability theorem. For the fixed $16$--$4$--$10$
+architecture with four levels per parameter ($p=118$, description length $236$
+bits) at $n=1400$ and $\varepsilon=1/4$, the failure probability is at most
+$1/20$, so any code achieving at most $325$ errors on $1400$ IID observations
+receives the $325/1400+1/4=27/56<1/2$ population-error certificate.
+This is a classical finite-class bound, independent of the optimizer; the IID
+sampling assumption is external and is not certified by the observations.
 \end{lemma}
 \begin{proof}
 \leanok
 Apply the checked finite-class Hoeffding bound to all $q^p$ codes and take the
 one-sided bad-event subset. The simultaneous guarantee permits arbitrary
 sample-dependent code selection. Exact exponential bounds discharge the
-numerical tail. Integer inference and ordinary kernel reduction check the
-saved network's training errors; the empirical-risk bridge identifies that
-count with the empirical mean appearing in the probability theorem.
+numerical tail, and the empirical-risk bridge identifies the executable integer
+error count with the empirical mean appearing in the probability theorem.
 \end{proof}
 
 \begin{theorem}[Catoni's PAC-Bayes bound on a finite hypothesis space]\label{thm:catoni_pac_bayes}
@@ -7122,30 +7119,29 @@ finite Donsker--Varadhan inequality (Jensen for $\log$) and convexity of
 $\Phi_t$ transfer the bound to every $Q$. A union bound handles the grid.
 \end{proof}
 
-\begin{lemma}[PAC-Bayes certificate for a trained MLP with a learned prior]\label{lem:pacbayes_mlp_certificate}
-\lean{OpenTheory.QuantizedMLP.mlp_pacBayes, OpenTheory.QuantizedMLP.kl_dirac_centre_le, OpenTheory.QuantizedMLP.dirac_certificate, OpenTheory.QuantizedMLP.errorCount_codeOfList, OpenTheory.PACBayesMLPDigits.heldout_errors, OpenTheory.PACBayesMLPDigits.heldout_empirical_error, OpenTheory.PACBayesMLPDigits.heldout_pacBayes, OpenTheory.PACBayesMLPDigits.heldout_certificate, OpenTheory.PACBayesMLPDigits.heldoutSample_fails_iff}
+\begin{lemma}[PAC-Bayes certificate template for a quantized MLP with a learned prior]\label{lem:pacbayes_mlp_certificate}
+\lean{OpenTheory.QuantizedMLP.mlp_pacBayes, OpenTheory.QuantizedMLP.kl_dirac_centre_le, OpenTheory.QuantizedMLP.dirac_certificate, OpenTheory.QuantizedMLP.errorCount_codeOfList}
 \leanok
 \uses{thm:catoni_pac_bayes}
-The prior is a product over the $1210$ two-bit parameters of a
-$64$--$16$--$10$ ReLU network: each coordinate keeps the level of a reference
-network with mass $1-3\cdot2^{-20}$. The reference network was trained, and the
-architecture selected, using the $1400$ training rows only. On the $397$
-held-out rows the network makes exactly $16$ errors. With $t$ chosen from
-$\{1/4,\dots,2\}$ and $\delta=1/20$: with probability at least $95\%$ over IID
-held-out observations independent of the training rows, every posterior obeys
-Catoni's inequality relative to this prior, and the reference network's
-population error is at most $799/10000<8\%$.
-The IID assumption and the independence of the two splits are external and
-are not certified by the saved observations.
+For any quantized ReLU MLP architecture $a$ with $p$ two-bit parameters, any
+reference code $c$ fixed independently of the $n$ IID bound observations, any
+concentration parameter $m\ge2$, and any non-empty finite temperature grid $T$,
+define the centred product prior giving mass $1-3\cdot2^{-m}$ to $c_i$ at each
+coordinate $i$. With probability at least $1-\delta$ over $S\sim P^n$, every
+posterior obeys Catoni's inequality simultaneously for all $t\in T$. For the
+Dirac posterior at $c$, the relative entropy is at most
+$p\cdot(3\cdot2^{-m})/(1-3\cdot2^{-m})$, and any rational bounds $E\ge e^{c'}$,
+$1<L\le e^t$, and $B\ge (1-1/E)/(1-1/L)$ certify that population error exceeds
+$B$ while empirical error is at most $q$ with probability at most $\delta$.
+The IID assumption and independence from the prior data are external.
 \end{lemma}
 \begin{proof}
 \leanok
 Instantiate Theorem~\ref{thm:catoni_pac_bayes} with the centred product prior
-and the Dirac posterior at the reference network, whose relative entropy is at
-most $1210\cdot x/(1-x)$ for $x=3\cdot2^{-20}$. Kernel reduction checks the
-held-out error count through a linear-time list evaluation of the network.
-Rational Taylor bounds on $\exp$ and Mathlib's bounds on $\log 2$ and $e$ invert
-$\Phi_t$.
+and the Dirac posterior at the reference code, bounding its relative entropy
+coordinatewise via $\log(1/u)\le 1/u-1$ and inverting $\Phi_t$ with the stated
+rational exponential bounds. Linear-time list evaluation agrees with indexed
+code decoding via \texttt{errorCount\_codeOfList}.
 \end{proof}
 
 \begin{theorem}[Exact binomial test-set bound (Clopper--Pearson)]\label{thm:binomial_test_set}
@@ -7172,24 +7168,28 @@ decreases in $p$. For the uniform statement let $k^*$ be the largest $k\le n$
 with $F_{n,R}(k)\le\delta$; the event is contained in $K\le k^*$.
 \end{proof}
 
-\begin{lemma}[Exact binomial certificate for the trained MLP]\label{lem:binomial_mlp_certificate}
-\lean{OpenTheory.BinomialMLPDigits.tailNumerator_le, OpenTheory.BinomialMLPDigits.binomCdf_le, OpenTheory.BinomialMLPDigits.heldout_numErrors, OpenTheory.BinomialMLPDigits.heldout_testSet_certificate, OpenTheory.BinomialMLPDigits.heldoutSample_fails_iff, OpenTheory.BinomialMLPDigits.heldout_clopperPearson, OpenTheory.BinomialMLPDigits.heldoutSample_fails_of_risk_gt}
+\begin{lemma}[Exact binomial held-out certificate template for quantized MLPs]\label{lem:binomial_mlp_certificate}
+\lean{OpenTheory.HeldOut.Claim, OpenTheory.HeldOut.Claim.of_tail, OpenTheory.HeldOut.binomCdf_le_of_tailNumerator, OpenTheory.HeldOut.QuantizedMLP.numErrors_sampleOf, OpenTheory.HeldOut.QuantizedMLP.claim}
 \leanok
-\uses{thm:binomial_test_set, lem:pacbayes_mlp_certificate}
-For the same saved $64$--$16$--$10$ network and the same $397$ held-out rows
-($16$ errors), with $\delta=1/20$: with probability at least $95\%$ over IID
-held-out observations independent of the training rows, the population error
-is at most $303/5000=6.06\%$ (the PAC-Bayes certificate gives $7.99\%$). The
-same number follows from the Clopper--Pearson event, with no error threshold
-fixed in advance. The IID assumption and the independence of the two splits
-are external and are not certified by the saved observations.
+\uses{thm:binomial_test_set, lem:quantized_mlp_certificate}
+For any quantized ReLU MLP architecture $a$, code list of length
+$a.\mathrm{parameterCount}$, and held-out list of $n$ observations: if kernel
+evaluation verifies at most $k$ errors and the integer binomial-tail inequality
+$d\cdot \mathrm{tailNumerator}(n,k,\mathrm{num},\mathrm{den})\le \mathrm{den}^n$
+holds (with $\mathrm{num}\le\mathrm{den}$, $\mathrm{den}>0$, $d>0$), then the
+fixed claim template $\mathrm{HeldOut.Claim}$ holds with population-error
+ceiling $\mathrm{num}/\mathrm{den}$ and failure probability at most $1/d$ over
+every distribution $D$. External v0.1 bundles in \texttt{open-theory-certifier}
+instantiate this template dynamically via \texttt{ot verify}.
 \end{lemma}
 \begin{proof}
 \leanok
-Apply Theorem~\ref{thm:binomial_test_set} with $n=397$, $k=16$,
-$p=303/5000$. Writing $F_{397,p}(16)=N/5000^{397}$ with $N$ a natural number,
-the inequality $20N\le5000^{397}$ is checked by kernel reduction with
-linear-time binomial coefficients.
+Rewrite the rational binomial CDF as
+$\mathrm{tailNumerator}(n,k,\mathrm{num},\mathrm{den})/\mathrm{den}^n$ to
+deduce $F_{n,\mathrm{num}/\mathrm{den}}(k)\le 1/d$, bridge the executable list
+error count to \texttt{numErrors} via \texttt{numErrors\_sampleOf} and
+\texttt{errorCount\_codeOfList}, and apply Theorem~\ref{thm:binomial_test_set}
+through \texttt{HeldOut.Claim.of\_tail}.
 \end{proof}
 
 \begin{theorem}[Binomial Occam bound for countable hypothesis spaces]\label{thm:occam_binomial}

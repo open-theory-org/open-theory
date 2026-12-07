@@ -16,12 +16,6 @@ lean_lib «Core» where
   srcDir := "formal/core"
   globs := #[`Checks, `Foundations, `Models, `Assumptions, `Properties, `Theory, `Bridge, `Scopes, `Specs].map .andSubmodules
 
--- formal/certificates/: kernel-checked certificate instances (generated data + one theorem each),
--- written by the producers of open-theory-org/open-theory-methods.
-@[default_target]
-lean_lib «CertifiedDigits» where
-  srcDir := "formal/certificates"
-
 require TorchLean from git
   "https://github.com/lean-dojo/TorchLean.git" @ "1c08e752b722e3fd331bb487253ec5880ca0703c"
 

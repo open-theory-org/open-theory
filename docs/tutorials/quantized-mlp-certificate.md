@@ -128,14 +128,7 @@ derivative identity `d/dp F_{n,p}(k) = -n b_{n-1,k}(p)`
   and `F_{n,p}(k) ≤ δ` (`mem_clopperPearson_event`). This closes the gap that
   the threshold 16 was read off the held-out rows.
 
-`formal/certificates/CertifiedDigits/BinomialMLPDigits.lean` applies both to the saved
-network and rows of the second certificate, with `δ = 1/20` and
-`p = 303/5000`. `F_{397,p}(16) = N / 5000³⁹⁷` for a natural number `N`, and
-`20 N ≤ 5000³⁹⁷` is checked by kernel reduction with linear-time binomial
-coefficients (`tailNumerator_le`); the exact value is 0.04976. The unrounded
-Clopper–Pearson bound is 6.0571%, so 6.06% loses less than 0.003 points.
-The file is hand-written and imports the generated
-`PACBayesMLPDigits`; it adds no data.
+`formal/core/Specs/HeldOut.lean` packages both into the fixed `OpenTheory.HeldOut.Claim` template (`OpenTheory.HeldOut.QuantizedMLP.claim`), which `ot verify` (`open-theory-verifier`) instantiates dynamically for a saved v0.1 bundle. On the 64–16–10 digits network and 397 held-out rows (`16` errors) with `δ = 1/20` and `p = 303/5000`, `F_{397,p}(16) = N / 5000³⁹⁷` for a natural number `N`, and `20 N ≤ 5000³⁹⁷` is checked by kernel reduction with linear-time binomial coefficients; the exact value is 0.04976. The unrounded Clopper–Pearson bound is 6.0571%, so 6.06% loses less than 0.003 points.
 
 ## Assumptions and disclosures
 
@@ -169,27 +162,25 @@ The file is hand-written and imports the generated
   the generic `dirac_certificate`, and rational inversion of `Φ_t`.
 - `formal/core/Foundations/Probability/BinomialTail.lean`: the exact binomial law of the
   error count, the test-set bound and Clopper–Pearson.
-- `formal/certificates/CertifiedDigits/QuantizedMLPDigits.lean`,
-  `formal/certificates/CertifiedDigits/PACBayesMLPDigits.lean`: generated files with the
-  saved networks, rows and constants. `BinomialMLPDigits.lean` is hand-written
-  on top of the second. They use `decide +kernel`, with no
-  `native_decide`, `sorry`, or custom axioms.
+- `formal/core/Specs/HeldOut.lean`: the fixed `heldout-error` claim template (`OpenTheory.HeldOut.Claim`) and quantized-MLP builder (`OpenTheory.HeldOut.QuantizedMLP.claim`) instantiated dynamically by `ot verify`.
 - `examples/certified_accuracy/model/digits.json`, `pacbayes_digits64.json` in
-  [open-theory-methods](https://github.com/open-theory-org/open-theory-methods): models,
+  [open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier): models,
   rows, provenance (seeds, source-data hashes, library versions) and the
   recomputable certificates.
 
 ```bash
-# in open-theory-methods (the export writes ../open-theory/formal/certificates/)
+# in open-theory-certifier
 python3 methods/statistical/quantized_mlp_certificate.py verify examples/certified_accuracy/model/digits.json
 python3 methods/statistical/pacbayes_mlp_certificate.py verify examples/certified_accuracy/model/pacbayes_digits64.json
-python3 methods/statistical/pacbayes_mlp_certificate.py export examples/certified_accuracy/model/pacbayes_digits64.json
+# produce a v0.1 held-out bundle via open-theory-certifier and kernel-verify via open-theory-verifier
+ot-certify heldout ../open-theory-certifier/examples/certified_accuracy/model/pacbayes_digits64.json --out /tmp/cert
+ot verify /tmp/cert
 # in this repository
-python3 -m unittest discover -s tests -p "test_*mlp_certificate.py"
+python3 -m unittest discover -s tests/integration -p "test_*mlp_certificate.py"
 lake build
-lake env lean tests/QuantizedMLPSmoke.lean
-lake env lean tests/PACBayesSmoke.lean
-lake env lean tests/BinomialTailSmoke.lean
+lake env lean tests/regression/lean/QuantizedMLPSmoke.lean
+lake env lean tests/regression/lean/PACBayesSmoke.lean
+lake env lean tests/regression/lean/BinomialTailSmoke.lean
 lake env lean --run tools/audit_axioms.lean
 ```
 

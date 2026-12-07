@@ -3,11 +3,11 @@
 # About 2 minutes (five kernel runs in parallel). Requires `lake build`.
 set -u
 cd "$(dirname "$0")/../.."
-# The demo lives in open-theory-org/open-theory-methods ($OPENTHEORY_METHODS, else a sibling checkout)
+# The demo lives in open-theory-org/open-theory-certifier ($OPENTHEORY_CERTIFIER, else a sibling checkout)
 # and checks its claims with this core's kernel.
-METHODS=${OPENTHEORY_METHODS:-../open-theory-methods}
-C=$METHODS/examples/certified_accuracy/certify.py
-[ -f "$C" ] || { echo "needs a checkout of open-theory-org/open-theory-methods at $METHODS (or set OPENTHEORY_METHODS). Not run."; exit 2; }
+CERTIFIER=${OPENTHEORY_CERTIFIER:-../open-theory-certifier}
+C=$CERTIFIER/examples/certified_accuracy/certify.py
+[ -f "$C" ] || { echo "needs a checkout of open-theory-org/open-theory-certifier at $CERTIFIER (or set OPENTHEORY_CERTIFIER). Not run."; exit 2; }
 export OPENTHEORY_CORE=$PWD
 LOG=$(mktemp -d "${TMPDIR:-/tmp}/ot-certified-accuracy.XXXXXX")
 echo "logs: $LOG"

@@ -11,11 +11,11 @@
 
 End-to-end `ot verify` conformance suites (`heldout-error`, `pool-rate`, `judged-rate`, `rate-gap`) and CLI regression tests live in [open-theory-verifier](https://github.com/open-theory-org/open-theory-verifier).
 
-Conformance and integration tests run the untrusted producers of
-[open-theory-methods](https://github.com/open-theory-org/open-theory-methods). They find a checkout at
-`../open-theory-methods`, or at `$OPENTHEORY_METHODS`; CI checks out the commit pinned in
-`.github/workflows/verify.yml`. Bump that pin when a test needs newer producers.
-`tests/regression/check_catalog.py` checks method implementation paths against `open-theory-methods`
+Conformance and integration tests run the reference certifier methods of
+[open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier). They find a checkout at
+`../open-theory-certifier`, or at `$OPENTHEORY_CERTIFIER`; CI checks out the commit pinned in
+`.github/workflows/verify.yml`. Bump that pin when a test needs newer certifier methods.
+`tests/regression/check_catalog.py` checks method implementation paths against `open-theory-certifier`
 and verifier conformance paths against `open-theory-verifier` (`../open-theory-verifier` or `$OPENTHEORY_VERIFIER`).
 
 ```bash

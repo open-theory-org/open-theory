@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail if any \\lean{Name} in the blueprint is missing from formal/core/ and formal/certificates/.
+"""Fail if any \\lean{Name} in the blueprint is missing from formal/core/.
 
 This is a lightweight stand-in for `leanblueprint checkdecls` on pull requests.
 The Pages workflow still runs the official checkdecls via docgen-action.
@@ -13,9 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / "blueprint" / "src" / "content.tex"
-LEAN_ROOTS = (ROOT / "formal" / "core", ROOT / "formal" / "certificates")
+LEAN_ROOTS = (ROOT / "formal" / "core",)
 
-sys.path.insert(0, str(ROOT / "interfaces" / "mcp"))
+sys.path.insert(0, str(ROOT / "tools" / "mcp"))
 from opentheory_mcp.lean_source import mask as mask_lean  # noqa: E402
 
 LEAN_MACRO = re.compile(r"\\lean\{([^}]+)\}")
@@ -84,7 +84,7 @@ def main() -> int:
         for name in missing:
             print(f"  {name}")
         return 1
-    print(f"[OK] All {len(blueprint_names())} \\lean names exist in formal/core/ and formal/certificates/")
+    print(f"[OK] All {len(blueprint_names())} \\lean names exist in formal/core/")
     return 0
 
 

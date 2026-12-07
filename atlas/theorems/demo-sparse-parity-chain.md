@@ -21,4 +21,4 @@ version picks the first accepting threshold on a grid of `K` thresholds and pays
 The task is a fixed noiseless target and the sampling is IID. The supporting lemmas are the
 generic `OpenTheory.Bridge.Chain.chain`, the bridge step `Chain.locate_below` and the T4 step
 `Chain.erm_risk_le_of_near`. They are stated with `Architecture.Realizes` for any finite
-architecture. Demo: `examples/bridge_chain` in open-theory-methods.
+architecture. Demo: `examples/bridge_chain` in open-theory-certifier.

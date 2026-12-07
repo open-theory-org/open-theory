@@ -75,19 +75,21 @@ reference with relation `poses`. Open theorems never count as coverage or fill a
 of map II.2 they are listed under `questions`, and on the gaps of map IV they are listed as asked.
 Gaps count only established theorems (`proved`, `sorry`, `published`).
 
-## certificates/&lt;id&gt;.md: a guarantee about one saved artifact
+## certificates/&lt;id&gt;.md: a guarantee about one saved artifact (optional)
 
 ```toml
-id = "digits-binomial-mlp"
+id = "example-heldout-cert"
 theorem = "binomial-test-set"   # the theorem card it instantiates (or spec = "<claim id>")
 claim = "the saved network's population zero-one error is at most 303/5000 with probability ≥ 95%"
-artifact = "formal/certificates/CertifiedDigits/BinomialMLPDigits.lean"   # must exist
+artifact = "path/to/saved/artifact"   # must exist
 assumes = ["the 397 held-out rows are an IID sample of the deployment law"]   # unchecked assumptions
 status = "proved"                # proved | sorry: the kernel checks the numbers
-lean = ["OpenTheory.BinomialMLPDigits.heldout_testSet_certificate"]
+lean = ["OpenTheory.HeldOut.QuantizedMLP.claim"]
 blueprint = "lem:binomial_mlp_certificate"   # optional
 references = []
 ```
+
+Concrete v0.1 certificate bundles live outside `formal/` in `open-theory-certifier` and are verified dynamically via `open-theory-verifier` (`ot verify`) against claim templates in `formal/core/Specs/`.
 
 A theorem holds on a region of problems; a certificate is one instance of it with numbers, about one
 trained network or committed pool, checked after the fact. Certificates are listed in map III.4 and

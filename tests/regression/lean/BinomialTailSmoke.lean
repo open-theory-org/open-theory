@@ -1,4 +1,4 @@
-import CertifiedDigits.BinomialMLPDigits
+import Specs.HeldOut
 import Theory.Learning.OccamBinomial
 
 -- The error count of a fixed set under an IID sample is exactly binomial.
@@ -20,20 +20,22 @@ example {Z H : Type*} [MeasurableSpace Z] (D : Measure Z) [IsProbabilityMeasure 
 example : binomCdf 2 0 (1 / 2) = 1 / 4 := by norm_num [binomCdf]
 example : binomCdf 2 1 (1 / 2) = 3 / 4 := by norm_num [binomCdf, Finset.sum_range_succ]
 
-open OpenTheory.BinomialMLPDigits OpenTheory.PACBayesMLPDigits OpenTheory.QuantizedMLP
+open OpenTheory.HeldOut OpenTheory.QuantizedMLP
 
--- The certified number refers to the saved network and the saved held-out rows.
-example : numErrors (classificationLoss arch) heldoutSample network = 16 := heldout_numErrors
-example (P : OpenTheory.Population Observation) :
-    heldoutSample ∈ {s | empRisk (classificationLoss arch) s network ≤ (16 / 397 : ℝ) ∧
-      (303 / 5000 : ℝ) < P.risk (classificationLoss arch network)} ↔
-      (303 / 5000 : ℝ) < P.risk (classificationLoss arch network) :=
-  OpenTheory.BinomialMLPDigits.heldoutSample_fails_iff P
+-- The HeldOut.Claim template and its quantized-MLP builder depend only on standard axioms.
+example (a : Arch) (codes : List ℕ) (hlen : codes.length = a.parameterCount)
+    (rows : List Observation) {k num den d : ℕ}
+    (hcount : errorCountOfWeights a (weightsOfList codes) rows ≤ k)
+    (hab : num ≤ den) (hden : 0 < den) (hd : 0 < d)
+    (htail : d * tailNumerator rows.length k num den ≤ den ^ rows.length) :
+    Claim (classificationLoss a) (codeOfList a.parameterCount codes)
+      (OpenTheory.HeldOut.QuantizedMLP.sampleOf rows) k ((num : ℝ) / den) (1 / d) :=
+  OpenTheory.HeldOut.QuantizedMLP.claim a codes hlen rows hcount hab hden hd htail
 
 #print axioms OpenTheory.BinomialTail.sampleLaw_count_le
 #print axioms OpenTheory.BinomialTail.clopperPearson
-#print axioms OpenTheory.BinomialMLPDigits.heldout_testSet_certificate
-#print axioms OpenTheory.BinomialMLPDigits.heldoutSample_fails_of_risk_gt
+#print axioms OpenTheory.HeldOut.Claim.of_tail
+#print axioms OpenTheory.HeldOut.QuantizedMLP.claim
 
 -- Occam: any countable space, any data-dependent choice, weights summing to ≤ 1.
 example {Z H : Type*} [MeasurableSpace Z] [Countable H] (D : MeasureTheory.Measure Z)

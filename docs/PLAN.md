@@ -60,7 +60,7 @@ and the commitment.
 
 | # | Certificate | Level | Method | Lean status | Scale |
 | --- | --- | --- | --- | --- | --- |
-| C1 | Held-out accuracy | L1 | Clopper–Pearson on error count | **done** (`examples/certified_accuracy`, open-theory-methods) | kernel: small; harness: any |
+| C1 | Held-out accuracy | L1 | Clopper–Pearson on error count | **done** (`examples/certified_accuracy`, open-theory-certifier) | kernel: small; harness: any |
 | C2 | Local robustness of one prediction | L2 | integer interval bound propagation (IBP) on the quantized MLP | soundness lemma to write; checking by `decide +kernel` | kernel |
 | C3 | **Certified robust accuracy in the population** | L1∘L2 | C2 as the event `E` in the binomial theorem | C1 + C2 | kernel |
 | C4 | Bounded influence of a protected feature | L2/L3 | zero weights give exact independence; otherwise IBP over the feature's range | C2 machinery | kernel |
@@ -104,9 +104,9 @@ Layout: [architecture/repository.md](architecture/repository.md). In one line ea
 
 - `specs/` defines the claims;
 - `formal/` proves them;
-- `open-theory-methods` produces evidence (untrusted) and holds the examples;
-- `verifier/` checks it;
-- `interfaces/` exposes it;
+- `open-theory-certifier` produces certificate bundles and holds the examples;
+- `open-theory-verifier` checks them (`ot verify`);
+- `tools/mcp/` exposes local Lean proof-authoring tools to agents;
 - `catalog/` labels every method;
 - `open-theory-research` holds experiments;
 - `tests/` holds the conformance, integration, adversarial and regression suites.
@@ -196,7 +196,7 @@ Commit the rework on a branch. Add CI (`lake build`, axiom audit, `check_lean_de
   certificate whose theorem type differs from it, so a prover cannot prove an easier statement.
 - `specs/certificates/schema.json`: subject digests, template id and parameters, evidence commitments,
   attestation method, assumptions from a fixed vocabulary, toolchain pins, validity scope.
-- `verifier/core/` (+ `interfaces/cli`): rebuilds the Lean file from the bundle, runs the kernel and the axiom
+- `open-theory-verifier` (`ot verify`): rebuilds the Lean file from the bundle, runs the kernel and the axiom
   check, and checks digests and commitment timestamps.
 - `tests/conformance/`: the five demo scenarios (done: `certified_accuracy.sh`) (honest, lie about the count, overclaim, tamper with
   data, tamper with the model).
@@ -226,11 +226,11 @@ Done when a stranger can verify a certificate offline and every tampering case f
 - Template `RobustAccuracy`: binomial bound on the event "correct and certified".
 - C4 on the same network: the "pixel block j has bounded influence" certificate.
 
-Done when `examples/robust_accuracy` (open-theory-methods) produces a certificate the kernel accepts and the conformance
+Done when `examples/robust_accuracy` (open-theory-certifier) produces a certificate the kernel accepts and the conformance
 tests include a tampered witness.
 
 **Phase 3 (weeks 5–11): white-box LLM certificates (C7, C8, C10).**
-- `methods/whitebox/` and `methods/evaluations/` (open-theory-methods): deterministic activation patching and probing on TransformerLens/nnsight with
+- `methods/whitebox/` and `methods/evaluations/` (open-theory-certifier): deterministic activation patching and probing on TransformerLens/nnsight with
   pinned versions, seeded from a drand beacon round, emitting per-example bits plus commitments.
 - Generic template `RateClaim`: "for the committed procedure and distribution, the event rate is
   ≥ 1−p with confidence 1−δ". It is the C1 theorem with `E` abstract.

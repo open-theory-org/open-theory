@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "interfaces/mcp"))
+sys.path.insert(0, str(ROOT / "tools/mcp"))
 from opentheory_mcp.lean_source import declarations, statement_text  # noqa: E402
 
 

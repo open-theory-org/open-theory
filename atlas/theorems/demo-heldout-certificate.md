@@ -16,6 +16,6 @@ draws from the law on which the risk is measured, and that the loss takes values
 the exact binomial tail bounds the population risk. This restates `BinomialTail.testSet_bound`
 and `BinomialTail.clopperPearson` on `Assumptions.Setting`.
 
-The instance is `examples/certified_accuracy` in open-theory-methods (scikit-learn 8×8 digits). Its held-out split is a
+The instance is `examples/certified_accuracy` in open-theory-certifier (scikit-learn 8×8 digits). Its held-out split is a
 seeded permutation of a fixed corpus, so the IID assumption is a superpopulation assumption. The
 split does not establish it.

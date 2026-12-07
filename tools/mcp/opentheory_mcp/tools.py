@@ -1,10 +1,9 @@
-"""The six MCP tools, as plain functions returning JSON-ready dicts.
+"""The five MCP tools, as plain functions returning JSON-ready dicts.
 
 Bad input (an unknown target) raises ValueError; a proof that fails is a normal result with ok=False.
 """
 from __future__ import annotations
 
-import os
 import re
 import sys
 import tempfile
@@ -18,30 +17,6 @@ from .lean_source import (PROOF_KINDS, Decl, Index, SpliceError, declarations, i
 
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-
-
-def _load_sdk():
-    """Load `opentheory` from an installed package or sibling `open-theory-verifier` checkout."""
-    if "opentheory" in sys.modules:
-        return sys.modules["opentheory"]
-    try:
-        import opentheory
-        return opentheory
-    except ImportError:
-        pass
-    verifier_env = os.environ.get("OPENTHEORY_VERIFIER")
-    verifier_root = Path(verifier_env).expanduser() if verifier_env else ROOT.parent / "open-theory-verifier"
-    src = verifier_root / "src"
-    if not (src / "opentheory" / "__init__.py").is_file():
-        raise RuntimeError(
-            f"open-theory-verifier not installed and not found at {verifier_root}: "
-            "install `opentheory-verifier` or clone open-theory-org/open-theory-verifier next to this repo "
-            "(or set OPENTHEORY_VERIFIER)"
-        )
-    if str(src) not in sys.path:
-        sys.path.insert(0, str(src))
-    import opentheory
-    return opentheory
 
 INDEX = Index(LEAN_ROOTS)
 DIAGNOSTIC = re.compile(r"^(?P<file>.+?):(?P<line>\d+):(?P<col>\d+): (?P<severity>error|warning|info)\b[^:]*: ",
@@ -355,8 +330,3 @@ def audit_repository(build: bool = True, timeout_s: int = 3600) -> dict:
         res = run(cmd, timeout_s)
         results.append({"step": name, "ok": res.ok, "seconds": round(res.seconds, 1), "output": res.tail()})
     return {"ok": all(r["ok"] for r in results), "steps": results}
-
-
-def verify_certificate(bundle: str, timeout_s: int = 1800) -> dict:
-    path = Path(bundle).expanduser()
-    return _load_sdk().verify(path if path.is_absolute() else ROOT / path, timeout=timeout_s, core=ROOT).to_dict()

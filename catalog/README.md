@@ -1,8 +1,8 @@
 # catalog/: concrete implementations and their assurance levels
 
-> **Boundary in OpenTheory:** **`atlas/`** holds general math; **`specs/`** defines the claim & certificate standard; **`catalog/`** (here) is the **directory of real code** (producers and checkers in `open-theory-methods` / `open-theory-research`) showing which spec each method establishes, which Lean theorem proves it sound, and what assurance level it earns. See [docs/proposals/systematic-atlas-and-specs.md](../docs/proposals/systematic-atlas-and-specs.md).
+> **Boundary in OpenTheory:** **`atlas/`** holds general math; **`specs/`** defines the claim & certificate standard; **`catalog/`** (here) is the **directory of real code** (certifier methods and checkers in `open-theory-certifier` / `open-theory-research`) showing which spec each method establishes, which Lean theorem proves it sound, and what assurance level it earns. See [docs/proposals/systematic-atlas-and-specs.md](../docs/proposals/systematic-atlas-and-specs.md).
 
-Every producer in [open-theory-methods](https://github.com/open-theory-org/open-theory-methods) has a manifest here, naming its `repository` and its
+Every method in [open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier) has a manifest here, naming its `repository` and its
 paths there, and CI rejects a producer without one (`tests/regression/check_catalog.py`).
 Levels are defined in [specs/protocols/assurance-levels.md](../specs/protocols/assurance-levels.md):
 **verified** (gold standard: a wrong result cannot be accepted), **specified** (formal specification,

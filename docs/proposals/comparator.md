@@ -44,8 +44,8 @@ workflow that runs it, theorems that do not exist on `main` yet.
 **D0. Toolchain.** Lean, Mathlib and hironaka `v4.35.0`, TorchLean `1c08e75`.
 
 **D1. Trusted control plane.**
-- `CODEOWNERS` on everything that decides whether a proof counts: `.github/`, `verifier/`, `tests/`,
-  `interfaces/`, the blueprint scripts and LaTeX entry points (`web.tex`, `print.tex`, `macros/`,
+- `CODEOWNERS` on everything that decides whether a proof counts: `.github/`, `tools/`, `tests/`,
+  the blueprint scripts and LaTeX entry points (`web.tex`, `print.tex`, `macros/`,
   `blueprint.sty`, `latexmkrc`, `plastex.cfg`), `catalog/`, `formal/vendors/`, the Lake files. A
   `pull_request` workflow runs the change's own YAML, so without review a change could replace the
   check with `exit 0`.
@@ -119,7 +119,7 @@ Before enforcement: one human pass over the existing `\leanok` nodes and `verifi
 | D5 new statements land first | `claims.py` rejects a claim that the base does not declare |
 | D6 `--paranoid` on `main` | `comparator.yml` job `judge` on `push` |
 | Conformance | `tests/conformance/comparator_conformance.py`: 11 cases, honest accepted, cheats rejected for the stated reason, sandbox escape checked in CI |
-| D7 local path | `interfaces/mcp/opentheory_mcp/lean_source.py`, `tools.py`, pinned by `tests/regression/test_proof_guards.py` |
+| D7 local path | `tools/mcp/opentheory_mcp/lean_source.py`, `tools.py`, pinned by `tests/regression/test_proof_guards.py` |
 | Bootstrap | `comparator.yml` job `claims`: the change's own scripts run only while the base has none |
 
 Measured on the real library (Apple M-series, unsandboxed):

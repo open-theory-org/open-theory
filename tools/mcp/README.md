@@ -5,7 +5,7 @@ targets, check proofs with the Lean kernel and commit them. It runs on your chec
 no network service and pushes nothing.
 
 ```bash
-uv run interfaces/mcp/server.py        # or: pip install "mcp>=1.10,<2" && python3 interfaces/mcp/server.py
+uv run tools/mcp/server.py             # or: pip install "mcp>=1.10,<2" && python3 tools/mcp/server.py
 ```
 
 Run `lake build` once first: proofs are checked against the built imports.
@@ -15,7 +15,7 @@ Run `lake build` once first: proofs are checked against the built imports.
 Claude Code:
 
 ```bash
-claude mcp add opentheory -- uv run /path/to/open_theory/interfaces/mcp/server.py
+claude mcp add opentheory -- uv run /path/to/open-theory/tools/mcp/server.py
 ```
 
 Claude Desktop, Cursor and others (`mcpServers` in their JSON config):
@@ -25,7 +25,7 @@ Claude Desktop, Cursor and others (`mcpServers` in their JSON config):
   "mcpServers": {
     "opentheory": {
       "command": "uv",
-      "args": ["run", "/path/to/open_theory/interfaces/mcp/server.py"]
+      "args": ["run", "/path/to/open-theory/tools/mcp/server.py"]
     }
   }
 }
@@ -42,7 +42,11 @@ The server finds `lake` on `PATH`, `~/.elan/bin`, `/opt/homebrew/bin` or `/usr/l
 | `check_proof` | no | Splices a proof into a copy of the file, runs `lake env lean` and `#print axioms` |
 | `commit_proof` | new branch only | Re-checks, then commits the proof, `\leanok`, a `% proved-by:` credit line and the regenerated `blueprint.json` to `proof/<name>` |
 | `audit_repository` | build outputs only | The CI checks: `\lean` names, catalog, `blueprint.json` freshness, statement lock, `lake build`, axiom audit |
-| `verify_certificate` | no | `ot verify` on a certificate bundle |
+
+Certificate verification (`ot verify` and the verifier MCP/SDK) lives in
+[open-theory-verifier](https://github.com/open-theory-org/open-theory-verifier);
+certificate production (`ot-certify`) lives in
+[open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier).
 
 A target is a blueprint label (`lem:alignment_nonneg`) or a Lean name (`OpenTheory.alignment_nonneg`,
 or a unique suffix such as `alignment_nonneg`).
@@ -75,6 +79,5 @@ CI (`check_statement_lock.py`) fails a pull request that proves a node without t
 
 - `server.py`: the MCP surface (tool schemas and descriptions), on the official `mcp` SDK.
 - `opentheory_mcp/`: the logic, standard library only. It reads the blueprint with
-  `blueprint/export_blueprint.py` and delegates certificate verification to `open-theory-verifier`
-  (installed or at `../open-theory-verifier` / `$OPENTHEORY_VERIFIER`), so CI, the
-  platform feed and agents share one parser. Tested by `tests/regression/test_mcp_server.py`.
+  `blueprint/export_blueprint.py`, so CI, the platform feed and agents share one parser.
+  Tested by `tests/regression/test_mcp_server.py`.

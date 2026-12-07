@@ -16,21 +16,21 @@ Tests four general empirical loops matching OpenTheory's kernel-proved theorems 
       Verifies depth-D O(D)-param ReLU network achieves exact 0 error on 2^D oscillations, while
       shallow depth-2 ReLU networks of width m < 2^(D-2) obey the exact crossing and error lower
       bounds (>= 2^(D-1) - (m+1) misclassifications, L1 >= 1/16).
-  (e) Real digits-8x8 rows parsed directly from formal/certificates/CertifiedDigits/:
-      Reproduces exact kernel-checked error counts (16/397 on PACBayesMLPDigits 64-16-10 MLP and
-      325/1400 on QuantizedMLPDigits 16-4-10 MLP), runs the Bridge.Sampling two-sample IPM tester
-      between the real 1400 training rows and 2x2-pooled 397 held-out rows, validates the coupled
-      deployment ceiling (1553/5000 = 31.06% < 90% from EmpiricalBridgeCert), and evaluates an
-      empirical 16-feature ridge classifier on the real train/held-out splits.
+  (e) Real digits-8x8 rows loaded from tests/conformance/bridge/fixtures/digits_8x8.json:
+      Reproduces exact error counts (16/397 on the 64-16-10 2-bit MLP and 325/1400 on the
+      16-4-10 2-bit MLP), runs the Bridge.Sampling two-sample IPM tester between the real
+      1400 training rows and 2x2-pooled 397 held-out rows, validates the coupled deployment
+      ceiling (1553/5000 = 31.06% < 90% from EmpiricalBridgeCert), and evaluates an empirical
+      16-feature ridge classifier on the real train/held-out splits.
 
 Usage:
     python3 tests/conformance/bridge/test_predictive_bounds.py
 """
 from __future__ import annotations
 
+import json
 import math
 import random
-import re
 import sys
 import time
 import unittest
@@ -38,7 +38,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-CERT_DIR = ROOT / "formal" / "certificates" / "CertifiedDigits"
+DIGITS_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "digits_8x8.json"
 
 
 # ---------------------------------------------------------------------------
@@ -424,24 +424,8 @@ def run_telgarsky_sawtooth_experiment(seed: int = 2026) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Suite (e): Real digits-8x8 parsed directly from CertifiedDigits/*.lean
+# Suite (e): Real digits-8x8 loaded from fixtures/digits_8x8.json
 # ---------------------------------------------------------------------------
-
-def parse_lean_int_list(text: str, def_name: str) -> list[int]:
-    m = re.search(rf"def\s+{re.escape(def_name)}\s*:\s*List\s+ℕ\s*:=\s*\[([^\]]+)\]", text)
-    if not m:
-        raise ValueError(f"Could not locate {def_name}")
-    return [int(tok.strip()) for tok in m.group(1).split(",") if tok.strip()]
-
-
-def parse_lean_observations(text: str) -> list[tuple[list[int], int]]:
-    pattern = re.compile(r"\(\[([0-9,\s]+)\],\s*(\d+)\)")
-    obs = []
-    for match in pattern.finditer(text):
-        vec = [int(tok.strip()) for tok in match.group(1).split(",") if tok.strip()]
-        label = int(match.group(2))
-        obs.append((vec, label))
-    return obs
 
 
 @dataclass(frozen=True)
@@ -504,19 +488,18 @@ def pool_8x8_to_4x4(x64: list[int]) -> list[int]:
 
 def run_digits_8x8_real_experiment(seed: int = 2026) -> dict:
     rng = random.Random(seed)
-    pac_path = CERT_DIR / "PACBayesMLPDigits.lean"
-    q_path = CERT_DIR / "QuantizedMLPDigits.lean"
-    pac_text = pac_path.read_text(encoding="utf-8")
-    q_text = q_path.read_text(encoding="utf-8")
+    fixture = json.loads(DIGITS_FIXTURE.read_text(encoding="utf-8"))
 
-    # 1. Parse pinned weights & real observations directly from Lean certificates
-    codes_64 = parse_lean_int_list(pac_text, "networkCodes")
-    heldout_64 = parse_lean_observations(pac_text)
-    codes_16 = parse_lean_int_list(q_text, "networkCodes")
-    train_16 = parse_lean_observations(q_text)
+    # 1. Load pinned weights & real observations from JSON fixture
+    pac = fixture["pacbayes_64_16_10"]
+    q = fixture["quantized_16_4_10"]
+    codes_64 = pac["network_codes"]
+    heldout_64 = [(row[0], row[1]) for row in pac["heldout_rows"]]
+    codes_16 = q["network_codes"]
+    train_16 = [(row[0], row[1]) for row in q["train_rows"]]
 
-    arch_64 = QuantizedArch(64, 16, 10, 16, 32)
-    arch_16 = QuantizedArch(16, 4, 10, 64, 128)
+    arch_64 = QuantizedArch(**pac["arch"])
+    arch_16 = QuantizedArch(**q["arch"])
 
     # 2. Exact reproduction of kernel-checked error counts
     heldout_64_errors = sum(
@@ -724,7 +707,7 @@ def print_summary_report() -> None:
             f"{r['shallow_misclass']:>4}/{r['theory_min_misclass']:<4} | {r['shallow_l1_err']:>10.4f}"
         )
 
-    print(f"\n(e) Real digits-8x8 (parsed directly from CertifiedDigits: train={res_e['n_train']}, heldout={res_e['n_heldout']})")
+    print(f"\n(e) Real digits-8x8 (loaded from fixtures/digits_8x8.json: train={res_e['n_train']}, heldout={res_e['n_heldout']})")
     print(
         f"    64-16-10 2-bit MLP held-out errors: {res_e['heldout_64_errors']}/397 "
         f"({100*res_e['heldout_64_rate']:.2f}%) <= Clopper-Pearson {100*res_e['clopper_pearson_cert']:.2f}% "

@@ -41,7 +41,7 @@ import tomllib
 from pathlib import Path
 
 TRUSTED = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(TRUSTED / "interfaces/mcp"))
+sys.path.insert(0, str(TRUSTED / "tools/mcp"))
 from opentheory_mcp.lean_source import declarations  # noqa: E402
 
 PERMITTED_AXIOMS = ["propext", "Quot.sound", "Classical.choice"]
@@ -55,7 +55,6 @@ GENERATED = "OpenTheory.Assumptions.Generated."  # formal/core/Assumptions/Gener
 # is its path below the first one that contains it.
 SRC_DIRS = [
     "formal/vendors/StatLean",
-    "formal/certificates",
     "formal/vendors/SLT",
     "formal/core",
     "formal",

@@ -2,10 +2,10 @@
 """Enforce the assurance levels of specs/protocols/assurance-levels.md on catalog/.
 
 Checks every manifest's fields, that its Lean references exist, and that no guarantee claims more
-than its methods. Producers live in other repositories (a method's `repository`): where a checkout
-is at hand ($OPENTHEORY_METHODS / $OPENTHEORY_RESEARCH, else a sibling of this repository), also
-that the implementation paths exist and that every file in open-theory-methods' methods/ is covered
-by a manifest.
+than its methods. Certifier methods live in other repositories (a method's `repository`): where a
+checkout is at hand ($OPENTHEORY_CERTIFIER / $OPENTHEORY_RESEARCH, else a sibling of this
+repository), also that the implementation paths exist and that every file in
+open-theory-certifier's methods/ is covered by a manifest.
 Sorry-freedom and axioms are enforced separately by tools/audit_axioms.lean,
 which audits every OpenTheory declaration.
 
@@ -26,11 +26,11 @@ LEVELS = ["experimental", "specified", "verified"]
 MODES = {"verified-implementation", "verified-checker"}
 METHOD_KEYS = {"id", "name", "level", "kind", "summary", "repository", "implementation", "assumptions", "trusted",
                "conformance"}
-# Where producers and the standalone verifier live, and the variable naming a local checkout
-# (default: a sibling of this repository).
-REPOSITORIES = {"open-theory-org/open-theory-methods": "OPENTHEORY_METHODS",
+# Where certifier methods and the standalone verifier live, and the variable naming a local
+# checkout (default: a sibling of this repository).
+REPOSITORIES = {"open-theory-org/open-theory-certifier": "OPENTHEORY_CERTIFIER",
                 "open-theory-org/open-theory-research": "OPENTHEORY_RESEARCH"}
-METHODS_REPO = "open-theory-org/open-theory-methods"
+CERTIFIER_REPO = "open-theory-org/open-theory-certifier"
 RESEARCH_REPO = "open-theory-org/open-theory-research"
 VERIFIER_REPO = "open-theory-org/open-theory-verifier"
 ALL_CHECKOUTS = {**REPOSITORIES, VERIFIER_REPO: "OPENTHEORY_VERIFIER"}
@@ -83,7 +83,7 @@ def check():
     covered = set()
     unchecked = set()
     by_id = {}
-    producers = checkout(METHODS_REPO)
+    certifier = checkout(CERTIFIER_REPO)
     verifier = checkout(VERIFIER_REPO)
     for path, m in methods.items():
         check_common(path, m, METHOD_KEYS)
@@ -108,11 +108,11 @@ def check():
                 unchecked.add(VERIFIER_REPO)
             else:
                 err(path, f"path does not exist in open-theory or {VERIFIER_REPO}: {f}")
-        if m.get("kind") and producers and not (producers / "methods" / m["kind"]).is_dir():
-            err(path, f"kind '{m['kind']}' has no methods/{m['kind']}/ folder in {METHODS_REPO}")
+        if m.get("kind") and certifier and not (certifier / "methods" / m["kind"]).is_dir():
+            err(path, f"kind '{m['kind']}' has no methods/{m['kind']}/ folder in {CERTIFIER_REPO}")
         level = m.get("level")
         if repo == RESEARCH_REPO and level != "experimental" and m.get("id") not in LEGACY_RESEARCH_MIGRATION:
-            err(path, f"methods in {RESEARCH_REPO} must be experimental (migrate to {METHODS_REPO} for {level})")
+            err(path, f"methods in {RESEARCH_REPO} must be experimental (migrate to {CERTIFIER_REPO} for {level})")
         if level == "verified":
             if m.get("mode") not in MODES:
                 err(path, f"verified methods need mode in {sorted(MODES)}")
@@ -147,9 +147,9 @@ def check():
             err(path, f"claim type '{g.get('claim')}' is not in specs/claims/README.md")
         check_lean(path, g.get("lean", {}).get("instances", []))
 
-    for f in sorted((producers / "methods").rglob("*") if producers else []):
+    for f in sorted((certifier / "methods").rglob("*") if certifier else []):
         if f.suffix in {".py", ".lean", ".ts", ".rs"} and f.resolve() not in covered:
-            errors.append(f"{METHODS_REPO}: {f.relative_to(producers)}: not covered by any catalog/methods manifest "
+            errors.append(f"{CERTIFIER_REPO}: {f.relative_to(certifier)}: not covered by any catalog/methods manifest "
                           "(every method needs a level)")
     return errors, methods, guarantees, unchecked
 
