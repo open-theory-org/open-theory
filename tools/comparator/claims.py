@@ -8,8 +8,7 @@ or runs their code.
 
 A claim is a Lean name behind a proved blueprint node (a non-definition whose proof contains
 `\\leanok`, read exactly as blueprint/export_blueprint.py reads it, so anything the exporter credits
-is judged) or behind a `verified` catalog entry (`lean.correctness` of a method, `lean.instances` of
-a guarantee). Claims of the base and of the head are both judged. A generated atlas node (every
+is judged). Claims of the base and of the head are both judged. A generated atlas node (every
 `\\lean{...}` name under `OpenTheory.Assumptions.Generated.`) is the generator's output, a pure
 function of Mathlib and the generator, not a credited proof: it is not claimed (the Lean job builds
 it and audits its axioms), and on both sides it may change its names or disappear. Whether a claimed name is a
@@ -21,8 +20,7 @@ Fails (exit 1), before any Lean runs, when:
   node has `% proved-by:` without being proved; a generated node has `% proved-by:` at all;
 - a label is used twice, `\\proves` is used, or a theorem-like environment cannot be parsed;
 - `blueprint/blueprint.json` of the head does not match its `content.tex`;
-- a catalog manifest of the base is removed or changes its level or its `[lean]` table;
-- a proved node or a verified catalog entry names no theorem declared on the base;
+- a proved node names no theorem declared on the base;
 - a claimed name is not declared on the base, or is declared more than once there (a new
   statement lands first, with `sorry`; its proof comes in a later pull request);
 - nothing is claimed.
@@ -37,7 +35,6 @@ import argparse
 import json
 import re
 import sys
-import tomllib
 from pathlib import Path
 
 TRUSTED = Path(__file__).resolve().parents[2]
@@ -94,22 +91,6 @@ def blueprint(root: Path, errors: list[str], side: str) -> dict[str, dict]:
     return nodes
 
 
-def catalog(root: Path, errors: list[str], side: str) -> dict[str, dict]:
-    """Manifest path → {level, lean, claims}."""
-    out = {}
-    for sub, field in (("methods", "correctness"), ("guarantees", "instances")):
-        for path in sorted((root / "catalog" / sub).glob("*.toml")):
-            where = path.relative_to(root).as_posix()
-            entry = tomllib.loads(path.read_text(encoding="utf-8"))
-            lean = entry.get("lean", {})
-            names = lean.get(field, []) if entry.get("level") == "verified" else []
-            if not (isinstance(names, list) and all(isinstance(n, str) for n in names)):
-                errors.append(f"{side}: {where}: lean.{field} must be a list of names")
-                names = []
-            out[where] = {"level": entry.get("level"), "lean": lean, "claims": names}
-    return out
-
-
 def module_of(rel: str) -> str | None:
     """The module a file builds as, or None if no library contains it."""
     for src in SRC_DIRS:
@@ -158,7 +139,7 @@ def generated(node: dict) -> bool:
     return bool(node["lean"]) and all(n.startswith(GENERATED) for n in node["lean"])
 
 
-def lock(base: dict, head: dict, base_cat: dict, head_cat: dict, errors: list[str]) -> None:
+def lock(base: dict, head: dict, errors: list[str]) -> None:
     for label, old in sorted(base.items()):
         new = head.get(label)
         if generated(old) and (new is None or generated(new)):
@@ -179,12 +160,6 @@ def lock(base: dict, head: dict, base_cat: dict, head_cat: dict, errors: list[st
             errors.append(f"blueprint node {label} is generated: it is not judged, so it credits no one")
         if node["proved_by"] and not node["proved"]:
             errors.append(f"blueprint node {label} has a proved-by line but its proof is not \\leanok")
-    for where, old in sorted(base_cat.items()):
-        new = head_cat.get(where)
-        if new is None:
-            errors.append(f"{where} was removed")
-        elif (new["level"], new["lean"]) != (old["level"], old["lean"]):
-            errors.append(f"{where} changed its level or its [lean] table")
 
 
 def main() -> int:
@@ -196,8 +171,7 @@ def main() -> int:
 
     errors: list[str] = []
     base, head = blueprint(args.base, [], "base"), blueprint(args.head, errors, "head")
-    base_cat, head_cat = catalog(args.base, [], "base"), catalog(args.head, errors, "head")
-    lock(base, head, base_cat, head_cat, errors)
+    lock(base, head, errors)
     check_exported(args.head, head, errors)
 
     claimed: dict[str, list[str]] = {}  # where → names, for the "names a theorem" rule
@@ -205,10 +179,6 @@ def main() -> int:
         for label, node in side.items():
             if node["proved"] and not generated(node):
                 claimed.setdefault(f"blueprint node {label}", []).extend(node["lean"])
-    for side in (base_cat, head_cat):
-        for where, entry in side.items():
-            if entry["claims"] or entry["level"] == "verified":
-                claimed.setdefault(where, []).extend(entry["claims"])
 
     base_index, head_index = lean_index(args.base), lean_index(args.head)
 

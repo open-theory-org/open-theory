@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-07T14:10:54.908291+00:00",
+  "generatedAt": "2026-12-07T14:31:19.390966+00:00",
   "toolchain": "leanprover/lean4:v4.35.0",
   "convention": "massot-leanblueprint",
-  "nodesCount": 649,
+  "nodesCount": 651,
   "nodes": [
     {
       "id": "def:space_algorithm",
@@ -20789,10 +20789,30 @@
       "isVerified": true,
       "dependencies": [
         "thm:binomial_test_set",
-        "lem:quantized_mlp_certificate"
+        "lem:quantized_mlp_certificate",
+        "lem:binomial_tail_numerator_append"
       ],
       "bountyUsd": null,
       "informalSketch": "Rewrite the rational binomial CDF as\n$\\mathrm{tailNumerator}(n,k,\\mathrm{num},\\mathrm{den})/\\mathrm{den}^n$ to\ndeduce $F_{n,\\mathrm{num}/\\mathrm{den}}(k)\\le 1/d$, bridge the executable list\nerror count to \\texttt{numErrors} via \\texttt{numErrors\\_sampleOf} and\n\\texttt{errorCount\\_codeOfList}, and apply Theorem~\\ref{thm:binomial_test_set}\nthrough \\texttt{HeldOut.Claim.of\\_tail}."
+    },
+    {
+      "id": "lem:binomial_tail_numerator_append",
+      "kind": "lemma",
+      "title": "Binomial tail numerator and additive batch error counts",
+      "leanName": "OpenTheory.BinomialTail.tailNumerator_eq",
+      "leanNames": [
+        "OpenTheory.BinomialTail.tailNumerator_eq",
+        "OpenTheory.QuantizedMLP.errorCount_append"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "thm:binomial_test_set",
+        "lem:quantized_mlp_certificate"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "Direct induction on $k$ (for \\texttt{tailNumerator\\_eq}) and on the first batch list (for\n\\texttt{errorCount\\_append})."
     },
     {
       "id": "thm:occam_binomial",
@@ -20972,6 +20992,25 @@
       "informalSketch": null
     },
     {
+      "id": "lem:pool_rate_claim_sound",
+      "kind": "lemma",
+      "title": "Soundness and constructors of the \\texttt{pool-rate} claim",
+      "leanName": "OpenTheory.PoolRate.Claim.of_tail",
+      "leanNames": [
+        "OpenTheory.PoolRate.Claim.of_tail",
+        "OpenTheory.PoolRate.Claim.of_witness",
+        "OpenTheory.PoolRate.Claim.sound"
+      ],
+      "statementFormalized": true,
+      "proofFormalized": true,
+      "isVerified": true,
+      "dependencies": [
+        "def:pool_rate_claim"
+      ],
+      "bountyUsd": null,
+      "informalSketch": "Follows directly from the binomial tail bound, the Chernoff witness inequality, and\nTheorem~\\ref{thm:pool_rate_sound}."
+    },
+    {
       "id": "lem:pool_check",
       "kind": "lemma",
       "title": "A true decision procedure is a claim",
@@ -20991,7 +21030,8 @@
       "proofFormalized": true,
       "isVerified": true,
       "dependencies": [
-        "def:pool_rate_claim"
+        "def:pool_rate_claim",
+        "lem:pool_rate_claim_sound"
       ],
       "bountyUsd": null,
       "informalSketch": "The halving count equals the number of set bits among the first $64\\cdot2^l$ bits; for $x<2^n$\nthe bits beyond $n$ vanish. After $k$ Horner steps the state holds $\\binom nk$, $a^k$ and\n$\\sum_{i\\le k}\\binom ni a^i q^{k-i}$; multiplying by $q^{n-k}$ gives \\texttt{tailNumerator}, and for\n$k\\ge n$ the binomial theorem gives $b^n$."

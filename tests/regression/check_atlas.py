@@ -716,7 +716,7 @@ def main() -> int:
             print(f"[WARN] {where}: blueprint label {card['blueprint']} not in content.tex yet")
         check_common(where, card, card["lean"])
 
-    specs = {c["id"] for c, _, _ in (read_card(q) for q in sorted((ROOT / "specs" / "claims").glob("*.md"))) if c}
+    specs = {c["id"] for c in spec_claim_entries()}
     for cid, (path, card, _, _) in certificate_cards().items():
         where = str(path.relative_to(ROOT))
         if not check_fields("certificate", where, card, errors):
@@ -1279,6 +1279,40 @@ def certificate_cards() -> dict[str, tuple[Path, dict, str, str]]:
     return cards(CERTIFICATES) if CERTIFICATES.exists() else {}
 
 
+def spec_claim_entries() -> list[dict]:
+    """Spec claims reaching formal/core/Specs/ blueprint entries.
+
+    Reads `specs/claims/*.md` if present locally; otherwise reads the Lean-certified
+    `spec_claims[]` manifest entries in `atlas/graph.json` (`Specs/Generative/SpecClaimsManifest.lean`),
+    since the `specs/` registry itself lives in `open-theory-verifier`.
+    """
+    local_dir = ROOT / "specs" / "claims"
+    if local_dir.is_dir():
+        out = []
+        for path in sorted(local_dir.glob("*.md")):
+            card, _, _ = read_card(path)
+            if card:
+                out.append({
+                    "id": card["id"],
+                    "lean": list(card.get("lean", [])),
+                    "sound": list(card.get("sound", [])),
+                })
+        return out
+    graph_path = ROOT / "atlas" / "graph.json"
+    if graph_path.is_file():
+        data = json.loads(graph_path.read_text(encoding="utf-8"))
+        return [
+            {
+                "id": c["id"],
+                "lean": list(c.get("lean_decls", [])),
+                "sound": list(c.get("sound_lean_decls", [])),
+            }
+            for c in data.get("spec_claims", [])
+            if isinstance(c, dict) and c.get("id")
+        ]
+    return []
+
+
 def blueprint_reach(content, prims, insts, thms, bridge, gen) -> dict[str, dict[str, list[str]]]:
     """Which atlas nodes reach each blueprint entry (atlas.json `reach`).
 
@@ -1305,11 +1339,8 @@ def blueprint_reach(content, prims, insts, thms, bridge, gen) -> dict[str, dict[
             hits |= {lab for lab in [card.get("blueprint"), *card.get("anchors", [])] if lab in by_label}
             for lab in hits:
                 part.setdefault(lab, set()).add(f"{kind}:{cid}")
-    # spec claims (specs/claims/*.md) reach the entries of their checks and guarantees
-    for path in sorted((ROOT / "specs" / "claims").glob("*.md")):
-        card, _, _ = read_card(path)
-        if not card:
-            continue
+    # spec claims (from Lean-certified SpecClaimsManifest / specs/claims) reach their checks and guarantees
+    for card in spec_claim_entries():
         for n in set(card.get("lean", [])) | set(card.get("sound", [])):
             for lab in by_name.get(n, ()):
                 part.setdefault(lab, set()).add(f"spec:{card['id']}")

@@ -3,10 +3,10 @@
 ## The gold standard
 
 OpenTheory distinguishes **verified** methods (a wrong result cannot be accepted) from
-**specified** and **experimental** ones. Definitions are in
-[specs/protocols/assurance-levels.md](../../specs/protocols/assurance-levels.md). In short:
+**specified** and **experimental** ones. Definitions live in
+[open-theory-verifier: specs/protocols/assurance-levels.md](https://github.com/open-theory-org/open-theory-verifier/blob/main/specs/protocols/assurance-levels.md). In short:
 
-- A new method goes in `methods/<kind>/` of [open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier) **with** a manifest in `catalog/methods/` here. CI fails otherwise.
+- A new method goes in `methods/<kind>/` of [open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier) **with** a manifest in `catalog/methods/` of [open-theory-verifier](https://github.com/open-theory-org/open-theory-verifier). CI fails otherwise.
 - To claim `verified`, give the Lean specification, the correctness theorem, the mode (`verified-implementation` or `verified-checker`) and a conformance test that rejects a forgery.
 - A floating-point implementation of a theorem about `ℝ` is `specified`, not `verified`.
 - Research code goes in the research repository, `open-theory-research`, and is experimental by definition.
@@ -25,8 +25,9 @@ OpenTheory distinguishes **verified** methods (a wrong result cannot be accepted
 lake build
 lake env lean --run tools/audit_axioms.lean
 python3 tests/regression/check_lean_decls.py
-python3 tests/regression/check_catalog.py
+python3 tests/regression/check_layers.py
+python3 tests/regression/check_atlas.py
 python3 blueprint/export_blueprint.py --check
 python3 tests/regression/check_statement_lock.py
-python3 -m unittest discover -s tests/regression && python3 -m unittest discover -s tests/integration
+python3 -m unittest discover -s tests/regression && python3 -m unittest discover -s tests/unit
 ```

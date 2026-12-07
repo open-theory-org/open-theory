@@ -40,20 +40,9 @@ Not yet.
 \end{proof}
 """
 
-METHOD = """id = "m"
-level = "verified"
-[lean]
-spec = ["OpenTheory.Spec"]
-correctness = ["OpenTheory.done"]
-"""
-
-
-def repo(path: Path, tex: str = TEX, lean: str = LEAN, method: str = METHOD) -> Path:
+def repo(path: Path, tex: str = TEX, lean: str = LEAN) -> Path:
     (path / "blueprint/src").mkdir(parents=True)
     (path / "blueprint/src/content.tex").write_text(tex)
-    (path / "catalog/methods").mkdir(parents=True)
-    (path / "catalog/guarantees").mkdir(parents=True)
-    (path / "catalog/methods/m.toml").write_text(method)
     (path / "formal/core/Theory").mkdir(parents=True)
     (path / "formal/core/Theory/T.lean").write_text(lean)
     return path
@@ -183,13 +172,6 @@ class ClaimsTests(unittest.TestCase):
                      "\\begin{proof}\\leanok\n\\end{proof}\n")
         self.assertRefused(self.claims(tex=tex), "names no theorem declared on the base")
 
-    def test_catalog_lock(self):
-        self.assertRefused(self.claims(method=METHOD.replace('"OpenTheory.done"', '"OpenTheory.open_target"')),
-                           "changed its level or its [lean] table")
-        shutil.rmtree(self.tmp / "head")
-        self.assertRefused(self.claims(method=METHOD.replace("verified", "specified")),
-                           "changed its level or its [lean] table")
-
     def test_exported_blueprint_must_match(self):
         h = repo(self.tmp / "head")
         (h / "blueprint/blueprint.json").write_text(json.dumps({"nodes": [
@@ -204,8 +186,8 @@ class ClaimsTests(unittest.TestCase):
     def test_nothing_claimed(self):
         tex = TEX.replace("\\begin{proof}\\leanok\nTrivial", "\\begin{proof}\nTrivial").replace('% proved-by: {"author": "Ada"}\n', "")
         base = self.tmp / "base2"
-        repo(base, tex=tex, method=METHOD.replace("verified", "specified"))
-        h = repo(self.tmp / "head", tex=tex, method=METHOD.replace("verified", "specified"))
+        repo(base, tex=tex)
+        h = repo(self.tmp / "head", tex=tex)
         res = run(CLAIMS, "--base", str(base), "--head", str(h), "--out", str(self.out))
         self.assertRefused(res, "nothing is claimed")
 

@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BIB = ROOT / "blueprint" / "src" / "references.bib"
 RELATIONS = {"implements", "adapts", "formalizes", "background", "contrasts"}
-SCANNED = ["formal", "specs", "catalog", "docs", "tools"]
+SCANNED = ["formal", "docs", "tools"]
 
 
 def main() -> int:
@@ -48,20 +48,21 @@ def main() -> int:
                 for key in re.findall(r"@([A-Za-z][\w:-]*)", group):
                     need(key, str(path.relative_to(ROOT)))
 
-    for path in sorted((ROOT / "catalog").rglob("*.toml")):
-        manifest = tomllib.loads(path.read_text())
-        refs = manifest.get("references")
-        where = str(path.relative_to(ROOT))
-        if refs is None:
-            if path.parent.name == "methods":
-                warnings.append(f"{where}: no references yet")
-            continue
-        for ref in refs:
-            need(ref.get("key", ""), where)
-            if ref.get("relation") not in RELATIONS:
-                errors.append(f"{where}: relation must be one of {sorted(RELATIONS)}, got {ref.get('relation')!r}")
-            if ref.get("relation") == "adapts" and not ref.get("note"):
-                errors.append(f"{where}: 'adapts' needs a note saying what changed ({ref.get('key')})")
+    if (ROOT / "catalog").is_dir():
+        for path in sorted((ROOT / "catalog").rglob("*.toml")):
+            manifest = tomllib.loads(path.read_text())
+            refs = manifest.get("references")
+            where = str(path.relative_to(ROOT))
+            if refs is None:
+                if path.parent.name == "methods":
+                    warnings.append(f"{where}: no references yet")
+                continue
+            for ref in refs:
+                need(ref.get("key", ""), where)
+                if ref.get("relation") not in RELATIONS:
+                    errors.append(f"{where}: relation must be one of {sorted(RELATIONS)}, got {ref.get('relation')!r}")
+                if ref.get("relation") == "adapts" and not ref.get("note"):
+                    errors.append(f"{where}: 'adapts' needs a note saying what changed ({ref.get('key')})")
 
     for w in warnings:
         print(f"[WARN] {w}")

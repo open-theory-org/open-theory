@@ -314,8 +314,6 @@ def audit_repository(build: bool = True, timeout_s: int = 3600) -> dict:
     steps = [
         ("formal/core layering & reachability", [py, "tests/regression/check_layers.py"]),
         ("blueprint \\lean names exist", [py, "tests/regression/check_lean_decls.py"]),
-        ("method catalog", [py, "tests/regression/check_catalog.py"]),
-        ("specs registry", [py, "tests/regression/check_specs.py"]),
         ("atlas registry", [py, "tests/regression/check_atlas.py"]),
         ("generative graph & views", [py, "tests/regression/check_generative.py"]),
         ("bibliography references", [py, "tests/regression/check_references.py"]),

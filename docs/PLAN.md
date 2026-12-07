@@ -102,22 +102,22 @@ Rekor or SCITT) before training. The verifier checks the timestamps.
 
 Layout: [architecture/repository.md](architecture/repository.md). In one line each:
 
-- `specs/` defines the claims;
-- `formal/` proves them;
-- `open-theory-certifier` produces certificate bundles and holds the examples;
-- `open-theory-verifier` checks them (`ot verify`);
+- `formal/` proves the mathematics, `Checks` decision procedures, and `Specs` soundness theorems;
+- `atlas/` maps the assumption space, theorem space, bridge, and open frontiers;
+- `blueprint/` holds the LaTeX narrative, dependency graph, and web-platform feed;
 - `tools/mcp/` exposes local Lean proof-authoring tools to agents;
-- `catalog/` labels every method;
+- `open-theory-verifier` defines the verification standard (`specs/`), labels every method (`catalog/`), and checks certificates (`ot verify`);
+- `open-theory-certifier` produces certificate bundles and holds the examples;
 - `open-theory-research` holds experiments;
 - `tests/` holds the conformance, integration, adversarial and regression suites.
 
 **Assurance levels are the differentiator.** Every method is **verified**, **specified** or
-**experimental** ([specs/protocols/assurance-levels.md](../specs/protocols/assurance-levels.md)).
+**experimental** ([assurance levels](https://github.com/open-theory-org/open-theory-verifier/blob/main/specs/protocols/assurance-levels.md)).
 
 - **verified** requires a Lean specification, a kernel-checked correctness theorem, exact semantics and a
   conformance test that rejects forgeries. The mode is either `verified-implementation`, where the kernel runs the
   algorithm, or `verified-checker`, where untrusted code finds the answer and the kernel checks it.
-- `tests/regression/check_catalog.py` enforces this.
+- `open-theory-verifier/tests/regression/check_catalog.py` enforces this.
 - Today 5 methods are verified, 1 is specified and 1 is experimental. Every new certificate type (C2–C12) should land as verified,
   or be labelled honestly as lower.
 

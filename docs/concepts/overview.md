@@ -2,7 +2,7 @@
 
 OpenTheory formalizes the mathematics behind verifiable claims about AI systems in **Lean 4**,
 and labels every method that produces evidence as **verified**, **specified** or **experimental**
-([assurance levels](../../specs/protocols/assurance-levels.md)).
+([assurance levels](https://github.com/open-theory-org/open-theory-verifier/blob/main/specs/protocols/assurance-levels.md)).
 
 The web dashboard is a **different** GitHub repo. It fetches `blueprint/blueprint.json` from this repository. This repository has no HTTP API.
 
@@ -27,6 +27,6 @@ lake exe cache get
 lake build
 lake env lean --run tools/audit_axioms.lean
 python3 tests/regression/check_lean_decls.py
-python3 tests/regression/check_catalog.py
+python3 tests/regression/check_layers.py
 python3 blueprint/export_blueprint.py
 ```

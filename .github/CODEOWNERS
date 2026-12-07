@@ -7,8 +7,6 @@
 /tools/                        @matthieu-perso
 /tests/                        @matthieu-perso
 /blueprint/*.py                @matthieu-perso
-/catalog/                      @matthieu-perso
-/specs/protocols/              @matthieu-perso
 /formal/vendors/               @matthieu-perso
 /lakefile.lean                 @matthieu-perso
 /lake-manifest.json            @matthieu-perso

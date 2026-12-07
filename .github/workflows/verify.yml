@@ -18,8 +18,6 @@ jobs:
     env:
       # The certifier repo (Bridge/statistical/ML certification methods and examples, tests/README.md).
       OPENTHEORY_CERTIFIER: ${{ github.workspace }}/.certifier
-      # The standalone verifier repo (catalog conformance path checks).
-      OPENTHEORY_VERIFIER: ${{ github.workspace }}/.verifier
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -30,13 +28,6 @@ jobs:
           repository: open-theory-org/open-theory-certifier
           ref: f647d907c3b57dbb868d79046bbdace7e459a4de
           path: .certifier
-
-      - name: Checkout the verifier (open-theory-verifier, pinned)
-        uses: actions/checkout@v4
-        with:
-          repository: open-theory-org/open-theory-verifier
-          ref: 1a0383d793862ba8ddf2f135eb34a86908987f64
-          path: .verifier
 
       - name: Install Elan
         run: |
@@ -94,17 +85,11 @@ jobs:
       - name: Check blueprint Lean names
         run: python3 tests/regression/check_lean_decls.py
 
-      - name: Assurance levels (catalog)
-        run: python3 tests/regression/check_catalog.py
-
       - name: Check formal/core layering
         run: python3 tests/regression/check_layers.py
 
       - name: Check that every citation resolves
         run: python3 tests/regression/check_references.py
-
-      - name: Check the specs registries and the coverage matrix
-        run: python3 tests/regression/check_specs.py
 
       - name: Check the atlas (assumption space x theorem space) and its map
         run: python3 tests/regression/check_atlas.py
