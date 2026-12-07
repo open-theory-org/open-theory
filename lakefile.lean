@@ -6,8 +6,8 @@ package «open_theory» where
 
 -- formal/: the mathematics library (`formal/core/`).
 -- `OpenTheory` is the root module (formal/OpenTheory.lean); `Core` owns formal/core/<Layer>/:
--- Foundations → Models → Assumptions → Theory → Bridge → Atlas, each importing only the layers
--- before it (tests/regression/check_layers.py).
+-- Foundations → Models → Objects → Assumptions → Problems → Theory → Bridge → Atlas, each importing
+-- only the layers before it (tests/regression/check_layers.py).
 -- Certificate verifier Lean modules (`Checks`, `Exact`, `QuantizedMLP`, `Properties`,
 -- `Scopes`, `Specs`) and `ot_kernel`/`ot_check` live in `open-theory-verifier`.
 @[default_target]
@@ -16,7 +16,7 @@ lean_lib «OpenTheory» where
 
 lean_lib «Core» where
   srcDir := "formal/core"
-  globs := #[`Foundations, `Models, `Assumptions, `Theory, `Bridge, `Atlas].map .submodules
+  globs := #[`Foundations, `Models, `Objects, `Assumptions, `Problems, `Theory, `Bridge, `Atlas].map .submodules
 
 require TorchLean from git
   "https://github.com/lean-dojo/TorchLean.git" @ "1c08e752b722e3fd331bb487253ec5880ca0703c"
