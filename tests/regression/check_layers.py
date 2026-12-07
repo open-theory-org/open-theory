@@ -2,10 +2,10 @@
 """Enforce the bottom-up layering of formal/core (see formal/README.md).
 
 A module in layer L may import only modules of L and of the layers before it:
-Checks → Foundations → Models → Assumptions → Properties → Theory → Bridge → Scopes → Specs.
+Foundations → Models → Assumptions → Theory → Bridge → Atlas.
 
-`Checks` holds the executable certificate checks. They must run in a kernel environment with
-nothing but Lean's core, so they may import only `Init`, `Std` and other `Checks` modules.
+Certificate-verifier modules (`Checks`, `Models/{Exact,QuantizedMLP}`, `Properties`, `Scopes`,
+`Specs/{Basic,Cells,HeldOut,...}`) live in `open-theory-verifier`.
 """
 from __future__ import annotations
 
@@ -16,8 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "formal" / "core"
 ROOT_MODULE = ROOT / "formal" / "OpenTheory.lean"
-ORDER = ["Checks", "Foundations", "Models", "Assumptions", "Properties", "Theory", "Bridge", "Scopes", "Specs"]
-CORE_ONLY = ("Init", "Std")
+ORDER = ["Foundations", "Models", "Assumptions", "Theory", "Bridge", "Atlas"]
 
 sys.path.insert(0, str(ROOT / "tools" / "mcp"))
 from opentheory_mcp.lean_source import mask as mask_lean  # noqa: E402
@@ -42,6 +41,9 @@ def reachable_core_files() -> set[Path]:
     return seen
 
 
+reachable_files = reachable_core_files
+
+
 def main() -> int:
     errors = []
     all_core = sorted(CORE.rglob("*.lean"))
@@ -52,8 +54,6 @@ def main() -> int:
             continue
         for mod in _imports_of(path):
             target = mod.split(".", 1)[0]
-            if layer == "Checks" and target not in CORE_ONLY and target != "Checks":
-                errors.append(f"{path.relative_to(ROOT)}: Checks imports {target} (core Lean only)")
             if target in ORDER and ORDER.index(target) > ORDER.index(layer):
                 errors.append(f"{path.relative_to(ROOT)}: {layer} imports later layer {target}")
     reachable = reachable_core_files()

@@ -377,7 +377,7 @@ Specify a state initialization, minibatch law, moments or preconditioner updates
 
 Parameters: U: optimizer state space, Bₜ: batch law, ηₜ: step-size schedule.
 
-Atlas ingredients: [`adam`](../assumptions/algorithm/adam.md) (informal), [`deterministic-dynamics`](../assumptions/algorithm/deterministic-dynamics.md) (defined), [`gen-torch-optimizer-optim-adam-update`](../assumptions/algorithm/generated/torch-optimizer-torch-lean.toml) (defined), [`gen-torch-optimizer-optim-adam-w-update`](../assumptions/algorithm/generated/torch-optimizer-torch-lean.toml) (defined).
+Atlas ingredients: [`adam`](../assumptions/algorithm/adam.md) (informal), [`deterministic-dynamics`](../assumptions/algorithm/deterministic-dynamics.md) (defined).
 
 ### feedback-update
 

@@ -16,25 +16,17 @@ Instances (atlas/instances/<id>.md) are points or partly specified regions of th
 space: the primitives they satisfy on the axes they fix, and the axes whose structure is unknown
 (real-world tasks).
 
-Generated primitives (atlas/assumptions/<axis>/generated/*.toml, written by
-tools/atlas/generate.py from tools/atlas/enumeration.json) are cards like the hand-written ones,
-one `[[card]]` table each, and are validated the same way.
-
 Checks: every link (primitive, Lean name, reference, evidence path); statuses; a
-`specializes` card whose Lean definition does not mention its generator; a theorem whose region
+`specializes` card whose Lean definition does not mention its generator; and a theorem whose region
 is claimed to be in the statement (`region_lean = "statement"`) while the Lean statement does not
-mention the primitives; that the generated Lean files, cards and coverage manifest are exactly
-what tools/atlas/generate.py writes from tools/atlas/enumeration.json; and coverage: every case the
-enumerator found (bundled map, setoid, law, kernel, TorchLean constructor) is generated, carded by
-hand, or excluded in tools/atlas/exclusions.toml with a reason, and every law defined in
-Mathlib/Probability/Distributions is among the cases found.
+mention the primitives.
 
 Generated views (rewritten by --write, compared otherwise):
 
-- atlas/map.md, in three parts: I. the assumption space (primitives by axis, instances,
-  generated families, coverage of Mathlib and TorchLean, gaps); II. the theorem space
-  (theorems by quantity × modality, primitives × quantities × modalities, instances × quantities,
-  gaps); III. the bridge (cards, world primitives × bridge by access model, gaps);
+- atlas/map.md, in three parts: I. the assumption space (primitives by axis, instances, gaps);
+  II. the theorem space (theorems by quantity × modality, primitives × quantities × modalities,
+  instances × quantities, gaps); III. the bridge (cards, world primitives × bridge by access
+  model, gaps);
 - atlas/atlas.json, machine-readable mirror of map.md.
 
 atlas/literature/*.toml files reference sets of results and open problems as fitting the frame,
@@ -58,8 +50,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ATLAS = ROOT / "atlas"
-TOOLS = ROOT / "tools" / "atlas"
-EXCLUSIONS = TOOLS / "exclusions.toml"
+PROGRAMME_MOD = Path(__file__).resolve().parent / "programme.py"
 MAP = ATLAS / "map.md"
 JSON_OUT = ATLAS / "atlas.json"
 CERTIFICATES = ATLAS / "certificates"
@@ -68,7 +59,6 @@ LITERATURE = ATLAS / "literature"
 NEEDS = LITERATURE / "needs.toml"
 GAPS = ATLAS / "gaps.toml"
 PROGRAMME = ATLAS / "programme"
-MATHLIB_LAWS = ROOT / ".lake" / "packages" / "mathlib" / "Mathlib" / "Probability" / "Distributions"
 SIX_AXES = ["task", "population", "sampling", "architecture", "algorithm", "objective"]
 # joint: conditions that span several axes at once (the empirical risk is smooth or PL in θ, the
 # population loss is normal-crossing), stated through Region.satisfies; each lists its `spans`
@@ -146,16 +136,8 @@ def cards(folder: Path) -> dict[str, tuple[Path, dict, str, str]]:
 
 
 def generated_cards() -> dict[str, tuple[Path, dict, str, str]]:
-    """The generated primitive cards: one `[[card]]` table each, in
-    atlas/assumptions/<axis>/generated/<source>-<family>.toml."""
-    out = {}
-    for path in sorted((ATLAS / "assumptions").glob("*/generated/*.toml")):
-        for card in tomllib.loads(path.read_text(encoding="utf-8")).get("card", []):
-            cid = card.get("id", "")
-            if cid in out:
-                raise SystemExit(f"[ERROR] duplicate generated card id {cid}: {out[cid][0]} and {path}")
-            out[cid] = (path, card, card.get("title", cid), "")
-    return out
+    """Legacy hook (auto-scraped Mathlib cards removed)."""
+    return {}
 
 
 DECL = re.compile(
@@ -188,29 +170,6 @@ def statement(text: str) -> str:
     """The part of a declaration before its body."""
     m = re.search(r":=|\bwhere\b", text)
     return text[: m.start()] if m else text
-
-
-def mathlib_laws() -> list[str] | None:
-    """Measure-valued definitions of Mathlib/Probability/Distributions (return type at depth 0)."""
-    if not MATHLIB_LAWS.exists():
-        return None
-    names = set()
-    for path in MATHLIB_LAWS.rglob("*.lean"):
-        text = path.read_text(encoding="utf-8")
-        for m in re.finditer(r"^(?:noncomputable\s+)?def\s+(\w+)", text, re.M):
-            depth, i, colon = 0, m.end(), None
-            while i < len(text) and not (depth == 0 and text.startswith(":=", i)):
-                c = text[i]
-                if c in "([{⦃":
-                    depth += 1
-                elif c in ")]}⦄":
-                    depth -= 1
-                elif c == ":" and depth == 0:
-                    colon = i
-                i += 1
-            if colon is not None and re.match(r":\s*Measure\b", text[colon:i]):
-                names.add(m.group(1))
-    return sorted(names)
 
 
 def _typeclass_counts(header: str) -> Counter[str]:
@@ -524,18 +483,7 @@ def main() -> int:
                                   f"{card['lean'][0]} does not use {generator}")
         check_common(where, card, card["lean"])
 
-    coverage = check_generated(prims, gen, declared, errors)
-    laws = mathlib_laws()
-    if laws is None:
-        print(f"[WARN] {MATHLIB_LAWS.relative_to(ROOT)} not found (run lake build): Mathlib coverage not checked")
-    else:
-        # an independent scan of the Mathlib sources, against the enumerator's cases
-        covered = {r["key"].rsplit(".", 1)[-1] for r in coverage
-                   if r["source"] == "law" and r["status"] in {"generated", "carded"}}
-        for law in laws:
-            if law not in covered:
-                errors.append(f"Mathlib law {law} (Probability/Distributions) is neither generated "
-                              f"nor carded (tools/atlas/coverage.json)")
+    coverage: list[dict] = []
 
     for iid, (path, card, _, _) in insts.items():
         where = str(path.relative_to(ROOT))
@@ -661,7 +609,7 @@ def main() -> int:
     data["literature"] = literature(prims, thms, bib, errors)
     programme_outputs = {}
     try:
-        programme = module(TOOLS / "programme.py")
+        programme = module(PROGRAMME_MOD)
         agenda = programme.load(PROGRAMME, prims, thms, data["literature"])
         programme_outputs = programme.render(agenda, prims, ATLAS)
         programme_outputs["map.json"] = dump_json(agenda)
@@ -693,79 +641,9 @@ def main() -> int:
         print(f"[ERROR] stale: {', '.join(stale)}; run check_atlas.py --write")
         return 1
     n_impl = sum(len(v) for k, v in implies.items() if k not in gen)
-    n_gen_impl = sum(len(v) for k, v in implies.items() if k in gen)
     print(f"[OK] atlas: {len(prims) - len(gen)} primitives, {n_impl} relations, {len(insts)} "
-          f"instances, {len(thms)} theorems, {len(bridge)} bridge cards; {len(gen)} generated "
-          f"primitives, {n_gen_impl} "
-          f"generated inclusions" + ("" if laws is None else f"; {len(laws)} Mathlib laws covered"))
-    for src, row in coverage_table(coverage).items():
-        print(f"[OK] coverage {src}: " + ", ".join(f"{k} {v}" for k, v in row.items()))
+          f"instances, {len(thms)} theorems, {len(bridge)} bridge cards")
     return 0
-
-
-def check_generated(prims, gen, declared, errors) -> list[dict]:
-    """The generated files are those of the enumeration; every case found is covered."""
-    generate = module(TOOLS / "generate.py")
-    if not generate.ENUMERATION.exists():
-        errors.append("tools/atlas/enumeration.json missing: run tools/atlas/generate.py")
-        return []
-    data = json.loads(generate.ENUMERATION.read_text(encoding="utf-8"))
-    plan, files, _ = generate.render(data, generate.dropped_from_coverage())
-    stale = sorted(str(p.relative_to(ROOT)) for p, t in files.items()
-                   if not p.exists() or p.read_text(encoding="utf-8") != t)
-    stale += sorted(str(p.relative_to(ROOT)) for p in generate.generated_paths() - set(files))
-    if stale:
-        errors.append(f"generated files differ from tools/atlas/enumeration.json ({len(stale)}: "
-                      f"{', '.join(stale[:5])}{', …' if len(stale) > 5 else ''}); run "
-                      f"tools/atlas/generate.py --no-enumerate --no-compile")
-    gen_lean = {c["lean"][0] for _, c, _, _ in gen.values()}
-    excl = tomllib.loads(EXCLUSIONS.read_text(encoding="utf-8")) if EXCLUSIONS.exists() else {}
-    rules, cases = excl.get("rule", []), excl.get("case", [])
-    used_rules, used_cases = set(), set()
-    for i, r in enumerate(rules):
-        if not r.get("why") or not r.get("source") or not r.get("reason"):
-            errors.append(f"tools/atlas/exclusions.toml: rule {i + 1} needs source, reason and why")
-    for i, c in enumerate(cases):
-        if not c.get("why") or not c.get("source") or not c.get("key"):
-            errors.append(f"tools/atlas/exclusions.toml: case {c.get('key')} needs source, key and why")
-    for row in plan.cases:
-        what = f"{row['source']} case {row['key']}" + (f" ({row['instance']})" if row["instance"] else "")
-        if row["status"] == "generated":
-            if row["name"] not in declared or row["name"] not in gen_lean:
-                errors.append(f"{what}: generated {row['name']} has no declaration or no card")
-            continue
-        if row["status"] == "carded":
-            if row.get("card") not in prims:
-                errors.append(f"{what}: carded by {row.get('card')}, which is not a card")
-            continue
-        hit = [i for i, c in enumerate(cases) if c.get("source") == row["source"] and
-               c.get("key") == row["key"] and c.get("instance", row["instance"]) == row["instance"]]
-        hit_r = [i for i, r in enumerate(rules) if r.get("source") in (row["source"], "*") and
-                 re.search(r.get("reason", "^$"), row["reason"])]
-        if hit:
-            used_cases.update(hit)
-        elif hit_r:
-            used_rules.add(hit_r[0])
-        else:
-            errors.append(f"{what} ({row['status']}: {row['reason'][:160]}) is neither generated "
-                          f"nor excluded in tools/atlas/exclusions.toml")
-    for i, r in enumerate(rules):
-        if i not in used_rules:
-            errors.append(f"tools/atlas/exclusions.toml: rule {r.get('reason')!r} matches no case")
-    for i, c in enumerate(cases):
-        if i not in used_cases:
-            errors.append(f"tools/atlas/exclusions.toml: case {c.get('key')} is not an uncovered case")
-    return plan.cases
-
-
-def coverage_table(coverage: list[dict]) -> dict[str, dict[str, int]]:
-    out: dict[str, dict[str, int]] = {}
-    for r in coverage:
-        row = out.setdefault(r["source"], {"found": 0, "generated": 0, "carded": 0, "skipped": 0,
-                                           "failed": 0})
-        row["found"] += 1
-        row[r["status"]] = row.get(r["status"], 0) + 1
-    return dict(sorted(out.items()))
 
 
 def theorem_matrix(prims, thms, implies):
@@ -935,7 +813,7 @@ def spec_claim_entries() -> list[dict]:
     """Spec claims covering formal/core/Specs/.
 
     Reads `specs/claims/*.md` if present locally; otherwise reads the Lean-certified
-    `spec_claims[]` manifest entries in `atlas/graph.json` (`Specs/Generative/SpecClaimsManifest.lean`),
+    `spec_claims[]` manifest entries in `atlas/graph.json` (`Atlas/Generative/SpecClaimsManifest.lean`),
     since the `specs/` registry itself lives in `open-theory-verifier`.
     """
     local_dir = ROOT / "specs" / "claims"
@@ -1399,7 +1277,7 @@ def render_map(prims, insts, thms, implies, gen, coverage, bridge, data) -> str:
         "| Part | Organized by | Size | Gaps |",
         "| --- | --- | --- | --- |",
         f"| [I. Assumptions](#i-assumption-space) | 6 axes | {len(hand_ids)} primitives ({n_defined} defined), "
-        f"{len(gen)} generated, {len(insts)} instances | [I.4](#i4-gaps) |",
+        f"{len(insts)} instances | [I.3](#i3-gaps) |",
         f"| [II. Theorems](#ii-theorem-space) | {len(QUANTITIES)} quantities × {len(MODALITIES)} modalities | "
         f"{len(thms)} theorems ({n_formal} with the region in the statement), "
         f"{filled} of {len(pairs)} pairs, covered cells {n_covered_cells} of {total_cells} | [II.4](#ii4-gaps) |",
@@ -1459,14 +1337,13 @@ def render_assumptions(by_axis, gen_axis, gen, insts, implies, coverage, link) -
     for iid, (path, card, _, _) in sorted(insts.items(), key=lambda kv: (order[kv[1][1]["kind"]], kv[0])):
         fixes = "; ".join(f"{a}: {', '.join(ids)}" for a, ids in card["fixes"].items())
         out.append(f"| {link(iid, path)} | {card['kind']} | {fixes} | {', '.join(card['unknown']) or '—'} |")
-    out += render_generated(gen_axis, gen, coverage, link)
     planned = sorted(pid for axis in AXES for fam in by_axis[axis].values()
                      for pid, _, c in fam if c["status"] == "planned")
     informal = sorted(pid for axis in AXES for fam in by_axis[axis].values()
                       for pid, _, c in fam if c["status"] == "informal")
     out += [
         "",
-        "### I.4 Gaps",
+        "### I.3 Gaps",
         "",
         f"- Planned primitives, no Lean yet ({len(planned)}): "
         + (", ".join(f"`{p}`" for p in planned) or "none") + ".",
@@ -1586,17 +1463,6 @@ def render_theorems(prims, insts, thms, implies, gen, by_axis, cells, link) -> l
     tpart = sum(1 for pid in hand_ids for q, m in pairs if cells[(pid, q, m)] == "◐")
     topn = sum(1 for pid in hand_ids for q, m in pairs if cells[(pid, q, m)] == "·")
     out.append(f"| **all** | " + " | ".join(all_cells) + f" | {tcov} / {tpart} / {topn} |")
-    out += [
-        "",
-        f"Generated primitives ({len(gen)}, same rules):",
-        "",
-    ]
-    for q, name in QUANTITIES.items():
-        for m in MODALITIES:
-            gcov = sum(1 for pid in gen if cells[(pid, q, m)] in {"●", "●ⁱ"})
-            gtouch = sum(1 for pid in gen if cells[(pid, q, m)] == "◐")
-            gopen = sum(1 for pid in gen if cells[(pid, q, m)] == "·")
-            out.append(f"- {q} {name} ({m}): {gcov} covered, {gtouch} touched ({gopen} open).")
     out += [
         "",
         "### II.3 Instances × quantities",
@@ -1769,56 +1635,6 @@ def render_bridge(bridge, by_axis, brows, link) -> list[str]:
         "- World axes with no distance card: " + (", ".join(no_distance) or "none") + ".",
         "- Kinds with no card: " + (", ".join(missing) or "none") + ".",
     ]
-    return out
-
-
-def render_generated(gen_axis, gen, coverage, link) -> list[str]:
-    """I.3: generated families and the coverage of Mathlib and TorchLean."""
-    out = [
-        "",
-        "### I.3 Generated primitives",
-        "",
-        "Written by `tools/atlas/generate.py` from the enumerator `tools/atlas/Enumerate.lean`: one",
-        "primitive per case of a generator found in Mathlib or TorchLean, as a Lean definition that",
-        "the kernel checks (`formal/core/Assumptions/Generated/`), and one inclusion theorem per",
-        "pair of bundled-map types where Mathlib's coercion keeps the function, per Mathlib lemma",
-        "or instance `P x → Q x` between predicates, and per bundled map satisfying a predicate.",
-        "*Cover* counts the inclusions left after transitive reduction (the edges drawn in a Hasse",
-        "diagram).",
-        "",
-        "| Axis | Family | Primitives | Inclusions (cover) | Cards |",
-        "| --- | --- | --- | --- | --- |",
-    ]
-    for axis in AXES:
-        for fam in sorted(gen_axis[axis]):
-            members = gen_axis[axis][fam]
-            imps = [i for _, _, c in members for i in c.get("implies", [])]
-            cover = sum(1 for i in imps if i.get("cover"))
-            path = members[0][1]
-            out.append(f"| {axis} | {fam} | {len(members)} | {len(imps)} ({cover}) | "
-                       f"[{path.name}]({path.relative_to(ATLAS).as_posix()}) |")
-    out += [
-        "",
-        "Coverage of Mathlib and TorchLean. Every case the enumerator finds is *generated*,",
-        "*carded* (a hand-written card covers it), *skipped* (structurally outside the generator,",
-        "e.g. a dependent codomain) or *failed* (the printed declaration does not elaborate);",
-        "skipped and failed cases are listed with a reason in `tools/atlas/exclusions.toml`, and CI",
-        "fails on any other. Per-case statuses: `tools/atlas/coverage.json`.",
-        "",
-        "| Source | Found | Generated | Carded | Skipped | Failed | Covered |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
-    ]
-    total = {"found": 0, "generated": 0, "carded": 0, "skipped": 0, "failed": 0}
-    for src, row in coverage_table(coverage).items():
-        for k in total:
-            total[k] += row.get(k, 0)
-        pct = 100 * (row["generated"] + row["carded"]) / row["found"] if row["found"] else 0
-        out.append(f"| {src} | {row['found']} | {row['generated']} | {row['carded']} | "
-                   f"{row['skipped']} | {row['failed']} | {pct:.0f}% |")
-    if total["found"]:
-        pct = 100 * (total["generated"] + total["carded"]) / total["found"]
-        out.append(f"| **all** | {total['found']} | {total['generated']} | {total['carded']} | "
-                   f"{total['skipped']} | {total['failed']} | {pct:.0f}% |")
     return out
 
 

@@ -871,7 +871,7 @@ def inferTheoremContext (modName : String) (declName : Name) (ty : Expr)
      hasC "Architecture.CountableClass" || hasC "PACBayes." || hasC "BinomialTail." ||
      hasC "HeldOut." || hasC "PoolRate." || hasC "JudgedRate." || hasC "RateGap." ||
      hasC "QuantizedMLP." || modName.startsWith "Theory.Learning." ||
-     modName.startsWith "Specs." then
+     modName.startsWith "Atlas." then
     return "ctx_setting_iid"
   -- 3. Respect weak-context isolation (`#22` #4): never route theorems needing forbidden
   --    stronger typeclasses (`PseudoMetricSpace`, `BorelSpace`, `Fintype`, `DecidableEq`)

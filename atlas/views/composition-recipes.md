@@ -5,7 +5,7 @@
 > **Separation Principle:** **Structural composition** builds new composed architectures and tasks from atomic primitives using closed combinators (`seq`, `par`, `scan`, `reparam`, `comp`) plus Lean-proved preservation rules. **Logical nesting** (`R₂ ⊂ R₁`) adds assumptions to restrict an assumption region so ceilings inherit downward without constructing a new object.
 
 - **Recipes Source:** `lean-graph` · **Structural Recipes:** 28 (algorithm-optimizer=1, architecture=14, bridge-transfer=1, computational-cost=1, depth-composition=1, dynamics-composition=1, empirical-bridge=1, functional-analysis=1, generative-and-dro=1, hierarchical-learning=1, objective-loss=1, sampling-protocol=1, sequence-attention=1, stability-transfer=1, transfer-composition=1)
-- **Logical Nesting Edges (`R₂ ⊂ R₁`):** 1831 Hasse cover inclusions across 17 contexts
+- **Logical Nesting Edges (`R₂ ⊂ R₁`):** 1779 Hasse cover inclusions across 17 contexts
 
 ## 1. Closed Structural Combinators & Preservation Rules
 
@@ -638,63 +638,59 @@
 | `ctx_instance_relabelledmodularaddition` | NeZero p | ∀ (b : ZMod p), OpenTheory.Assumptions.Instanc… [6c3da5] | +3 | `yes` |
 | `ctx_instance_relabelledmodularaddition` | OpenTheory.Assumptions.Instances.RelabelledMod… [b6ecc0] | OpenTheory.Assumptions.Instances.RelabelledMod… [1c80fe] | +2 | `yes` |
 | `ctx_instance_relabelledmodularaddition` | OpenTheory.Assumptions.Instances.RelabelledMod… [b6ecc0] | NeZero p ∧ s_1 ∈ OpenTheory.Assumptions.Instan… [f95056] | +19 | `non-tree` |
-| `ctx_l3_contexts` | v_MLP.first.bias = 0 ∧ v_MLP.second.bias = 0 [e2a7b1] | v_MLP.first.bias = 0 ∧ v_MLP.second.bias = 0 ∧ 0 < r | +2 | `yes` |
-| `ctx_l3_contexts` | v_List.length = k | OpenTheory.OnRegion.certify v_Net v_Rules v_Pa… [a6f8c4] | +3 | `yes` |
-| `ctx_l3_contexts` | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k), (f i).bias = 0 | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k), (f i).b… [4b2c4e] | +3 | `yes` |
+| `ctx_l3_contexts` | v_MLP.first.bias = 0 ∧ v_MLP.second.bias = 0 [4180e7] | v_MLP.first.bias = 0 ∧ v_MLP.second.bias = 0 ∧ 0 < r | +2 | `yes` |
+| `ctx_l3_contexts` | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k), (f i).bias = 0 | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k), (f i).b… [efdf53] | +3 | `yes` |
+| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.RNN k k_1… [e5689d] | OpenTheory.Assumptions.Architecture.RNN k k_1… [c91962] | +2 | `yes` |
 | `ctx_l3_contexts` | ∀ (i : Fin k), (f i).bias = 0 | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k), (f i).bias = 0 | +2 | `yes` |
 | `ctx_l3_contexts` | ∀ (i : Fin k), (f i).bias = 0 | ∀ (i : Fin k), (f i).bias = 0 ∧ 0 < r | +2 | `yes` |
-| `ctx_l3_contexts` | ∀ (i : Fin k), (f i).bias = 0 ∧ 0 < r | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k), (f i).b… [4b2c4e] | +3 | `non-tree` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Activation… [0dc0ca] | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_MLP.first.bias = 0 ∧ v_MLP.second.bias = 0 [e2a7b1] | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.GrammarMLP… [cbc8f0] | +4 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.GatedMLP v… [1a164a] | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Transforme… [abf608] | +6 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.DeepMLP v_… [9d7960] | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | k_2 > 0 ∧ k > 0 ∧ OpenTheory.Assumptions.Archi… [64b17f] | +4 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.SingleHead v_Arch f | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | Nonempty α ∧ Nonempty β ∧ MeasureTheory.IsProb… [dc4087] | +7 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∃ decode, ∀ (θ : α), f θ = (OpenTheory.Grammar… [5af2a7] | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_List.length = k | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.LSTM k k_1 k_2 f | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Architectu… [d73839] | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∃ decode, ∀ (θ : α), f θ = (OpenTheory.Grammar… [f85a73] | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (t : ℕ) (h : Fin t → α × β), ctx.learner t h = x | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | k_1 > 0 ∧ k_3 > 0 ∧ OpenTheory.Assumptions.Arc… [b58b9f] | +5 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Grammar.Properties.IsPiecewiseAffin… [d78bbf] | +4 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_LinearSpec.bias = 0 | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.HeadsEq k v_Arch f | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Generative.GuardedContaminated P Q e S | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (i : Fin k), (f i).bias = 0 | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.ResidualMLP k k_1 f | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | k_1 > 0 ∧ OpenTheory.Assumptions.Architecture.… [bd8cf6] | +5 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | ProbabilityTheory.IsMarkovKernel κ | +1 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.CausalAtte… [8819ed] | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (θ : α), (g θ).second.bias = 0 ∧ ∀ (θ : α),… [002029] | +5 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Generative.GuardedSelectionBiased P f S | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∃ decode, ∀ (θ : α), f θ = (OpenTheory.Grammar… [120546] | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.CausalAtte… [1281ba] | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_Tensor_3 = 0 | +1 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure ctx.coupledDatasets | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Grammar.Properties.IsPositivelyHomo… [efc118] | +4 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Activation… [c8900e] | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Architectu… [962d84] | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Exact.InBox v_Box v_Tensor ∧ OpenTh… [298b22] | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∃ hstar ∈ v_Finset, ∀ (t : Fin k), hstar (f ↑t… [48aae3] | +6 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (θ : α), (g θ).first.bias = 0 ∧ ∀ (θ : α), f… [fd658c] | +5 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.OnRegion.certify v_Net v_Rules v_Pa… [63a507] | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.HeadsEqPac… [9fd40c] | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (θ : α), (g θ).first.bias = 0 ∧ ∀ (θ : α), f… [586ea5] | +5 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.CausalAtte… [bebc58] | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Architectu… [abf36c] | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.CausalAtte… [21b4b1] | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_MLP.first.bias = 0 ∧ v_MLP.second.bias = 0 [4180e7] | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∃ decode, ∀ (θ : α), f θ = (OpenTheory.Grammar… [349601] | +2 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.GRU k k_1 k_2 f | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_MLP.first.bias = 0 ∧ v_MLP.second.bias = 0 [07a478] | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_Tensor_1 = 0 | +1 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∃ decode, ∀ (θ : α), f θ = (OpenTheory.Grammar… [5b98b2] | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure ctx.coupledDatasets | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.GrammarMLP… [2a1030] | +4 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Grammar.Properties.IsPiecewiseAffin… [18e6af] | +4 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | k_1 > 0 ∧ k_3 > 0 ∧ OpenTheory.Assumptions.Arc… [80cddd] | +5 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.SingleHead v_Arch f | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Architectu… [6d0346] | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.RNN k k_1… [e5689d] | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.HeadsEq k v_Arch f | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (i : Fin k), (f i).bias = 0 | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∃ hstar ∈ v_Finset, ∀ (t : Fin k), hstar (f ↑t… [549b78] | +6 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.LSTM k k_1 k_2 f | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (t : ℕ) (h : Fin t → α × β), ctx.learner t h = x | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Transforme… [8a8597] | +6 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Grammar.Properties.IsPositivelyHomo… [d90f66] | +4 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | k_1 > 0 ∧ OpenTheory.Assumptions.Architecture.… [88f569] | +5 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∃ decode, ∀ (θ : α), f θ = (OpenTheory.Grammar… [e71413] | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (θ : α), (f_2 θ).bias = 0 ∧ ∀ (θ : α), f θ =… [9bccbd] | +5 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Generative.GuardedSelectionBiased P f S | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Activation… [c7ee98] | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_MLP.first.bias = 0 ∧ v_MLP.second.bias = 0 [273f90] | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | k_2 > 0 ∧ k > 0 ∧ OpenTheory.Assumptions.Archi… [fd20a0] | +4 | `yes` |
 | `ctx_l3_contexts` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure ctx.stream | +2 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.RNN k k_1… [c8630d] | +3 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (θ : α), (f_2 θ).bias = 0 ∧ ∀ (θ : α), f θ =… [79d9a3] | +5 | `yes` |
-| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.SingleHead… [56aee4] | +2 | `yes` |
-| `ctx_l3_contexts` | ProbabilityTheory.IsMarkovKernel κ | OpenTheory.Generative.GuardedWithoutReplacemen… [1147a8] | +2 | `yes` |
-| `ctx_l3_contexts` | v_Tensor_3 = 0 | v_Tensor_3 = 0 ∧ v_Tensor_1 = 0 | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.DeepMLP v_… [65b0f6] | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.ResidualMLP k k_1 f | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.Activation… [73d13f] | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | Nonempty α ∧ Nonempty β ∧ MeasureTheory.IsProb… [d8a6fe] | +7 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.GatedMLP v… [0ca335] | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.HeadsEqPac… [f03135] | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ∀ (θ : α), (g θ).second.bias = 0 ∧ ∀ (θ : α),… [27cb02] | +5 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Generative.GuardedContaminated P Q e S | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | ProbabilityTheory.IsMarkovKernel κ | +1 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_LinearSpec.bias = 0 | +3 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.SingleHead… [62dbc1] | +2 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_Tensor_1 = 0 | +1 | `yes` |
+| `ctx_l3_contexts` | ⊤ (empty assumptions) | v_Tensor_3 = 0 | +1 | `yes` |
+| `ctx_l3_contexts` | ProbabilityTheory.IsMarkovKernel κ | OpenTheory.Generative.GuardedWithoutReplacemen… [a6459d] | +2 | `yes` |
 | `ctx_l3_contexts` | v_Tensor_1 = 0 | v_Tensor_1 = 0 ∧ v_Tensor_3 = 0 | +3 | `yes` |
-| `ctx_l3_contexts` | v_Tensor_1 = 0 | v_Tensor_3 = 0 ∧ v_Tensor_1 = 0 | +2 | `non-tree` |
-| `ctx_l3_contexts` | OpenTheory.Assumptions.Architecture.RNN k k_1… [c8630d] | OpenTheory.Assumptions.Architecture.RNN k k_1… [9a58af] | +2 | `yes` |
+| `ctx_l3_contexts` | v_Tensor_1 = 0 | v_Tensor_3 = 0 ∧ v_Tensor_1 = 0 | +2 | `yes` |
+| `ctx_l3_contexts` | ∀ (i : Fin k), (f i).bias = 0 ∧ 0 < r | v_LinearSpec.bias = 0 ∧ ∀ (i : Fin k), (f i).b… [efdf53] | +3 | `non-tree` |
+| `ctx_l3_contexts` | v_Tensor_3 = 0 | v_Tensor_3 = 0 ∧ v_Tensor_1 = 0 | +2 | `non-tree` |
 | `ctx_relabelled_modadd` | OpenTheory.Assumptions.Sampling.WithoutReplace… [ce2806] | OpenTheory.Assumptions.Sampling.WithoutReplace… [b9ace2] | +4 | `yes` |
 | `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p | NeZero q ∧ NeZero p ∧ q ≤ p ∧ ↑q * ↑q * Real.l… [8894cc] | +7 | `yes` |
 | `ctx_relabelled_modadd` | NeZero q ∧ NeZero p ∧ q ≤ p | NeZero q ∧ NeZero p ∧ q ≤ p ∧ 0 < r ∧ ↑q * Rea… [67d82b] | +6 | `yes` |
@@ -1235,340 +1231,292 @@
 | `ctx_setting_bridge_near` | e ≠ ⊤ ∧ 0 ≤ r_1 | ∀ g ∈ E, ∫ (S : StatLean.StatisticalLearning.S… [d71eba] | +8 | `non-tree` |
 | `ctx_setting_bridge_near` | e ≠ ⊤ ∧ 0 ≤ r_1 | ∀ g ∈ E, Measurable g ∧ e ≠ ⊤ ∧ 0 ≤ r_1 | +3 | `yes` |
 | `ctx_setting_bridge_near` | f =ᵐ[μ] g ∧ Measurable f ∧ Measurable g | ∀ (i : Fin n), (MeasureTheory.Measure.map (fun… [dce883] | +2 | `yes` |
-| `ctx_setting_iid` | ∑ j, ℓ x j ^ 2 ≤ r | ∑ j, ℓ x j ^ 2 ≤ r ∧ 0 ≤ r | +4 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 ℓ | OpenTheory.Assumptions.Objective.ZeroOne ℓ | +1 | `yes` |
-| `ctx_setting_iid` | v_Matrix.transpose * v_Matrix = 1 ∧ v_Matrix_1… [d2af92] | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [f506c6] | +16 | `yes` |
-| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 ∧ 0 < 1 - 2 * (2 *… [101d6c] | +3 | `yes` |
-| `ctx_setting_iid` | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t ∧ 0 ≤ r | +4 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ r ≤ 1 | 0 < r_2 ∧ Real.log (r_1 / r_2) / r ≤ ↑k ∧ 0 <… [7bd277] | +7 | `yes` |
-| `ctx_setting_iid` | k_2 ≤ k_3 | k_4 * OpenTheory.BinomialTail.tailNumerator k… [811c25] | +4 | `yes` |
-| `ctx_setting_iid` | v_VecAdamState.m1 x = 0 ∧ v_VecAdamState.v2 x… [786a07] | v_VecAdamState.m1 x = 0 ∧ v_VecAdamState.v2 x… [174eae] | +3 | `yes` |
-| `ctx_setting_iid` | k_1 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [12cd45] | +2 | `yes` |
-| `ctx_setting_iid` | k_1 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [1d1747] | +13 | `yes` |
-| `ctx_setting_iid` | k_1 ≤ k | 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k | +6 | `yes` |
-| `ctx_setting_iid` | k_1 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [82c53f] | +12 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | NeZero k ∧ k_1 ≤ k_2 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | +8 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ r_2 ^ 2 ∧… [063f0d] | +17 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | r_2 < 1 ∧ 0 < r ∧ 0 ≤ r_2 ∧ r * r_1 < 1 ∧ 0 ≤… [aaa944] | +6 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | +11 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [a51fdd] | +16 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c487f6] | +17 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f9df49] | +14 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [8d8475] | +14 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [14a92a] | +10 | `yes` |
-| `ctx_setting_iid` | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [f506c6] | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [2b992e] | +3 | `yes` |
-| `ctx_setting_iid` | r ≤ 1 | 0 ≤ r ∧ r ≤ 1 | +4 | `yes` |
-| `ctx_setting_iid` | Measurable f | ∀ (θ : α), 0 ≤ f θ ∧ f θ ≤ r_1 ∧ ∀ (E : Set α)… [ead5e2] | +8 | `yes` |
-| `ctx_setting_iid` | 2 ≤ k | v_Finset.Nonempty ∧ 2 ≤ k ∧ 0 < r | +10 | `yes` |
-| `ctx_setting_iid` | 2 ≤ k | 2 ≤ k ∧ 0 < P E ∧ MeasurableSet E ∧ P E < 1 ∧… [5fce77] | +8 | `yes` |
-| `ctx_setting_iid` | 2 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [1d1747] | +5 | `non-tree` |
-| `ctx_setting_iid` | 2 ≤ k | NeZero k ∧ 2 ≤ k | +5 | `yes` |
-| `ctx_setting_iid` | 2 ≤ k | ∀ (vals : Fin k_1 → Fin k) (q : Fin k_1) (v :… [81d517] | +2 | `yes` |
-| `ctx_setting_iid` | 2 ≤ k | Nat.Prime k | +1 | `yes` |
-| `ctx_setting_iid` | 2 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [82c53f] | +4 | `non-tree` |
-| `ctx_setting_iid` | 2 ≤ k | 5 ≤ k | +1 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.population | OpenTheory.Assumptions.Population.Uniform s.po… [04f8e6] | +1 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.population | OpenTheory.Assumptions.Population.Uniform s.po… [15b77c] | +6 | `yes` |
-| `ctx_setting_iid` | 1 ≤ k | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_2 ∧ ∀ (y : β), ℓ… [c95c48] | +14 | `yes` |
-| `ctx_setting_iid` | 1 ≤ k | 2 ≤ k | +6 | `yes` |
-| `ctx_setting_iid` | 1 ≤ k | ∀ (vals : Fin k_1 → Fin k) (q : Fin k_1), v_In… [ec34ea] | +2 | `yes` |
 | `ctx_setting_iid` | 1 ≤ k | Real.log (8 * ↑k) ≤ r ∧ 1 ≤ k | +2 | `yes` |
 | `ctx_setting_iid` | 1 ≤ k | 0 ≤ r ∧ \|r_1\| ≤ r ∧ 1 ≤ k | +5 | `yes` |
-| `ctx_setting_iid` | 1 ≤ k | k_1 ≤ k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 1 ≤ k ∧ 0 ≤ r_4 | +5 | `yes` |
 | `ctx_setting_iid` | 1 ≤ k | 0 < r ∧ 1 ≤ k | +6 | `yes` |
 | `ctx_setting_iid` | 1 ≤ k | ∀ (z : α), \|ℓ x z - ℓ y z\| ≤ r ∧ 1 ≤ k | +2 | `yes` |
-| `ctx_setting_iid` | ∀ (h : β) (z : α), ℓ h z ∈ Set.Icc 0 1 | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [c70063] | +8 | `yes` |
-| `ctx_setting_iid` | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t ∧ 0 ≤ r | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f… [1a55a3] | +8 | `yes` |
-| `ctx_setting_iid` | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheory.Genera… [c45a80] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [947bb6] | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∑ j, ℓ x j ^ 2 ≤ r | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∑ w, f w * g w = 0 ∧ ∑ w, f w * g w ^ 2 = r ^… [79d663] | +4 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (h : OpenTheory.QuantizedMLP.Code 118 4) (z… [7c3a51] | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Objective.Bounded01 ℓ | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | v_Matrix.transpose * v_Matrix = 1 ∧ v_Matrix_1… [d2af92] | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (a b : ℝ), \|v_ActivationFunction.σ a - v_Ac… [fb4a7a] | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | k_3 * OpenTheory.BinomialTail.tailNumerator v_… [3812d0] | +7 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | k_2 ≤ k_3 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | v_VecAdamState.m1 x = 0 ∧ v_VecAdamState.v2 x… [786a07] | +4 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | k_1 ≤ k | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | v_List.length = k | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.FiniteClass f | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.FiniteClass s.model | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | r ≤ 1 | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.PACBayes.prodDist ℓ f ≠ 0 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | Measurable f | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Population.Uniform s.population | +1 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | v_Algorithm.GradientDescent r f | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ᵐ (z : α) ∂v_Population.law, 0 ≤ f z ∧ f z ≤… [78c829] | +4 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (θ : α), 0 ≤ f θ ∧ ∑ h, f h = 1 | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (h : β) (z : α), ℓ h z ∈ Set.Icc 0 1 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | k_1 ≤ k_2 ∧ k < 2 ^ k_1 | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheory.Genera… [c45a80] | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [b966c7] | +6 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure S | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | r ≤ r_1 | +1 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | v_Finset.Nonempty | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [df1443] | +4 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (z : α), \|f z - g z\| ≤ r ∧ MeasureTheory.I… [6063a8] | +4 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (M : ℕ) (p : OpenTheory.Generative.SequenceA… [da672b] | +4 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | A (fun x => true) () ∧ r < 1 | +4 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | 2 ≤ Fintype.card (AddAut α) | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | 0 ≤ r | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Objective.Nonneg s.loss… [7808ff] | +4 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : Fin k), ∑ v, ℓ i v = 1 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | n ≤ Fintype.card α | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Population.Uniform μ | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | k >>> k_1 = 0 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | LipschitzWith c f | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (a : ZMod 2), 0 ≤ f a ∧ ∀ (a : ZMod 2), f a ≤ 1 | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (h : β), v_Dataset.empiricalRisk (ℓ x) ℓ_1 ≤… [bae698] | +1 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure ctx.initMem | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∃ g, g + g ≠ 0 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [71bd8d] | +1 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Checks.poolCheck k k_1 k_2 k_3 k_4… [9948f9] | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | 0 < k | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ↑k_1 * r_3 * r_4 ≥ Real.log ((↑k - 1) * r_1 /… [ad7716] | +5 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (z : α), \|ℓ x z\| ≤ r ∧ Measurable (ℓ x) | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [0d58ac] | +5 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (t : ℝ) (j : Fin k_1) (k_3 : Fin k_2), HasDe… [e36b9f] | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | v_TwoLayerFactorState.a x = v_TwoLayerFactorState.b x | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Population.Dirac x μ | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | k ≤ Fintype.card α | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (b : Fin k → Bool), ∃ h ∈ E, ∀ (i : Fin k),… [4ba549] | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Objective.Bounded01 s.loss | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ProbabilityTheory.IsMarkovKernel (ctx.memUpdat… [5f0a86] | +4 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Task.Deterministic s.task f | +1 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | v_PMF x = 1 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | √(2 * Real.log 2) < r | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | 1 ≤ k_1 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | NeZero q ∧ NeZero p | +6 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | v_Prod ∈ OpenTheory.Specs.Generative.m1CorePropositions | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | r_1 ∈ Set.Icc 0 1 | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : Fin k) (j : Fin k_1), \|v_Matrix i j\|… [ee6123] | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : Fin k), OpenTheory.PACBayes.IsDist (ℓ i) | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | MeasureTheory.Integrable f μ | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure P | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | NeZero k | +4 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | s ∈ {s \| OpenTheory.Assumptions.Sampling.IID… [a7e6d9] | +5 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : Fin k) (j : Fin k_1), HasDerivAt (fun s… [37acfa] | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | f ≠ g | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | μ.AbsolutelyContinuous μ_1 ∧ MeasureTheory.IsF… [af395a] | +5 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | Nontrivial α | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | \|OpenTheory.rademacherAvg g (fun i => -f_2 i)… [43be7d] | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.IsRademacherVec f | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (y : β), ℓ_1 (ℓ_2 y) = ℓ_2 y ∧ OpenTheory.Ge… [2db3f7] | +11 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.PACBayes.uniformOn v_Finset v_Fin ≠ 0 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | Nonempty α | +5 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : α), ∑' (x : f i), ℓ i x ≤ 1 ∧ ∑' (i : α), g i ≤ 1 | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.PACBayes.IsDist f ∧ ∀ (h : α), 0 < g h | +3 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure μ | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Objective.Squared ℓ | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ h ∈ v_Finset, ∀ (z : α), ℓ h z ∈ Set.Icc 0 1… [ecb5fa] | +6 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | v_AdamWState.optimizerState.weightDecay = 0 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | v_PMF x = 0 | +2 | `yes` |
-| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : Fin k) (v : Fin k_1), 0 < ℓ i v | +2 | `yes` |
-| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 | +3 | `yes` |
-| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r | NeZero k ∧ k_1 ≤ k_2 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | +6 | `non-tree` |
-| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r | NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_1 | +5 | `yes` |
-| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [a51fdd] | +14 | `non-tree` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure S | OpenTheory.Assumptions.Sampling.WithoutReplace… [2d673a] | +4 | `yes` |
-| `ctx_setting_iid` | r ≤ r_1 | 0 ≤ r ∧ r ≤ r_1 | +4 | `yes` |
-| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [b083b6] | ProbabilityTheory.IsFiniteKernel κ ∧ 0 < Finty… [49642f] | +4 | `yes` |
-| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [b083b6] | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [d93c0d] | +8 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.l… [840730] | OpenTheory.Assumptions.Objective.ZeroOne s.los… [d336df] | +3 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [5e2d5c] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [e0dc2d] | +2 | `yes` |
-| `ctx_setting_iid` | v_Finset.Nonempty | ∀ (v : Fin k), 0 < f v ∧ v_Finset.Nonempty | +2 | `yes` |
-| `ctx_setting_iid` | v_Finset.Nonempty | ∀ (h : α), Measurable (ℓ h) ∧ ∀ (h : α), 0 < f… [7f95b9] | +13 | `yes` |
-| `ctx_setting_iid` | v_Finset.Nonempty | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [3df181] | +18 | `yes` |
-| `ctx_setting_iid` | v_Finset.Nonempty | v_Finset.Nonempty ∧ 2 ≤ k ∧ 0 < r | +17 | `non-tree` |
-| `ctx_setting_iid` | v_Finset.Nonempty | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [99c804] | +16 | `yes` |
-| `ctx_setting_iid` | v_Finset.Nonempty | ∀ h ∈ v_Finset, ∀ (z : α), ℓ h z ∈ Set.Icc 0 1… [0ce56f] | +10 | `yes` |
-| `ctx_setting_iid` | v_Finset.Nonempty | v_Finset.Nonempty ∧ OpenTheory.Generative.Expa… [fb583c] | +2 | `yes` |
-| `ctx_setting_iid` | v_Finset.Nonempty | v_Finset.Nonempty ∧ ∃ hstar ∈ v_Finset, ∀ (t :… [e87c5d] | +2 | `yes` |
-| `ctx_setting_iid` | v_Finset.Nonempty ∧ 2 ≤ k ∧ 0 < r | v_Finset.Nonempty ∧ r_1 * r_2 + (↑v_Arch.param… [f32c9e] | +13 | `yes` |
-| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [df1443] | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [b083b6] | +4 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.WithoutReplace… [2d673a] | OpenTheory.Assumptions.Sampling.WithoutReplace… [e8028f] | +1 | `yes` |
-| `ctx_setting_iid` | k_4 * OpenTheory.BinomialTail.tailNumerator k… [811c25] | k_4 * OpenTheory.BinomialTail.tailNumerator k… [372aa4] | +2 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ r ≤ 1 | +4 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ r ≤ r_1 | +2 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r | ‖x - y‖ ≤ r ∧ 0 ≤ r | +2 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t ∧ 0 ≤ r | +4 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r | NeZero k ∧ 0 ≤ r | +6 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | ∀ (a b : ℝ), \|f a - f b\| ≤ r * \|a - b\| | +1 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | v_Fin ≠ ⟨2 * ↑v_UniqueQueryPrompt.queryIdx + 1… [8ab890] | +2 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [160d32] | +3 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | 0 < k ∧ 0 < k_1 ∧ 0 ≤ r | +5 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ \|r_1\| ≤ r ∧ 1 ≤ k | +6 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ ‖v_Parameters_1‖ ≤ r | +2 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | ∑ j, ℓ x j ^ 2 ≤ r ∧ 0 ≤ r | +3 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r | ∀ (θ : α), 0 ≤ f θ ∧ f θ ≤ r_1 ∧ ∀ (E : Set α)… [ead5e2] | +7 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r | 1 ≤ ↑v_Fin ∧ 0 ≤ r | +3 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | ∀ (θ : γ), 0 ≤ f θ ∧ OpenTheory.Assumptions.Ob… [7ad9fc] | +3 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ 0 ≤ r_1 | +2 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | OpenTheory.BinomialTail.binomCdf n k r ≤ r_1 *… [a7f9e4] | +8 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [acb080] | +6 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | ∀ (i : Fin k) (j : Fin k_1), \|v_Matrix i j\|… [6207df] | +3 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [96e66c] | +12 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ 0 < r_1 | +3 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | ‖v_Prod.1‖ ≤ r_1 ∧ 0 ≤ r ∧ ‖v_Parameters‖ ≤ 2… [ef4ace] | +4 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | ∀ (z : β), ℓ x z = 0 ∨ ℓ x z = 1 ∧ OpenTheory.… [3b5ae1] | +5 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r | 0 < r | +2 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Nonneg s.loss… [7808ff] | OpenTheory.Assumptions.Objective.Bounded01 s.l… [840730] | +2 | `yes` |
-| `ctx_setting_iid` | n ≤ Fintype.card α | OpenTheory.Assumptions.Sampling.WithoutReplace… [ec00c7] | +20 | `yes` |
-| `ctx_setting_iid` | n ≤ Fintype.card α | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [b083b6] | +6 | `non-tree` |
-| `ctx_setting_iid` | n ≤ Fintype.card α | OpenTheory.Assumptions.Sampling.WithoutReplace… [2d673a] | +4 | `non-tree` |
-| `ctx_setting_iid` | n ≤ Fintype.card α | 0 < Fintype.card α ∧ n ≤ Fintype.card α | +3 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform μ | OpenTheory.Assumptions.Population.Uniform μ ∧ Nonempty α | +6 | `yes` |
-| `ctx_setting_iid` | LipschitzWith c f | MeasureTheory.AEStronglyMeasurable (OpenTheory… [06fe76] | +4 | `yes` |
-| `ctx_setting_iid` | ∀ (h : β), v_Dataset.empiricalRisk (ℓ x) ℓ_1 ≤… [bae698] | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [01b402] | +2 | `yes` |
-| `ctx_setting_iid` | Nonempty α ∧ OpenTheory.Assumptions.Task.Deter… [f8697d] | OpenTheory.Assumptions.Population.Uniform s.po… [6e6a28] | +3 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.po… [04f8e6] | OpenTheory.Assumptions.Population.Uniform s.po… [6e6a28] | +7 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.po… [04f8e6] | OpenTheory.Assumptions.Sampling.WithoutReplace… [ec00c7] | +20 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.los… [00c7ae] | OpenTheory.Assumptions.Sampling.WithoutReplace… [ec00c7] | +14 | `non-tree` |
-| `ctx_setting_iid` | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [71bd8d] | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [01b402] | +2 | `non-tree` |
-| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [160d32] | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [714a47] | +6 | `yes` |
-| `ctx_setting_iid` | 0 < k ∧ 0 < k_1 ∧ 0 ≤ r | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 0 < r ∧ 0 < r_1 | +7 | `yes` |
-| `ctx_setting_iid` | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [363784] | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [0fc9a7] | +2 | `yes` |
-| `ctx_setting_iid` | 0 < k | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f… [1a55a3] | +12 | `non-tree` |
-| `ctx_setting_iid` | 0 < k | 1 ≤ k | +1 | `yes` |
-| `ctx_setting_iid` | 0 < k | ∀ (i : Fin k), \|f i\| ≤ 1 ∧ 0 < k | +2 | `yes` |
-| `ctx_setting_iid` | 0 < k | 0 < k ∧ 0 < k_1 ∧ 0 ≤ r | +5 | `non-tree` |
-| `ctx_setting_iid` | 0 < k | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [99c804] | +16 | `non-tree` |
-| `ctx_setting_iid` | 0 < k | 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k | +5 | `non-tree` |
-| `ctx_setting_iid` | 0 < k | ∀ (x : α), \|f_2 x\| ≤ 1 ∧ OpenTheory.IsRadema… [056ec0] | +3 | `yes` |
-| `ctx_setting_iid` | 0 < k | Nonempty α ∧ 0 < k | +6 | `yes` |
-| `ctx_setting_iid` | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [0d58ac] | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [363784] | +2 | `yes` |
-| `ctx_setting_iid` | v_TwoLayerFactorState.a x = v_TwoLayerFactorState.b x | v_TwoLayerFactorState.a x ^ 2 < f x / 2 ∧ 0 <… [e90d74] | +13 | `yes` |
-| `ctx_setting_iid` | v_TwoLayerFactorState.a x = v_TwoLayerFactorState.b x | v_TwoLayerFactorState.a x ≤ √(f x) ∧ 0 < v_Two… [3e7bdd] | +10 | `yes` |
-| `ctx_setting_iid` | k ≤ Fintype.card α | k ≤ Fintype.card α ∧ ProbabilityTheory.IsMarkovKernel κ | +2 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [590afa] | +10 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f9df49] | +14 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Objective.Bounded01 s.l… [840730] | +4 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [53c557] | +17 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [942a2e] | +11 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Objective.ZeroOne s.loss | +3 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [14a92a] | +10 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.po… [15b77c] | OpenTheory.Assumptions.Population.Uniform s.po… [6e6a28] | +2 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Deterministic s.task f | Nonempty α ∧ OpenTheory.Assumptions.Task.Deter… [f8697d] | +5 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Deterministic s.task f | OpenTheory.Assumptions.Population.Uniform s.po… [04f8e6] | +1 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Deterministic s.task f | OpenTheory.Assumptions.Objective.ZeroOne s.los… [00c7ae] | +7 | `yes` |
-| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [c70063] | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [325391] | +5 | `yes` |
-| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [c70063] | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [3df181] | +11 | `non-tree` |
-| `ctx_setting_iid` | 1 ≤ k_1 | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 | +10 | `non-tree` |
-| `ctx_setting_iid` | 1 ≤ k_1 | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [f506c6] | +17 | `non-tree` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [0ca4da] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [0c7ec6] | +2 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c487f6] | +16 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [590afa] | +9 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f9df49] | +13 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [53c557] | +16 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [0d416a] | +2 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [942a2e] | +10 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9ccfe7] | +7 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [96e66c] | +12 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [14a92a] | +9 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [2b5cc5] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [fcfbbc] | +5 | `yes` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ k | v_Finset.Nonempty ∧ 2 ≤ k ∧ 0 < r | +10 | `non-tree` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ k | ∀ (c : β) (j : γ), OpenTheory.Generative.Empir… [80ceda] | +5 | `yes` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ k | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 < r ∧ 0 ≤… [0cfc12] | +4 | `yes` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ k | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [a5ac9d] | +6 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | r_2 ∈ Set.Icc 0 1 ∧ OpenTheory.PACBayes.catoni… [b7f849] | +8 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f… [1a55a3] | +10 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | 0 < r_2 ∧ Real.log (r_1 / r_2) / r ≤ ↑k ∧ 0 <… [7bd277] | +9 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | +2 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | Real.log (r_1 / r_2) / r < ↑k ∧ 0 < r_2 ∧ r <… [b13b20] | +6 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | 0 < r_2 ∧ r < 1 ∧ Real.log (r_1 / r_2) / r ≤ ↑… [24299d] | +6 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | ∀ (c : β) (j : γ), OpenTheory.Generative.Empir… [80ceda] | +10 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | ∀ (z : α), f z ∈ Set.Icc (-r) r ∧ 0 < r ∧ 0 ≤… [07c0b3] | +6 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [714a47] | +7 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 < r ∧ 0 ≤… [0cfc12] | +9 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_1 | +9 | `non-tree` |
-| `ctx_setting_iid` | r_1 ∈ Set.Icc 0 1 | r_1 ∈ Set.Icc 0 1 ∧ 0 < r | +6 | `yes` |
-| `ctx_setting_iid` | ∀ (i : Fin k), OpenTheory.PACBayes.IsDist (ℓ i) | ∀ (i : Fin k) (v : Fin k_1), 0 < ℓ_1 i v ∧ ∀ (… [df3638] | +2 | `yes` |
-| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [714a47] | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [734cb6] | +5 | `yes` |
-| `ctx_setting_iid` | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 < r ∧ 0 ≤… [0cfc12] | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ r_2 ^ 2 ∧… [063f0d] | +10 | `non-tree` |
-| `ctx_setting_iid` | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 < r ∧ 0 ≤… [0cfc12] | ∀ (c : β) (j : γ), OpenTheory.Generative.Empir… [0af26c] | +4 | `yes` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure P | 2 ≤ k ∧ 0 < P E ∧ MeasurableSet E ∧ P E < 1 ∧… [5fce77] | +15 | `non-tree` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure P | OpenTheory.Assumptions.Sampling.IID P S ∧ Meas… [d360f6] | +5 | `yes` |
-| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 | NeZero k ∧ NeZero k_1 ∧ OpenTheory.RateGap.Cla… [00b9e2] | +2 | `yes` |
-| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [a51fdd] | +14 | `non-tree` |
-| `ctx_setting_iid` | NeZero k | NeZero k ∧ OpenTheory.JudgedRate.Claim (fun i… [14e8f3] | +3 | `yes` |
-| `ctx_setting_iid` | NeZero k | NeZero k ∧ 0 ≤ r | +5 | `non-tree` |
-| `ctx_setting_iid` | NeZero k | NeZero k ∧ OpenTheory.PoolRate.Claim (fun i =>… [21d138] | +2 | `yes` |
-| `ctx_setting_iid` | NeZero k | NeZero k ∧ OpenTheory.PoolRate.Claim (fun i =>… [fd3a8a] | +4 | `yes` |
-| `ctx_setting_iid` | NeZero k | NeZero k ∧ 2 ≤ k | +11 | `non-tree` |
+| `ctx_setting_iid` | 1 ≤ k | k_1 ≤ k_2 ∧ 0 ≤ r_3 ∧ 0 ≤ r_1 ∧ 1 ≤ k ∧ 0 ≤ r_4 | +5 | `yes` |
+| `ctx_setting_iid` | 1 ≤ k | ∀ (vals : Fin k_1 → Fin k) (q : Fin k_1), v_In… [87449e] | +2 | `yes` |
+| `ctx_setting_iid` | 1 ≤ k | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_2 ∧ ∀ (y : β), ℓ… [5e69ba] | +14 | `yes` |
+| `ctx_setting_iid` | 1 ≤ k | 2 ≤ k | +2 | `yes` |
+| `ctx_setting_iid` | NeZero k | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 | +6 | `yes` |
+| `ctx_setting_iid` | NeZero k | NeZero k ∧ 2 ≤ k | +7 | `yes` |
 | `ctx_setting_iid` | NeZero k | NeZero k ∧ ∀ (c : Fin k), c ≠ v_Fin → f c < f v_Fin | +2 | `yes` |
-| `ctx_setting_iid` | NeZero k | NeZero k ∧ NeZero k_1 | +5 | `yes` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c487f6] | +14 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Objective.ZeroOne s.los… [d336df] | +4 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Objective.ZeroOne s.los… [00c7ae] | +3 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [9ccfe7] | +5 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [96e66c] | +10 | `non-tree` |
-| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [96e66c] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [8d8475] | +1 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [f506c6] | +13 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [53c557] | +13 | `non-tree` |
+| `ctx_setting_iid` | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [c87e8d] | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [dfa59b] | +2 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.los… [d1e7d0] | OpenTheory.Assumptions.Sampling.WithoutReplace… [183777] | +13 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 0 < r ∧ 0 < r_1 | +9 | `yes` |
 | `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | k ≤ k_1 ∧ 0 ≤ r ∧ 0 < r_1 | +2 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | v_TwoLayerFactorState.a x ^ 2 < f x / 2 ∧ 0 <… [e90d74] | +9 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 0 < r ∧ 0 < r_1 | +9 | `non-tree` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | ∀ h ∈ E, ∀ g ∈ E, ∀ (z : β), \|ℓ h z - ℓ g z\|… [5088d3] | +3 | `yes` |
-| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | v_Finset.Nonempty ∧ r_1 * r_2 + (↑v_Arch.param… [f32c9e] | +27 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | ∀ h ∈ E, ∀ g ∈ E, ∀ (z : β), \|ℓ h z - ℓ g z\|… [14c752] | +3 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [70a9a6] | +13 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | v_TwoLayerFactorState.a x ^ 2 < f x / 2 ∧ 0 <… [70ad22] | +9 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 < r_1 | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [d16849] | +13 | `yes` |
+| `ctx_setting_iid` | 0 < k | 1 ≤ k | +1 | `yes` |
+| `ctx_setting_iid` | 0 < k | 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k | +5 | `yes` |
+| `ctx_setting_iid` | 0 < k | Nonempty α ∧ 0 < k | +6 | `yes` |
+| `ctx_setting_iid` | 0 < k | ∀ (x : α), \|f_2 x\| ≤ 1 ∧ OpenTheory.IsRadema… [b148d5] | +3 | `yes` |
+| `ctx_setting_iid` | 0 < k | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f… [cc8d48] | +12 | `yes` |
+| `ctx_setting_iid` | 0 < k | 0 < k ∧ 0 < k_1 ∧ 0 ≤ r | +5 | `yes` |
+| `ctx_setting_iid` | 0 < k | ∀ (i : Fin k), \|f i\| ≤ 1 ∧ 0 < k | +2 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [de1a02] | +13 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [88928a] | +14 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [1054d4] | +10 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Architecture.FiniteClass s.model | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [5790c1] | +16 | `yes` |
+| `ctx_setting_iid` | ∀ (h : β), v_Dataset.empiricalRisk (ℓ x) ℓ_1 ≤… [1f6155] | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [6ef2fb] | +2 | `yes` |
+| `ctx_setting_iid` | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t ∧ 0 ≤ r | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f… [cc8d48] | +8 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [0d1031] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [88928a] | +1 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.population | OpenTheory.Assumptions.Population.Uniform s.po… [da9899] | +6 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.population | OpenTheory.Assumptions.Population.Uniform s.po… [53b44c] | +1 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Deterministic s.task f | OpenTheory.Assumptions.Objective.ZeroOne s.los… [d1e7d0] | +7 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Deterministic s.task f | Nonempty α ∧ OpenTheory.Assumptions.Task.Deter… [36636e] | +5 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Task.Deterministic s.task f | OpenTheory.Assumptions.Population.Uniform s.po… [53b44c] | +1 | `non-tree` |
+| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [736d49] | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [15ce3b] | +4 | `yes` |
+| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [dde844] | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [1fa4a3] | +5 | `yes` |
+| `ctx_setting_iid` | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [dde844] | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [dee3c7] | +11 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [e3a733] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [ecf51b] | +2 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ r_2 ^ 2 ∧… [025aee] | +17 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | r_2 < 1 ∧ 0 < r ∧ 0 ≤ r_2 ∧ r * r_1 < 1 ∧ 0 ≤… [dd9fad] | +6 | `yes` |
+| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [116273] | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [e7198a] | +5 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | Nontrivial α | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : Fin k) (j : Fin k_1), HasDerivAt (fun s… [b0ec24] | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ᵐ (z : α) ∂v_Population.law, 0 ≤ f z ∧ f z ≤… [24aa21] | +4 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.PACBayes.uniformOn v_Finset v_Fin ≠ 0 | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (t : ℝ) (j : Fin k_1) (k_3 : Fin k_2), HasDe… [dff11b] | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | NeZero k | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (θ : α), 0 ≤ f θ ∧ ∑ θ, f θ = 1 | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | μ.AbsolutelyContinuous μ_1 ∧ MeasureTheory.IsF… [62fc4d] | +5 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | f ≠ g | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Population.Dirac x μ | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [c87e8d] | +5 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | 0 < k | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.FiniteClass s.model | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | s ∈ {s \| OpenTheory.Assumptions.Sampling.IID… [8ad511] | +5 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Architecture.FiniteClass f | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | v_PMF x = 1 | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ProbabilityTheory.IsMarkovKernel (ctx.memUpdat… [4ecc6a] | +4 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (h : β), v_Dataset.empiricalRisk (ℓ x) ℓ_1 ≤… [1f6155] | +1 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Population.Uniform s.population | +1 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Task.Deterministic s.task f | +1 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (b : Fin k → Bool), ∃ h ∈ E, ∀ (i : Fin k),… [f44d89] | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ h ∈ v_Finset, ∀ (z : α), ℓ h z ∈ Set.Icc 0 1… [6985eb] | +6 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [736d49] | +4 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | v_Matrix.transpose * v_Matrix = 1 ∧ v_Matrix_1… [5bb888] | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | 1 ≤ k_1 | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : Fin k), OpenTheory.PACBayes.IsDist (ℓ i) | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∑ w, f w * g w = 0 ∧ ∑ w, f w * g w ^ 2 = r ^… [de436a] | +4 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | Measurable f | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | v_TwoLayerFactorState.a x = v_TwoLayerFactorState.b x | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | 2 ≤ Fintype.card (AddAut α) | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (z : α), \|ℓ x z\| ≤ r ∧ Measurable (ℓ x) | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure S | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (a b : ℝ), \|v_ActivationFunction.σ a - v_Ac… [cbb2ec] | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : Fin k) (j : Fin k_1), \|v_Matrix i j\|… [dfeaf1] | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (h : β) (z : α), ℓ h z ∈ Set.Icc 0 1 | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | v_VecAdamState.m1 x = 0 ∧ v_VecAdamState.v2 x… [94d387] | +4 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (z : α), \|f z - g z\| ≤ r ∧ MeasureTheory.I… [028048] | +4 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (a : ZMod 2), 0 ≤ f a ∧ ∀ (a : ZMod 2), f a ≤ 1 | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Objective.Bounded01 s.loss | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | v_Prod ∈ OpenTheory.Specs.Generative.m1CorePropositions | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : Fin k), ∑ v, ℓ i v = 1 | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure P | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Objective.Nonneg s.loss… [160ad4] | +4 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∑ j, ℓ x j ^ 2 ≤ r | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∃ g, g + g ≠ 0 | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.PACBayes.IsDist f ∧ ∀ (h : α), 0 < g h | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | v_Algorithm.GradientDescent r f | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | r ≤ 1 | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.IsRademacherVec f | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : α), ∑' (x : f i), ℓ i x ≤ 1 ∧ ∑' (i : α), g i ≤ 1 | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | Nonempty α | +5 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure μ | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | n ≤ Fintype.card α | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | k ≤ Fintype.card α | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (M : ℕ) (p : OpenTheory.Generative.SequenceA… [1b97a2] | +4 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | √(2 * Real.log 2) < r | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Population.Uniform μ | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (i : Fin k) (v : Fin k_1), 0 < ℓ i v | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | v_Finset.Nonempty | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Objective.Squared ℓ | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | \|OpenTheory.rademacherAvg g (fun i => -f_2 i)… [1889ed] | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [fa6df0] | +1 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | 0 ≤ r | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | MeasureTheory.IsProbabilityMeasure ctx.initMem | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | NeZero q ∧ NeZero p | +6 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | MeasureTheory.Integrable f μ | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | v_PMF x = 0 | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | v_AdamWState.optimizerState.weightDecay = 0 | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.PACBayes.prodDist ℓ f ≠ 0 | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (y : β), ℓ_1 (ℓ_2 y) = ℓ_2 y ∧ OpenTheory.Ge… [b72b0e] | +11 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | r ≤ r_1 | +1 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | LipschitzWith c f | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | OpenTheory.Assumptions.Objective.Bounded01 ℓ | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheory.Genera… [d75159] | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | k_1 ≤ k | +2 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | r_1 ∈ Set.Icc 0 1 | +3 | `yes` |
+| `ctx_setting_iid` | ⊤ (empty assumptions) | ↑k_1 * r_3 * r_4 ≥ Real.log ((↑k - 1) * r_1 /… [b4fd27] | +5 | `yes` |
+| `ctx_setting_iid` | v_Matrix.transpose * v_Matrix = 1 ∧ v_Matrix_1… [5bb888] | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [70a9a6] | +16 | `non-tree` |
+| `ctx_setting_iid` | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t ∧ 0 ≤ r | +4 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.l… [1542b7] | OpenTheory.Assumptions.Objective.ZeroOne s.los… [8548a3] | +3 | `yes` |
+| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [d597a1] | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [116273] | +6 | `yes` |
+| `ctx_setting_iid` | 1 ≤ k_1 | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 | +6 | `non-tree` |
+| `ctx_setting_iid` | 1 ≤ k_1 | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [70a9a6] | +17 | `non-tree` |
+| `ctx_setting_iid` | 0 < Fintype.card α ∧ n ≤ Fintype.card α | ProbabilityTheory.IsFiniteKernel κ ∧ 0 < Finty… [9034a7] | +7 | `yes` |
+| `ctx_setting_iid` | ∀ (i : Fin k), OpenTheory.PACBayes.IsDist (ℓ i) | ∀ (i : Fin k) (v : Fin k_1), 0 < ℓ_1 i v ∧ ∀ (… [12d489] | +2 | `yes` |
+| `ctx_setting_iid` | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 ∧ 0 < 1 - 2 * (2 *… [d0b1c1] | +3 | `yes` |
+| `ctx_setting_iid` | Measurable f | ∀ (θ : α), 0 ≤ f θ ∧ f θ ≤ r_1 ∧ ∀ (E : Set α)… [119143] | +8 | `yes` |
+| `ctx_setting_iid` | v_TwoLayerFactorState.a x = v_TwoLayerFactorState.b x | v_TwoLayerFactorState.a x ≤ √(f x) ∧ 0 < v_Two… [360135] | +10 | `yes` |
+| `ctx_setting_iid` | v_TwoLayerFactorState.a x = v_TwoLayerFactorState.b x | v_TwoLayerFactorState.a x ^ 2 < f x / 2 ∧ 0 <… [70ad22] | +13 | `non-tree` |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure S | OpenTheory.Assumptions.Sampling.WithoutReplace… [6fb097] | +4 | `yes` |
+| `ctx_setting_iid` | 0 < r ∧ 1 ≤ k | ∀ (c : β) (j : γ), OpenTheory.Generative.Empir… [4e46bc] | +5 | `yes` |
+| `ctx_setting_iid` | 0 < r ∧ 1 ≤ k | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 < r ∧ 0 ≤… [71347e] | +4 | `yes` |
+| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [e7198a] | ∀ (s : StatLean.StatisticalLearning.Sample β n… [b71d24] | +2 | `yes` |
+| `ctx_setting_iid` | Nonempty α ∧ OpenTheory.Assumptions.Task.Deter… [36636e] | OpenTheory.Assumptions.Population.Uniform s.po… [d08f54] | +3 | `yes` |
+| `ctx_setting_iid` | ∀ (h : β) (z : α), ℓ h z ∈ Set.Icc 0 1 | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [dde844] | +8 | `yes` |
+| `ctx_setting_iid` | v_VecAdamState.m1 x = 0 ∧ v_VecAdamState.v2 x… [94d387] | v_VecAdamState.m1 x = 0 ∧ v_VecAdamState.v2 x… [a53be9] | +3 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [de1a02] | +13 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Objective.Bounded01 s.l… [1542b7] | +4 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [1054d4] | +10 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Objective.ZeroOne s.loss | +3 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [8a8cfe] | +11 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [d16849] | +17 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [d007cc] | +10 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [9e3944] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [e3a733] | +2 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [9e3944] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [f27273] | +4 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [9e3944] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [e7ae81] | +3 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [9e3944] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [a9589c] | +2 | `yes` |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure P | OpenTheory.Assumptions.Sampling.IID P S ∧ Meas… [bf8126] | +5 | `yes` |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure P | 2 ≤ k ∧ 0 < P E ∧ MeasurableSet E ∧ P E < 1 ∧… [b5b35c] | +11 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.po… [da9899] | OpenTheory.Assumptions.Population.Uniform s.po… [d08f54] | +2 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Nonneg s.loss… [160ad4] | OpenTheory.Assumptions.Objective.Bounded01 s.l… [1542b7] | +2 | `non-tree` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [eb366f] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [1c615b] | +2 | `yes` |
+| `ctx_setting_iid` | ∑ j, ℓ x j ^ 2 ≤ r | ∑ j, ℓ x j ^ 2 ≤ r ∧ 0 ≤ r | +4 | `yes` |
+| `ctx_setting_iid` | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 < r ∧ 0 ≤… [71347e] | ∀ (c : β) (j : γ), OpenTheory.Generative.Empir… [1dcb5f] | +4 | `yes` |
+| `ctx_setting_iid` | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 < r ∧ 0 ≤… [71347e] | ∀ (i : Fin k), ∑ c, (f i).2 c ^ 2 ≤ r_2 ^ 2 ∧… [025aee] | +10 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Objective.ZeroOne s.los… [8548a3] | +4 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Objective.ZeroOne s.los… [d1e7d0] | +3 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [508de1] | +5 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [0d1031] | +10 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.ZeroOne s.loss | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [5790c1] | +13 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [508de1] | +7 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [696b96] | +2 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [0d1031] | +12 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [de1a02] | +12 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [7f779b] | +5 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [1054d4] | +9 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [5790c1] | +15 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [8a8cfe] | +10 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [d16849] | +16 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [4d1fb8] | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [d007cc] | +9 | `non-tree` |
+| `ctx_setting_iid` | r ≤ 1 | 0 ≤ r ∧ r ≤ 1 | +4 | `yes` |
+| `ctx_setting_iid` | 0 < k ∧ 0 < k_1 ∧ 0 ≤ r | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 0 < r ∧ 0 < r_1 | +7 | `non-tree` |
 | `ctx_setting_iid` | OpenTheory.IsRademacherVec f | OpenTheory.IsRademacherSignVec f | +3 | `yes` |
-| `ctx_setting_iid` | 0 < Fintype.card α ∧ n ≤ Fintype.card α | ProbabilityTheory.IsFiniteKernel κ ∧ 0 < Finty… [49642f] | +7 | `non-tree` |
-| `ctx_setting_iid` | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [734cb6] | ∀ (s : StatLean.StatisticalLearning.Sample β n… [c74411] | +2 | `yes` |
-| `ctx_setting_iid` | NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_1 | NeZero k ∧ k_2 ≤ k_1 ∧ 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | +4 | `non-tree` |
-| `ctx_setting_iid` | Nonempty α | v_Chain.IgnoresPast ∧ v_Chain.IdenticalSteps ∧… [9f9458] | +4 | `yes` |
-| `ctx_setting_iid` | Nonempty α | OpenTheory.Assumptions.Architecture.Temperatur… [1e517c] | +4 | `yes` |
-| `ctx_setting_iid` | Nonempty α | Nonempty α ∧ OpenTheory.Assumptions.Task.Deter… [f8697d] | +1 | `non-tree` |
-| `ctx_setting_iid` | Nonempty α | OpenTheory.Assumptions.Population.Uniform μ ∧ Nonempty α | +3 | `non-tree` |
-| `ctx_setting_iid` | Nonempty α | OpenTheory.Assumptions.Population.Uniform s.po… [15b77c] | +2 | `non-tree` |
-| `ctx_setting_iid` | Nonempty α | Nonempty α ∧ 0 < k | +4 | `non-tree` |
-| `ctx_setting_iid` | Nonempty α | OpenTheory.Assumptions.Architecture.Greedy f ∧… [6ca303] | +2 | `yes` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [c487f6] | +12 | `non-tree` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n | ∀ h ∈ v_Finset, Measurable (supervisedLossClas… [f5c789] | +3 | `yes` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [f9df49] | +9 | `non-tree` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n | OpenTheory.Assumptions.Sampling.WithoutReplace… [ec00c7] | +15 | `non-tree` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n | OpenTheory.Assumptions.Sampling.WithoutReplace… [b32060] | +3 | `yes` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n | ∀ (h : α), Measurable (ℓ h) ∧ ∀ (h : α) (z : β… [087be7] | +5 | `yes` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n | ∀ h ∈ v_Finset, ∀ (z : α), ℓ h z ∈ Set.Icc 0 1… [0ce56f] | +6 | `non-tree` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [d93c0d] | +9 | `non-tree` |
-| `ctx_setting_iid` | 0 < r ∧ 1 ≤ n | ∀ (h : OpenTheory.QuantizedMLP.Code k k_1), Me… [d67f6f] | +4 | `yes` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | ∀ (h : α), Measurable (ℓ h) ∧ ∀ (h : α), 0 < f… [7f95b9] | +14 | `non-tree` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | ∀ (z : β), ℓ x z = 0 ∨ ℓ x z = 1 ∧ MeasureTheo… [57d50f] | +3 | `yes` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | OpenTheory.Assumptions.Task.Deterministic κ f… [0a1855] | +3 | `yes` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | ∀ (h : α), Measurable (ℓ h) ∧ ∀ (h : α) (z : β… [087be7] | +10 | `non-tree` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | ∀ (z : α), f z ∈ Set.Icc (-r) r ∧ 0 < r ∧ 0 ≤… [07c0b3] | +9 | `non-tree` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [c70063] | +8 | `non-tree` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | OpenTheory.BinomialTail.binomCdf n k r ≤ r_1 *… [a7f9e4] | +9 | `non-tree` |
-| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [acb080] | +7 | `non-tree` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [ac8cba] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [0ca4da] | +1 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [ac8cba] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [1ec357] | +3 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [ac8cba] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [e2ccf0] | +2 | `yes` |
-| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [a51fdd] | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [7e5f7a] | +3 | `yes` |
-| `ctx_setting_iid` | NeZero k ∧ NeZero k_1 ∧ 0 ≤ r_3 ∧ 0 ≤ r ∧ 0 ≤… [a51fdd] | NeZero k ∧ NeZero k_1 ∧ ∀ (s : Fin (k_2 + k_3)… [1ed668] | +2 | `yes` |
-| `ctx_setting_iid` | 0 < r | r_2 ∈ Set.Icc 0 1 ∧ OpenTheory.PACBayes.catoni… [b7f849] | +8 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | 0 < r_2 ∧ Real.log (r_1 / r_2) / r ≤ ↑k ∧ 0 <… [7bd277] | +9 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [f506c6] | +14 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | ∀ (h : α), Measurable (ℓ h) ∧ ∀ (h : α), 0 < f… [7f95b9] | +11 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [3df181] | +16 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | r_2 < 1 ∧ 0 < r ∧ 0 ≤ r_2 ∧ r * r_1 < 1 ∧ 0 ≤… [aaa944] | +8 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | Real.log (r_1 / r_2) / r < ↑k ∧ 0 < r_2 ∧ r <… [b13b20] | +6 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [53c557] | +14 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | r_1 ∈ Set.Icc 0 1 ∧ 0 < r | +4 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | 0 < r_2 ∧ r < 1 ∧ Real.log (r_1 / r_2) / r ≤ ↑… [24299d] | +6 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | v_TwoLayerFactorState.a x ^ 2 < f x / 2 ∧ 0 <… [e90d74] | +10 | `non-tree` |
+| `ctx_setting_iid` | 0 < r | Real.log (r_1 / r_2) / r < ↑k ∧ 0 < r_2 ∧ r <… [1534e1] | +6 | `yes` |
+| `ctx_setting_iid` | 0 < r | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [de1a02] | +10 | `non-tree` |
 | `ctx_setting_iid` | 0 < r | 0 < k ∧ 0 < k_1 ∧ k_1 < k_2 ∧ 0 < r ∧ 0 < r_1 | +10 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | v_TwoLayerFactorState.a x ≤ √(f x) ∧ 0 < v_Two… [3e7bdd] | +7 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | ∀ (θ : α_3), 0 < f θ ∧ OpenTheory.Assumptions.… [99c804] | +14 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | ∀ (z : α), f z ∈ Set.Icc (-r) r ∧ 0 < r ∧ 0 ≤… [07c0b3] | +6 | `non-tree` |
+| `ctx_setting_iid` | 0 < r | ∀ h ∈ v_Finset, ∀ (z : α), ℓ h z ∈ Set.Icc 0 1… [44ee52] | +7 | `yes` |
 | `ctx_setting_iid` | 0 < r | 0 < r ∧ 1 ≤ k | +5 | `non-tree` |
-| `ctx_setting_iid` | 0 < r | 0 < r ∧ 1 ≤ n | +2 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [2fb1cf] | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_2 ∧ ∀ (y : β), ℓ… [c95c48] | +10 | `non-tree` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [2fb1cf] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (y : β), ℓ_… [283f36] | +7 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [2fb1cf] | Real.log ((∑ y, ∑ j, (ℓ_4 y j - r / (r + r_2)… [f042a0] | +6 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [947bb6] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [5e2d5c] | +2 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [947bb6] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [a010a9] | +4 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [947bb6] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [ac8cba] | +3 | `yes` |
-| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [947bb6] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [2fb1cf] | +2 | `yes` |
+| `ctx_setting_iid` | 0 < r | 0 < r_2 ∧ r < 1 ∧ Real.log (r_1 / r_2) / r ≤ ↑… [d7adb8] | +6 | `yes` |
+| `ctx_setting_iid` | 0 < r | ∀ (z : α), f z ∈ Set.Icc (-r) r ∧ 0 < r ∧ 0 ≤… [6f06ce] | +6 | `yes` |
+| `ctx_setting_iid` | 0 < r | v_TwoLayerFactorState.a x ≤ √(f x) ∧ 0 < v_Two… [360135] | +7 | `non-tree` |
+| `ctx_setting_iid` | 0 < r | OpenTheory.Assumptions.Sampling.WithoutReplace… [183777] | +16 | `non-tree` |
+| `ctx_setting_iid` | 0 < r | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [5790c1] | +13 | `non-tree` |
+| `ctx_setting_iid` | 0 < r | 0 < r_2 ∧ Real.log (r_1 / r_2) / r ≤ ↑k ∧ 0 <… [3406a8] | +9 | `yes` |
+| `ctx_setting_iid` | 0 < r | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [dee3c7] | +16 | `non-tree` |
+| `ctx_setting_iid` | 0 < r | r_1 ∈ Set.Icc 0 1 ∧ 0 < r | +4 | `yes` |
+| `ctx_setting_iid` | 0 < r | ∀ h ∈ v_Finset, Measurable (supervisedLossClas… [839e86] | +4 | `yes` |
+| `ctx_setting_iid` | 0 < r | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [70a9a6] | +14 | `non-tree` |
+| `ctx_setting_iid` | 0 < r | v_TwoLayerFactorState.a x ^ 2 < f x / 2 ∧ 0 <… [70ad22] | +10 | `non-tree` |
+| `ctx_setting_iid` | 0 < r | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [d16849] | +14 | `non-tree` |
+| `ctx_setting_iid` | 0 < r | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [121354] | +10 | `yes` |
+| `ctx_setting_iid` | 0 < r | r_2 < 1 ∧ 0 < r ∧ 0 ≤ r_2 ∧ r * r_1 < 1 ∧ 0 ≤… [dd9fad] | +8 | `non-tree` |
+| `ctx_setting_iid` | 0 < r | OpenTheory.Assumptions.Sampling.WithoutReplace… [3d0be8] | +4 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Sampling.WithoutReplace… [6fb097] | OpenTheory.Assumptions.Sampling.WithoutReplace… [db3ca3] | +1 | `yes` |
+| `ctx_setting_iid` | Nonempty α | v_Chain.IgnoresPast ∧ v_Chain.IdenticalSteps ∧… [dcd737] | +4 | `yes` |
+| `ctx_setting_iid` | Nonempty α | Nonempty α ∧ 0 < k | +4 | `non-tree` |
+| `ctx_setting_iid` | Nonempty α | OpenTheory.Assumptions.Architecture.Greedy f ∧… [5eb505] | +2 | `yes` |
+| `ctx_setting_iid` | Nonempty α | Nonempty α ∧ OpenTheory.Assumptions.Task.Deter… [36636e] | +1 | `non-tree` |
+| `ctx_setting_iid` | Nonempty α | OpenTheory.Assumptions.Population.Uniform s.po… [da9899] | +2 | `non-tree` |
+| `ctx_setting_iid` | Nonempty α | OpenTheory.Assumptions.Architecture.Temperatur… [b10c62] | +4 | `yes` |
+| `ctx_setting_iid` | Nonempty α | OpenTheory.Assumptions.Population.Uniform μ ∧ Nonempty α | +3 | `yes` |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [dde844] | +8 | `non-tree` |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | OpenTheory.Assumptions.Task.Deterministic κ f… [311ab4] | +3 | `yes` |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | ∀ (z : α), f z ∈ Set.Icc (-r) r ∧ 0 < r ∧ 0 ≤… [6f06ce] | +9 | `non-tree` |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [610f6a] | +7 | `yes` |
+| `ctx_setting_iid` | MeasureTheory.IsProbabilityMeasure μ | OpenTheory.BinomialTail.binomCdf n k r ≤ r_1 *… [218b68] | +9 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | Real.log (r_1 / r_2) / r < ↑k ∧ 0 < r_2 ∧ r <… [1534e1] | +6 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | 0 ≤ r ∧ 0 ≤ r_2 ∧ 0 ≤ r_1 | +2 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [116273] | +7 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | 0 < r_2 ∧ r < 1 ∧ Real.log (r_1 / r_2) / r ≤ ↑… [d7adb8] | +6 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | ∀ (z : α), f z ∈ Set.Icc (-r) r ∧ 0 < r ∧ 0 ≤… [6f06ce] | +6 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | ∀ (c : β) (j : γ), OpenTheory.Generative.Empir… [4e46bc] | +10 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_1 ∧ 0 < r ∧ 0 ≤… [71347e] | +9 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f… [cc8d48] | +10 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r ∧ 0 ≤ r_1 | 0 < r_2 ∧ Real.log (r_1 / r_2) / r ≤ ↑k ∧ 0 <… [3406a8] | +9 | `non-tree` |
+| `ctx_setting_iid` | n ≤ Fintype.card α | 0 < Fintype.card α ∧ n ≤ Fintype.card α | +3 | `yes` |
+| `ctx_setting_iid` | n ≤ Fintype.card α | OpenTheory.Assumptions.Sampling.WithoutReplace… [183777] | +19 | `non-tree` |
+| `ctx_setting_iid` | n ≤ Fintype.card α | OpenTheory.Assumptions.Sampling.WithoutReplace… [6fb097] | +4 | `non-tree` |
+| `ctx_setting_iid` | n ≤ Fintype.card α | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [15ce3b] | +6 | `non-tree` |
+| `ctx_setting_iid` | k ≤ Fintype.card α | k ≤ Fintype.card α ∧ ProbabilityTheory.IsMarkovKernel κ | +2 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.po… [53b44c] | OpenTheory.Assumptions.Sampling.WithoutReplace… [183777] | +19 | `non-tree` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform s.po… [53b44c] | OpenTheory.Assumptions.Population.Uniform s.po… [d08f54] | +7 | `non-tree` |
+| `ctx_setting_iid` | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [dfa59b] | ∀ g ∈ v_Finset, g ∈ E ∧ ∀ h ∈ E, Measurable (ℓ… [23c4e8] | +2 | `yes` |
+| `ctx_setting_iid` | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [70a9a6] | ∀ (k : Fin k_1), r * f k ≤ 1 / 2 ∧ ∀ (k : Fin… [82e21b] | +3 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Population.Uniform μ | OpenTheory.Assumptions.Population.Uniform μ ∧ Nonempty α | +6 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r ∧ r ≤ 1 | 0 < r_2 ∧ Real.log (r_1 / r_2) / r ≤ ↑k ∧ 0 <… [3406a8] | +7 | `non-tree` |
+| `ctx_setting_iid` | v_Finset.Nonempty | v_Finset.Nonempty ∧ ∃ hstar ∈ v_Finset, ∀ (t :… [a10e6d] | +2 | `yes` |
+| `ctx_setting_iid` | v_Finset.Nonempty | v_Finset.Nonempty ∧ OpenTheory.Generative.Expa… [00d07c] | +2 | `yes` |
+| `ctx_setting_iid` | v_Finset.Nonempty | ∀ h ∈ v_Finset, ∀ (z : α), ℓ h z ∈ Set.Icc 0 1… [44ee52] | +9 | `non-tree` |
+| `ctx_setting_iid` | v_Finset.Nonempty | ∀ (v : Fin k), 0 < f v ∧ v_Finset.Nonempty | +2 | `yes` |
+| `ctx_setting_iid` | v_Finset.Nonempty | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [dee3c7] | +18 | `non-tree` |
+| `ctx_setting_iid` | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [fa6df0] | ∀ (h : β), \|v_Dataset.empiricalRisk (ℓ h) ℓ_1… [6ef2fb] | +2 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | ∀ (θ : α), 0 ≤ f θ ∧ f θ ≤ r_1 ∧ ∀ (E : Set α)… [119143] | +7 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | 1 ≤ ↑v_Fin ∧ 0 ≤ r | +3 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | ‖v_Prod.1‖ ≤ r_1 ∧ 0 ≤ r ∧ ‖v_Parameters‖ ≤ 2… [7f4727] | +4 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ 0 < r_1 | +3 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | ∑ j, ℓ x j ^ 2 ≤ r ∧ 0 ≤ r | +3 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | ∀ (t : Fin k), 0 ≤ g t ∧ ∀ (t : Fin k), 0 ≤ f t ∧ 0 ≤ r | +4 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | ∀ (θ : γ), 0 ≤ f θ ∧ OpenTheory.Assumptions.Ob… [cd55a5] | +3 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ r ≤ r_1 | +2 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | OpenTheory.Assumptions.Sampling.IID s.law s.sa… [0d1031] | +12 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | ∀ (p₁ p₂ y : α), \|ℓ p₁ y - ℓ p₂ y\| ≤ r * ‖p₁… [d597a1] | +3 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | NeZero k ∧ 0 ≤ r ∧ 1 ≤ k_1 | +5 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ \|r_1\| ≤ r ∧ 1 ≤ k | +6 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | ‖x - y‖ ≤ r ∧ 0 ≤ r | +2 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | ∀ (h : β), Measurable (ℓ h) ∧ ∀ (h : β) (z : α… [610f6a] | +6 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | 0 < k ∧ 0 < k_1 ∧ 0 ≤ r | +5 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | 0 < r | +2 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ 0 ≤ r_1 | +2 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | OpenTheory.BinomialTail.binomCdf n k r ≤ r_1 *… [218b68] | +8 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | ∀ (a b : ℝ), \|f a - f b\| ≤ r * \|a - b\| | +1 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | v_Fin ≠ ⟨2 * ↑v_UniqueQueryPrompt.queryIdx + 1… [faa084] | +2 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ r ≤ 1 | +4 | `non-tree` |
+| `ctx_setting_iid` | 0 ≤ r | 0 ≤ r ∧ ‖v_Parameters_1‖ ≤ r | +2 | `yes` |
+| `ctx_setting_iid` | 0 ≤ r | ∀ (i : Fin k) (j : Fin k_1), \|v_Matrix i j\|… [543603] | +3 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [e7ae81] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [f0f675] | +3 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [e7ae81] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [b8873f] | +2 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [e7ae81] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [eb366f] | +1 | `yes` |
+| `ctx_setting_iid` | 2 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [952145] | +4 | `yes` |
+| `ctx_setting_iid` | 2 ≤ k | 5 ≤ k | +1 | `yes` |
+| `ctx_setting_iid` | 2 ≤ k | NeZero k ∧ 2 ≤ k | +3 | `non-tree` |
+| `ctx_setting_iid` | 2 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [7eb423] | +5 | `yes` |
+| `ctx_setting_iid` | 2 ≤ k | Nat.Prime k | +1 | `yes` |
+| `ctx_setting_iid` | 2 ≤ k | ∀ (vals : Fin k_1 → Fin k) (q : Fin k_1) (v :… [049875] | +2 | `yes` |
+| `ctx_setting_iid` | 2 ≤ k | 2 ≤ k ∧ 0 < P E ∧ MeasurableSet E ∧ P E < 1 ∧… [b5b35c] | +8 | `non-tree` |
+| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [15ce3b] | ProbabilityTheory.IsFiniteKernel κ ∧ 0 < Finty… [9034a7] | +4 | `non-tree` |
+| `ctx_setting_iid` | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [15ce3b] | ProbabilityTheory.IsFiniteKernel κ ∧ OpenTheor… [121354] | +7 | `non-tree` |
+| `ctx_setting_iid` | r ≤ r_1 | 0 ≤ r ∧ r ≤ r_1 | +4 | `non-tree` |
+| `ctx_setting_iid` | LipschitzWith c f | MeasureTheory.AEStronglyMeasurable (OpenTheory… [8d034c] | +4 | `yes` |
+| `ctx_setting_iid` | OpenTheory.Assumptions.Objective.Bounded01 ℓ | OpenTheory.Assumptions.Objective.ZeroOne ℓ | +1 | `yes` |
+| `ctx_setting_iid` | ∀ (x : α) (y : β), ℓ_2 x y = OpenTheory.Genera… [d75159] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [9e3944] | +3 | `yes` |
+| `ctx_setting_iid` | k_1 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [952145] | +8 | `non-tree` |
+| `ctx_setting_iid` | k_1 ≤ k | 0 < k ∧ k_1 ≤ k ∧ k_2 ≤ k | +6 | `non-tree` |
+| `ctx_setting_iid` | k_1 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [7eb423] | +9 | `non-tree` |
+| `ctx_setting_iid` | k_1 ≤ k | ∀ (p : OpenTheory.Generative.SequenceArchSepar… [32990d] | +2 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [a9589c] | Real.log ((∑ y, ∑ j, (ℓ_4 y j - r / (r + r_2)… [2131c4] | +6 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [a9589c] | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (y : β), ℓ_… [6b2f88] | +7 | `yes` |
+| `ctx_setting_iid` | ∀ (y : β), ℓ_1 (ℓ_3 y) = ℓ_3 y ∧ ∀ (x : α) (y… [a9589c] | ∀ (x : α), ∑ j, ℓ x j ^ 2 ≤ r_2 ∧ ∀ (y : β), ℓ… [5e69ba] | +10 | `non-tree` |
+| `ctx_setting_iid` | r_1 ∈ Set.Icc 0 1 | r_1 ∈ Set.Icc 0 1 ∧ 0 < r | +6 | `non-tree` |
 | `ctx_setting_wellposed` | ProbabilityTheory.IsMarkovKernel s.task | OpenTheory.Assumptions.Task.Deterministic s.task f | +2 | `yes` |
 | `ctx_setting_wellposed` | ProbabilityTheory.IsMarkovKernel s.task | OpenTheory.Assumptions.Population.Probability… [09dd30] | +3 | `yes` |
 | `ctx_setting_wellposed` | OpenTheory.Assumptions.Holds v_Region f ∧ Open… [5351e2] | OpenTheory.Assumptions.Holds v_Region f ∧ Open… [79d96b] | +1 | `yes` |

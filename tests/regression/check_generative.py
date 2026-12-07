@@ -847,8 +847,6 @@ def validate_graph(
     if check_views_on_disk:
         if not bridge_cards:
             errors.append("graph.json: bridge_cards[] must be populated from Bridge manifests")
-        if not spec_claims:
-            errors.append("graph.json: spec_claims[] must be populated from Specs manifests")
     for idx, bc in enumerate(bridge_cards):
         if not isinstance(bc, dict):
             errors.append(f"bridge_cards[{idx}]: must be an object")

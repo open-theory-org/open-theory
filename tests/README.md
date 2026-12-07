@@ -2,8 +2,6 @@
 
 | Folder | What | Run |
 | --- | --- | --- |
-| [conformance/](conformance/) | Honest certificates accepted, forgeries rejected | `tests/conformance/certified_accuracy.sh` (~2 min) |
-| [conformance/](conformance/) | `mlp-exact` / `pool` / `pool-witness` checks: kernel (`ot_kernel`) and compiled (`ot_check`) lanes agree | `python3 tests/conformance/fast_check.py`, `python3 tests/conformance/pool_check_lanes.py` |
 | [conformance/](conformance/) | `lake comparator` soundness and sandbox conformance | `python3 tests/conformance/comparator_conformance.py` |
 | [conformance/](conformance/) | Bridge testers on planted structure | `python3 tests/conformance/bridge/run.py` |
 | [integration/](integration/) | Certificate generators end to end | `python3 -m unittest discover -s tests/integration` |

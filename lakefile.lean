@@ -2,19 +2,21 @@ import Lake
 open Lake DSL
 
 package «open_theory» where
-  -- Lean / Mathlib 4.35.0. Blueprint lives in blueprint/ (leanblueprint).
+  -- Lean / Mathlib 4.35.0.
 
--- formal/: the mathematics, the claim templates and the soundness of every check.
+-- formal/: the mathematics library (`formal/core/`).
 -- `OpenTheory` is the root module (formal/OpenTheory.lean); `Core` owns formal/core/<Layer>/:
--- Checks → Foundations → Models → Assumptions → Properties → Theory → Bridge → Scopes → Specs, each importing only the layers
+-- Foundations → Models → Assumptions → Theory → Bridge → Atlas, each importing only the layers
 -- before it (tests/regression/check_layers.py).
+-- Certificate verifier Lean modules (`Checks`, `Exact`, `QuantizedMLP`, `Properties`,
+-- `Scopes`, `Specs`) and `ot_kernel`/`ot_check` live in `open-theory-verifier`.
 @[default_target]
 lean_lib «OpenTheory» where
   srcDir := "formal"
 
 lean_lib «Core» where
   srcDir := "formal/core"
-  globs := #[`Checks, `Foundations, `Models, `Assumptions, `Properties, `Theory, `Bridge, `Scopes, `Specs].map .andSubmodules
+  globs := #[`Foundations, `Models, `Assumptions, `Theory, `Bridge, `Atlas].map .submodules
 
 require TorchLean from git
   "https://github.com/lean-dojo/TorchLean.git" @ "1c08e752b722e3fd331bb487253ec5880ca0703c"
@@ -37,10 +39,6 @@ require mathlib from git
 lean_exe audit_axioms where
   root := `tools.audit_axioms
 
--- Certificate decision procedures as compiled code (core Lean only, no Mathlib).
-lean_exe ot_check where
-  root := `tools.kernel.ot_check
-
 -- Narrow, provenance-recorded StatLean port for finite-class PAC bounds.
 lean_lib StatLean where
   srcDir := "formal/vendors/StatLean"
@@ -49,8 +47,3 @@ lean_lib StatLean where
 -- (Courant–Fischer, Eckart–Young–Mirsky, Weyl, Davis–Kahan).
 lean_lib SLT where
   srcDir := "formal/vendors/SLT"
-
--- The kernel lane of the fast verifier: certificate checks from `Checks.Registry`, evaluated by
--- the kernel in a core-only environment.
-lean_exe ot_kernel where
-  root := `tools.kernel.kernel_check

@@ -26,13 +26,7 @@ allowed_categories = [
   "theory-defs",
 ]
 
-# 1. Auto-generated Mathlib / TorchLean assumption primitives (120 files, 100% audited by check_atlas.py)
-[[prefix_exclusion]]
-prefix = "Assumptions/Generated/"
-category = "generated-atlas"
-reason = "Auto-generated Mathlib/TorchLean primitive catalog (120 files), 100% audited separately by tools/atlas/coverage.json and tests/regression/check_atlas.py."
-
-# 2. Frozen Milestone 1 syntactic foundation definitions (used by Soundness, Milestone1, and CertifyGraph reflective proofs)
+# 1. Frozen Milestone 1 syntactic foundation definitions (used by Soundness, Milestone1, and CertifyGraph reflective proofs)
 [[file_exclusion]]
 path = "Foundations/Generative/Signature.lean"
 category = "m1-frozen-foundation"
@@ -88,26 +82,6 @@ reason = "Pure Init-only closed algebraic ClaimGrammar and canonical region spin
 path = "Foundations/Generative/ClaimAlgebra.lean"
 category = "foundation-infra"
 reason = "Pure Init-only 4-stage × 5-operator lifecycle ClaimAlgebra (v2, 756 claim forms, kernel-proved partition, 0 MetaM/unsafe/partial)."
-
-[[file_exclusion]]
-path = "Checks/Bits.lean"
-category = "checks-defs"
-reason = "Executable bit-encoding primitive for Layer-0 Checks."
-
-[[file_exclusion]]
-path = "Checks/Budget.lean"
-category = "checks-defs"
-reason = "Executable budget-accounting primitive for Layer-0 Checks."
-
-[[file_exclusion]]
-path = "Checks/PoolRate.lean"
-category = "checks-defs"
-reason = "Executable pool-rate checker primitive (verified via Specs/PoolRate in spec_claims[])."
-
-[[file_exclusion]]
-path = "Checks/Registry.lean"
-category = "checks-defs"
-reason = "Layer-0 executable checker registry glue."
 
 [[file_exclusion]]
 path = "Foundations/Arithmetic/Kronecker.lean"
@@ -172,17 +146,7 @@ reason = "Low-level Chernoff/Hoeffding concentration helpers."
 [[prefix_exclusion]]
 prefix = "Models/"
 category = "model-defs"
-reason = "Model representation definitions (TwoLayerNet, Torch.MLP, Grammar.Arch, Exact, QuantizedMLP, Attention, Residual, Transformer), exercised via ContextCanonical, Grammar.Properties, and all certified architecture/MLP theorems."
-
-[[file_exclusion]]
-path = "Properties/Basic.lean"
-category = "properties-defs"
-reason = "Layer-4 basic property predicates."
-
-[[file_exclusion]]
-path = "Properties/Prediction.lean"
-category = "properties-defs"
-reason = "Layer-4 prediction property predicates."
+reason = "Model representation definitions (TwoLayerNet, Torch.MLP, Grammar.Arch, Attention, Residual, Transformer), exercised via ContextCanonical, Grammar.Properties, and all certified architecture/MLP theorems."
 
 [[file_exclusion]]
 path = "Theory/Representation/Gram.lean"

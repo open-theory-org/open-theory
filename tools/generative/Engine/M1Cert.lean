@@ -3,7 +3,7 @@ import Foundations.Generative.Enumerate
 import Assumptions.Generative.Isolation
 import Theory.Generative.Milestone1
 import Bridge.Generative.Rules
-import Specs.Generative.SpecClaimsManifest
+import Atlas.Generative.SpecClaimsManifest
 import Engine.Types
 import Engine.KernelCert
 

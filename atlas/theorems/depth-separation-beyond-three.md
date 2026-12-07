@@ -3,7 +3,7 @@ id = "depth-separation-beyond-three"
 quantity = "T2"
 modality = "lower"
 status = "open"
-region = ["lipschitz", "continuous-uniform", "deep-mlp", "gen-torch-activation-activation-relu", "depth-le", "width-le"]
+region = ["lipschitz", "continuous-uniform", "deep-mlp", "activations-are", "depth-le", "width-le"]
 region_lean = "informal"
 lean = []
 references = [{ key = "telgarsky2021dlt", relation = "poses" }, { key = "vardi2020smallweights", relation = "background" }]

@@ -278,19 +278,25 @@ theorem witness_resnet_contraction_and_attention_risk :
 
 /-- **Non-vacuity witness for `Assumptions.Canonical` and `ContextCanonical`**:
 instantiates standard Borel `Bool` sequence rollout disintegration (`seqRollout_canonical`) and
-proves exact parameter-count equality between `Grammar.Zoo.mlp` and `QuantizedMLP.digits16`. -/
+verifies semantic agreement between `TwoLayerNet` and `Torch.legacyForward`. -/
 theorem witness_context_canonical_and_model_bridge :
     ∃ (ρ : Measure (Fin (1 + 1) → Bool)) (prompt : Measure (Fin 1 → Bool))
-      (κ : SeqChain Bool 1 1) (a : OpenTheory.QuantizedMLP.Arch),
+      (κ : SeqChain Bool 1 1) (net : OpenTheory.TwoLayerNet 1 1) (x : Fin 1 → ℝ),
       IsProbabilityMeasure ρ ∧
       seqRolloutLaw prompt κ = ρ ∧
-      OpenTheory.Grammar.Arch.numParams
-        (NN.GraphSpec.Models.mlpParams a.inputs a.hidden a.classes) = a.parameterCount := by
+      TorchLean.Tensor.getScalar (OpenTheory.Torch.legacyForward net (OpenTheory.Torch.vector x)) 0 =
+        net.forward x := by
   let ρ : Measure (Fin (1 + 1) → Bool) := Measure.dirac (fun _ => false)
   have hprob : IsProbabilityMeasure ρ := inferInstance
   obtain ⟨prompt, κ, _, _, hseq⟩ := seqRollout_canonical (L := 1) (H := 1) ρ
-  refine ⟨ρ, prompt, κ, OpenTheory.QuantizedMLP.digits16, hprob, hseq, ?_⟩
-  exact grammar_mlp_numParams_eq_quantizedMLP OpenTheory.QuantizedMLP.digits16
+  let act : OpenTheory.ActivationFunction :=
+    { σ := id
+      differentiable := differentiable_id
+      lipschitz := ⟨1, fun x y => by simp⟩ }
+  let net : OpenTheory.TwoLayerNet 1 1 :=
+    { W₁ := 0, W₂ := 0, act := act }
+  let x : Fin 1 → ℝ := fun _ => 0
+  exact ⟨ρ, prompt, κ, net, x, hprob, hseq, twoLayerNet_eq_torch_legacyForward net x⟩
 
 /-- **Domain-matched non-vacuity witness for `OperatorNorm` (`gordonThreshold`, `subGaussianOpTail`)**:
 instantiates concrete `2 × 2` matrix dimensions and `t₁ = 2 ≤ t₂ = 3`, proving `0 < gordonThreshold`,

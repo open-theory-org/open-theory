@@ -3,7 +3,7 @@
 ```text
 formal/      PROVE       Lean library OpenTheory: math, `Checks` decision procedures, `Specs` soundness theorems
 atlas/       MAP         assumptions × theorems × bridge: Lean-certified graph, primitives, instances, open frontiers
-tools/       GOVERN      axiom audit (`tools/audit_axioms.lean`), `lake comparator` glue, `ot_kernel`/`ot_check`,
+tools/       GOVERN      axiom audit (`tools/audit_axioms.lean`), `lake comparator` glue,
                          generative atlas, local stdio MCP (`tools/mcp/`) for Lean proof-authoring agents
 tests/       QUALITY     conformance, integration, regression
 docs/        EXPLAIN     concepts, tutorials, architecture, contributing, PLAN, references.bib
@@ -36,7 +36,7 @@ Only the kernel and the Lean statements are trusted by the verifier. Third-party
 
 **Lean layout.**
 
-- `lakefile.lean` builds the root module `OpenTheory` (`formal/OpenTheory.lean`), the layer modules (`Checks.…`, `Foundations.…`, `Models.…`, `Assumptions.…`, `Properties.…`, `Theory.…`, `Bridge.…`, `Scopes.…`, `Specs.…`) from `formal/core/`, and the executables `audit_axioms`, `ot_check`, and `ot_kernel`. Concrete certificate bundles live in `open-theory-certifier` and are checked dynamically by `open-theory-verifier`.
-- `formal/core/` is layered bottom-up: Checks → Foundations → Models → Assumptions → Properties → Theory → Bridge → Scopes → Specs. `Checks` imports only Lean's core, so certificate checks run in a tiny kernel environment. A module imports only its own layer and earlier ones. See [formal/README.md](../../formal/README.md).
+- `lakefile.lean` builds the root module `OpenTheory` (`formal/OpenTheory.lean`), the 6 core mathematical layer modules (`Foundations.…`, `Models.…`, `Assumptions.…`, `Theory.…`, `Bridge.…`, `Atlas.…`) from `formal/core/`, and the `audit_axioms` executable. The Lean certificate-verifier runtime (`Checks`, `Exact`, `QuantizedMLP`, `Properties`, `Scopes`, `Specs`) and `ot_kernel`/`ot_check` executables live in `open-theory-verifier`; concrete certificate bundles live in `open-theory-certifier`.
+- `formal/core/` enforces the strict 6-layer bottom-up DAG: Foundations → Models → Assumptions → Theory → Bridge → Atlas. A module imports only its own layer and earlier ones. See [formal/README.md](../../formal/README.md).
 - The vendored ports are in `formal/vendors/`.
-- The axiom-audit executable is `tools/audit_axioms.lean`, and the fast certificate-check executables (`ot_kernel`, `ot_check`) live in `tools/kernel/`.
+- The axiom-audit executable is `tools/audit_axioms.lean`.

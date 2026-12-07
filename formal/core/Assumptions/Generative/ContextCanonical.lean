@@ -4,8 +4,6 @@ import Assumptions.Generative.Contexts
 import Models.Basic
 import Models.Torch
 import Models.Grammar.Feedforward
-import Models.Exact.MLP
-import Models.QuantizedMLP.Basic
 
 /-! # Canonical Representation Completeness for L3 Contexts & Model Unification Bridges
 
@@ -35,9 +33,9 @@ context families (`Assumptions/Generative/Contexts.lean`):
    `scaleContext_canonical`):**
    Simultaneous canonical representations for paired settings and index-wise `Filter` families.
 6. **Model Unification Bridges:**
-   Connects `Models.Grammar.Zoo.mlp`, `Models.Torch.MLP`, `Models.Exact.reluMLP`,
-   `Models.QuantizedMLP.Arch`, and `Models.Basic.TwoLayerNet` semantically and by exact parameter
-   count without duplicating downstream proofs.
+   Connects `Models.Grammar.Zoo.mlp`, `Models.Torch.MLP`, and `Models.Basic.TwoLayerNet`
+   semantically without duplicating downstream proofs (exact integer / quantized verifier
+   bridges live in `open-theory-verifier`).
 -/
 
 noncomputable section
@@ -473,45 +471,7 @@ theorem scaleContext_canonical {ι : Type u} {X Y O : Type v}
     fun i => ⟨hg_task i, hmap_task i⟩,
     fun i => ⟨hκ_markov i, hκ_eq i⟩⟩
 
-/-! ## 6. Unified Model Representation Bridges (`Grammar.Arch` ↔ `Torch.MLP` ↔ `Exact` ↔ `QuantizedMLP` ↔ `TwoLayerNet`) -/
-
-/-- Exact parameter-count equivalence between `OpenTheory.QuantizedMLP.Arch` and the TorchLean /
-`Models.Grammar.Zoo.mlp` parameter ABI (`NN.GraphSpec.Models.mlpParams`). -/
-theorem grammar_mlp_numParams_eq_quantizedMLP (a : OpenTheory.QuantizedMLP.Arch) :
-    OpenTheory.Grammar.Arch.numParams
-      (NN.GraphSpec.Models.mlpParams a.inputs a.hidden a.classes) = a.parameterCount := by
-  simp only [OpenTheory.Grammar.Arch.numParams, OpenTheory.Grammar.ParamMap.numParams,
-    NN.GraphSpec.Models.mlpParams, OpenTheory.QuantizedMLP.Arch.parameterCount,
-    TorchLean.Shape.size, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
-  ring
-
-/-- Convert exact integer linear-layer parameters `(θ₁, θ₂)` of `Exact.reluMLP d [m] o` into a
-real-valued `OpenTheory.Torch.MLP d m o`. -/
-def exactMLPToTorchMLP (d m o : ℕ) (θ₁ θ₂ : OpenTheory.Exact.LinearParams) :
-    OpenTheory.Torch.MLP d m o where
-  first :=
-    { weights := TorchLean.Tensor.dim fun i : Fin m => OpenTheory.Exact.vec d (θ₁.1.getD i [])
-      bias := OpenTheory.Exact.vec m θ₁.2 }
-  second :=
-    { weights := TorchLean.Tensor.dim fun i : Fin o => OpenTheory.Exact.vec m (θ₂.1.getD i [])
-      bias := OpenTheory.Exact.vec o θ₂.2 }
-
-/-- **Unified 3-way MLP semantic equivalence**: for every integer-weighted single-hidden-layer ReLU
-MLP `θ = ((θ₁, ()), θ₂)` and every real input `x : Tensor ℝ [d]`, `Exact.reluMLP d [m] o`,
-`Models.Grammar.Zoo.mlp d m o`, and `OpenTheory.Torch.MLP.forward` compute the exact same real
-output tensor. -/
-theorem exactReluMLP_eq_grammar_and_torch_mlp (d m o : ℕ)
-    (θ₁ θ₂ : OpenTheory.Exact.LinearParams) (x : TorchLean.Tensor ℝ [d]) :
-    (OpenTheory.Exact.reluMLP d [m] o).eval ((θ₁, ()), θ₂) x =
-      (OpenTheory.Grammar.Zoo.mlp d m o).apply
-        (OpenTheory.Grammar.Zoo.torchMlpParams (exactMLPToTorchMLP d m o θ₁ θ₂)) x ∧
-    (OpenTheory.Exact.reluMLP d [m] o).eval ((θ₁, ()), θ₂) x =
-      (exactMLPToTorchMLP d m o θ₁ θ₂).forward x := by
-  have hEq :
-      (OpenTheory.Exact.reluMLP d [m] o).eval ((θ₁, ()), θ₂) x =
-        (exactMLPToTorchMLP d m o θ₁ θ₂).forward x := by
-    rfl
-  exact ⟨hEq.trans (OpenTheory.Grammar.Zoo.mlp_torch_eq _ x).symm, hEq⟩
+/-! ## 6. Unified Model Representation Bridge (`TwoLayerNet` ↔ `Torch.MLP`) -/
 
 /-- **Smooth `TwoLayerNet` ↔ TorchLean semantic bridge**: every `OpenTheory.TwoLayerNet d m`
 computes the exact same scalar prediction as `OpenTheory.Torch.legacyForward`. -/

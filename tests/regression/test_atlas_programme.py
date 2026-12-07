@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 
-PATH = Path(__file__).resolve().parents[2] / "tools" / "atlas" / "programme.py"
+PATH = Path(__file__).resolve().parent / "programme.py"
 SPEC = importlib.util.spec_from_file_location("atlas_programme", PATH)
 PROGRAMME = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PROGRAMME)

@@ -22,21 +22,21 @@ The current methods and their levels are listed in [open-theory-verifier/catalog
 
 **Flagship:** [examples/certified_accuracy](https://github.com/open-theory-org/open-theory-certifier/tree/main/examples/certified_accuracy) in open-theory-certifier. It is a
 population-error certificate for a trained network, and the Lean kernel accepts it only if it is true.
-It accepts the honest claim and rejects four forgeries (`tests/conformance/certified_accuracy.sh`).
+It accepts the honest claim and rejects four forgeries (`open-theory-verifier/tests/conformance/certified_accuracy.sh`).
 
 ## Layout
 
 ```text
-formal/      PROVE       Lean (`formal/core/<Layer>/`): Checks → Foundations → Models → Assumptions →
-                         Properties → Theory → Bridge → Scopes → Specs
+formal/      PROVE       Lean (`formal/core/<Layer>/`): Foundations → Models → Assumptions →
+                         Theory → Bridge → Atlas
 atlas/       MAP         Lean-certified assumption space, theorem space, bridge overlay, and open frontiers
-tools/       GOVERN      axiom audit (`tools/audit_axioms.lean`), `lake comparator` glue, `ot_kernel`/`ot_check`,
+tools/       GOVERN      axiom audit (`tools/audit_axioms.lean`), `lake comparator` glue,
                          generative atlas, local stdio MCP for Lean proof authoring (`tools/mcp/`)
 tests/       QUALITY     conformance, integration, regression
 docs/        EXPLAIN     concepts, tutorials, architecture, contributing, PLAN, references.bib
 ```
 
-Three repositories sit next to this one: [open-theory-verifier](https://github.com/open-theory-org/open-theory-verifier) holds the verification standard (`specs/`), method/guarantee assurance catalog (`catalog/`), standalone certificate verifier (`ot verify` CLI), and Python SDK; [open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier) holds the reference certifier methods, `ot-certify` CLI, and worked examples; and `open-theory-research` holds experiments, literature and hypotheses (experimental by definition).
+Three repositories sit next to this one: [open-theory-verifier](https://github.com/open-theory-org/open-theory-verifier) holds the verification standard (`specs/`), method/guarantee assurance catalog (`catalog/`), Lean certificate runtime (`Checks`, `Exact`, `QuantizedMLP`, `Properties`, `Scopes`, `Specs`, `ot_kernel`, `ot_check`), standalone certificate verifier (`ot verify` CLI), and Python SDK; [open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier) holds the reference certifier methods, `ot-certify` CLI, and worked examples; and `open-theory-research` holds experiments, literature and hypotheses (experimental by definition).
 
 Details: [docs/architecture/repository.md](docs/architecture/repository.md). Roadmap: [docs/PLAN.md](docs/PLAN.md).
 
@@ -47,10 +47,10 @@ curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf 
 lake exe cache get
 lake build
 lake env lean --run tools/audit_axioms.lean   # no sorry, standard axioms only
-python3 tests/regression/check_layers.py                         # 9-layer DAG + reachability
+python3 tests/regression/check_layers.py                         # 6-layer DAG + reachability
 git clone https://github.com/open-theory-org/open-theory-certifier ../open-theory-certifier # reference certifier & examples
-git clone https://github.com/open-theory-org/open-theory-verifier ../open-theory-verifier   # specs, catalog, and `ot verify` verifier
-tests/conformance/certified_accuracy.sh                          # 1 accept, 4 rejects (~2 min)
+git clone https://github.com/open-theory-org/open-theory-verifier ../open-theory-verifier   # Lean verifier runtime, specs, catalog, and `ot verify`
+../open-theory-verifier/tests/conformance/certified_accuracy.sh  # 1 accept, 4 rejects (~2 min)
 python3 ../open-theory-verifier/tests/regression/check_catalog.py    # assurance levels hold
 python3 ../open-theory-verifier/tests/regression/check_specs.py      # specs coverage holds
 python3 ../open-theory-verifier/tests/conformance/heldout_verify.py  # ot verify: 1 accept, 14 rejects (~3 min)

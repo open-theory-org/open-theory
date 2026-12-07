@@ -206,7 +206,7 @@ private def isLocalProjectMod (modName : String) : Bool :=
   modName.startsWith "Models." || modName.startsWith "Assumptions." ||
   modName.startsWith "Properties." || modName.startsWith "Theory." ||
   modName.startsWith "Bridge." || modName.startsWith "Scopes." ||
-  modName.startsWith "Specs." || modName.startsWith "StatLean."
+  modName.startsWith "Atlas." || modName.startsWith "StatLean."
 
 /-- Audit ALL constants occurring in an `Expr` (e.g., `sc.value ∪ sc.type` after `MetaM` synthesis,
 catching any `synthInstance?`-pulled instance or coercion carrying `sorryAx`, `unsafe`,

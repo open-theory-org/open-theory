@@ -9,9 +9,8 @@ Guarantees ZERO silent blind spots across the entire formal repository (100% tas
 2. 100% of `formal/core/Bridge/**/*.lean` modules MUST be backed directly by Lean-certified
    declarations in `atlas/graph.json` (zero Bridge files excluded; zero regex over static registries).
 3. 100% of `atlas/bridge/*.md` cards MUST appear in `atlas/graph.json`'s `bridge_cards[]`.
-4. All Lean-certified `spec_claims[]` from `formal/core/Specs/Generative/SpecClaimsManifest.lean`
-   MUST appear in `atlas/graph.json` (and match `specs/claims/*.md` when `open-theory-verifier`
-   is checked out locally).
+4. Any Lean-certified `spec_claims[]` in `atlas/graph.json` MUST be kernel-certified
+   (certificate specs live in `open-theory-verifier`).
 5. 100% of `atlas/programme/scope.toml` profiles and `atlas/programme/claims.toml` targets
    MUST be mapped dynamically in `atlas/views/programme-coverage.json`, with every referenced
    `certified_sequent_id` genuinely `proved-nonvacuous` & `certified_by_lean == true` in
@@ -365,28 +364,13 @@ def run_coverage_gate(
     if missing_bc:
         errors.append(f"graph.json: missing atlas/bridge/*.md cards from bridge_cards[]: {missing_bc}")
 
-    # 4. Check Lean-certified spec_claims[] in graph.json (and cross-check verifier specs/claims/ if present)
+    # 4. Validate any Lean-certified spec_claims[] in graph.json (certificate specs live in open-theory-verifier)
     graph_spec_entries = [c for c in graph.get("spec_claims", []) if isinstance(c, dict) and c.get("id")]
     graph_spec_claims = {c["id"] for c in graph_spec_entries}
-    if not graph_spec_claims:
-        errors.append("graph.json: spec_claims[] is empty (expected SpecClaimsManifest entries)")
     uncertified_sc = sorted(c["id"] for c in graph_spec_entries if not c.get("certified_by_lean"))
     if uncertified_sc:
         errors.append(f"graph.json: uncertified spec_claims[] entries: {uncertified_sc}")
-
-    verifier_env = os.environ.get("OPENTHEORY_VERIFIER")
-    spec_dirs = [SPEC_CLAIMS_DIR]
-    if verifier_env:
-        spec_dirs.append(Path(verifier_env) / "specs" / "claims")
-    spec_dirs.append(ROOT.parent / "open-theory-verifier" / "specs" / "claims")
-    spec_claims_dir = next((d for d in spec_dirs if d.is_dir()), None)
-    if spec_claims_dir is not None:
-        disk_spec_claims = sorted(p.stem for p in spec_claims_dir.glob("*.md") if p.name != "README.md")
-        missing_sc = sorted(set(disk_spec_claims) - graph_spec_claims)
-        if missing_sc:
-            errors.append(f"graph.json: missing specs/claims/*.md cards from spec_claims[]: {missing_sc}")
-    else:
-        disk_spec_claims = sorted(graph_spec_claims)
+    disk_spec_claims = sorted(graph_spec_claims)
 
     # 5. Check 100% of atlas/programme/{scope,claims}.toml mapped dynamically & every linked sequent verified
     scope_data = tomllib.loads(PROG_SCOPE_PATH.read_text(encoding="utf-8"))

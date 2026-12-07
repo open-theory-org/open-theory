@@ -3,7 +3,7 @@ id = "universal-approximation"
 quantity = "T2"
 modality = "upper"
 status = "published"
-region = ["continuous", "two-layer", "gen-torch-activation-activation-sigmoid", "bounded-support"]
+region = ["continuous", "two-layer", "activations-are", "bounded-support"]
 region_lean = "informal"
 lean = []
 references = [{ key = "cybenko1989approximation", relation = "proves" }, { key = "telgarsky2021dlt", relation = "background" }]

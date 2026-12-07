@@ -13,8 +13,7 @@ Zero compile-time imports of `Theory/*`, `Bridge/*`, `Specs/*`, or any task inst
    `KernelCert.auditManifestDecl` BEFORE `env.evalConstCheck`, and collects all decentralized
    manifest hints in deterministic `(moduleName, declName)` order.
 3. Uncapped scan of ALL public clean `.thmInfo` across OpenTheory Core layers (excluding
-   `Assumptions.Generated.*` and frozen M1 `Theory.Generative.{Rules,Milestone1}`) plus pinned
-   Mathlib KL/TV anchors.
+   frozen M1 `Theory.Generative.{Rules,Milestone1}`) plus pinned Mathlib KL/TV anchors.
 4. Builds the unified acyclic context DAG (universal Layer 1 + manifest/auto-discovered instance
    contexts), synchronizes `active_structs` safely without violating weak-context isolation
    (`#22` #4), and discovers witnesses, countermodels, and `OpenFrontier_*` conjectures.
@@ -41,8 +40,7 @@ unsafe def loadOpenTheoryEnv : IO Environment := do
 /-! ## 1. Dynamic Module & Declaration Filters -/
 
 def isCoreScanModule (modName : String) : Bool :=
-  if modName.startsWith "Assumptions.Generated." then false
-  else if modName == "Theory.Generative.Rules" || modName == "Theory.Generative.Milestone1" then false
+  if modName == "Theory.Generative.Rules" || modName == "Theory.Generative.Milestone1" then false
   else if modName == "Foundations.Generative.AtlasMeta" then false
   else if modName.startsWith "Foundations.Generative." then false
   else if modName == "Assumptions.Generative.Semantics" ||
@@ -57,7 +55,7 @@ def isCoreScanModule (modName : String) : Bool :=
     modName.startsWith "Theory." ||
     modName.startsWith "Bridge." ||
     modName.startsWith "Scopes." ||
-    modName.startsWith "Specs."
+    modName.startsWith "Atlas."
 
 def mathlibAnchorDecls : List (Name × List String) :=
   [ (`InformationTheory.klDiv_nonneg, ["mathlib", "kl-divergence"]),

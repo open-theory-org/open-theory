@@ -7,12 +7,10 @@ or runs their code.
     python3 claims.py --base BASE_DIR --head HEAD_DIR --out OUT_DIR
 
 Claims are extracted directly from Lean sources under `formal/core/` (no blueprint required):
-every public (non-`private`) `theorem` or `lemma` declared on the base outside
-`formal/core/Assumptions/Generated/` is claimed whenever it is complete (no `sorry`/`admit`/
-`native_decide`) on the base, or newly completed on the head. Generated atlas modules under
-`formal/core/Assumptions/Generated/` are a pure function of Mathlib and `tools/atlas/generate.py`
-and are built and axiom-audited by `verify.yml`, not judged by comparator. Whether a claimed name
-is a theorem is decided by the base's sources, never by the pull request.
+every public (non-`private`) `theorem` or `lemma` declared on the base outside legacy
+`formal/core/Assumptions/Generated/` is claimed whenever it is complete (no
+`sorry`/`admit`/`native_decide`) on the base, or newly completed on the head. Whether a claimed
+name is a theorem is decided by the base's sources, never by the pull request.
 
 Fails (exit 1), before any Lean runs, when:
 - a theorem proved on the base was removed on the head;
@@ -39,7 +37,7 @@ from opentheory_mcp.lean_source import declarations, is_complete  # noqa: E402
 PERMITTED_AXIOMS = ["propext", "Quot.sound", "Classical.choice"]
 ROOT_MODULE = "ComparatorRoot"
 THEOREM_KINDS = {"theorem", "lemma"}
-CORE_PREFIX = "formal/core/"
+CORE_PREFIXES = ("formal/core/",)
 GENERATED_PREFIX = "formal/core/Assumptions/Generated/"
 
 # Source directories of the Lean libraries in lakefile.lean, longest first: a file's module name
@@ -80,7 +78,7 @@ def lean_index(root: Path, core_only: bool = False) -> dict[str, list[tuple[str,
             continue
         for path in sorted(top_dir.rglob("*.lean")):
             rel = path.relative_to(root).as_posix()
-            if core_only and not rel.startswith(CORE_PREFIX):
+            if core_only and not rel.startswith(CORE_PREFIXES):
                 continue
             if rel.startswith(GENERATED_PREFIX):
                 continue

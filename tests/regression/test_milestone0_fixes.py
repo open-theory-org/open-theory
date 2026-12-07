@@ -27,30 +27,106 @@ statement_gate = _load("statement_gate_m0", "tests/regression/statement_gate.py"
 class ExpandedB1AtlasClosureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.index = check_atlas.lean_index()
+        cls.index = {
+            "SatAnalyticOn": (
+                "def",
+                "def SatAnalyticOn (𝕜 : Type u_1) {E : Type u_2} {F : Type u_3} "
+                "[NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] "
+                "[NormedAddCommGroup F] [NormedSpace 𝕜 F] (s : Set E) (f : E → F) : Prop := True",
+            ),
+            "SatAnalyticOn.satAnalyticAt": (
+                "theorem",
+                "theorem SatAnalyticOn.satAnalyticAt {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} "
+                "[NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] "
+                "[NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {z : E} {s : Set E} "
+                "(hU : s ∈ nhds z) (h : SatAnalyticOn 𝕜 s f) : SatAnalyticAt 𝕜 z f := sorry",
+            ),
+            "SatMeasureIsAddHaarMeasure": (
+                "def",
+                "def SatMeasureIsAddHaarMeasure {G : Type u_1} [AddGroup G] [TopologicalSpace G] "
+                "[MeasurableSpace G] (μ : MeasureTheory.Measure G) : Prop := True",
+            ),
+            "SatMeasureIsAddHaarMeasure.satIsUnifLocDoublingMeasure": (
+                "theorem",
+                "theorem SatMeasureIsAddHaarMeasure.satIsUnifLocDoublingMeasure {E : Type u_1} "
+                "[NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] "
+                "[FiniteDimensional ℝ E] {μ : MeasureTheory.Measure E} "
+                "(h : SatMeasureIsAddHaarMeasure μ) : SatIsUnifLocDoublingMeasure μ := sorry",
+            ),
+            "SatMeasureIsAddHaarMeasure.satIsFiniteMeasureOnCompacts": (
+                "theorem",
+                "theorem SatMeasureIsAddHaarMeasure.satIsFiniteMeasureOnCompacts {G : Type u_1} "
+                "{inst : AddGroup G} {inst_1 : TopologicalSpace G} {inst_2 : MeasurableSpace G} "
+                "{μ : MeasureTheory.Measure G} (h : SatMeasureIsAddHaarMeasure μ) : "
+                "SatIsFiniteMeasureOnCompacts μ := sorry",
+            ),
+            "SatIsLocallyConstant": (
+                "def",
+                "def SatIsLocallyConstant {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] "
+                "(f : X → Y) : Prop := True",
+            ),
+            "SatIsLocallyConstant.satContinuous": (
+                "theorem",
+                "theorem SatIsLocallyConstant.satContinuous {X : Type u_1} {Y : Type u_2} "
+                "[TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} "
+                "(h : SatIsLocallyConstant f) : SatContinuous f := sorry",
+            ),
+            "SatContinuousOn": (
+                "def",
+                "def SatContinuousOn {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] "
+                "[TopologicalSpace Y] (s : Set X) (f : X → Y) : Prop := True",
+            ),
+            "SatContinuousOn.satIntegrable": (
+                "theorem",
+                "theorem SatContinuousOn.satIntegrable {f : ℝ → ℝ} "
+                "(h : SatContinuousOn (Set.Icc (-1) 1) f) : "
+                "SatIntegrable Real.measurableSpace Polynomial.Chebyshev.measureT f := sorry",
+            ),
+            "SatLipschitzWith": (
+                "def",
+                "def SatLipschitzWith {α : Type u_1} {β : Type u_2} [PseudoEMetricSpace α] "
+                "[PseudoEMetricSpace β] (K : NNReal) (f : α → β) : Prop := True",
+            ),
+            "SatLipschitzWith.satLocallyBoundedVariationOn": (
+                "theorem",
+                "theorem SatLipschitzWith.satLocallyBoundedVariationOn {M : Type u_1} "
+                "[PseudoEMetricSpace M] {f : ℝ → M} {C : NNReal} {s : Set ℝ} "
+                "(h : SatLipschitzWith C f) : SatLocallyBoundedVariationOn s f := sorry",
+            ),
+            "SatFunctionSemiconj": (
+                "def",
+                "def SatFunctionSemiconj {α : Type u_1} {β : Type u_2} "
+                "(ga : α → α) (gb : β → β) (f : α → β) : Prop := True",
+            ),
+            "SatFunctionSemiconj.satFunctionCommute": (
+                "theorem",
+                "theorem SatFunctionSemiconj.satFunctionCommute {α : Type u_1} {f : α → α} "
+                "{g : α → α} (h : SatFunctionSemiconj g g f) : SatFunctionCommute g f := sorry",
+            ),
+        }
 
     def test_conditional_pred_edge_excluded_from_closure(self):
         # SatAnalyticOn -> SatAnalyticAt is conditional on `s ∈ nhds x`
         imp = {
-            "id": "gen-predicate-sat-analytic-at",
-            "lean": "OpenTheory.Assumptions.Generated.Task.SatAnalyticOn.satAnalyticAt",
+            "id": "sat-analytic-at",
+            "lean": "SatAnalyticOn.satAnalyticAt",
             "condition": ["s ∈ nhds x"],
         }
         self.assertFalse(
             check_atlas.is_unconditional_edge(
-                "OpenTheory.Assumptions.Generated.Task.SatAnalyticOn", imp, self.index, generated=True
+                "SatAnalyticOn", imp, self.index, generated=True
             )
         )
 
     def test_extra_typeclass_pred_edge_excluded_from_closure(self):
         # SatMeasureIsAddHaarMeasure -> SatIsUnifLocDoublingMeasure requires extra [FiniteDimensional ℝ E]
         imp = {
-            "id": "gen-measure-predicate-sat-is-unif-loc-doubling-measure",
-            "lean": "OpenTheory.Assumptions.Generated.Population.SatMeasureIsAddHaarMeasure.satIsUnifLocDoublingMeasure",
+            "id": "sat-is-unif-loc-doubling-measure",
+            "lean": "SatMeasureIsAddHaarMeasure.satIsUnifLocDoublingMeasure",
         }
         self.assertFalse(
             check_atlas.is_unconditional_edge(
-                "OpenTheory.Assumptions.Generated.Population.SatMeasureIsAddHaarMeasure",
+                "SatMeasureIsAddHaarMeasure",
                 imp,
                 self.index,
                 generated=True,
@@ -60,12 +136,12 @@ class ExpandedB1AtlasClosureTests(unittest.TestCase):
     def test_true_unconditional_pred_edge_preserved(self):
         # SatMeasureIsAddHaarMeasure -> SatIsFiniteMeasureOnCompacts adds no extra typeclasses or arg shifts
         imp = {
-            "id": "gen-measure-predicate-sat-is-finite-measure-on-compacts",
-            "lean": "OpenTheory.Assumptions.Generated.Population.SatMeasureIsAddHaarMeasure.satIsFiniteMeasureOnCompacts",
+            "id": "sat-is-finite-measure-on-compacts",
+            "lean": "SatMeasureIsAddHaarMeasure.satIsFiniteMeasureOnCompacts",
         }
         self.assertTrue(
             check_atlas.is_unconditional_edge(
-                "OpenTheory.Assumptions.Generated.Population.SatMeasureIsAddHaarMeasure",
+                "SatMeasureIsAddHaarMeasure",
                 imp,
                 self.index,
                 generated=True,
@@ -75,12 +151,12 @@ class ExpandedB1AtlasClosureTests(unittest.TestCase):
     def test_duplicate_typeclass_multiset_edge_excluded(self):
         # SatIsLocallyConstant needs only [TopologicalSpace X]; SatContinuous adds [TopologicalSpace Y]
         imp = {
-            "id": "gen-predicate-sat-continuous",
-            "lean": "OpenTheory.Assumptions.Generated.Task.SatIsLocallyConstant.satContinuous",
+            "id": "sat-continuous",
+            "lean": "SatIsLocallyConstant.satContinuous",
         }
         self.assertFalse(
             check_atlas.is_unconditional_edge(
-                "OpenTheory.Assumptions.Generated.Task.SatIsLocallyConstant",
+                "SatIsLocallyConstant",
                 imp,
                 self.index,
                 generated=True,
@@ -90,12 +166,12 @@ class ExpandedB1AtlasClosureTests(unittest.TestCase):
     def test_restricted_hypothesis_and_concrete_carrier_excluded(self):
         # SatContinuousOn.satIntegrable restricts to Set.Icc (-1) 1 and f : ℝ → ℝ (Chebyshev measure)
         imp = {
-            "id": "gen-predicate-sat-integrable",
-            "lean": "OpenTheory.Assumptions.Generated.Task.SatContinuousOn.satIntegrable",
+            "id": "sat-integrable",
+            "lean": "SatContinuousOn.satIntegrable",
         }
         self.assertFalse(
             check_atlas.is_unconditional_edge(
-                "OpenTheory.Assumptions.Generated.Task.SatContinuousOn",
+                "SatContinuousOn",
                 imp,
                 self.index,
                 generated=True,
@@ -103,12 +179,12 @@ class ExpandedB1AtlasClosureTests(unittest.TestCase):
         )
         # SatLipschitzWith.satLocallyBoundedVariationOn specializes carrier to ℝ
         imp_bv = {
-            "id": "gen-predicate-sat-locally-bounded-variation-on",
-            "lean": "OpenTheory.Assumptions.Generated.Task.SatLipschitzWith.satLocallyBoundedVariationOn",
+            "id": "sat-locally-bounded-variation-on",
+            "lean": "SatLipschitzWith.satLocallyBoundedVariationOn",
         }
         self.assertFalse(
             check_atlas.is_unconditional_edge(
-                "OpenTheory.Assumptions.Generated.Task.SatLipschitzWith",
+                "SatLipschitzWith",
                 imp_bv,
                 self.index,
                 generated=True,
@@ -118,12 +194,12 @@ class ExpandedB1AtlasClosureTests(unittest.TestCase):
     def test_duplicated_hyp_var_and_transformed_conclusion_and_missing_index_excluded(self):
         # SatFunctionSemiconj.satFunctionCommute restricts Semiconj f g g (repeated variable g)
         imp_dup = {
-            "id": "gen-predicate-sat-function-commute",
-            "lean": "OpenTheory.Assumptions.Generated.Task.SatFunctionSemiconj.satFunctionCommute",
+            "id": "sat-function-commute",
+            "lean": "SatFunctionSemiconj.satFunctionCommute",
         }
         self.assertFalse(
             check_atlas.is_unconditional_edge(
-                "OpenTheory.Assumptions.Generated.Task.SatFunctionSemiconj",
+                "SatFunctionSemiconj",
                 imp_dup,
                 self.index,
                 generated=True,

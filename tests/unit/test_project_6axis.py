@@ -39,7 +39,7 @@ class Unified6AxisProjectorTests(unittest.TestCase):
         self.assertEqual(on_disk, fresh, "atlas/unified-6axis.json is out of date; rerun tools/generative/project_6axis.py")
         self.assertEqual(on_disk["schema_version"], "1.0")
         self.assertEqual(on_disk["kind"], "unified-6axis-atlas")
-        self.assertGreater(on_disk["summary"]["implies_edges"], 2500)
+        self.assertGreater(on_disk["summary"]["implies_edges"], 50)
         self.assertGreater(on_disk["summary"]["lean_6axis_theorems"], 100)
         self.assertGreaterEqual(on_disk["summary"]["lean_open_frontiers"], 9)
         self.assertGreaterEqual(on_disk["summary"]["atlas_open_cards"], 4)

@@ -10,16 +10,16 @@
 ## 2. *A Priori* `(Canonical Region × Observable × Modality)` Grid Summary
 
 - **Total Enumerated Grid Cells:** 1014 (686 admissible, 328 `n/a`)
-- **Lean-Certified Statuses (`atlas/graph.json`):** `proved-direct`=72, `disproved`=4, `formal-open`=1, `unexplored-open`=609
-- **Unified Statuses (with untrusted prose overlay):** `proved-direct`=72, `disproved`=4, `formal-open`=1, `prose-open`=27, `unexplored-open`=582 (58 admissible cells carry active open frontiers)
+- **Lean-Certified Statuses (`atlas/graph.json`):** `proved-direct`=71, `disproved`=4, `formal-open`=1, `unexplored-open`=610
+- **Unified Statuses (with untrusted prose overlay):** `proved-direct`=71, `disproved`=4, `formal-open`=1, `prose-open`=27, `unexplored-open`=583 (58 admissible cells carry active open frontiers)
 - **Reconciled Open Inventory:** 9 Lean `OpenFrontier_*` (4 core-general + 5 task-instance), 4/4 open `atlas/theorems/` cards, 74/74 open `atlas/programme/claims.toml` targets
-- **6+1 Assumption-Lattice Grounding (Honesty Metric):** 58/564 (10.3%) proved/disproved core-general canonical claims phrase their Lean premises directly via `Assumptions.<Axis>` / `Setting` / `Near` (plus 38 touching `Models.Grammar`; 122 task-instance lab claims excluded from the general grid)
+- **6+1 Assumption-Lattice Grounding (Honesty Metric):** 55/528 (10.4%) proved/disproved core-general canonical claims phrase their Lean premises directly via `Assumptions.<Axis>` / `Setting` / `Near` (plus 38 touching `Models.Grammar`; 122 task-instance lab claims excluded from the general grid)
 
 ## 3. Per-Region Coverage Rollup
 
 | Region | Setting Kind | `proved-direct` | `disproved` | `formal-open` | `prose-open` | `unexplored-open` | `n/a` | Active Open Cells |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| `reg_iid_general` (IID Bounded Supervised Learning) | `fixed-sample` | 9 | 0 | 0 | 1 | 43 | 25 | 5 |
+| `reg_iid_general` (IID Bounded Supervised Learning) | `fixed-sample` | 8 | 0 | 0 | 1 | 44 | 25 | 5 |
 | `reg_iid_finite_class` (IID Finite-Class / Metric-Entropy Learning) | `fixed-sample` | 9 | 1 | 0 | 1 | 42 | 25 | 6 |
 | `reg_arch_depth_hierarchy` (Piecewise-Affine & Deep Architecture Hierarchy) | `fixed-sample` | 8 | 1 | 0 | 5 | 39 | 25 | 9 |
 | `reg_feature_learning` (Nonlinear Two-Layer Feature Learning (muP / SGD)) | `fixed-sample` | 12 | 0 | 1 | 2 | 38 | 25 | 7 |
@@ -59,13 +59,13 @@
 ## 6. 4-Stage × 5-Operator Lifecycle Claim Algebra (`Foundations.Generative.ClaimAlgebra`, v2)
 
 - **Product Space:** `SettingKind` (6) × `ObservableV2` (21) × `ClaimModality` (6) = **756** claim forms (`534` admissible + `222` `n/a`, proved by `OpenTheory.Generative.claimFormsV2_partition`)
-- **Lifecycle Open Grid (`13 regions × 21 observables × 6 modalities`):** **1638** total cells (1171 admissible, 467 `n/a`; Lean-certified: `proved-direct`=82, `disproved`=4, `formal-open`=1, `unexplored-open`=1084)
+- **Lifecycle Open Grid (`13 regions × 21 observables × 6 modalities`):** **1638** total cells (1171 admissible, 467 `n/a`; Lean-certified: `proved-direct`=81, `disproved`=4, `formal-open`=1, `unexplored-open`=1085)
 
 ### 6.1 Coverage by Lifecycle Stage
 
 | Lifecycle Stage | Admissible | `proved-direct` | `disproved` | `formal-open` | `unexplored-open` | `n/a` |
 |---|---:|---:|---:|---:|---:|---:|
-| 1. World & Data | 75 | 9 | 0 | 0 | 66 | 81 |
+| 1. World & Data | 75 | 8 | 0 | 0 | 67 | 81 |
 | 2. Static Network & Landscape | 182 | 10 | 1 | 0 | 171 | 52 |
 | 3. Training & Inner Representation | 377 | 20 | 1 | 0 | 356 | 91 |
 | 4. Inference & Deployment | 537 | 43 | 2 | 1 | 491 | 243 |
@@ -75,7 +75,7 @@
 | Stage | Observable | Primary Operator | Tier | `proved-direct` | `disproved` | `formal-open` | `unexplored-open` | `n/a` |
 |---|---|---|---|---:|---:|---:|---:|---:|
 | 1. World & Data | `identifiability` | `testability-nogo` | Core (T1) | 2 | 0 | 0 | 37 | 39 |
-| 1. World & Data | `bridge-testability` | `testability-nogo` | Core (T1) | 7 | 0 | 0 | 29 | 42 |
+| 1. World & Data | `bridge-testability` | `testability-nogo` | Core (T1) | 6 | 0 | 0 | 30 | 42 |
 | 2. Static Network & Landscape | `approximation` | `value-bound` | Core (T1) | 8 | 0 | 0 | 57 | 13 |
 | 2. Static Network & Landscape | `landscape-geometry` | `value-bound` | Derived (T2) | 1 | 0 | 0 | 64 | 13 |
 | 2. Static Network & Landscape | `resource-tradeoff` | `paired-separation` | Core (T1) | 1 | 1 | 0 | 50 | 26 |

@@ -1,4 +1,3 @@
-import Checks.Budget
 import Foundations.Data.Sample
 import Foundations.Data.Foundation
 import Foundations.Data.Spectrum
@@ -59,22 +58,15 @@ import Theory.Learning.MLPRisk
 import Theory.Learning.MLPBatchRisk
 import Theory.Learning.TrajectoryGeneralization
 import Theory.Learning.TransformerGeneralization
-import Specs.QuantizedMLP.Occam
 import Theory.Learning.PACBayes
 import Theory.Learning.PACBayesCodes
-import Specs.QuantizedMLP.PACBayes
 import Foundations.Probability.BinomialTail
-import Specs.HeldOut
 import Foundations.Probability.DesignSampling
 import Foundations.Probability.ChernoffWitness
-import Specs.PoolRate
 import Foundations.Probability.JudgedSampling
-import Specs.JudgedRate
 import Foundations.Probability.SeedBlocks
-import Specs.RateGap
 import Theory.Learning.OccamBinomial
 import Foundations.Arithmetic.Kronecker
-import Models.QuantizedMLP.Packed
 import Theory.Training.Singular.PlateauModes
 import Theory.Training.Singular.PlateauFlow
 import Theory.Training.Singular.ScaleInvariantPrior
@@ -100,20 +92,6 @@ import Theory.Training.Singular.BalancedFlow
 import Theory.Training.Singular.BalancedPlateau
 import Theory.Training.Dynamics.MLPResidual
 import Foundations.Optimization.Ridge
-import Models.QuantizedMLP.Basic
-import Models.Exact.Basic
-import Models.Exact.Interval
-import Models.Exact.Linear
-import Models.Exact.ReLU
-import Models.Exact.MLP
-import Properties.Prediction
-import Scopes.OnRegion
-import Properties.Basic
-import Scopes.Basic
-import Specs.Basic
-import Specs.Instances
-import Specs.Regions
-import Specs.Cells
 import Assumptions.Basic
 import Assumptions.Task
 import Assumptions.Population
@@ -134,7 +112,6 @@ import Assumptions.Canonical
 import Assumptions.Logic
 import Assumptions.Extensions
 import Assumptions.Near
-import Assumptions.Generated.All
 import Models.Grammar.Syntax
 import Models.Grammar.Atom
 import Models.Grammar.Zoo2
@@ -177,7 +154,7 @@ import Theory.Generative.Countermodels
 import Theory.Generative.CoreWitnesses
 import Bridge.Generative.Rules
 import Bridge.Generative.CoreBridgeManifest
-import Specs.Generative.SpecClaimsManifest
+import Atlas.Generative.SpecClaimsManifest
 import Theory.Generative.FiniteWithoutReplacement
 import Theory.Generative.EmpiricalRidgeAndSpectralGD
 import Theory.Generative.CoupledStabilityAndRobustness
@@ -196,8 +173,8 @@ import Bridge.Generative.TrainedTransferBridge
 import Bridge.Generative.EmpiricalBridgeCert
 import Bridge.Generative.BridgePropagation
 import Bridge.Generative.Registry
-import Specs.Generative.PredictiveTheoryMaster
-import Specs.Generative.GeneralAtlasManifest
+import Atlas.Generative.PredictiveTheoryMaster
+import Atlas.Generative.GeneralAtlasManifest
 -- Layer 3 Pluggable Task Instance: Modular Addition
 import Assumptions.Instances.RelabelledModularAddition
 import Assumptions.Instances.FoldedModularAddition
@@ -219,6 +196,6 @@ import Bridge.Instances.ModArith.GroupLawTester
 import Bridge.Instances.ModArith.FoldedModTester
 import Bridge.Instances.ModArith.ModArithTransferAndEmpirical
 import Bridge.Instances.ModArith.Registry
-import Specs.Instances.ModArith.ModArithMaster
-import Specs.Instances.ModArith.ModArithExpandedMaster
-import Specs.Instances.ModArith.AtlasManifest
+import Atlas.Instances.ModArith.ModArithMaster
+import Atlas.Instances.ModArith.ModArithExpandedMaster
+import Atlas.Instances.ModArith.AtlasManifest

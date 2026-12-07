@@ -98,7 +98,7 @@ jobs:
           python3 tests/regression/check_generative.py
 
       - name: Check generative statements for anti-hollowness
-        run: python3 tests/regression/statement_gate.py --fail formal/core/Foundations/Generative formal/core/Assumptions/Generative formal/core/Theory/Generative formal/core/Bridge/Generative formal/core/Specs/Generative
+        run: python3 tests/regression/statement_gate.py --fail formal/core/Foundations/Generative formal/core/Assumptions/Generative formal/core/Theory/Generative formal/core/Bridge/Generative formal/core/Atlas/Generative
 
       - name: Regression and integration tests
         run: |
@@ -110,12 +110,3 @@ jobs:
 
       - name: "Conformance: bridge testers on planted structure, local-to-global exhaustive checks"
         run: python3 tests/conformance/bridge/run.py
-
-      - name: "Conformance: demo (1 accept, 4 rejects)"
-        run: tests/conformance/certified_accuracy.sh
-
-      - name: "Conformance: fast checks, kernel and compiled lanes agree"
-        run: |
-          lake build ot_kernel ot_check
-          python3 tests/conformance/fast_check.py
-          python3 tests/conformance/pool_check_lanes.py

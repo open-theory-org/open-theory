@@ -276,7 +276,7 @@ id = "stateful-optimizer"
 facet = "optimizer"
 description = "Specify a state initialization, minibatch law, moments or preconditioner updates, bias correction, schedules and parameter readout. Adam and AdamW differ in how decay enters the step."
 parameters = ["U: optimizer state space", "Bₜ: batch law", "ηₜ: step-size schedule"]
-atlas = ["adam", "deterministic-dynamics", "gen-torch-optimizer-optim-adam-update", "gen-torch-optimizer-optim-adam-w-update"]
+atlas = ["adam", "deterministic-dynamics"]
 
 [[assumption]]
 id = "feedback-update"

@@ -4,11 +4,8 @@
 Every Lean declaration under formal/core/ at the base commit must still exist with the same
 statement: a theorem's or lemma's text up to `:=` (its proof may change), any other declaration
 in full. This is the rule the MCP tool commit_proof follows, applied to every pull request however
-it was made. Adding declarations is fine. Exempt: the generated atlas primitives in
-formal/core/Assumptions/Generated/. They are a pure function of Mathlib and TorchLean
-(tools/atlas/generate.py) and follow them on every version bump; check_atlas.py fails if a
-generated file differs from tools/atlas/enumeration.json, so they cannot be hand-edited to dodge
-this lock.
+it was made. Adding declarations is fine. Legacy `formal/core/Assumptions/Generated/` files remain
+exempt for backward-compatible diff checks against older commits.
 
 A maintainer can approve a deliberate statement change by labelling the pull request
 `statement-change`; CI then sets ALLOW_STATEMENT_CHANGES=1 and only reports. Contributors from
