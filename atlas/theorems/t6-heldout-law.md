@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "probability", "zero-one"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.universal_heldout_errors", "OpenTheory.Regions.sampling_numErrors_le"]
-blueprint = "thm:regions_t6_heldout"
 references = [{ key = "clopper1934use", relation = "background" }]
 +++
 # T4 universality: the held-out error law depends only on the risk

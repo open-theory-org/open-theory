@@ -6,7 +6,6 @@ status = "proved"
 region = ["design-based"]
 region_lean = "informal"
 lean = ["OpenTheory.DesignSampling.rate_sound", "OpenTheory.DesignSampling.selective_sound"]
-blueprint = "thm:pool_rate_sound"
 references = []
 +++
 # T4 upper bound: the rate of a property in a committed pool

@@ -1,4 +1,4 @@
-name: Lean 4 Proof Verification & Blueprint Graph
+name: Lean 4 Proof Verification & Atlas Graph
 
 on:
   push:
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   verify-kernel:
-    name: Lean kernel, axioms, and blueprint names
+    name: Lean kernel, axioms, and atlas checks
     runs-on: ubuntu-latest
     env:
       # The certifier repo (Bridge/statistical/ML certification methods and examples, tests/README.md).
@@ -82,9 +82,6 @@ jobs:
       - name: Axiom audit
         run: lake env lean --run tools/audit_axioms.lean
 
-      - name: Check blueprint Lean names
-        run: python3 tests/regression/check_lean_decls.py
-
       - name: Check formal/core layering
         run: python3 tests/regression/check_layers.py
 
@@ -102,9 +99,6 @@ jobs:
 
       - name: Check generative statements for anti-hollowness
         run: python3 tests/regression/statement_gate.py --fail formal/core/Foundations/Generative formal/core/Assumptions/Generative formal/core/Theory/Generative formal/core/Bridge/Generative formal/core/Specs/Generative
-
-      - name: Fail if committed graph is stale
-        run: python3 blueprint/export_blueprint.py --check
 
       - name: Regression and integration tests
         run: |
@@ -125,10 +119,3 @@ jobs:
           lake build ot_kernel ot_check
           python3 tests/conformance/fast_check.py
           python3 tests/conformance/pool_check_lanes.py
-
-      - name: Upload blueprint graph
-        uses: actions/upload-artifact@v4
-        with:
-          name: blueprint-data
-          path: blueprint/blueprint.json
-          retention-days: 14

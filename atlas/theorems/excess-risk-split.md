@@ -6,7 +6,6 @@ status = "proved"
 region = []
 region_lean = "statement"
 lean = ["OpenTheory.Assumptions.Setting.excessRisk_le", "OpenTheory.Assumptions.Setting.excessRisk_eq_split"]
-blueprint = "lem:pillars_split"
 references = []
 +++
 # T4: Excess risk ≤ approximation + optimization + generalization

@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.sampling_count_le", "OpenTheory.BinomialTail.sampleLaw_count_le"]
-blueprint = "thm:binomial_test_set"
 references = [{ key = "clopper1934use", relation = "formalizes" }]
 +++
 # T4: Exact binomial law of a held-out error count

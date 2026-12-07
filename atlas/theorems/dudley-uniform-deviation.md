@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "bounded01", "countable-class"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.dudley_uniformDeviation_tail"]
-blueprint = "lem:statsmllib_dudley"
 references = [{ key = "dudley1967sizes", relation = "background" }]
 +++
 # T4: Uniform deviation through Dudley's entropy integral

@@ -132,11 +132,6 @@ def isLegitCompilerUnsafeAux (env : Environment) (declName : Name) (allowUnsafeR
           declName.isInternalDetail
     | _ => declName.isInternalDetail
 
-/-- Resolve blueprint references against the actual imported Lean environment. -/
-def blueprintNames (source : String) : List Name :=
-  ((source.splitOn "\\lean{").drop 1).flatMap fun block =>
-    ((block.splitOn "}").head!).splitOn "," |>.map fun name => name.trimAscii.toString.toName
-
 /-- Load Lake's `importArts` map from built `.setup.json` files when present, so dependencies
 served from Lake's artifact cache (e.g. `hironaka` with `enableArtifactCache = true`) resolve
 cleanly under `lake env lean --run`. -/
@@ -153,12 +148,6 @@ def main : IO UInt32 := do
   let arts ← loadImportArts [".lake/build/ir/OpenTheory.setup.json"]
   let env ← importModules #[{ module := `OpenTheory }]
     {} 0 #[] false false .private arts
-  let names := blueprintNames (← IO.FS.readFile "blueprint/src/content.tex")
-  for name in names do
-    if (env.find? name).isNone then
-      IO.println s!"[FATAL] Blueprint declaration not found in Lean: {name}"
-      return 1
-  IO.println s!"[VERIFIED] {names.length} blueprint references resolve in Lean (including imports)."
 
   let mut tState : TarjanState := {}
   let mut violations : List (Name × Name) := []

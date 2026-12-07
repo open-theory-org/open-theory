@@ -6,7 +6,6 @@ primitives = ["shifted"]
 hypotheses = ["training and deployment probability laws on the same measurable example space", "a finite class of measurable tests valued in [0,1]"]
 status = "proved"
 lean = ["OpenTheory.Assumptions.ipmDist", "OpenTheory.Assumptions.TestClass.ofUnitInterval", "OpenTheory.Bridge.Sampling.battery", "OpenTheory.Assumptions.NearPopulation", "OpenTheory.Bridge.Sampling.risk_gap_le"]
-blueprint = "def:w16-sampling-distance"
 references = []
 +++
 # Distance between training and deployment laws

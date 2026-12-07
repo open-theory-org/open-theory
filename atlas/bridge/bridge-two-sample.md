@@ -7,7 +7,6 @@ primitives = ["iid", "shifted"]
 hypotheses = ["two independent samples of equal positive size, each IID from its own law", "a fixed finite class of measurable tests valued in [0,1]", "nonnegative threshold and tolerance"]
 status = "proved"
 lean = ["OpenTheory.Bridge.Sampling.statistic", "OpenTheory.Bridge.Sampling.Accepts", "OpenTheory.Bridge.Sampling.twoSampleLaw", "OpenTheory.Bridge.Sampling.soundness", "OpenTheory.Bridge.Sampling.completeness", "OpenTheory.Bridge.Sampling.risk_transfer"]
-blueprint = "thm:w16-two-sample-soundness"
 references = []
 +++
 # Two-sample tester for distribution shift

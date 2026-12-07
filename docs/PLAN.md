@@ -103,8 +103,7 @@ Rekor or SCITT) before training. The verifier checks the timestamps.
 Layout: [architecture/repository.md](architecture/repository.md). In one line each:
 
 - `formal/` proves the mathematics, `Checks` decision procedures, and `Specs` soundness theorems;
-- `atlas/` maps the assumption space, theorem space, bridge, and open frontiers;
-- `blueprint/` holds the LaTeX narrative, dependency graph, and web-platform feed;
+- `atlas/` maps the assumption space, theorem space, bridge, and open frontiers (`graph.json` and `views/`);
 - `tools/mcp/` exposes local Lean proof-authoring tools to agents;
 - `open-theory-verifier` defines the verification standard (`specs/`), labels every method (`catalog/`), and checks certificates (`ot verify`);
 - `open-theory-certifier` produces certificate bundles and holds the examples;
@@ -177,9 +176,9 @@ re-check on demand. Planned: a second, independent checker that must agree; if a
 it, a checker compiled by a verified compiler, as `cake_lpr` does for SAT proofs
 [@tan2021cakelpr].
 
-**Sources.** Every method cites its sources in `blueprint/src/references.bib`, from manifests
-(`references = [{ key, relation }]`), Lean docstrings and Markdown (`[@key]`) and the blueprint
-(`\cite`); `tests/regression/check_references.py` fails on unknown keys.
+**Sources.** Every method cites its sources in `docs/references.bib`, from manifests
+(`references = [{ key, relation }]`) and Lean docstrings and Markdown (`[@key]`);
+`tests/regression/check_references.py` fails on unknown keys.
 
 **Deferred.** The soundness proof of the packed MLP check `mlp-exact` (the check stays,
 `experimental`); attention and transformer primitives; further speed work.

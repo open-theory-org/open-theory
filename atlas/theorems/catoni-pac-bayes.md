@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "bounded01", "finite-class"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.catoni_pacBayes", "OpenTheory.PACBayes.catoni_pacBayes"]
-blueprint = "thm:catoni_pac_bayes"
 references = [{ key = "catoni2007pac", relation = "formalizes" }]
 +++
 # T4: Catoni's PAC-Bayes bound

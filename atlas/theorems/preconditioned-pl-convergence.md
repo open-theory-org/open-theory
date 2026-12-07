@@ -6,7 +6,6 @@ status = "proved"
 region = ["preconditioned-pl-risk", "diagonal-preconditioned"]
 region_lean = "informal"
 lean = ["OpenTheory.PreconditionedDescent.preconditioned_pl_geometric_convergence", "OpenTheory.PreconditionedDescent.signGD_descent", "OpenTheory.PreconditionedDescent.diagonal_dominates_scalar_sgd"]
-blueprint = "lem:preconditioned_descent"
 references = []
 +++
 # T3 upper bound: diagonal preconditioning under coordinate-wise smoothness

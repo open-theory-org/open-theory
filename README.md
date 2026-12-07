@@ -33,8 +33,7 @@ atlas/       MAP         Lean-certified assumption space, theorem space, bridge 
 tools/       GOVERN      axiom audit (`tools/audit_axioms.lean`), `lake comparator` glue, `ot_kernel`/`ot_check`,
                          generative atlas, local stdio MCP for Lean proof authoring (`tools/mcp/`)
 tests/       QUALITY     conformance, integration, regression
-docs/        EXPLAIN     concepts, tutorials, architecture, contributing, PLAN
-blueprint/   leanblueprint source (content.tex) and blueprint.json
+docs/        EXPLAIN     concepts, tutorials, architecture, contributing, PLAN, references.bib
 ```
 
 Three repositories sit next to this one: [open-theory-verifier](https://github.com/open-theory-org/open-theory-verifier) holds the verification standard (`specs/`), method/guarantee assurance catalog (`catalog/`), standalone certificate verifier (`ot verify` CLI), and Python SDK; [open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier) holds the reference certifier methods, `ot-certify` CLI, and worked examples; and `open-theory-research` holds experiments, literature and hypotheses (experimental by definition).
@@ -48,7 +47,7 @@ curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf 
 lake exe cache get
 lake build
 lake env lean --run tools/audit_axioms.lean   # no sorry, standard axioms only
-python3 tests/regression/check_lean_decls.py                     # blueprint names are real
+python3 tests/regression/check_layers.py                         # 9-layer DAG + reachability
 git clone https://github.com/open-theory-org/open-theory-certifier ../open-theory-certifier # reference certifier & examples
 git clone https://github.com/open-theory-org/open-theory-verifier ../open-theory-verifier   # specs, catalog, and `ot verify` verifier
 tests/conformance/certified_accuracy.sh                          # 1 accept, 4 rejects (~2 min)
@@ -70,19 +69,15 @@ A certificate is a folder of data (`certificate.json`, `model.json`, `heldout.js
 `ot verify` writes the Lean statement from the claim template, re-runs the network in the Lean kernel
 and checks the binomial bound. See [open-theory-verifier/specs/certificates](https://github.com/open-theory-org/open-theory-verifier/blob/main/specs/certificates/README.md).
 
-## Blueprint
+## Atlas & Platform Feed
 
-`\leanok` on a statement means the statement is in Lean (it may still contain `sorry`). `\leanok` inside
-`\begin{proof}` means the proof has no `sorry`.
+The Lean-certified research map lives in [atlas/graph.json](atlas/graph.json) and its derived views in [atlas/views/](atlas/views/summary.md):
 
 ```bash
-pip install leanblueprint
-leanblueprint web && leanblueprint serve
-python3 blueprint/export_blueprint.py blueprint/blueprint.json
+python3 tools/generative/run_engine.py pipeline
 ```
 
-GitHub Pages: <https://matthieu-perso.github.io/open-theory/blueprint/>. See [blueprint/README.md](blueprint/README.md).
-The web dashboard is a separate repo and only **reads** `blueprint/blueprint.json`. This repo has no HTTP API.
+The web dashboard is a separate repo and reads the generated atlas JSON views from this repository. This repo has no HTTP API.
 
 ## MCP (local agents only)
 

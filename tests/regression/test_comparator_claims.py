@@ -16,35 +16,18 @@ LEAN = """namespace OpenTheory
 def Spec : Prop := True
 theorem done : True := trivial
 theorem open_target : 1 = 1 := sorry
+private theorem helper : True := trivial
 end OpenTheory
 """
 
-TEX = r"""
-\begin{definition}[Spec]\label{def:spec}\lean{OpenTheory.Spec}\leanok
-A spec.
-\end{definition}
 
-\begin{theorem}[Done]\label{thm:done}\lean{OpenTheory.done}\leanok
-% proved-by: {"author": "Ada"}
-Done.
-\end{theorem}
-\begin{proof}\leanok
-Trivial.
-\end{proof}
-
-\begin{theorem}[Open]\label{thm:open}\lean{OpenTheory.open_target}\leanok
-Open.
-\end{theorem}
-\begin{proof}
-Not yet.
-\end{proof}
-"""
-
-def repo(path: Path, tex: str = TEX, lean: str = LEAN) -> Path:
-    (path / "blueprint/src").mkdir(parents=True)
-    (path / "blueprint/src/content.tex").write_text(tex)
+def repo(path: Path, lean: str = LEAN, extra_files: dict[str, str] | None = None) -> Path:
     (path / "formal/core/Theory").mkdir(parents=True)
     (path / "formal/core/Theory/T.lean").write_text(lean)
+    for rel, content in (extra_files or {}).items():
+        p = path / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content)
     return path
 
 
@@ -72,122 +55,73 @@ class ClaimsTests(unittest.TestCase):
         self.assertEqual(res.returncode, 1, res.stdout)
         self.assertIn(text, res.stdout)
 
-    def test_unchanged_claims_the_proved_theorem(self):
+    def test_unchanged_claims_the_proved_public_theorem_only(self):
         res = self.claims()
         self.assertEqual(res.returncode, 0, res.stdout)
         self.assertEqual(self.names(), ["OpenTheory.done"])
         self.assertEqual(json.loads((self.out / "comparator.json").read_text())["permitted_axioms"],
                          ["propext", "Quot.sound", "Classical.choice"])
         self.assertEqual((self.out / "BaseRoot.lean").read_text(), "import Theory.T\n")
+        self.assertEqual((self.out / "HeadRoot.lean").read_text(), "import Theory.T\n")
 
-    def test_new_proof_is_claimed(self):
-        res = self.claims(tex=TEX.replace("\\begin{proof}\nNot yet.", "\\begin{proof}\\leanok\nNow."))
+    def test_newly_proved_open_target_is_claimed(self):
+        res = self.claims(lean=LEAN.replace("theorem open_target : 1 = 1 := sorry",
+                                            "theorem open_target : 1 = 1 := rfl"))
         self.assertEqual(res.returncode, 0, res.stdout)
-        self.assertIn("OpenTheory.open_target", self.names())
-
-    def test_commented_leanok_is_judged_not_ignored(self):
-        # The exporter would credit it, so it must be judged (and comparator rejects the sorry).
-        res = self.claims(tex=TEX.replace("\\begin{proof}\nNot yet.", "\\begin{proof}\n% \\leanok\nx"))
-        self.assertEqual(res.returncode, 0, res.stdout)
-        self.assertIn("OpenTheory.open_target", self.names())
+        self.assertEqual(self.names(), ["OpenTheory.done", "OpenTheory.open_target"])
 
     def test_theorem_turned_into_definition_is_still_judged(self):
         # Whether a name is a theorem comes from the base: comparator then rejects the kind change.
-        res = self.claims(lean=LEAN.replace("theorem done : True := trivial", "def done : True := trivial"))
+        res = self.claims(lean=LEAN.replace("theorem done : True := trivial", "def done : Prop := True"))
         self.assertEqual(res.returncode, 0, res.stdout)
         self.assertIn("OpenTheory.done", self.names())
 
-    def test_rebinding_lean_names(self):
-        self.assertRefused(self.claims(tex=TEX.replace("\\lean{OpenTheory.open_target}", "\\lean{OpenTheory.done}")),
-                           "changed its Lean names")
+    def test_unproving_a_proved_theorem_is_refused(self):
+        res = self.claims(lean=LEAN.replace("theorem done : True := trivial", "theorem done : True := sorry"))
+        self.assertRefused(res, "was proved on the base and is incomplete on the head")
 
-    GEN_DEF = (r"\begin{definition}[G]\label{atlas:task:gen:%s}\lean{OpenTheory.Assumptions.Generated.Task.%s}\leanok"
-               "\nGenerated.\n" r"\end{definition}" "\n")
-    GEN_LEMMA = (r"\begin{lemma}[G]\label{atlas:implies:task:gen:%s}\lean{OpenTheory.Assumptions.Generated.Task.%s}\leanok"
-                 "\n%sInclusions.\n" r"\end{lemma}" "\n" r"\begin{proof}\leanok" "\nIn Lean.\n" r"\end{proof}" "\n")
+    def test_native_decide_on_proved_theorem_is_refused(self):
+        res = self.claims(lean=LEAN.replace("theorem done : True := trivial",
+                                            "theorem done : True := by native_decide"))
+        self.assertRefused(res, "was proved on the base and is incomplete on the head")
 
-    def test_regenerated_atlas_nodes_are_not_judged(self):
-        # A Mathlib bump or a generator change renames and drops generated primitives and inclusions,
-        # whose names need not be declared on the base: the generator's output is not claimed.
-        self.base = repo(self.tmp / "gbase", tex=TEX + self.GEN_DEF % ("a", "A") + self.GEN_DEF % ("b", "B")
-                         + self.GEN_LEMMA % ("a", "A.c", ""))
-        res = self.claims(tex=TEX + self.GEN_DEF % ("a", "A2") + self.GEN_LEMMA % ("a", "A2.c2", "")
-                          + self.GEN_LEMMA % ("d", "D.e", ""))
+    def test_removing_a_proved_theorem_is_refused(self):
+        res = self.claims(lean=LEAN.replace("theorem done : True := trivial\n", ""))
+        self.assertRefused(res, "was proved on the base and removed on the head")
+
+    def test_generated_atlas_theorems_are_not_judged(self):
+        gen = {"formal/core/Assumptions/Generated/Task/A.lean":
+               "namespace OpenTheory.Assumptions.Generated.Task\ntheorem imp : True := trivial\nend OpenTheory.Assumptions.Generated.Task\n"}
+        self.base = repo(self.tmp / "gbase", extra_files=gen)
+        gen_head = {"formal/core/Assumptions/Generated/Task/B.lean":
+                    "namespace OpenTheory.Assumptions.Generated.Task\ntheorem imp2 : True := trivial\nend OpenTheory.Assumptions.Generated.Task\n"}
+        res = self.claims(extra_files=gen_head)
         self.assertEqual(res.returncode, 0, res.stdout)
         self.assertEqual(self.names(), ["OpenTheory.done"])
 
-    def test_generated_node_credits_no_one(self):
-        res = self.claims(tex=TEX + self.GEN_LEMMA % ("a", "A.c", '% proved-by: {"author": "Eve"}\n'))
-        self.assertRefused(res, "it is not judged, so it credits no one")
-
-    def test_generated_node_rebound_to_a_proof_is_locked(self):
-        self.base = repo(self.tmp / "gbase", tex=TEX + self.GEN_LEMMA % ("a", "A.c", ""))
-        tex = TEX + (self.GEN_LEMMA % ("a", "A.c", "")).replace("OpenTheory.Assumptions.Generated.Task.A.c", "OpenTheory.done")
-        self.assertRefused(self.claims(tex=tex), "changed its Lean names")
-
-    def test_generated_names_do_not_unlock_a_definition(self):
-        tex = TEX.replace("\\lean{OpenTheory.Spec}", "\\lean{OpenTheory.Assumptions.Generated.Task.A}")
-        self.assertRefused(self.claims(tex=tex), "changed its Lean names")
-
-    def test_generated_names_do_not_unlock_a_theorem(self):
-        tex = TEX.replace("\\lean{OpenTheory.open_target}", "\\lean{OpenTheory.Assumptions.Generated.Task.A}")
-        self.assertRefused(self.claims(tex=tex), "changed its Lean names")
-
-    def test_relabelling_kind(self):
-        tex = TEX.replace("\\begin{theorem}[Open]", "\\begin{definition}[Open]", 1)
-        tex = tex.replace("Open.\n\\end{theorem}", "Open.\n\\end{definition}", 1)
-        self.assertRefused(self.claims(tex=tex), "changed kind")
-
-    def test_unproving_a_node(self):
-        self.assertRefused(self.claims(tex=TEX.replace("\\begin{proof}\\leanok\nTrivial", "\\begin{proof}\nTrivial")),
-                           "was proved and no longer is")
-
-    def test_proved_by_without_proof(self):
-        tex = TEX.replace("\\leanok\nOpen.", '\\leanok\n% proved-by: {"author": "Eve"}\nOpen.')
-        self.assertRefused(self.claims(tex=tex), "has a proved-by line but its proof is not")
-
-    def test_changing_someone_elses_credit(self):
-        self.assertRefused(self.claims(tex=TEX.replace('"Ada"', '"Eve"')), "its proved-by line changed")
-
-    def test_detached_proof(self):
-        self.assertRefused(self.claims(tex=TEX + "\n\\begin{proof}\\proves{thm:open}\\leanok\\end{proof}\n"),
-                           "\\proves is not supported")
-
-    def test_unparseable_environment(self):
-        tex = TEX + "\n\\begin{theorem}\\lean{OpenTheory.open_target}\\label{thm:x}\\leanok x\\end{theorem}\n"
-        self.assertRefused(self.claims(tex=tex), "could not be parsed")
-
-    def test_duplicate_label(self):
-        tex = TEX + "\n\\begin{lemma}\\label{thm:done}\\lean{OpenTheory.done}\\leanok x\\end{lemma}\n"
-        self.assertRefused(self.claims(tex=tex), "is used twice")
-
-    def test_claim_not_on_base(self):
+    def test_fresh_theorem_not_on_base_is_not_claimed_against_base(self):
         lean = LEAN.replace("end OpenTheory", "theorem fresh : True := trivial\nend OpenTheory")
-        tex = TEX + ("\n\\begin{theorem}[F]\\label{thm:fresh}\\lean{OpenTheory.fresh}\\leanok\nF.\n\\end{theorem}\n"
-                     "\\begin{proof}\\leanok\n\\end{proof}\n")
-        self.assertRefused(self.claims(tex=tex, lean=lean), "is not declared on the base")
+        res = self.claims(lean=lean)
+        self.assertEqual(res.returncode, 0, res.stdout)
+        self.assertEqual(self.names(), ["OpenTheory.done"])
 
-    def test_proved_node_naming_only_a_definition(self):
-        tex = TEX + ("\n\\begin{theorem}[S]\\label{thm:spec}\\lean{OpenTheory.Spec}\\leanok\nS.\n\\end{theorem}\n"
-                     "\\begin{proof}\\leanok\n\\end{proof}\n")
-        self.assertRefused(self.claims(tex=tex), "names no theorem declared on the base")
+    def test_extra_duplicate_declaration_on_head_is_refused(self):
+        extra = {"formal/core/Theory/Shadow.lean": "namespace OpenTheory\ntheorem done : True := trivial\nend OpenTheory\n"}
+        res = self.claims(extra_files=extra)
+        self.assertRefused(res, "gained extra duplicate declaration")
 
-    def test_exported_blueprint_must_match(self):
-        h = repo(self.tmp / "head")
-        (h / "blueprint/blueprint.json").write_text(json.dumps({"nodes": [
-            {"id": "def:spec", "kind": "definition", "leanNames": ["OpenTheory.Spec"], "proofFormalized": False},
-            {"id": "thm:done", "kind": "theorem", "leanNames": ["OpenTheory.done"], "proofFormalized": True,
-             "isVerified": True},
-            {"id": "thm:open", "kind": "theorem", "leanNames": ["OpenTheory.open_target"],
-             "proofFormalized": True, "isVerified": True}]}))
-        res = run(CLAIMS, "--base", str(self.base), "--head", str(h), "--out", str(self.out))
-        self.assertRefused(res, "node thm:open does not match content.tex")
+    def test_theorem_moved_to_another_module_updates_head_root(self):
+        lean = LEAN.replace("theorem done : True := trivial\n", "")
+        extra = {"formal/core/Theory/Moved.lean": "namespace OpenTheory\ntheorem done : True := trivial\nend OpenTheory\n"}
+        res = self.claims(lean=lean, extra_files=extra)
+        self.assertEqual(res.returncode, 0, res.stdout)
+        self.assertEqual((self.out / "BaseRoot.lean").read_text(), "import Theory.T\n")
+        self.assertEqual((self.out / "HeadRoot.lean").read_text(), "import Theory.Moved\n")
 
     def test_nothing_claimed(self):
-        tex = TEX.replace("\\begin{proof}\\leanok\nTrivial", "\\begin{proof}\nTrivial").replace('% proved-by: {"author": "Ada"}\n', "")
-        base = self.tmp / "base2"
-        repo(base, tex=tex)
-        h = repo(self.tmp / "head", tex=tex)
+        lean = "namespace OpenTheory\ndef Spec : Prop := True\ntheorem open_target : 1 = 1 := sorry\nend OpenTheory\n"
+        base = repo(self.tmp / "base2", lean=lean)
+        h = repo(self.tmp / "head2", lean=lean)
         res = run(CLAIMS, "--base", str(base), "--head", str(h), "--out", str(self.out))
         self.assertRefused(res, "nothing is claimed")
 

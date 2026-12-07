@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "bounded-support", "squared", "linear", "gradient-descent"]
 region_lean = "informal"
 lean = ["OpenTheory.TrainedRidge.trained_ridge_tail"]
-blueprint = "lem:trained_ridge"
 references = []
 +++
 # T4: Excess risk of trained ridge

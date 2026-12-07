@@ -6,7 +6,6 @@ status = "proved"
 region = ["fixed-design", "linear-map", "additive-noise", "gaussian-noise", "deep-linear", "gradient-flow", "small-init", "balanced-init", "squared"]
 region_lean = "informal"
 lean = ["OpenTheory.Plateau.balanced_plateau_eq_trunc", "OpenTheory.Plateau.balanced_plateau_diag"]
-blueprint = "thm:balanced_plateau"
 references = []
 +++
 # T3 exact: the plateau from a balanced start

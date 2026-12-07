@@ -6,7 +6,6 @@ status = "proved"
 region = ["uniform", "deterministic", "iid", "zero-one", "group-law"]
 region_lean = "informal"
 lean = ["OpenTheory.Bridge.Demo.modularAddition_chain_exact"]
-blueprint = "thm:w15-group-law-chain"
 references = []
 +++
 # T4 upper bound: the modular-addition chain to the exact group law

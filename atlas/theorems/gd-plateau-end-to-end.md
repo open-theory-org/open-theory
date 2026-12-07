@@ -6,7 +6,6 @@ status = "proved"
 region = ["fixed-design", "linear-map", "additive-noise", "gaussian-noise", "deep-linear", "gradient-flow", "small-init", "aligned-init", "squared"]
 region_lean = "informal"
 lean = ["OpenTheory.Plateau.gd_plateau_end_to_end", "OpenTheory.Plateau.plateau_eq_trunc", "OpenTheory.Plateau.rotated_plateau", "OpenTheory.Plateau.good_event"]
-blueprint = "thm:gd_plateau_end_to_end"
 references = []
 +++
 # T4 exact: the gradient-descent plateau is the truncated SVD and pays the true dimension

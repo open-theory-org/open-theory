@@ -256,5 +256,5 @@ them quicker and cheaper, is an active area of research.
 
 # References
 
-All citations are keys of `blueprint/src/references.bib`. The literature map behind the taxonomy is
+All citations are keys of `docs/references.bib`. The literature map behind the taxonomy is
 `literature/verifiable-traditional-ml.md` in `open-theory-research`.

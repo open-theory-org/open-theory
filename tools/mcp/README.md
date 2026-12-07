@@ -1,6 +1,6 @@
 # mcp: OpenTheory for local agents
 
-A stdio [MCP](https://modelcontextprotocol.io) server that lets an agent find open blueprint
+A stdio [MCP](https://modelcontextprotocol.io) server that lets an agent find open Lean proof
 targets, check proofs with the Lean kernel and commit them. It runs on your checkout, starts
 no network service and pushes nothing.
 
@@ -37,19 +37,19 @@ The server finds `lake` on `PATH`, `~/.elan/bin`, `/opt/homebrew/bin` or `/usr/l
 
 | Tool | Changes the repo | What it does |
 | --- | --- | --- |
-| `list_targets` | no | Blueprint nodes not yet verified, with each Lean declaration and whether it still uses `sorry`. Also reports blueprint/Lean disagreements |
-| `get_target` | no | LaTeX statement and informal proof, Lean source, and every dependency's statement in LaTeX and Lean |
+| `list_targets` | no | Incomplete Lean declarations in `formal/core/` (excluding `Assumptions/Generated/`), plus open frontiers from `atlas/views/open-claims.json` |
+| `get_target` | no | Lean declaration source, statement, file/line, completeness, and axiom policy |
 | `check_proof` | no | Splices a proof into a copy of the file, runs `lake env lean` and `#print axioms` |
-| `commit_proof` | new branch only | Re-checks, then commits the proof, `\leanok`, a `% proved-by:` credit line and the regenerated `blueprint.json` to `proof/<name>` |
-| `audit_repository` | build outputs only | The CI checks: `\lean` names, catalog, `blueprint.json` freshness, statement lock, `lake build`, axiom audit |
+| `commit_proof` | new branch only | Re-checks, then commits the proof (with `Proved-By:` metadata in the commit message) to `proof/<name>` |
+| `audit_repository` | build outputs only | The CI checks: layering, atlas, generative graph, bibliography, statement lock, `lake build`, axiom audit |
 
 Certificate verification (`ot verify` and the verifier MCP/SDK) lives in
 [open-theory-verifier](https://github.com/open-theory-org/open-theory-verifier);
 certificate production (`ot-certify`) lives in
 [open-theory-certifier](https://github.com/open-theory-org/open-theory-certifier).
 
-A target is a blueprint label (`lem:alignment_nonneg`) or a Lean name (`OpenTheory.alignment_nonneg`,
-or a unique suffix such as `alignment_nonneg`).
+A target is a Lean declaration name (`OpenTheory.alignment_nonneg`, or a unique suffix such as
+`alignment_nonneg`).
 
 ## What a passing check means
 
@@ -63,21 +63,10 @@ statement byte for byte and replaces only the body. `check_proof` reports `ok` o
   `#exit`, `end`, …), so it cannot change anything but its own declaration.
 
 `commit_proof` builds the commit in a private git index. Your branch, checkout and uncommitted work
-stay as they were. It refuses when the Lean file, `content.tex` or `blueprint.json` has
-uncommitted changes, so the commit holds only the proof. It adds `\leanok` only when every
-`\lean{}` declaration of the node is free of `sorry`. CI then rebuilds everything and reruns the
-whole-library axiom audit.
-
-Credit: when the commit newly verifies a node, `commit_proof` adds a line after the statement's
-`\leanok`, for example
-`% proved-by: {"author": "Ada Lovelace", "github": "ada", "agent": "claude-opus-5-5", "date": "2026-11-30"}`.
-`author` is your git `user.name`, `github` your `git config github.user` if set, and `agent` the
-tool's `agent` argument. The exporter copies it into the node's `provedBy` in `blueprint.json`.
-CI (`check_statement_lock.py`) fails a pull request that proves a node without that line.
+stay as they were. It refuses when the Lean file has uncommitted changes, so the commit holds only
+the proof. CI then rebuilds everything and reruns the whole-library axiom audit and `lake comparator`.
 
 ## Layout
 
 - `server.py`: the MCP surface (tool schemas and descriptions), on the official `mcp` SDK.
-- `opentheory_mcp/`: the logic, standard library only. It reads the blueprint with
-  `blueprint/export_blueprint.py`, so CI, the platform feed and agents share one parser.
-  Tested by `tests/regression/test_mcp_server.py`.
+- `opentheory_mcp/`: the logic, standard library only. Tested by `tests/regression/test_mcp_server.py`.

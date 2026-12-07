@@ -6,17 +6,9 @@
 /.github/                      @matthieu-perso
 /tools/                        @matthieu-perso
 /tests/                        @matthieu-perso
-/blueprint/*.py                @matthieu-perso
 /formal/vendors/               @matthieu-perso
 /lakefile.lean                 @matthieu-perso
 /lake-manifest.json            @matthieu-perso
 /lean-toolchain                @matthieu-perso
 /AGENTS.md                     @matthieu-perso
 /lakefile.toml                 @matthieu-perso
-/blueprint/**/*.py             @matthieu-perso
-/blueprint/src/web.tex         @matthieu-perso
-/blueprint/src/print.tex       @matthieu-perso
-/blueprint/src/macros/         @matthieu-perso
-/blueprint/src/latexmkrc       @matthieu-perso
-/blueprint/src/plastex.cfg     @matthieu-perso
-/blueprint/src/blueprint.sty   @matthieu-perso

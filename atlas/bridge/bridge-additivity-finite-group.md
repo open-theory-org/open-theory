@@ -11,7 +11,6 @@ constant = "(3 − √5)/2, valid when the rejection rate is below 1/6"
 hypotheses = ["G a finite abelian group with measurable singletons", "labels in any abelian group (in particular ZMod p)", "thresholded: the bound holds only below rejection rate 1/6, so the tester needs τ + t ≤ 1/6"]
 status = "proved"
 lean = ["OpenTheory.Bridge.LinearityZMod.blr", "OpenTheory.Bridge.LinearityZMod.rej_eq_zero_of_isAddHom", "OpenTheory.Bridge.rej_linearityCheck_eq_zmod", "OpenTheory.Bridge.localToGlobal_zmod_of_lt", "OpenTheory.Bridge.locate_of_lt", "OpenTheory.Bridge.locate_zmod"]
-blueprint = "thm:bridge-zmod"
 references = []
 +++
 # Local-to-global: additivity on a finite abelian group

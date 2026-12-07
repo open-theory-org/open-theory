@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from opentheory_mcp import tools  # noqa: E402
 
 INSTRUCTIONS = """\
-OpenTheory: a Lean 4 + Mathlib library with a leanblueprint (blueprint/src/content.tex).
+OpenTheory: a Lean 4 + Mathlib formal theory-exploration and verifiable-AI library.
 Work loop: list_targets → get_target → check_proof (repeat until ok) → commit_proof (pass `agent`).
 - A proof is the Lean text after `:=` (usually a `by` block). The statement is never edited.
 - A proof counts only when the Lean kernel accepts it and `#print axioms` shows nothing beyond
@@ -33,8 +33,8 @@ Work loop: list_targets → get_target → check_proof (repeat until ok) → com
 mcp = FastMCP("opentheory", instructions=INSTRUCTIONS, log_level="WARNING")
 READ = ToolAnnotations(readOnlyHint=True, idempotentHint=True, openWorldHint=False)
 
-Target = Annotated[str, Field(description="Blueprint label (e.g. 'lem:alignment_nonneg') or Lean name "
-                                          "(full, or a unique suffix such as 'alignment_nonneg')")]
+Target = Annotated[str, Field(description="Lean declaration name (full, e.g. 'OpenTheory.alignment_nonneg', "
+                                          "or a unique suffix such as 'alignment_nonneg')")]
 PROOF = ("Lean text that replaces everything after the declaration's `:=`: "
          "a term, or a `by` block such as 'by\\n  intro x\\n  simp'")
 Proof = Annotated[str, Field(description=PROOF)]
@@ -48,21 +48,17 @@ async def _call(fn, *args):
 
 @mcp.tool(annotations=READ)
 async def list_targets(
-    include_verified: Annotated[bool, Field(description="Also list nodes whose proof is already verified")] = False,
-    kind: Annotated[Literal["definition", "lemma", "theorem", "proposition", "corollary", "conjecture"] | None,
-                    Field(description="Only this blueprint environment")] = None,
-    ready_only: Annotated[bool, Field(description="Only targets whose dependencies are all verified")] = False,
-    min_bounty_usd: Annotated[int | None, Field(description="Only targets whose blueprint bounty is at least this")] = None,
+    include_verified: Annotated[bool, Field(description="Also list declarations whose proof is already complete")] = False,
+    kind: Annotated[Literal["theorem", "lemma", "def", "abbrev", "structure", "class", "inductive", "instance"] | None,
+                    Field(description="Only this Lean declaration kind (default: theorems and lemmas)")] = None,
 ) -> dict[str, Any]:
-    """List blueprint nodes that are not yet verified, with their Lean declarations and whether each
-    still uses sorry. Also reports inconsistencies between the blueprint and the Lean source."""
-    return await _call(tools.list_targets, include_verified, kind, ready_only, min_bounty_usd)
+    """List incomplete Lean proof targets in formal/core/ (plus open frontiers from atlas/views/open-claims.json)."""
+    return await _call(tools.list_targets, include_verified, kind)
 
 
 @mcp.tool(annotations=READ)
 async def get_target(target: Target) -> dict[str, Any]:
-    """Everything needed to prove a target: its LaTeX statement and informal proof, its Lean
-    declarations with source, and each dependency's statement in LaTeX and Lean."""
+    """Return a Lean declaration's source, statement, file location, completeness, and axiom policy."""
     return await _call(tools.get_target, target)
 
 
@@ -86,12 +82,11 @@ async def commit_proof(
     branch: Annotated[str | None, Field(description="New branch name (default proof/<name>)")] = None,
     message: Annotated[str | None, Field(description="Commit subject (default 'proof: <Lean name>')")] = None,
     timeout_s: Timeout = 900,
-    agent: Annotated[str | None, Field(description="Your model or agent name (e.g. a model id), credited with "
-                                                   "the proof alongside the git author")] = None,
+    agent: Annotated[str | None, Field(description="Your model or agent name (e.g. a model id), credited in "
+                                                   "the commit message alongside the git author")] = None,
 ) -> dict[str, Any]:
-    """Re-check the proof, then commit it to a new branch off HEAD together with the blueprint update
-    (\\leanok and a `% proved-by:` credit line in content.tex, regenerated blueprint.json). The
-    checkout is left unchanged. Refused if the files involved have uncommitted changes or the branch exists."""
+    """Re-check the proof, then commit it to a new branch off HEAD. The checkout is left unchanged.
+    Refused if the file involved has uncommitted changes or the branch exists."""
     return await _call(tools.commit_proof, target, proof, branch, message, timeout_s, agent)
 
 
@@ -100,8 +95,8 @@ async def audit_repository(
     build: Annotated[bool, Field(description="Run `lake build` first (needed after Lean changes)")] = True,
     timeout_s: Annotated[int, Field(ge=10, le=14400, description="Seconds allowed per step")] = 3600,
 ) -> dict[str, Any]:
-    """Run the repository's own checks, as CI does: blueprint \\lean names, method catalog, blueprint.json
-    freshness, statements unchanged since origin/main, lake build and the whole-library axiom audit."""
+    """Run the repository's own checks, as CI does: layering, atlas, generative graph, bibliography,
+    statement lock, lake build, and the whole-library axiom audit."""
     return await _call(tools.audit_repository, build, timeout_s)
 
 

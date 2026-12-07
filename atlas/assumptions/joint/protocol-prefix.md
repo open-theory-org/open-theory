@@ -6,7 +6,6 @@ status = "informal"
 lean = ["OpenTheory.Assumptions.AdaptiveProtocol.exampleStream"]
 reuses = ["Mathlib: Kernel.traj (Ionescu-Tulcea)"]
 spans = ["sampling", "algorithm"]
-anchors = ["lem:logic_adaptive_nonadaptive"]
 references = []
 +++
 # Joint: The first n examples of an adaptive protocol

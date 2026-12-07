@@ -14,16 +14,14 @@ parts, each with its gaps, a fourth, **open questions**: the units of open work,
 to the cells, which index coverage. They are the empty (quantity, modality) pairs, the instances ×
 pairs with no theorem, the *unmatched bounds* (an upper theorem on `R` and a lower one on `R'` of
 the same quantity are matched when `R ⊆ C(R')`, so both hold on both regions; matching does not
-mean the rates agree), cards not yet proved, and blueprint entries that no card reaches, and a fifth,
+mean the rates agree), and cards not yet proved, and a fifth,
 **literature**: how much of a reference literature the frame can state (fit rate) and what the
 results that do not fit ask of it ([atlas/literature/](../atlas/literature/)). An *open* theorem card
 is a sourced question (a precise claim nobody has proved); it is listed on the gap it would close
 and never counts as coverage. Gaps that are not questions are dismissed with a reason in
 [atlas/gaps.toml](../atlas/gaps.toml). Everything
 the map computes is also in [atlas/atlas.json](../atlas/atlas.json), so other tools never
-reimplement the closure, modality and access rules. The blueprint's chapters belong to the three
-parts too: [atlas/chapters.toml](../atlas/chapters.toml) assigns each `\chapter` of the blueprint to
-one part, and `atlas.json` (`chapters`) carries the assignment.
+reimplement the closure, modality and access rules.
 
 The [deep-learning research programme](../atlas/programme/README.md) adds parameterized
 [assumption profiles](../atlas/programme/assumptions.md) and
@@ -341,8 +339,7 @@ Card formats are in [atlas/README.md](../atlas/README.md).
 - **A reference set.** File every result of a book, notes or survey in `atlas/literature/` with a
   `scope` saying what was filed: its fit rate measures the frame.
 
-Run `python3 tests/regression/check_atlas.py --write` to regenerate the views: `atlas/map.md`, `atlas/atlas.json`, and
-the generated block of `blueprint/src/content.tex` with one blueprint node per axis, primitive,
-relation, instance and quantity. `blueprint/export_blueprint.py` then gives each node its `atlas`
-metadata (axis, family, status; `quantity`, `modality` and `regionDependencies` for theorems),
-which the platform graph uses. CI fails when any view is stale.
+Run `python3 tests/regression/check_atlas.py --write` to regenerate the legacy views: `atlas/map.md`
+and `atlas/atlas.json`. Run `python3 tools/generative/run_engine.py pipeline` to regenerate the
+Lean-certified graph (`atlas/graph.json`) and its derived views (`atlas/views/`). CI fails when any
+view is stale.

@@ -7,7 +7,6 @@ constant = "R(ablated) ≤ 2 R(full) + 2 B², with B the sum over the ablated he
 hypotheses = ["hard-masked multi-head attention; the ablation zeros a set of heads without rescaling the others", "every ablated head has an unmasked key and values bounded by B_V,h, almost surely under the population", "squared loss", "a downstream residual stack with Lipschitz branches carries the perturbation through the recurrence E(t+1) = (1 + c_t) E(t) + ε_t"]
 status = "proved"
 lean = ["OpenTheory.AttentionAblation.ablation_population_mse_le", "OpenTheory.AttentionAblation.single_head_ablation_population_mse_le", "OpenTheory.AttentionAblation.ablation_pointwise_sq_error_le", "OpenTheory.AttentionAblation.multilayer_residual_perturbation"]
-blueprint = "lem:attention_ablation"
 references = []
 +++
 # Transfer along the architecture: a risk bound survives ablating attention heads

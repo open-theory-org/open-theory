@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "realizes", "bayes-posterior", "log-loss", "normal-crossing-loss"]
 region_lean = "informal"
 lean = ["OpenTheory.Singular.isRLCT_monomial", "OpenTheory.Singular.zetaIntegral_monomial", "OpenTheory.Singular.zeta_monomial", "OpenTheory.Singular.isRLCT_toy"]
-blueprint = "thm:normal_crossing_rlct"
 references = []
 +++
 # T4 exact: the learning coefficient of a normal-crossing model

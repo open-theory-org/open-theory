@@ -4,9 +4,6 @@ import tools.audit_axioms
 example : isAllowedForCompleted ``sorryAx = false := by decide
 example : isAllowedForCompleted ``Classical.choice = true := by decide
 example : isAllowedForCompleted `arbitraryExtraAxiom = false := by decide
-#eval show IO Unit from do
-  unless blueprintNames "text \\lean{Nat.add, Nat.mul} end" == [`Nat.add, `Nat.mul] do
-    throw (IO.userError "Blueprint reference parsing failed")
 
 namespace AuditFixture
 axiom untrusted : False

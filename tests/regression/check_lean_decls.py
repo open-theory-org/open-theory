@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fail if any \\lean{Name} in the blueprint is missing from formal/core/.
+"""Lightweight source-level Lean declaration index for formal/core/.
 
-This is a lightweight stand-in for `leanblueprint checkdecls` on pull requests.
-The Pages workflow still runs the official checkdecls via docgen-action.
+Used by `check_atlas.py`, `check_generative.py`, `coverage_gate.py`, and regression/unit tests
+to enumerate declared Lean names without launching Lean.
 """
 
 from __future__ import annotations
@@ -12,13 +12,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CONTENT = ROOT / "blueprint" / "src" / "content.tex"
 LEAN_ROOTS = (ROOT / "formal" / "core",)
 
 sys.path.insert(0, str(ROOT / "tools" / "mcp"))
 from opentheory_mcp.lean_source import mask as mask_lean  # noqa: E402
 
-LEAN_MACRO = re.compile(r"\\lean\{([^}]+)\}")
 DECL = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:protected|noncomputable|scoped|local|private)\s+)*"
     r"(?:theorem|lemma|def|structure|inductive|class|instance|abbrev)\s+"
@@ -31,7 +29,7 @@ def declared_names() -> set[str]:
     names: set[str] = set()
     for path in (p for r in LEAN_ROOTS for p in r.rglob("*.lean")):
         text = mask_lean(path.read_text(encoding="utf-8"))
-        # This is only a source index; audit_axioms.lean resolves the references
+        # This is only a source index; audit_axioms.lean resolves references
         # against Lean itself. Track namespaces/sections/mutual blocks for qualified local names.
         scopes: list[str] = []
         scope_events = iter(re.finditer(
@@ -62,29 +60,9 @@ def declared_names() -> set[str]:
     return names
 
 
-def blueprint_names() -> list[str]:
-    text = CONTENT.read_text(encoding="utf-8")
-    found: list[str] = []
-    for block in LEAN_MACRO.findall(text):
-        for part in block.split(","):
-            name = part.strip()
-            if name:
-                found.append(name)
-    return found
-
-
 def main() -> int:
-    if not CONTENT.exists():
-        print(f"missing {CONTENT}", file=sys.stderr)
-        return 1
     declared = declared_names()
-    missing = [name for name in blueprint_names() if name not in declared]
-    if missing:
-        print("[FATAL] Blueprint \\lean names with no matching declaration:")
-        for name in missing:
-            print(f"  {name}")
-        return 1
-    print(f"[OK] All {len(blueprint_names())} \\lean names exist in formal/core/")
+    print(f"[OK] Indexed {len(declared)} Lean declaration names in formal/core/")
     return 0
 
 

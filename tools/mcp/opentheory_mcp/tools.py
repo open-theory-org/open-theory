@@ -4,6 +4,7 @@ Bad input (an unknown target) raises ValueError; a proof that fails is a normal 
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 import tempfile
@@ -11,12 +12,14 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import ENV, LEAN_ROOTS, ROOT, blueprint, run
+from . import ENV, LEAN_ROOTS, ROOT, run
 from .lean_source import (PROOF_KINDS, Decl, Index, SpliceError, declarations, is_complete, splice_proof,
                           statement_text)
 
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+GENERATED_PREFIX = "formal/core/Assumptions/Generated/"
+OPEN_CLAIMS_PATH = ROOT / "atlas" / "views" / "open-claims.json"
 
 INDEX = Index(LEAN_ROOTS)
 DIAGNOSTIC = re.compile(r"^(?P<file>.+?):(?P<line>\d+):(?P<col>\d+): (?P<severity>error|warning|info)\b[^:]*: ",
@@ -31,46 +34,35 @@ def _rel(path: Path) -> str:
 
 # ---- targets ---------------------------------------------------------------------------------------
 
-def _resolve(target: str) -> tuple[dict | None, list[Decl]]:
-    """A blueprint label or a Lean name (full or a unique suffix) → (node, declarations)."""
+def _resolve(target: str) -> Decl:
+    """A Lean declaration name (full, or a unique suffix) → Decl."""
     target = target.strip()
-    nodes, decls = blueprint.nodes(), INDEX.all()
-    if target in nodes:
-        node = nodes[target]
-        return node, [decls[n] for n in node["leanNames"] if n in decls]
+    decls = INDEX.all()
     decl = decls.get(target)
-    if decl is None:
-        hits = [d for name, d in decls.items() if name.endswith("." + target)]
-        if len(hits) > 1:
-            raise ValueError(f"'{target}' is ambiguous: {', '.join(sorted(d.name for d in hits)[:10])}")
-        if not hits:
-            raise ValueError(f"no blueprint label or Lean declaration '{target}' (list_targets shows the labels)")
-        decl = hits[0]
-    node = next((n for n in nodes.values() if decl.name in n["leanNames"]), None)
-    return node, [decl]
+    if decl is not None:
+        return decl
+    hits = [d for name, d in decls.items() if name.endswith("." + target)]
+    if len(hits) > 1:
+        raise ValueError(f"'{target}' is ambiguous: {', '.join(sorted(d.name for d in hits)[:10])}")
+    if not hits:
+        raise ValueError(f"no Lean declaration '{target}' in formal/core/ (list_targets shows open targets)")
+    return hits[0]
 
 
-def _proof_target(target: str) -> tuple[dict | None, Decl]:
-    node, decls = _resolve(target)
-    candidates = [d for d in decls if d.kind in PROOF_KINDS]
-    open_ = [d for d in candidates if not is_complete(d.source())]
-    if len(candidates) == 1 or len(open_) == 1:
-        return node, (open_ or candidates)[0]
-    if not candidates:
-        raise ValueError(f"'{target}' has no theorem or lemma in Lean to prove")
-    raise ValueError(f"'{target}' has {len(candidates)} theorems; pass one Lean name: "
-                     + ", ".join(d.name for d in candidates))
+def _proof_target(target: str) -> Decl:
+    decl = _resolve(target)
+    if decl.kind not in PROOF_KINDS:
+        raise ValueError(f"'{decl.name}' is a {decl.kind}, not a theorem or lemma to prove")
+    return decl
 
 
-def _lean_entry(name: str, decls: dict[str, Decl], with_source: bool = False) -> dict:
-    decl = decls.get(name)
-    if decl is None:
-        return {"name": name, "found": False}
+def _lean_entry(decl: Decl, with_source: bool = False) -> dict:
     source = decl.source()
-    entry = {"name": name, "found": True, "kind": decl.kind, "file": _rel(decl.path), "line": decl.line,
+    entry = {"name": decl.name, "kind": decl.kind, "file": _rel(decl.path), "line": decl.line,
              "complete": is_complete(source)}
     if with_source:
         entry["source"] = source
+        entry["statement"] = _statement_of(decl)
     return entry
 
 
@@ -80,61 +72,62 @@ def _statement_of(decl: Decl) -> str:
     return text if len(text) <= 4000 else text[:4000] + "\n-- … (truncated)"
 
 
-def list_targets(include_verified: bool = False, kind: str | None = None, ready_only: bool = False,
-                 min_bounty_usd: int | None = None) -> dict:
-    nodes, decls = blueprint.nodes(), INDEX.all()
-    counts = {"verified": 0, "statement_only": 0, "unformalized": 0}
-    targets, inconsistencies = [], []
-    for node in nodes.values():
-        status = blueprint.status(node)
-        counts[status] += 1
-        lean = [_lean_entry(n, decls) for n in node["leanNames"]]
-        missing = [e["name"] for e in lean if not e["found"]]
-        open_ = [e["name"] for e in lean if e["found"] and not e["complete"]]
-        if missing:
-            inconsistencies.append({"id": node["id"], "problem": f"\\lean names not found in Lean: {missing}"})
-        if status == "verified" and open_:
-            inconsistencies.append({"id": node["id"], "problem": f"proof marked \\leanok but {open_} use sorry"})
-        unmet = [d for d in node["dependencies"] if not nodes.get(d, {}).get("isVerified")]
-        if (status == "verified" and not include_verified) or (kind and node["kind"] != kind) \
-                or (ready_only and unmet) or (min_bounty_usd is not None and (node["bountyUsd"] or 0) < min_bounty_usd):
+def _open_frontier_claims() -> list[dict]:
+    if not OPEN_CLAIMS_PATH.is_file():
+        return []
+    try:
+        data = json.loads(OPEN_CLAIMS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return list(data.get("lean_open_frontiers", []))
+
+
+def list_targets(include_verified: bool = False, kind: str | None = None) -> dict:
+    """List Lean proof targets in formal/core/ (excluding Assumptions/Generated/).
+
+    By default lists theorems/lemmas that still use `sorry`/`admit` (incomplete), plus any
+    formal `OpenFrontier_*` entries reported by `atlas/views/open-claims.json`.
+    """
+    decls = INDEX.all()
+    counts = {"complete": 0, "incomplete": 0}
+    targets = []
+    for name in sorted(decls):
+        decl = decls[name]
+        rel = _rel(decl.path)
+        if rel.startswith(GENERATED_PREFIX):
             continue
-        targets.append({"id": node["id"], "kind": node["kind"], "title": node["title"], "status": status,
-                        "lean": lean, "bounty_usd": node["bountyUsd"], "dependencies": node["dependencies"],
-                        "unmet_dependencies": unmet})
-    targets.sort(key=lambda t: (bool(t["unmet_dependencies"]), -(t["bounty_usd"] or 0), t["id"]))
-    return {"counts": counts, "targets": targets, "inconsistencies": inconsistencies}
+        if kind is not None:
+            if decl.kind != kind:
+                continue
+        elif decl.kind not in PROOF_KINDS:
+            continue
+        complete = is_complete(decl.source())
+        counts["complete" if complete else "incomplete"] += 1
+        if complete and not include_verified:
+            continue
+        targets.append({
+            "name": decl.name,
+            "kind": decl.kind,
+            "file": rel,
+            "line": decl.line,
+            "complete": complete,
+        })
+    return {
+        "counts": counts,
+        "targets": targets,
+        "open_frontiers": _open_frontier_claims(),
+    }
 
 
 def get_target(target: str) -> dict:
-    node, found = _resolve(target)
-    decls = INDEX.all()
-    result: dict = {"axiom_policy": {"allowed": sorted(ALLOWED_AXIOMS),
-                                     "note": "check_proof rejects any other axiom, sorryAx included"}}
-    if node is None:
-        result["blueprint"] = None
-        result["lean"] = [_lean_entry(d.name, decls, with_source=True) for d in found]
-        return result
-    nodes, statements = blueprint.nodes(), blueprint.statements()
-    result.update({
-        "id": node["id"], "kind": node["kind"], "title": node["title"], "status": blueprint.status(node),
-        "bounty_usd": node["bountyUsd"], "statement": statements.get(node["id"]),
-        "informal_proof": node["informalSketch"],
-        "lean": [_lean_entry(n, decls, with_source=True) for n in node["leanNames"]],
-        "dependencies": [],
-    })
-    for dep in node["dependencies"]:
-        dn = nodes.get(dep)
-        if dn is None:
-            result["dependencies"].append({"id": dep, "problem": "not in the blueprint"})
-            continue
-        result["dependencies"].append({
-            "id": dep, "kind": dn["kind"], "title": dn["title"], "status": blueprint.status(dn),
-            "statement": statements.get(dep),
-            "lean": [{"name": n, "statement": _statement_of(decls[n])} if n in decls else {"name": n, "found": False}
-                     for n in dn["leanNames"]],
-        })
-    return result
+    decl = _resolve(target)
+    return {
+        "axiom_policy": {
+            "allowed": sorted(ALLOWED_AXIOMS),
+            "note": "check_proof rejects any other axiom, sorryAx included",
+        },
+        "lean": _lean_entry(decl, with_source=True),
+    }
 
 
 # ---- the kernel ------------------------------------------------------------------------------------
@@ -179,7 +172,7 @@ def _kernel_check(text: str, decl: Decl, timeout: float) -> dict:
 
 
 def check_proof(target: str, proof: str | None = None, timeout_s: int = 900) -> dict:
-    _, decl = _proof_target(target)
+    decl = _proof_target(target)
     text = decl.path.read_text(encoding="utf-8")
     if proof is not None:
         try:
@@ -203,15 +196,14 @@ def _git(*args: str, env: dict | None = None) -> str:
 
 def commit_proof(target: str, proof: str, branch: str | None = None, message: str | None = None,
                  timeout_s: int = 900, agent: str | None = None) -> dict:
-    """Check the proof, then commit it (with the blueprint update) to a new branch off HEAD.
+    """Check the proof, then commit it to a new branch off HEAD.
 
     The commit is built in a private index, so the checkout, its branch and any other
-    uncommitted work are left exactly as they were. When the node becomes verified, the blueprint
-    also records who proved it (`% proved-by:`): git user.name, github.user if set, `agent`, the date.
+    uncommitted work are left exactly as they were.
     """
     with _commit_lock:
-        node, decl = _proof_target(target)
-        files = [decl.path] + ([blueprint.CONTENT, blueprint.exporter.DEFAULT_OUTPUT] if node else [])
+        decl = _proof_target(target)
+        files = [decl.path]
         branch = branch or "proof/" + re.sub(r"[^A-Za-z0-9._-]+", "-", decl.name.removeprefix("OpenTheory."))
         refusal = _commit_refusal(files, branch)
         if refusal:
@@ -226,23 +218,24 @@ def commit_proof(target: str, proof: str, branch: str | None = None, message: st
             return {**checked, "reason": "the proof did not check; nothing was committed"}
 
         originals = {p: p.read_bytes() for p in files}
-        notes: list[str] = []
         try:
             decl.path.write_text(text, encoding="utf-8")
-            marked = node is not None and _mark_blueprint(node, notes, _proved_by(agent))
             changed = [p for p in files if p.read_bytes() != originals[p]]
             subject = message or f"proof: {decl.name}"
-            body = (f"Kernel-checked with `lake env lean` and `#print axioms`: {', '.join(checked['axioms']) or 'none'}."
-                    + (f"\nBlueprint: \\leanok on {node['id']}." if marked else ""))
+            credit = _proved_by(agent)
+            body = (
+                f"Kernel-checked with `lake env lean` and `#print axioms`: {', '.join(checked['axioms']) or 'none'}.\n"
+                f"Proved-By: {json.dumps(credit, ensure_ascii=False)}"
+            )
             commit = _commit(changed, branch, f"{subject}\n\n{body}\n")
         finally:
             for path, data in originals.items():
                 path.write_bytes(data)
         return {"ok": True, "target": decl.name, "branch": branch, "commit": commit,
-                "files": [_rel(p) for p in changed], "axioms": checked["axioms"], "blueprint_marked": marked,
-                "diffstat": _git("diff", "--stat", "HEAD", commit), "notes": notes,
+                "files": [_rel(p) for p in changed], "axioms": checked["axioms"],
+                "diffstat": _git("diff", "--stat", "HEAD", commit),
                 "next": f"`git switch {branch}` to see it, or push it and open a pull request; "
-                        "CI reruns lake build and the axiom audit over the whole library"}
+                        "CI reruns lake build, the axiom audit, and lake comparator"}
 
 
 def _commit_refusal(files: list[Path], branch: str) -> str | None:
@@ -262,7 +255,7 @@ def _commit_refusal(files: list[Path], branch: str) -> str | None:
 
 
 def _proved_by(agent: str | None) -> dict:
-    """The credit line's content. github.user is the git config key GitHub tooling reads."""
+    """Credit metadata recorded in the commit message."""
     def config(key: str) -> str:
         res = run(["git", "config", "--get", key], 30)
         return res.output.strip() if res.ok else ""
@@ -274,26 +267,6 @@ def _proved_by(agent: str | None) -> dict:
         credit["agent"] = agent.strip()
     credit["date"] = datetime.now(timezone.utc).date().isoformat()
     return credit
-
-
-def _mark_blueprint(node: dict, notes: list[str], proved_by: dict | None = None) -> bool:
-    """\\leanok the node, only if every Lean declaration it names is now free of sorry.
-    If that newly verifies it, add the `proved_by` credit line."""
-    decls = INDEX.all()
-    missing = [n for n in node["leanNames"] if n not in decls]
-    open_ = [n for n in node["leanNames"] if n in decls and not is_complete(decls[n].source())]
-    if missing or open_:
-        notes.append(f"blueprint left unchanged: {node['id']} still has open or missing declarations "
-                     f"{open_ + missing}")
-        return False
-    tex, more = blueprint.mark_proved(blueprint.CONTENT.read_text(encoding="utf-8"), node["id"])
-    notes.extend(more)
-    if proved_by and not node["isVerified"]:
-        tex, more = blueprint.credit(tex, node["id"], proved_by)
-        notes.extend(more)
-    blueprint.CONTENT.write_text(tex, encoding="utf-8")
-    blueprint.regenerate()
-    return blueprint.nodes()[node["id"]]["isVerified"]
 
 
 def _commit(changed: list[Path], branch: str, message: str) -> str:
@@ -313,11 +286,9 @@ def audit_repository(build: bool = True, timeout_s: int = 3600) -> dict:
     py = sys.executable
     steps = [
         ("formal/core layering & reachability", [py, "tests/regression/check_layers.py"]),
-        ("blueprint \\lean names exist", [py, "tests/regression/check_lean_decls.py"]),
         ("atlas registry", [py, "tests/regression/check_atlas.py"]),
         ("generative graph & views", [py, "tests/regression/check_generative.py"]),
         ("bibliography references", [py, "tests/regression/check_references.py"]),
-        ("blueprint.json is current", [py, "blueprint/export_blueprint.py", "--check"]),
         ("statements unchanged since origin/main", [py, "tests/regression/check_statement_lock.py"]),
     ]
     if build:

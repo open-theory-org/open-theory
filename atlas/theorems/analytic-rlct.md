@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "bayes-posterior"]
 region_lean = "informal"
 lean = ["OpenTheory.Singular.exists_isRLCT"]
-blueprint = "thm:analytic_rlct"
 references = [{ key = "aoyagi2005stochastic", relation = "background" }]
 +++
 # T4: Every analytic model has a rational learning coefficient

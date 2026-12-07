@@ -6,8 +6,7 @@ atlas/       MAP         assumptions × theorems × bridge: Lean-certified graph
 tools/       GOVERN      axiom audit (`tools/audit_axioms.lean`), `lake comparator` glue, `ot_kernel`/`ot_check`,
                          generative atlas, local stdio MCP (`tools/mcp/`) for Lean proof-authoring agents
 tests/       QUALITY     conformance, integration, regression
-docs/        EXPLAIN     concepts, tutorials, architecture, contributing, PLAN
-blueprint/   leanblueprint source and export (kept at the root, where leanblueprint expects it)
+docs/        EXPLAIN     concepts, tutorials, architecture, contributing, PLAN, references.bib
 ```
 
 Three repositories sit next to this one:

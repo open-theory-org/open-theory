@@ -685,13 +685,6 @@ family, not that the rates agree. Theorems on all settings are left out, as in I
 
 **Cards not proved** (open, sorry or published): `deep-linear-gd-exponential-time` (published), `depth-separation-beyond-three` (open), `finite-class-minimax-lower` (published), `sgd-last-iterate-constant-dimension` (open), `sgd-leap-complexity` (open), `universal-approximation` (published), `vc-piecewise-polynomial-depth` (open).
 
-**Blueprint entries no atlas card reaches** (8): not an atlas node, not named by a
-card's `blueprint` field, sharing no Lean name with a card, and not a dependency of an
-entry that is reached. Each needs a card, a link to an axis or quantity node, or a reason.
-
-- definition (1): `def:logic_random_size`.
-- lemma (5): `lem:logic_random_size`, `lem:bounded_mean`, `lem:rademacher_bound`, `lem:gaussian_operator_norm`, `lem:kronecker_dot`.
-- theorem (2): `thm:packed_mlp_inference`, `thm:exact_agrees`.
 
 ## V. Literature
 

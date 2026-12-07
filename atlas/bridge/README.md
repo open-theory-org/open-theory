@@ -39,7 +39,6 @@ constant = "1"               # local-to-global: c; transfer: the price (e.g. "B 
 hypotheses = ["V finite abelian, x + x = 0"]      # side conditions, in words
 status = "proved"            # proved | open (check only, no constant in Lean) | published
 lean = ["OpenTheory.Bridge.linearity_localToGlobal", "OpenTheory.Bridge.locate_linearity"]
-blueprint = "thm:bridge-linearity"                # optional
 references = []
 ```
 

@@ -6,7 +6,6 @@ status = "proved"
 region = ["fixed-design", "linear-map", "additive-noise", "gaussian-noise", "deep-linear", "gradient-flow", "small-init", "aligned-init", "early-stopping", "squared"]
 region_lean = "informal"
 lean = ["OpenTheory.Plateau.stopping_rule_end_to_end", "OpenTheory.Plateau.stopping_rule", "OpenTheory.Plateau.hitTime", "OpenTheory.Plateau.trainLoss"]
-blueprint = "thm:stopping_rule"
 references = []
 +++
 # T3 exact: a training-loss threshold stops gradient flow on the plateau

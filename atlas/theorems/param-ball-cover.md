@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "bounded01", "lipschitz-in-output", "lipschitz-in-params", "norm-bounded"]
 region_lean = "informal"
 lean = ["OpenTheory.TrajectoryGeneralization.approx_erm_trajectory_excess_risk_tail", "OpenTheory.TrajectoryGeneralization.contractive_trajectory_generalization_tail", "OpenTheory.TransformerGeneralization.transformer_approx_erm_excess_risk_tail", "OpenTheory.ConvolutionalGeneralization.conv_approx_erm_excess_risk_tail"]
-blueprint = "lem:trajectory_generalization"
 references = []
 +++
 # T4 upper bound: approximate ERM over a parameter ball

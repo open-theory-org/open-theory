@@ -11,7 +11,6 @@ constant = "1"
 hypotheses = ["G finite, acting measurably", "labels countable with measurable singletons", "measurable target"]
 status = "proved"
 lean = ["OpenTheory.Bridge.Invariance.distToSet_le_rej", "OpenTheory.Bridge.Invariance.invariance_localToGlobal", "OpenTheory.Bridge.Invariance.locate_invariance"]
-blueprint = "thm:bridge-invariance"
 references = []
 +++
 # Local-to-global: invariance under a finite group, constant 1

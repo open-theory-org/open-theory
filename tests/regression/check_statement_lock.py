@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
 """Statements are locked: a pull request may prove things, not change what they say.
 
-1. Every Lean declaration under formal/core/ at the base commit must still exist with
-   the same statement: a theorem's or lemma's text up to `:=` (its proof may change), any other
-   declaration in full. This is the rule the MCP tool commit_proof follows, applied to every pull
-   request however it was made. Adding declarations is fine. Exempt: the generated atlas
-   primitives in formal/core/Assumptions/Generated/. They are a pure function of Mathlib and
-   TorchLean (tools/atlas/generate.py) and follow them on every version bump; check_atlas.py
-   fails if a generated file differs from tools/atlas/enumeration.json, so they cannot be
-   hand-edited to dodge this lock.
-2. A blueprint node that this change proves (not verified at the base, verified now) must say who
-   proved it: the `% proved-by: {json}` line that commit_proof writes. Nodes generated from atlas
-   cards and definitions are exempt.
+Every Lean declaration under formal/core/ at the base commit must still exist with the same
+statement: a theorem's or lemma's text up to `:=` (its proof may change), any other declaration
+in full. This is the rule the MCP tool commit_proof follows, applied to every pull request however
+it was made. Adding declarations is fine. Exempt: the generated atlas primitives in
+formal/core/Assumptions/Generated/. They are a pure function of Mathlib and TorchLean
+(tools/atlas/generate.py) and follow them on every version bump; check_atlas.py fails if a
+generated file differs from tools/atlas/enumeration.json, so they cannot be hand-edited to dodge
+this lock.
 
 A maintainer can approve a deliberate statement change by labelling the pull request
-`statement-change`; CI then sets ALLOW_STATEMENT_CHANGES=1 and (1) only reports. Contributors from
+`statement-change`; CI then sets ALLOW_STATEMENT_CHANGES=1 and only reports. Contributors from
 forks cannot add labels.
 
 Usage:
@@ -28,7 +25,6 @@ from __future__ import annotations
 
 import argparse
 import difflib
-import json
 import os
 import subprocess
 import sys
@@ -39,7 +35,6 @@ sys.path.insert(0, str(ROOT / "tools/mcp"))
 from opentheory_mcp import LEAN_ROOTS  # noqa: E402
 from opentheory_mcp.lean_source import declarations, statement_text  # noqa: E402
 
-BLUEPRINT_JSON = "blueprint/blueprint.json"
 ROOTS = [r.relative_to(ROOT).as_posix() for r in LEAN_ROOTS]
 GENERATED = "formal/core/Assumptions/Generated/"
 
@@ -74,14 +69,6 @@ def changed_statements(base: dict, head: dict) -> list[str]:
                 old.splitlines(), new.splitlines(), "base", "this change", lineterm="", n=1))
             problems.append(f"{new_path}:{new_line}: the statement of {name} changed\n{diff}")
     return problems
-
-
-def uncredited(base_nodes: list[dict], head_nodes: list[dict]) -> list[str]:
-    """Nodes this change proves without a `% proved-by:` line."""
-    was_open = {n["id"] for n in base_nodes if not n.get("isVerified")}
-    return [n["id"] for n in head_nodes
-            if n["id"] in was_open and n.get("isVerified") and n.get("kind") != "definition"
-            and "atlas" not in n and not n.get("provedBy")]
 
 
 def base_files(ref: str) -> dict[str, str]:
@@ -126,21 +113,8 @@ def main() -> int:
             print("A proof may only replace the text after `:=`. If the statement itself must change, a "
                   "maintainer reviews it and labels the pull request statement-change.")
 
-    base_json = git("show", f"{args.base}:{BLUEPRINT_JSON}")
-    head_json = ROOT / BLUEPRINT_JSON
-    if base_json.returncode == 0 and head_json.exists():
-        missing = uncredited(json.loads(base_json.stdout)["nodes"],
-                             json.loads(head_json.read_text(encoding="utf-8"))["nodes"])
-        if missing:
-            failed = True
-            print(f"[ERROR] proved without credit: {', '.join(missing)}")
-            print('Add `% proved-by: {"author": "Your Name", "github": "login", "date": "YYYY-MM-DD"}` '
-                  "after the statement's \\leanok in blueprint/src/content.tex, then run "
-                  "python3 blueprint/export_blueprint.py. The MCP tool commit_proof does this for you.")
-
     if not failed:
-        print(f"[OK] statements unchanged since {args.base}" + (" (changes approved)" if changes else "")
-              + "; every newly proved node is credited")
+        print(f"[OK] statements unchanged since {args.base}" + (" (changes approved)" if changes else ""))
     return 1 if failed else 0
 
 

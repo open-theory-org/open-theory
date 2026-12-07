@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "uniform"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.identifiable_task_of_uniform"]
-blueprint = "thm:regions_t1_uniform"
 references = []
 +++
 # T1: on the uniform region, IID data identify the task

@@ -5,7 +5,6 @@ family = "stream"
 status = "informal"
 lean = ["OpenTheory.Assumptions.Stream.firstK"]
 reuses = ["Mathlib: Kernel.traj (Ionescu-Tulcea)"]
-anchors = ["lem:logic_stream_iid"]
 references = []
 +++
 # Sampling: The first n examples of a stream

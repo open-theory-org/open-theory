@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "probability"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.identifiable_law", "OpenTheory.Regions.identifiable_population", "OpenTheory.Regions.task_ae_eq_of_sampling_eq", "OpenTheory.Regions.law_eq_of_sampling_eq"]
-blueprint = "thm:regions_t1_iid"
 references = []
 +++
 # T1: IID data identify the law, the population and the task

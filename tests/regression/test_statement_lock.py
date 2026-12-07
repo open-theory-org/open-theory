@@ -1,4 +1,4 @@
-"""check_statement_lock.py: proofs may change, statements may not, and new proofs carry credit."""
+"""check_statement_lock.py: proofs may change, statements may not."""
 import importlib.util
 import sys
 import unittest
@@ -66,23 +66,6 @@ class Statements(unittest.TestCase):
         moved = {k.replace("Assumptions/Generated/Hom/Algebra", "Theory/X"): v for k, v in base.items()}
         moved_head = {k.replace("Assumptions/Generated/Hom/Algebra", "Theory/X"): v for k, v in head.items()}
         self.assertEqual(len(lock.changed_statements(lock.statements(moved), lock.statements(moved_head))), 1)
-
-
-class Credit(unittest.TestCase):
-    def node(self, id, verified, **extra):
-        return {"id": id, "kind": "theorem", "isVerified": verified, **extra}
-
-    def test_newly_proved_needs_credit(self):
-        base = [self.node("thm:a", False), self.node("thm:b", False), self.node("thm:c", True)]
-        head = [self.node("thm:a", True), self.node("thm:b", True, provedBy={"author": "A", "date": "2026-11-30"}),
-                self.node("thm:c", True)]
-        self.assertEqual(lock.uncredited(base, head), ["thm:a"])
-
-    def test_exemptions(self):
-        base = [self.node("def:x", False, kind="definition"), self.node("thm:atlas", False)]
-        head = [self.node("def:x", True, kind="definition"), self.node("thm:atlas", True, atlas={"pillar": "T4"}),
-                self.node("thm:new", True)]
-        self.assertEqual(lock.uncredited(base, head), [])
 
 
 if __name__ == "__main__":

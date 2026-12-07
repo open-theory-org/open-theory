@@ -6,7 +6,6 @@ status = "proved"
 region = ["shifted", "deterministic", "zero-one"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.minimaxExcess_ge_extrapolation"]
-blueprint = "thm:regions_t5_extrapolation"
 references = [{ key = "lecam1973convergence", relation = "adapts" }]
 +++
 # T4 lower bound: no learner extrapolates beyond the training inputs

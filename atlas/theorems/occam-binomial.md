@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "zero-one", "countable-class"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.occam_binomial", "OpenTheory.BinomialTail.occam_binomial"]
-blueprint = "thm:occam_binomial"
 references = [{ key = "blumer1987occam", relation = "formalizes" }]
 +++
 # T4: Binomial Occam bound

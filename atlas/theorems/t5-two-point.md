@@ -6,7 +6,6 @@ status = "proved"
 region = []
 region_lean = "statement"
 lean = ["OpenTheory.Regions.minimaxExcess_ge_of_sampling_eq", "OpenTheory.Regions.learningLaw_withAlgorithm_eq"]
-blueprint = "thm:regions_t5_two_point"
 references = [{ key = "lecam1973convergence", relation = "adapts" }, { key = "yu1997assouad", relation = "background" }]
 +++
 # T4 lower bound: Le Cam's two-point method, indistinguishable case

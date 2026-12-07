@@ -6,23 +6,18 @@ or runs their code.
 
     python3 claims.py --base BASE_DIR --head HEAD_DIR --out OUT_DIR
 
-A claim is a Lean name behind a proved blueprint node (a non-definition whose proof contains
-`\\leanok`, read exactly as blueprint/export_blueprint.py reads it, so anything the exporter credits
-is judged). Claims of the base and of the head are both judged. A generated atlas node (every
-`\\lean{...}` name under `OpenTheory.Assumptions.Generated.`) is the generator's output, a pure
-function of Mathlib and the generator, not a credited proof: it is not claimed (the Lean job builds
-it and audits its axioms), and on both sides it may change its names or disappear. Whether a claimed name is a
-theorem is decided by the base's sources, never by the pull request.
+Claims are extracted directly from Lean sources under `formal/core/` (no blueprint required):
+every public (non-`private`) `theorem` or `lemma` declared on the base outside
+`formal/core/Assumptions/Generated/` is claimed whenever it is complete (no `sorry`/`admit`/
+`native_decide`) on the base, or newly completed on the head. Generated atlas modules under
+`formal/core/Assumptions/Generated/` are a pure function of Mathlib and `tools/atlas/generate.py`
+and are built and axiom-audited by `verify.yml`, not judged by comparator. Whether a claimed name
+is a theorem is decided by the base's sources, never by the pull request.
 
 Fails (exit 1), before any Lean runs, when:
-- a blueprint node of the base is removed, changes kind or `\\lean{...}` names, stops being proved,
-  or has its `% proved-by:` line changed (unless it is a generated atlas node on both sides); a
-  node has `% proved-by:` without being proved; a generated node has `% proved-by:` at all;
-- a label is used twice, `\\proves` is used, or a theorem-like environment cannot be parsed;
-- `blueprint/blueprint.json` of the head does not match its `content.tex`;
-- a proved node names no theorem declared on the base;
-- a claimed name is not declared on the base, or is declared more than once there (a new
-  statement lands first, with `sorry`; its proof comes in a later pull request);
+- a theorem proved on the base was removed on the head;
+- a theorem proved on the base becomes incomplete (`sorry`/`admit`/`native_decide`) on the head;
+- the head introduces new duplicate declarations for a claimed theorem name;
 - nothing is claimed.
 
 Writes to OUT_DIR: `comparator.json` (both sides `ComparatorRoot`, the three standard axioms),
@@ -39,14 +34,13 @@ from pathlib import Path
 
 TRUSTED = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(TRUSTED / "tools/mcp"))
-from opentheory_mcp.lean_source import declarations  # noqa: E402
+from opentheory_mcp.lean_source import declarations, is_complete  # noqa: E402
 
 PERMITTED_AXIOMS = ["propext", "Quot.sound", "Classical.choice"]
 ROOT_MODULE = "ComparatorRoot"
-CONTENT = "blueprint/src/content.tex"
-BLUEPRINT_JSON = "blueprint/blueprint.json"
 THEOREM_KINDS = {"theorem", "lemma"}
-GENERATED = "OpenTheory.Assumptions.Generated."  # formal/core/Assumptions/Generated/, as in the statement lock
+CORE_PREFIX = "formal/core/"
+GENERATED_PREFIX = "formal/core/Assumptions/Generated/"
 
 # Source directories of the Lean libraries in lakefile.lean, longest first: a file's module name
 # is its path below the first one that contains it.
@@ -58,37 +52,10 @@ SRC_DIRS = [
 ]
 LEAN_DIRS = ["formal"]
 
-# The same expressions as blueprint/export_blueprint.py.
-ENVS = "theorem|lemma|definition|conjecture|proposition|corollary"
-ENV_RE = re.compile(rf"\\begin\{{({ENVS})\}}(?:\[(.*?)\])?\s*\\label\{{(.*?)\}}(.*?)\\end\{{\1\}}", re.DOTALL)
-ENV_OPEN_RE = re.compile(rf"\\begin\{{(?:{ENVS})\}}")
-PROOF_RE = re.compile(r"^\s*\\begin\{proof\}(.*?)\\end\{proof\}", re.DOTALL)
-PROVED_BY_RE = re.compile(r"^% proved-by: (\{.*\})\s*$", re.M)
-LEAN_RE = re.compile(r"\\lean\{(.*?)\}", re.DOTALL)
-
-
-def blueprint(root: Path, errors: list[str], side: str) -> dict[str, dict]:
-    """label → {kind, lean, leanok (in the proof), proved, proved_by}."""
-    text = (root / CONTENT).read_text(encoding="utf-8")
-    if "\\proves" in text:
-        errors.append(f"{side}: \\proves is not supported: put each proof right after its statement")
-    matches = list(ENV_RE.finditer(text))
-    if len(matches) != len(ENV_OPEN_RE.findall(text)):
-        errors.append(f"{side}: {len(ENV_OPEN_RE.findall(text)) - len(matches)} theorem-like "
-                      "environment(s) could not be parsed (each needs \\label right after \\begin)")
-    nodes: dict[str, dict] = {}
-    for m in matches:
-        kind, _, label, body = m.groups()
-        names = [n.strip() for raw in LEAN_RE.findall(body) for n in raw.split(",") if n.strip()]
-        proof = PROOF_RE.match(text[m.end():])
-        leanok = proof is not None and r"\leanok" in proof.group(1)
-        credit = PROVED_BY_RE.search(body)
-        if label in nodes:
-            errors.append(f"{side}: label {label} is used twice")
-        nodes[label] = {"kind": kind, "lean": names, "leanok": leanok,
-                        "proved": leanok and kind != "definition",
-                        "proved_by": credit.group(1) if credit else None}
-    return nodes
+PRIVATE_RE = re.compile(
+    r"^\s*(?:@\[[^\]\n]*\]\s*)*"
+    r"(?:(?:protected|noncomputable|partial|unsafe|nonrec|public|scoped|local)\s+)*private\b"
+)
 
 
 def module_of(rel: str) -> str | None:
@@ -99,12 +66,24 @@ def module_of(rel: str) -> str | None:
     return None
 
 
-def lean_index(root: Path) -> dict[str, tuple[str, str] | None]:
-    """Declared name → (kind, module); None if declared more than once. Symlinks are skipped."""
-    index: dict[str, tuple[str, str] | None] = {}
+def is_private_decl(source: str) -> bool:
+    first_line = source.splitlines()[0] if source else ""
+    return bool(PRIVATE_RE.match(first_line))
+
+
+def lean_index(root: Path, core_only: bool = False) -> dict[str, list[tuple[str, str, bool]]]:
+    """Declared public non-generated name → list of (kind, module, complete). Symlinks skipped."""
+    index: dict[str, list[tuple[str, str, bool]]] = {}
     for top in LEAN_DIRS:
-        for path in sorted((root / top).rglob("*.lean")):
+        top_dir = root / top
+        if not top_dir.is_dir():
+            continue
+        for path in sorted(top_dir.rglob("*.lean")):
             rel = path.relative_to(root).as_posix()
+            if core_only and not rel.startswith(CORE_PREFIX):
+                continue
+            if rel.startswith(GENERATED_PREFIX):
+                continue
             module = module_of(rel)
             if module is None or "/.lake/" in rel or path.is_symlink() or not path.is_file():
                 continue
@@ -113,53 +92,11 @@ def lean_index(root: Path) -> dict[str, tuple[str, str] | None]:
             except (OSError, UnicodeDecodeError):
                 continue
             for d in declarations(Path(rel), text):
-                index[d.name] = None if d.name in index else (d.kind, module)
+                source = text[d.start:d.end]
+                if is_private_decl(source):
+                    continue
+                index.setdefault(d.name, []).append((d.kind, module, is_complete(source)))
     return index
-
-
-def check_exported(head: Path, nodes: dict[str, dict], errors: list[str]) -> None:
-    """blueprint.json is what the platform reads: it must say what content.tex says."""
-    path = head / BLUEPRINT_JSON
-    if not path.exists():
-        return
-    exported = {n["id"]: n for n in json.loads(path.read_text(encoding="utf-8")).get("nodes", [])}
-    for label in sorted(set(exported) | set(nodes)):
-        e, n = exported.get(label), nodes.get(label)
-        if e is None or n is None:
-            errors.append(f"{BLUEPRINT_JSON}: node {label} is {'missing' if e is None else 'not in content.tex'}")
-        elif (e.get("kind"), e.get("leanNames"), e.get("proofFormalized")) != (n["kind"], n["lean"], n["leanok"]):
-            errors.append(f"{BLUEPRINT_JSON}: node {label} does not match content.tex "
-                          "(run python3 blueprint/export_blueprint.py)")
-        elif e.get("isVerified") and n["kind"] != "definition" and not n["proved"]:
-            errors.append(f"{BLUEPRINT_JSON}: node {label} is verified but its proof is not \\leanok")
-
-
-def generated(node: dict) -> bool:
-    """A generated atlas node: every Lean name it names lies in formal/core/Assumptions/Generated/."""
-    return bool(node["lean"]) and all(n.startswith(GENERATED) for n in node["lean"])
-
-
-def lock(base: dict, head: dict, errors: list[str]) -> None:
-    for label, old in sorted(base.items()):
-        new = head.get(label)
-        if generated(old) and (new is None or generated(new)):
-            continue  # regenerated: a Mathlib bump or a generator change renames and drops these
-        if new is None:
-            errors.append(f"blueprint node {label} was removed or relabelled")
-            continue
-        if new["kind"] != old["kind"]:
-            errors.append(f"blueprint node {label} changed kind: {old['kind']} → {new['kind']}")
-        if new["lean"] != old["lean"]:
-            errors.append(f"blueprint node {label} changed its Lean names: {old['lean']} → {new['lean']}")
-        if old["proved"] and not new["proved"]:
-            errors.append(f"blueprint node {label} was proved and no longer is")
-        if old["proved_by"] and new["proved_by"] != old["proved_by"]:
-            errors.append(f"blueprint node {label}: its proved-by line changed")
-    for label, node in sorted(head.items()):
-        if node["proved_by"] and generated(node):
-            errors.append(f"blueprint node {label} is generated: it is not judged, so it credits no one")
-        if node["proved_by"] and not node["proved"]:
-            errors.append(f"blueprint node {label} has a proved-by line but its proof is not \\leanok")
 
 
 def main() -> int:
@@ -170,37 +107,41 @@ def main() -> int:
     args = ap.parse_args()
 
     errors: list[str] = []
-    base, head = blueprint(args.base, [], "base"), blueprint(args.head, errors, "head")
-    lock(base, head, errors)
-    check_exported(args.head, head, errors)
+    base_core = lean_index(args.base, core_only=True)
+    head_all = lean_index(args.head, core_only=False)
 
-    claimed: dict[str, list[str]] = {}  # where → names, for the "names a theorem" rule
-    for side in (base, head):
-        for label, node in side.items():
-            if node["proved"] and not generated(node):
-                claimed.setdefault(f"blueprint node {label}", []).extend(node["lean"])
+    theorems: dict[str, tuple[set[str], set[str]]] = {}  # name → (base modules, head modules)
+    for name, entries in sorted(base_core.items()):
+        thm_entries = [e for e in entries if e[0] in THEOREM_KINDS]
+        if not thm_entries:
+            continue
+        base_complete = all(complete for _, _, complete in thm_entries)
+        base_mods = {mod for _, mod, _ in thm_entries}
 
-    base_index, head_index = lean_index(args.base), lean_index(args.head)
+        head_entries = head_all.get(name, [])
+        head_thm_entries = [e for e in head_entries if e[0] in THEOREM_KINDS]
+        head_complete = bool(head_thm_entries) and all(complete for _, _, complete in head_thm_entries)
+        head_mods = {mod for _, mod, _ in head_entries}
 
-    def is_theorem(name: str) -> bool:
-        found = base_index.get(name)
-        return found is not None and found[0] in THEOREM_KINDS
+        if base_complete:
+            if not head_entries:
+                errors.append(f"{name} was proved on the base and removed on the head")
+                continue
+            if head_thm_entries and not head_complete:
+                errors.append(f"{name} was proved on the base and is incomplete on the head")
+                continue
+            if len(head_entries) > len(entries):
+                errors.append(f"{name} gained extra duplicate declaration(s) on the head")
+                continue
+            theorems[name] = (base_mods, head_mods)
+        elif head_complete:
+            if len(head_entries) > len(entries):
+                errors.append(f"{name} gained extra duplicate declaration(s) on the head")
+                continue
+            theorems[name] = (base_mods, head_mods)
 
-    theorems: dict[str, tuple[str, str]] = {}  # name → (base module, head module)
-    for where, names in sorted(claimed.items()):
-        if not any(is_theorem(n) for n in names):
-            errors.append(f"{where} is credited but names no theorem declared on the base")
-        for name in names:
-            if name in base_index and base_index[name] is None:
-                errors.append(f"{name} ({where}) is declared more than once on the base")
-            elif name not in base_index:
-                errors.append(f"{name} ({where}) is not declared on the base: a new statement lands "
-                              "first, with sorry; its proof comes in a later pull request")
-            elif is_theorem(name):
-                found = head_index.get(name)
-                theorems[name] = (base_index[name][1], found[1] if found else base_index[name][1])
     if not theorems:
-        errors.append("nothing is claimed: there must be at least one credited theorem to judge")
+        errors.append("nothing is claimed: there must be at least one proved theorem to judge")
 
     if errors:
         print(f"[ERROR] {len(errors)} problem(s) before any Lean runs:")
@@ -211,8 +152,8 @@ def main() -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "names.txt").write_text("".join(f"{n}\n" for n in sorted(theorems)))
     for side, i in (("Base", 0), ("Head", 1)):
-        (args.out / f"{side}Root.lean").write_text(
-            "".join(f"import {m}\n" for m in sorted({mods[i] for mods in theorems.values()})))
+        mods = sorted({m for pair in theorems.values() for m in pair[i]})
+        (args.out / f"{side}Root.lean").write_text("".join(f"import {m}\n" for m in mods))
     (args.out / "comparator.json").write_text(json.dumps({
         "challenge_module": ROOT_MODULE,
         "solution_module": ROOT_MODULE,

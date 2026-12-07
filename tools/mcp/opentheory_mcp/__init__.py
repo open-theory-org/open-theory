@@ -10,7 +10,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-# The same roots as tests/regression/check_lean_decls.py: where blueprint \lean names live.
 LEAN_ROOTS = [ROOT / "formal" / "core"]
 
 # MCP clients often start servers with a minimal PATH; add where elan puts lake.

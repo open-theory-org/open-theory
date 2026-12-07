@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "bounded01", "countable-class"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.rademacher_uniformDeviation_tail"]
-blueprint = "lem:statsmllib_rademacher"
 references = [{ key = "bartlett2002rademacher", relation = "background" }]
 +++
 # T4: Uniform deviation through Rademacher complexity

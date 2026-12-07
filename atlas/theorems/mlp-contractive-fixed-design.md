@@ -6,7 +6,6 @@ status = "proved"
 region = ["fixed-design", "additive-noise", "bounded-noise", "squared", "two-layer", "smooth-activation", "gradient-descent", "weight-decay"]
 region_lean = "informal"
 lean = ["OpenTheory.MLPContractive.contractive_batch_expected_mse", "OpenTheory.MLPContractive.contractive_batch_expected_mse_of_rank"]
-blueprint = "lem:mlp_contractive"
 references = []
 +++
 # T4 upper bound: a contractive two-layer network trained by gradient descent

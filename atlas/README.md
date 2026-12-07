@@ -3,18 +3,17 @@
 > **Single-source hierarchy:**
 > - **Lean-certified generative source of truth ([graph.json](graph.json) + [views/](views/summary.md)):** Built by the task-agnostic Layer 2 Lean Engine (`tools/generative/Engine/` + `tools/generative/CertifyGraph.lean`, orchestrated via `python3 tools/generative/run_engine.py pipeline` with Python strictly outside the TCB). This is the sole kernel-certified source of truth for the Assumption Lattice, Theorem Space, Frontier & `[L_R, U_R]` sharp-rate brackets, Composition Recipes, Bridge Overlay, and Audit views (`tests/regression/check_generative.py`, `tools/generative/coverage_gate.py`).
 > - **Upstream primitive-catalog enumerator (`tools/atlas/`):** Strictly enumerates Mathlib and TorchLean primitives into `formal/core/Assumptions/Generated/` and `atlas/assumptions/*/generated/` (see the generated-primitives section below).
-> - **Legacy card registry ([map.md](map.md), [atlas.json](atlas.json)):** Maintained below for backward compatibility and blueprint card indexing via `tests/regression/check_atlas.py`; its descriptive tags (`T1`–`T4`, modalities, `atlas/programme/`) never constrain the formal theorem space.
+> - **Legacy card registry ([map.md](map.md), [atlas.json](atlas.json)):** Maintained below for backward compatibility via `tests/regression/check_atlas.py`; its descriptive tags (`T1`–`T4`, modalities, `atlas/programme/`) never constrain the formal theorem space.
 
 The registry of the assumption space, the theorem space and the bridge between real tasks and
 regions ([docs/atlas.md](../docs/atlas.md)).
 The generated overview is [map.md](map.md), and its machine-readable form [atlas.json](atlas.json) (cells
 with their covering and touching theorems, instances × pairs, bridge status per access model, gap
-views, unreached blueprint entries). `tests/regression/check_atlas.py` checks every card and
+views). `tests/regression/check_atlas.py` checks every card and
 regenerates both (`--write`).
 
 Each card is Markdown with a TOML header between `+++` lines, then a `#` title and a short text.
-Ids are unique across the atlas. Every hand-written card becomes a node of the blueprint graph;
-generated cards (below) are grouped into one node per family.
+Ids are unique across the atlas.
 
 ## assumptions/&lt;axis&gt;/&lt;id&gt;.md: one primitive
 
@@ -28,7 +27,6 @@ reuses = ["StatLean: sampleLaw"]
 implies = [{ id = "exchangeable", lean = "OpenTheory.Assumptions.Sampling.IID.exchangeable" }]   # optional, proved
 # an implication may need extra premises: { id = "kernel-invariant", lean = "…", with = ["invariant"] }
 # specializes = "is-hom"     # optional: the Lean definition is an instance of this generator (checked)
-# anchors = ["lem:reuse_mlp"]   # optional: blueprint entries the card rests on (\uses on its node; reach)
 # spans = ["architecture", "objective", "sampling"]   # joint primitives only (axis = "joint",
 #                              # atlas/assumptions/joint/): the axes a cross-axis condition spans
 references = []
@@ -58,7 +56,6 @@ status = "proved"            # proved | sorry | open | published (in a paper, no
 region = ["iid", "bounded01", "finite-class"]
 region_lean = "informal"     # statement: the Lean statement uses these primitives (checked); informal: mapped by reading
 lean = ["OpenTheory.PACBayes.catoni_pacBayes"]
-blueprint = "thm:catoni_pac_bayes"   # optional
 references = [{ key = "catoni2007pac", relation = "formalizes" }]
 ```
 
@@ -85,7 +82,6 @@ artifact = "path/to/saved/artifact"   # must exist
 assumes = ["the 397 held-out rows are an IID sample of the deployment law"]   # unchecked assumptions
 status = "proved"                # proved | sorry: the kernel checks the numbers
 lean = ["OpenTheory.HeldOut.QuantizedMLP.claim"]
-blueprint = "lem:binomial_mlp_certificate"   # optional
 references = []
 ```
 
@@ -93,13 +89,11 @@ Concrete v0.1 certificate bundles live outside `formal/` in `open-theory-certifi
 
 A theorem holds on a region of problems; a certificate is one instance of it with numbers, about one
 trained network or committed pool, checked after the fact. Certificates are listed in map III.4 and
-`atlas.json` (`certificates`), and reach the blueprint entries of their Lean names. Spec claims
-(`specs/claims/`) reach the entries of their `lean` and `sound` names the same way.
+`atlas.json` (`certificates`).
 
 ## gaps.toml: gaps that are not questions
 
-Each gap of map IV (`atlas.json` `gaps`: empty pairs, instances × pairs, unmatched bounds, blueprint
-entries no card reaches) is closed by an established card, asked by an open card that would close it
+Each gap of map IV (`atlas.json` `gaps`: empty pairs, instances × pairs, unmatched bounds) is closed by an established card, asked by an open card that would close it
 (computed), dismissed in `gaps.toml` with a reason, or untriaged. `check_atlas.py` fails on a
 dismissal that matches no current gap or dismisses a gap an open card asks.
 
@@ -141,15 +135,8 @@ ask for them, and the open problems. An open problem that is still open and fits
 The third part of the atlas: distance, local-to-global, tester, transfer and limit cards, which say
 how to decide from queries that a task lies near a region, what survives the move, and which regions
 no sample-based test can detect. Format: [bridge/README.md](bridge/README.md). `check_atlas.py`
-checks their fields, ids, Lean names and primitives, lists them and the world-primitive bridge
-status in `map.md` (part III), and gives each card a blueprint node `atlas:bridge:<id>`.
-
-## chapters.toml: the part of each blueprint chapter
-
-The blueprint has no `\part`. `chapters.toml` lists, under `[assumptions]`, `[theorems]` and
-`[bridge]`, the titles of the `\chapter`s of `blueprint/src/content.tex` that belong to that part
-(the Introduction excepted). `check_atlas.py` fails when a chapter has no part or a title is not a
-chapter, and writes the assignment to `atlas.json` (`chapters`), where the platform map reads it.
+checks their fields, ids, Lean names and primitives, and lists them and the world-primitive bridge
+status in `map.md` (part III).
 
 ## assumptions/&lt;axis&gt;/generated/&lt;source&gt;-&lt;family&gt;.toml: generated primitives
 
@@ -201,9 +188,7 @@ How it is produced and checked:
    case, each with a reason). `atlas/map.md` reports the counts (section I.3).
 
 Generated cards are grouped in one TOML file per source and Mathlib area rather than one Markdown
-file each, and `map.md` and the blueprint show one node per such family (listing its Lean names)
-and one node per family of inclusions: with hundreds of primitives and inclusions, one graph node
-each would make the dependency graph unreadable.
+file each, and `map.md` summarizes them by family.
 
 Regenerate after a Mathlib or TorchLean bump:
 

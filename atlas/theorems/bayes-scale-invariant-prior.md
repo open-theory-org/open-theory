@@ -6,7 +6,6 @@ status = "proved"
 region = ["additive-noise", "gaussian-noise", "scale-invariant-prior", "squared"]
 region_lean = "informal"
 lean = ["OpenTheory.BayesToy.bayes_second_moment", "OpenTheory.BayesToy.postMean_eq", "OpenTheory.BayesToy.moment_identity"]
-blueprint = "thm:bayes_scale_invariant"
 references = []
 +++
 # T4 exact: the Bayes second moment under a scale-invariant prior

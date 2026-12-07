@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Every citation points to a real entry of blueprint/src/references.bib.
+"""Every citation points to a real entry of docs/references.bib.
 
 One bibliography for the whole repository, cited by key:
 
-* blueprint: `\\cite{key}` in blueprint/src/content.tex;
 * Markdown and Lean docstrings: Pandoc-style `[@key]` (several: `[@a; @b]`);
-* catalog manifests: `references = [{ key = "...", relation = "..." }]`, where `relation` says
-  how the method relates to the source and `adapts` needs a `note` saying what changed.
+* catalog manifests (when present): `references = [{ key = "...", relation = "..." }]`, where
+  `relation` says how the method relates to the source and `adapts` needs a `note` saying what
+  changed.
 
 Fails on an unknown key or relation. Warns (does not fail) for methods with no references yet.
 """
@@ -18,7 +18,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BIB = ROOT / "blueprint" / "src" / "references.bib"
+BIB = ROOT / "docs" / "references.bib"
 RELATIONS = {"implements", "adapts", "formalizes", "background", "contrasts"}
 SCANNED = ["formal", "docs", "tools"]
 
@@ -32,11 +32,6 @@ def main() -> int:
         uses += 1
         if key not in keys:
             errors.append(f"{where}: unknown reference '{key}' (add it to {BIB.relative_to(ROOT)})")
-
-    content = (ROOT / "blueprint" / "src" / "content.tex").read_text()
-    for group in re.findall(r"\\cite[pt]?\{([^}]*)\}", content):
-        for key in group.split(","):
-            need(key.strip(), "blueprint/src/content.tex")
 
     for top in SCANNED:
         for path in sorted((ROOT / top).rglob("*")):

@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "bounded01", "finite-class"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.uniformDeviation_le", "OpenTheory.Population.finiteClass_deviation_le"]
-blueprint = "lem:reuse_finite_class"
 references = [{ key = "hoeffding1963probability", relation = "implements" }]
 +++
 # T4: Uniform deviation for a finite class

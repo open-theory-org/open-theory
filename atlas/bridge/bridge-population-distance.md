@@ -5,7 +5,6 @@ axis = "population"
 hypotheses = ["a class of measurable tests with a uniform bound (TestClass)", "finite measures (required by the signature of ipmDist)"]
 status = "proved"
 lean = ["OpenTheory.Assumptions.TestClass", "OpenTheory.Assumptions.TestClass.integrable", "OpenTheory.Assumptions.ipmDist", "OpenTheory.Assumptions.NearPopulation", "OpenTheory.Assumptions.ipmDist_triangle", "OpenTheory.Assumptions.ipmDist_le_of_bound", "OpenTheory.Assumptions.ipmDist_le", "OpenTheory.Assumptions.ipmDist_ne_top", "OpenTheory.Assumptions.ipmDist_eq_zero_iff", "OpenTheory.Assumptions.abs_real_univ_sub_le_ipmDist", "OpenTheory.Assumptions.subset_nearPopulation"]
-blueprint = "def:bridge-near-population"
 references = []
 +++
 # Distance: integral probability metric of a uniformly bounded measurable test class

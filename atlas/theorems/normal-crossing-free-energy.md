@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "realizes", "bayes-posterior", "log-loss", "normal-crossing-loss"]
 region_lean = "informal"
 lean = ["OpenTheory.Singular.freeEnergy_le", "OpenTheory.Singular.partition_lower"]
-blueprint = "thm:normal_crossing_free_energy"
 references = []
 +++
 # T4 upper bound: the free energy of a normal-crossing model

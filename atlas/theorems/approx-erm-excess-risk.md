@@ -6,7 +6,6 @@ status = "proved"
 region = ["iid", "bounded01", "countable-class"]
 region_lean = "statement"
 lean = ["OpenTheory.Regions.approxERM_excessRisk_tail"]
-blueprint = "lem:statsmllib_approx_erm"
 references = [{ key = "bartlett2002rademacher", relation = "background" }]
 +++
 # T4: Excess risk of an approximate empirical risk minimizer

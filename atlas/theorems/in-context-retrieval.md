@@ -6,7 +6,6 @@ status = "proved"
 region = ["associative-retrieval", "single-head", "gradient-descent", "squared"]
 region_lean = "informal"
 lean = ["OpenTheory.InContextRetrieval.icl_retrieval_error_exponential_decay", "OpenTheory.InContextRetrieval.icl_step_complexity_certificate", "OpenTheory.InContextRetrieval.icl_population_risk_bound"]
-blueprint = "lem:in_context_retrieval"
 references = []
 +++
 # T3 upper bound: an attention head learns associative retrieval

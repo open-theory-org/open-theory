@@ -6,7 +6,6 @@ status = "proved"
 region = ["design-based"]
 region_lean = "informal"
 lean = ["OpenTheory.JudgedRate.bad_frac", "OpenTheory.JudgedRate.Claim.sound", "OpenTheory.JudgedRate.Claim.sound_alarms"]
-blueprint = "thm:judged_rate"
 references = [{ key = "angelopoulos2023prediction", relation = "adapts" }]
 +++
 # T4 upper bound: a failure rate from a judge and a few gold labels
