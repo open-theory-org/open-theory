@@ -6,7 +6,7 @@ package «open_theory» where
 
 -- formal/: the mathematics library (`formal/core/`).
 -- `OpenTheory` is the root module (formal/OpenTheory.lean); `Core` owns formal/core/<Layer>/:
--- Foundations → Models → Objects → Assumptions → Problems → Theorems → Theory → Bridge → Atlas,
+-- Foundations → Objects → Assumptions → Problems → Theorems → Atlas,
 -- each importing only the layers before it (tests/regression/check_layers.py).
 -- Certificate verifier Lean modules (`Checks`, `Exact`, `QuantizedMLP`, `Properties`,
 -- `Scopes`, `Specs`) and `ot_kernel`/`ot_check` live in `open-theory-verifier`.
@@ -16,19 +16,19 @@ lean_lib «OpenTheory» where
 
 lean_lib «Core» where
   srcDir := "formal/core"
-  globs := #[`Foundations, `Models, `Objects, `Assumptions, `Problems, `Theorems, `Theory, `Bridge, `Atlas].map .submodules
+  globs := #[`Foundations, `Objects, `Assumptions, `Problems, `Theorems, `Atlas].map .submodules
 
 require TorchLean from git
   "https://github.com/lean-dojo/TorchLean.git" @ "1c08e752b722e3fd331bb487253ec5880ca0703c"
 
 -- Resolution's Hironaka formalization, tag `v4.35.0` (same Mathlib commit as ours).
--- Only `Hironaka.Resolution.Standard.Analytic` is imported (`Theory/Training/Singular/Resolution.lean`).
+-- Only `Hironaka.Resolution.Standard.Analytic` is imported (`Foundations/RealAnalytic/Resolution.lean`).
 require hironaka from git
   "https://github.com/resolutionorg/hironaka.git" @ "044d89c9455859446fc5e986667319f910e15f4b"
 
 -- Lean-MoDS StatsMLlib on the same Mathlib commit as ours: Rademacher complexity, Dudley's entropy
 -- integral, uniform deviation with confidence, ERM generalization. Statements reused through
--- wrappers in `Theory/Learning/` (docs/architecture/dependency-status.md).
+-- wrappers in `Theorems/Generalization/` (docs/architecture/dependency-status.md).
 require StatsMLlib from git
   "https://github.com/Lean-MoDS/StatsMLlib.git" @ "edcd3104f1eaf6b2eba9d2fc7ecb0f09aa7f606f"
 

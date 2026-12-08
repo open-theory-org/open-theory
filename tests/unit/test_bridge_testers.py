@@ -239,7 +239,7 @@ class TestLocalToGlobalCrossChecks(unittest.TestCase):
         self.assertIsNone(zmod_blr_bound(Fraction(1), Fraction(1, 5)))
 
         result = next(row for row in run_local_to_global_checks(fast=True)
-                      if row.lean_source == "OpenTheory.Bridge.LinearityZMod.blr")
+                      if row.lean_source == "OpenTheory.Theorems.Bridge.Testers.LinearityZMod.blr")
         self.assertTrue(result.passed)
         self.assertGreater(result.max_ratio, 0)
         self.assertGreaterEqual(result.checked_count, 25)

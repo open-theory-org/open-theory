@@ -1,7 +1,7 @@
 """Conformance harness for OpenTheory bridge property testers.
 
-Mirrors the local-check testers formalized in ``formal/core/Bridge/``
-(``Linearity.lean``, and the companion ``Tester.lean`` / ``Invariance.lean``
+Mirrors the local-check testers formalized in ``formal/core/Theorems/Bridge/``
+(``Testers/Linearity.lean``, and the companion ``Tester.lean`` / ``Testers/Invariance.lean``
 modules) and cross-checks completeness, Hoeffding soundness, and local-to-global
 distance bounds on planted synthetic families with exact enumerated distances.
 """

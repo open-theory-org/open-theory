@@ -1,28 +1,29 @@
-"""Local-check bridge testers mirroring ``formal/core/Bridge/``.
+"""Local-check bridge testers mirroring ``formal/core/Theorems/Bridge/``.
 
 This module implements the generic IID local-check tester and concrete checks
-corresponding to OpenTheory's assumption-space primitives (``Assumptions.Task``)
-and bridge theorems (``Bridge.*``):
+corresponding to OpenTheory's assumption-space primitives (``Assumptions.World.Task``)
+and bridge theorems (``Theorems.Bridge.*``):
 
 - Generic local-check tester: draw ``m`` IID queries ``q ~ Q``, count
   violations ``not check(f, q)``, accept iff ``violations <= tau * m``.
-  Mirrors ``OpenTheory.Bridge.violations``, ``OpenTheory.Bridge.Accepts``,
-  ``OpenTheory.Bridge.accepts_of_forall``, ``OpenTheory.Bridge.accept_le``,
-  and ``OpenTheory.Bridge.locate`` in ``formal/core/Bridge/Basic.lean`` and
-  ``formal/core/Bridge/Tester.lean``.
-- Linearity over ``F_2^d`` (BLR): mirrors ``OpenTheory.Bridge.linearityCheck``,
-  ``OpenTheory.Bridge.Linearity.{rej,dist,rej_eq_zero_of_isAddHom,blr}``, and
-  ``OpenTheory.Bridge.{linearity_localToGlobal,locate_linearity}`` (``c = 1``).
-- Group invariance: mirrors ``OpenTheory.Bridge.invarianceCheck``,
-  ``OpenTheory.Assumptions.Task.Invariant``, and
-  ``OpenTheory.Assumptions.Instances.ModularAddition.target_invariant``.
+  Mirrors ``OpenTheory.Theorems.Bridge.violations``, ``OpenTheory.Theorems.Bridge.Accepts``,
+  ``OpenTheory.Theorems.Bridge.accepts_of_forall``, ``OpenTheory.Theorems.Bridge.accept_le``,
+  and ``OpenTheory.Theorems.Bridge.locate`` in ``formal/core/Theorems/Bridge/Basic.lean`` and
+  ``formal/core/Theorems/Bridge/Tester.lean``.
+- Linearity over ``F_2^d`` (BLR): mirrors ``OpenTheory.Theorems.Bridge.linearityCheck``,
+  ``OpenTheory.Theorems.Bridge.Testers.Linearity.{rej,dist,rej_eq_zero_of_isAddHom,blr}``, and
+  ``OpenTheory.Theorems.Bridge.Testers.{linearity_localToGlobal,locate_linearity}`` (``c = 1``).
+- Group invariance: mirrors ``OpenTheory.Theorems.Bridge.invarianceCheck``,
+  ``OpenTheory.Assumptions.World.Task.Invariant``, and
+  ``OpenTheory.Assumptions.Instances.ModArith.addTarget_invariant``.
   The invariant query law has local-to-global constant 1.
-- ``k``-junta outside ``J``: mirrors ``OpenTheory.Assumptions.Task.Junta`` and
-  ``OpenTheory.Bridge.Junta.{flipAt,flipRej,flipRej_eq_zero_of_junta,exists_junta_dist_le}``
+- ``k``-junta outside ``J``: mirrors ``OpenTheory.Assumptions.World.Task.Junta`` and
+  ``OpenTheory.Theorems.Bridge.Testers.Junta.{flipAt,flipRej,flipRej_eq_zero_of_junta,exists_junta_dist_le}``
   (``c = |J^c| / 2``); queries ``(x, i)`` with ``x`` uniform on ``{0,1}^d`` and
   ``i`` uniform in ``{0,...,d-1} \\ J``, checking ``f(x^{oplus i}) == f(x)``.
 - Modular-addition / ``Z_p`` additivity: mirrors
-  ``OpenTheory.Bridge.LinearityZMod.{rej,dist,blr,modularAddition_complete}``
+  ``OpenTheory.Theorems.Bridge.Testers.LinearityZMod.{rej,dist,blr}`` and
+  ``OpenTheory.Theorems.Instances.ModArith.Bridge.ModularAddition.modularAddition_complete``
   (``dist <= ((3 - sqrt(5)) / 2) * rej`` when ``rej < 1/6``).
 - Permutation symmetry uses every coordinate permutation (constant 1).
 - Generator votes use uniform shifts and the prescribed vote 1.
@@ -135,8 +136,8 @@ def run_local_tester(
     Draws ``m`` IID queries ``q_1, ..., q_m ~ Q``, counts violations
     ``not check(f, q_i)``, and accepts iff ``violations <= tau * m``.
 
-    Mirrors ``OpenTheory.Bridge.violations`` and ``OpenTheory.Bridge.Accepts``
-    in ``formal/core/Bridge/Basic.lean`` (``(violations check f qs : ℝ) ≤ τ * m``).
+    Mirrors ``OpenTheory.Theorems.Bridge.violations`` and ``OpenTheory.Theorems.Bridge.Accepts``
+    in ``formal/core/Theorems/Bridge/Basic.lean`` (``(violations check f qs : ℝ) ≤ τ * m``).
     """
     if m <= 0:
         raise ValueError(f"m must be positive, got {m}")
@@ -171,7 +172,7 @@ def hoeffding_soundness_bound(m: int, t: float) -> float:
     For IID Bernoulli(p) violation indicators with ``p = rej(f) >= tau + t``
     (``t > 0``), ``P(violations <= tau * m) <= exp(-2 * m * t^2)``.
 
-    Mirrors ``OpenTheory.Bridge.accept_le`` in ``formal/core/Bridge/Tester.lean``.
+    Mirrors ``OpenTheory.Theorems.Bridge.accept_le`` in ``formal/core/Theorems/Bridge/Tester.lean``.
     """
     if m <= 0:
         raise ValueError(f"m must be positive, got {m}")
@@ -214,7 +215,7 @@ def empirical_acceptance_rate(
 
 
 # ---------------------------------------------------------------------------
-# 1. Linearity over F_2^d (BLR) — mirrors formal/core/Bridge/Linearity.lean
+# 1. Linearity over F_2^d (BLR) — mirrors formal/core/Theorems/Bridge/Testers/Linearity.lean
 # ---------------------------------------------------------------------------
 
 
@@ -238,7 +239,7 @@ def f2_dot(a: tuple[int, ...], x: tuple[int, ...]) -> int:
 def linearity_check(f: TargetFn, q: tuple[tuple[int, ...], tuple[int, ...]]) -> bool:
     """BLR local additivity check: ``(f(x) + f(y)) mod 2 == f(x + y) mod 2``.
 
-    Mirrors ``OpenTheory.Bridge.Linearity.rej`` (violation iff
+    Mirrors ``OpenTheory.Theorems.Bridge.Testers.Linearity.rej`` (violation iff
     ``f p.1 + f p.2 != f (p.1 + p.2)`` in ``ZMod 2``).
     """
     x, y = q
@@ -250,7 +251,7 @@ def exact_dist_linearity(f: TargetFn, d: int) -> Fraction:
 
     Enumerates all ``2^d`` additive homomorphisms ``g_a(x) = <a, x> mod 2``
     and computes ``min_a dist(f, g_a)``, mirroring
-    ``OpenTheory.Bridge.Linearity.dist`` and ``OpenTheory.Bridge.Linearity.blr``.
+    ``OpenTheory.Theorems.Bridge.Testers.Linearity.dist`` and ``OpenTheory.Theorems.Bridge.Testers.Linearity.blr``.
     """
     xs = f2_domain(d)
     vals = [f(x) & 1 for x in xs]
@@ -268,7 +269,7 @@ def make_linearity_tester(d: int) -> LocalCheckTester:
     """Construct the BLR linearity tester on ``F_2^d -> Z_2``.
 
     Query law ``Q``: uniform ordered pairs ``(x, y) in F_2^d x F_2^d``.
-    Local-to-global constant ``c = 1`` matches ``OpenTheory.Bridge.Linearity.blr``.
+    Local-to-global constant ``c = 1`` matches ``OpenTheory.Theorems.Bridge.Testers.Linearity.blr``.
     """
     xs = f2_domain(d)
     n = len(xs)
@@ -288,8 +289,9 @@ def make_linearity_tester(d: int) -> LocalCheckTester:
         exact_dist_fn=lambda f: exact_dist_linearity(f, d),
         local_to_global_c=Fraction(1, 1),
         lean_alignment=(
-            "OpenTheory.Bridge.{linearityCheck,linearity_localToGlobal,locate_linearity} & "
-            "OpenTheory.Bridge.Linearity.{rej,dist,blr} (c = 1)"
+            "OpenTheory.Theorems.Bridge.linearityCheck / "
+            "OpenTheory.Theorems.Bridge.Testers.{linearity_localToGlobal,locate_linearity} & "
+            "OpenTheory.Theorems.Bridge.Testers.Linearity.{rej,dist,blr} (c = 1)"
         ),
     )
 
@@ -337,7 +339,7 @@ def zmod_blr_bound(distance: Fraction, rejection: Fraction) -> bool | None:
 
 
 def make_mod_p_additivity_tester(p: int) -> LocalCheckTester:
-    """Additivity tester on ``Z_p^2 -> Z_p`` (mirrors ``ModularAddition.target_isAddHom``)."""
+    """Additivity tester on ``Z_p^2 -> Z_p`` (mirrors ``ModArith.addTarget_isAddHom``)."""
     xs = [(a, b) for a in range(p) for b in range(p)]
     n = len(xs)
 
@@ -355,13 +357,13 @@ def make_mod_p_additivity_tester(p: int) -> LocalCheckTester:
         domain=lambda: list(xs),
         exact_dist_fn=lambda f: exact_dist_mod_p_additivity(f, p),
         local_to_global_c=None,
-        lean_alignment="OpenTheory.Bridge.linearityCheck / OpenTheory.Bridge.LinearityZMod.blr",
+        lean_alignment="OpenTheory.Theorems.Bridge.linearityCheck / OpenTheory.Theorems.Bridge.Testers.LinearityZMod.blr",
         conditional_bound=zmod_blr_bound,
     )
 
 
 # ---------------------------------------------------------------------------
-# 2. Group invariance — mirrors Assumptions.Task.Invariant & Bridge.Invariance
+# 2. Group invariance — mirrors Assumptions.World.Task.Invariant & Theorems.Bridge.Testers.Invariance
 # ---------------------------------------------------------------------------
 
 
@@ -434,7 +436,7 @@ def cyclic_shift_action(k: int, x: tuple[int, ...]) -> tuple[int, ...]:
 def zp_anti_translation_action(p: int) -> Callable[[int, tuple[int, int]], tuple[int, int]]:
     """Action ``g . (a, b) = ((a + g) % p, (b - g) % p)`` of ``Z_p`` on ``Z_p^2``.
 
-    Mirrors ``OpenTheory.Assumptions.Instances.ModularAddition.target_invariant``.
+    Mirrors ``OpenTheory.Assumptions.Instances.ModArith.addTarget_invariant``.
     """
 
     def _act(g: int, x: tuple[int, int]) -> tuple[int, int]:
@@ -459,7 +461,7 @@ def make_invariance_tester(
     act: Callable[[Any, Any], Any],
     c: Fraction = Fraction(1, 1),
     lean_alignment: str = (
-        "OpenTheory.Bridge.invarianceCheck / OpenTheory.Bridge.Invariance.locate_invariance"
+        "OpenTheory.Theorems.Bridge.invarianceCheck / OpenTheory.Theorems.Bridge.Testers.Invariance.locate_invariance"
     ),
 ) -> LocalCheckTester:
     """Construct a group-invariance tester with uniform ``x in X`` and ``g in G``."""
@@ -506,7 +508,7 @@ def make_zp_anti_translation_tester(
 ) -> LocalCheckTester:
     """Group-invariance tester for ``Z_p`` action ``(a+g, b-g)`` on ``Z_p^2``.
 
-    Directly mirrors ``OpenTheory.Assumptions.Instances.ModularAddition.target_invariant``.
+    Directly mirrors ``OpenTheory.Assumptions.Instances.ModArith.addTarget_invariant``.
     """
     return make_invariance_tester(
         name=f"invariance(Z_{p}_modadd, Z_{p}^2)",
@@ -524,7 +526,7 @@ def make_symmetry_tester(d: int) -> LocalCheckTester:
         domain=f2_domain(d),
         group=list(itertools.permutations(range(d))),
         act=lambda permutation, x: tuple(x[i] for i in permutation),
-        lean_alignment="OpenTheory.Bridge.symmetryCheck / OpenTheory.Bridge.locate_symmetry",
+        lean_alignment="OpenTheory.Theorems.Bridge.symmetryCheck / OpenTheory.Theorems.Bridge.Testers.locate_symmetry",
     )
 
 
@@ -554,7 +556,7 @@ def make_generator_vote_tester(p: int, axis: int) -> LocalCheckTester:
         domain=lambda: points.copy(),
         exact_dist_fn=distance,
         local_to_global_c=None,
-        lean_alignment="OpenTheory.Bridge.Demo.generatorCheck / OpenTheory.Bridge.Demo.generator_accept_le (one vote; the joint event of locate_groupLaw is not exercised)",
+        lean_alignment="OpenTheory.Theorems.Instances.ModArith.Bridge.GroupLaw.{generatorCheck,generator_accept_le} (one vote; the joint event of locate_groupLaw is not exercised)",
     )
 
 
@@ -573,7 +575,7 @@ def make_zp_translation_tester(
 
 
 # ---------------------------------------------------------------------------
-# 3. k-junta outside J — mirrors OpenTheory.Assumptions.Task.Junta
+# 3. k-junta outside J — mirrors OpenTheory.Assumptions.World.Task.Junta
 # ---------------------------------------------------------------------------
 
 
@@ -642,14 +644,14 @@ def make_junta_tester(d: int, J: Iterable[int]) -> LocalCheckTester:
         exact_dist_fn=lambda f: exact_dist_junta(f, d, j_sorted),
         local_to_global_c=Fraction(n_out, 2),
         lean_alignment=(
-            "OpenTheory.Bridge.Junta.{flipAt,flipRej,flipRej_eq_zero_of_junta,exists_junta_dist_le} "
+            "OpenTheory.Theorems.Bridge.Testers.Junta.{flipAt,flipRej,flipRej_eq_zero_of_junta,exists_junta_dist_le} "
             "(c = |J^c| / 2)"
         ),
     )
 
 
 # ---------------------------------------------------------------------------
-# 4. Lipschitz at scale r — mirrors OpenTheory.Assumptions.Task.Lipschitz
+# 4. Lipschitz at scale r — mirrors OpenTheory.Assumptions.World.Task.Lipschitz
 # ---------------------------------------------------------------------------
 
 
@@ -739,7 +741,7 @@ def make_lipschitz_grid_tester(
         exact_dist_fn=lambda f: exact_dist_lipschitz_1d(f, pts, L_exact),
         local_to_global_c=None,
         lean_alignment=(
-            "OpenTheory.Bridge.lipschitzCheck (predicate only, restricted query law)"
+            "OpenTheory.Theorems.Bridge.lipschitzCheck (predicate only, restricted query law)"
         ),
     )
 
@@ -757,7 +759,7 @@ def make_lipschitz_all_pairs_tester(n: int, L: int | Fraction = 1) -> LocalCheck
         domain=lambda: points.copy(),
         exact_dist_fn=lambda f: exact_dist_lipschitz_1d(f, points, L),
         local_to_global_c=Fraction(n),
-        lean_alignment="OpenTheory.Bridge.Lipschitz.locate_lipschitz",
+        lean_alignment="OpenTheory.Theorems.Bridge.Testers.Lipschitz.locate_lipschitz",
     )
 
 

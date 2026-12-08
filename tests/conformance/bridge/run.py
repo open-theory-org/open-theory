@@ -101,7 +101,7 @@ class LocalToGlobalResult:
 
 def detect_invariance_constant() -> tuple[Fraction, str]:
     """Return the constant and declaration for the invariant population query law."""
-    return Fraction(1), "OpenTheory.Bridge.Invariance.invariance_localToGlobal"
+    return Fraction(1), "OpenTheory.Theorems.Bridge.Testers.Invariance.invariance_localToGlobal"
 
 
 def evaluate_case(case: SuiteCase) -> CaseResult:
@@ -198,15 +198,15 @@ def evaluate_sampling_case(case: SamplingCase) -> CaseResult:
     if gap <= case.tau - 2 * case.margin:
         tail_rate = 1 - rate
         tail_label = "reject"
-        declaration = "OpenTheory.Bridge.Sampling.completeness"
+        declaration = "OpenTheory.Theorems.Bridge.Sampling.completeness"
     elif gap > case.tau + 2 * case.margin:
         tail_rate = rate
         tail_label = "accept"
-        declaration = "OpenTheory.Bridge.Sampling.soundness"
+        declaration = "OpenTheory.Theorems.Bridge.Sampling.soundness"
     else:
         tail_rate = 0.0
         tail_label = "N/A"
-        declaration = "OpenTheory.Bridge.Sampling.Accepts"
+        declaration = "OpenTheory.Theorems.Bridge.Sampling.Accepts"
         reasons.append("planted gap does not exercise a Lean tail bound")
     if tail_rate > bound + case.slack:
         reasons.append(f"{tail_label} rate {tail_rate:.4f} exceeds {bound + case.slack:.4f}")
@@ -345,7 +345,7 @@ def check_linearity_d4_exhaustive_fast() -> LocalToGlobalResult:
         max_ratio=max_ratio,
         max_ratio_witness=witness,
         passed=(violations == 0),
-        lean_source="OpenTheory.Bridge.Linearity.blr (c = 1)",
+        lean_source="OpenTheory.Theorems.Bridge.Testers.Linearity.blr (c = 1)",
     )
 
 
@@ -363,7 +363,7 @@ def run_local_to_global_checks(*, fast: bool = False) -> list[LocalToGlobalResul
                 label=f"linearity BLR exhaustive F2^{d} (all {1 << (1 << d)} fns)",
                 tester=tester,
                 functions=fns,
-                lean_source="OpenTheory.Bridge.Linearity.blr (c = 1)",
+                lean_source="OpenTheory.Theorems.Bridge.Testers.Linearity.blr (c = 1)",
             )
         )
 
@@ -374,7 +374,7 @@ def run_local_to_global_checks(*, fast: bool = False) -> list[LocalToGlobalResul
             label="linearity BLR planted pool F2^4",
             tester=t_lin4,
             functions=enumerated_d4_linearity_pool(num_random=50 if fast else 120),
-            lean_source="OpenTheory.Bridge.Linearity.blr (c = 1)",
+            lean_source="OpenTheory.Theorems.Bridge.Testers.Linearity.blr (c = 1)",
         )
     )
 
@@ -441,7 +441,7 @@ def run_local_to_global_checks(*, fast: bool = False) -> list[LocalToGlobalResul
             label="junta exhaustive F2^3, J=[0] (c = |J^c|/2 = 1)",
             tester=t_junta3,
             functions=[(f"mask={m}", fn) for m, fn in all_boolean_functions(f2_domain(3))],
-            lean_source="OpenTheory.Bridge.Junta.exists_junta_dist_le (c = |J^c|/2)",
+            lean_source="OpenTheory.Theorems.Bridge.Testers.Junta.exists_junta_dist_le (c = |J^c|/2)",
         )
     )
     t_junta4 = make_junta_tester(4, (0, 1))
@@ -453,7 +453,7 @@ def run_local_to_global_checks(*, fast: bool = False) -> list[LocalToGlobalResul
             label="junta planted+pool F2^4, J=[0,1] (c = 1)",
             tester=t_junta4,
             functions=junta4_pool,
-            lean_source="OpenTheory.Bridge.Junta.exists_junta_dist_le (c = |J^c|/2)",
+            lean_source="OpenTheory.Theorems.Bridge.Testers.Junta.exists_junta_dist_le (c = |J^c|/2)",
         )
     )
 
@@ -472,21 +472,21 @@ def run_local_to_global_checks(*, fast: bool = False) -> list[LocalToGlobalResul
         ))
     results.append(check_local_to_global_pool(
         "Z_5^2 additivity (rej < 1/6)", zmod, additivity_pool,
-        "OpenTheory.Bridge.LinearityZMod.blr", conditional_constant="(3−√5)/2",
+        "OpenTheory.Theorems.Bridge.Testers.LinearityZMod.blr", conditional_constant="(3−√5)/2",
     ))
 
     symmetry = make_symmetry_tester(3)
     results.append(check_local_to_global_pool(
         "permutation symmetry exhaustive F2^3", symmetry,
         ((f"mask={mask}", fn) for mask, fn in all_boolean_functions(symmetry.domain())),
-        "OpenTheory.Bridge.symmetry_localToGlobal",
+        "OpenTheory.Theorems.Bridge.Testers.symmetry_localToGlobal",
     ))
 
     lipschitz = make_lipschitz_all_pairs_tester(16)
     results.append(check_local_to_global_pool(
         "Lipschitz all ordered pairs (N=16)", lipschitz,
         ((pf.name, pf.fn) for pf in planted_lipschitz_grid(16)),
-        "OpenTheory.Bridge.Lipschitz.lipschitz_localToGlobal",
+        "OpenTheory.Theorems.Bridge.Testers.Lipschitz.lipschitz_localToGlobal",
     ))
 
     return results
@@ -506,13 +506,13 @@ def format_report(
     lines.append("=" * 108)
     lines.append("OpenTheory Bridge Testers — Conformance Report (Synthetic Planted Structure)")
     lines.append("=" * 108)
-    lines.append("Statistical justification (mirroring formal/core/Bridge/{Basic,Tester,Linearity}.lean):")
+    lines.append("Statistical justification (mirroring formal/core/Theorems/Bridge/{Basic,Tester,Testers/Linearity}.lean):")
     lines.append(
-        "  1. Completeness (Bridge.accepts_of_forall): f in R => exact_rej(f) = 0 => "
+        "  1. Completeness (Theorems.Bridge.accepts_of_forall): f in R => exact_rej(f) = 0 => "
         "violations = 0 <= tau*m deterministically (accept_rate = 1.0000)."
     )
     lines.append(
-        f"  2. Soundness (Bridge.accept_le, Hoeffding): if exact_rej(f) >= tau + t (t > 0), "
+        f"  2. Soundness (Theorems.Bridge.accept_le, Hoeffding): if exact_rej(f) >= tau + t (t > 0), "
         f"P(accept) <= exp(-2*m*t^2) with m={sample.m}, tau={float(sample.tau):.4f}."
     )
     lines.append(
@@ -520,7 +520,7 @@ def format_report(
         f"P(rate > exp(-2*m*t^2) + {sample.slack:.2f}) <= exp(-2*R*slack^2) = {flaky_prob:.5f}."
     )
     lines.append(
-        "  3. Local-to-global (linearity): OpenTheory.Bridge.Linearity.blr proves "
+        "  3. Local-to-global (linearity): OpenTheory.Theorems.Bridge.Testers.Linearity.blr proves "
         "exact_dist(f) <= 1 * exact_rej(f) for all f : F_2^d -> Z_2 (c = 1)."
     )
     lines.append(

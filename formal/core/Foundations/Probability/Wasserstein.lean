@@ -504,3 +504,148 @@ theorem abs_integral_sub_le_lipschitz_mul_wasserstein1_toReal (μ ν : Measure X
 end KantorovichRubinstein
 
 end OpenTheory.Probability
+
+/-! ## Wasserstein-1 pushforward stability and generator approximation bounds -/
+
+namespace OpenTheory.Foundations.Probability
+
+open OpenTheory.Probability
+
+section WassersteinPushforward
+
+/-- **Lipschitz Pushforward Stability for `W₁`:** pushing two probability measures through a
+measurable `L`-Lipschitz map `g : Z → X` scales their `1`-Wasserstein distance by at most `L`:
+`W₁(μ.map g, ν.map g) ≤ L * W₁(μ, ν)`. -/
+theorem wasserstein1_pushforward_lipschitz_le {Z X : Type*}
+    [PseudoEMetricSpace Z] [MeasurableSpace Z] [PseudoEMetricSpace X] [MeasurableSpace X]
+    (μ ν : Measure Z) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    {L : ℝ≥0} {g : Z → X} (hg_meas : Measurable g) (hg_lip : LipschitzWith L g) :
+    wasserstein1 (μ.map g) (ν.map g) ≤ (L : ℝ≥0∞) * wasserstein1 μ ν := by
+  have hmap_coup : ∀ {γ : Measure (Z × Z)}, IsCoupling μ ν γ →
+      IsCoupling (μ.map g) (ν.map g) (γ.map (Prod.map g g)) := by
+    intro γ hγ
+    have hgg : Measurable (Prod.map g g) := hg_meas.prodMap hg_meas
+    constructor
+    · rw [Measure.map_map measurable_fst hgg]
+      have hc : (Prod.fst ∘ Prod.map g g : Z × Z → X) = g ∘ Prod.fst := rfl
+      rw [hc, ← Measure.map_map hg_meas measurable_fst, hγ.1]
+    · rw [Measure.map_map measurable_snd hgg]
+      have hc : (Prod.snd ∘ Prod.map g g : Z × Z → X) = g ∘ Prod.snd := rfl
+      rw [hc, ← Measure.map_map hg_meas measurable_snd, hγ.2]
+  by_cases hL : L = 0
+  · subst hL
+    have hprod : IsCoupling μ ν (μ.prod ν) := isCoupling_prod μ ν
+    have hgg : Measurable (Prod.map g g) := hg_meas.prodMap hg_meas
+    have hzero : wasserstein1 (μ.map g) (ν.map g) ≤ 0 := by
+      calc wasserstein1 (μ.map g) (ν.map g)
+          ≤ ∫⁻ p, edist p.1 p.2 ∂((μ.prod ν).map (Prod.map g g)) :=
+            wasserstein1_le_of_coupling (hmap_coup hprod)
+        _ ≤ ∫⁻ q, edist (g q.1) (g q.2) ∂(μ.prod ν) :=
+            lintegral_map_le (fun p : X × X => edist p.1 p.2) hgg.aemeasurable
+        _ ≤ ∫⁻ q, ((0 : ℝ≥0) : ℝ≥0∞) * edist q.1 q.2 ∂(μ.prod ν) :=
+            lintegral_mono fun q => hg_lip q.1 q.2
+        _ = 0 := by simp
+    exact hzero.trans zero_le
+  · have hL0 : (L : ℝ≥0∞) ≠ 0 := by simpa using hL
+    conv_rhs => rw [wasserstein1, ENNReal.mul_iInf_of_ne hL0 ENNReal.coe_ne_top]
+    refine le_iInf fun γ => ?_
+    rw [ENNReal.mul_iInf_of_ne hL0 ENNReal.coe_ne_top]
+    refine le_iInf fun hγ => ?_
+    have hgg : Measurable (Prod.map g g) := hg_meas.prodMap hg_meas
+    calc wasserstein1 (μ.map g) (ν.map g)
+        ≤ ∫⁻ p, edist p.1 p.2 ∂(γ.map (Prod.map g g)) :=
+          wasserstein1_le_of_coupling (hmap_coup hγ)
+      _ ≤ ∫⁻ q, edist (g q.1) (g q.2) ∂γ :=
+          lintegral_map_le (fun p : X × X => edist p.1 p.2) hgg.aemeasurable
+      _ ≤ ∫⁻ q, (L : ℝ≥0∞) * edist q.1 q.2 ∂γ :=
+          lintegral_mono fun q => hg_lip q.1 q.2
+      _ = (L : ℝ≥0∞) * ∫⁻ q, edist q.1 q.2 ∂γ :=
+          lintegral_const_mul' (L : ℝ≥0∞) _ ENNReal.coe_ne_top
+
+/-- **Synchronous-Coupling `L¹` Pushforward Approximation Bound:**
+for any two measurable maps `f, g : Z → X` acting on a shared law `μ`,
+`W₁(μ.map f, μ.map g) ≤ ∫⁻ z, edist (f z) (g z) ∂μ`. -/
+theorem wasserstein1_map_le_lintegral_edist {Z X : Type*}
+    [MeasurableSpace Z] [PseudoEMetricSpace X] [MeasurableSpace X]
+    (μ : Measure Z) {f g : Z → X} (hf : Measurable f) (hg : Measurable g) :
+    wasserstein1 (μ.map f) (μ.map g) ≤ ∫⁻ z, edist (f z) (g z) ∂μ := by
+  have hfg : Measurable (fun z : Z => (f z, g z)) := hf.prodMk hg
+  have hcoup : IsCoupling (μ.map f) (μ.map g) (μ.map fun z => (f z, g z)) := by
+    constructor
+    · rw [Measure.map_map measurable_fst hfg]
+      rfl
+    · rw [Measure.map_map measurable_snd hfg]
+      rfl
+  calc wasserstein1 (μ.map f) (μ.map g)
+      ≤ ∫⁻ p, edist p.1 p.2 ∂(μ.map fun z => (f z, g z)) :=
+        wasserstein1_le_of_coupling hcoup
+    _ ≤ ∫⁻ z, edist (f z) (g z) ∂μ :=
+        lintegral_map_le (fun p : X × X => edist p.1 p.2) hfg.aemeasurable
+
+/-- **Pointwise `δ`-Accurate Pushforward `W₁` Bound:**
+if `edist (f z) (g z) ≤ δ` everywhere on `Z`, then `W₁(μ.map f, μ.map g) ≤ δ`. -/
+theorem wasserstein1_map_le_of_pointwise_edist {Z X : Type*}
+    [MeasurableSpace Z] [PseudoEMetricSpace X] [MeasurableSpace X]
+    (μ : Measure Z) [IsProbabilityMeasure μ]
+    {f g : Z → X} (hf : Measurable f) (hg : Measurable g)
+    {δ : ℝ≥0∞} (hδ : ∀ z : Z, edist (f z) (g z) ≤ δ) :
+    wasserstein1 (μ.map f) (μ.map g) ≤ δ := by
+  calc wasserstein1 (μ.map f) (μ.map g)
+      ≤ ∫⁻ z, edist (f z) (g z) ∂μ := wasserstein1_map_le_lintegral_edist μ hf hg
+    _ ≤ ∫⁻ _, δ ∂μ := lintegral_mono hδ
+    _ = δ := by rw [lintegral_const, measure_univ, mul_one]
+
+/-- **Combined Prior-Shift & Decoder-Approximation `W₁` Bound:**
+if `g₁` is `L`-Lipschitz and `g₂` approximates `g₁` within `δ` pointwise, then for any latent
+probability laws `μ, ν` on `Z`, `W₁(μ.map g₁, ν.map g₂) ≤ L * W₁(μ, ν) + δ` (without requiring
+`StandardBorelSpace` gluing). -/
+theorem wasserstein1_decoder_error_and_prior_shift {Z X : Type*}
+    [PseudoEMetricSpace Z] [MeasurableSpace Z] [PseudoEMetricSpace X] [MeasurableSpace X]
+    (μ ν : Measure Z) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    {L : ℝ≥0} {g₁ g₂ : Z → X} (hg₁ : Measurable g₁) (hg₂ : Measurable g₂)
+    (hlip : LipschitzWith L g₁) {δ : ℝ≥0∞} (hδ : ∀ z : Z, edist (g₁ z) (g₂ z) ≤ δ) :
+    wasserstein1 (μ.map g₁) (ν.map g₂) ≤ (L : ℝ≥0∞) * wasserstein1 μ ν + δ := by
+  have hmap_coup : ∀ {γ : Measure (Z × Z)}, IsCoupling μ ν γ →
+      IsCoupling (μ.map g₁) (ν.map g₂) (γ.map (Prod.map g₁ g₂)) := by
+    intro γ hγ
+    have h12 : Measurable (Prod.map g₁ g₂) := hg₁.prodMap hg₂
+    constructor
+    · rw [Measure.map_map measurable_fst h12]
+      have hc : (Prod.fst ∘ Prod.map g₁ g₂ : Z × Z → X) = g₁ ∘ Prod.fst := rfl
+      rw [hc, ← Measure.map_map hg₁ measurable_fst, hγ.1]
+    · rw [Measure.map_map measurable_snd h12]
+      have hc : (Prod.snd ∘ Prod.map g₁ g₂ : Z × Z → X) = g₂ ∘ Prod.snd := rfl
+      rw [hc, ← Measure.map_map hg₂ measurable_snd, hγ.2]
+  have hpt : ∀ q : Z × Z, edist (g₁ q.1) (g₂ q.2) ≤ (L : ℝ≥0∞) * edist q.1 q.2 + δ := fun q =>
+    (edist_triangle (g₁ q.1) (g₁ q.2) (g₂ q.2)).trans (add_le_add (hlip q.1 q.2) (hδ q.2))
+  have hstep : ∀ (γ : Measure (Z × Z)), IsCoupling μ ν γ →
+      wasserstein1 (μ.map g₁) (ν.map g₂) ≤ (L : ℝ≥0∞) * (∫⁻ q, edist q.1 q.2 ∂γ) + δ := by
+    intro γ hγ
+    have : IsProbabilityMeasure γ := hγ.isProbabilityMeasure
+    have h12 : Measurable (Prod.map g₁ g₂) := hg₁.prodMap hg₂
+    calc wasserstein1 (μ.map g₁) (ν.map g₂)
+        ≤ ∫⁻ p, edist p.1 p.2 ∂(γ.map (Prod.map g₁ g₂)) :=
+          wasserstein1_le_of_coupling (hmap_coup hγ)
+      _ ≤ ∫⁻ q, edist (g₁ q.1) (g₂ q.2) ∂γ :=
+          lintegral_map_le (fun p : X × X => edist p.1 p.2) h12.aemeasurable
+      _ ≤ ∫⁻ q, ((L : ℝ≥0∞) * edist q.1 q.2 + δ) ∂γ :=
+          lintegral_mono hpt
+      _ = (∫⁻ q, (L : ℝ≥0∞) * edist q.1 q.2 ∂γ) + ∫⁻ _, δ ∂γ :=
+          lintegral_add_right _ measurable_const
+      _ = (L : ℝ≥0∞) * (∫⁻ q, edist q.1 q.2 ∂γ) + δ := by
+          rw [lintegral_const_mul' (L : ℝ≥0∞) _ ENNReal.coe_ne_top, lintegral_const,
+            measure_univ, mul_one]
+  by_cases hL : L = 0
+  · subst hL
+    have h := hstep (μ.prod ν) (isCoupling_prod μ ν)
+    simp only [ENNReal.coe_zero, zero_mul, zero_add] at h ⊢
+    exact h
+  · have hL0 : (L : ℝ≥0∞) ≠ 0 := by simpa using hL
+    conv_rhs => rw [wasserstein1, ENNReal.mul_iInf_of_ne hL0 ENNReal.coe_ne_top, ENNReal.iInf_add]
+    refine le_iInf fun γ => ?_
+    rw [ENNReal.mul_iInf_of_ne hL0 ENNReal.coe_ne_top, ENNReal.iInf_add]
+    exact le_iInf fun hγ => hstep γ hγ
+
+end WassersteinPushforward
+
+end OpenTheory.Foundations.Probability

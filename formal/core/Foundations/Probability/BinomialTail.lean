@@ -4,6 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.Probability.Moments.SubGaussian
 
 /-!
 # The exact binomial test-set bound (Clopper–Pearson)
@@ -326,3 +327,211 @@ theorem binomCdf_div_eq (n k : ℕ) {a b : ℕ} (hab : a ≤ b) (hb : 0 < b) :
   · simp [Nat.choose_eq_zero_of_lt hi]
 
 end OpenTheory.BinomialTail
+
+/-! ## Hoeffding tails, multiplicative Chernoff upper tail, and Kraft weights -/
+
+namespace OpenTheory.Foundations.Probability
+
+open ProbabilityTheory OpenTheory.BinomialTail
+open scoped ENNReal NNReal
+
+section BinomialHoeffdingAndChernoff
+
+variable {Z : Type*} [MeasurableSpace Z] {D : Measure Z} [IsProbabilityMeasure D]
+
+omit [MeasurableSpace Z] [IsProbabilityMeasure D] in
+/-- The binomial hit count equals the sum of coordinate indicator functions. -/
+theorem count_eq_sum_indicator (E : Set Z) {m : ℕ} (s : Sample Z m) :
+    (count E s : ℝ) = ∑ i, E.indicator (1 : Z → ℝ) (s i) := by
+  classical
+  simp only [count, hits, Set.indicator_apply, Pi.one_apply]
+  rw [Finset.sum_boole]
+
+/-- **Upper Hoeffding tail of the binomial hit count:** under `m` IID draws, the number of points
+in `E` exceeds `m * (D.real E + t)` with probability at most `exp (-2 * m * t ^ 2)`. -/
+theorem count_upper_tail {E : Set Z} (hE : MeasurableSet E) {t : ℝ} (ht : 0 ≤ t) (m : ℕ) :
+    sampleLaw D m {s | (m : ℝ) * (D.real E + t) ≤ count E s} ≤
+      ENNReal.ofReal (Real.exp (-2 * m * t ^ 2)) := by
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · simp only [Nat.cast_zero, mul_zero, zero_mul, Real.exp_zero, ENNReal.ofReal_one]
+    exact prob_le_one
+  set μ : Measure (Sample Z m) := sampleLaw D m
+  set r : ℝ := D.real E
+  have hmR : (0 : ℝ) < m := by exact_mod_cast hm
+  have hind : Measurable (E.indicator (1 : Z → ℝ)) := measurable_one.indicator hE
+  have hmean : ∀ i : Fin m, ∫ s, E.indicator (1 : Z → ℝ) (s i) ∂μ = r := by
+    intro i
+    have hmap := (measurePreserving_eval_sampleLaw (D := D) (n := m) i).map_eq
+    rw [show r = ∫ z, E.indicator (1 : Z → ℝ) z ∂D from (integral_indicator_one hE).symm,
+      ← hmap, integral_map (measurable_pi_apply i).aemeasurable
+        (by rw [hmap]; exact hind.aestronglyMeasurable)]
+  have hsub : ∀ i : Fin m,
+      HasSubgaussianMGF (fun s : Sample Z m => E.indicator (1 : Z → ℝ) (s i) - r) (4⁻¹) μ := by
+    intro i
+    have h := hasSubgaussianMGF_of_mem_Icc (μ := μ) (a := 0) (b := 1)
+      (X := fun s : Sample Z m => E.indicator (1 : Z → ℝ) (s i))
+      (hind.comp (measurable_pi_apply i)).aemeasurable
+      (Filter.Eventually.of_forall fun s => by
+        by_cases h : s i ∈ E <;> simp [h])
+    have hprox : ((‖(1 : ℝ) - 0‖₊ / 2) ^ 2) = (4⁻¹ : ℝ≥0) := by norm_num
+    rw [hprox] at h
+    simpa only [hmean i] using h
+  have hindep : iIndepFun (fun (i : Fin m) (s : Sample Z m) =>
+      E.indicator (1 : Z → ℝ) (s i) - r) μ := by
+    have := (iIndepFun_eval_sampleLaw (D := D) (n := m)).comp
+      (fun _ : Fin m => fun z : Z => E.indicator (1 : Z → ℝ) z - r) (fun _ => hind.sub_const r)
+    simpa [μ, Function.comp_def] using this
+  have hH := HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun hindep
+    (c := fun _ : Fin m => (4⁻¹ : ℝ≥0)) (s := Finset.univ) (fun i _ => hsub i)
+    (ε := (m : ℝ) * t) (by positivity)
+  have hc : ((∑ _i : Fin m, (4⁻¹ : ℝ≥0) : ℝ≥0) : ℝ) = (m : ℝ) / 4 := by
+    push_cast [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_fin]
+    ring
+  rw [hc] at hH
+  have hexp : -((m : ℝ) * t) ^ 2 / (2 * ((m : ℝ) / 4)) = -2 * m * t ^ 2 := by
+    field_simp
+    ring
+  rw [hexp] at hH
+  have hsubset : {s : Sample Z m | (m : ℝ) * (r + t) ≤ count E s} ⊆
+      {s | (m : ℝ) * t ≤ ∑ i, (E.indicator (1 : Z → ℝ) (s i) - r)} := by
+    intro s hs
+    simp only [Set.mem_ofPred_eq] at hs ⊢
+    rw [Finset.sum_sub_distrib, ← count_eq_sum_indicator, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul]
+    linarith
+  calc μ {s | (m : ℝ) * (r + t) ≤ count E s}
+      ≤ μ {s | (m : ℝ) * t ≤ ∑ i, (E.indicator (1 : Z → ℝ) (s i) - r)} := measure_mono hsubset
+    _ = ENNReal.ofReal (μ.real {s | (m : ℝ) * t ≤ ∑ i, (E.indicator (1 : Z → ℝ) (s i) - r)}) :=
+        (ENNReal.ofReal_toReal (measure_ne_top _ _)).symm
+    _ ≤ ENNReal.ofReal (Real.exp (-2 * m * t ^ 2)) := ENNReal.ofReal_le_ofReal hH
+
+omit [MeasurableSpace Z] [IsProbabilityMeasure D] in
+/-- Complementary hit counts sum to the sample size `m`. -/
+theorem count_add_count_compl (E : Set Z) {m : ℕ} (s : Sample Z m) :
+    count E s + count Eᶜ s = m := by
+  classical
+  simp only [count, hits, Set.mem_compl_iff]
+  rw [Finset.card_filter_add_card_filter_not, Finset.card_univ, Fintype.card_fin]
+
+/-- **Lower Hoeffding tail of the binomial hit count:** under `m` IID draws, the number of points
+in `E` is at most `m * (D.real E - t)` with probability at most `exp (-2 * m * t ^ 2)`. -/
+theorem count_lower_tail {E : Set Z} (hE : MeasurableSet E) {t : ℝ} (ht : 0 ≤ t) (m : ℕ) :
+    sampleLaw D m {s | (count E s : ℝ) ≤ m * (D.real E - t)} ≤
+      ENNReal.ofReal (Real.exp (-2 * m * t ^ 2)) := by
+  refine le_trans (measure_mono fun s hs => ?_) (count_upper_tail (D := D) hE.compl ht m)
+  simp only [Set.mem_ofPred_eq] at hs ⊢
+  have h1 := count_add_count_compl E s
+  have h2 : (count E s : ℝ) + count Eᶜ s = m := by exact_mod_cast h1
+  rw [measureReal_compl hE, probReal_univ]
+  linarith
+
+private theorem binomCdf_le_chernoff_aux {n k : ℕ} {p t : ℝ} (hp : p ∈ Set.Icc (0 : ℝ) 1)
+    (ht : t ∈ Set.Ioc (0 : ℝ) 1) :
+    binomCdf n k p ≤ (1 - p + p * t) ^ n / t ^ k := by
+  obtain ⟨hp0, hp1⟩ := hp
+  obtain ⟨ht0, ht1⟩ := ht
+  have hq : 0 ≤ 1 - p := by linarith
+  set f : ℕ → ℝ := fun i => (n.choose i : ℝ) * (p * t) ^ i * (1 - p) ^ (n - i) with hf
+  have hpow : (1 - p + p * t) ^ n = ∑ i ∈ Finset.range (n + 1), f i := by
+    rw [show 1 - p + p * t = p * t + (1 - p) by ring, add_pow]
+    exact Finset.sum_congr rfl fun i _ => by simp only [hf]; ring
+  have hterm : ∀ i ∈ Finset.range (k + 1),
+      (n.choose i : ℝ) * p ^ i * (1 - p) ^ (n - i) ≤ f i / t ^ k := by
+    intro i hi
+    have hik : i ≤ k := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+    rw [le_div_iff₀ (by positivity)]
+    calc (n.choose i : ℝ) * p ^ i * (1 - p) ^ (n - i) * t ^ k
+        ≤ (n.choose i : ℝ) * p ^ i * (1 - p) ^ (n - i) * t ^ i :=
+          mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one ht0.le ht1 hik) (by positivity)
+      _ = f i := by simp only [hf, mul_pow]; ring
+  calc binomCdf n k p
+      = ∑ i ∈ Finset.range (k + 1), (n.choose i : ℝ) * p ^ i * (1 - p) ^ (n - i) := rfl
+    _ ≤ ∑ i ∈ Finset.range (k + 1), f i / t ^ k := Finset.sum_le_sum hterm
+    _ = (∑ i ∈ Finset.range (k + 1), f i) / t ^ k := by rw [Finset.sum_div]
+    _ ≤ (∑ i ∈ Finset.range (n + 1), f i) / t ^ k := by
+        refine div_le_div_of_nonneg_right ?_ (by positivity)
+        rcases le_or_gt k n with hkn | hnk
+        · exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.2 (by omega))
+            fun i _ _ => by positivity
+        · refine (Finset.sum_subset (Finset.range_subset_range.2 (by omega)) fun i _ hi => ?_).ge
+          simp only [Finset.mem_range, not_lt] at hi
+          simp [hf, Nat.choose_eq_zero_of_lt (by omega : n < i)]
+    _ = (1 - p + p * t) ^ n / t ^ k := by rw [hpow]
+
+/-- **Upper multiplicative Chernoff tail** for IID hit counts: for any `t ≥ 1`,
+`P(count E ≥ k) ≤ (1 - r + r * t) ^ n / t ^ k` where `r = D.real E`. -/
+theorem sampleLaw_count_ge_le_chernoff {n k : ℕ} {E : Set Z} (hE : MeasurableSet E)
+    {t : ℝ} (ht : 1 ≤ t) :
+    sampleLaw D n {s | k ≤ count E s} ≤
+      ENNReal.ofReal ((1 - D.real E + D.real E * t) ^ n / t ^ k) := by
+  have ht_pos : 0 < t := lt_of_lt_of_le zero_lt_one ht
+  by_cases hkn : k ≤ n
+  · have hcompl_eq : {s : Sample Z n | k ≤ count E s} = {s | count Eᶜ s ≤ n - k} := by
+      ext s
+      have hsum : count E s + count Eᶜ s = n := count_add_count_compl E s
+      simp only [Set.mem_ofPred_eq]
+      omega
+    rw [hcompl_eq, sampleLaw_count_le hE.compl (n - k)]
+    have hc : D.real Eᶜ = 1 - D.real E := by rw [measureReal_compl hE, probReal_univ]
+    rw [hc]
+    have hp : 1 - D.real E ∈ Set.Icc (0 : ℝ) 1 := by
+      have h0 : 0 ≤ D.real E := measureReal_nonneg
+      have h1 : D.real E ≤ 1 := measureReal_le_one
+      exact ⟨by linarith, by linarith⟩
+    have ht' : 1 / t ∈ Set.Ioc (0 : ℝ) 1 :=
+      ⟨by positivity, (div_le_one ht_pos).mpr ht⟩
+    have hch := binomCdf_le_chernoff_aux (n := n) (k := n - k) hp ht'
+    refine ENNReal.ofReal_le_ofReal (hch.trans_eq ?_)
+    set r : ℝ := D.real E
+    have hsub : n = (n - k) + k := (Nat.sub_add_cancel hkn).symm
+    calc (1 - (1 - r) + (1 - r) * (1 / t)) ^ n / (1 / t) ^ (n - k)
+        = ((1 - r + r * t) / t) ^ n / (1 / t) ^ (n - k) := by
+            congr 2; field_simp [ht_pos.ne']; ring
+      _ = (1 - r + r * t) ^ n / t ^ n * t ^ (n - k) := by
+            rw [div_pow, one_div, inv_pow, div_inv_eq_mul]
+      _ = (1 - r + r * t) ^ n / t ^ k := by
+            have htn : t ^ n = t ^ (n - k) * t ^ k := by
+              conv_lhs => rw [hsub, pow_add]
+            rw [htn]
+            field_simp [ht_pos.ne']
+  · have hempty : {s : Sample Z n | k ≤ count E s} = ∅ := by
+      ext s
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_le]
+      exact lt_of_le_of_lt (count_le E s) (Nat.lt_of_not_ge hkn)
+    rw [hempty, measure_empty]
+    exact zero_le
+
+end BinomialHoeffdingAndChernoff
+
+section KraftWeights
+
+/-- **Two-part codes (Kraft weight composition):** header weights summing to at most one and
+per-header payload weights summing to at most one compose to weights on the dependent sigma
+type `Sigma X` summing to at most one. -/
+theorem tsum_sigma_mul_le_one {ι : Type*} {X : ι → Type*} {v : ι → ℝ≥0∞}
+    {u : ∀ i, X i → ℝ≥0∞} (hv : ∑' i, v i ≤ 1) (hu : ∀ i, ∑' x, u i x ≤ 1) :
+    ∑' p : Sigma X, v p.1 * u p.1 p.2 ≤ 1 := by
+  rw [ENNReal.tsum_sigma']
+  calc ∑' i, ∑' x, v i * u i x = ∑' i, v i * ∑' x, u i x :=
+        tsum_congr fun i => ENNReal.tsum_mul_left
+    _ ≤ ∑' i, v i * 1 := ENNReal.tsum_le_tsum fun i => mul_le_mul_right (hu i) _
+    _ ≤ 1 := by simpa using hv
+
+/-- Uniform Kraft weights on a finite set `A`. -/
+def uniformWeight {X : Type*} (A : Set X) [Fintype A] (x : X) : ℝ≥0∞ :=
+  by classical exact if x ∈ A then (Fintype.card A : ℝ≥0∞)⁻¹ else 0
+
+/-- Uniform weights on any finite set sum to at most one. -/
+theorem tsum_uniformWeight {X : Type*} (A : Set X) [Fintype A] :
+    ∑' x, uniformWeight A x ≤ 1 := by
+  classical
+  rw [show (fun x => uniformWeight A x) = A.indicator fun _ => (Fintype.card A : ℝ≥0∞)⁻¹ by
+    funext x; simp [uniformWeight, Set.indicator], ← _root_.tsum_subtype, tsum_fintype,
+    Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  rcases Nat.eq_zero_or_pos (Fintype.card A) with h0 | hpos
+  · simp [h0]
+  · exact (ENNReal.mul_inv_cancel (by exact_mod_cast hpos.ne') (by simp)).le
+
+end KraftWeights
+
+end OpenTheory.Foundations.Probability

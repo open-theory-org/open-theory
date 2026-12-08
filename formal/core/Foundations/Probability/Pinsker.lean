@@ -310,3 +310,128 @@ theorem leCam_two_point_kl_kernel [MeasurableSpace Θ] (μ ν : Measure Ω)
         leCam_two_point_tv_kernel μ ν A hmeas₁ hmeas₂ hsep
 
 end OpenTheory.Probability
+
+/-! ## Drop-one necessity countermodels for Pinsker's inequality -/
+
+namespace OpenTheory.Foundations.Probability
+
+open OpenTheory.Probability
+open scoped NNReal
+
+/-- **Drop `IsProbabilityMeasure` from both arguments of `pinsker_ineq`:** taking `μ = 0` and
+`ν = 2 • dirac true` on `Bool` gives `tvDist μ ν = 2` (`2 * tvDist² = 8`) while
+`klDiv 0 ν = ν Set.univ = 2 < 8`, strictly refuting Pinsker's inequality. -/
+theorem cm_pinsker_drop_prob :
+    ∃ (μ ν : Measure Bool),
+      ¬ IsProbabilityMeasure μ ∧ ¬ IsProbabilityMeasure ν ∧
+      ¬ (ENNReal.ofReal (2 * (Probability.tvDist μ ν).toReal ^ 2) ≤
+          InformationTheory.klDiv μ ν) := by
+  let μ : Measure Bool := 0
+  let ν : Measure Bool := (2 : ℝ≥0∞) • Measure.dirac true
+  have hμ_not : ¬ IsProbabilityMeasure μ := by
+    intro h; have h1 := h.measure_univ; simp [μ] at h1
+  have hν_not : ¬ IsProbabilityMeasure ν := by
+    intro h; have h1 := h.measure_univ
+    simp [ν] at h1
+  have hν_univ : ν Set.univ = 2 := by simp [ν]
+  have hν_fin : IsFiniteMeasure ν := by
+    constructor; rw [hν_univ]; exact ENNReal.ofNat_lt_top
+  have htv_ge : (2 : ℝ≥0∞) ≤ Probability.tvDist μ ν := by
+    have h := abs_measure_real_sub_le_tvDist μ ν MeasurableSet.univ
+    rw [hν_univ] at h
+    simpa [μ] using h
+  have htv_le : Probability.tvDist μ ν ≤ 2 := by
+    have : IsFiniteMeasure μ := by dsimp [μ]; infer_instance
+    have h := tvDist_le_max_univ μ ν
+    rw [hν_univ] at h
+    simpa [μ] using h
+  have htv_eq : Probability.tvDist μ ν = 2 := le_antisymm htv_le htv_ge
+  have hkl : InformationTheory.klDiv μ ν = 2 := by
+    rw [show μ = 0 from rfl, InformationTheory.klDiv_zero_left, hν_univ]
+  refine ⟨μ, ν, hμ_not, hν_not, ?_⟩
+  rw [htv_eq, hkl]
+  norm_num
+
+/-- **Drop ONLY `IsProbabilityMeasure μ` from `pinsker_ineq` (keeping `IsProbabilityMeasure ν`):**
+taking `μ = 0` and `ν = dirac true` on `Bool` keeps `IsProbabilityMeasure ν` while giving
+`tvDist μ ν = 1` (`2 * tvDist² = 2`) and `klDiv 0 ν = ν Set.univ = 1 < 2`. -/
+theorem cm_pinsker_drop_prob_left :
+    ∃ (μ ν : Measure Bool),
+      ¬ IsProbabilityMeasure μ ∧ IsProbabilityMeasure ν ∧
+      ¬ (ENNReal.ofReal (2 * (Probability.tvDist μ ν).toReal ^ 2) ≤
+          InformationTheory.klDiv μ ν) := by
+  let μ : Measure Bool := 0
+  let ν : Measure Bool := Measure.dirac true
+  have hμ_not : ¬ IsProbabilityMeasure μ := by
+    intro h; have h1 := h.measure_univ; simp [μ] at h1
+  have hν_prob : IsProbabilityMeasure ν := inferInstance
+  have htv_ge : (1 : ℝ≥0∞) ≤ Probability.tvDist μ ν := by
+    have h := abs_measure_real_sub_le_tvDist μ ν MeasurableSet.univ
+    simpa [μ, ν] using h
+  have htv_le : Probability.tvDist μ ν ≤ 1 := by
+    have : IsFiniteMeasure μ := by dsimp [μ]; infer_instance
+    have h := tvDist_le_max_univ μ ν
+    simpa [μ, ν] using h
+  have htv_eq : Probability.tvDist μ ν = 1 := le_antisymm htv_le htv_ge
+  have hkl : InformationTheory.klDiv μ ν = 1 := by
+    rw [show μ = 0 from rfl, InformationTheory.klDiv_zero_left]
+    simp [ν]
+  refine ⟨μ, ν, hμ_not, hν_prob, ?_⟩
+  rw [htv_eq, hkl]
+  norm_num
+
+/-- **Drop ONLY `IsProbabilityMeasure ν` from `pinsker_ineq` (keeping `IsProbabilityMeasure μ`):**
+taking `μ = dirac true` and `ν = (2 : ℝ≥0) • dirac true` on `Bool` keeps `IsProbabilityMeasure μ`
+while giving `tvDist μ ν ≥ 1` (`2 * tvDist² ≥ 2`) and `(klDiv μ ν).toReal = 1 - log 2 < 2`. -/
+theorem cm_pinsker_drop_prob_right :
+    ∃ (μ ν : Measure Bool),
+      IsProbabilityMeasure μ ∧ ¬ IsProbabilityMeasure ν ∧
+      ¬ (ENNReal.ofReal (2 * (Probability.tvDist μ ν).toReal ^ 2) ≤
+          InformationTheory.klDiv μ ν) := by
+  let μ : Measure Bool := Measure.dirac true
+  let ν : Measure Bool := (2 : ℝ≥0) • μ
+  have hμ_prob : IsProbabilityMeasure μ := inferInstance
+  have hν_univ : ν Set.univ = 2 := by
+    simp [ν, μ]
+  have hν_not : ¬ IsProbabilityMeasure ν := by
+    intro h; have h1 := h.measure_univ; rw [hν_univ] at h1; norm_num at h1
+  have hν_fin : IsFiniteMeasure ν := by
+    constructor; rw [hν_univ]; exact ENNReal.ofNat_lt_top
+  have htv_ge : (1 : ℝ≥0∞) ≤ Probability.tvDist μ ν := by
+    have h := abs_measure_real_sub_le_tvDist μ ν MeasurableSet.univ
+    have hμu : μ Set.univ = 1 := by simp [μ]
+    rw [hμu, hν_univ] at h
+    norm_num at h
+    exact h
+  have htv_ne_top : Probability.tvDist μ ν ≠ ⊤ := by
+    have h := tvDist_le_max_univ μ ν
+    have hmax : max (μ Set.univ) (ν Set.univ) ≠ ⊤ := by
+      rw [show μ Set.univ = 1 by simp [μ], hν_univ]
+      norm_num
+    exact ne_top_of_le_ne_top hmax h
+  have htv_real_ge : (1 : ℝ) ≤ (Probability.tvDist μ ν).toReal := by
+    have h := ENNReal.toReal_mono htv_ne_top htv_ge
+    simpa using h
+  have hμν : μ ≪ ν := by
+    intro s hs
+    have h2ne : ((2 : ℝ≥0) : ℝ≥0∞) ≠ 0 := by norm_num
+    change ((2 : ℝ≥0) : ℝ≥0∞) * μ s = 0 at hs
+    exact (mul_eq_zero.mp hs).resolve_left h2ne
+  have hkl_ne_top : InformationTheory.klDiv μ ν ≠ ⊤ :=
+    InformationTheory.klDiv_ne_top hμν (Integrable.of_finite)
+  have hkl_toReal : (InformationTheory.klDiv μ ν).toReal = 1 - Real.log 2 := by
+    have h := InformationTheory.toReal_klDiv_smul_right
+      (μ := μ) (ν := μ) Measure.AbsolutelyContinuous.rfl Integrable.of_finite
+      (c := (2 : ℝ≥0)) (by norm_num)
+    simp only [InformationTheory.klDiv_self, ENNReal.toReal_zero, zero_add, NNReal.coe_ofNat] at h
+    have hμr : μ.real Set.univ = 1 := by simp [Measure.real, μ]
+    rw [hμr] at h
+    linarith
+  refine ⟨μ, ν, hμ_prob, hν_not, ?_⟩
+  intro hle
+  have hle_real := ENNReal.toReal_mono hkl_ne_top hle
+  rw [ENNReal.toReal_ofReal (by positivity), hkl_toReal] at hle_real
+  have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  nlinarith
+
+end OpenTheory.Foundations.Probability

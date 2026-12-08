@@ -1,3 +1,5 @@
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Measure.TotalVariation.Basic
 import Mathlib.MeasureTheory.Measure.Decomposition.Hahn
 import Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure
@@ -425,3 +427,222 @@ theorem leCam_two_point_tv_kernel [MeasurableSpace Θ] (μ ν : Measure Ω)
         leCam_two_point_tv (A ∘ₘ μ) (A ∘ₘ ν) (h := id) hmeas₁ hmeas₂ hsep
 
 end OpenTheory.Probability
+
+/-! ## Huber mixtures, product tensorization, and bounded-integral TV bounds -/
+
+namespace OpenTheory.Foundations.Probability
+
+open OpenTheory.Probability Finset
+
+section ProductAndHuberTV
+
+variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
+
+/-- A Huber mixture `(1 - ε) • ρ + ε • Q` of two probability measures with `ε ≤ 1` is a
+probability measure. -/
+theorem isProbabilityMeasure_huber_mixture (ρ Q : Measure α)
+    [IsProbabilityMeasure ρ] [IsProbabilityMeasure Q] {ε : ℝ≥0∞} (hε : ε ≤ 1) :
+    IsProbabilityMeasure ((1 - ε) • ρ + ε • Q) := by
+  refine ⟨?_⟩
+  simp only [Measure.add_apply, Measure.smul_apply, smul_eq_mul, measure_univ, mul_one]
+  exact tsub_add_cancel_of_le hε
+
+/-- **Exact 1-sample Huber mixture TV identity:** for probability measures `ρ, Q` and `ε ≤ 1`,
+`tvDist ρ ((1 - ε) • ρ + ε • Q) = ε * tvDist ρ Q`. -/
+theorem tvDist_huber_mixture_eq (ρ Q : Measure α)
+    [IsProbabilityMeasure ρ] [IsProbabilityMeasure Q] {ε : ℝ≥0∞} (hε : ε ≤ 1) :
+    Probability.tvDist ρ ((1 - ε) • ρ + ε • Q) = ε * Probability.tvDist ρ Q := by
+  have hε_top : ε ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top hε
+  have h1ε_top : 1 - ε ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top tsub_le_self
+  have hεR : 0 ≤ ε.toReal := ENNReal.toReal_nonneg
+  rw [Probability.tvDist, Probability.tvDist, ENNReal.mul_iSup]
+  refine iSup_congr fun s => ?_
+  rw [ENNReal.mul_iSup]
+  refine iSup_congr fun hs => ?_
+  have hmix : (((1 - ε) • ρ + ε • Q) s).toReal =
+      (1 - ε.toReal) * (ρ s).toReal + ε.toReal * (Q s).toReal := by
+    rw [Measure.add_apply, Measure.smul_apply, Measure.smul_apply, smul_eq_mul, smul_eq_mul,
+      ENNReal.toReal_add (ENNReal.mul_ne_top h1ε_top (measure_ne_top ρ s))
+        (ENNReal.mul_ne_top hε_top (measure_ne_top Q s)),
+      ENNReal.toReal_mul, ENNReal.toReal_mul,
+      ENNReal.toReal_sub_of_le hε ENNReal.one_ne_top, ENNReal.toReal_one]
+  have hdiff : (ρ s).toReal - (((1 - ε) • ρ + ε • Q) s).toReal =
+      ε.toReal * ((ρ s).toReal - (Q s).toReal) := by
+    rw [hmix]; ring
+  rw [hdiff, abs_mul, abs_of_nonneg hεR, ENNReal.ofReal_mul hεR, ENNReal.ofReal_toReal hε_top]
+
+/-- **1-sample Huber mixture TV bound:** for probability measures `ρ, Q` and `ε ≤ 1`,
+`tvDist ρ ((1 - ε) • ρ + ε • Q) ≤ ε`. -/
+theorem tvDist_huber_mixture_le (ρ Q : Measure α)
+    [IsProbabilityMeasure ρ] [IsProbabilityMeasure Q] {ε : ℝ≥0∞} (hε : ε ≤ 1) :
+    Probability.tvDist ρ ((1 - ε) • ρ + ε • Q) ≤ ε := by
+  rw [tvDist_huber_mixture_eq ρ Q hε]
+  calc ε * Probability.tvDist ρ Q ≤ ε * 1 :=
+        mul_le_mul_of_nonneg_left (tvDist_le_one ρ Q) zero_le
+    _ = ε := mul_one ε
+
+/-- Product TV bound in the first coordinate: `tvDist (μ₁.prod μ₂) (ν₁.prod μ₂) ≤ tvDist μ₁ ν₁`. -/
+theorem tvDist_prod_left_le (μ₁ ν₁ : Measure α) (μ₂ : Measure β)
+    [IsProbabilityMeasure μ₁] [IsProbabilityMeasure ν₁] [IsProbabilityMeasure μ₂] :
+    Probability.tvDist (μ₁.prod μ₂) (ν₁.prod μ₂) ≤ Probability.tvDist μ₁ ν₁ := by
+  refine iSup₂_le fun s hs => ?_
+  let f : α → ℝ := fun x => (μ₂ (Prod.mk x ⁻¹' s)).toReal
+  have hf_meas : Measurable f := (measurable_measure_prodMk_left hs).ennreal_toReal
+  have hf0 : ∀ x, 0 ≤ f x := fun _ => ENNReal.toReal_nonneg
+  have hf1 : ∀ x, f x ≤ 1 := fun x =>
+    ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using prob_le_one (μ := μ₂))
+  have hprod_toReal : ∀ (P : Measure α) [IsProbabilityMeasure P],
+      ((P.prod μ₂) s).toReal = ∫ x, f x ∂P := by
+    intro P _
+    rw [Measure.prod_apply hs]
+    have hint : Integrable f P :=
+      Integrable.of_bound hf_meas.aestronglyMeasurable 1
+        (Filter.Eventually.of_forall fun x => by
+          rw [Real.norm_eq_abs, abs_of_nonneg (hf0 x)]; exact hf1 x)
+    rw [integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall hf0)
+      hint.aestronglyMeasurable]
+    congr 1
+    refine lintegral_congr fun x => ?_
+    exact (ENNReal.ofReal_toReal (measure_ne_top μ₂ _)).symm
+  rw [hprod_toReal μ₁, hprod_toReal ν₁]
+  calc ENNReal.ofReal |∫ x, f x ∂μ₁ - ∫ x, f x ∂ν₁|
+      ≤ ENNReal.ofReal (Probability.tvDist μ₁ ν₁).toReal :=
+        ENNReal.ofReal_le_ofReal (abs_integral_sub_le_tvDist_toReal μ₁ ν₁ hf_meas hf0 hf1)
+    _ = Probability.tvDist μ₁ ν₁ := ENNReal.ofReal_toReal (tvDist_ne_top μ₁ ν₁)
+
+/-- Product TV bound in the second coordinate: `tvDist (μ₁.prod μ₂) (μ₁.prod ν₂) ≤ tvDist μ₂ ν₂`. -/
+theorem tvDist_prod_right_le (μ₁ : Measure α) (μ₂ ν₂ : Measure β)
+    [IsProbabilityMeasure μ₁] [IsProbabilityMeasure μ₂] [IsProbabilityMeasure ν₂] :
+    Probability.tvDist (μ₁.prod μ₂) (μ₁.prod ν₂) ≤ Probability.tvDist μ₂ ν₂ := by
+  rw [← Measure.prod_swap (μ := μ₂) (ν := μ₁), ← Measure.prod_swap (μ := ν₂) (ν := μ₁)]
+  exact (tvDist_map_le (μ₂.prod μ₁) (ν₂.prod μ₁) measurable_swap).trans
+    (tvDist_prod_left_le μ₂ ν₂ μ₁)
+
+/-- **Subadditivity of TV distance for product measures:**
+`tvDist (μ₁.prod μ₂) (ν₁.prod ν₂) ≤ tvDist μ₁ ν₁ + tvDist μ₂ ν₂`. -/
+theorem tvDist_prod_le (μ₁ ν₁ : Measure α) (μ₂ ν₂ : Measure β)
+    [IsProbabilityMeasure μ₁] [IsProbabilityMeasure ν₁]
+    [IsProbabilityMeasure μ₂] [IsProbabilityMeasure ν₂] :
+    Probability.tvDist (μ₁.prod μ₂) (ν₁.prod ν₂) ≤
+      Probability.tvDist μ₁ ν₁ + Probability.tvDist μ₂ ν₂ :=
+  (Probability.tvDist_triangle (μ₁.prod μ₂) (ν₁.prod μ₂) (ν₁.prod ν₂)).trans
+    (add_le_add (tvDist_prod_left_le μ₁ ν₁ μ₂) (tvDist_prod_right_le ν₁ μ₂ ν₂))
+
+/-- **Telescoping product-measure TV inequality:** for any `n` and families of probability measures
+`μ, ν : Fin n → Measure α`, `tvDist (Measure.pi μ) (Measure.pi ν) ≤ ∑ i, tvDist (μ i) (ν i)`. -/
+theorem tvDist_pi_le_sum {n : ℕ} (μ ν : Fin n → Measure α)
+    [∀ i, IsProbabilityMeasure (μ i)] [∀ i, IsProbabilityMeasure (ν i)] :
+    Probability.tvDist (Measure.pi μ) (Measure.pi ν) ≤
+      ∑ i : Fin n, Probability.tvDist (μ i) (ν i) := by
+  induction n with
+  | zero =>
+    have heq : Measure.pi μ = Measure.pi ν := by
+      ext s _
+      rcases Set.eq_empty_or_nonempty s with rfl | ⟨x, hx⟩
+      · simp
+      · have huniv : s = Set.univ := Set.eq_univ_of_forall fun y => (Subsingleton.elim y x) ▸ hx
+        rw [huniv, measure_univ, measure_univ]
+    rw [heq, Probability.tvDist_self]
+    simp
+  | succ n ih =>
+    let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => α) 0
+    have hmpμ := (measurePreserving_piFinSuccAbove μ 0).symm e
+    have hmpν := (measurePreserving_piFinSuccAbove ν 0).symm e
+    have hmapμ : ((μ 0).prod (Measure.pi fun j : Fin n => μ j.succ)).map e.symm = Measure.pi μ := by
+      simpa [e, Fin.succAbove_zero] using hmpμ.map_eq
+    have hmapν : ((ν 0).prod (Measure.pi fun j : Fin n => ν j.succ)).map e.symm = Measure.pi ν := by
+      simpa [e, Fin.succAbove_zero] using hmpν.map_eq
+    have ih' := ih (fun j : Fin n => μ j.succ) (fun j : Fin n => ν j.succ)
+    calc Probability.tvDist (Measure.pi μ) (Measure.pi ν)
+        = Probability.tvDist (((μ 0).prod (Measure.pi fun j : Fin n => μ j.succ)).map e.symm)
+            (((ν 0).prod (Measure.pi fun j : Fin n => ν j.succ)).map e.symm) := by
+          rw [hmapμ, hmapν]
+      _ ≤ Probability.tvDist ((μ 0).prod (Measure.pi fun j : Fin n => μ j.succ))
+            ((ν 0).prod (Measure.pi fun j : Fin n => ν j.succ)) :=
+          tvDist_map_le _ _ e.symm.measurable
+      _ ≤ Probability.tvDist (μ 0) (ν 0) +
+            Probability.tvDist (Measure.pi fun j : Fin n => μ j.succ)
+              (Measure.pi fun j : Fin n => ν j.succ) :=
+          tvDist_prod_le (μ 0) (ν 0) _ _
+      _ ≤ Probability.tvDist (μ 0) (ν 0) + ∑ j : Fin n, Probability.tvDist (μ j.succ) (ν j.succ) :=
+          add_le_add le_rfl ih'
+      _ = ∑ i : Fin (n + 1), Probability.tvDist (μ i) (ν i) :=
+          (Fin.sum_univ_succ (fun i : Fin (n + 1) => Probability.tvDist (μ i) (ν i))).symm
+
+/-- **`n`-fold IID product TV bound:**
+`tvDist (Measure.pi fun _ : Fin n => μ) (Measure.pi fun _ : Fin n => ν) ≤ n * tvDist μ ν`. -/
+theorem tvDist_pi_const_le (μ ν : Measure α)
+    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (n : ℕ) :
+    Probability.tvDist (Measure.pi fun _ : Fin n => μ) (Measure.pi fun _ : Fin n => ν) ≤
+      (n : ℝ≥0∞) * Probability.tvDist μ ν := by
+  calc Probability.tvDist (Measure.pi fun _ : Fin n => μ) (Measure.pi fun _ : Fin n => ν)
+      ≤ ∑ _i : Fin n, Probability.tvDist μ ν := tvDist_pi_le_sum (fun _ => μ) (fun _ => ν)
+    _ = (n : ℝ≥0∞) * Probability.tvDist μ ν := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+
+/-- **`n`-sample Huber contamination product TV bound:**
+`tvDist (Measure.pi fun _ : Fin n => ρ) (Measure.pi fun _ : Fin n => (1 - ε) • ρ + ε • Q) ≤ n * ε`. -/
+theorem tvDist_pi_huber_le (ρ Q : Measure α)
+    [IsProbabilityMeasure ρ] [IsProbabilityMeasure Q] {ε : ℝ≥0∞} (hε : ε ≤ 1) (n : ℕ) :
+    Probability.tvDist (Measure.pi fun _ : Fin n => ρ)
+        (Measure.pi fun _ : Fin n => (1 - ε) • ρ + ε • Q) ≤
+      (n : ℝ≥0∞) * ε := by
+  have : IsProbabilityMeasure ((1 - ε) • ρ + ε • Q) := isProbabilityMeasure_huber_mixture ρ Q hε
+  calc Probability.tvDist (Measure.pi fun _ : Fin n => ρ)
+          (Measure.pi fun _ : Fin n => (1 - ε) • ρ + ε • Q)
+      ≤ (n : ℝ≥0∞) * Probability.tvDist ρ ((1 - ε) • ρ + ε • Q) :=
+        tvDist_pi_const_le ρ ((1 - ε) • ρ + ε • Q) n
+    _ ≤ (n : ℝ≥0∞) * ε := mul_le_mul_of_nonneg_left (tvDist_huber_mixture_le ρ Q hε) zero_le
+
+/-- Integral difference bound for measurable `[0, B]`-valued test functions under probability
+measures (scaling `abs_integral_sub_le_tvDist_toReal` from `[0, 1]` to `[0, B]`). -/
+theorem abs_integral_sub_le_bound_mul_tvDist (μ ν : Measure α)
+    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    {B : ℝ} (hB : 0 ≤ B) {f : α → ℝ} (hf : Measurable f)
+    (hf0 : ∀ x, 0 ≤ f x) (hfB : ∀ x, f x ≤ B) :
+    |∫ x, f x ∂μ - ∫ x, f x ∂ν| ≤ B * (Probability.tvDist μ ν).toReal := by
+  rcases eq_or_lt_of_le hB with rfl | hBpos
+  · have hfzero : f = fun _ => (0 : ℝ) := funext fun x => le_antisymm (hfB x) (hf0 x)
+    simp [hfzero]
+  · let g : α → ℝ := fun x => f x / B
+    have hg_meas : Measurable g := hf.div_const B
+    have hg0 : ∀ x, 0 ≤ g x := fun x => div_nonneg (hf0 x) (le_of_lt hBpos)
+    have hg1 : ∀ x, g x ≤ 1 := fun x => (div_le_one hBpos).mpr (hfB x)
+    have htv := abs_integral_sub_le_tvDist_toReal μ ν hg_meas hg0 hg1
+    have hμ : ∫ x, g x ∂μ = (∫ x, f x ∂μ) / B := integral_div B f
+    have hν : ∫ x, g x ∂ν = (∫ x, f x ∂ν) / B := integral_div B f
+    rw [hμ, hν, ← sub_div, abs_div, abs_of_pos hBpos, div_le_iff₀ hBpos] at htv
+    linarith
+
+/-- Integral difference bound for measurable `[-B, B]`-valued test functions under probability
+measures: `|∫ f dμ - ∫ f dν| ≤ 2 * B * (tvDist μ ν).toReal`. -/
+theorem abs_integral_sub_le_two_mul_bound_mul_tvDist (μ ν : Measure α)
+    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    {B : ℝ} (hB : 0 ≤ B) {f : α → ℝ} (hf : Measurable f) (hfB : ∀ x, |f x| ≤ B) :
+    |∫ x, f x ∂μ - ∫ x, f x ∂ν| ≤ 2 * B * (Probability.tvDist μ ν).toReal := by
+  have hintμ : Integrable f μ :=
+    Integrable.of_bound hf.aestronglyMeasurable B
+      (Filter.Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hfB x)
+  have hintν : Integrable f ν :=
+    Integrable.of_bound hf.aestronglyMeasurable B
+      (Filter.Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hfB x)
+  let g : α → ℝ := fun x => f x + B
+  have hg_meas : Measurable g := hf.add_const B
+  have hg0 : ∀ x, 0 ≤ g x := fun x => by linarith [(abs_le.mp (hfB x)).1]
+  have hg2B : ∀ x, g x ≤ 2 * B := fun x => by linarith [(abs_le.mp (hfB x)).2]
+  have hμ : ∫ x, g x ∂μ = (∫ x, f x ∂μ) + B := by
+    simp only [g]
+    rw [integral_add hintμ (integrable_const B), integral_const, smul_eq_mul, Measure.real,
+      measure_univ, ENNReal.toReal_one, one_mul]
+  have hν : ∫ x, g x ∂ν = (∫ x, f x ∂ν) + B := by
+    simp only [g]
+    rw [integral_add hintν (integrable_const B), integral_const, smul_eq_mul, Measure.real,
+      measure_univ, ENNReal.toReal_one, one_mul]
+  have h := abs_integral_sub_le_bound_mul_tvDist μ ν (by linarith : 0 ≤ 2 * B) hg_meas hg0 hg2B
+  rw [hμ, hν] at h
+  have hsub : ((∫ x, f x ∂μ) + B) - ((∫ x, f x ∂ν) + B) = ∫ x, f x ∂μ - ∫ x, f x ∂ν := by ring
+  rwa [hsub] at h
+
+end ProductAndHuberTV
+
+end OpenTheory.Foundations.Probability
