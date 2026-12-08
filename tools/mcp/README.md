@@ -37,11 +37,11 @@ The server finds `lake` on `PATH`, `~/.elan/bin`, `/opt/homebrew/bin` or `/usr/l
 
 | Tool | Changes the repo | What it does |
 | --- | --- | --- |
-| `list_targets` | no | Incomplete Lean declarations in `formal/core/` (excluding `Assumptions/Generated/`), plus open frontiers from `atlas/views/open-claims.json` |
+| `list_targets` | no | Incomplete Lean declarations in the 6-layer `formal/core/` hierarchy, plus first-class `Problems.OpenClaim` entries from `atlas/strategic.json` |
 | `get_target` | no | Lean declaration source, statement, file/line, completeness, and axiom policy |
 | `check_proof` | no | Splices a proof into a copy of the file, runs `lake env lean` and `#print axioms` |
 | `commit_proof` | new branch only | Re-checks, then commits the proof (with `Proved-By:` metadata in the commit message) to `proof/<name>` |
-| `audit_repository` | build outputs only | The CI checks: layering, atlas, generative graph, bibliography, statement lock, `lake build`, axiom audit |
+| `audit_repository` | build outputs only | The CI checks: 6-layer DAG, 3-zoom atlas (`check_atlas.py`), bibliography, statement lock, `lake build`, `lake exe certify_atlas --check`, axiom audit |
 
 Certificate verification (`ot verify` and the verifier MCP/SDK) lives in
 [open-theory-verifier](https://github.com/open-theory-org/open-theory-verifier);

@@ -39,6 +39,13 @@ require mathlib from git
 lean_exe audit_axioms where
   root := `tools.audit_axioms
 
+lean_lib «AtlasEngine» where
+  globs := #[`tools.atlas_engine.KernelAudit]
+
+lean_exe certify_atlas where
+  root := `tools.atlas_engine.CertifyAtlas
+  supportInterpreter := true
+
 -- Narrow, provenance-recorded StatLean port for finite-class PAC bounds.
 lean_lib StatLean where
   srcDir := "formal/vendors/StatLean"

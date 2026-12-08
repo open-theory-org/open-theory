@@ -1,4 +1,4 @@
-name: Lean 4 Proof Verification & Atlas Graph
+name: Lean 4 Proof Verification & 3-Zoom Atlas
 
 on:
   push:
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   verify-kernel:
-    name: Lean kernel, axioms, and atlas checks
+    name: Lean kernel, axioms, and 3-zoom atlas checks
     runs-on: ubuntu-latest
     env:
       # The certifier repo (Bridge/statistical/ML certification methods and examples, tests/README.md).
@@ -59,13 +59,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('formal/**/*.lean') }}
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('formal/**/*.lean', 'tools/atlas_engine/**/*.lean') }}
           restore-keys: |
             lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
 
       - name: Lake build
         id: build
         run: lake build
+
+      - name: Build Lean audit & Atlas certifier executables
+        run: lake build audit_axioms certify_atlas
 
       # Saved even when our own modules fail to compile, so a broken PR does not discard the
       # dependency build; Lake rebuilds whatever a partial cache is missing.
@@ -82,30 +85,29 @@ jobs:
       - name: Axiom audit
         run: lake env lean --run tools/audit_axioms.lean
 
-      - name: Check formal/core layering
+      - name: Lean-kernel 3-zoom Atlas certification & determinism check
+        run: lake exe certify_atlas --check
+
+      - name: Check formal/core 6-layer DAG & reachability
         run: python3 tests/regression/check_layers.py
 
       - name: Check that every citation resolves
         run: python3 tests/regression/check_references.py
 
-      - name: Check the atlas (assumption space x theorem space) and its map
+      - name: Check source-level Lean declaration index
+        run: python3 tests/regression/check_lean_decls.py
+
+      - name: Check 3-zoom Atlas schema, SHA-256 digests & 100% Theorems coverage
         run: python3 tests/regression/check_atlas.py
 
-      - name: Check generative engine build, coverage gate, and atlas graph
-        run: |
-          python3 tools/generative/run_engine.py build
-          python3 tools/generative/coverage_gate.py
-          python3 tests/regression/check_generative.py
+      - name: Check theorem & Atlas statements for anti-hollowness
+        run: python3 tests/regression/statement_gate.py --fail formal/core/Theorems formal/core/Atlas
 
-      - name: Check generative statements for anti-hollowness
-        run: python3 tests/regression/statement_gate.py --fail formal/core/Foundations/Generative formal/core/Assumptions/Generative formal/core/Theory/Generative formal/core/Bridge/Generative formal/core/Atlas/Generative
-
-      - name: Regression and integration tests
+      - name: Regression, integration, unit & Lean audit-fixture tests
         run: |
           python3 -m unittest discover -s tests/regression -p 'test_*.py'
           python3 -m unittest discover -s tests/integration -p 'test_*.py'
           python3 -m unittest discover -s tests/unit -p 'test_*.py'
-          lake build audit_axioms
           for f in tests/regression/lean/*.lean; do echo "== $f"; lake env lean "$f"; done
 
       - name: "Conformance: bridge testers on planted structure, local-to-global exhaustive checks"

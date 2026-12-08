@@ -1,8 +1,12 @@
 """The MCP server indexes formal/core/ declarations, splices proofs without touching statements,
 and refuses proofs that could change anything else. (No Lean and no MCP SDK needed.)"""
+import inspect
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/mcp"))
@@ -58,6 +62,19 @@ class Index(unittest.TestCase):
         info = tools.get_target(first)
         self.assertEqual(info["lean"]["name"], first)
         self.assertIn("statement", info["lean"])
+
+    def test_open_claims_reads_strategic_json_and_audit_uses_3zoom_atlas(self):
+        self.assertEqual(tools.OPEN_CLAIMS_PATH, ROOT / "atlas" / "strategic.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            strategic = Path(tmp) / "strategic.json"
+            sample = [{"id": "open.test", "decl": "OpenTheory.Theorems.openClaim_test", "nonvacuous_verified": True}]
+            strategic.write_text(json.dumps({"open_frontiers_summary": sample}), encoding="utf-8")
+            with mock.patch.object(tools, "OPEN_CLAIMS_PATH", strategic):
+                self.assertEqual(tools._open_frontier_claims(), sample)
+        src = inspect.getsource(tools.audit_repository)
+        self.assertIn("tests/regression/check_atlas.py", src)
+        self.assertIn("certify_atlas", src)
+        self.assertNotIn("check_generative.py", src)
 
 
 class Splice(unittest.TestCase):

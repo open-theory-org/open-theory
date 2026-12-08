@@ -9,6 +9,8 @@ import unittest
 # The certifier lives in open-theory-org/open-theory-certifier: $OPENTHEORY_CERTIFIER, else a sibling checkout.
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = Path(os.environ.get("OPENTHEORY_CERTIFIER") or ROOT.parent / "open-theory-certifier") / "methods/statistical/pacbayes_mlp_certificate.py"
+if not SCRIPT.is_file():
+    raise unittest.SkipTest(f"open-theory-certifier not found at {SCRIPT} (set OPENTHEORY_CERTIFIER)")
 spec = importlib.util.spec_from_file_location("pacbayes_certificate", SCRIPT)
 certificate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(certificate)

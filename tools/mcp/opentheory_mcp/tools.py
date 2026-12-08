@@ -18,8 +18,7 @@ from .lean_source import (PROOF_KINDS, Decl, Index, SpliceError, declarations, i
 
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-GENERATED_PREFIX = "formal/core/Assumptions/Generated/"
-OPEN_CLAIMS_PATH = ROOT / "atlas" / "views" / "open-claims.json"
+OPEN_CLAIMS_PATH = ROOT / "atlas" / "strategic.json"
 
 INDEX = Index(LEAN_ROOTS)
 DIAGNOSTIC = re.compile(r"^(?P<file>.+?):(?P<line>\d+):(?P<col>\d+): (?P<severity>error|warning|info)\b[^:]*: ",
@@ -79,14 +78,14 @@ def _open_frontier_claims() -> list[dict]:
         data = json.loads(OPEN_CLAIMS_PATH.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
-    return list(data.get("lean_open_frontiers", []))
+    return list(data.get("open_frontiers_summary", []))
 
 
 def list_targets(include_verified: bool = False, kind: str | None = None) -> dict:
-    """List Lean proof targets in formal/core/ (excluding Assumptions/Generated/).
+    """List Lean proof targets in the 6-layer `formal/core/` hierarchy.
 
     By default lists theorems/lemmas that still use `sorry`/`admit` (incomplete), plus any
-    formal `OpenFrontier_*` entries reported by `atlas/views/open-claims.json`.
+    first-class `Problems.OpenClaim` entries certified in `atlas/strategic.json`.
     """
     decls = INDEX.all()
     counts = {"complete": 0, "incomplete": 0}
@@ -94,8 +93,6 @@ def list_targets(include_verified: bool = False, kind: str | None = None) -> dic
     for name in sorted(decls):
         decl = decls[name]
         rel = _rel(decl.path)
-        if rel.startswith(GENERATED_PREFIX):
-            continue
         if kind is not None:
             if decl.kind != kind:
                 continue
@@ -285,14 +282,15 @@ def _commit(changed: list[Path], branch: str, message: str) -> str:
 def audit_repository(build: bool = True, timeout_s: int = 3600) -> dict:
     py = sys.executable
     steps = [
-        ("formal/core layering & reachability", [py, "tests/regression/check_layers.py"]),
-        ("atlas registry", [py, "tests/regression/check_atlas.py"]),
-        ("generative graph & views", [py, "tests/regression/check_generative.py"]),
+        ("formal/core 6-layer DAG & reachability", [py, "tests/regression/check_layers.py"]),
+        ("3-zoom Lean-certified atlas", [py, "tests/regression/check_atlas.py"]),
         ("bibliography references", [py, "tests/regression/check_references.py"]),
         ("statements unchanged since origin/main", [py, "tests/regression/check_statement_lock.py"]),
     ]
     if build:
         steps.append(("lake build", ["lake", "build"]))
+        steps.append(("build certify_atlas", ["lake", "build", "certify_atlas"]))
+    steps.append(("atlas kernel certification check", ["lake", "exe", "certify_atlas", "--check"]))
     steps.append(("axiom audit", ["lake", "env", "lean", "--run", "tools/audit_axioms.lean"]))
     results = []
     for name, cmd in steps:

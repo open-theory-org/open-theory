@@ -1,0 +1,260 @@
+{"summary":
+ {"pareto_frontier_count": 2,
+  "open_claims_count": 0,
+  "dominance_max_depth": 2,
+  "dominance_edges_count": 5},
+ "schema_version": "atlas-v3",
+ "rate_brackets": [],
+ "pareto_frontier":
+ {"by_quantifier":
+  {"minimax": [],
+   "highProb": [],
+   "expectation": [],
+   "existential": [],
+   "deterministic":
+   [{"witness_decl":
+     "OpenTheory.Theorems.Witnesses.CoreSetting.witness_iidProbMarkovRegion",
+     "verified": true,
+     "statement_summary":
+     "IID samples (n > 0) uniquely identify the one-example data law P ⊗ₘ κ.",
+     "setting": "batch",
+     "scope": "core-general",
+     "region_primitives":
+     ["Population.IsProbability", "Sampling.IID", "Task.IsMarkov", "n > 0"],
+     "quantifier": "deterministic",
+     "pareto": true,
+     "operator": "testabilityNoGo",
+     "observable": "identifiability",
+     "module": "Theorems.Identifiability.Core",
+     "modality": "exact",
+     "id": "ident.data_law",
+     "headline_decl": "OpenTheory.Theorems.Identifiability.identifiable_law",
+     "family": "identifiability",
+     "decl": "OpenTheory.Theorems.Identifiability.identifiable_law_family",
+     "countermodel_decls":
+     ["OpenTheory.Theorems.Witnesses.Minimality.cm_identifiable_law_drop_n_pos"],
+     "axioms": ["Classical.choice", "Quot.sound", "propext"]},
+    {"witness_decl":
+     "OpenTheory.Theorems.Witnesses.CoreSetting.witness_iidProbMarkovRegion",
+     "verified": true,
+     "statement_summary":
+     "IID samples (n > 0) uniquely identify the marginal input population P.",
+     "setting": "batch",
+     "scope": "core-general",
+     "region_primitives":
+     ["Population.IsProbability", "Sampling.IID", "Task.IsMarkov", "n > 0"],
+     "quantifier": "deterministic",
+     "pareto": false,
+     "operator": "testabilityNoGo",
+     "observable": "identifiability",
+     "module": "Theorems.Identifiability.Core",
+     "modality": "exact",
+     "id": "ident.population",
+     "headline_decl":
+     "OpenTheory.Theorems.Identifiability.identifiable_population",
+     "family": "identifiability",
+     "decl":
+     "OpenTheory.Theorems.Identifiability.identifiable_population_family",
+     "countermodel_decls":
+     ["OpenTheory.Theorems.Witnesses.Minimality.cm_identifiable_population_drop_n_pos"],
+     "axioms": ["Classical.choice", "Quot.sound", "propext"]},
+    {"witness_decl":
+     "OpenTheory.Theorems.Witnesses.CoreSetting.witness_iidFullSupportMarkovRegion",
+     "verified": true,
+     "statement_summary":
+     "Full-support finite populations identify the Markov task kernel κ everywhere.",
+     "setting": "batch",
+     "scope": "core-general",
+     "region_primitives":
+     ["Fintype X", "Population.FullSupport", "Sampling.IID", "n > 0"],
+     "quantifier": "deterministic",
+     "pareto": false,
+     "operator": "testabilityNoGo",
+     "observable": "identifiability",
+     "module": "Theorems.Identifiability.Core",
+     "modality": "exact",
+     "id": "ident.task_full_support",
+     "headline_decl":
+     "OpenTheory.Theorems.Identifiability.identifiable_task_of_fullSupport",
+     "family": "identifiability",
+     "decl":
+     "OpenTheory.Theorems.Identifiability.identifiable_task_fullSupport_family",
+     "countermodel_decls":
+     ["OpenTheory.Theorems.Witnesses.Countermodels.disproved_identifiability_drop_fullSupport"],
+     "axioms": ["Classical.choice", "Quot.sound", "propext"]},
+    {"witness_decl":
+     "OpenTheory.Theorems.Witnesses.CoreSetting.witness_iidUniformMarkovRegion",
+     "verified": true,
+     "statement_summary":
+     "Uniform finite populations identify the Markov task kernel κ everywhere.",
+     "setting": "batch",
+     "scope": "core-general",
+     "region_primitives":
+     ["Fintype X", "Population.Uniform", "Sampling.IID", "n > 0"],
+     "quantifier": "deterministic",
+     "pareto": false,
+     "operator": "testabilityNoGo",
+     "observable": "identifiability",
+     "module": "Theorems.Identifiability.Core",
+     "modality": "exact",
+     "id": "ident.task_uniform",
+     "headline_decl":
+     "OpenTheory.Theorems.Identifiability.identifiable_task_of_uniform",
+     "family": "identifiability",
+     "decl":
+     "OpenTheory.Theorems.Identifiability.identifiable_task_uniform_family",
+     "countermodel_decls":
+     ["OpenTheory.Theorems.Witnesses.Countermodels.not_identifiable_task_drop_uniform"],
+     "axioms": ["Classical.choice", "Quot.sound", "propext"]},
+    {"witness_decl": null,
+     "verified": true,
+     "statement_summary":
+     "Exact un-relabelled modular addition identifiability (dominated by relabelled identifiability).",
+     "setting": "batch",
+     "scope": "task-instance:ModArith",
+     "region_primitives": ["ExactAdd", "Instances.ModArith.Task1"],
+     "quantifier": "deterministic",
+     "pareto": false,
+     "operator": "valueBound",
+     "observable": "identifiability",
+     "module": "Theorems.Instances.ModArith.RelabelledModAdd",
+     "modality": "exact",
+     "id": "ma.ident.exact_mod_add",
+     "headline_decl": null,
+     "family": "identifiability",
+     "decl":
+     "OpenTheory.Theorems.Instances.ModArith.RelabelledModAdd.exactIdentifiableFamily",
+     "countermodel_decls": [],
+     "axioms": ["Classical.choice", "Quot.sound", "propext"]},
+    {"witness_decl":
+     "OpenTheory.Theorems.Instances.ModArith.Witnesses.witness_relabelModAdd_p17",
+     "verified": true,
+     "statement_summary":
+     "Full-table identifiability of relabelled modular addition up to ZMod p group automorphisms.",
+     "setting": "batch",
+     "scope": "task-instance:ModArith",
+     "region_primitives": ["Instances.ModArith.Task1", "RelabelledGroupLaw"],
+     "quantifier": "deterministic",
+     "pareto": true,
+     "operator": "valueBound",
+     "observable": "identifiability",
+     "module": "Theorems.Instances.ModArith.RelabelledModAdd",
+     "modality": "exact",
+     "id": "ma.ident.relabel_mod_add",
+     "headline_decl": null,
+     "family": "identifiability",
+     "decl":
+     "OpenTheory.Theorems.Instances.ModArith.RelabelledModAdd.relabelIdentifiableFamily",
+     "countermodel_decls": [],
+     "axioms": ["Classical.choice", "Quot.sound", "propext"]}],
+   "asymptotic": []}},
+ "open_frontiers":
+ {"rate_bracket_gaps": [],
+  "quantifier_gaps": [],
+  "open_conjectures": [],
+  "bridge_gaps":
+  [{"verified": true,
+    "transfer_decl": null,
+    "transfer_channel": null,
+    "status": "untestable",
+    "scope": "core-general",
+    "residual_assumptions": [],
+    "primitive": "Sampling.IID",
+    "notes":
+    "Cannot distinguish true IID from a non-trivial mixture of IID laws at finite n; IID stays a residual assumption.",
+    "metric": "datasetTV",
+    "id": "bm.samp.iid_vs_mixture_untestable",
+    "complexity": "∞ (mixture-of-IID no-go)",
+    "cert_kind": "theorem",
+    "cert_decl":
+    "OpenTheory.Theorems.Bridge.Impossibility.mixtureOfIID_undetectable",
+    "axis": "sampling",
+    "axioms": ["Classical.choice", "Quot.sound", "propext"],
+    "access": "samples"}]},
+ "family": "identifiability",
+ "dominance_dag":
+ {"pareto_antichain_verified": true,
+  "nodes":
+  ["ident.data_law",
+   "ident.population",
+   "ident.task_full_support",
+   "ident.task_uniform",
+   "ma.ident.exact_mod_add",
+   "ma.ident.relabel_mod_add"],
+  "max_depth": 2,
+  "edges":
+  [{"weaker_id": "ident.task_uniform",
+    "verified": true,
+    "stronger_id": "ident.task_full_support",
+    "scope": "core-general",
+    "proof_decl":
+    "OpenTheory.Theorems.Identifiability.identifiable_task_fullSupport_dominates_uniform",
+    "notes":
+    "Uniform finite support is a strict subset of arbitrary positive full support.",
+    "module": "Theorems.Identifiability.Core",
+    "kind": "dominates",
+    "id": "dom.ident.full_support_uniform",
+    "axioms": ["Classical.choice", "Quot.sound", "propext"]},
+   {"weaker_id": "ident.task_full_support",
+    "verified": true,
+    "stronger_id": "ident.data_law",
+    "scope": "core-general",
+    "proof_decl":
+    "OpenTheory.Theorems.Frontiers.Core.identifiable_law_dominates_task_fullSupport",
+    "notes":
+    "Data-law identifiability entails full-support finite task identifiability via Kernel.ae_eq_of_compProd_eq.",
+    "module": "Theorems.Frontiers.Core",
+    "kind": "dominates",
+    "id": "dom.ident.law_full_support",
+    "axioms": ["Classical.choice", "Quot.sound", "propext"]},
+   {"weaker_id": "ident.population",
+    "verified": true,
+    "stronger_id": "ident.data_law",
+    "scope": "core-general",
+    "proof_decl":
+    "OpenTheory.Theorems.Frontiers.Core.identifiable_law_dominates_population",
+    "notes":
+    "Joint data-law identifiability implies marginal population identifiability via Measure.fst_compProd.",
+    "module": "Theorems.Frontiers.Core",
+    "kind": "dominates",
+    "id": "dom.ident.law_pop",
+    "axioms": ["Classical.choice", "Quot.sound", "propext"]},
+   {"weaker_id": "ident.task_uniform",
+    "verified": true,
+    "stronger_id": "ident.data_law",
+    "scope": "core-general",
+    "proof_decl":
+    "OpenTheory.Theorems.Frontiers.Core.identifiable_law_dominates_task_uniform",
+    "notes":
+    "2-step transitive closure from general data-law identifiability to uniform finite task identifiability.",
+    "module": "Theorems.Frontiers.Core",
+    "kind": "dominates",
+    "id": "dom.ident.law_uniform_trans",
+    "axioms": ["Classical.choice", "Quot.sound", "propext"]},
+   {"weaker_id": "ma.ident.exact_mod_add",
+    "verified": true,
+    "stronger_id": "ma.ident.relabel_mod_add",
+    "scope": "task-instance:ModArith",
+    "proof_decl":
+    "OpenTheory.Theorems.Instances.ModArith.RelabelledModAdd.relabelIdentifiable_dominates_exact",
+    "notes":
+    "Relabelled modular addition identifiability specializes to exact modular addition (π = 1).",
+    "module": "Theorems.Instances.ModArith.RelabelledModAdd",
+    "kind": "dominates",
+    "id": "dom.ma.ident_relabel_exact",
+    "axioms": ["Classical.choice", "Quot.sound", "propext"]}]},
+ "certified_by": "tools/atlas_engine/CertifyAtlas.lean",
+ "assumption_lattice":
+ {"task": ["Task.IsMarkov"],
+  "sampling": ["Sampling.IID"],
+  "population":
+  ["Population.FullSupport", "Population.IsProbability", "Population.Uniform"],
+  "optimizer": [],
+  "objective": [],
+  "joint":
+  ["ExactAdd",
+   "Fintype X",
+   "Instances.ModArith.Task1",
+   "RelabelledGroupLaw",
+   "n > 0"],
+  "architecture": []}}

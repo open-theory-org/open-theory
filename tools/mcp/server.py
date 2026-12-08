@@ -52,7 +52,7 @@ async def list_targets(
     kind: Annotated[Literal["theorem", "lemma", "def", "abbrev", "structure", "class", "inductive", "instance"] | None,
                     Field(description="Only this Lean declaration kind (default: theorems and lemmas)")] = None,
 ) -> dict[str, Any]:
-    """List incomplete Lean proof targets in formal/core/ (plus open frontiers from atlas/views/open-claims.json)."""
+    """List incomplete Lean proof targets in formal/core/ (plus open claims from atlas/strategic.json)."""
     return await _call(tools.list_targets, include_verified, kind)
 
 
@@ -95,8 +95,8 @@ async def audit_repository(
     build: Annotated[bool, Field(description="Run `lake build` first (needed after Lean changes)")] = True,
     timeout_s: Annotated[int, Field(ge=10, le=14400, description="Seconds allowed per step")] = 3600,
 ) -> dict[str, Any]:
-    """Run the repository's own checks, as CI does: layering, atlas, generative graph, bibliography,
-    statement lock, lake build, and the whole-library axiom audit."""
+    """Run the repository's own checks, as CI does: 6-layer DAG, 3-zoom atlas, bibliography,
+    statement lock, lake build, certify_atlas --check, and the whole-library axiom audit."""
     return await _call(tools.audit_repository, build, timeout_s)
 
 

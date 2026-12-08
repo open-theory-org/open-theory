@@ -110,5 +110,20 @@ class ProgrammeTest(unittest.TestCase):
             self.compile()
 
 
+class ProgrammeCorpusTest(unittest.TestCase):
+    """Live validation of `atlas/programme/` and `atlas/literature/` TOML stress-test corpora,
+    decoupled from retired legacy `atlas/{assumptions,theorems}/` markdown cards."""
+
+    def test_live_programme_and_literature_tomls_are_consistent(self):
+        root = Path(__file__).resolve().parents[2]
+        result = PROGRAMME.validate_standalone(root / "atlas" / "programme", root / "atlas" / "literature")
+        self.assertGreater(len(result["profiles"]), 0)
+        self.assertGreater(len(result["assumptions"]), 0)
+        self.assertGreater(len(result["forms"]), 0)
+        self.assertGreater(len(result["targets"]), 0)
+        self.assertGreater(result["summary"]["compatible_slots"], 0)
+        self.assertGreater(len(result["literature_entries"]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Lightweight source-level Lean declaration index for formal/core/.
 
-Used by `check_atlas.py`, `check_generative.py`, `coverage_gate.py`, and regression/unit tests
-to enumerate declared Lean names without launching Lean.
+Used by `check_atlas.py` and regression/unit tests to enumerate declared Lean names
+in the 6-layer `formal/core/` hierarchy without launching Lean.
 """
 
 from __future__ import annotations

@@ -95,7 +95,14 @@ def compile_programme(scope, assumption_data, claim_data, primitives, theorems, 
         text(assumption, "description")
         if assumption["facet"] not in facets:
             raise ValueError(f"{assumption['id']}: unknown assumption facet {assumption['facet']}")
-        references(assumption, "atlas", primitives)
+        if primitives is not None:
+            references(assumption, "atlas", primitives)
+        else:
+            raw_atlas = assumption.get("atlas", [])
+            if (not isinstance(raw_atlas, list)
+                    or any(not isinstance(v, str) or not v.strip() for v in raw_atlas)
+                    or len(set(raw_atlas)) != len(raw_atlas)):
+                raise ValueError(f"{assumption['id']}: atlas requires distinct nonempty ids")
         parameters = assumption.get("parameters", [])
         if not isinstance(parameters, list) or any(
             not isinstance(value, str) or not all(part.strip() for part in value.partition(":"))
@@ -142,15 +149,21 @@ def compile_programme(scope, assumption_data, claim_data, primitives, theorems, 
             if set(target) & {"status", "statement", "source", "locator", "source_role", "requires"}:
                 raise ValueError(f"{target['id']}: an atlas alias inherits the existing claim and region")
             card_id = target["atlas"]
-            if card_id not in theorems:
-                raise ValueError(f"{target['id']}: unknown atlas theorem {card_id}")
-            path, card, title, statement = theorems[card_id]
-            if (card["quantity"], card["modality"]) != (forms[form].get("quantity"), forms[form]["mode"]):
-                raise ValueError(f"{target['id']}: atlas theorem has a different quantity or modality")
-            record = {**target, "title": title, "statement": statement.strip(),
-                      "status": LEGACY_STATUS[card["status"]], "lean": card["lean"],
-                      "region_lean": card["region_lean"], "region": card["region"],
-                      "path": f"../theorems/{path.name}"}
+            if theorems is None:
+                if not isinstance(card_id, str) or not card_id.strip():
+                    raise ValueError(f"{target['id']}: atlas alias requires nonempty card id")
+                record = {**target, "title": card_id, "statement": f"[legacy-atlas:{card_id}]",
+                          "status": "legacy-atlas-alias"}
+            else:
+                if card_id not in theorems:
+                    raise ValueError(f"{target['id']}: unknown atlas theorem {card_id}")
+                path, card, title, statement = theorems[card_id]
+                if (card["quantity"], card["modality"]) != (forms[form].get("quantity"), forms[form]["mode"]):
+                    raise ValueError(f"{target['id']}: atlas theorem has a different quantity or modality")
+                record = {**target, "title": title, "statement": statement.strip(),
+                          "status": LEGACY_STATUS[card["status"]], "lean": card["lean"],
+                          "region_lean": card["region_lean"], "region": card["region"],
+                          "path": f"../theorems/{path.name}"}
         else:
             status = target.get("status")
             if status not in TARGET_STATUS:
@@ -227,11 +240,59 @@ def compile_programme(scope, assumption_data, claim_data, primitives, theorems, 
             "atlas_cards": [
                 {"id": key, "title": title, "quantity": card["quantity"], "modality": card["modality"],
                  "status": LEGACY_STATUS[card["status"]], "path": f"../theorems/{path.name}"}
-                for key, (path, card, title, _) in sorted(theorems.items())
+                for key, (path, card, title, _) in sorted((theorems or {}).items())
             ],
             "summary": {"compatible_slots": sum(bool(slot["targets"]) for slot in slots),
                         "total_slots": len(slots), "targets": dict(sorted(Counter(
                             target["status"] for target in rendered_targets).items()))}}
+
+
+def load_literature(literature_dir: Path) -> dict:
+    """Load the external literature stress-test corpus under `atlas/literature/`."""
+    needs_raw = tomllib.loads((literature_dir / "needs.toml").read_text(encoding="utf-8"))
+    known_needs = {row["id"] for row in needs_raw.get("need", [])}
+    sources = []
+    entries = []
+    for path in sorted(literature_dir.glob("*.toml")):
+        if path.name == "needs.toml":
+            continue
+        raw = tomllib.loads(path.read_text(encoding="utf-8"))
+        src = raw["source"]
+        sid = path.stem
+        fits = outside = 0
+        misfits: Counter[str] = Counter()
+        seen_ids: set[str] = set()
+        for row in raw.get("result", []):
+            rid = row["id"]
+            if rid in seen_ids:
+                raise ValueError(f"{path.name}: duplicate result id {rid!r}")
+            seen_ids.add(rid)
+            if "outside" in row:
+                outside += 1
+                entries.append({"id": rid, "source": sid, "outcome": "outside"})
+            elif "misfit" in row:
+                need = row["need"]
+                if need not in known_needs:
+                    raise ValueError(f"{path.name}/{rid}: unknown need {need!r}")
+                misfits[need] += 1
+                entries.append({"id": rid, "source": sid, "outcome": "misfit", "need": need})
+            else:
+                fits += 1
+                entries.append({"id": rid, "source": sid, "outcome": "fits"})
+        sources.append({
+            "id": sid,
+            "title": src["title"],
+            "fits": fits,
+            "outside": outside,
+            "misfits": dict(sorted(misfits.items())),
+        })
+    return {"sources": sources, "entries": entries, "needs": sorted(known_needs)}
+
+
+def validate_standalone(programme_dir: Path, literature_dir: Path) -> dict:
+    """Validate `atlas/programme/*.toml` and `atlas/literature/*.toml` without legacy markdown cards."""
+    literature = load_literature(literature_dir)
+    return load(programme_dir, None, None, literature)
 
 
 def render(programme, primitives, atlas):

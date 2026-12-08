@@ -200,3 +200,9 @@ import Theorems.Witnesses.CoreSetting
 import Theorems.Witnesses.Countermodels
 import Theorems.Witnesses.Expanded
 import Theorems.Witnesses.Minimality
+
+-- Layer: Atlas (4 modules)
+import Atlas.Schema
+import Atlas.Registry
+import Atlas.Instances.ModArith
+import Atlas.Instances.SparseParity
