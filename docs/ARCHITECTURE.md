@@ -164,6 +164,10 @@ Task-specific research laboratories (such as `Instances/ModArith/` and `Instance
 3. Export an `AtlasManifest` constant in `formal/core/Atlas/Instances/<Task>.lean` (Layer 6, imported by `formal/OpenTheory.lean`).
 4. Run `lake build && lake exe certify_atlas`: `CertifyAtlas` discovers the manifest dynamically from compiled `.olean`s, audits it through all 10 kernel invariants, and reports it cleanly separated from `core_general_dl` metrics.
 
+### 5.3 Systematic Open-Theorem Generation (`tools/frontier_queue.py`)
+
+To systematically expand the frontier without polluting the Lean TCB or generating combinatorial spam, `tools/frontier_queue.py` reads the certified 3-zoom `atlas/` through two complementary lenses — **Inside-Out** (4 assumption-agnostic boundary operators on Pareto frontiers: drop-one relaxation, quantifier lift, rate-bracket completion, Bridge closure) and **Outside-In** (assumption-free projection onto the kernel-proved 882-cell `ClaimForm` partition) — and emits a self-draining ranked queue plus zero-`sorry` `OpenClaim` stubs. See [frontier-generation.md](frontier-generation.md).
+
 ---
 
 ## 6. Verification Guarantees & Companion Repository Boundaries

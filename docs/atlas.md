@@ -83,6 +83,8 @@ Every Zoom 2 family file reports four structured open frontiers:
 3. **`rate_bracket_gaps`**: `[L_R, U_R]` brackets pairing the tightest upper bound $U_R$ against the tightest minimax/information-theoretic lower bound $L_R$ on witnessed regions where a side is missing or rates do not yet match.
 4. **`bridge_gaps`**: Regions carrying theorems whose world-axis assumptions are still `openGap` under a relevant `AccessModel`, or lack a trained-learner `NearTransferContract`.
 
+For the systematic two-lens method that turns this certified 3-zoom Atlas into a ranked, self-draining queue of concrete Inside-Out boundary targets and assumption-free Outside-In blank slots (`tools/frontier_queue.py`), see [frontier-generation.md](frontier-generation.md).
+
 ---
 
 ## 5. The Systematic Quantitative Bridge (`Problems/BridgeContract.lean`)

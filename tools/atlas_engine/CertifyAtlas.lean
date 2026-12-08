@@ -821,14 +821,23 @@ private def qGapJson (qg : QuantifierGapEntry) : Json :=
     ("gap_summary", Json.str qg.gapSummary)
   ]
 
+private def explicitAxisOfPrimitive (prim : String) : Option AtlasAxis :=
+  if prim.startsWith "Population." then some .population
+  else if prim.startsWith "Task." then some .task
+  else if prim.startsWith "Sampling." then some .sampling
+  else if prim.startsWith "Architecture." then some .architecture
+  else if prim.startsWith "Optimizer." then some .optimizer
+  else if prim.startsWith "Objective." then some .objective
+  else if prim.startsWith "Joint." then some .joint
+  else none
+
 private def axisOfPrimitive (prim : String) : AtlasAxis :=
-  if prim.startsWith "Population." then .population
-  else if prim.startsWith "Task." then .task
-  else if prim.startsWith "Sampling." then .sampling
-  else if prim.startsWith "Architecture." then .architecture
-  else if prim.startsWith "Optimizer." then .optimizer
-  else if prim.startsWith "Objective." then .objective
-  else .joint
+  (explicitAxisOfPrimitive prim).getD .joint
+
+private def primitiveTail (prim : String) : String :=
+  match (prim.splitOn ".").reverse with
+  | last :: _ => last
+  | [] => prim
 
 private def buildAssumptionLatticeJson (famFrontiers : List CertFrontier)
     (famBridge : List CertBridgeCell) : Json := Id.run do
@@ -849,13 +858,22 @@ private def bridgeCellsRelevantToFamily (fam : ProblemFamily)
   if fam == .bridge then
     allBridge
   else
-    let primSet : Std.HashSet String := Id.run do
-      let mut s : Std.HashSet String := {}
+    let (primSet, tailSet, axisSet) :
+        Std.HashSet String × Std.HashSet String × Std.HashSet String := Id.run do
+      let mut ps : Std.HashSet String := {}
+      let mut ts : Std.HashSet String := {}
+      let mut axs : Std.HashSet String := {}
       for cf in famFrontiers do
         for p in cf.entry.regionPrimitives do
-          s := s.insert p
-      return s
-    allBridge.filter fun cb => primSet.contains cb.entry.primitive
+          ps := ps.insert p
+          ts := ts.insert (primitiveTail p)
+          if let some ax := explicitAxisOfPrimitive p then
+            axs := axs.insert ax.toKey
+      return (ps, ts, axs)
+    allBridge.filter fun cb =>
+      primSet.contains cb.entry.primitive ||
+      tailSet.contains (primitiveTail cb.entry.primitive) ||
+      axisSet.contains cb.entry.axis.toKey
 
 private def buildFamilyJson (fam : ProblemFamily) (data : CertifiedAtlasData) : Json :=
   let famFrontiers := data.frontiers.filter (·.entry.family == fam)
@@ -975,14 +993,22 @@ private def buildStrategicJson (toolchain : String) (stats : GlobalScanStats)
 
   let familyCards := allAtlasFamilies.map fun fam =>
     let fk := fam.toKey
-    let fMods := stats.indexedModules.toList.filter fun im => im.family == fk
-    let fCoreMods := (fMods.filter fun im => im.scope == .coreGeneral).length
-    let fInstMods := (fMods.filter fun im => im.scope != .coreGeneral).length
     let famFrontiers := data.frontiers.filter (·.entry.family == fam)
     let famPareto := famFrontiers.filter (·.entry.pareto)
     let famEdges := data.dominanceEdges.filter (·.edge.family == fam)
     let famOpen := data.openClaims.filter (·.entry.family == fam)
     let famBrackets := data.rateBrackets.filter (·.entry.family == fam)
+    let famHostedMods : Std.HashSet String := Id.run do
+      let mut s : Std.HashSet String := {}
+      for cf in famFrontiers do
+        s := s.insert cf.modName
+      for co in famOpen do
+        s := s.insert co.modName
+      return s
+    let fMods := stats.indexedModules.toList.filter fun im =>
+      im.family == fk || (im.scope != .coreGeneral && famHostedMods.contains im.modName)
+    let fCoreMods := (fMods.filter fun im => im.scope == .coreGeneral).length
+    let fInstMods := (fMods.filter fun im => im.scope != .coreGeneral).length
     let sharpCount := (famBrackets.filter (·.entry.sharp)).length
     let openBrCount := (famBrackets.filter (!·.entry.sharp)).length
     let qHist := Json.mkObj (allAtlasQuantifiers.map fun q =>

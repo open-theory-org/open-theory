@@ -148,16 +148,16 @@
    "pareto_frontier_count": 2,
    "open_claims_count": 0,
    "open_bottlenecks": [],
-   "modules_count": 1,
+   "modules_count": 2,
    "label": "Identifiability",
-   "instance_modules_count": 0,
+   "instance_modules_count": 1,
    "id": "identifiability",
    "dominance_max_depth": 2,
    "dominance_edges_count": 5,
    "detail_file": "atlas/families/identifiability.json",
    "core_modules_count": 1,
    "bridge_readiness":
-   {"whiteBox": 0, "untestable": 1, "testable": 0, "openGap": 0}},
+   {"whiteBox": 2, "untestable": 10, "testable": 11, "openGap": 1}},
   {"rate_brackets_sharp": 1,
    "rate_brackets_open": 0,
    "quantifier_histogram":
@@ -170,16 +170,16 @@
    "pareto_frontier_count": 12,
    "open_claims_count": 0,
    "open_bottlenecks": [],
-   "modules_count": 4,
+   "modules_count": 8,
    "label": "Approximation",
-   "instance_modules_count": 0,
+   "instance_modules_count": 4,
    "id": "approximation",
    "dominance_max_depth": 2,
    "dominance_edges_count": 15,
    "detail_file": "atlas/families/approximation.json",
    "core_modules_count": 4,
    "bridge_readiness":
-   {"whiteBox": 0, "untestable": 0, "testable": 0, "openGap": 0}},
+   {"whiteBox": 5, "untestable": 3, "testable": 9, "openGap": 1}},
   {"rate_brackets_sharp": 1,
    "rate_brackets_open": 0,
    "quantifier_histogram":
@@ -201,7 +201,7 @@
    "detail_file": "atlas/families/landscape.json",
    "core_modules_count": 3,
    "bridge_readiness":
-   {"whiteBox": 0, "untestable": 0, "testable": 0, "openGap": 0}},
+   {"whiteBox": 14, "untestable": 0, "testable": 3, "openGap": 1}},
   {"rate_brackets_sharp": 0,
    "rate_brackets_open": 0,
    "quantifier_histogram":
@@ -215,16 +215,16 @@
    "open_claims_count": 2,
    "open_bottlenecks":
    ["oc.ma.softmax_transformer_joint_gd", "oc.ma.task1_deep_adamw_grokking"],
-   "modules_count": 15,
+   "modules_count": 18,
    "label": "Optimization",
-   "instance_modules_count": 0,
+   "instance_modules_count": 3,
    "id": "optimization",
    "dominance_max_depth": 1,
    "dominance_edges_count": 7,
    "detail_file": "atlas/families/optimization.json",
    "core_modules_count": 15,
    "bridge_readiness":
-   {"whiteBox": 0, "untestable": 0, "testable": 0, "openGap": 0}},
+   {"whiteBox": 9, "untestable": 2, "testable": 0, "openGap": 0}},
   {"rate_brackets_sharp": 2,
    "rate_brackets_open": 0,
    "quantifier_histogram":
@@ -240,16 +240,16 @@
    ["oc.dl.continuous_multi_index_sgd",
     "oc.ma.task2_deep_compositional_grokking",
     "oc.sp.pure_sparse_parity_sgd"],
-   "modules_count": 5,
+   "modules_count": 9,
    "label": "Representation",
-   "instance_modules_count": 0,
+   "instance_modules_count": 4,
    "id": "representation",
    "dominance_max_depth": 1,
    "dominance_edges_count": 4,
    "detail_file": "atlas/families/representation.json",
    "core_modules_count": 5,
    "bridge_readiness":
-   {"whiteBox": 0, "untestable": 0, "testable": 0, "openGap": 0}},
+   {"whiteBox": 6, "untestable": 2, "testable": 0, "openGap": 0}},
   {"rate_brackets_sharp": 4,
    "rate_brackets_open": 2,
    "quantifier_histogram":
@@ -265,16 +265,16 @@
    ["oc.dl.non_contractive_deep_mlp",
     "oc.ma.task2_tight_wor_upper",
     "oc.slt.watanabe_rrr_bayes_sep"],
-   "modules_count": 25,
+   "modules_count": 30,
    "label": "Generalization",
-   "instance_modules_count": 0,
+   "instance_modules_count": 5,
    "id": "generalization",
    "dominance_max_depth": 2,
    "dominance_edges_count": 16,
    "detail_file": "atlas/families/generalization.json",
    "core_modules_count": 25,
    "bridge_readiness":
-   {"whiteBox": 0, "untestable": 2, "testable": 0, "openGap": 0}},
+   {"whiteBox": 18, "untestable": 9, "testable": 12, "openGap": 2}},
   {"rate_brackets_sharp": 1,
    "rate_brackets_open": 0,
    "quantifier_histogram":
@@ -287,16 +287,16 @@
    "pareto_frontier_count": 8,
    "open_claims_count": 0,
    "open_bottlenecks": [],
-   "modules_count": 3,
+   "modules_count": 5,
    "label": "Robustness",
-   "instance_modules_count": 0,
+   "instance_modules_count": 2,
    "id": "robustness",
    "dominance_max_depth": 1,
    "dominance_edges_count": 3,
    "detail_file": "atlas/families/robustness.json",
    "core_modules_count": 3,
    "bridge_readiness":
-   {"whiteBox": 0, "untestable": 0, "testable": 0, "openGap": 0}},
+   {"whiteBox": 5, "untestable": 3, "testable": 0, "openGap": 0}},
   {"rate_brackets_sharp": 2,
    "rate_brackets_open": 1,
    "quantifier_histogram":
@@ -309,16 +309,16 @@
    "pareto_frontier_count": 13,
    "open_claims_count": 1,
    "open_bottlenecks": ["oc.dl.wasserstein1_reg_erm_minimax"],
-   "modules_count": 3,
+   "modules_count": 7,
    "label": "Limits",
-   "instance_modules_count": 0,
+   "instance_modules_count": 4,
    "id": "limits",
    "dominance_max_depth": 1,
    "dominance_edges_count": 6,
    "detail_file": "atlas/families/limits.json",
    "core_modules_count": 3,
    "bridge_readiness":
-   {"whiteBox": 0, "untestable": 1, "testable": 0, "openGap": 0}},
+   {"whiteBox": 6, "untestable": 6, "testable": 9, "openGap": 1}},
   {"rate_brackets_sharp": 0,
    "rate_brackets_open": 0,
    "quantifier_histogram":
@@ -331,9 +331,9 @@
    "pareto_frontier_count": 26,
    "open_claims_count": 1,
    "open_bottlenecks": ["oc.ma.task1_sharp_group_law_ltg"],
-   "modules_count": 23,
+   "modules_count": 24,
    "label": "Bridge",
-   "instance_modules_count": 6,
+   "instance_modules_count": 7,
    "id": "bridge",
    "dominance_max_depth": 2,
    "dominance_edges_count": 13,
@@ -345,22 +345,22 @@
  {"atlas/formal-index.json":
   "7d982acfa364fb309856bed5327fe273b288c0c97cf8da13d1c3604bc46572af",
   "atlas/families/robustness.json":
-  "c9241e1c9459e778529e1b955c73c4c62f106fcdd5408e7a39c209b1bfc42fe8",
+  "d8504ed100526b35cab660d77dcc8946efd4b2101af3990294b10872ab1fd41f",
   "atlas/families/representation.json":
-  "9e838e211b5d6c74e4ef3fbd71931862af04db9a2ed3f8ad229fa3d4c866506d",
+  "32b5d15f8e296f55c31ec2dd8acfa0206a05c44e75c355216967fc8599d2dedc",
   "atlas/families/optimization.json":
-  "54343b4e0e1f6e600e254b0c9e8d01b91869ba5d953d9d17182db344a2f30f8f",
+  "1ee741a300a077377a9441d4a82f75456ffa75079bab3db98957fc23aebf740d",
   "atlas/families/limits.json":
-  "d5a63a1b56eee5a1b26a8ccdef717c0cbff18509ea1e71d2724603b7ec361a64",
+  "8624b426c3ec2481847172cb80f7a6030a4dc8aaed968d519d211f043aadf369",
   "atlas/families/landscape.json":
-  "0f4ae29e4d8579d13c75c1500d192a345698bc27d999a10da6c8ca098d87a6af",
+  "a0e6764df2dff6e14055ac51e7dfabcfa78471efa0d290edbc4def12cbc50153",
   "atlas/families/identifiability.json":
-  "17bdb4c7d4f4c4301dd6af6e163fb5e45bdaa71b9ea9ae236f6dcc62bceb6ca7",
+  "884789c9272dcaedb7eea198a7d360c22f83ef783edabb50cf85331959fcb7f0",
   "atlas/families/generalization.json":
-  "b893e8f473cd5885aac1d4ee19b8976b0359b1d9d660eb86b54eec4d08401dd0",
+  "dd7bd1b65f0746dd283078b71553b823be10e1df8595c95340bc00dc24fb0c11",
   "atlas/families/bridge.json":
   "63c63d551ba3bad32e679c553107c1899d4562d8ea7b922ad5d802c1ba6fc322",
   "atlas/families/approximation.json":
-  "f9caafbccf9a7cbf8233fe0da34050e4e226c4b8b5c694c88bf7673bad867689"},
+  "d14a6395aeeda030a69ce86fdef71de2b1c5206ac9807f54ed18616f0af2a11c"},
  "certified_by": "tools/atlas_engine/CertifyAtlas.lean",
  "axiom_policy": ["Classical.choice", "Quot.sound", "propext"]}

@@ -87,6 +87,7 @@ with zero Python in the TCB:
 lake exe certify_atlas                 # certify and emit 3-zoom atlas/
 lake exe certify_atlas --check         # verify determinism & all 10 kernel invariants
 python3 tests/regression/check_atlas.py
+python3 tools/frontier_queue.py        # two-lens ranked open-theorem queue (docs/frontier-generation.md)
 ```
 
 The web dashboard is a separate repo and reads the generated 3-zoom Atlas JSON files from this repository. This repo has no HTTP API.

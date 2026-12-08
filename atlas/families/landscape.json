@@ -183,7 +183,24 @@
     "decl":
     "OpenTheory.Theorems.Generalization.PlateauEndToEnd.openClaim_aoyagiWatanabe_rrrRLCT",
     "axioms": ["Classical.choice", "Quot.sound", "propext"]}],
-  "bridge_gaps": []},
+  "bridge_gaps":
+  [{"verified": true,
+    "transfer_decl": null,
+    "transfer_channel": null,
+    "status": "openGap",
+    "scope": "core-general",
+    "residual_assumptions": [],
+    "primitive": "Joint.RegularizedERMWasserstein1Lower",
+    "notes":
+    "Unconstrained Dirac tightness is proved (c = 1); non-atomic wd-regularized ERM lower bound remains open.",
+    "metric": "wasserstein1",
+    "id": "bm.joint.open_gap_non_atomic_w1_erm",
+    "complexity": "Open: non-atomic wd-regularized ERM tightness",
+    "cert_kind": null,
+    "cert_decl": null,
+    "axis": "joint",
+    "axioms": [],
+    "access": "samples"}]},
  "family": "landscape",
  "dominance_dag":
  {"pareto_antichain_verified": true,
