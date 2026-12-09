@@ -1,5 +1,23 @@
-{"summary":
- {"pareto_frontier_count": 8,
+{"unregistered_theorem_families":
+ ["OpenTheory.Theorems.Instances.ModArith.ExpandedMaster.p293Q2ContaminationSepFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedContaminatedRecoveryPow_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedContaminatedRecovery_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedContaminatedTV_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Robustness.fourierTask1AdvRiskZeroFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Robustness.fourierTask1CleanRiskZeroFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Robustness.fourierTask1LinfRobustFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Robustness.fourierTask2CertifiedRadiusFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.empRidge_replaceOne_stability_theoremFamily",
+  "OpenTheory.Theorems.Robustness.AttentionLogitStability.centeredScorePerturbation_theoremFamily",
+  "OpenTheory.Theorems.Robustness.AttentionLogitStability.rawScorePerturbation_theoremFamily",
+  "OpenTheory.Theorems.Robustness.archStackResidualExpLipschitzFamily",
+  "OpenTheory.Theorems.Robustness.boundedPackMlpInputLipschitzFamily",
+  "OpenTheory.Theorems.Robustness.boundedPackMlpUniformLipschitzFamily",
+  "OpenTheory.Theorems.Robustness.depthScaledResidualInputLipschitzFamily",
+  "OpenTheory.Theorems.Robustness.grammarMlpInputLipschitzFamily"],
+ "summary":
+ {"unregistered_theorem_families_count": 16,
+  "pareto_frontier_count": 8,
   "open_claims_count": 0,
   "dominance_max_depth": 1,
   "dominance_edges_count": 3},
@@ -38,6 +56,12 @@
      "observable": "populationRisk",
      "module": "Theorems.Instances.ModArith.Task2TightAndNoise",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedContaminatedRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.rob.folded_contaminated_exp_upper",
      "headline_decl": null,
      "family": "robustness",
@@ -60,6 +84,14 @@
      "observable": "distributionDiscrepancy",
      "module": "Theorems.Generalization.StabilityTransfer",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.StabilityTransfer.WorldTransferInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "OpenTheory.Objects.Metrics.tvDist"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.StabilityTransfer.StableTransferCore"}],
+     "kernel_countermodel_consts": [],
      "id": "rob.tv_transfer",
      "headline_decl": null,
      "family": "robustness",
@@ -84,6 +116,11 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Instances.ModArith.Robustness",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.relabelRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.rob.fourier_task1_certified_radius",
      "headline_decl":
      "OpenTheory.Theorems.Instances.ModArith.Robustness.fourier_circuit_robustness_bracket_task1",
@@ -106,6 +143,10 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Robustness.DeepResidualScaling",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "LipschitzWith"}],
+     "kernel_countermodel_consts": [],
      "id": "rob.arch_iterate_residual_exp",
      "headline_decl": null,
      "family": "robustness",
@@ -126,6 +167,11 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Robustness.MLPLipschitz",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Architecture.ArchitectureIs"}],
+     "kernel_countermodel_consts": [],
      "id": "rob.arch_mlp_lipschitz",
      "headline_decl": null,
      "family": "robustness",
@@ -147,6 +193,12 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Robustness.DeepResidualScaling",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Assumptions.Learner.Architecture.DepthScaledResidual"}],
+     "kernel_countermodel_consts": [],
      "id": "rob.depth_scaled_residual_exp",
      "headline_decl": null,
      "family": "robustness",
@@ -168,6 +220,19 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Robustness.AttentionLogitStability",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Robustness.AttentionLogitStability.LogitMarginCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Robustness.AttentionLogitStability.HasLogitMargin"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Robustness.AttentionLogitStability.LogitMarginCarrier.D_V"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Robustness.AttentionLogitStability.LogitMarginCarrier.values"}],
+     "kernel_countermodel_consts": [],
      "id": "rob.logit_margin_stability",
      "headline_decl": null,
      "family": "robustness",
@@ -190,6 +255,16 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Robustness.AttentionLogitStability",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadPerturbationCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadPerturbationCarrier.mask"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadPerturbationCarrier.v₁"}],
+     "kernel_countermodel_consts": [],
      "id": "rob.multihead_joint_qkv",
      "headline_decl": null,
      "family": "robustness",
@@ -210,6 +285,13 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Generalization.TransformerGeneralization",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.TransformerGeneralization.DepthScaledTransformerCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TransformerGeneralization.depthScaledTransformerRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "rob.transformer_depth_scaled_exp",
      "headline_decl": null,
      "family": "robustness",
@@ -230,6 +312,13 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Generalization.TransformerGeneralization",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.TransformerGeneralization.DepthScaledTransformerCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TransformerGeneralization.depthScaledTransformerRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "rob.transformer_depth_scaled_pow",
      "headline_decl": null,
      "family": "robustness",
@@ -253,6 +342,7 @@
     "notes":
     "IID vs mixture-of-IID sampling is provably untestable on Task 2 folded modular addition.",
     "metric": "datasetTV",
+    "kernel_cert_constants": ["OpenTheory.Assumptions.World.Sampling.IID"],
     "id": "bm.ma.nogo_folded_iid_vs_mixture",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -271,6 +361,10 @@
     "notes":
     "Cannot distinguish true IID from a non-trivial mixture of IID laws at finite n; IID stays a residual assumption.",
     "metric": "datasetTV",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.World.Sampling.MixtureOfIID",
+     "StatLean.StatisticalLearning.Sample",
+     "StatLean.StatisticalLearning.sampleLaw"],
     "id": "bm.samp.iid_vs_mixture_untestable",
     "complexity": "∞ (mixture-of-IID no-go)",
     "cert_kind": "theorem",
@@ -289,6 +383,8 @@
     "notes":
     "Exact noise covariance isotropy is untestable from finite samples without moment envelopes.",
     "metric": "tv",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.World.Sampling.IsotropicNoise"],
     "id": "bm.samp.isotropic_noise_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",

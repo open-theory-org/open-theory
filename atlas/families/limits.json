@@ -1,5 +1,17 @@
-{"summary":
- {"pareto_frontier_count": 13,
+{"unregistered_theorem_families":
+ ["OpenTheory.Theorems.Approximation.SequenceArchSeparation.linearSSMExactLower_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Dynamics.ntkAdditiveFailureTask2Family",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.task1AdvOnlineSharpLowerFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.task1AdvOnlineShatteredLowerFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedIIDMissingSymbolLower_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedWoRMissingSymbolLower_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.PredictiveDynamics.ntkAdditiveMSEFloorTask1Family",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAdd.relabelMissingSymbolLowerFamily",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAddSampling.relabelIIDMissingSymbolLowerFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.foldedIIDMultiSwapLower_theoremFamily"],
+ "summary":
+ {"unregistered_theorem_families_count": 10,
+  "pareto_frontier_count": 13,
   "open_claims_count": 1,
   "dominance_max_depth": 1,
   "dominance_edges_count": 6},
@@ -67,6 +79,10 @@
      "observable": "regret",
      "module": "Theorems.Generalization.ExpandedAssumptions",
      "modality": "lower",
+     "kernel_setup_head": "OpenTheory.Objects.AdvOnlineSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "OpenTheory.Objects.AdvOnlineSetup"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.adv_online_minimax_regret",
      "headline_decl": null,
      "family": "limits",
@@ -87,6 +103,15 @@
      "observable": "populationRisk",
      "module": "Theorems.Representation.ContinuousFeatureLearning",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.FixedRankSubspaceCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Foundations.LinearAlgebra.IsOrthoProjector"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.FixedRankSubspaceCarrier.P_U"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.fixed_rank_subspace_lower",
      "headline_decl": null,
      "family": "limits",
@@ -107,6 +132,18 @@
      "observable": "populationRisk",
      "module": "Theorems.Limits.Minimax",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Limits.Minimax.TwoPointMinimaxInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Limits.Minimax.TwoPointMinimaxInstance.region"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Limits.Minimax.TwoPointMinimaxInstance.s₁"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.minimax_indist",
      "headline_decl": null,
      "family": "limits",
@@ -127,6 +164,15 @@
      "observable": "populationRisk",
      "module": "Theorems.Limits.Minimax",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Limits.Minimax.TwoPointMinimaxInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Limits.Minimax.TwoPointMinimaxInstance.region"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.minimax_tv",
      "headline_decl":
      "OpenTheory.Theorems.Limits.Minimax.minimaxExcess_ge_of_tvDist",
@@ -147,6 +193,16 @@
      "observable": "sampleOrQueryComplexity",
      "module": "Theorems.Limits.CSQAndFixedFeature",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Limits.CSQAndFixedFeature.OrthonormalCSQInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "MeasureTheory.MemLp"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Objects.CSQOracle.UnitVariance"},
+      {"kind": "assumption", "const": "OpenTheory.Objects.CSQOracle.tolerance"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Theorems.Limits.CSQAndFixedFeature.L2Orthonormal"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.orthonormal_csq",
      "headline_decl":
      "OpenTheory.Theorems.Limits.CSQAndFixedFeature.csq_query_complexity_lower_bound",
@@ -168,6 +224,14 @@
      "observable": "approximation",
      "module": "Theorems.Limits.CSQAndFixedFeature",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Limits.CSQAndFixedFeature.OrthonormalFixedFeatureInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "Finset.Nonempty"},
+      {"kind": "assumption", "const": "MeasureTheory.MemLp"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Theorems.Limits.CSQAndFixedFeature.L2Orthonormal"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.orthonormal_fixed_feature",
      "headline_decl":
      "OpenTheory.Theorems.Limits.CSQAndFixedFeature.orthonormal_fixed_feature_exists_hard",
@@ -190,6 +254,18 @@
      "observable": "sampleOrQueryComplexity",
      "module": "Theorems.Limits.SymmetricLabelNoise",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Limits.SymmetricLabelNoise.SymNoiseTwoPointInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Task.GuardedSymmetricLabelNoise"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Limits.SymmetricLabelNoise.SymNoiseTwoPointInstance.f₁"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Limits.SymmetricLabelNoise.SymNoiseTwoPointInstance.η"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.sym_label_noise_lecam_kl",
      "headline_decl": null,
      "family": "limits",
@@ -210,6 +286,14 @@
      "observable": "sampleOrQueryComplexity",
      "module": "Theorems.Limits.CSQAndFixedFeature",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Limits.CSQAndFixedFeature.WalshCSQInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Objects.CSQOracle.UnitVariance"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Objects.CSQOracle.tolerance"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.walsh_csq",
      "headline_decl": null,
      "family": "limits",
@@ -230,6 +314,25 @@
      "observable": "stabilityOrPrivacy",
      "module": "Theorems.Frontiers.OpenClaims",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Frontiers.OpenClaims.Wasserstein1TransferRegime",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Frontiers.OpenClaims.Wasserstein1TransferRegime.C"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Frontiers.OpenClaims.Wasserstein1TransferRegime.L_z"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Frontiers.OpenClaims.Wasserstein1TransferRegime.n"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Frontiers.OpenClaims.Wasserstein1TransferRegime.wd"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Frontiers.OpenClaims.Wasserstein1TransferRegime.ε"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.wasserstein1_unconstrained_tight",
      "headline_decl":
      "OpenTheory.Theorems.Frontiers.OpenClaims.wasserstein1_metricLipschitzStable_tight",
@@ -252,6 +355,16 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Instances.ModArith.Task2TightAndNoise",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.FoldedBreakdownQuery",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.FoldedBreakdownQuery.ε"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.foldedLooseContaminationBreakdown_theoremFamily._proof_1"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.limits.folded_loose_contamination",
      "headline_decl": null,
      "family": "limits",
@@ -274,6 +387,16 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Instances.ModArith.Task2TightAndNoise",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.FoldedBreakdownQuery",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.FoldedBreakdownQuery.ε"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.foldedLooseContaminationBreakdown_theoremFamily._proof_1"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.limits.folded_sharp_contamination",
      "headline_decl": null,
      "family": "limits",
@@ -296,6 +419,18 @@
      "observable": "sampleOrQueryComplexity",
      "module": "Theorems.Instances.ModArith.Task2TightAndNoise",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.Task2SymNoiseLeCamQuery",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Task.GuardedSymmetricLabelNoise"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.Task2SymNoiseLeCamQuery.η"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.foldedIIDMultiSwapLower_theoremFamily._proof_2"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.limits.task2_sym_noise_lecam",
      "headline_decl": null,
      "family": "limits",
@@ -319,6 +454,10 @@
      "observable": "approximation",
      "module": "Theorems.Instances.SparseParity.FeatureLearning",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.StaircaseFixedFeatureInstance",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "sp.limits.staircase_fixed_feature",
      "headline_decl":
      "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.fixed_feature_staircase_worstCase_mse_lower_bound",
@@ -343,6 +482,12 @@
      "observable": "sampleOrQueryComplexity",
      "module": "Theorems.Instances.ModArith.Task2TightAndNoise",
      "modality": "lower",
+     "kernel_setup_head": "Sigma",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.foldedIIDRegion"},
+      {"kind": "assumption", "const": "OpenTheory.Objects.BatchSetup"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.limits.folded_iid_missing_symbol_budget",
      "headline_decl": null,
      "family": "limits",
@@ -365,6 +510,12 @@
      "observable": "sampleOrQueryComplexity",
      "module": "Theorems.Instances.ModArith.Task2TightAndNoise",
      "modality": "lower",
+     "kernel_setup_head": "Sigma",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.foldedIIDRegion"},
+      {"kind": "assumption", "const": "OpenTheory.Objects.BatchSetup"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.limits.folded_iid_multiswap_budget",
      "headline_decl":
      "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.folded_iid_multiSwap_minimax_log_lower_bound",
@@ -390,6 +541,11 @@
      "observable": "approximation",
      "module": "Theorems.Instances.ModArith.SOTAArchs",
      "modality": "nogo",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.relabelRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.limits.circ_conv_relabel_impossibility",
      "headline_decl": null,
      "family": "limits",
@@ -410,6 +566,11 @@
      "observable": "approximation",
      "module": "Theorems.Instances.ModArith.Dynamics",
      "modality": "lower",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.relabelRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.limits.ntk_additive_failure",
      "headline_decl": null,
      "family": "limits",
@@ -431,6 +592,12 @@
      "observable": "resourceTradeoff",
      "module": "Theorems.Approximation.SequenceArchSeparation",
      "modality": "lower",
+     "kernel_setup_head": "OpenTheory.Objects.Architecture.RecurrentArch",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Approximation.SequenceArchSeparation.causalRecurrentPred"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.finite_state_ssm_lower",
      "headline_decl": null,
      "family": "limits",
@@ -451,6 +618,13 @@
      "observable": "resourceTradeoff",
      "module": "Theorems.Approximation.SequenceArchSeparation",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Objects.Architecture.LinearReadoutSSMArch",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Approximation.SequenceArchSeparation.linearSSMLogit"}],
+     "kernel_countermodel_consts": [],
      "id": "limits.linear_ssm_argmax_lower",
      "headline_decl": null,
      "family": "limits",
@@ -506,6 +680,7 @@
     "notes":
     "IID vs mixture-of-IID sampling is provably untestable on Task 2 folded modular addition.",
     "metric": "datasetTV",
+    "kernel_cert_constants": ["OpenTheory.Assumptions.World.Sampling.IID"],
     "id": "bm.ma.nogo_folded_iid_vs_mixture",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -524,6 +699,10 @@
     "notes":
     "Cannot distinguish true IID from a non-trivial mixture of IID laws at finite n; IID stays a residual assumption.",
     "metric": "datasetTV",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.World.Sampling.MixtureOfIID",
+     "StatLean.StatisticalLearning.Sample",
+     "StatLean.StatisticalLearning.sampleLaw"],
     "id": "bm.samp.iid_vs_mixture_untestable",
     "complexity": "∞ (mixture-of-IID no-go)",
     "cert_kind": "theorem",
@@ -542,6 +721,8 @@
     "notes":
     "Exact noise covariance isotropy is untestable from finite samples without moment envelopes.",
     "metric": "tv",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.World.Sampling.IsotropicNoise"],
     "id": "bm.samp.isotropic_noise_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -560,6 +741,7 @@
     "notes":
     "Query access certifies additive/parity structure in O(1/t²) queries via BLR; sample-only testing without queries remains an open bridge gap.",
     "metric": "taskDist",
+    "kernel_cert_constants": [],
     "id": "bm.sp.open_gap_sample_only_parity",
     "complexity": "Open: sample-only parity testing vs CSQ Ω(d^k) barrier",
     "cert_kind": null,
@@ -577,6 +759,7 @@
     "notes":
     "Global real-analyticity cannot be certified from finitely many non-adaptive point queries.",
     "metric": "exact",
+    "kernel_cert_constants": ["AnalyticOnNhd"],
     "id": "bm.task.analytic_query_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -595,6 +778,7 @@
     "notes":
     "Pointwise continuity on measure-zero sets is invisible to two-sample and fixed-design access.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.task.continuous_ae_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -613,6 +797,7 @@
     "notes":
     "Fixed-design observations reveal zero information outside the observed design points.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.task.fixed_design_off_support",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",

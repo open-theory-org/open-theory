@@ -492,6 +492,23 @@ def validate_atlas_dir(
         else:
             _check_axioms(axiom_table, "formal-index.json.axiom_table", errors)
 
+    tax_forms = formal_index.get("taxonomy_claim_forms")
+    if tax_forms is not None:
+        if not isinstance(tax_forms, dict):
+            errors.append("formal-index.json: taxonomy_claim_forms must be an object")
+        else:
+            t_tot = tax_forms.get("total_count")
+            t_adm = tax_forms.get("admissible_count")
+            t_inadm = tax_forms.get("inadmissible_count")
+            rows = tax_forms.get("claim_forms")
+            if t_tot != 882 or not isinstance(t_adm, int) or not isinstance(t_inadm, int) or (t_adm + t_inadm != 882):
+                errors.append(
+                    f"formal-index.json.taxonomy_claim_forms: invalid 882-cell partition "
+                    f"(total={t_tot!r}, adm={t_adm!r}, inadm={t_inadm!r})"
+                )
+            if not isinstance(rows, list) or len(rows) != 882:
+                errors.append("formal-index.json.taxonomy_claim_forms.claim_forms must have length 882")
+
     fi_modules = formal_index.get("modules")
     indexed_modules: set[str] = set()
     total_formal_decls = 0

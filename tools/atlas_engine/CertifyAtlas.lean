@@ -201,8 +201,27 @@ private def classifyDeclRole (env : Environment) (declName : Name) (ci : Constan
             else "def"
         | none => "def"
 
+private structure DiscoveredFamily where
+  decl : String
+  modName : String
+  inferredFamily : String
+  scope : AtlasScope
+  extracted : ExtractedClaimSpec
+  axioms : List String
+  deriving Inhabited
+
+private structure DiscoveredDomEdge where
+  decl : String
+  modName : String
+  scope : AtlasScope
+  extracted : ExtractedDomEdge
+  axioms : List String
+  deriving Inhabited
+
 private structure GlobalScanStats where
   indexedModules : Array IndexedModule
+  discoveredFamilies : Array DiscoveredFamily
+  discoveredDomEdges : Array DiscoveredDomEdge
   totalPublicDecls : Nat
   theoremFamiliesDiscovered : Nat
   dominanceEdgesDiscovered : Nat
@@ -237,6 +256,8 @@ private def scanAndAuditCoreTheorems (env : Environment) (rootDir : System.FileP
 
   -- 3. Audit every declaration in every Theorems.* and Atlas.* module
   let mut indexedModules : Array IndexedModule := #[]
+  let mut discoveredFamilies : Array DiscoveredFamily := #[]
+  let mut discoveredDomEdges : Array DiscoveredDomEdge := #[]
   let mut totalPublicDecls : Nat := 0
   let mut theoremFamiliesDiscovered : Nat := 0
   let mut dominanceEdgesDiscovered : Nat := 0
@@ -312,9 +333,26 @@ private def scanAndAuditCoreTheorems (env : Environment) (rootDir : System.FileP
           totalPublicDecls := totalPublicDecls + 1
           if role == "theoremFamily" then
             theoremFamiliesDiscovered := theoremFamiliesDiscovered + 1
+            let extracted := extractClaimSpecFull env c
+            discoveredFamilies := discoveredFamilies.push {
+              decl := c.toString
+              modName := ms
+              inferredFamily := inferModuleFamilyKey ms
+              scope := inferModuleScope ms
+              extracted := extracted
+              axioms := axs
+            }
           else if role == "dominates" || role == "strictlyDominates" ||
                   role == "dominatesVia" || role == "domEquiv" then
             dominanceEdgesDiscovered := dominanceEdgesDiscovered + 1
+            if let some de := extractDominanceEndpoints env c then
+              discoveredDomEdges := discoveredDomEdges.push {
+                decl := c.toString
+                modName := ms
+                scope := inferModuleScope ms
+                extracted := de
+                axioms := axs
+              }
           else if role == "witness" then
             witnessesDiscovered := witnessesDiscovered + 1
 
@@ -332,6 +370,8 @@ private def scanAndAuditCoreTheorems (env : Environment) (rootDir : System.FileP
 
   return {
     indexedModules := indexedModules
+    discoveredFamilies := discoveredFamilies.qsort (fun a b => a.decl < b.decl)
+    discoveredDomEdges := discoveredDomEdges.qsort (fun a b => a.decl < b.decl)
     totalPublicDecls := totalPublicDecls
     theoremFamiliesDiscovered := theoremFamiliesDiscovered
     dominanceEdgesDiscovered := dominanceEdgesDiscovered
@@ -373,6 +413,9 @@ private structure CertFrontier where
   entry : FrontierEntry
   modName : String
   axioms : List String
+  kernelSetupHead : Option String := none
+  kernelRegionConjuncts : List ExtractedConjunct := []
+  kernelCountermodelConsts : List String := []
 
 private structure CertDomEdge where
   edge : DominanceEdge
@@ -382,6 +425,7 @@ private structure CertDomEdge where
 private structure CertBridgeCell where
   entry : BridgeMatrixEntry
   axioms : List String
+  kernelCertConstants : List String := []
 
 private structure CertOpenClaim where
   entry : OpenClaimEntry
@@ -535,15 +579,21 @@ private def certifyManifests (env : Environment) (manifests : List AtlasManifest
       let wAxs ← auditDeclAxioms env wName
       kernelReplayDecl env wName s!"FrontierEntry({fe.id}).witnessDecl"
       axs := mergeAxioms axs wAxs
+    let mut cmConsts : List String := []
     for cmStr in fe.countermodelDecls do
       let cmName := parseDeclName cmStr
       let cmAxs ← auditDeclAxioms env cmName
       kernelReplayDecl env cmName s!"FrontierEntry({fe.id}).countermodel"
       axs := mergeAxioms axs cmAxs
+      cmConsts := cmConsts ++ extractDeclSemanticConstants env cmName
+    let extracted := extractClaimSpecFull env declName
     certFrontiers := certFrontiers ++ [{
       entry := fe
       modName := moduleOf env declName
       axioms := axs
+      kernelSetupHead := extracted.setupHead
+      kernelRegionConjuncts := extracted.regionConjuncts
+      kernelCountermodelConsts := dedupSorted cmConsts
     }]
 
   -- 2. Certify OpenClaimEntry items
@@ -616,11 +666,13 @@ private def certifyManifests (env : Environment) (manifests : List AtlasManifest
       throw (IO.userError
         s!"[FATAL] BridgeMatrixEntry({be.id}) has status `{be.status.toKey}` without certDecl")
     let mut axs : List String := []
+    let mut certConsts : List String := []
     if let some cStr := be.certDecl then
       let cName := parseDeclName cStr
       let cAxs ← auditDeclAxioms env cName
       kernelReplayDecl env cName s!"BridgeMatrixEntry({be.id}).certDecl"
       axs := mergeAxioms axs cAxs
+      certConsts := certConsts ++ extractDeclSemanticConstants env cName
       if let some ck := be.certKind then
         match ck with
         | .theorem => verifyDeclIsTheorem env cName s!"BridgeMatrixEntry({be.id}).certDecl"
@@ -632,11 +684,16 @@ private def certifyManifests (env : Environment) (manifests : List AtlasManifest
       let tAxs ← auditDeclAxioms env tName
       kernelReplayDecl env tName s!"BridgeMatrixEntry({be.id}).transferDecl"
       axs := mergeAxioms axs tAxs
+      certConsts := certConsts ++ extractDeclSemanticConstants env tName
     if let some ch := be.transferChannel then
       if ch.requiresExplicitResiduals && be.residualAssumptions.isEmpty then
         throw (IO.userError
           s!"[FATAL] BridgeMatrixEntry({be.id}) uses trained/dataset transfer `{ch.toKey}` with empty residualAssumptions")
-    certBridge := certBridge ++ [{ entry := be, axioms := axs }]
+    certBridge := certBridge ++ [{
+      entry := be
+      axioms := axs
+      kernelCertConstants := dedupSorted certConsts
+    }]
 
   -- Bridge 6-element poset consistency across all pairs sharing (axis, primitive, metric)
   for c1 in certBridge do
@@ -702,6 +759,10 @@ private def optStrJson : Option String → Json
 private def strListJson (xs : List String) : Json :=
   Json.arr (xs.toArray.map Json.str)
 
+private def conjunctsJson (xs : List ExtractedConjunct) : Json :=
+  Json.arr (xs.toArray.map fun c =>
+    Json.mkObj [("const", Json.str c.constName), ("kind", Json.str c.kind)])
+
 private def frontierEntryJson (cf : CertFrontier) : Json :=
   let e := cf.entry
   Json.mkObj [
@@ -717,6 +778,9 @@ private def frontierEntryJson (cf : CertFrontier) : Json :=
     ("setting", Json.str (settingJsonKey e.setting)),
     ("scope", Json.str e.scope.toKey),
     ("region_primitives", strListJson (dedupSorted e.regionPrimitives)),
+    ("kernel_setup_head", optStrJson cf.kernelSetupHead),
+    ("kernel_region_conjuncts", conjunctsJson cf.kernelRegionConjuncts),
+    ("kernel_countermodel_consts", strListJson cf.kernelCountermodelConsts),
     ("witness_decl", optStrJson e.witnessDecl),
     ("countermodel_decls", strListJson (dedupSorted e.countermodelDecls)),
     ("pareto", Json.bool e.pareto),
@@ -751,6 +815,7 @@ private def bridgeCellJson (cb : CertBridgeCell) : Json :=
     ("status", Json.str e.status.toKey),
     ("cert_decl", optStrJson e.certDecl),
     ("cert_kind", optStrJson (e.certKind.map BridgeCertKind.toKey)),
+    ("kernel_cert_constants", strListJson cb.kernelCertConstants),
     ("transfer_decl", optStrJson e.transferDecl),
     ("transfer_channel", optStrJson (e.transferChannel.map AtlasTransferChannel.toKey)),
     ("residual_assumptions", strListJson (dedupSorted e.residualAssumptions)),
@@ -875,7 +940,104 @@ private def bridgeCellsRelevantToFamily (fam : ProblemFamily)
       tailSet.contains (primitiveTail cb.entry.primitive) ||
       axisSet.contains cb.entry.axis.toKey
 
-private def buildFamilyJson (fam : ProblemFamily) (data : CertifiedAtlasData) : Json :=
+private def stageJsonKey : LifecycleStage → String
+  | .worldData => "worldData"
+  | .networkLandscape => "networkLandscape"
+  | .trainingRepresentation => "trainingRepresentation"
+  | .inferenceDeployment => "inferenceDeployment"
+
+/-- Kernel-evaluated 882-cell `ClaimForm` taxonomy exported directly from `Problems.Taxonomy`
+so downstream tools never duplicate `ClaimForm.naReason` or observable projections. -/
+private def buildTaxonomyClaimFormsJson : Json :=
+  let obsArr := allObservables.toArray.map fun o =>
+    Json.mkObj [
+      ("id", Json.str (observableJsonKey o)),
+      ("family", Json.str o.family.toKey),
+      ("stage", Json.str (stageJsonKey o.stage)),
+      ("primary_operator", Json.str (operatorJsonKey o.primaryOperator)),
+      ("is_quantitative", Json.bool o.isQuantitative)
+    ]
+  let formsArr := allClaimForms.toArray.map fun cf =>
+    let naOpt := ClaimForm.naReason cf.setting cf.observable cf.modality
+    Json.arr #[
+      Json.str (settingJsonKey cf.setting),
+      Json.str (observableJsonKey cf.observable),
+      Json.str (modalityJsonKey cf.modality),
+      Json.bool naOpt.isNone,
+      optStrJson naOpt
+    ]
+  Json.mkObj [
+    ("source", Json.str "formal/core/Problems/Taxonomy.lean"),
+    ("families", strListJson (allProblemFamilies.map ProblemFamily.toKey)),
+    ("stages", strListJson (allLifecycleStages.map stageJsonKey)),
+    ("settings", strListJson (allSettingKinds.map settingJsonKey)),
+    ("operators", strListJson (allClaimOperators.map operatorJsonKey)),
+    ("quantifiers", strListJson (allQuantifiers.map quantifierJsonKey)),
+    ("modalities", strListJson (allModalities.map modalityJsonKey)),
+    ("observables", Json.arr obsArr),
+    ("total_count", Json.num allClaimForms.length),
+    ("admissible_count", Json.num admissibleClaimForms.length),
+    ("inadmissible_count", Json.num inadmissibleClaimForms.length),
+    ("claim_forms", Json.arr formsArr)
+  ]
+
+private structure AutoDiscoveryIndex where
+  nonAliasFamilies : Array DiscoveredFamily
+  curatedIdByDecl : Std.HashMap String String
+  curatedEdgeIdByDecl : Std.HashMap String String
+  strictlyDominatedDecls : Std.HashSet String
+  curatedDeclSet : Std.HashSet String
+  deriving Inhabited
+
+private def computeAutoDiscovery (stats : GlobalScanStats) (data : CertifiedAtlasData) :
+    AutoDiscoveryIndex := Id.run do
+  let mut curatedIdByDecl : Std.HashMap String String := {}
+  let mut curatedDeclSet : Std.HashSet String := {}
+  for cf in data.frontiers do
+    curatedIdByDecl := curatedIdByDecl.insert cf.entry.decl cf.entry.id
+    curatedDeclSet := curatedDeclSet.insert cf.entry.decl
+  -- Also map canonical alias targets of curated entries so re-exports don't look unregistered
+  for df in stats.discoveredFamilies do
+    if let some cid := curatedIdByDecl.get? df.decl then
+      if let some target := df.extracted.aliasTarget then
+        unless curatedIdByDecl.contains target do
+          curatedIdByDecl := curatedIdByDecl.insert target cid
+        curatedDeclSet := curatedDeclSet.insert target
+
+  let mut curatedEdgeIdByDecl : Std.HashMap String String := {}
+  for ce in data.dominanceEdges do
+    curatedEdgeIdByDecl := curatedEdgeIdByDecl.insert ce.edge.proofDecl ce.edge.id
+
+  let nonAliasFamilies := stats.discoveredFamilies.filter fun df => df.extracted.aliasTarget.isNone
+
+  let mut strictlyDominatedDecls : Std.HashSet String := {}
+  for de in stats.discoveredDomEdges do
+    if de.extracted.kind == .strictlyDominates then
+      if let (some sDecl, some wDecl) := (de.extracted.strongerDecl, de.extracted.weakerDecl) then
+        if sDecl != wDecl then
+          strictlyDominatedDecls := strictlyDominatedDecls.insert wDecl
+  for cf in data.frontiers do
+    if !cf.entry.pareto then
+      strictlyDominatedDecls := strictlyDominatedDecls.insert cf.entry.decl
+
+  return {
+    nonAliasFamilies := nonAliasFamilies
+    curatedIdByDecl := curatedIdByDecl
+    curatedEdgeIdByDecl := curatedEdgeIdByDecl
+    strictlyDominatedDecls := strictlyDominatedDecls
+    curatedDeclSet := curatedDeclSet
+  }
+
+private def resolvedFamilyKeyOfDiscovered (df : DiscoveredFamily) : String :=
+  match df.extracted.family with
+  | some f => f.toKey
+  | none =>
+      match df.extracted.signature with
+      | some sig => sig.observable.family.toKey
+      | none => df.inferredFamily
+
+private def buildFamilyJson (fam : ProblemFamily) (stats : GlobalScanStats)
+    (data : CertifiedAtlasData) (autoIdx : AutoDiscoveryIndex) : Json :=
   let famFrontiers := data.frontiers.filter (·.entry.family == fam)
   let famPareto := famFrontiers.filter (·.entry.pareto)
   let famEdges := data.dominanceEdges.filter (·.edge.family == fam)
@@ -886,6 +1048,12 @@ private def buildFamilyJson (fam : ProblemFamily) (data : CertifiedAtlasData) : 
   let relevantBridge := bridgeCellsRelevantToFamily fam famFrontiers data.bridgeMatrix
   let bridgeGaps := relevantBridge.filter fun cb =>
     cb.entry.status == .openGap || cb.entry.status == .untestable
+
+  let unregisteredFamDecls := dedupSorted (
+    (autoIdx.nonAliasFamilies.toList.filter fun df =>
+      resolvedFamilyKeyOfDiscovered df == fam.toKey &&
+      !autoIdx.curatedDeclSet.contains df.decl).map (·.decl)
+  )
 
   let byQuantFields := allAtlasQuantifiers.map fun q =>
     let qItems := famFrontiers.filter (·.entry.signature.quantifier == q)
@@ -906,7 +1074,8 @@ private def buildFamilyJson (fam : ProblemFamily) (data : CertifiedAtlasData) : 
       ("pareto_frontier_count", Json.num famPareto.length),
       ("dominance_edges_count", Json.num famEdges.length),
       ("dominance_max_depth", Json.num maxDepth),
-      ("open_claims_count", Json.num famOpen.length)
+      ("open_claims_count", Json.num famOpen.length),
+      ("unregistered_theorem_families_count", Json.num unregisteredFamDecls.length)
     ]),
     ("assumption_lattice", buildAssumptionLatticeJson famFrontiers
       (if fam == .bridge then data.bridgeMatrix else [])),
@@ -925,8 +1094,10 @@ private def buildFamilyJson (fam : ProblemFamily) (data : CertifiedAtlasData) : 
       ("quantifier_gaps", Json.arr (famQGaps.toArray.map qGapJson)),
       ("rate_bracket_gaps", Json.arr ((famBrackets.filter (!·.entry.sharp)).toArray.map rateBracketJson)),
       ("bridge_gaps", Json.arr (bridgeGaps.toArray.map bridgeCellJson))
-    ])
+    ]),
+    ("unregistered_theorem_families", strListJson unregisteredFamDecls)
   ]
+  let _ := stats
   if fam == .bridge then
     Json.mkObj (baseFields ++ [
       ("poset_consistency_verified", Json.bool true),
@@ -942,7 +1113,8 @@ private def groundingRateJson (grounded total : Nat) : Json :=
     let scaled := (grounded * 10000) / total
     Json.num ⟨Int.ofNat scaled, 4⟩
 
-private def buildFormalIndexJson (stats : GlobalScanStats) : Json :=
+private def buildFormalIndexJson (stats : GlobalScanStats) (data : CertifiedAtlasData)
+    (autoIdx : AutoDiscoveryIndex) : Json :=
   let modObjs := stats.indexedModules.map fun im =>
     let declArr := im.decls.map fun d =>
       Json.arr #[Json.str d.name, Json.str d.kind, Json.str d.role, Json.num d.axMask]
@@ -956,6 +1128,67 @@ private def buildFormalIndexJson (stats : GlobalScanStats) : Json :=
       ("decl_count", Json.num im.decls.size),
       ("decls", Json.arr declArr)
     ]
+  let curatedByDecl : Std.HashMap String CertFrontier := Id.run do
+    let mut m : Std.HashMap String CertFrontier := {}
+    for cf in data.frontiers do
+      m := m.insert cf.entry.decl cf
+    return m
+  let discFamArr := autoIdx.nonAliasFamilies.map fun df =>
+    let curOpt := curatedByDecl.get? df.decl
+    let curIdOpt := autoIdx.curatedIdByDecl.get? df.decl
+    let famStr :=
+      match curOpt with
+      | some cf => cf.entry.family.toKey
+      | none => resolvedFamilyKeyOfDiscovered df
+    let obsOpt :=
+      match curOpt with
+      | some cf => some (observableJsonKey cf.entry.signature.observable)
+      | none => df.extracted.signature.map (fun s => observableJsonKey s.observable)
+    let opOpt :=
+      match curOpt with
+      | some cf => some (operatorJsonKey cf.entry.signature.operator)
+      | none => df.extracted.signature.map (fun s => operatorJsonKey s.operator)
+    let qOpt :=
+      match curOpt with
+      | some cf => some (quantifierJsonKey cf.entry.signature.quantifier)
+      | none => df.extracted.signature.map (fun s => quantifierJsonKey s.quantifier)
+    let modOpt :=
+      match curOpt with
+      | some cf => some (modalityJsonKey cf.entry.signature.modality)
+      | none => df.extracted.signature.map (fun s => modalityJsonKey s.modality)
+    let setStr :=
+      match curOpt with
+      | some cf => settingJsonKey cf.entry.setting
+      | none => settingJsonKey (df.extracted.inferredSetting.getD .batch)
+    let isAutoPareto := !autoIdx.strictlyDominatedDecls.contains df.decl
+    Json.mkObj [
+      ("decl", Json.str df.decl),
+      ("module", Json.str df.modName),
+      ("scope", Json.str df.scope.toKey),
+      ("family", Json.str famStr),
+      ("observable", optStrJson obsOpt),
+      ("operator", optStrJson opOpt),
+      ("quantifier", optStrJson qOpt),
+      ("modality", optStrJson modOpt),
+      ("setting", Json.str setStr),
+      ("setup_head", optStrJson df.extracted.setupHead),
+      ("region_conjuncts", conjunctsJson df.extracted.regionConjuncts),
+      ("curated_id", optStrJson curIdOpt),
+      ("auto_pareto", Json.bool isAutoPareto),
+      ("axioms", strListJson df.axioms)
+    ]
+  let discEdgeArr := stats.discoveredDomEdges.map fun de =>
+    let curIdOpt := autoIdx.curatedEdgeIdByDecl.get? de.decl
+    Json.mkObj [
+      ("decl", Json.str de.decl),
+      ("module", Json.str de.modName),
+      ("scope", Json.str de.scope.toKey),
+      ("kind", Json.str de.extracted.kind.toKey),
+      ("stronger_decl", optStrJson de.extracted.strongerDecl),
+      ("weaker_decl", optStrJson de.extracted.weakerDecl),
+      ("curated_edge_id", optStrJson curIdOpt),
+      ("axioms", strListJson de.axioms)
+    ]
   Json.mkObj [
     ("schema_version", Json.str "atlas-v3"),
     ("certified_by", Json.str "tools/atlas_engine/CertifyAtlas.lean"),
@@ -963,11 +1196,15 @@ private def buildFormalIndexJson (stats : GlobalScanStats) : Json :=
     ("modules_count", Json.num stats.indexedModules.size),
     ("public_decls_count", Json.num stats.totalPublicDecls),
     ("grounding_rate", groundingRateJson stats.groundedCount stats.indexedModules.size),
+    ("taxonomy_claim_forms", buildTaxonomyClaimFormsJson),
+    ("discovered_theorem_families", Json.arr discFamArr),
+    ("discovered_dominance_edges", Json.arr discEdgeArr),
     ("modules", Json.arr modObjs)
   ]
 
 private def buildStrategicJson (toolchain : String) (stats : GlobalScanStats)
-    (data : CertifiedAtlasData) (digests : List (String × String)) : Json :=
+    (data : CertifiedAtlasData) (autoIdx : AutoDiscoveryIndex)
+    (digests : List (String × String)) : Json :=
   -- Core vs. dynamically discovered task instances (zero hardcoded task names!)
   let taskNames := dedupSorted (
     (stats.indexedModules.toList.filterMap fun im =>
@@ -1041,6 +1278,13 @@ private def buildStrategicJson (toolchain : String) (stats : GlobalScanStats)
   let paretoTotal := (data.frontiers.filter (·.entry.pareto)).length
   let strictEdgesTotal := (data.dominanceEdges.filter (·.edge.kind == .strictlyDominates)).length
   let sharpTotal := (data.rateBrackets.filter (·.entry.sharp)).length
+  let nonAliasCount := autoIdx.nonAliasFamilies.size
+  let unregisteredCount := (autoIdx.nonAliasFamilies.filter fun df =>
+    !autoIdx.curatedDeclSet.contains df.decl).size
+  let autoParetoCount := (autoIdx.nonAliasFamilies.filter fun df =>
+    !autoIdx.strictlyDominatedDecls.contains df.decl).size
+  let resolvedDomCount := (stats.discoveredDomEdges.filter fun de =>
+    de.extracted.strongerDecl.isSome && de.extracted.weakerDecl.isSome).size
 
   Json.mkObj [
     ("schema_version", Json.str "atlas-v3"),
@@ -1054,15 +1298,21 @@ private def buildStrategicJson (toolchain : String) (stats : GlobalScanStats)
       ("theorems_modules", Json.num stats.indexedModules.size),
       ("theorems_public_decls", Json.num stats.totalPublicDecls),
       ("theorem_families_discovered", Json.num stats.theoremFamiliesDiscovered),
+      ("theorem_families_non_alias", Json.num nonAliasCount),
       ("theorem_families_curated", Json.num data.frontiers.length),
+      ("theorem_families_unregistered", Json.num unregisteredCount),
+      ("auto_pareto_count", Json.num autoParetoCount),
       ("pareto_frontier_count", Json.num paretoTotal),
       ("dominance_edges_discovered", Json.num stats.dominanceEdgesDiscovered),
+      ("dominance_edges_resolved", Json.num resolvedDomCount),
       ("dominance_edges_curated", Json.num data.dominanceEdges.length),
       ("strict_dominance_edges_curated", Json.num strictEdgesTotal),
       ("open_claims_count", Json.num data.openClaims.length),
       ("bridge_matrix_cells", Json.num data.bridgeMatrix.length),
       ("rate_brackets_total", Json.num data.rateBrackets.length),
       ("rate_brackets_sharp", Json.num sharpTotal),
+      ("taxonomy_admissible_cells", Json.num admissibleClaimForms.length),
+      ("taxonomy_inadmissible_cells", Json.num inadmissibleClaimForms.length),
       ("witnesses_discovered", Json.num stats.witnessesDiscovered),
       ("grounding_rate", groundingRateJson stats.groundedCount stats.indexedModules.size),
       ("core_vs_instance", Json.mkObj [
@@ -1174,6 +1424,9 @@ private unsafe def runCertify (opts : CliOpts) : IO UInt32 := do
     return (stats, certData)
   ).run {}
 
+  -- Compute full auto-discovered TheoremFamily & dominance index across all `.olean`s
+  let autoIdx := computeAutoDiscovery stats certData
+
   -- Build deterministic Zoom 2 (×9) and Zoom 3 outputs + SHA-256 digests
   let mut outputs : List (String × String) := []
   let mut digests : List (String × String) := []
@@ -1181,17 +1434,17 @@ private unsafe def runCertify (opts : CliOpts) : IO UInt32 := do
   for fam in allAtlasFamilies do
     let fk := fam.toKey
     let relPath := s!"atlas/families/{fk}.json"
-    let content := (buildFamilyJson fam certData).pretty ++ "\n"
+    let content := (buildFamilyJson fam stats certData autoIdx).pretty ++ "\n"
     let digest := sha256Hex content
     outputs := outputs ++ [(s!"families/{fk}.json", content)]
     digests := digests ++ [(relPath, digest)]
 
-  let formalIndexContent := (buildFormalIndexJson stats).compress ++ "\n"
+  let formalIndexContent := (buildFormalIndexJson stats certData autoIdx).compress ++ "\n"
   let formalIndexDigest := sha256Hex formalIndexContent
   outputs := outputs ++ [("formal-index.json", formalIndexContent)]
   digests := digests ++ [("atlas/formal-index.json", formalIndexDigest)]
 
-  let strategicContent := (buildStrategicJson toolchain stats certData digests).pretty ++ "\n"
+  let strategicContent := (buildStrategicJson toolchain stats certData autoIdx digests).pretty ++ "\n"
   outputs := outputs ++ [("strategic.json", strategicContent)]
 
   let summaryContent := buildSummaryMarkdown toolchain stats certData

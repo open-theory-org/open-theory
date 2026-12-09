@@ -1,5 +1,23 @@
-{"summary":
- {"pareto_frontier_count": 10,
+{"unregistered_theorem_families":
+ ["OpenTheory.Theorems.Instances.ModArith.Architectures.selectiveSSMExactRelabelFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Dynamics.fourierL2ImplicitBiasTask1ExactFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedMaster.transferFoldModMatrixRankFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.coupledMatrixFactor_noetherBalance_theoremFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.twoLayerFactor_emergence_theoremFamily",
+  "OpenTheory.Theorems.Representation.AttentionAblation.archCutAblationRisk_theoremFamily",
+  "OpenTheory.Theorems.Representation.AttentionAblation.multilayerResidualPerturbation_theoremFamily",
+  "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.continuousMuPAlignmentUnitLr_theoremFamily",
+  "OpenTheory.Theorems.Representation.FeatureLearningAdvantage.abcPairedFeatureShiftFamily",
+  "OpenTheory.Theorems.Representation.FeatureLearningAdvantage.alignmentAdvantageFamily",
+  "OpenTheory.Theorems.Representation.FeatureLearningAdvantage.ridgeKernelGrowthImprovementFamily",
+  "OpenTheory.Theorems.Representation.MultiStepSpectralBias.multistepKernelRiskAdvantageFamily",
+  "OpenTheory.Theorems.Representation.MultiStepSpectralBias.multistepWeightedSNRAdvantageFamily",
+  "OpenTheory.Theorems.Representation.MultiStepSpectralBias.spectralBiasAlignmentDiscFamily",
+  "OpenTheory.Theorems.Representation.mupAbsorbedFeatureMovementLowerFamily",
+  "OpenTheory.Theorems.Representation.mupAbsorbedPreactivationStepFamily"],
+ "summary":
+ {"unregistered_theorem_families_count": 16,
+  "pareto_frontier_count": 10,
   "open_claims_count": 3,
   "dominance_max_depth": 1,
   "dominance_edges_count": 4},
@@ -55,6 +73,13 @@
      "observable": "representation",
      "module": "Theorems.Representation.ContinuousFeatureLearning",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.ContinuousMuPAlignmentCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.continuousMuPAlignmentRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.continuous_mup_alignment",
      "headline_decl": null,
      "family": "representation",
@@ -76,6 +101,22 @@
      "observable": "populationRisk",
      "module": "Theorems.Instances.SparseParity.FeatureLearning",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.StaircaseSampleComplexityInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.StaircaseSampleComplexityInstance.B_f"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.StaircaseSampleComplexityInstance.α_min"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.StaircaseSampleComplexityInstance.ε"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.staircaseTarget"}],
+     "kernel_countermodel_consts": [],
      "id": "sp.rep.staircase_sample_complexity",
      "headline_decl": null,
      "family": "representation",
@@ -98,6 +139,25 @@
      "observable": "populationRisk",
      "module": "Theorems.Instances.SparseParity.FeatureLearning",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.StaircaseLearningInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.StaircaseLearningInstance.B_f"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.StaircaseLearningInstance.α_min"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.StaircaseLearningInstance.τ"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.staircaseTarget"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.supportWeights._proof_1"}],
+     "kernel_countermodel_consts": [],
      "id": "sp.rep.staircase_tail",
      "headline_decl":
      "OpenTheory.Theorems.Instances.SparseParity.FeatureLearning.staircase_sample_complexity_generalization",
@@ -120,6 +180,16 @@
      "observable": "populationRisk",
      "module": "Theorems.Representation.FeatureLearningAdvantage",
      "modality": "separation",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Representation.FeatureLearningAdvantage.RidgeKernelAdvantageConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.MLPFixedDesign.scalarKernel"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.FeatureLearningAdvantage.RidgeKernelAdvantageConfig.lam"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.ridge_weighted_snr_advantage",
      "headline_decl": null,
      "family": "representation",
@@ -142,6 +212,11 @@
      "observable": "implicitBias",
      "module": "Theorems.Instances.ModArith.Dynamics",
      "modality": "separation",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.relabelRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.rep.fourier_l2_implicit_bias",
      "headline_decl": null,
      "family": "representation",
@@ -163,6 +238,9 @@
      "observable": "adaptationForgetting",
      "module": "Theorems.Instances.ModArith.ExpandedAssumptions",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "ma.rep.transfer_adapt_zero_risk",
      "headline_decl": null,
      "family": "representation",
@@ -183,6 +261,13 @@
      "observable": "representation",
      "module": "Theorems.Representation.FeatureStep",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Objects.Optimizer.DiscreteAlgorithm"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Objects.Optimizer.OptimizerSpec.StateType"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.abc_preactivation_step",
      "headline_decl": null,
      "family": "representation",
@@ -203,6 +288,19 @@
      "observable": "circuitStructure",
      "module": "Theorems.Representation.AttentionAblation",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadAblationCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadAblationCarrier.keep"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadAblationCarrier.mask"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadAblationCarrier.values"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.attention_single_head_ablation",
      "headline_decl": null,
      "family": "representation",
@@ -224,6 +322,16 @@
      "observable": "circuitStructure",
      "module": "Theorems.Representation.AttentionAblation",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadAblationCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadAblationCarrier.mask"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadAblationCarrier.values"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.attention_subset_ablation",
      "headline_decl": null,
      "family": "representation",
@@ -244,6 +352,19 @@
      "observable": "perturbationRobustness",
      "module": "Theorems.Representation.AttentionAblation",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadPerturbationCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadPerturbationCarrier.mask"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadPerturbationCarrier.s₁"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.AttentionAblation.MultiHeadPerturbationCarrier.v₁"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.attention_value_perturbation",
      "headline_decl": null,
      "family": "representation",
@@ -266,6 +387,26 @@
      "observable": "representation",
      "module": "Theorems.Representation.MultiStepSpectralBias",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Representation.MultiStepSpectralBias.SpectralBiasContConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Foundations.LinearAlgebra.IsOrthoProjector"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Foundations.LinearAlgebra.frobeniusSq"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.MultiStepSpectralBias.SpectralBiasContConfig.B₀"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.MultiStepSpectralBias.SpectralBiasContConfig.S₀"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.MultiStepSpectralBias.SpectralBiasContConfig.t"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.MultiStepSpectralBias.spectralBiasAlignmentContFamily._proof_1"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.multistep_spectral_bias",
      "headline_decl": null,
      "family": "representation",
@@ -287,6 +428,13 @@
      "observable": "representation",
      "module": "Theorems.Representation.FeatureStep",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Objects.Optimizer.DiscreteAlgorithm"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Objects.Optimizer.OptimizerSpec.StateType"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.ntk_preactivation_step",
      "headline_decl": null,
      "family": "representation",
@@ -306,6 +454,19 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.TransformerGeneralization",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.TransformerGeneralization.OrthogonalAblationCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Objects.Derived.SafetyProbe.proj"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TransformerGeneralization.OrthogonalAblationCarrier.B_V"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TransformerGeneralization.OrthogonalAblationCarrier.s"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.orthogonal_circuit_ablation",
      "headline_decl": null,
      "family": "representation",
@@ -326,6 +487,21 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.TransformerGeneralization",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.TransformerGeneralization.SafetyInterventionCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "AEMeasurable"},
+      {"kind": "assumption", "const": "LipschitzWith"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Architecture.residualRollout"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TransformerGeneralization.SafetyInterventionCarrier.branch₁"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TransformerGeneralization.SafetyInterventionCarrier.ε_edit"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.safety_intervention_exact_zero",
      "headline_decl": null,
      "family": "representation",
@@ -347,6 +523,20 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.TransformerGeneralization",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.TransformerGeneralization.SafetyInterventionCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "AEMeasurable"},
+      {"kind": "assumption", "const": "Filter.Eventually"},
+      {"kind": "assumption", "const": "LipschitzWith"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TransformerGeneralization.SafetyInterventionCarrier.branch₁"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TransformerGeneralization.SafetyInterventionCarrier.ε_edit"}],
+     "kernel_countermodel_consts": [],
      "id": "rep.safety_intervention_tradeoff",
      "headline_decl": null,
      "family": "representation",
@@ -430,6 +620,7 @@
     "notes":
     "Arbitrary finite adaptive query protocols cannot certify asymptotic atTop trajectory properties.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.opt.adaptive_at_top_untestable",
     "complexity": "∞ (untestable even under adaptive queries)",
     "cert_kind": "untestableCert",
@@ -448,6 +639,9 @@
     "notes":
     "Worst-case adjacent-dataset ε-Pure-DP cannot be certified from finite black-box samples alone.",
     "metric": "tv",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.Joint.PureDPKernel",
+     "OpenTheory.Assumptions.Joint.ReplaceOneNeighbor"],
     "id": "bm.opt.pure_dp_untestable_samples",
     "complexity": "∞ (provably untestable from black-box samples)",
     "cert_kind": "untestableCert",

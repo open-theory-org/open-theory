@@ -1,5 +1,33 @@
-{"summary":
- {"pareto_frontier_count": 20,
+{"unregistered_theorem_families":
+ ["OpenTheory.Theorems.Instances.ModArith.Dynamics.momentumEquivarianceFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Dynamics.spectralGDConvergenceTask1ExactFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Dynamics.spectralGDConvergenceTask1Family",
+  "OpenTheory.Theorems.Instances.ModArith.PredictiveDynamics.wdGoldilocksTask1ExactFamily",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAddNeural.oneHotMlpAdamWEquivarianceFamily",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAddNeural.oneHotMlpAdamWSqOneHotEquivarianceFamily",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAddNeural.oneHotMlpGDEquivarianceFamily",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAddNeural.oneHotMlpGDSqOneHotEquivarianceFamily",
+  "OpenTheory.Theorems.Optimization.BalancedFlow.balancedFlowRiccati_theoremFamily",
+  "OpenTheory.Theorems.Optimization.ICLLinearAttentionGD.iclPopGDConvergence_theoremFamily",
+  "OpenTheory.Theorems.Optimization.InContextRetrieval.bilinearQueryStep_theoremFamily",
+  "OpenTheory.Theorems.Optimization.InContextRetrieval.fewShotQKVEnnRisk_theoremFamily",
+  "OpenTheory.Theorems.Optimization.InContextRetrieval.scoreMarginStep_theoremFamily",
+  "OpenTheory.Theorems.Optimization.JointPLConvergence.mlpGlobalResidualDecayFamily",
+  "OpenTheory.Theorems.Optimization.JointPLConvergence.spectralAmplificationPLAccelerationFamily",
+  "OpenTheory.Theorems.Optimization.LocalSharpnessDescent.coerciveTrajectoryFamily",
+  "OpenTheory.Theorems.Optimization.LocalSharpnessDescent.localSharpnessDescentFamily",
+  "OpenTheory.Theorems.Optimization.MLPLocalSharpness.mlpAdaptiveMinGradFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.adamW_spuriousDecay_theoremFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.empRidge_gd_trainsTo_theoremFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.lr_stable_convergence_theoremFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.momentumSGD_convergence_theoremFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.signAdamW_convergence_theoremFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.spectralGD_convergence_theoremFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.wd_nullspace_decay_theoremFamily",
+  "OpenTheory.Theorems.Optimization.mupAbsorbedTangentGapFamily"],
+ "summary":
+ {"unregistered_theorem_families_count": 26,
+  "pareto_frontier_count": 20,
   "open_claims_count": 2,
   "dominance_max_depth": 1,
   "dominance_edges_count": 7},
@@ -24,6 +52,11 @@
      "observable": "optimization",
      "module": "Theorems.Instances.ModArith.PredictiveDynamics",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.relabelRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.opt.wd_goldilocks_task1",
      "headline_decl": null,
      "family": "optimization",
@@ -46,6 +79,9 @@
      "observable": "optimization",
      "module": "Theorems.Instances.ModArith.Master",
      "modality": "exact",
+     "kernel_setup_head": "TorchLean.TensorPack",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "ma.opt.deep_smooth_grad_unique",
      "headline_decl": null,
      "family": "optimization",
@@ -67,6 +103,10 @@
      "observable": "optimization",
      "module": "Theorems.Instances.ModArith.ExpandedMaster",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Instances.ModArith.SOTAArchs.SoftmaxTransformer",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "ma.opt.smt_joint_grad_unique",
      "headline_decl": null,
      "family": "optimization",
@@ -88,6 +128,13 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.TangentStep",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Objects.Optimizer.DiscreteAlgorithm"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Objects.Optimizer.OptimizerSpec.StateType"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.abc_tangent_gap",
      "headline_decl": null,
      "family": "optimization",
@@ -107,6 +154,16 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.LocalSharpnessDescent",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.LocalSharpnessDescent.AdaptiveStepInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.LocalSharpnessDescent.AdaptiveStepInstance.L"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.LocalSharpnessDescent.AdaptiveStepInstance.S_loc"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.adaptive_step_optimal",
      "headline_decl": null,
      "family": "optimization",
@@ -129,6 +186,12 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.BalancedFlow",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "HasDerivAt"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Optimizer.LayerBalanced"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.balanced_flow_conservation",
      "headline_decl": "OpenTheory.Theorems.Optimization.BalancedFlow.gap_const",
      "family": "optimization",
@@ -150,6 +213,13 @@
      "observable": "trajectorySharpness",
      "module": "Theorems.Optimization.MLPBatchTrajectory",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.MLPBatchTrajectory.BatchTrajectoryInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.MLPBatchTrajectory.batchTrajectoryRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.batch_trained_ridge_gap",
      "headline_decl": null,
      "family": "optimization",
@@ -172,6 +242,22 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.SpectralGDAndEmpiricalRidge",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.CoupledMatrixGDConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.CoupledMatrixGDConfig.U"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.CoupledMatrixGDConfig.V"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.CoupledMatrixGDConfig.σ_star"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.TwoLayerFactorState.a"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.coupled_matrix_factor",
      "headline_decl": null,
      "family": "optimization",
@@ -193,6 +279,13 @@
      "observable": "populationRisk",
      "module": "Theorems.Optimization.ICLLinearAttentionGD",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.ICLLinearAttentionGD.ICLPopMSECarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.ICLLinearAttentionGD.ICLRegime.κ₄"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.icl_gaussian_kurtosis",
      "headline_decl": null,
      "family": "optimization",
@@ -216,6 +309,10 @@
      "observable": "populationRisk",
      "module": "Theorems.Optimization.ICLLinearAttentionGD",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.ICLLinearAttentionGD.ICLPopMSECarrier",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "opt.icl_pop_mse_minimizer",
      "headline_decl": null,
      "family": "optimization",
@@ -237,6 +334,28 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.InContextRetrieval",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.InContextRetrieval.ICLRetrievalCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.InContextRetrieval.ICLRetrievalCarrier.D_V"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.InContextRetrieval.ICLRetrievalCarrier.g_seq"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.InContextRetrieval.ICLRetrievalCarrier.mask"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.InContextRetrieval.ICLRetrievalCarrier.scores₀"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.InContextRetrieval.ICLRetrievalCarrier.values"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.InContextRetrieval.ICLRetrievalCarrier.η"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.icl_retrieval_decay",
      "headline_decl": null,
      "family": "optimization",
@@ -258,6 +377,16 @@
      "observable": "landscapeGeometry",
      "module": "Theorems.Optimization.JointPLConvergence",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.JointPLConvergence.JointTwoLayerPLConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.JointPLConvergence.JointTwoLayerPLConfig.σ₁"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.JointPLConvergence.JointTwoLayerPLConfig.σ₂"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.joint_two_layer_pl",
      "headline_decl": null,
      "family": "optimization",
@@ -278,6 +407,13 @@
      "observable": "trajectorySharpness",
      "module": "Theorems.Optimization.SpectralGDAndEmpiricalRidge",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.LRPhaseConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.lrPhaseBaseRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.lr_phase_diagram",
      "headline_decl": null,
      "family": "optimization",
@@ -300,6 +436,13 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.JointPLConvergence",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.JointPLConvergence.MLPGlobalPLConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.JointPLConvergence.mlpGlobalPLRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.mlp_global_pl",
      "headline_decl": null,
      "family": "optimization",
@@ -324,6 +467,13 @@
      "observable": "trajectorySharpness",
      "module": "Theorems.Optimization.MLPLocalSharpness",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.MLPLocalSharpness.MLPSafeStepInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.MLPLocalSharpness.mlpSafeStepRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.mlp_safe_step_coercive",
      "headline_decl": null,
      "family": "optimization",
@@ -345,6 +495,13 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.TangentStep",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Objects.Optimizer.DiscreteAlgorithm"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Objects.Optimizer.OptimizerSpec.StateType"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.ntk_tangent_gap",
      "headline_decl": null,
      "family": "optimization",
@@ -366,6 +523,16 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.PreconditionedDescent",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.PreconditionedDescent.DiagonalDescentInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.PreconditionedDescent.DiagonalDescentInstance.L"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.PreconditionedDescent.DiagonalDescentInstance.S"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.optimal_diagonal_descent",
      "headline_decl": null,
      "family": "optimization",
@@ -388,6 +555,17 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.PreconditionedDescent",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.PreconditionedDescent.PreconditionedPLInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "OpenTheory.Parameters"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.PreconditionedDescent.PreconditionedPLInstance.S"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.PreconditionedDescent.PreconditionedPLInstance.μ_P"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.preconditioned_pl",
      "headline_decl": null,
      "family": "optimization",
@@ -409,6 +587,16 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.LocalSharpnessDescent",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.LocalSharpnessDescent.PLTrajectoryInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.LocalSharpnessDescent.PLTrajectoryInstance.floor"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.LocalSharpnessDescent.PLTrajectoryInstance.μ"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.scalar_pl",
      "headline_decl": null,
      "family": "optimization",
@@ -429,6 +617,15 @@
      "observable": "optimization",
      "module": "Theorems.Optimization.PreconditionedDescent",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.PreconditionedDescent.SignGDInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "OpenTheory.Objects.Derived.sharpnessL1"},
+      {"kind": "assumption", "const": "OpenTheory.Objects.Optimizer.realSign"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.PreconditionedDescent.SignGDInstance.S"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.sign_gd_optimal_drop",
      "headline_decl": null,
      "family": "optimization",
@@ -451,6 +648,19 @@
      "observable": "landscapeGeometry",
      "module": "Theorems.Optimization.JointPLConvergence",
      "modality": "lower",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.JointPLConvergence.JointTwoLayerPLConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.JointPLConvergence.JointTwoLayerPLConfig.Φ_adj"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.JointPLConvergence.JointTwoLayerPLConfig.σ₁"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.JointPLConvergence.JointTwoLayerPLConfig.σ₂"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.single_layer_pl",
      "headline_decl": null,
      "family": "optimization",
@@ -471,6 +681,32 @@
      "observable": "implicitBias",
      "module": "Theorems.Optimization.SpectralGDAndEmpiricalRidge",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.WDPhaseConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.wdPhaseBaseRegion"}],
+     "kernel_countermodel_consts":
+     ["OpenTheory.Objects.Optimizer.BatchSpec.fullBatch",
+      "OpenTheory.Objects.Optimizer.HorizonSpec.fixedSteps",
+      "OpenTheory.Objects.Optimizer.InitSpec.zero",
+      "OpenTheory.Objects.Optimizer.OptimizerSpec.update",
+      "OpenTheory.Objects.Optimizer.PackMask",
+      "OpenTheory.Objects.Optimizer.PackScalars",
+      "OpenTheory.Objects.Optimizer.PackState",
+      "OpenTheory.Objects.Optimizer.PackState.get",
+      "OpenTheory.Objects.Optimizer.PackStep",
+      "OpenTheory.Objects.Optimizer.ParamModifier.none",
+      "OpenTheory.Objects.Optimizer.ScheduleSpec.constant",
+      "OpenTheory.Objects.Optimizer.UpdateAtom.TensorState",
+      "OpenTheory.Objects.Optimizer.UpdateAtom.adam",
+      "OpenTheory.Objects.Optimizer.UpdateAtom.adamW",
+      "OpenTheory.Objects.Optimizer.UpdateConfig",
+      "OpenTheory.Objects.Optimizer.UpdateConfig.baseLrPack",
+      "OpenTheory.Objects.Optimizer.UpdateConfig.trainableMask",
+      "OpenTheory.Objects.Optimizer.adamWToAdamPack",
+      "OpenTheory.Objects.Optimizer.applyOneStep"],
      "id": "opt.wd_three_regime",
      "headline_decl": null,
      "family": "optimization",
@@ -494,6 +730,12 @@
      "observable": "implicitBias",
      "module": "Theorems.Optimization.PlateauFlow",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.PlateauFlow.DiagPlateauCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Theorems.Optimization.PlateauFlow.State"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.aligned_diag_plateau",
      "headline_decl": null,
      "family": "optimization",
@@ -515,6 +757,12 @@
      "observable": "implicitBias",
      "module": "Theorems.Optimization.PlateauEstimator",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.PlateauEstimator.PlateauEstimatorCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Theorems.Optimization.PlateauFlow.State"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.aligned_plateau_estimator",
      "headline_decl": null,
      "family": "optimization",
@@ -539,6 +787,14 @@
      "observable": "implicitBias",
      "module": "Theorems.Optimization.BalancedPlateau",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.PlateauFlow.DiagPlateauCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Optimizer.LayerBalanced"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Theorems.Optimization.PlateauFlow.State"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.balanced_diag_plateau",
      "headline_decl":
      "OpenTheory.Theorems.Optimization.BalancedPlateau.balanced_plateau_diag",
@@ -564,6 +820,12 @@
      "observable": "implicitBias",
      "module": "Theorems.Optimization.BalancedPlateau",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.PlateauEstimator.PlateauEstimatorCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Theorems.Optimization.PlateauFlow.State"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.balanced_plateau_estimator",
      "headline_decl":
      "OpenTheory.Theorems.Optimization.BalancedPlateau.balanced_plateau_eq_trunc",
@@ -586,6 +848,12 @@
      "observable": "implicitBias",
      "module": "Theorems.Optimization.StoppingRule",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.StoppingRule.StoppingRuleCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Theorems.Optimization.PlateauFlow.diagData"}],
+     "kernel_countermodel_consts": [],
      "id": "opt.stopping_rule",
      "headline_decl":
      "OpenTheory.Theorems.Optimization.StoppingRule.stopping_rule_operational",
@@ -659,6 +927,7 @@
     "notes":
     "Arbitrary finite adaptive query protocols cannot certify asymptotic atTop trajectory properties.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.opt.adaptive_at_top_untestable",
     "complexity": "∞ (untestable even under adaptive queries)",
     "cert_kind": "untestableCert",
@@ -677,6 +946,9 @@
     "notes":
     "Worst-case adjacent-dataset ε-Pure-DP cannot be certified from finite black-box samples alone.",
     "metric": "tv",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.Joint.PureDPKernel",
+     "OpenTheory.Assumptions.Joint.ReplaceOneNeighbor"],
     "id": "bm.opt.pure_dp_untestable_samples",
     "complexity": "∞ (provably untestable from black-box samples)",
     "cert_kind": "untestableCert",

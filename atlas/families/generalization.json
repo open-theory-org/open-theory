@@ -1,5 +1,77 @@
-{"summary":
- {"pareto_frontier_count": 33,
+{"unregistered_theorem_families":
+ ["OpenTheory.Theorems.Generalization.Complexity.approxERMCountableFamily",
+  "OpenTheory.Theorems.Generalization.Complexity.approxERMExcessRiskFamily",
+  "OpenTheory.Theorems.Generalization.Complexity.dudleyCountableFamily",
+  "OpenTheory.Theorems.Generalization.Complexity.dudleyIntegralUniformDeviationFamily",
+  "OpenTheory.Theorems.Generalization.Complexity.rademacherCountableFamily",
+  "OpenTheory.Theorems.Generalization.ConvolutionalGeneralization.convApproxERMExcessFamily",
+  "OpenTheory.Theorems.Generalization.ConvolutionalGeneralization.convUniformDeviationFamily",
+  "OpenTheory.Theorems.Generalization.Covering.coveringApproxLearnerFamily",
+  "OpenTheory.Theorems.Generalization.Covering.finiteApproxSelectFamily",
+  "OpenTheory.Theorems.Generalization.Covering.finiteClassUniformDeviationFamily",
+  "OpenTheory.Theorems.Generalization.MLPBatchRisk.batchTrainedExpectedMSERankFamily",
+  "OpenTheory.Theorems.Generalization.MLPRisk.singleInputMLPRiskFamily",
+  "OpenTheory.Theorems.Generalization.PACBayes.catoniGridFiniteFamily",
+  "OpenTheory.Theorems.Generalization.PACBayes.catoniPacBayesFamily",
+  "OpenTheory.Theorems.Generalization.PACBayes.occamCatoniFamily",
+  "OpenTheory.Theorems.Generalization.PredictionGap.expectedMSENearRidgeFamily",
+  "OpenTheory.Theorems.Generalization.RidgeRisk.fixedDesignMSERankFamily",
+  "OpenTheory.Theorems.Generalization.Statistics.occamBinomialFiniteUniformFamily",
+  "OpenTheory.Theorems.Generalization.Statistics.samplingCountExactFamily",
+  "OpenTheory.Theorems.Generalization.Statistics.uniformDeviationExpBoundFamily",
+  "OpenTheory.Theorems.Generalization.Statistics.uniformDeviationProbBoundFamily",
+  "OpenTheory.Theorems.Generalization.SurrogateCalibration.softmaxBochnerCalibrationFamily",
+  "OpenTheory.Theorems.Generalization.SurrogateCalibration.softmaxTensorCalibrationFamily",
+  "OpenTheory.Theorems.Generalization.TrainedRidge.trainedRidgeFixedComparatorFamily",
+  "OpenTheory.Theorems.Generalization.TrajectoryGeneralization.approxERMTrajectoryExcessFamily",
+  "OpenTheory.Theorems.Generalization.TrajectoryGeneralization.coupledContractiveTrajectoryGenFamily",
+  "OpenTheory.Theorems.Generalization.TransformerGeneralization.fewShotQKVEndToEnd_theoremFamily",
+  "OpenTheory.Theorems.Generalization.TransformerGeneralization.iclEndToEndRisk_theoremFamily",
+  "OpenTheory.Theorems.Generalization.TransformerGeneralization.iclTargetAccuracy_theoremFamily",
+  "OpenTheory.Theorems.Generalization.TransformerGeneralization.transformerApproxERM_theoremFamily",
+  "OpenTheory.Theorems.Generalization.TruncationRank.truncationRankSignal_theoremFamily",
+  "OpenTheory.Theorems.Generalization.TruncationRisk.fixedNoiseTruncationRisk_theoremFamily",
+  "OpenTheory.Theorems.Generalization.Universality.heldoutErrorsPairFamily",
+  "OpenTheory.Theorems.Generalization.Universality.wellPosedHeldoutErrorsExactFamily",
+  "OpenTheory.Theorems.Generalization.WithoutReplacement.withoutReplacementExpFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.task1BetaMixingExactRecoveryFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.task1BetaMixingPACFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.task1BlockMixingExactRecoveryFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.task1BlockMixingPACFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.task1ScalingPhaseTransitionFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.task2AdvOnlineHalvingFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.task2BetaMixingPACFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.task2BlockMixingPACFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.transferHeadSampleComplexityFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.transferHeadSampleComplexitySqFamily",
+  "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.transferSampleSeparationFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedIIDSingleExpRate_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedIIDSingleSurvival_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedIIDUniform_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedSelectionBiasedUniform_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedWoRHypergeom_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedWoRPAC_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedWoRSingleIIDRate_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.FoldedModAdd.foldedWoRUniform_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.PredictiveDynamics.finiteSampleGDTask1Family",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAdd.exactStratifiedRecoveryFamily",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAddSampling.exactIIDRecoveryFamily",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAddSampling.relabelContaminatedRecoveryFamily",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAddSampling.relabelIIDRecoveryFamily",
+  "OpenTheory.Theorems.Instances.ModArith.RelabelledModAddSampling.relabelSelectionBiasedRecoveryFamily",
+  "OpenTheory.Theorems.Optimization.MLPContractive.contractiveBatchMSERankFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.empRidge_popRisk_decomposition_theoremFamily",
+  "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.spectralGD_zeroClassError_theoremFamily",
+  "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.rankOnePlateauRisk_theoremFamily",
+  "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.twoStageLearnedRidgeFixed_theoremFamily",
+  "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.twoStageLearnedRidge_theoremFamily",
+  "OpenTheory.Theorems.Witnesses.CoreSetting.zeroBayesProbDetFamily",
+  "OpenTheory.Theorems.Witnesses.CoreSetting.zeroBayesUniformDetFamily",
+  "OpenTheory.Theorems.Witnesses.Countermodels.noGoUpwardFamily",
+  "OpenTheory.Theorems.Witnesses.Expanded.scalarRidgeGeneralStabilityFamily"],
+ "summary":
+ {"unregistered_theorem_families_count": 70,
+  "pareto_frontier_count": 33,
   "open_claims_count": 3,
   "dominance_max_depth": 2,
   "dominance_edges_count": 16},
@@ -113,6 +185,22 @@
      "observable": "adaptationForgetting",
      "module": "Theorems.Instances.ModArith.ExpandedAssumptions",
      "modality": "separation",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.TransferVsScratchInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.TransferVsScratchInstance.erm_tr"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.TransferVsScratchInstance.δ"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.transferBeatsScratchFamily._proof_1"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.ExpandedAssumptions.transferHypothesisClass"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.gen.transfer_beats_scratch",
      "headline_decl": null,
      "family": "generalization",
@@ -135,6 +223,12 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.ExpandedAssumptions",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.ExpandedAssumptions.BetaMixingRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.beta_mixing",
      "headline_decl": null,
      "family": "generalization",
@@ -156,6 +250,12 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.ExpandedAssumptions",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.ExpandedAssumptions.BlockIndependentRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.block_independent",
      "headline_decl": null,
      "family": "generalization",
@@ -180,6 +280,11 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.PACBayes",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Theorems.Generalization.PACBayes.pacBayesRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.catoni_grid",
      "headline_decl": null,
      "family": "generalization",
@@ -199,6 +304,12 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.PACBayes",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.PACBayes.finitePacBayesRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.catoni_pac_bayes_finite",
      "headline_decl": null,
      "family": "generalization",
@@ -220,6 +331,15 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.ConvolutionalGeneralization",
      "modality": "separation",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.ConvolutionalGeneralization.CNNvsMLPPairedConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Objective.Bounded01"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Sampling.IID"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.cnn_vs_mlp_separation",
      "headline_decl": null,
      "family": "generalization",
@@ -244,6 +364,14 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.Covering",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.Covering.coveringBaseRegion"}],
+     "kernel_countermodel_consts":
+     ["OpenTheory.Assumptions.Learner.Architecture.FiniteClass",
+      "OpenTheory.Assumptions.World.Sampling.IID"],
      "id": "gen.covering_uniform_dev",
      "headline_decl": null,
      "family": "generalization",
@@ -266,6 +394,12 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.Complexity",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.Complexity.pointwiseSeparableRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.dudley_uniform_dev",
      "headline_decl": null,
      "family": "generalization",
@@ -287,6 +421,12 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.Covering",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.Covering.finiteClassRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.finite_exact_select",
      "headline_decl": null,
      "family": "generalization",
@@ -309,6 +449,14 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.GenerativeModeling",
      "modality": "upper",
+     "kernel_setup_head": null,
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Sampling.IID"},
+      {"kind": "structural", "const": "ProbabilityTheory.IsMarkovKernel"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.group_dro_pac",
      "headline_decl": null,
      "family": "generalization",
@@ -332,6 +480,14 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.Statistics",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.Statistics.countableZeroOneIIDRegion"}],
+     "kernel_countermodel_consts":
+     ["OpenTheory.Assumptions.Learner.Architecture.FiniteClass",
+      "OpenTheory.Assumptions.Learner.Objective.Bounded01"],
      "id": "gen.occam_binomial",
      "headline_decl": null,
      "family": "generalization",
@@ -354,6 +510,12 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.PACBayes",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.PACBayes.finitePacBayesRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.occam_catoni_finite",
      "headline_decl": null,
      "family": "generalization",
@@ -378,6 +540,14 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.Complexity",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Objects.Derived.empRademacher"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.Complexity.pointwiseSeparableRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.rademacher_uniform_dev",
      "headline_decl": null,
      "family": "generalization",
@@ -398,6 +568,22 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.SymmetricLabelNoise",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.SymmetricLabelNoise.SymNoiseERMInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Task.GuardedSymmetricLabelNoise"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.SymmetricLabelNoise.SymNoiseERMInstance.H"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.SymmetricLabelNoise.SymNoiseERMInstance.ε"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.SymmetricLabelNoise.SymNoiseERMInstance.η"},
+      {"kind": "assumption", "const": "StatLean.StatisticalLearning.empRisk"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.sym_label_noise_erm",
      "headline_decl": null,
      "family": "generalization",
@@ -418,6 +604,22 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.SymmetricLabelNoise",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.SymmetricLabelNoise.SymNoiseERMInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Task.Deterministic"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.SymmetricLabelNoise.SymNoiseERMInstance.H"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.SymmetricLabelNoise.SymNoiseERMInstance.ε"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.SymmetricLabelNoise.SymNoiseERMInstance.η"},
+      {"kind": "assumption", "const": "StatLean.StatisticalLearning.empRisk"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.sym_label_noise_noiseless",
      "headline_decl": null,
      "family": "generalization",
@@ -442,6 +644,22 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.TrainedRidge",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.TrainedRidge.TrainedRidgeConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Sampling.IID"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TrainedRidge.TrainedRidgeConfig.B"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TrainedRidge.TrainedRidgeConfig.T"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TrainedRidge.TrainedRidgeConfig.lam"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.trained_ridge_uniform_excess",
      "headline_decl": null,
      "family": "generalization",
@@ -466,6 +684,13 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.TrajectoryGeneralization",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.TrajectoryGeneralization.TrajectoryGenConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TrajectoryGeneralization.trajectoryBallRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.trajectory_uniform_dev",
      "headline_decl": null,
      "family": "generalization",
@@ -488,6 +713,13 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.TransformerGeneralization",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.TransformerGeneralization.TransformerBatchGenCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TransformerGeneralization.transformerBatchGenRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.transformer_uniform_dev",
      "headline_decl": null,
      "family": "generalization",
@@ -508,6 +740,12 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.WithoutReplacement",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.WithoutReplacement.GuardedWithoutReplacementRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.wor_guarded_exp",
      "headline_decl": null,
      "family": "generalization",
@@ -532,6 +770,12 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.WithoutReplacement",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.WithoutReplacement.WithoutReplacementRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.wor_hypergeom",
      "headline_decl": null,
      "family": "generalization",
@@ -553,6 +797,11 @@
      "observable": "generalization",
      "module": "Theorems.Instances.ModArith.FoldedModAdd",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.foldedRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.gen.folded_unified_uniform",
      "headline_decl": null,
      "family": "generalization",
@@ -573,6 +822,11 @@
      "observable": "generalization",
      "module": "Theorems.Instances.ModArith.FoldedModAdd",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.foldedRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.gen.folded_wor_single_exp",
      "headline_decl": null,
      "family": "generalization",
@@ -596,6 +850,11 @@
      "observable": "generalization",
      "module": "Theorems.Instances.ModArith.FoldedModAdd",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.foldedRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.gen.folded_wor_single_survival",
      "headline_decl": null,
      "family": "generalization",
@@ -620,6 +879,11 @@
      "observable": "sampleOrQueryComplexity",
      "module": "Theorems.Instances.ModArith.RelabelledModAdd",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.relabelRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.gen.task1_relabel_stratified",
      "headline_decl": null,
      "family": "generalization",
@@ -642,6 +906,22 @@
      "observable": "generalization",
      "module": "Theorems.Instances.ModArith.Task2TightAndNoise",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.Task2SymNoiseERMQuery",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Assumptions.Instances.ModArith.foldedHypothesisClass"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Task.GuardedSymmetricLabelNoise"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.Task2SymNoiseERMQuery.ε"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.Task2TightAndNoise.Task2SymNoiseERMQuery.η"},
+      {"kind": "assumption", "const": "StatLean.StatisticalLearning.empRisk"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.gen.task2_sym_noise_erm",
      "headline_decl": null,
      "family": "generalization",
@@ -663,6 +943,16 @@
      "observable": "populationRisk",
      "module": "Theorems.Representation.ContinuousFeatureLearning",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.SingleIndexMSECarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.SingleIndexMSECarrier.c₂"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.singleIndexQuadRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.continuous_linear_link_mse",
      "headline_decl": null,
      "family": "generalization",
@@ -684,6 +974,17 @@
      "observable": "populationRisk",
      "module": "Theorems.Representation.ContinuousFeatureLearning",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.SingleIndexMSECarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.IsIsotropicPop"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Representation.ContinuousFeatureLearning.SingleIndexMSECarrier.C₄"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.continuous_quadratic_link_mse",
      "headline_decl": null,
      "family": "generalization",
@@ -706,6 +1007,13 @@
      "observable": "populationRisk",
      "module": "Theorems.Optimization.MLPContractive",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.MLPBatchRisk.BatchRiskInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.MLPContractive.contractiveRiskRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.contractive_batch_mse",
      "headline_decl": null,
      "family": "generalization",
@@ -729,6 +1037,12 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.StabilityTransfer",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.CoupledSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.StabilityTransfer.CoupledStabilityRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.coupled_stability",
      "headline_decl":
      "OpenTheory.Theorems.Generalization.StabilityTransfer.uniformStability_expected_genGap_le_general",
@@ -753,6 +1067,10 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.KernelRidge",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.RidgeRisk.FixedDesignRidgeInstance",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "gen.fixed_design_kernel_mse",
      "headline_decl": null,
      "family": "generalization",
@@ -777,6 +1095,13 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.RidgeRisk",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.RidgeRisk.FixedDesignRidgeInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.RidgeRisk.FixedDesignRidgeInstance.lam"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.fixed_design_ridge_mse",
      "headline_decl": null,
      "family": "generalization",
@@ -797,6 +1122,19 @@
      "observable": "generalization",
      "module": "Theorems.Optimization.ICLLinearAttentionGD",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.ICLLinearAttentionGD.ICLEmpiricalExcessRiskCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "MeasurableSingletonClass"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "structural", "const": "Nonempty"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.ICLLinearAttentionGD.ICLEmpiricalExcessRiskCarrier.lam"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.ICLLinearAttentionGD.ICLEmpiricalExcessRiskCarrier.η"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.icl_fintype_excess",
      "headline_decl": null,
      "family": "generalization",
@@ -818,6 +1156,18 @@
      "observable": "generalization",
      "module": "Theorems.Optimization.ICLLinearAttentionGD",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.ICLLinearAttentionGD.ICLEmpiricalExcessRiskCarrier",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.ICLLinearAttentionGD.ICLEmpiricalExcessRiskCarrier.lam"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.ICLLinearAttentionGD.ICLEmpiricalExcessRiskCarrier.η"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.icl_general_measurable_excess",
      "headline_decl": null,
      "family": "generalization",
@@ -842,6 +1192,13 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.MLPBatchRisk",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.MLPBatchRisk.BatchRiskInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.MLPBatchRisk.batchRiskRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.mlp_batch_risk",
      "headline_decl": null,
      "family": "generalization",
@@ -863,6 +1220,13 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.MLPFixedDesign",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.MLPFixedDesign.MLPFixedDesignInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.MLPFixedDesign.mlpFixedDesignRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.mlp_fixed_design_mse",
      "headline_decl": null,
      "family": "generalization",
@@ -884,6 +1248,18 @@
      "observable": "stabilityOrPrivacy",
      "module": "Theorems.Generalization.StabilityTransfer",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Generalization.StabilityTransfer.PureDPInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Joint.PureDPKernel"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.StabilityTransfer.PureDPInstance.loss"},
+      {"kind": "structural", "const": "ProbabilityTheory.IsMarkovKernel"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.pure_dp",
      "headline_decl":
      "OpenTheory.Theorems.Generalization.StabilityTransfer.pureDPKernel_expected_genGap_le_general",
@@ -908,6 +1284,9 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.ScaleInvariantPrior",
      "modality": "exact",
+     "kernel_setup_head": "Real",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "gen.scale_invariant_bayes",
      "headline_decl":
      "OpenTheory.Theorems.Generalization.ScaleInvariantPrior.bayes_second_moment",
@@ -932,6 +1311,11 @@
      "observable": "distributionDiscrepancy",
      "module": "Theorems.Generalization.GenerativeModeling",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.GenerativeSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption", "const": "OpenTheory.Objects.World.dataLaw"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.generative_pinsker",
      "headline_decl": null,
      "family": "generalization",
@@ -952,6 +1336,10 @@
      "observable": "regret",
      "module": "Theorems.Generalization.ExpandedAssumptions",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.AdvOnlineSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "OpenTheory.Objects.AdvOnlineSetup"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.halving_adv_online",
      "headline_decl": null,
      "family": "generalization",
@@ -976,6 +1364,12 @@
      "observable": "calibration",
      "module": "Theorems.Generalization.SurrogateCalibration",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.SurrogateCalibration.SoftmaxCrossEntropyRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.softmax_calibration",
      "headline_decl":
      "OpenTheory.Theorems.Generalization.SurrogateCalibration.popZeroOneRisk_le_popSoftmaxCE_div_log2",
@@ -999,6 +1393,12 @@
      "observable": "generalization",
      "module": "Theorems.Generalization.Universality",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.Universality.heldoutRiskFiber"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.universality_heldout",
      "headline_decl": null,
      "family": "generalization",
@@ -1019,6 +1419,10 @@
      "observable": "regret",
      "module": "Theorems.Instances.ModArith.ExpandedAssumptions",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.AdvOnlineSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "OpenTheory.Objects.AdvOnlineSetup"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.gen.task1_adv_online_halving",
      "headline_decl": null,
      "family": "generalization",
@@ -1043,6 +1447,12 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.PlateauEndToEnd",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TruncationRisk.HasSpectralFloor"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.balanced_plateau_end_to_end",
      "headline_decl":
      "OpenTheory.Theorems.Generalization.PlateauEndToEnd.balanced_plateau_end_to_end",
@@ -1064,6 +1474,14 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.PlateauEndToEnd",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Foundations.LinearAlgebra.countIn"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TruncationRisk.HasSpectralFloor"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.gd_plateau_end_to_end",
      "headline_decl": null,
      "family": "generalization",
@@ -1085,6 +1503,12 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.PlateauEndToEnd",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.PlateauEndToEnd.balancedPlateauEndToEnd_theoremFamily._proof_1"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.stopping_rule_end_to_end",
      "headline_decl":
      "OpenTheory.Theorems.Generalization.PlateauEndToEnd.stopping_rule_end_to_end",
@@ -1109,6 +1533,17 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.TruncationRank",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Objects.GaussianMatrixProtocol"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TruncationRank.noiseOp._proof_1"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TruncationRisk.HasSpectralFloor"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.truncation_rank_iid",
      "headline_decl":
      "OpenTheory.Theorems.Generalization.TruncationRank.tendsto_risk_iid",
@@ -1133,6 +1568,14 @@
      "observable": "populationRisk",
      "module": "Theorems.Generalization.TruncationRisk",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Objects.GaussianMatrixProtocol"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.TruncationRisk.HasSpectralFloor"}],
+     "kernel_countermodel_consts": [],
      "id": "gen.truncation_risk",
      "headline_decl":
      "OpenTheory.Theorems.Generalization.TruncationRisk.tendsto_risk",
@@ -1262,6 +1705,7 @@
     "notes":
     "Unconstrained Dirac tightness is proved (c = 1); non-atomic wd-regularized ERM lower bound remains open.",
     "metric": "wasserstein1",
+    "kernel_cert_constants": [],
     "id": "bm.joint.open_gap_non_atomic_w1_erm",
     "complexity": "Open: non-atomic wd-regularized ERM tightness",
     "cert_kind": null,
@@ -1279,6 +1723,7 @@
     "notes":
     "IID vs mixture-of-IID sampling is provably untestable on Task 2 folded modular addition.",
     "metric": "datasetTV",
+    "kernel_cert_constants": ["OpenTheory.Assumptions.World.Sampling.IID"],
     "id": "bm.ma.nogo_folded_iid_vs_mixture",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1297,6 +1742,7 @@
     "notes":
     "Arbitrary finite adaptive query protocols cannot certify asymptotic atTop trajectory properties.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.opt.adaptive_at_top_untestable",
     "complexity": "∞ (untestable even under adaptive queries)",
     "cert_kind": "untestableCert",
@@ -1315,6 +1761,9 @@
     "notes":
     "Worst-case adjacent-dataset ε-Pure-DP cannot be certified from finite black-box samples alone.",
     "metric": "tv",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.Joint.PureDPKernel",
+     "OpenTheory.Assumptions.Joint.ReplaceOneNeighbor"],
     "id": "bm.opt.pure_dp_untestable_samples",
     "complexity": "∞ (provably untestable from black-box samples)",
     "cert_kind": "untestableCert",
@@ -1333,6 +1782,7 @@
     "notes":
     "Tiny mass outside any compact ball cannot be ruled out by finite IID samples.",
     "metric": "tv",
+    "kernel_cert_constants": [],
     "id": "bm.pop.bounded_support_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1351,6 +1801,10 @@
     "notes":
     "Cannot distinguish true IID from a non-trivial mixture of IID laws at finite n; IID stays a residual assumption.",
     "metric": "datasetTV",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.World.Sampling.MixtureOfIID",
+     "StatLean.StatisticalLearning.Sample",
+     "StatLean.StatisticalLearning.sampleLaw"],
     "id": "bm.samp.iid_vs_mixture_untestable",
     "complexity": "∞ (mixture-of-IID no-go)",
     "cert_kind": "theorem",
@@ -1369,6 +1823,8 @@
     "notes":
     "Exact noise covariance isotropy is untestable from finite samples without moment envelopes.",
     "metric": "tv",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.World.Sampling.IsotropicNoise"],
     "id": "bm.samp.isotropic_noise_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1387,6 +1843,7 @@
     "notes":
     "Query access certifies additive/parity structure in O(1/t²) queries via BLR; sample-only testing without queries remains an open bridge gap.",
     "metric": "taskDist",
+    "kernel_cert_constants": [],
     "id": "bm.sp.open_gap_sample_only_parity",
     "complexity": "Open: sample-only parity testing vs CSQ Ω(d^k) barrier",
     "cert_kind": null,
@@ -1404,6 +1861,7 @@
     "notes":
     "Global real-analyticity cannot be certified from finitely many non-adaptive point queries.",
     "metric": "exact",
+    "kernel_cert_constants": ["AnalyticOnNhd"],
     "id": "bm.task.analytic_query_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1422,6 +1880,7 @@
     "notes":
     "Pointwise continuity on measure-zero sets is invisible to two-sample and fixed-design access.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.task.continuous_ae_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1440,6 +1899,7 @@
     "notes":
     "Fixed-design observations reveal zero information outside the observed design points.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.task.fixed_design_off_support",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",

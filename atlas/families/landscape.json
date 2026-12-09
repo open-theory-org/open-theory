@@ -1,5 +1,7 @@
-{"summary":
- {"pareto_frontier_count": 5,
+{"unregistered_theorem_families": [],
+ "summary":
+ {"unregistered_theorem_families_count": 0,
+  "pareto_frontier_count": 5,
   "open_claims_count": 1,
   "dominance_max_depth": 1,
   "dominance_edges_count": 1},
@@ -39,6 +41,13 @@
      "observable": "landscapeGeometry",
      "module": "Theorems.Landscape.AnalyticRLCT",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "AnalyticOnNhd"},
+      {"kind": "assumption", "const": "Continuous"},
+      {"kind": "assumption", "const": "Filter.Frequently"},
+      {"kind": "assumption", "const": "HasCompactSupport"}],
+     "kernel_countermodel_consts": [],
      "id": "land.analytic_rlct",
      "headline_decl":
      "OpenTheory.Theorems.Landscape.AnalyticRLCT.exists_isRLCT",
@@ -61,6 +70,19 @@
      "observable": "landscapeGeometry",
      "module": "Theorems.Optimization.SpectralGDAndEmpiricalRidge",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.EmpRidgeSetupConfig",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.EmpRidgeSetupConfig.R_sq"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.EmpRidgeSetupConfig.wd"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Optimization.SpectralGDAndEmpiricalRidge.EmpRidgeSetupConfig.Φ"}],
+     "kernel_countermodel_consts": [],
      "id": "land.emp_ridge_smooth_strong_convex",
      "headline_decl": null,
      "family": "landscape",
@@ -82,6 +104,13 @@
      "observable": "landscapeGeometry",
      "module": "Theorems.Landscape.MLPBatchBounds",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Landscape.MLPBatchBounds.BatchLandscapeInstance",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Landscape.MLPBatchBounds.BatchLandscapeInstance.A"}],
+     "kernel_countermodel_consts": [],
      "id": "land.mlp_batch_bounds",
      "headline_decl": null,
      "family": "landscape",
@@ -103,6 +132,9 @@
      "observable": "landscapeGeometry",
      "module": "Theorems.Landscape.NormalCrossing",
      "modality": "upper",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "land.normal_crossing_free_energy",
      "headline_decl":
      "OpenTheory.Theorems.Landscape.NormalCrossing.derived_freeEnergy_le",
@@ -125,6 +157,12 @@
      "observable": "landscapeGeometry",
      "module": "Theorems.Landscape.NormalCrossing",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Landscape.NormalCrossing.normalCrossingRLCT_theoremFamily._proof_1"}],
+     "kernel_countermodel_consts": [],
      "id": "land.normal_crossing_rlct",
      "headline_decl":
      "OpenTheory.Theorems.Landscape.NormalCrossing.isRLCT_monomial",
@@ -147,6 +185,12 @@
      "observable": "landscapeGeometry",
      "module": "Theorems.Landscape.NormalCrossing",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Landscape.NormalCrossing.normalCrossingRLCT_theoremFamily._proof_1"}],
+     "kernel_countermodel_consts": [],
      "id": "land.toy_model_rlct",
      "headline_decl": "OpenTheory.Theorems.Landscape.NormalCrossing.isRLCT_toy",
      "family": "landscape",
@@ -194,6 +238,7 @@
     "notes":
     "Unconstrained Dirac tightness is proved (c = 1); non-atomic wd-regularized ERM lower bound remains open.",
     "metric": "wasserstein1",
+    "kernel_cert_constants": [],
     "id": "bm.joint.open_gap_non_atomic_w1_erm",
     "complexity": "Open: non-atomic wd-regularized ERM tightness",
     "cert_kind": null,

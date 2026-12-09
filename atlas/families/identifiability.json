@@ -1,5 +1,9 @@
-{"summary":
- {"pareto_frontier_count": 2,
+{"unregistered_theorem_families":
+ ["OpenTheory.Theorems.Instances.ModArith.Witnesses.task1SymLabelNoiseIdentifiable_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Witnesses.task1SymLabelNoiseNoiseless_theoremFamily"],
+ "summary":
+ {"unregistered_theorem_families_count": 2,
+  "pareto_frontier_count": 2,
   "open_claims_count": 0,
   "dominance_max_depth": 2,
   "dominance_edges_count": 5},
@@ -27,6 +31,9 @@
      "observable": "identifiability",
      "module": "Theorems.Identifiability.Core",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "ident.data_law",
      "headline_decl": "OpenTheory.Theorems.Identifiability.identifiable_law",
      "family": "identifiability",
@@ -49,6 +56,9 @@
      "observable": "identifiability",
      "module": "Theorems.Identifiability.Core",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "ident.population",
      "headline_decl":
      "OpenTheory.Theorems.Identifiability.identifiable_population",
@@ -73,6 +83,9 @@
      "observable": "identifiability",
      "module": "Theorems.Identifiability.Core",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "ident.task_full_support",
      "headline_decl":
      "OpenTheory.Theorems.Identifiability.identifiable_task_of_fullSupport",
@@ -97,6 +110,9 @@
      "observable": "identifiability",
      "module": "Theorems.Identifiability.Core",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "ident.task_uniform",
      "headline_decl":
      "OpenTheory.Theorems.Identifiability.identifiable_task_of_uniform",
@@ -119,6 +135,11 @@
      "observable": "identifiability",
      "module": "Theorems.Instances.ModArith.RelabelledModAdd",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.exactRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.ident.exact_mod_add",
      "headline_decl": null,
      "family": "identifiability",
@@ -140,6 +161,11 @@
      "observable": "identifiability",
      "module": "Theorems.Instances.ModArith.RelabelledModAdd",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Instances.ModArith.relabelRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.ident.relabel_mod_add",
      "headline_decl": null,
      "family": "identifiability",
@@ -163,6 +189,7 @@
     "notes":
     "IID vs mixture-of-IID sampling is provably untestable on Task 2 folded modular addition.",
     "metric": "datasetTV",
+    "kernel_cert_constants": ["OpenTheory.Assumptions.World.Sampling.IID"],
     "id": "bm.ma.nogo_folded_iid_vs_mixture",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -181,6 +208,7 @@
     "notes":
     "Tiny mass outside any compact ball cannot be ruled out by finite IID samples.",
     "metric": "tv",
+    "kernel_cert_constants": [],
     "id": "bm.pop.bounded_support_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -199,6 +227,7 @@
     "notes":
     "Exact second-moment isotropy cannot be certified from finite samples without tail bounds.",
     "metric": "tv",
+    "kernel_cert_constants": [],
     "id": "bm.pop.isotropic_untestable_samples",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -217,6 +246,7 @@
     "notes":
     "Arbitrarily small TV perturbation can make KL infinite; untestable even with two-sample access.",
     "metric": "kl",
+    "kernel_cert_constants": [],
     "id": "bm.pop.kl_untestable_two_samples",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -235,6 +265,7 @@
     "notes":
     "Heavy-tail perturbation makes W₁ infinite while preserving finite-sample TV; untestable at twoSamples.",
     "metric": "wasserstein1",
+    "kernel_cert_constants": ["OpenTheory.Objects.Metrics.wasserstein1"],
     "id": "bm.pop.w1_untestable_two_samples",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -253,6 +284,10 @@
     "notes":
     "Cannot distinguish true IID from a non-trivial mixture of IID laws at finite n; IID stays a residual assumption.",
     "metric": "datasetTV",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.World.Sampling.MixtureOfIID",
+     "StatLean.StatisticalLearning.Sample",
+     "StatLean.StatisticalLearning.sampleLaw"],
     "id": "bm.samp.iid_vs_mixture_untestable",
     "complexity": "∞ (mixture-of-IID no-go)",
     "cert_kind": "theorem",
@@ -271,6 +306,8 @@
     "notes":
     "Exact noise covariance isotropy is untestable from finite samples without moment envelopes.",
     "metric": "tv",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.World.Sampling.IsotropicNoise"],
     "id": "bm.samp.isotropic_noise_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -289,6 +326,7 @@
     "notes":
     "Query access certifies additive/parity structure in O(1/t²) queries via BLR; sample-only testing without queries remains an open bridge gap.",
     "metric": "taskDist",
+    "kernel_cert_constants": [],
     "id": "bm.sp.open_gap_sample_only_parity",
     "complexity": "Open: sample-only parity testing vs CSQ Ω(d^k) barrier",
     "cert_kind": null,
@@ -306,6 +344,7 @@
     "notes":
     "Global real-analyticity cannot be certified from finitely many non-adaptive point queries.",
     "metric": "exact",
+    "kernel_cert_constants": ["AnalyticOnNhd"],
     "id": "bm.task.analytic_query_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -324,6 +363,7 @@
     "notes":
     "Pointwise continuity on measure-zero sets is invisible to two-sample and fixed-design access.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.task.continuous_ae_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -342,6 +382,7 @@
     "notes":
     "Fixed-design observations reveal zero information outside the observed design points.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.task.fixed_design_off_support",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",

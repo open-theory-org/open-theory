@@ -2,14 +2,19 @@
  {"witnesses_discovered": 136,
   "theorems_public_decls": 5102,
   "theorems_modules": 106,
+  "theorem_families_unregistered": 180,
+  "theorem_families_non_alias": 366,
   "theorem_families_discovered": 549,
   "theorem_families_curated": 189,
+  "taxonomy_inadmissible_cells": 267,
+  "taxonomy_admissible_cells": 615,
   "strict_dominance_edges_curated": 13,
   "rate_brackets_total": 14,
   "rate_brackets_sharp": 11,
   "pareto_frontier_count": 129,
   "open_claims_count": 11,
   "grounding_rate": 1,
+  "dominance_edges_resolved": 313,
   "dominance_edges_discovered": 336,
   "dominance_edges_curated": 70,
   "core_vs_instance":
@@ -17,7 +22,8 @@
    {"SparseParity": {"open_claims": 1, "modules": 2, "curated_frontiers": 5},
     "ModArith": {"open_claims": 5, "modules": 19, "curated_frontiers": 38}},
    "core_general": {"open_claims": 5, "modules": 85, "curated_frontiers": 146}},
-  "bridge_matrix_cells": 46},
+  "bridge_matrix_cells": 46,
+  "auto_pareto_count": 306},
  "sorry_count": 0,
  "schema_version": "atlas-v3",
  "open_frontiers_summary":
@@ -343,24 +349,24 @@
    {"whiteBox": 18, "untestable": 12, "testable": 14, "openGap": 2}}],
  "content_sha256":
  {"atlas/formal-index.json":
-  "7d982acfa364fb309856bed5327fe273b288c0c97cf8da13d1c3604bc46572af",
+  "d22247249e5779b239d3d0fb0e9f0461d7a244db23ba7b2a06834caaaee6c916",
   "atlas/families/robustness.json":
-  "d8504ed100526b35cab660d77dcc8946efd4b2101af3990294b10872ab1fd41f",
+  "12730722f7c1d15c93bad1395f8558b495ed50e1a11ab5caecbb7323d5427906",
   "atlas/families/representation.json":
-  "32b5d15f8e296f55c31ec2dd8acfa0206a05c44e75c355216967fc8599d2dedc",
+  "f2ec360f502b8ac2a4b1b67acf67446fb8e57de58bcb93503485e91a22ec79a0",
   "atlas/families/optimization.json":
-  "1ee741a300a077377a9441d4a82f75456ffa75079bab3db98957fc23aebf740d",
+  "4af3b70657827e0291404fb0bba52b4166ef34a64d68a2a6c12a4bfdf8be1f4c",
   "atlas/families/limits.json":
-  "8624b426c3ec2481847172cb80f7a6030a4dc8aaed968d519d211f043aadf369",
+  "af627d621e2a88691d6811ad8866e784d9c6bf99136be2179dd59ac062c877ac",
   "atlas/families/landscape.json":
-  "a0e6764df2dff6e14055ac51e7dfabcfa78471efa0d290edbc4def12cbc50153",
+  "6eb4194ce75da0ad5e3d5201b5c7c15255010b4609436ee0fcfe10d981a7b146",
   "atlas/families/identifiability.json":
-  "884789c9272dcaedb7eea198a7d360c22f83ef783edabb50cf85331959fcb7f0",
+  "c1652909c65c867de1ebdddcc4291f8414fb49dcb51e4ba914e360969b0a1cbd",
   "atlas/families/generalization.json":
-  "dd7bd1b65f0746dd283078b71553b823be10e1df8595c95340bc00dc24fb0c11",
+  "854832147cd2f19e5083ac8ff9c6a0cd1a5dc577c4172cddba0e5c60374f993b",
   "atlas/families/bridge.json":
-  "63c63d551ba3bad32e679c553107c1899d4562d8ea7b922ad5d802c1ba6fc322",
+  "5ebcfef26b0bf3af8f5615ba08584849b62640f92eb1d9b4a29b7ae5bad8aa5f",
   "atlas/families/approximation.json":
-  "d14a6395aeeda030a69ce86fdef71de2b1c5206ac9807f54ed18616f0af2a11c"},
+  "721bdd893c9381f48c49cd0ecc4f18c0a52bea25e4e81f02c2b87955ecb38928"},
  "certified_by": "tools/atlas_engine/CertifyAtlas.lean",
  "axiom_policy": ["Classical.choice", "Quot.sound", "propext"]}

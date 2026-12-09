@@ -1,4 +1,25 @@
-{"systematic_bridge_matrix":
+{"unregistered_theorem_families":
+ ["OpenTheory.Theorems.Bridge.Propagation.blockIndependentMixtureUntestable_theoremFamily",
+  "OpenTheory.Theorems.Bridge.Propagation.contaminatedMixtureUntestable_theoremFamily",
+  "OpenTheory.Theorems.Bridge.Propagation.supersetLocalToGlobal_theoremFamily",
+  "OpenTheory.Theorems.Bridge.Propagation.worDetMixtureUntestable_theoremFamily",
+  "OpenTheory.Theorems.Bridge.Testers.juntaCardLocate_theoremFamily",
+  "OpenTheory.Theorems.Bridge.Testers.juntaLocate_theoremFamily",
+  "OpenTheory.Theorems.Bridge.WhiteBox.lossAtomBounded01_theoremFamily",
+  "OpenTheory.Theorems.Bridge.WhiteBox.lossAtomNonneg_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.FoldedModTester.foldedComm_const_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.FoldedModTester.foldedComm_half_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.FoldedModTester.foldedMod_iid_vs_mixture_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.GroupLaw.modularAddition_threeTest_additive_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.GroupLawTester.commCheck_const_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.GroupLawTester.commCheck_half_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.ModularAddition.locate_modularAddition_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.ModularAddition.modularAddition_chain_theoremFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.TransferAndEmpirical.modArithTask2AdvRiskZeroFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.TransferAndEmpirical.modArithTask2CleanRiskZeroFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.TransferAndEmpirical.perturbedModAdd17CommSharpFamily",
+  "OpenTheory.Theorems.Instances.ModArith.Bridge.TransferAndEmpirical.whiteBoxFoldedRatioFamily"],
+ "systematic_bridge_matrix":
  [{"verified": true,
    "transfer_decl": null,
    "transfer_channel": null,
@@ -8,6 +29,9 @@
    "primitive": "Architecture.CostVectorBudget",
    "notes": "Computable white-box CostVector budget checker.",
    "metric": "exact",
+   "kernel_cert_constants":
+   ["OpenTheory.Objects.Architecture.CostVector",
+    "OpenTheory.Objects.Architecture.CostVector.instPartialOrder"],
    "id": "bm.arch.cost_budget_wb",
    "complexity": "O(1) exact Nat comparison",
    "cert_kind": "whiteBoxCert",
@@ -26,6 +50,11 @@
    "notes":
    "Computable white-box AST checker certifying depth, width, and parameter count bounds.",
    "metric": "exact",
+   "kernel_cert_constants":
+   ["OpenTheory.Objects.Architecture.Arch",
+    "OpenTheory.Objects.Architecture.Arch.depth",
+    "OpenTheory.Objects.Architecture.Arch.numParams",
+    "OpenTheory.Objects.Architecture.Arch.width"],
    "id": "bm.arch.depth_width_params_wb",
    "complexity": "O(|Arch|) syntactic AST traversal",
    "cert_kind": "whiteBoxCert",
@@ -43,6 +72,7 @@
    "notes":
    "Computable white-box state-cardinality check for finite-state recurrent/SSM architectures.",
    "metric": "exact",
+   "kernel_cert_constants": ["OpenTheory.Objects.Architecture.RecurrentArch"],
    "id": "bm.arch.finite_state_ar_wb",
    "complexity": "O(1) exact Nat check",
    "cert_kind": "whiteBoxCert",
@@ -66,6 +96,11 @@
    "notes":
    "End-to-end coupled empirical bridge combining high-probability localization with n-independent ridge transfer.",
    "metric": "tv",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Joint.UniformReplaceOneStable",
+    "StatLean.StatisticalLearning.Sample",
+    "StatLean.StatisticalLearning.risk",
+    "StatLean.StatisticalLearning.sampleLaw"],
    "id": "bm.joint.empirical_bridge_coupled",
    "complexity": "n-independent McDiarmid + ridge stability transfer",
    "cert_kind": "coupledEmpiricalContract",
@@ -88,6 +123,15 @@
    "notes":
    "End-to-end coupled query-tester + ERM bridge certificate on product probability space.",
    "metric": "taskDist",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Learner.Architecture.Realizes",
+    "OpenTheory.Assumptions.Learner.Objective.ZeroOne",
+    "OpenTheory.Assumptions.World.Sampling.IID",
+    "OpenTheory.Assumptions.World.Task.Deterministic",
+    "OpenTheory.Objects.Metrics.distToSet",
+    "StatLean.StatisticalLearning.IsERM",
+    "StatLean.StatisticalLearning.Sample",
+    "StatLean.StatisticalLearning.sampleLaw"],
    "id": "bm.joint.erm_chain_coupled",
    "complexity": "O(log(1/δ)/t²) queries + O(log(|Θ|/δ)/ε²) samples",
    "cert_kind": "coupledEmpiricalContract",
@@ -106,6 +150,7 @@
    "notes":
    "Unconstrained Dirac tightness is proved (c = 1); non-atomic wd-regularized ERM lower bound remains open.",
    "metric": "wasserstein1",
+   "kernel_cert_constants": [],
    "id": "bm.joint.open_gap_non_atomic_w1_erm",
    "complexity": "Open: non-atomic wd-regularized ERM tightness",
    "cert_kind": null,
@@ -123,6 +168,7 @@
    "notes":
    "Computable rational white-box certificate verifying anisotropic coordinatewise sharpness.",
    "metric": "exact",
+   "kernel_cert_constants": [],
    "id": "bm.joint.rat_anisotropic_curvature_wb",
    "complexity": "Exact rational arithmetic check",
    "cert_kind": "whiteBoxCert",
@@ -141,6 +187,7 @@
    "notes":
    "Computable rational white-box certificate verifying contractive nonlinear MLP regime.",
    "metric": "exact",
+   "kernel_cert_constants": [],
    "id": "bm.joint.rat_mlp_contractive_wb",
    "complexity": "Exact rational arithmetic check",
    "cert_kind": "whiteBoxCert",
@@ -163,6 +210,7 @@
    "notes":
    "General measurable-space Pure-DP trained-learner transfer with explicit residual assumptions.",
    "metric": "kernelTaskDist",
+   "kernel_cert_constants": [],
    "id": "bm.joint.trained_pure_dp_transfer",
    "complexity": "O(B · (1 + n (e^ε - 1)) · kernelTaskDist)",
    "cert_kind": "nearTransferContract",
@@ -186,6 +234,11 @@
    "notes":
    "Exact n-independent trained ridge near-transfer canceling O(n) dataset TV blow-up via O(1/(n·wd)) stability.",
    "metric": "tv",
+   "kernel_cert_constants":
+   ["OpenTheory.Objects.Metrics.tvDist",
+    "StatLean.StatisticalLearning.Sample",
+    "StatLean.StatisticalLearning.risk",
+    "StatLean.StatisticalLearning.sampleLaw"],
    "id": "bm.joint.trained_ridge_n_indep",
    "complexity": "O((B + C/wd) · tvDist), independent of n",
    "cert_kind": "nearTransferContract",
@@ -208,6 +261,7 @@
    "notes":
    "General measurable-space trained-learner stability transfer with explicit residual assumptions.",
    "metric": "kernelTaskDist",
+   "kernel_cert_constants": [],
    "id": "bm.joint.trained_stability_near_task",
    "complexity": "O((B + n β) · kernelTaskDist) expected transfer",
    "cert_kind": "nearTransferContract",
@@ -231,6 +285,7 @@
    "notes":
    "Concrete end-to-end coupled empirical bridge certificate on perturbed mod-17 addition.",
    "metric": "taskDist",
+   "kernel_cert_constants": [],
    "id": "bm.ma.coupled_perturbed_mod17",
    "complexity": "Non-vacuous concrete p = 17 query + training budget",
    "cert_kind": "coupledEmpiricalContract",
@@ -249,6 +304,7 @@
    "notes":
    "IID vs mixture-of-IID sampling is provably untestable on Task 2 folded modular addition.",
    "metric": "datasetTV",
+   "kernel_cert_constants": ["OpenTheory.Assumptions.World.Sampling.IID"],
    "id": "bm.ma.nogo_folded_iid_vs_mixture",
    "complexity": "∞ (provably untestable)",
    "cert_kind": "untestableCert",
@@ -268,6 +324,9 @@
    "notes":
    "Black-box structural tester for folded modular addition ((a + b) mod p) mod q.",
    "metric": "taskDist",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Instances.ModArith.foldedHypothesisClass",
+    "OpenTheory.Objects.Metrics.distToSet"],
    "id": "bm.ma.tester_folded_mod",
    "complexity": "Finite structural query budget",
    "cert_kind": "blackBoxTesterCert",
@@ -291,6 +350,15 @@
    "notes":
    "3-test black-box group-law tester with coupled exact modular-addition ERM chain.",
    "metric": "taskDist",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Learner.Objective.ZeroOne",
+    "OpenTheory.Assumptions.World.Population.Uniform",
+    "OpenTheory.Assumptions.World.Sampling.IID",
+    "OpenTheory.Assumptions.World.Task.Deterministic",
+    "OpenTheory.Assumptions.World.Task.GroupLaw",
+    "OpenTheory.Objects.Metrics.distToSet",
+    "StatLean.StatisticalLearning.IsERM",
+    "StatLean.StatisticalLearning.Sample"],
    "id": "bm.ma.tester_group_law_exact",
    "complexity": "O(log(1/δ) / t²) 3-test queries (BLR + 2 generators)",
    "cert_kind": "blackBoxTesterCert",
@@ -310,6 +378,9 @@
    "notes":
    "π-invariant abelian group-law tester locating relabelled modular addition without knowing π.",
    "metric": "taskDist",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Instances.ModArith.relabelHypothesisClass",
+    "OpenTheory.Objects.Metrics.distToSet"],
    "id": "bm.ma.tester_relabel_group_law",
    "complexity": "O(p⁶ log(1/δ) / t²) π-invariant queries (open gap to O(1))",
    "cert_kind": "blackBoxTesterCert",
@@ -333,6 +404,7 @@
    "notes":
    "Trained Fourier ridge near-transfer for Task 1 canceling O(n) dataset TV blow-up.",
    "metric": "tv",
+   "kernel_cert_constants": [],
    "id": "bm.ma.transfer_fourier_ridge_t1",
    "complexity": "n-independent O((B + C/wd) · tvDist)",
    "cert_kind": "nearTransferContract",
@@ -351,6 +423,12 @@
    "notes":
    "White-box certificate for the 2-stage composed Task 2 folded modular addition architecture.",
    "metric": "exact",
+   "kernel_cert_constants":
+   ["OpenTheory.Objects.Architecture.Arch",
+    "OpenTheory.Objects.Architecture.Arch.depth",
+    "OpenTheory.Objects.Architecture.Arch.numParams",
+    "OpenTheory.Objects.Architecture.Arch.seq",
+    "OpenTheory.Objects.Architecture.Arch.width"],
    "id": "bm.ma.wb_folded_composed_arch",
    "complexity": "O(1) architectural AST check",
    "cert_kind": "whiteBoxCert",
@@ -369,6 +447,7 @@
    "notes":
    "Computable white-box check verifying folded modular addition sample-ratio budget.",
    "metric": "exact",
+   "kernel_cert_constants": [],
    "id": "bm.ma.wb_folded_sample_ratio",
    "complexity": "O(1) exact Nat comparison",
    "cert_kind": "whiteBoxCert",
@@ -387,6 +466,12 @@
    "notes":
    "Computable white-box certificate for finite, non-negative, output-convex LossAtom.",
    "metric": "exact",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Learner.Objective.FiniteValued",
+    "OpenTheory.Assumptions.Learner.Objective.Nonneg",
+    "OpenTheory.Objects.Objective.LossAtom",
+    "OpenTheory.Objects.Objective.LossAtom.HasConvexOutput",
+    "OpenTheory.Objects.Objective.LossAtom.evalEReal"],
    "id": "bm.obj.loss_finite_nonneg_convex_wb",
    "complexity": "O(1) LossAtom structural check",
    "cert_kind": "whiteBoxCert",
@@ -405,6 +490,10 @@
    "notes":
    "Computable white-box certificate for explicitly regularized ObjectiveExpr.",
    "metric": "exact",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Learner.Objective.IsRegularized",
+    "OpenTheory.Objects.Objective.ObjectiveExpr",
+    "OpenTheory.Objects.Objective.ObjectiveExpr.eval"],
    "id": "bm.obj.regularized_wb",
    "complexity": "O(|ObjectiveExpr|) AST inspection",
    "cert_kind": "whiteBoxCert",
@@ -424,6 +513,7 @@
    "notes":
    "White-box softmax cross-entropy → 0–1 calibration transfer across NearTask.",
    "metric": "kernelTaskDist",
+   "kernel_cert_constants": [],
    "id": "bm.obj.surrogate_calibration_transfer",
    "complexity": "Exact 1 / log 2 surrogate calibration",
    "cert_kind": "nearTransferContract",
@@ -442,6 +532,18 @@
    "notes":
    "Computable white-box check certifying adaptive preconditioning + decoupled weight decay.",
    "metric": "exact",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Learner.Optimizer.OptimizerIsDiscrete",
+    "OpenTheory.Assumptions.Learner.Optimizer.UsesAdaptivePrecond",
+    "OpenTheory.Assumptions.Learner.Optimizer.UsesMomentum",
+    "OpenTheory.Assumptions.Learner.Optimizer.UsesWeightDecay",
+    "OpenTheory.Objects.Optimizer.DiscreteAlgorithm",
+    "OpenTheory.Objects.Optimizer.OptimizerSpec",
+    "OpenTheory.Objects.Optimizer.OptimizerSpec.StateType",
+    "OpenTheory.Objects.Optimizer.OptimizerSpec.update",
+    "OpenTheory.Objects.Optimizer.UpdateAtom",
+    "OpenTheory.Objects.Optimizer.UpdateAtom.gradientFlow",
+    "OpenTheory.Objects.Optimizer.UpdateConfig"],
    "id": "bm.opt.adamw_style_wb",
    "complexity": "O(|OptimizerSpec|) AST inspection",
    "cert_kind": "whiteBoxCert",
@@ -459,6 +561,7 @@
    "notes":
    "Arbitrary finite adaptive query protocols cannot certify asymptotic atTop trajectory properties.",
    "metric": "exact",
+   "kernel_cert_constants": [],
    "id": "bm.opt.adaptive_at_top_untestable",
    "complexity": "∞ (untestable even under adaptive queries)",
    "cert_kind": "untestableCert",
@@ -477,6 +580,18 @@
    "notes":
    "Computable white-box check certifying deterministic OptimizerSpec rules.",
    "metric": "exact",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Learner.Optimizer.Deterministic",
+    "OpenTheory.Objects.Architecture.instMeasurableSpaceTensorPack",
+    "OpenTheory.Objects.Optimizer.OptimizerSpec",
+    "OpenTheory.Objects.Optimizer.OptimizerSpec.StateType",
+    "OpenTheory.Objects.Optimizer.OptimizerSpec.evalDiscrete",
+    "OpenTheory.Objects.Optimizer.OptimizerSpec.gradEvalPoint",
+    "OpenTheory.Objects.Optimizer.OptimizerSpec.update",
+    "OpenTheory.Objects.Optimizer.UpdateAtom",
+    "OpenTheory.Objects.Optimizer.UpdateAtom.gradientFlow",
+    "OpenTheory.Objects.Optimizer.UpdateConfig",
+    "OpenTheory.Objects.Optimizer.applyOneStep"],
    "id": "bm.opt.deterministic_wb",
    "complexity": "O(|OptimizerSpec|) AST inspection",
    "cert_kind": "whiteBoxCert",
@@ -495,6 +610,9 @@
    "notes":
    "Worst-case adjacent-dataset ε-Pure-DP cannot be certified from finite black-box samples alone.",
    "metric": "tv",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Joint.PureDPKernel",
+    "OpenTheory.Assumptions.Joint.ReplaceOneNeighbor"],
    "id": "bm.opt.pure_dp_untestable_samples",
    "complexity": "∞ (provably untestable from black-box samples)",
    "cert_kind": "untestableCert",
@@ -513,6 +631,7 @@
    "notes":
    "Tiny mass outside any compact ball cannot be ruled out by finite IID samples.",
    "metric": "tv",
+   "kernel_cert_constants": [],
    "id": "bm.pop.bounded_support_untestable",
    "complexity": "∞ (provably untestable)",
    "cert_kind": "untestableCert",
@@ -535,6 +654,11 @@
    "notes":
    "Coupled post-training held-out binomial + two-sample IPM shift certificate.",
    "metric": "ipm",
+   "kernel_cert_constants":
+   ["StatLean.StatisticalLearning.Sample",
+    "StatLean.StatisticalLearning.empRisk",
+    "StatLean.StatisticalLearning.risk",
+    "StatLean.StatisticalLearning.sampleLaw"],
    "id": "bm.pop.coupled_heldout_ipm",
    "complexity": "O(log(1/δ) / t²) two-sample + held-out draws",
    "cert_kind": "coupledEmpiricalContract",
@@ -553,6 +677,7 @@
    "notes":
    "Exact second-moment isotropy cannot be certified from finite samples without tail bounds.",
    "metric": "tv",
+   "kernel_cert_constants": [],
    "id": "bm.pop.isotropic_untestable_samples",
    "complexity": "∞ (provably untestable)",
    "cert_kind": "untestableCert",
@@ -571,6 +696,7 @@
    "notes":
    "Arbitrarily small TV perturbation can make KL infinite; untestable even with two-sample access.",
    "metric": "kl",
+   "kernel_cert_constants": [],
    "id": "bm.pop.kl_untestable_two_samples",
    "complexity": "∞ (provably untestable)",
    "cert_kind": "untestableCert",
@@ -589,6 +715,7 @@
    "notes":
    "Two-sample empirical IPM tester certifies population proximity and transfers fixed-θ bounded risk.",
    "metric": "ipm",
+   "kernel_cert_constants": ["StatLean.StatisticalLearning.risk"],
    "id": "bm.pop.two_sample_ipm",
    "complexity": "O(log(1/δ) / t²) two-sample draws",
    "cert_kind": "blackBoxTesterCert",
@@ -606,6 +733,7 @@
    "notes":
    "Heavy-tail perturbation makes W₁ infinite while preserving finite-sample TV; untestable at twoSamples.",
    "metric": "wasserstein1",
+   "kernel_cert_constants": ["OpenTheory.Objects.Metrics.wasserstein1"],
    "id": "bm.pop.w1_untestable_two_samples",
    "complexity": "∞ (provably untestable)",
    "cert_kind": "untestableCert",
@@ -625,6 +753,7 @@
    "notes":
    "Exact probability transfer for any measurable bad-sample event under datasetTV.",
    "metric": "datasetTV",
+   "kernel_cert_constants": [],
    "id": "bm.samp.dataset_event_transfer",
    "complexity": "Exact additive datasetTV shift",
    "cert_kind": "nearTransferContract",
@@ -642,6 +771,10 @@
    "notes":
    "Cannot distinguish true IID from a non-trivial mixture of IID laws at finite n; IID stays a residual assumption.",
    "metric": "datasetTV",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.World.Sampling.MixtureOfIID",
+    "StatLean.StatisticalLearning.Sample",
+    "StatLean.StatisticalLearning.sampleLaw"],
    "id": "bm.samp.iid_vs_mixture_untestable",
    "complexity": "∞ (mixture-of-IID no-go)",
    "cert_kind": "theorem",
@@ -660,6 +793,8 @@
    "notes":
    "Exact noise covariance isotropy is untestable from finite samples without moment envelopes.",
    "metric": "tv",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.World.Sampling.IsotropicNoise"],
    "id": "bm.samp.isotropic_noise_untestable",
    "complexity": "∞ (provably untestable)",
    "cert_kind": "untestableCert",
@@ -683,6 +818,14 @@
    "notes":
    "Adaptive K-threshold grid BLR sparse-parity coupled empirical bridge certificate.",
    "metric": "taskDist",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Learner.Objective.ZeroOne",
+    "OpenTheory.Assumptions.World.Sampling.IID",
+    "OpenTheory.Assumptions.World.Task.Deterministic",
+    "OpenTheory.Assumptions.World.Task.IsAddHom",
+    "StatLean.StatisticalLearning.IsERM",
+    "StatLean.StatisticalLearning.Sample",
+    "StatLean.StatisticalLearning.sampleLaw"],
    "id": "bm.sp.blr_adaptive_coupled",
    "complexity": "O(log(K/δ)/t²) BLR queries + O(d log(2/δ)/ε²) samples",
    "cert_kind": "coupledEmpiricalContract",
@@ -706,6 +849,14 @@
    "notes":
    "End-to-end BLR linearity query tester coupled with parity-architecture ERM.",
    "metric": "taskDist",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.Learner.Objective.ZeroOne",
+    "OpenTheory.Assumptions.World.Sampling.IID",
+    "OpenTheory.Assumptions.World.Task.Deterministic",
+    "OpenTheory.Assumptions.World.Task.IsAddHom",
+    "StatLean.StatisticalLearning.IsERM",
+    "StatLean.StatisticalLearning.Sample",
+    "StatLean.StatisticalLearning.sampleLaw"],
    "id": "bm.sp.blr_fixed_coupled",
    "complexity": "O(log(1/δ)/t²) BLR queries + O(d log(2/δ)/ε²) samples",
    "cert_kind": "coupledEmpiricalContract",
@@ -724,6 +875,7 @@
    "notes":
    "Query access certifies additive/parity structure in O(1/t²) queries via BLR; sample-only testing without queries remains an open bridge gap.",
    "metric": "taskDist",
+   "kernel_cert_constants": [],
    "id": "bm.sp.open_gap_sample_only_parity",
    "complexity": "Open: sample-only parity testing vs CSQ Ω(d^k) barrier",
    "cert_kind": null,
@@ -741,6 +893,7 @@
    "notes":
    "Global real-analyticity cannot be certified from finitely many non-adaptive point queries.",
    "metric": "exact",
+   "kernel_cert_constants": ["AnalyticOnNhd"],
    "id": "bm.task.analytic_query_untestable",
    "complexity": "∞ (provably untestable)",
    "cert_kind": "untestableCert",
@@ -759,6 +912,7 @@
    "notes":
    "Pointwise continuity on measure-zero sets is invisible to two-sample and fixed-design access.",
    "metric": "exact",
+   "kernel_cert_constants": [],
    "id": "bm.task.continuous_ae_untestable",
    "complexity": "∞ (provably untestable)",
    "cert_kind": "untestableCert",
@@ -777,6 +931,7 @@
    "notes":
    "Fixed-design observations reveal zero information outside the observed design points.",
    "metric": "exact",
+   "kernel_cert_constants": [],
    "id": "bm.task.fixed_design_off_support",
    "complexity": "∞ (provably untestable)",
    "cert_kind": "untestableCert",
@@ -794,6 +949,7 @@
    "primitive": "Task.GroupInvariance",
    "notes": "Group-action invariance local-to-global tester (c = 1).",
    "metric": "taskDist",
+   "kernel_cert_constants": ["OpenTheory.Objects.Metrics.distToSet"],
    "id": "bm.task.invariance_queries",
    "complexity": "O(log(1/δ) / t²) orbit queries (c = 1)",
    "cert_kind": "blackBoxTesterCert",
@@ -811,6 +967,9 @@
    "primitive": "Task.Junta",
    "notes": "Coordinate-flip local-to-global junta tester.",
    "metric": "taskDist",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.World.Task.Junta",
+    "OpenTheory.Objects.Metrics.distToSet"],
    "id": "bm.task.junta_queries",
    "complexity": "O(log(1/δ) / t²) coordinate-flip queries",
    "cert_kind": "blackBoxTesterCert",
@@ -829,6 +988,9 @@
    "notes":
    "BLR linearity local-to-global tester (c = 1) with deterministic fixed-θ transfer.",
    "metric": "taskDist",
+   "kernel_cert_constants":
+   ["OpenTheory.Assumptions.World.Task.IsAddHom",
+    "OpenTheory.Objects.Metrics.distToSet"],
    "id": "bm.task.linearity_queries",
    "complexity": "O(log(1/δ) / t²) BLR queries (c = 1)",
    "cert_kind": "blackBoxTesterCert",
@@ -845,6 +1007,7 @@
    "primitive": "Task.DiscreteLipschitz",
    "notes": "Finite-domain Lipschitz local-to-global tester.",
    "metric": "taskDist",
+   "kernel_cert_constants": ["OpenTheory.Objects.Metrics.distToSet"],
    "id": "bm.task.lipschitz_queries",
    "complexity": "O(log(1/δ) / t²) pair queries",
    "cert_kind": "blackBoxTesterCert",
@@ -864,6 +1027,7 @@
    "notes":
    "Unconditional fixed-θ risk transfer under noisy Markov-kernel distance kernelTaskDist.",
    "metric": "kernelTaskDist",
+   "kernel_cert_constants": [],
    "id": "bm.task.noisy_fixed_param",
    "complexity": "Exact [0,1]-normalized kernelTaskDist transfer",
    "cert_kind": "nearTransferContract",
@@ -872,7 +1036,8 @@
    "axioms": ["Classical.choice", "Quot.sound", "propext"],
    "access": "whiteBox"}],
  "summary":
- {"pareto_frontier_count": 26,
+ {"unregistered_theorem_families_count": 20,
+  "pareto_frontier_count": 26,
   "open_claims_count": 1,
   "dominance_max_depth": 2,
   "dominance_edges_count": 13},
@@ -897,6 +1062,17 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.EmpiricalCert",
      "modality": "upper",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Bridge.EmpiricalCert.EmpiricalDatasetLocalizationCert",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "OpenTheory.BinomialTail.binomCdf"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Bridge.EmpiricalCert.EmpiricalDatasetLocalizationCert.loss"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Bridge.EmpiricalCert.EmpiricalDatasetLocalizationCert.tests"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.coupled_heldout_ipm",
      "headline_decl": null,
      "family": "bridge",
@@ -917,6 +1093,16 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.EmpiricalCert",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Joint.UniformReplaceOneStable"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Problems.ResidualAssumptions.holds"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Theorems.Bridge.LocalToGlobal"},
+      {"kind": "assumption", "const": "StatLean.StatisticalLearning.Sample"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.empirical_end_to_end",
      "headline_decl": null,
      "family": "bridge",
@@ -942,6 +1128,17 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.EndToEndChain",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Architecture.Realizes"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Objective.ZeroOne"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Sampling.IID"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.erm_chain",
      "headline_decl": "OpenTheory.Theorems.Bridge.EndToEndChain.chain",
      "family": "bridge",
@@ -962,6 +1159,17 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.AdaptiveThresholds",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Architecture.Realizes"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Objective.ZeroOne"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Sampling.IID"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.erm_chain_adaptive",
      "headline_decl":
      "OpenTheory.Theorems.Bridge.AdaptiveThresholds.chain_adaptive",
@@ -984,6 +1192,14 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.EmpiricalCert",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Sampling.IID"},
+      {"kind": "structural", "const": "ProbabilityTheory.IsMarkovKernel"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.heldout_clopper_pearson",
      "headline_decl": null,
      "family": "bridge",
@@ -1005,6 +1221,14 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.EmpiricalCert",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Sampling.IID"},
+      {"kind": "structural", "const": "ProbabilityTheory.IsMarkovKernel"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.heldout_fixed_threshold",
      "headline_decl": null,
      "family": "bridge",
@@ -1025,6 +1249,11 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.Tester",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Task.Deterministic"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.tester_locate_near",
      "headline_decl": null,
      "family": "bridge",
@@ -1044,6 +1273,11 @@
      "observable": "distributionDiscrepancy",
      "module": "Theorems.Bridge.Sampling",
      "modality": "upper",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption", "const": "OpenTheory.Objects.Setup"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.two_sample_ipm_transfer",
      "headline_decl": null,
      "family": "bridge",
@@ -1064,6 +1298,12 @@
      "observable": "populationRisk",
      "module": "Theorems.Instances.ModArith.Bridge.GroupLaw",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.Bridge.ModularAddition.modularAdditionChainRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.bridge.group_law_chain_exact",
      "headline_decl": null,
      "family": "bridge",
@@ -1085,6 +1325,12 @@
      "observable": "populationRisk",
      "module": "Theorems.Instances.ModArith.Bridge.GroupLaw",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.ModArith.Bridge.ModularAddition.modularAdditionChainRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.bridge.group_law_chain_exact_full",
      "headline_decl": null,
      "family": "bridge",
@@ -1106,6 +1352,9 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Instances.ModArith.Bridge.GroupLaw",
      "modality": "upper",
+     "kernel_setup_head": null,
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "ma.bridge.locate_group_law",
      "headline_decl": null,
      "family": "bridge",
@@ -1127,6 +1376,10 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Instances.ModArith.Bridge.GroupLaw",
      "modality": "upper",
+     "kernel_setup_head": null,
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "OpenTheory.Problems.ClaimSpec.region"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.bridge.locate_three_test_conditioned",
      "headline_decl": null,
      "family": "bridge",
@@ -1148,6 +1401,9 @@
      "observable": "populationRisk",
      "module": "Theorems.Instances.ModArith.Bridge.TransferAndEmpirical",
      "modality": "upper",
+     "kernel_setup_head": null,
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "ma.bridge.perturbed_mod_add_17_cert",
      "headline_decl": null,
      "family": "bridge",
@@ -1170,6 +1426,12 @@
      "observable": "populationRisk",
      "module": "Theorems.Instances.SparseParity.Bridge",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.Bridge.sparseParityBridgeRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "sp.bridge.chain",
      "headline_decl":
      "OpenTheory.Theorems.Instances.SparseParity.Bridge.sparseParity_chain",
@@ -1195,6 +1457,12 @@
      "observable": "populationRisk",
      "module": "Theorems.Instances.SparseParity.Bridge",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Instances.SparseParity.Bridge.sparseParityBridgeRegion"}],
+     "kernel_countermodel_consts": [],
      "id": "sp.bridge.chain_adaptive",
      "headline_decl":
      "OpenTheory.Theorems.Instances.SparseParity.Bridge.sparseParity_chain_adaptive",
@@ -1218,6 +1486,15 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.TrainedTransfer",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Lattice.NearTask"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Bridge.TrainedTransfer.TrainedStabilityRegular"},
+      {"kind": "assumption", "const": "StatLean.StatisticalLearning.Sample"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.ridge_n_independent_transfer",
      "headline_decl":
      "OpenTheory.Theorems.Bridge.TrainedTransfer.empRidge_sqLoss_n_independent_transfer",
@@ -1242,6 +1519,16 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.TrainedTransfer",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Lattice.NearTask"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Sampling.IID"},
+      {"kind": "structural", "const": "ProbabilityTheory.IsMarkovKernel"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.trained_pure_dp_near_task",
      "headline_decl": null,
      "family": "bridge",
@@ -1263,6 +1550,15 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.TrainedTransfer",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Lattice.NearDetTask"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Sampling.IID"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.trained_stability_near_det",
      "headline_decl": null,
      "family": "bridge",
@@ -1287,6 +1583,15 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.TrainedTransfer",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Lattice.NearTask"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Bridge.TrainedTransfer.TrainedStabilityRegular"},
+      {"kind": "assumption", "const": "StatLean.StatisticalLearning.Sample"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.trained_stability_near_task",
      "headline_decl": null,
      "family": "bridge",
@@ -1308,6 +1613,15 @@
      "observable": "populationRisk",
      "module": "Theorems.Instances.ModArith.Bridge.TransferAndEmpirical",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Lattice.NearTask"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Bridge.TrainedTransfer.TrainedStabilityRegular"},
+      {"kind": "assumption", "const": "StatLean.StatisticalLearning.Sample"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.bridge.fourier_ridge_task1_transfer",
      "headline_decl": null,
      "family": "bridge",
@@ -1332,6 +1646,16 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.Transfer",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Lattice.NearDetTask"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Theorems.Bridge.DetRetaskBound"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Theorems.Bridge.DetRiskRegular"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.det_fixed_param_transfer",
      "headline_decl": null,
      "family": "bridge",
@@ -1351,6 +1675,10 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.Propagation",
      "modality": "nogo",
+     "kernel_setup_head": null,
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "Filter.Eventually"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.nogo_adaptive_at_top",
      "headline_decl": null,
      "family": "bridge",
@@ -1371,6 +1699,9 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.Propagation",
      "modality": "nogo",
+     "kernel_setup_head": "Real",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "bridge.nogo_kl_two_samples",
      "headline_decl": null,
      "family": "bridge",
@@ -1391,6 +1722,11 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.Impossibility",
      "modality": "nogo",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.World.Sampling.MixtureOfIID"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.nogo_mixture_iid",
      "headline_decl": null,
      "family": "bridge",
@@ -1411,6 +1747,9 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.Propagation",
      "modality": "nogo",
+     "kernel_setup_head": "Real",
+     "kernel_region_conjuncts": [],
+     "kernel_countermodel_consts": [],
      "id": "bridge.nogo_w1_two_samples",
      "headline_decl": null,
      "family": "bridge",
@@ -1432,6 +1771,15 @@
      "observable": "populationRisk",
      "module": "Theorems.Bridge.Transfer",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Lattice.NearTask"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Theorems.Bridge.KernelRetaskBound"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Theorems.Bridge.NoisyRiskRegular"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.noisy_fixed_param_transfer",
      "headline_decl": null,
      "family": "bridge",
@@ -1452,6 +1800,18 @@
      "observable": "calibration",
      "module": "Theorems.Bridge.TrainedTransfer",
      "modality": "upper",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "structural", "const": "Measurable"},
+      {"kind": "structural", "const": "MeasureTheory.IsProbabilityMeasure"},
+      {"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Lattice.NearTask"},
+      {"kind": "assumption", "const": "OpenTheory.Objects.Setup.withTask"},
+      {"kind": "assumption",
+       "const":
+       "OpenTheory.Theorems.Generalization.SurrogateCalibration.softmaxCELoss"},
+      {"kind": "structural", "const": "ProbabilityTheory.IsMarkovKernel"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.surrogate_calibration_near_task",
      "headline_decl": null,
      "family": "bridge",
@@ -1472,6 +1832,12 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.WhiteBox",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Architecture.ArchitectureIs"},
+      {"kind": "assumption", "const": "OpenTheory.Objects.Architecture.Arch"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.wb_arch_depth_le",
      "headline_decl": null,
      "family": "bridge",
@@ -1491,6 +1857,12 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.WhiteBox",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Learner.Architecture.ArchitectureIs"},
+      {"kind": "assumption", "const": "OpenTheory.Objects.Architecture.Arch"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.wb_arch_depth_width",
      "headline_decl": null,
      "family": "bridge",
@@ -1510,6 +1882,10 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.WhiteBox",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "OpenTheory.Objects.Objective.LossAtom"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.wb_loss_bounded01_never_bot",
      "headline_decl": null,
      "family": "bridge",
@@ -1530,6 +1906,10 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.WhiteBox",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.Setup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption", "const": "OpenTheory.Objects.Objective.LossAtom"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.wb_loss_nonneg_never_bot",
      "headline_decl": null,
      "family": "bridge",
@@ -1550,6 +1930,12 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.Propagation",
      "modality": "exact",
+     "kernel_setup_head":
+     "OpenTheory.Theorems.Bridge.Propagation.NatCostBudget",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Objects.Architecture.CostVector"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.wb_nat_cost_budget",
      "headline_decl": null,
      "family": "bridge",
@@ -1571,6 +1957,11 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.WhiteBox",
      "modality": "exact",
+     "kernel_setup_head": "OpenTheory.Objects.BatchSetup",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Assumptions.Lattice.Region.ofAlgorithm"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.wb_optimizer_deterministic",
      "headline_decl": null,
      "family": "bridge",
@@ -1592,6 +1983,11 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Bridge.Propagation",
      "modality": "exact",
+     "kernel_setup_head": "Prod",
+     "kernel_region_conjuncts":
+     [{"kind": "assumption",
+       "const": "OpenTheory.Problems.WhiteBoxCert.check"}],
+     "kernel_countermodel_consts": [],
      "id": "bridge.wb_rat_anisotropic_curvature",
      "headline_decl": null,
      "family": "bridge",
@@ -1613,6 +2009,9 @@
      "observable": "bridgeTestability",
      "module": "Theorems.Instances.ModArith.Master",
      "modality": "upper",
+     "kernel_setup_head": "Nat",
+     "kernel_region_conjuncts": [{"kind": "assumption", "const": "Nat.Prime"}],
+     "kernel_countermodel_consts": [],
      "id": "ma.bridge.proved_poly_group_law_ltg",
      "headline_decl": null,
      "family": "bridge",
@@ -1660,6 +2059,7 @@
     "notes":
     "Unconstrained Dirac tightness is proved (c = 1); non-atomic wd-regularized ERM lower bound remains open.",
     "metric": "wasserstein1",
+    "kernel_cert_constants": [],
     "id": "bm.joint.open_gap_non_atomic_w1_erm",
     "complexity": "Open: non-atomic wd-regularized ERM tightness",
     "cert_kind": null,
@@ -1677,6 +2077,7 @@
     "notes":
     "IID vs mixture-of-IID sampling is provably untestable on Task 2 folded modular addition.",
     "metric": "datasetTV",
+    "kernel_cert_constants": ["OpenTheory.Assumptions.World.Sampling.IID"],
     "id": "bm.ma.nogo_folded_iid_vs_mixture",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1695,6 +2096,7 @@
     "notes":
     "Arbitrary finite adaptive query protocols cannot certify asymptotic atTop trajectory properties.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.opt.adaptive_at_top_untestable",
     "complexity": "∞ (untestable even under adaptive queries)",
     "cert_kind": "untestableCert",
@@ -1713,6 +2115,9 @@
     "notes":
     "Worst-case adjacent-dataset ε-Pure-DP cannot be certified from finite black-box samples alone.",
     "metric": "tv",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.Joint.PureDPKernel",
+     "OpenTheory.Assumptions.Joint.ReplaceOneNeighbor"],
     "id": "bm.opt.pure_dp_untestable_samples",
     "complexity": "∞ (provably untestable from black-box samples)",
     "cert_kind": "untestableCert",
@@ -1731,6 +2136,7 @@
     "notes":
     "Tiny mass outside any compact ball cannot be ruled out by finite IID samples.",
     "metric": "tv",
+    "kernel_cert_constants": [],
     "id": "bm.pop.bounded_support_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1749,6 +2155,7 @@
     "notes":
     "Exact second-moment isotropy cannot be certified from finite samples without tail bounds.",
     "metric": "tv",
+    "kernel_cert_constants": [],
     "id": "bm.pop.isotropic_untestable_samples",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1767,6 +2174,7 @@
     "notes":
     "Arbitrarily small TV perturbation can make KL infinite; untestable even with two-sample access.",
     "metric": "kl",
+    "kernel_cert_constants": [],
     "id": "bm.pop.kl_untestable_two_samples",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1785,6 +2193,7 @@
     "notes":
     "Heavy-tail perturbation makes W₁ infinite while preserving finite-sample TV; untestable at twoSamples.",
     "metric": "wasserstein1",
+    "kernel_cert_constants": ["OpenTheory.Objects.Metrics.wasserstein1"],
     "id": "bm.pop.w1_untestable_two_samples",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1803,6 +2212,10 @@
     "notes":
     "Cannot distinguish true IID from a non-trivial mixture of IID laws at finite n; IID stays a residual assumption.",
     "metric": "datasetTV",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.World.Sampling.MixtureOfIID",
+     "StatLean.StatisticalLearning.Sample",
+     "StatLean.StatisticalLearning.sampleLaw"],
     "id": "bm.samp.iid_vs_mixture_untestable",
     "complexity": "∞ (mixture-of-IID no-go)",
     "cert_kind": "theorem",
@@ -1821,6 +2234,8 @@
     "notes":
     "Exact noise covariance isotropy is untestable from finite samples without moment envelopes.",
     "metric": "tv",
+    "kernel_cert_constants":
+    ["OpenTheory.Assumptions.World.Sampling.IsotropicNoise"],
     "id": "bm.samp.isotropic_noise_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1839,6 +2254,7 @@
     "notes":
     "Query access certifies additive/parity structure in O(1/t²) queries via BLR; sample-only testing without queries remains an open bridge gap.",
     "metric": "taskDist",
+    "kernel_cert_constants": [],
     "id": "bm.sp.open_gap_sample_only_parity",
     "complexity": "Open: sample-only parity testing vs CSQ Ω(d^k) barrier",
     "cert_kind": null,
@@ -1856,6 +2272,7 @@
     "notes":
     "Global real-analyticity cannot be certified from finitely many non-adaptive point queries.",
     "metric": "exact",
+    "kernel_cert_constants": ["AnalyticOnNhd"],
     "id": "bm.task.analytic_query_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1874,6 +2291,7 @@
     "notes":
     "Pointwise continuity on measure-zero sets is invisible to two-sample and fixed-design access.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.task.continuous_ae_untestable",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",
@@ -1892,6 +2310,7 @@
     "notes":
     "Fixed-design observations reveal zero information outside the observed design points.",
     "metric": "exact",
+    "kernel_cert_constants": [],
     "id": "bm.task.fixed_design_off_support",
     "complexity": "∞ (provably untestable)",
     "cert_kind": "untestableCert",

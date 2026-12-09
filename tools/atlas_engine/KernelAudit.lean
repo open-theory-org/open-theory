@@ -558,52 +558,558 @@ private def parseModalityConst : Name → Option Modality
   | `OpenTheory.Problems.Modality.nogo => some .nogo
   | _ => none
 
-private def parseSignatureExpr (e : Expr) : Option GuaranteeSignature :=
-  let e' := stripMData e
-  match e'.getAppFn with
-  | .const `OpenTheory.Problems.GuaranteeSignature.mk _ =>
-      let args := e'.getAppArgs
-      if args.size == 4 then
-        match exprHeadConst args[0]!, exprHeadConst args[1]!,
-              exprHeadConst args[2]!, exprHeadConst args[3]! with
-        | some o, some op, some q, some m =>
-            match parseObservableConst o, parseOperatorConst op,
-                  parseQuantifierConst q, parseModalityConst m with
-            | some o', some op', some q', some m' => some ⟨o', op', q', m'⟩
+private def parseSignatureExpr (env : Environment) (fuel : Nat) (e : Expr) : Option GuaranteeSignature :=
+  match fuel with
+  | 0 => none
+  | fuel' + 1 =>
+      let e' := stripMData e
+      match e'.getAppFn with
+      | .const `OpenTheory.Problems.GuaranteeSignature.mk _ =>
+          let args := e'.getAppArgs
+          if args.size == 4 then
+            match exprHeadConst args[0]!, exprHeadConst args[1]!,
+                  exprHeadConst args[2]!, exprHeadConst args[3]! with
+            | some o, some op, some q, some m =>
+                match parseObservableConst o, parseOperatorConst op,
+                      parseQuantifierConst q, parseModalityConst m with
+                | some o', some op', some q', some m' => some ⟨o', op', q', m'⟩
+                | _, _, _, _ => none
             | _, _, _, _ => none
-        | _, _, _, _ => none
-      else none
-  | _ => none
+          else none
+      | .const c _ =>
+          match env.find? c with
+          | some ci =>
+              match ci.value? (allowOpaque := true) with
+              | some v => parseSignatureExpr env fuel' (peelLambdas v)
+              | none => none
+          | none => none
+      | _ => none
 
-private def extractClaimSpecMetaFromExpr (e : Expr) :
-    Option (Option ProblemFamily × Option GuaranteeSignature) :=
-  let body := stripMData (peelLambdas e)
-  let fn := body.getAppFn
-  let args := body.getAppArgs
-  let specOpt : Option Expr :=
-    match fn with
-    | .const `OpenTheory.Problems.TheoremFamily.mk _ =>
-        -- TheoremFamily.mk {S} toClaimSpec proved
-        if args.size ≥ 2 then some args[1]! else none
-    | .const `OpenTheory.Problems.OpenClaim.mk _ =>
-        -- OpenClaim.mk {S} toClaimSpec id nonvacuous description
-        if args.size ≥ 2 then some args[1]! else none
-    | .const `OpenTheory.Problems.ClaimSpec.mk _ => some body
-    | _ => none
-  match specOpt with
+private def parseFamilyExpr (env : Environment) (fuel : Nat) (e : Expr) : Option ProblemFamily :=
+  match fuel with
+  | 0 => none
+  | fuel' + 1 =>
+      let e' := stripMData e
+      match exprHeadConst e' with
+      | some c =>
+          match parseProblemFamilyConst c with
+          | some fam => some fam
+          | none =>
+              match env.find? c with
+              | some ci =>
+                  match ci.value? (allowOpaque := true) with
+                  | some v => parseFamilyExpr env fuel' (peelLambdas v)
+                  | none => none
+              | none => none
+      | none => none
+
+/-- A single kernel-extracted assumption or structural conjunct from a Lean `ClaimSpec.region`. -/
+structure ExtractedConjunct where
+  constName : String
+  kind : String -- "assumption" | "structural"
+  deriving Inhabited, BEq
+
+/-- Kernel-extracted metadata from a compiled `TheoremFamily` or `OpenClaim` declaration. -/
+structure ExtractedClaimSpec where
+  aliasTarget : Option String := none
+  setupHead : Option String := none
+  inferredSetting : Option SettingKind := none
+  family : Option ProblemFamily := none
+  signature : Option GuaranteeSignature := none
+  regionConjuncts : List ExtractedConjunct := []
+  deriving Inhabited
+
+/-- Kernel-extracted endpoints from a compiled dominance theorem (`Dominates`, `StrictlyDominates`,
+`DominatesVia`, `DomEquiv`). -/
+structure ExtractedDomEdge where
+  kind : DominanceKind
+  strongerDecl : Option String := none
+  weakerDecl : Option String := none
+  deriving Inhabited
+
+private def isLogicalGlueConst (s : String) : Bool :=
+  s == "And" || s == "Or" || s == "Not" || s == "Eq" || s == "Ne" || s == "Iff" ||
+  s == "Exists" || s == "True" || s == "False" || s == "HEq" || s == "Subtype" ||
+  s == "LE.le" || s == "LT.lt" || s == "GE.ge" || s == "GT.gt" ||
+  s == "HAdd.hAdd" || s == "HSub.hSub" || s == "HMul.hMul" || s == "HDiv.hDiv" ||
+  s == "HPow.hPow" || s == "Neg.neg" || s == "Inv.inv" || s == "Abs.abs" ||
+  s == "OfNat.ofNat" || s == "Nat.cast" || s == "Int.cast" || s == "Rat.cast" ||
+  s == "Membership.mem" || s == "Set.Mem" || s == "Set.mem" || s == "Set.setOf" ||
+  s == "Set.ofPred" || s == "Set.sep" || s == "HasSep.sep" ||
+  s == "Set.univ" || s == "Set.Icc" || s == "Set.Ioo" || s == "Set.Ico" || s == "Set.Ioc" ||
+  s == "Set.Ici" || s == "Set.Iic" || s == "Set.Subset" || s == "HasSubset.Subset" ||
+  s == "Inter.inter" || s == "Set.inter" || s == "Union.union" || s == "Set.union" ||
+  s == "Finset.univ" || s == "Finset.card" || s == "Finset.sum" || s == "Finset.prod" ||
+  s == "Real" || s == "ENNReal" || s == "NNReal" || s == "EReal" || s == "Nat" || s == "Int" ||
+  s == "Bool" || s == "Prop" || s == "Fin" || s == "Prod" || s == "Prod.fst" || s == "Prod.snd" ||
+  s == "Function.comp" || s == "id" || s == "Subtype.val" || s == "Subtype.mk" ||
+  s == "ENNReal.ofReal" || s == "ENNReal.toReal" || s == "EReal.toReal" ||
+  s == "Norm.norm" || s == "Dist.dist" || s == "EDist.edist" || s == "Real.exp" || s == "Real.log" ||
+  s == "Real.sqrt" || s == "Nat.succ" || s == "Zero.zero" || s == "One.one" ||
+  s == "OpenTheory.Assumptions.Lattice.andRegion" ||
+  s == "OpenTheory.Assumptions.Lattice.Region" ||
+  s == "OpenTheory.Assumptions.Lattice.Holds" ||
+  s == "OpenTheory.Objects.Setup.world" || s == "OpenTheory.Objects.Setup.sampling" ||
+  s == "OpenTheory.Objects.Setup.model" || s == "OpenTheory.Objects.Setup.loss" ||
+  s == "OpenTheory.Objects.Setup.algo" || s == "OpenTheory.Objects.Setup.objective" ||
+  s == "OpenTheory.Objects.World.population" || s == "OpenTheory.Objects.World.task" ||
+  s == "OpenTheory.Objects.Derived.dataLaw" || s == "OpenTheory.Objects.Derived.pointLoss" ||
+  s == "OpenTheory.Objects.Derived.pointLossReal" ||
+  s.startsWith "inst" || s.startsWith "Lean." || s.startsWith "AutoParam" ||
+  s.endsWith ".mk" || s.endsWith ".rec" || s.endsWith ".casesOn" ||
+  s.endsWith ".toSetup" || s.endsWith ".toWorld"
+
+private def isStructuralConjunctConst (s : String) : Bool :=
+  s == "Measurable" || s == "AEMeasurable" || s == "AEStronglyMeasurable" ||
+  s == "StronglyMeasurable" || s == "MeasureTheory.Integrable" ||
+  s == "MeasureTheory.IsProbabilityMeasure" || s == "MeasureTheory.IsFiniteMeasure" ||
+  s == "MeasureTheory.SigmaFinite" || s == "ProbabilityTheory.IsMarkovKernel" ||
+  s == "ProbabilityTheory.IsSFiniteKernel" || s == "ProbabilityTheory.IsFiniteKernel" ||
+  s == "Fintype" || s == "Finite" || s == "Nonempty" || s == "Countable" ||
+  s == "MeasurableSpace" || s == "MeasurableSingletonClass" || s == "StandardBorelSpace" ||
+  s == "OpenTheory.Objects.Setup.WellPosed" ||
+  s == "OpenTheory.Objects.Setup.BatchSetup" || s == "OpenTheory.Objects.Setup.StreamSetup" ||
+  s == "OpenTheory.Objects.Setup.RandomSizeSetup" || s == "OpenTheory.Objects.Setup.FlowSetup" ||
+  s == "OpenTheory.Objects.Setup.PairedSetup" || s == "OpenTheory.Objects.Setup.FamilySetup" ||
+  s == "OpenTheory.Objects.Setup.CoupledSetup" || s == "OpenTheory.Objects.Setup.AdaptSetup" ||
+  s == "OpenTheory.Objects.Setup.AdvOnlineSetup" || s == "OpenTheory.Objects.Setup.InteractiveSetup" ||
+  s == "OpenTheory.Assumptions.World.Population.IsProbability"
+
+private def isDomainSemanticConst (s : String) : Bool :=
+  if isLogicalGlueConst s then false
+  else
+    s.startsWith "OpenTheory.Assumptions.World." ||
+    s.startsWith "OpenTheory.Assumptions.Learner." ||
+    s.startsWith "OpenTheory.Assumptions.Joint." ||
+    s.startsWith "OpenTheory.Assumptions.Instances." ||
+    s.startsWith "OpenTheory.Objects.Architecture." ||
+    s.startsWith "OpenTheory.Objects.Objective." ||
+    s.startsWith "OpenTheory.Objects.Optimizer." ||
+    s.startsWith "OpenTheory.Objects.Protocol." ||
+    s.startsWith "OpenTheory.Objects.Metrics." ||
+    s.startsWith "OpenTheory.Objects.Setup.WellPosed" ||
+    s.startsWith "StatLean." ||
+    s == "Continuous" || s == "LipschitzWith" || s == "ConvexOn" ||
+    s == "StrongConvexOn" || s == "Differentiable" || s == "ContDiff" ||
+    s == "AnalyticOn" || s == "AnalyticOnNhd" || s == "MeasureTheory.IsProbabilityMeasure" ||
+    s == "ProbabilityTheory.IsMarkovKernel" || s == "Measurable"
+
+private def shouldUnfoldRegionConst (env : Environment) (c : Name) : Bool :=
+  let s := c.toString
+  if isStructuralConjunctConst s then false
+  else if s.startsWith "OpenTheory.Assumptions.World." ||
+          s.startsWith "OpenTheory.Assumptions.Learner." then
+    -- Keep canonical World/Learner assumption predicates atomic unless explicitly a `*Region` bundle
+    s.endsWith "Region"
+  else if s.startsWith "OpenTheory.Theorems." ||
+          s.startsWith "OpenTheory.Assumptions.Lattice." ||
+          s.startsWith "OpenTheory.Assumptions.Joint." ||
+          s.startsWith "OpenTheory.Assumptions.Instances." then
+    -- Unfold local theorem/joint/instance region definitions if their body is a set/conjunction
+    match env.find? c with
+    | some ci =>
+        match ci.value? (allowOpaque := true) with
+        | some v =>
+            let b := stripMData (peelLambdas v)
+            match b.getAppFn with
+            | .const h _ =>
+                let hs := h.toString
+                hs == "And" || hs == "Inter.inter" || hs == "Set.inter" ||
+                hs == "Set.setOf" || hs == "Set.ofPred" || hs == "Set.sep" ||
+                hs == "HasSep.sep" || hs == "Set.univ" ||
+                hs == "OpenTheory.Assumptions.Lattice.andRegion" ||
+                hs.startsWith "OpenTheory.Assumptions.Lattice.Region." ||
+                hs.endsWith "Region" || hs.endsWith "region"
+            | .lam _ _ _ _ => true
+            | _ => false
+        | none => false
+    | none => false
+  else false
+
+private def classifyConjunctHead (e : Expr) : Option ExtractedConjunct :=
+  let b := stripMData (peelForalls e)
+  -- First try direct head constant (peeling `Not` if negated)
+  let b' := match b.getAppFn with
+    | .const `Not _ =>
+        let args := b.getAppArgs
+        if args.size ≥ 1 then stripMData args[0]! else b
+    | _ => b
+  let directOpt : Option String :=
+    match exprHeadConst b' with
+    | some h =>
+        let hs := h.toString
+        if !isLogicalGlueConst hs then some hs else none
+    | none => none
+  match directOpt with
+  | some hs =>
+      let kind := if isStructuralConjunctConst hs then "structural" else "assumption"
+      some { constName := hs, kind := kind }
+  | none =>
+      -- Inspect constants occurring inside the atomic conjunct, prioritizing canonical domain predicates
+      let consts := b'.getUsedConstants.toList.map toString
+      let preferred := consts.filter isDomainSemanticConst
+      let pickOpt : Option String :=
+        match preferred.find? (fun s => !isStructuralConjunctConst s) with
+        | some s => some s
+        | none =>
+            match preferred.head? with
+            | some s => some s
+            | none =>
+                (consts.filter fun s =>
+                  !isLogicalGlueConst s &&
+                  (s.startsWith "OpenTheory." || s.startsWith "StatLean.")).head?
+      pickOpt.map fun hs =>
+        let kind := if isStructuralConjunctConst hs then "structural" else "assumption"
+        { constName := hs, kind := kind }
+
+private partial def collectRegionConjunctsAux (env : Environment) (fuel : Nat) (e : Expr)
+    (acc : Array ExtractedConjunct) : Array ExtractedConjunct :=
+  match fuel with
+  | 0 => acc
+  | fuel' + 1 =>
+      let b := stripMData e
+      match b with
+      | .lam _ _ body _ => collectRegionConjunctsAux env fuel' body acc
+      | .letE _ _ _ body _ => collectRegionConjunctsAux env fuel' body acc
+      | _ =>
+          let fn := b.getAppFn
+          let args := b.getAppArgs
+          match fn with
+          | .const `Set.univ _ => acc
+          | .const `True _ => acc
+          | .const `And _ =>
+              if args.size == 2 then
+                let acc1 := collectRegionConjunctsAux env fuel' args[0]! acc
+                collectRegionConjunctsAux env fuel' args[1]! acc1
+              else acc
+          | .const `Inter.inter _ =>
+              if args.size ≥ 4 then
+                let acc1 := collectRegionConjunctsAux env fuel' args[args.size - 2]! acc
+                collectRegionConjunctsAux env fuel' args[args.size - 1]! acc1
+              else acc
+          | .const `Set.inter _ =>
+              if args.size ≥ 2 then
+                let acc1 := collectRegionConjunctsAux env fuel' args[args.size - 2]! acc
+                collectRegionConjunctsAux env fuel' args[args.size - 1]! acc1
+              else acc
+          | .const `OpenTheory.Assumptions.Lattice.andRegion _ =>
+              if args.size ≥ 2 then
+                let acc1 := collectRegionConjunctsAux env fuel' args[args.size - 2]! acc
+                collectRegionConjunctsAux env fuel' args[args.size - 1]! acc1
+              else acc
+          | .const `Set.setOf _ =>
+              if args.size ≥ 2 then
+                collectRegionConjunctsAux env fuel' args[args.size - 1]! acc
+              else acc
+          | .const `Set.ofPred _ =>
+              if args.size ≥ 2 then
+                collectRegionConjunctsAux env fuel' args[args.size - 1]! acc
+              else acc
+          | .const `Set.sep _ =>
+              if args.size ≥ 3 then
+                let acc1 := collectRegionConjunctsAux env fuel' args[args.size - 2]! acc
+                collectRegionConjunctsAux env fuel' args[args.size - 1]! acc1
+              else acc
+          | .const `HasSep.sep _ =>
+              if args.size ≥ 2 then
+                let acc1 := collectRegionConjunctsAux env fuel' args[args.size - 2]! acc
+                collectRegionConjunctsAux env fuel' args[args.size - 1]! acc1
+              else acc
+          | .const `OpenTheory.Assumptions.Lattice.Region.ofPopulation _
+          | .const `OpenTheory.Assumptions.Lattice.Region.ofTask _
+          | .const `OpenTheory.Assumptions.Lattice.Region.ofSampling _
+          | .const `OpenTheory.Assumptions.Lattice.Region.ofModel _
+          | .const `OpenTheory.Assumptions.Lattice.Region.ofLoss _
+          | .const `OpenTheory.Assumptions.Lattice.Region.ofAlgo _
+          | .const `OpenTheory.Assumptions.Lattice.Region.ofObjective _
+          | .const `OpenTheory.Assumptions.Lattice.Region.ofWorld _ =>
+              if args.size ≥ 1 then
+                collectRegionConjunctsAux env fuel' args[args.size - 1]! acc
+              else acc
+          | .const `Membership.mem _ =>
+              -- `s ∈ R` -> inspect `R` (the penultimate or last arg depending on binder order)
+              if args.size ≥ 5 then
+                collectRegionConjunctsAux env fuel' args[3]! acc
+              else acc
+          | .const `Set.Mem _ =>
+              if args.size ≥ 2 then
+                collectRegionConjunctsAux env fuel' args[args.size - 2]! acc
+              else acc
+          | .const c _ =>
+              if shouldUnfoldRegionConst env c then
+                match env.find? c with
+                | some ci =>
+                    match ci.value? (allowOpaque := true) with
+                    | some v =>
+                        let sub := collectRegionConjunctsAux env fuel' v #[]
+                        if sub.isEmpty then
+                          match classifyConjunctHead b with
+                          | some cj => acc.push cj
+                          | none => acc
+                        else acc ++ sub
+                    | none =>
+                        match classifyConjunctHead b with
+                        | some cj => acc.push cj
+                        | none => acc
+                | none => acc
+              else
+                match classifyConjunctHead b with
+                | some cj => acc.push cj
+                | none => acc
+          | _ =>
+              match classifyConjunctHead b with
+              | some cj => acc.push cj
+              | none => acc
+
+private def dedupConjuncts (xs : Array ExtractedConjunct) : List ExtractedConjunct := Id.run do
+  let mut seen : Std.HashSet String := {}
+  let mut out : Array ExtractedConjunct := #[]
+  for x in xs do
+    unless seen.contains x.constName do
+      seen := seen.insert x.constName
+      out := out.push x
+  return (out.qsort fun a b => a.constName < b.constName).toList
+
+private def strContains (s sub : String) : Bool :=
+  (s.splitOn sub).length > 1
+
+/-- Infer `SettingKind` directly from the setup type `S` of `TheoremFamily S` / `OpenClaim S`. -/
+def inferSettingFromSetupHead (setupHead : Option String) : Option SettingKind :=
+  match setupHead with
   | none => none
-  | some specE =>
-      let s' := stripMData specE
-      match s'.getAppFn with
+  | some s =>
+      if s.endsWith "BatchSetup" || s.endsWith ".Setup" || s.endsWith "PairedSetup" ||
+         s.endsWith "FamilySetup" || s.endsWith "CoupledSetup" || s.endsWith "AdaptSetup" then
+        some .batch
+      else if s.endsWith "StreamSetup" || s.endsWith "FlowSetup" then
+        some .stream
+      else if s.endsWith "RandomSizeSetup" then
+        some .randomSize
+      else if s.endsWith "InteractiveSetup" then
+        some .adaptiveInteractive
+      else if s.endsWith "AdvOnlineSetup" then
+        some .adversarialOnline
+      else if strContains s "DiffGen" || strContains s "MetricGen" ||
+              strContains s "Latent" || strContains s "Generative" then
+        some .generative
+      else if strContains s "SQOracle" || strContains s "CSQOracle" ||
+              strContains s "Oracle" then
+        some .oracleQuery
+      else
+        none
+
+private def extractSetupHeadFromType (ci : ConstantInfo) : Option String :=
+  let body := stripMData (peelForalls ci.type)
+  let args := body.getAppArgs
+  if args.size ≥ 1 then
+    (exprHeadConst args[0]!).map toString
+  else
+    none
+
+private def isFamilyOrOpenClaimHead (env : Environment) (c : Name) : Bool :=
+  match env.find? c with
+  | some ci =>
+      match exprHeadConst (peelForalls ci.type) with
+      | some `OpenTheory.Problems.TheoremFamily => true
+      | some `OpenTheory.Problems.OpenClaim => true
+      | _ => false
+  | none => false
+
+private partial def extractSpecExprFromBody (env : Environment) (fuel : Nat) (e : Expr) :
+    Option (Option String × Option Expr) :=
+  match fuel with
+  | 0 => none
+  | fuel' + 1 =>
+      let body := stripMData (peelLambdas e)
+      let fn := body.getAppFn
+      let args := body.getAppArgs
+      match fn with
+      | .const `OpenTheory.Problems.TheoremFamily.mk _ =>
+          if args.size ≥ 2 then some (none, some args[1]!) else none
+      | .const `OpenTheory.Problems.OpenClaim.mk _ =>
+          if args.size ≥ 2 then some (none, some args[1]!) else none
+      | .const `OpenTheory.Problems.OpenClaim.ofWellPosedWitness _ =>
+          -- ofWellPosedWitness {X Y O Θ U T D} [Zero T] [MS..] spec id hwp desc
+          let specArg? := args.find? fun a =>
+            match exprHeadConst (stripMData a) with
+            | some `OpenTheory.Problems.ClaimSpec.mk => true
+            | _ => false
+          match specArg? with
+          | some sp => some (none, some sp)
+          | none =>
+              if args.size ≥ 14 then some (none, some args[13]!) else none
+      | .const `OpenTheory.Problems.TheoremFamily.derive _ =>
+          -- derive {S} T₁ T₂ hdom -> target spec is T₂ (args[2])
+          if args.size ≥ 3 then some (none, some args[2]!) else none
+      | .const `OpenTheory.Problems.TheoremFamily.deriveVia _ =>
+          -- deriveVia {S₁ S₂} T₁ φ T₂ hdom -> target spec is T₂ (args[4])
+          if args.size ≥ 5 then some (none, some args[4]!) else none
+      | .const `OpenTheory.Problems.OpenClaim.resolve _ =>
+          if args.size ≥ 2 then extractSpecExprFromBody env fuel' args[1]! else none
+      | .const `OpenTheory.Problems.OpenClaim.resolveOfSubsumed _ =>
+          if args.size ≥ 2 then extractSpecExprFromBody env fuel' args[1]! else none
+      | .const `OpenTheory.Problems.OpenClaim.resolveVia _ =>
+          if args.size ≥ 3 then extractSpecExprFromBody env fuel' args[2]! else none
       | .const `OpenTheory.Problems.ClaimSpec.mk _ =>
-          -- ClaimSpec.mk {S} region conclusion family signature
-          let sArgs := s'.getAppArgs
-          if sArgs.size == 5 then
-            let fam := (exprHeadConst sArgs[3]!).bind parseProblemFamilyConst
-            let sig := parseSignatureExpr sArgs[4]!
-            some (fam, sig)
+          some (none, some body)
+      | .const c _ =>
+          match env.find? c with
+          | some ci =>
+              match ci.value? (allowOpaque := true) with
+              | some v =>
+                  let isAlias := isFamilyOrOpenClaimHead env c
+                  match extractSpecExprFromBody env fuel' v with
+                  | some (innerAlias, sp) =>
+                      some (if isAlias then innerAlias.orElse (fun _ => some c.toString) else innerAlias, sp)
+                  | none =>
+                      if isAlias then some (some c.toString, none) else none
+              | none => none
+          | none => none
+      | _ => none
+
+private partial def resolveClaimSpecMk (env : Environment) (fuel : Nat) (e : Expr) : Option Expr :=
+  match fuel with
+  | 0 => none
+  | fuel' + 1 =>
+      let s' := stripMData (peelLambdas e)
+      match s'.getAppFn with
+      | .const `OpenTheory.Problems.ClaimSpec.mk _ => some s'
+      | .const `OpenTheory.Problems.TheoremFamily.toClaimSpec _ =>
+          let args := s'.getAppArgs
+          if args.size ≥ 2 then
+            match extractSpecExprFromBody env fuel' args[1]! with
+            | some (_, some sp) => resolveClaimSpecMk env fuel' sp
+            | _ => none
+          else none
+      | .const `OpenTheory.Problems.OpenClaim.toClaimSpec _ =>
+          let args := s'.getAppArgs
+          if args.size ≥ 2 then
+            match extractSpecExprFromBody env fuel' args[1]! with
+            | some (_, some sp) => resolveClaimSpecMk env fuel' sp
+            | _ => none
+          else none
+      | .const c _ =>
+          match env.find? c with
+          | some ci =>
+              match ci.value? (allowOpaque := true) with
+              | some v => resolveClaimSpecMk env fuel' v
+              | none => none
+          | none => none
+      | _ => none
+
+/-- Full kernel-`Expr` extraction of `ProblemFamily`, `GuaranteeSignature`, `SettingKind`,
+alias target, and decomposed `region` conjuncts from any compiled `TheoremFamily` or `OpenClaim`. -/
+def extractClaimSpecFull (env : Environment) (declName : Name) : ExtractedClaimSpec :=
+  match env.find? declName with
+  | none => {}
+  | some ci =>
+      let setupHead := extractSetupHeadFromType ci
+      let inferredSetting := inferSettingFromSetupHead setupHead
+      match ci.value? (allowOpaque := true) with
+      | none => { setupHead := setupHead, inferredSetting := inferredSetting }
+      | some val =>
+          match extractSpecExprFromBody env 8 val with
+          | none => { setupHead := setupHead, inferredSetting := inferredSetting }
+          | some (aliasTarget, specOpt) =>
+              let aliasClean :=
+                match aliasTarget with
+                | some t => if t == declName.toString then none else some t
+                | none => none
+              match specOpt.bind (resolveClaimSpecMk env 6) with
+              | none =>
+                  { aliasTarget := aliasClean
+                    setupHead := setupHead
+                    inferredSetting := inferredSetting }
+              | some specMk =>
+                  let sArgs := specMk.getAppArgs
+                  if sArgs.size == 5 then
+                    let regConj := dedupConjuncts (collectRegionConjunctsAux env 8 sArgs[1]! #[])
+                    let fam := parseFamilyExpr env 4 sArgs[3]!
+                    let sig := parseSignatureExpr env 4 sArgs[4]!
+                    { aliasTarget := aliasClean
+                      setupHead := setupHead
+                      inferredSetting := inferredSetting
+                      family := fam
+                      signature := sig
+                      regionConjuncts := regConj }
+                  else
+                    { aliasTarget := aliasClean
+                      setupHead := setupHead
+                      inferredSetting := inferredSetting }
+
+private def unwrapClaimSpecEndpoint (env : Environment) (e : Expr) : Option String :=
+  let b := stripMData e
+  let inner :=
+    match b.getAppFn with
+    | .const `OpenTheory.Problems.TheoremFamily.toClaimSpec _ =>
+        let args := b.getAppArgs
+        if args.size ≥ 2 then stripMData args[1]! else b
+    | .const `OpenTheory.Problems.OpenClaim.toClaimSpec _ =>
+        let args := b.getAppArgs
+        if args.size ≥ 2 then stripMData args[1]! else b
+    | _ => b
+  match exprHeadConst inner with
+  | some c =>
+      -- Canonicalize `abbrev` re-export aliases to their underlying `TheoremFamily` decl
+      let info := extractClaimSpecFull env c
+      some (info.aliasTarget.getD c.toString)
+  | none => none
+
+/-- Extract dominance kind and canonical `(strongerDecl, weakerDecl)` Lean names directly from a
+compiled dominance theorem's type. -/
+def extractDominanceEndpoints (env : Environment) (declName : Name) : Option ExtractedDomEdge :=
+  match env.find? declName with
+  | none => none
+  | some ci =>
+      let body := stripMData (peelForalls ci.type)
+      let fn := body.getAppFn
+      let args := body.getAppArgs
+      match fn with
+      | .const `OpenTheory.Problems.Dominates _ =>
+          if args.size ≥ 3 then
+            some {
+              kind := .dominates
+              strongerDecl := unwrapClaimSpecEndpoint env args[1]!
+              weakerDecl := unwrapClaimSpecEndpoint env args[2]!
+            }
+          else none
+      | .const `OpenTheory.Problems.StrictlyDominates _ =>
+          if args.size ≥ 3 then
+            some {
+              kind := .strictlyDominates
+              strongerDecl := unwrapClaimSpecEndpoint env args[1]!
+              weakerDecl := unwrapClaimSpecEndpoint env args[2]!
+            }
+          else none
+      | .const `OpenTheory.Problems.DomEquiv _ =>
+          if args.size ≥ 3 then
+            some {
+              kind := .domEquiv
+              strongerDecl := unwrapClaimSpecEndpoint env args[1]!
+              weakerDecl := unwrapClaimSpecEndpoint env args[2]!
+            }
+          else none
+      | .const `OpenTheory.Problems.DominatesVia _ =>
+          -- DominatesVia {S₁} {S₂} φ T₁ T₂
+          if args.size ≥ 5 then
+            some {
+              kind := .dominatesVia
+              strongerDecl := unwrapClaimSpecEndpoint env args[3]!
+              weakerDecl := unwrapClaimSpecEndpoint env args[4]!
+            }
           else none
       | _ => none
+
+/-- Extract canonical semantic Lean constant names occurring in a Bridge certificate or
+countermodel declaration's compiled type (for exact Lean-constant matching in downstream tools). -/
+def extractDeclSemanticConstants (env : Environment) (declName : Name) : List String :=
+  match env.find? declName with
+  | none => []
+  | some ci =>
+      let raw := ci.type.getUsedConstants.toList.map toString
+      let filtered := raw.filter fun s =>
+        isDomainSemanticConst s && !isStructuralConjunctConst s
+      dedupSorted filtered
 
 /-- Invariant #7: whenever a `TheoremFamily` or `OpenClaim` definition exposes literal
 `ClaimSpec.mk` (`ProblemFamily` / `GuaranteeSignature`) constructors in its body, assert that they
@@ -611,18 +1117,14 @@ match the manifest entry's declared `family` and `signature` (FATAL on metadata 
 def crossCheckClaimSpecMetadata (env : Environment) (declName : Name)
     (expectedFamily : ProblemFamily) (expectedSig : GuaranteeSignature) (label : String) :
     IO Unit := do
-  let some ci := env.find? declName | return ()
-  let some val := ci.value? (allowOpaque := true) | return ()
-  match extractClaimSpecMetaFromExpr val with
-  | none => return ()
-  | some (famOpt, sigOpt) =>
-      if let some fam := famOpt then
-        if fam != expectedFamily then
-          throw (IO.userError
-            s!"[FATAL] {label}: metadata drift on {declName} — Lean ProblemFamily is {repr fam}, manifest claims {repr expectedFamily}")
-      if let some sig := sigOpt then
-        if sig != expectedSig then
-          throw (IO.userError
-            s!"[FATAL] {label}: metadata drift on {declName} — Lean GuaranteeSignature is {repr sig}, manifest claims {repr expectedSig}")
+  let info := extractClaimSpecFull env declName
+  if let some fam := info.family then
+    if fam != expectedFamily then
+      throw (IO.userError
+        s!"[FATAL] {label}: metadata drift on {declName} — Lean ProblemFamily is {repr fam}, manifest claims {repr expectedFamily}")
+  if let some sig := info.signature then
+    if sig != expectedSig then
+      throw (IO.userError
+        s!"[FATAL] {label}: metadata drift on {declName} — Lean GuaranteeSignature is {repr sig}, manifest claims {repr expectedSig}")
 
 end OpenTheory.AtlasEngine
